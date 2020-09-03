@@ -1,0 +1,16 @@
+﻿<div class="logo"><img src="./assets/images/logo-text.png" alt=""></div>
+<div class="p-4">
+    <div class="container">
+        <h1>Default Page</h1>
+        <div *ngIf="user; then thenBlock else elseBlock"></div>
+        <ng-template #thenBlock>
+            <p *ngIf="user"><a routerLink="/users">Manage Users</a></p>
+            <p *ngIf="user"><a routerLink="/screenplay">Screenplay Editor</a></p>
+            <button (click)="signout()" *ngIf="user">Sign out</button>
+        </ng-template>
+        <ng-template #elseBlock>
+            <p><a routerLink="/account/login">Login</a></p>
+            <p><a routerLink="/account/register">Register</a></p>
+        </ng-template>
+    </div>
+</div>

@@ -1,0 +1,247 @@
+
+
+<!-- <div class="container" id="component1"> -->
+
+    <div class="row">
+        <div class="col-md-7">
+      
+        </div>
+                  <div class="col-md-4">
+                      
+                    <input id="open_sfdt" #open_sfdt class="btn btn-outline-secondary m-1" 
+                    style="position:fixed; left:-100em" type="file" (change)="onFileChange($event)" accept=".sfdt"/>
+    
+                    <button  ejs-button (click)="onFileOpenClick()" ejs-class="btnclass btn btn-outline-secondary m-1"
+                    tooltip tooltip-placement="bottom" class="btn btn-small with-marigin-left">Import script</button>
+    
+                    <!-- <button type="button" class="btn btn-outline-secondary m-1 pop" ngbPopover="more" 
+                    triggers="mouseenter:mouseleave" ><i class="i-Arrow-Down-2"></i></button> -->
+    
+                    <button type="button" class="btn btn-outline-secondary m-1 pop"  ngbPopover="comments"
+                    triggers="mouseenter:mouseleave"><i class="i-Speach-Bubbles"></i></button>
+    
+                    <button type="button" ejs-class="btnclass btn btn-outline-secondary m-1" ngbPopover="Share" tooltip='share'
+                    triggers="mouseenter:mouseleave" class="btn btn-small with-marigin-right" (click)="open(sharewindow)"><i class="i-Left"></i>
+                    </button>
+                </div>
+    
+            <div class="col-md-1">
+    
+                    <div ngbDropdown [placement]="'bottom-right'" class="user col align-self-end" >
+                        <!-- <img src="./assets/images/faces/1.jpg" id="userDropdown" ngbDropdownToggle alt=""> -->
+                        <button type="button" class="btn btn-outline-secondary m-1" id="userDropdown" ngbDropdownToggle>
+                          <span class="material-icons">menu</span>
+                        </button>
+    
+                        <div ngbDropdownMenu aria-labelledby="userDropdown">
+                            <!-- <div class="dropdown-header">
+                                <i class="i-Lock-User mr-1"></i> hello all
+                            </div> -->
+                            <button class="dropdown-item" onclick="window.print()">print</button>
+                            <button class="dropdown-item">Full preview</button>
+                            <button class="dropdown-item">Tutorial</button>
+                        </div>
+                      </div>
+                </div>
+                 <!-- <div class="col-md-1">
+                      
+                 </div> -->
+    
+    
+    </div> 
+    
+    
+        <div class="modal-body">
+            <h3>Script</h3>
+                  <textarea type="text" id="my-textarea" style="width:100%; height:390px;" (mouseup)="showSelectedText(modalSmall)"  >
+                    India, officially the Republic of India (Hindi: Bhārat Gaṇarājya),[23] is a country in South Asia.
+                     It is the second-most populous country, the seventh-largest country by land area, and the most populous
+                    democracy in the world. Bounded by the Indian Ocean on the south, the Arabian Sea on the southwest, 
+                    and the Bay of Bengal on the southeast, it shares land borders with Pakistan to the west;[f] China,
+                    Nepal, and Bhutan to the north; and Bangladesh and Myanmar to the east. In the Indian Ocean, India 
+                    is in the vicinity of Sri Lanka and the Maldives; its Andaman and Nicobar Islands share a maritime
+                    border with Thailand and Indonesia. Modern humans arrived on the Indian subcontinent from Africa no
+                    later than 55,000 years ago.[24] Their long occupation, initially in varying forms of isolation as
+                     hunter-gatherers, has made the region highly diverse, second only to Africa in human genetic diversity.
+                  </textarea>
+        </div>
+    
+    
+    <!-- <ng-template>
+          <div class="modal-footer">
+                <button type="button" class="btn btn-outline-dark btn-rounded" (click)="modal.close('ok')">Ok</button>
+          </div>
+    </ng-template> -->
+        
+    <ng-template #modalSmall let-modal>
+    
+         <div class="modal-header">
+                <mat-form-field appearance="fill">
+                      <mat-label class="modal-title" id="modal-basic-title">Element Name</mat-label>
+                            <label>
+                               <input type="text" [value]=selectedText />
+                            </label>
+                </mat-form-field>
+                            <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
+                                  <span aria-hidden="true">&times;</span>
+                            </button>    
+         </div>
+              
+    
+      
+          <div class="modal-body">
+                <div class="with-side-padding header-small clearfix spacing-half-top">
+                  select category
+                      <label>
+                    
+                          <input type="text" id="myInput" (keyup)="mufunction()" placeholder="Search for names.." title="Type in a name">
+                      </label>
+                
+                      <ul id="myUL">               
+                          <li><a>Caste members</a></li>
+                          <li><a >Extras</a></li>
+                          <li><a>Props</a></li>
+                          <li><a>Set dressing</a></li>
+                          <li><a>Costumes</a></li>
+                          <li><a>makeup</a></li>
+                          <li><a>Vehicle</a></li>
+                          <li><a>Stunts</a></li>
+                          <li><a>makeup</a></li>
+                          <li><a>Vehicle</a></li>
+                      </ul>
+                </div>
+          </div>
+                
+          
+            <div class="modal-footer">
+                  <div class="padding custom-checkbox-">
+                        <form>
+                             <label>
+                                 <input type="checkbox" >
+                                  Tag all mentions in script
+                             </label>
+                        </form>
+                  </div>
+            </div>
+    
+      
+                <div class="modal-footer">
+                    <div class="button">     
+                         <button type="button" class="btn btn-outline-dark btn-rounded"  (click)="modal.close('Sumbit')">Submit</button>
+                    </div>
+                </div>
+    </ng-template>
+    
+    
+    
+    
+    
+    <ng-template #sharewindow>
+    
+        <div class="modal-header">
+            <h4 class="text-center">Share Breakdown page</h4>
+            <!-- <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')"> -->
+              <!-- <span aria-hidden="true">&times;</span> -->
+            <!-- </button> -->
+        </div>
+    
+          <div class="modal-body centering share-modal ng-scope">
+    
+                
+                    <div ng-if="!giveAcess" class="ng-scope">
+    
+                        <div class="title-row tooltip-bigger">
+    
+                            <div class="table-div full-width">
+    
+                                <div class="grow-column">
+                                    <span class="uppercase semibold">Link to share</span>
+                                    <span style="font-size: 11px; padding-left: 3px; color: #6e7a89;"
+                                    tooltip="Anyone with this share URL will get 'view only' this access to specific page only. 
+                                    you can expire this link at anytime" tooltip-placement="bottom">(view only)</span>
+    
+                                </div>
+    
+                            </div>
+    
+                        </div>
+    
+                        <div class="link-wrapper">
+                            <div ng-if="!generalLink" class="ng-scope">
+                                <a ng-disabled="isupdatingLink" class="btn blue-light with-primary-hover
+                                btnLinkGenerating" ng-click="isupdatingLink?null:generatShareLink()">
+    
+                                    <span class="fontello link" ng-class="{true: 'loadingicon animate-spin', 
+                                    false: 'link'}[isUpdatingLink == true] ">
+                                    </span>
+                                    <span ng-bind="isUpdatingLink ? 'Generating… please wait':'Generate Share URL'" 
+                                    class="ng-binding">Generate Share URL</span>
+                                </a>
+    
+                            </div>
+    
+                        </div>
+    
+                    </div>
+                    <div class="spacing-half-top access-wraper ng-scope" ng-if="!giveAccess">
+    
+                        <div class="title-row">
+    
+                            <span class="uppercase semibold">Who has access</span>
+                            <span class="bullet">.</span>
+                            <span ng-bind="$root.team.length" class="ng-binding">1</span>
+                            <span ng-bind="'team member'+($root.team.length == 1 ? '':'s')" class="ng-binding">team member</span>
+    
+                        </div>
+    
+                        <div class="link-wrapper" style="padding-left:24px;padding-right:17px;max-height:296px">
+    
+                            <div class="fancy-scrollbar vertical" style="max-height:280px;padding-right:17px;padding-top:20px;padding-bottom:20px">
+    
+                                <div class="repeater-container shares list" style="width: 100%" ng-style="existing.length>0&amp;&amp;{'padding-bottom':'100px'}">
+    
+                                       <form class="full-width table-div with-mouse-hover border-bottom ng-pristine ng-valid ng-scope" ng-repeat="item in $root.team"
+                                        style="min-height: 60px; border-top: 0px;"  ng-style="{'border-top': existing.length>0 ? '1px solid #ebebeb' : 0}" ng-init="user = item.user" name="" id="">
+                                        </form>
+                                        
+                                </div>    
+                            </div>
+    
+                        </div>
+                    </div>
+                    
+    
+                    <div ng-if="!giveAccess||giveAccess&amp;&amp;!accessCollab" class="clearfix spacing-top-30 ng-scope">
+    
+                        <div ng-if="!giveAccess" class="uppercase title-row semibold table-div full-width ng-scope">
+    
+                            <div class="centered">Invite New Collaborators</div>
+    
+                            <div ng-if="!(share.collaborators.length>0)" class="link-wrapper ng-scope">
+                                <a ng-click="addCollab()">
+                                    <div style="padding-left: 24px" class="spacing-half">+ Invite a Collaborator</div>
+                                </a>
+                            </div>
+                        </div>
+                
+                    </div>
+            
+          </div>
+    
+          <!-- <div class="modal-footer">
+              <div class="grow-column">
+                  <span class="upperclass semibold">who has access</span>
+                  
+              </div>
+          </div> -->
+    
+          <div class="modal-footer">
+              <div class="grow-column">
+            <p>INVITE NEW MEMBERS</p>
+              </div>
+        </div>
+    
+    
+    </ng-template>
+    
+       
