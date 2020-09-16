@@ -1,29 +1,73 @@
-﻿<div class="card">
-    <h4 class="card-header">Login</h4>
-    <div class="card-body">
-        <form [formGroup]="form" (ngSubmit)="onSubmit()">
-            <div class="form-group">
-                <label for="username">Username</label>
-                <input type="text" formControlName="username" class="form-control" [ngClass]="{ 'is-invalid': submitted && f.username.errors }" />
-                <div *ngIf="submitted && f.username.errors" class="invalid-feedback">
+﻿<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+
+<div class="container-fluid" style="margin-top: 70px;">
+
+  <div class="row">
+    <div class="col-md-3"></div>
+    <div class="col-md-6">
+      <div class="row">
+        <div class="col-sm-6" style="background-color:#fff; padding: 0%;border-radius: 10px 0px 0px 10px; ">
+
+          <img src="./assets/images/login.jpg" style="width: 330px; height:380px;border-radius: 10px 0px 0px 10px;">
+        </div>
+        <div class="col-sm-6" style="background-color:#fff; padding: 0px; border-radius: 0px 10px 10px 0px; ">
+          <div class="card" style="border-radius: 0px 10px 10px 0px;">
+            <header class="form-header">
+
+              <!-- <a href="#"><i class="fas fa-arrow-left gray"></i></a> -->
+            </header>
+
+            <div class="card-body">
+              <h2>Login</h2>
+              <p>Welcome! Please, fill username and password to sign in into your account.</p>
+
+              <form [formGroup]="form" (ngSubmit)="onSubmit()">
+                <div class="form-group">
+                  <label for="username">Username</label>
+                  <input type="text" formControlName="username" class="form-control"
+                    [ngClass]="{ 'is-invalid': submitted && f.username.errors }" />
+
+                  <div *ngIf="submitted && f.username.errors" class="invalid-feedback">
                     <div *ngIf="f.username.errors.required">Username is required</div>
                     <div *ngIf="f.username.errors.email">Enter valid Email Address</div>
+                  </div>
                 </div>
-            </div>
-            <div class="form-group">
-                <label for="password">Password</label>
-                <input type="password" formControlName="password" class="form-control" [ngClass]="{ 'is-invalid': submitted && f.password.errors }" />
-                <div *ngIf="submitted && f.password.errors" class="invalid-feedback">
+
+                <div class="form-group">
+                  <label for="password">Password</label>
+                  <input type="password" formControlName="password" class="form-control"
+                    [ngClass]="{ 'is-invalid': submitted && f.password.errors }" />
+
+                  <div *ngIf="submitted && f.password.errors" class="invalid-feedback">
                     <div *ngIf="f.password.errors.required">Password is required</div>
+                  </div><br>
                 </div>
-            </div>
-            <div class="form-group">
-                <button [disabled]="loading" class="btn btn-primary">
+
+                <div class="form-group">
+                  <div>
+                    <a routerLink="../resetpassword">Forgot password?</a>
+                  </div><br>
+                  <button [disabled]="loading" class="btn btn-primary">
                     <span *ngIf="loading" class="spinner-border spinner-border-sm mr-1"></span>
                     Login
-                </button>
-                <a routerLink="../register" class="btn btn-link">Register</a>
+                  </button>
+                  <!-- <button type="submit" class="btn btn-primary">
+                        <span *ngIf="loading" class="spinner-border spinner-border-sm mr-1"></span> -->
+                  <!-- Login
+                    </button> -->
+                  <!-- <a routerLink="../register" class="btn btn-link">Register</a> -->
+                </div>
+              </form>
+
             </div>
-        </form>
+          </div>
+        </div>
+
+      </div>
     </div>
+    <div class="col-md-3"></div>
+  </div>
+
+
 </div>

@@ -3,15 +3,20 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { first } from 'rxjs/operators';
 import { ToastrService } from 'ngx-toastr';
-import { AccountService} from '@app/shared/services/account.service';
+import { AccountService } from '@app/shared/services/account.service';
 
-@Component({ templateUrl: 'register.component.html' })
+@Component({
+    templateUrl: 'register.component.html',
+    styleUrls: ['./register.component.scss']
+})
 
 export class RegisterComponent implements OnInit {
     form: FormGroup;
     loading = false;
     submitted = false;
     returnUrl: string;
+    showBusinessName = true;
+    // formdiv = false;
 
     constructor(
         private formBuilder: FormBuilder,
@@ -21,14 +26,63 @@ export class RegisterComponent implements OnInit {
         private toastr: ToastrService
     ) { }
 
+    showDiv = {
+        isShowDivIf: false,
+        isShowDivIf1: false,
+    }
+
+    isShowDivIf = false;
+    isShowDivIf1 = false;
+
+    showMenu = false;
+    public status = false;
+    public status1 = false;
+    toggle:boolean = true;
+    divtoggle:boolean = true;
+
+    // onClick() {
+    //     this.showMenu = !this.showMenu;
+    // }
+
+    // onClose() {
+    //     this.showMenu = !this.showMenu;
+    // }
+
+    toggleDisplayDiv() {
+        this.isShowDivIf =  !this.isShowDivIf ;
+    }
+
+    toggleDisplayDiv1() {
+        this.isShowDivIf1 = !this.isShowDivIf1;
+    }
+
+    hideBusiness(event): void {
+        this.showBusinessName = false;
+        this.form.get("business_name").disable();
+        this.status1 = !this.status1;
+        this.status = false;
+        // this.formdiv = true ;
+        // this.toggle = !this.toggle;
+    }
+
+    showBusiness(event): void {
+        this.showBusinessName = true;
+        this.form.get("business_name").enable();
+        this.status = !this.status;
+        this.status1 = false;
+        // this.formdiv = true ;
+        // this.toggle = !this.toggle;
+    }
+
     ngOnInit() {
         this.form = this.formBuilder.group({
+            business_name: ['', [ Validators.maxLength(100)]],
             first_name: ['', [Validators.required, Validators.maxLength(50)]],
             last_name: ['', [Validators.required, Validators.maxLength(50)]],
             email: ['', [Validators.required, Validators.email]],
-            mobile: ['', [Validators.required, Validators.minLength(10), Validators.maxLength(10)]],
-            password: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(20)]],
-            confirm_password: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(20)]]
+            mobile: ['', [Validators.required, Validators.minLength(10), Validators.maxLength(10)]]
+            // password: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(20)]],
+            // confirm_password: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(20)]]
         });
 
         // get return url from route parameters or default to '/'
@@ -60,4 +114,5 @@ export class RegisterComponent implements OnInit {
                     this.loading = false;
                 });
     }
+
 }

@@ -1,5 +1,7 @@
-$font-family-heading: 'Nunito', sans-serif;
-$font-family-base: 'Nunito', sans-serif;
+$font-family-heading: 'Nunito', sans-serif !important;
+$font-family-base: 'Nunito', sans-serif !important;
+$headings-font-family :'Nunito', sans-serif !important;
+$sidebar-left-width : "80px" !important;
 $font-size-base: .813rem;
 
 
@@ -17,3 +19,9 @@ $font-size-base: .813rem;
 $facebook: rgb(55, 101, 201);
 $google: rgb(236, 65, 44);
 $twitter: rgb(3, 159, 245);
+
+
+.pagehead{
+  margin: 0px !important;
+    padding: 0px 10px 0px 0px;
+}

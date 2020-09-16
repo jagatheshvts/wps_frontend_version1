@@ -1,7 +1,17 @@
+<div class="breadcrumb">
+  <h2 class="pagehead">Shot List</h2>
+  <ul>
+    <li><a href="">Shotlist & Storyboards</a></li>
+    <!-- <li>Version 2</li> -->
+  </ul>
+</div>
+<div class="separator-breadcrumb border-top"></div>
+
 <div class="row">
-  <div class="col-md-7">
+  <div class="col-md-8">
   </div>
-  <div class="col-md-5">
+
+  <div class="col-md-4">
     <button type="button" class="btn btn-outline-secondary m-1"><i class="i-Add-Window iconcss"></i>New Shot</button>
     <button type="button" class="btn btn-outline-secondary m-1 pop" ngbPopover="New Camera Shot"
       (click)="AddShotcamera()" triggers="mouseenter:mouseleave"><i class="i-Receipt-4 iconcss"></i></button>
@@ -16,20 +26,20 @@
 
 
 
-        <div ngbDropdown [placement]="'bottom-right'" class="user col align-self-end">
-          <!-- <img src="./assets/images/faces/1.jpg" id="userDropdown" ngbDropdownToggle alt=""> -->
-          <button type="button" class="btn btn-outline-secondary m-1" id="userDropdown" ngbDropdownToggle>
-            <span class="material-icons">menu</span>
-          </button>
-          <div ngbDropdownMenu aria-labelledby="userDropdown">
-              <div class="dropdown-header">
-                  <i class="i-Lock-User mr-1"></i> hello all
-              </div>
-              <button class="dropdown-item">Account settings</button>
-              <button class="dropdown-item">Billing history</button>
-              <button class="dropdown-item">Sign out</button>
+    <!-- <div ngbDropdown [placement]="'bottom-right'" class="user col align-self-end">
+        <button type="button" class="btn btn-outline-secondary m-1" id="userDropdown" ngbDropdownToggle>
+          <span class="material-icons">menu</span>
+        </button>
+        <div ngbDropdownMenu aria-labelledby="userDropdown">
+          <div class="dropdown-header">
+            <i class="i-Lock-User mr-1"></i> hello all
           </div>
+          <button class="dropdown-item">Account settings</button>
+          <button class="dropdown-item">Billing history</button>
+          <button class="dropdown-item">Sign out</button>
         </div>
+      </div> -->
+
   </div>
 </div>
 
@@ -38,18 +48,19 @@
 <br>
 
 <div class="row">
-  <div id="id0" cdkDropList class="example-list hi" (cdkDropListDropped)="drop($event)" #div>
-    <div [ngClass]="{ 'shotlist0': movie.Shot == 'Note', 'shotlist1': movie.Shot == 'Camera'}" class="example-box hello"
-      *ngFor="let movie of users;  let i = index" cdkDrag>
+  <div class="card o-hidden" style="width:100%">
+    <div id="id0" cdkDropList class="example-list hi" (cdkDropListDropped)="drop($event)" #div>
+      <div [ngClass]="{ 'shotlist0': movie.Shot == 'Note', 'shotlist1': movie.Shot == 'Camera'}"
+        class="example-box hello" *ngFor="let movie of users;  let i = index" cdkDrag>
 
-      <div class="row" style="width: 100%;">
-        <div *ngIf="movie.Shot ==='Shot'" class="col-md-2">{{movie.Scene}}</div>
-        <div *ngIf="movie.Shot ==='Shot'" class="col-md-2">{{i+1}}</div>
-        <div *ngIf="movie.Shot ==='Shot'" class="col-md-4">{{movie.Description}}</div>
-        <div *ngIf="movie.Shot !=='Shot'" class="col-md-12">{{movie.Description}}</div>
-        <div *ngIf="movie.Shot ==='Shot'" class="col-md-2">{{movie.ShotSize}}</div>
-        <div *ngIf="movie.Shot ==='Shot'" class="col-md-2">{{movie.ShotType}}</div>
-
+        <div class="row" style="width: 100%;">
+          <div *ngIf="movie.Shot ==='Shot'" class="col-md-2">{{movie.Scene}}</div>
+          <div *ngIf="movie.Shot ==='Shot'" class="col-md-2">{{i+1}}</div>
+          <div *ngIf="movie.Shot ==='Shot'" class="col-md-4">{{movie.Description}}</div>
+          <div *ngIf="movie.Shot !=='Shot'" class="col-md-12">{{movie.Description}}</div>
+          <div *ngIf="movie.Shot ==='Shot'" class="col-md-2">{{movie.ShotSize}}</div>
+          <div *ngIf="movie.Shot ==='Shot'" class="col-md-2">{{movie.ShotType}}</div>
+        </div>
       </div>
     </div>
     <!-- <div class="example-box" cdkDrag #div></div> -->
@@ -128,8 +139,7 @@
   <div class="modal-body">
     <div class="row">
       <div class="col-md-6">
-        <div class="custom-drp-ul custom-color"
-          style="display: block;width: 320px;">
+        <div class="custom-drp-ul custom-color" style="display: block;width: 320px;">
           <div class="custom-wrapper ">
             <div class="custom-checkbox inrow ng-scope" ng-class="{'dark':item[labelField]!='#fff'}"
               *ngFor="let color of colorpallet" ng-click="select(item, $index,$event)">
@@ -155,5 +165,3 @@
     <button type="button" class="btn btn-outline-dark btn-rounded" (click)="modal.close('ok')">Ok</button>
   </div> -->
 </ng-template>
-
-

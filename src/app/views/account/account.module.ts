@@ -1,3 +1,5 @@
+import { ResetpasswordComponent } from './resetpassword/resetpassword.component';
+import { PasswordComponent } from './password/password.component';
 import { NgModule } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
@@ -16,7 +18,9 @@ import { RegisterComponent } from './register/register.component';
     declarations: [
         LayoutComponent,
         LoginComponent,
-        RegisterComponent
+        RegisterComponent,
+        PasswordComponent,
+        ResetpasswordComponent
     ]
 })
 export class AccountModule { }

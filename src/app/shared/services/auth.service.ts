@@ -30,7 +30,7 @@ export class AuthService {
                 console.log(responseData);
                 if(responseData.success == true) {
                     var sessionUser: User = {
-                        id: responseData.user._id, 
+                        id: responseData.user._id,
                         first_name: responseData.user.first_name,
                         last_name: responseData.user.last_name,
                         email: email,
@@ -44,7 +44,7 @@ export class AuthService {
                     alert(responseData);
                 }
                 // store user details and jwt token in local storage to keep user logged in between page refreshes
-                
+
             }));
     }
 
@@ -54,5 +54,33 @@ export class AuthService {
         this.userSubject.next(null);
         //this.router.navigate(['/account/login']);
 	    this.router.navigateByUrl("/account/login");
+    }
+
+    newpassword(email, password){
+      return this.http.post<any>(`${environment.apiUrl}/auth/login`, { email: email, password: password })
+      .pipe(map(responseData => {
+          console.log(responseData);
+          if(responseData.success == true) {
+
+          } else {
+              alert(responseData);
+          }
+          // store user details and jwt token in local storage to keep user logged in between page refreshes
+
+      }));
+    }
+
+    resetpassword(password){
+      return this.http.post<any>(`${environment.apiUrl}/auth/login`, {password: password })
+      .pipe(map(responseData => {
+          console.log(responseData);
+          if(responseData.success == true) {
+
+          } else {
+              alert(responseData);
+          }
+          // store user details and jwt token in local storage to keep user logged in between page refreshes
+
+      }));
     }
 }

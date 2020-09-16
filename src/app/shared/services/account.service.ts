@@ -29,10 +29,11 @@ export class AccountService {
     register(user: User) {
         return this.http.post<any>(`${environment.apiUrl}/auth/register`, user)
         .pipe(map(responseData => {
+          debugger
             console.log(responseData);
             if(responseData.success == true) {
                 var sessionUser: User = {
-                    id: responseData.user._id, 
+                    id: responseData.user._id,
                     first_name: user.first_name,
                     last_name: user.last_name,
                     email: user.email,
@@ -43,9 +44,10 @@ export class AccountService {
                 this.authService.userSubject.next(sessionUser);
                 return sessionUser;
             } else {
+              console.log(responseData)
                 alert(responseData);
             }
-            // store user details and jwt token in local storage to keep user logged in between page refreshes            
+            // store user details and jwt token in local storage to keep user logged in between page refreshes
         }));
     }
 

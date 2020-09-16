@@ -1,65 +1,120 @@
-﻿<div class="card">
-    <h4 class="card-header">Register</h4>
-    <div class="card-body">
-        <form [formGroup]="form" (ngSubmit)="onSubmit()">
-            <div class="form-group">
-                <label for="first_name">First Name</label>
-                <input type="text" formControlName="first_name" class="form-control" [ngClass]="{ 'is-invalid': submitted && f.first_name.errors }" />
-                <div *ngIf="submitted && f.first_name.errors" class="invalid-feedback">
-                    <div *ngIf="f.first_name.errors.required">First Name is required</div>
-                    <div *ngIf="f.first_name.errors.maxlength">First Name can be max 50 characters</div>
+﻿<div class="container">
+    <div class="backdrop" style="background-color: #f6f6f4;">
+        <!-- <div class="backdrop_img">
+            <img src="../../../assets/images/cinema.png" style="width: 95%;">
+        </div> -->
+    </div>
+    <div class="col-md-12 card clscard">
+        <div class="row">
+            <div style="display: none;">
+                <img src="../../../assets/images/email_verify.png" style="width: 100%;padding: 42px;">
+            </div>
+            <div class="col-md-6" style="background-size: cover;background-image: url(./assets/images/photo-long-1.jpg);
+                border-top-left-radius: 10px;border-bottom-left-radius: 10px;display: block;">
+                <!-- <img src="../../../assets/images/cinema.png" style="width: 100%;"> -->
+            </div>
+
+            <div class="col-md-6" style="border-top-right-radius: 10px;padding: 35px;
+            border-bottom-right-radius: 10px;display: block;">
+
+                <!-- <div class="btnind" [ngClass]="{'btnind': toggle, 'btndiv_1': !toggle}"> -->
+                    <div class="btnind">
+                        <button class=" btn btn1 BusAcc" [ngClass]="status? 'BusAcc_1' : 'BusAcc'"
+                            (click)="showBusiness($event)" mat-raised-button>
+                            Buisness Account</button>
+
+                        <button class="btn btn1 IndAcc" [ngClass]="status1? 'IndAcc_1' : 'IndAcc'"
+                            (click)="hideBusiness($event)" mat-raised-button>
+                            Individual Account</button>
+                    </div>
+                <!-- </div> -->
+
+                <div style="margin-top: 30px;
+                            font-weight: 500;
+                            padding-left: 30px;
+                            padding-right: 30px">
+                    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+                        <div class="form-group" *ngIf="showBusinessName">
+                            <label for="business_name">Business Name</label>
+                            <input type="text" formControlName="business_name" class="form-control"
+                                [ngClass]="{ 'is-invalid': submitted && f.business_name.errors }" />
+                            <div *ngIf="submitted && f.business_name.errors" class="invalid-feedback">
+                                <div *ngIf="f.business_name.errors.required">Business Name is required</div>
+                                <div *ngIf="f.business_name.errors.maxlength">Business Name can be max 100 characters
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="first_name">First Name</label>
+                            <input type="text" formControlName="first_name" class="form-control"
+                                [ngClass]="{ 'is-invalid': submitted && f.first_name.errors }" />
+                            <div *ngIf="submitted && f.first_name.errors" class="invalid-feedback">
+                                <div *ngIf="f.first_name.errors.required">First Name is required</div>
+                                <div *ngIf="f.first_name.errors.maxlength">First Name can be max 50 characters</div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="last_name">Last Name</label>
+                            <input type="text" formControlName="last_name" class="form-control"
+                                [ngClass]="{ 'is-invalid': submitted && f.last_name.errors }" />
+                            <div *ngIf="submitted && f.last_name.errors" class="invalid-feedback">
+                                <div *ngIf="f.last_name.errors.required">Last Name is required</div>
+                                <div *ngIf="f.last_name.errors.maxlength">Last Name can be max 50 characters</div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="text" formControlName="email" class="form-control"
+                                [ngClass]="{ 'is-invalid': submitted && f.email.errors }" />
+                            <div *ngIf="submitted && f.email.errors" class="invalid-feedback">
+                                <div *ngIf="f.email.errors.required">Email is required</div>
+                                <div *ngIf="f.email.errors.email">Enter valid Email Address</div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="mobile">Mobile</label>
+                            <input type="text" formControlName="mobile" class="form-control"
+                                [ngClass]="{ 'is-invalid': submitted && f.mobile.errors }" />
+                            <div *ngIf="submitted && f.mobile.errors" class="invalid-feedback">
+                                <div *ngIf="f.mobile.errors.required">Mobile is required</div>
+                                <div *ngIf="f.mobile.errors.minlength">Mobile must be at least 10 characters</div>
+                                <div *ngIf="f.mobile.errors.maxlength">Mobile can be max 10 characters</div>
+                            </div>
+                        </div>
+                        <!-- <div class="form-group">
+                            <label for="password">Password</label>
+                            <input type="password" formControlName="password" class="form-control"
+                                [ngClass]="{ 'is-invalid': submitted && f.password.errors }" />
+                            <div *ngIf="submitted && f.password.errors" class="invalid-feedback">
+                                <div *ngIf="f.password.errors.required">Password is required</div>
+                                <div *ngIf="f.password.errors.minlength">Password must be at least 6 characters</div>
+                                <div *ngIf="f.password.errors.maxlength">Password can be max 20 characters</div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="confirm_password">Confirm Password</label>
+                            <input type="password" formControlName="confirm_password" class="form-control"
+                                [ngClass]="{ 'is-invalid': submitted && f.confirm_password.errors }" />
+                            <div *ngIf="submitted && f.confirm_password.errors" class="invalid-feedback">
+                                <div *ngIf="f.confirm_password.errors.required">Confirm Password is required</div>
+                                <div *ngIf="f.confirm_password.errors.minlength">Confirm Password must be at least 6
+                                    characters</div>
+                                <div *ngIf="f.confirm_password.errors.maxlength">Confirm Password can be max 20
+                                    characters</div>
+                            </div>
+                        </div> -->
+                        <div class="form-group" style="text-align: center;margin-top: 35px;">
+                            <button [disabled]="loading" class="btn"
+                            style="border-radius: 3px !important; background-color: #2f47c2; color: #fff; font-weight: 400;">
+                                <span *ngIf="loading" class="spinner-border spinner-border-sm mr-1"></span>
+                                Register
+                            </button>
+                            <a routerLink="../login" class="btn btn-link">Cancel</a>
+                        </div>
+                    </form>
                 </div>
             </div>
-            <div class="form-group">
-                <label for="last_name">Last Name</label>
-                <input type="text" formControlName="last_name" class="form-control" [ngClass]="{ 'is-invalid': submitted && f.last_name.errors }" />
-                <div *ngIf="submitted && f.last_name.errors" class="invalid-feedback">
-                    <div *ngIf="f.last_name.errors.required">Last Name is required</div>
-                    <div *ngIf="f.last_name.errors.maxlength">Last Name can be max 50 characters</div>
-                </div>
-            </div>
-            <div class="form-group">
-                <label for="email">Email</label>
-                <input type="text" formControlName="email" class="form-control" [ngClass]="{ 'is-invalid': submitted && f.email.errors }" />
-                <div *ngIf="submitted && f.email.errors" class="invalid-feedback">
-                    <div *ngIf="f.email.errors.required">Email is required</div>
-                    <div *ngIf="f.email.errors.email">Enter valid Email Address</div>
-                </div>
-            </div>
-            <div class="form-group">
-                <label for="mobile">Mobile</label>
-                <input type="text" formControlName="mobile" class="form-control" [ngClass]="{ 'is-invalid': submitted && f.mobile.errors }" />
-                <div *ngIf="submitted && f.mobile.errors" class="invalid-feedback">
-                    <div *ngIf="f.mobile.errors.required">Mobile is required</div>
-                    <div *ngIf="f.mobile.errors.minlength">Mobile must be at least 10 characters</div>
-                    <div *ngIf="f.mobile.errors.maxlength">Mobile can be max 10 characters</div>
-                </div>
-            </div>
-            <div class="form-group">
-                <label for="password">Password</label>
-                <input type="password" formControlName="password" class="form-control" [ngClass]="{ 'is-invalid': submitted && f.password.errors }" />
-                <div *ngIf="submitted && f.password.errors" class="invalid-feedback">
-                    <div *ngIf="f.password.errors.required">Password is required</div>
-                    <div *ngIf="f.password.errors.minlength">Password must be at least 6 characters</div>
-                    <div *ngIf="f.password.errors.maxlength">Password can be max 20 characters</div>
-                </div>
-            </div>
-            <div class="form-group">
-                <label for="confirm_password">Confirm Password</label>
-                <input type="password" formControlName="confirm_password" class="form-control" [ngClass]="{ 'is-invalid': submitted && f.confirm_password.errors }" />
-                <div *ngIf="submitted && f.confirm_password.errors" class="invalid-feedback">
-                    <div *ngIf="f.confirm_password.errors.required">Confirm Password is required</div>
-                    <div *ngIf="f.confirm_password.errors.minlength">Confirm Password must be at least 6 characters</div>
-                    <div *ngIf="f.confirm_password.errors.maxlength">Confirm Password can be max 20 characters</div>
-                </div>
-            </div>
-            <div class="form-group">
-                <button [disabled]="loading" class="btn btn-primary">
-                    <span *ngIf="loading" class="spinner-border spinner-border-sm mr-1"></span>
-                    Register
-                </button>
-                <a routerLink="../login" class="btn btn-link">Cancel</a>
-            </div>
-        </form>
+
+        </div>
     </div>
 </div>

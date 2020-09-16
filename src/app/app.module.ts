@@ -4,6 +4,7 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { ReactiveFormsModule } from '@angular/forms';
 import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
 
+import {MatButtonModule} from '@angular/material/button';
 // used to create fake backend
 //import { fakeBackendProvider } from './shared/helpers';
 
@@ -23,7 +24,8 @@ import {DragDropModule} from '@angular/cdk/drag-drop';
     HttpClientModule,
     BrowserAnimationsModule,
     AppRoutingModule,
-    DragDropModule
+    DragDropModule,
+    MatButtonModule
   ],
   providers: [
     { provide: HTTP_INTERCEPTORS, useClass: JwtInterceptor, multi: true },
