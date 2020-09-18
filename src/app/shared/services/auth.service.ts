@@ -33,18 +33,16 @@ export class AuthService {
                         id: responseData.user._id,
                         first_name: responseData.user.first_name,
                         last_name: responseData.user.last_name,
-                        email: email,
-                        token: responseData.token
+                        email: responseData.user.email,
+                        token: responseData.token,
+                        account_type: responseData.user.account_type
                     };
                     localStorage.setItem('user', JSON.stringify(sessionUser));
-                    console.log(sessionUser);
+                    //console.log(sessionUser);
                     this.userSubject.next(sessionUser);
-                    return sessionUser;
-                } else {
-                    alert(responseData);
-                }
+                    return responseData;
+                }                
                 // store user details and jwt token in local storage to keep user logged in between page refreshes
-
             }));
     }
 

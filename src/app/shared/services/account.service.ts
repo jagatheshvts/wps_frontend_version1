@@ -31,23 +31,7 @@ export class AccountService {
         .pipe(map(responseData => {
           debugger
             console.log(responseData);
-            if(responseData.success == true) {
-                var sessionUser: User = {
-                    id: responseData.user._id,
-                    first_name: user.first_name,
-                    last_name: user.last_name,
-                    email: user.email,
-                    token: responseData.token
-                };
-                localStorage.setItem('user', JSON.stringify(sessionUser));
-                console.log(sessionUser);
-                this.authService.userSubject.next(sessionUser);
-                return sessionUser;
-            } else {
-              console.log(responseData)
-                alert(responseData);
-            }
-            // store user details and jwt token in local storage to keep user logged in between page refreshes
+            return responseData;
         }));
     }
 

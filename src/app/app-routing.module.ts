@@ -38,8 +38,8 @@ const routes: Routes = [
             { path: 'others', loadChildren: otherModule }
         ]
     },
-    //{ path: '', component: AdminLayoutSidebarCompactComponent, canActivate: [AuthGuard], children: sessionRoutes  },
-    { path: '', component: AdminLayoutSidebarLargeComponent, children: sessionRoutes  },
+    { path: '', component: AdminLayoutSidebarLargeComponent, canActivate: [AuthGuard], children: sessionRoutes  },
+    //{ path: '', component: AdminLayoutSidebarLargeComponent, children: sessionRoutes  },
     { path: '**', redirectTo: 'others/404' },
     // otherwise redirect to home
     { path: '**', redirectTo: '' }
