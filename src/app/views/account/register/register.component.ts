@@ -16,6 +16,7 @@ export class RegisterComponent implements OnInit {
     submitted = false;
     returnUrl: string;
     showBusinessName = true;
+    account_type = "B";
     // formdiv = false;
 
     constructor(
@@ -35,7 +36,7 @@ export class RegisterComponent implements OnInit {
     isShowDivIf1 = false;
 
     showMenu = false;
-    public status = false;
+    public status = true;
     public status1 = false;
     toggle:boolean = true;
     divtoggle:boolean = true;
@@ -61,6 +62,7 @@ export class RegisterComponent implements OnInit {
         this.form.get("business_name").disable();
         this.status1 = !this.status1;
         this.status = false;
+        this.account_type = "I";//Individual account
         // this.formdiv = true ;
         // this.toggle = !this.toggle;
     }
@@ -70,6 +72,7 @@ export class RegisterComponent implements OnInit {
         this.form.get("business_name").enable();
         this.status = !this.status;
         this.status1 = false;
+        this.account_type = "B";//Business
         // this.formdiv = true ;
         // this.toggle = !this.toggle;
     }
@@ -80,7 +83,8 @@ export class RegisterComponent implements OnInit {
             first_name: ['', [Validators.required, Validators.maxLength(50)]],
             last_name: ['', [Validators.required, Validators.maxLength(50)]],
             email: ['', [Validators.required, Validators.email]],
-            mobile: ['', [Validators.required, Validators.minLength(10), Validators.maxLength(10)]]
+            mobile: ['', [Validators.required, Validators.minLength(10), Validators.maxLength(10)]],
+            account_type: ['']
             // password: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(20)]],
             // confirm_password: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(20)]]
         });
@@ -101,6 +105,7 @@ export class RegisterComponent implements OnInit {
         }
 
         this.loading = true;
+        //console.log(this.form.value);
         this.accountService.register(this.form.value)
             .subscribe(
                 data => {
