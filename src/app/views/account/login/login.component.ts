@@ -24,9 +24,9 @@ export class LoginComponent implements OnInit {
 
     ngOnInit() {
         this.form = this.formBuilder.group({
-            username: ['', [Validators.required, Validators.email]],
+            username: [''],
             //username: ['', [Validators.required]],
-            password: ['', Validators.required]
+            password: ['']
         });
 
         // get return url from route parameters or default to '/'
@@ -57,17 +57,6 @@ export class LoginComponent implements OnInit {
                     this.loading = false;
                 },
                 error => {
-                    /*const data = error.json();
-                    console.log(error);
-                    const fields = Object.keys(data || {});*/              
-                    /*if (error instanceof HttpErrorResponse) {
-                        const errorMessages = new Array<{ propName: string; errors: string }>();
-                        console.log(error);
-                        if (error.status === 422) {
-                            // TODO: extract errors here and match onto the form
-                        }
-                    }*/
-                    this.toastr.error('Something went wrong. Try again later', 'Error!', { timeOut: 3000, closeButton: true, progressBar: true });
                     this.loading = false;
                 });
     }

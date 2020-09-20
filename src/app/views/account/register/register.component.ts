@@ -109,7 +109,7 @@ export class RegisterComponent implements OnInit {
         this.accountService.register(this.form.value)
             .subscribe(
                 data => {
-                    console.log(data);
+                    //console.log(data);
                     if(data.success == true) {
                         this.toastr.success(data.msg, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
                         this.router.navigateByUrl(this.returnUrl);
@@ -117,7 +117,7 @@ export class RegisterComponent implements OnInit {
                     this.loading = false;
                 },
                 error => {
-                    this.toastr.error('Something went wrong. Try again later', 'Error!', { timeOut: 3000, closeButton: true, progressBar: true });
+                    //this.toastr.error('Something went wrong. Try again later', 'Error!', { timeOut: 3000, closeButton: true, progressBar: true });
                     //this.toastr.error('Username/Mobile is already exists', 'Registration error!', { timeOut: 3000, closeButton: true, progressBar: true });
                     this.loading = false;
                 });

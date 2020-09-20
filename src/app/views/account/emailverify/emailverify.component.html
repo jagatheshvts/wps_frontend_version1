@@ -1,0 +1,33 @@
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+
+<!-- <div class="container-fluid"> -->
+<div class="container-fluid" *ngIf="linkDiv"  style="margin-top: 70px;">
+
+  <div class="row">
+    <div class="col-md-3"></div>
+    <div class="col-md-6">
+      <div class="row">
+        <div class="col-sm-6"
+          style="background-color:#fff; padding: 0%;border-radius: 10px 0px 0px 10px;width: 330px;height: 380px;">
+
+          <img src="./assets/images/forgotpassword.jpg" style="border-radius: 10px 0px 0px 10px;">
+
+        </div>
+
+        <div class="col-sm-6 " style="background-color:#fff;padding: 0px;border-radius: 0px 10px 10px 0px;">
+          <div class="card" style="min-height: 330px;border-radius: 0px 10px 10px 0px;">
+            <p *ngIf="linkVerificationDiv" style="text-align: center; font-weight: bold; padding-top: 100px;">Verifying Link. Please wait...</p>
+            <p *ngIf="linkErrorDiv" style="text-align: center; font-weight: bold; padding-top: 100px; color: red">Invalid link or link is expired</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <div class="col-md-3"></div>
+  </div>
+
+</div>
+
+
+<app-password *ngIf="passwordDiv" [id]="paramId" [setpassword]="paramSetpassword"></app-password>

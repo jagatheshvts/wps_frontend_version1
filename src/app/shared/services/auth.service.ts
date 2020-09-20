@@ -54,31 +54,46 @@ export class AuthService {
 	    this.router.navigateByUrl("/account/login");
     }
 
-    newpassword(email, password){
-      return this.http.post<any>(`${environment.apiUrl}/auth/login`, { email: email, password: password })
-      .pipe(map(responseData => {
-          console.log(responseData);
-          if(responseData.success == true) {
-
-          } else {
-              alert(responseData);
-          }
-          // store user details and jwt token in local storage to keep user logged in between page refreshes
-
-      }));
+    emailVerifyLink(id, setpasswordParam, password, confirm_password) {
+        return this.http.post<any>(`${environment.apiUrl}/auth/setpassword?id=` + id + `&setpassword=` + setpasswordParam, { id: id, password: password, confirm_password: confirm_password })
+        .pipe(map(responseData => {
+            console.log(responseData);
+            if(responseData.success == true) {
+                //token missing in response data
+                /*var sessionUser: User = {
+                    id: responseData.user._id,
+                    first_name: responseData.user.first_name,
+                    last_name: responseData.user.last_name,
+                    email: responseData.user.email,
+                    token: responseData.token,
+                    account_type: responseData.user.account_type
+                };
+                localStorage.setItem('user', JSON.stringify(sessionUser));
+                //console.log(sessionUser);
+                this.userSubject.next(sessionUser);*/
+                return responseData;
+            }  
+        }));
     }
 
-    resetpassword(password){
-      return this.http.post<any>(`${environment.apiUrl}/auth/login`, {password: password })
+    passwordreset(id, resetParam, password, confirm_password){
+        return this.http.post<any>(`${environment.apiUrl}/auth/setpassword?id=` + id + `&reset=` + resetParam, { id: id, password: password, confirm_password: confirm_password })
+        .pipe(map(responseData => {
+            console.log(responseData);
+            if(responseData.success == true) {
+                return responseData;
+            }  
+        }));
+    }
+
+    resetpassword(email){
+      return this.http.post<any>(`${environment.apiUrl}/auth/reset-password`, {email: email })
       .pipe(map(responseData => {
           console.log(responseData);
-          if(responseData.success == true) {
-
-          } else {
-              alert(responseData);
-          }
-          // store user details and jwt token in local storage to keep user logged in between page refreshes
-
+          return responseData;
+          /*if(responseData.success == true) {
+            return responseData;
+          }*/
       }));
     }
 }

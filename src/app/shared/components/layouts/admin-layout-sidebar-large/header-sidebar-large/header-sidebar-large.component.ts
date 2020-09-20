@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { NavigationService } from '../../../../services/navigation.service';
 import { SearchService } from '../../../../services/search.service';
 import { AuthService } from '../../../../services/auth.service';
+import { User } from '@app/shared/models/user';
 
 @Component({
   selector: 'app-header-sidebar-large',
@@ -11,12 +12,14 @@ import { AuthService } from '../../../../services/auth.service';
 export class HeaderSidebarLargeComponent implements OnInit {
 
     notifications: any[];
+    userData: User;
 
     constructor(
       private navService: NavigationService,
       public searchService: SearchService,
-      private auth: AuthService
+      private authService: AuthService
     ) {
+      this.userData = authService.userValue;
       this.notifications = [
         {
           icon: 'i-Speach-Bubble-6',
@@ -90,7 +93,7 @@ export class HeaderSidebarLargeComponent implements OnInit {
     }
 
     signout() {
-      this.auth.logout();
+      this.authService.logout();
     }
 
 }

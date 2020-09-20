@@ -8,6 +8,8 @@ import { AccountRoutingModule } from './account-routing.module';
 import { LayoutComponent } from './layout.component';
 import { LoginComponent } from './login/login.component';
 import { RegisterComponent } from './register/register.component';
+import { EmailverifyComponent } from './emailverify/emailverify.component';
+import { ForgotpasswordComponent } from './forgotpassword/forgotpassword.component';
 
 @NgModule({
     imports: [
@@ -20,7 +22,9 @@ import { RegisterComponent } from './register/register.component';
         LoginComponent,
         RegisterComponent,
         PasswordComponent,
-        ResetpasswordComponent
+        ResetpasswordComponent,
+        EmailverifyComponent,
+        ForgotpasswordComponent
     ]
 })
 export class AccountModule { }
