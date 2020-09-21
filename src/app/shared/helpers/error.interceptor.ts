@@ -20,17 +20,27 @@ export class ErrorInterceptor implements HttpInterceptor {
             var errorsArray = [];
             //var errorsArray = ["Email is not allowed to be empty", "Password is not allowed to be empty"];
             if(responseServerJson != undefined && responseServerJson) {
-                if(responseServerJson.errors) {
-                    //errorsArray = responseServerJson.errors;
+                const isArray = responseServerJson.errors instanceof Array;
+                if(isArray) {
+                    errorsArray = responseServerJson.errors;
                     for (let errorMsg of errorsArray) {
-                        this.toastr.error(errorMsg, 'Error!', { timeOut: 10000, closeButton: true, progressBar: true });
+                        if(errorMsg) {
+                            this.toastr.error(errorMsg, 'Error!', { timeOut: 5000, closeButton: true, progressBar: true });
+                        }
+                    }           
+                } else if(!isArray) {
+                    errorsArray = responseServerJson.errors.errors;
+                    for (let errorMsg of errorsArray) {
+                        if(errorMsg) {
+                            this.toastr.error(errorMsg, 'Error!', { timeOut: 5000, closeButton: true, progressBar: true });
+                        }
                     }           
                 }
                 if(responseServerJson.password) {
-                    this.toastr.error(responseServerJson.password, 'Error!', { timeOut: 10000, closeButton: true, progressBar: true });
+                    this.toastr.error(responseServerJson.password, 'Error!', { timeOut: 5000, closeButton: true, progressBar: true });
                 }
                 if(responseServerJson.email) {
-                    this.toastr.error(responseServerJson.email, 'Error!', { timeOut: 10000, closeButton: true, progressBar: true });
+                    this.toastr.error(responseServerJson.email, 'Error!', { timeOut: 5000, closeButton: true, progressBar: true });
                 }
             }
             const error = err.error.msg || err.statusText;

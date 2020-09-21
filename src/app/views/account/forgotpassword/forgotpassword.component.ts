@@ -57,12 +57,12 @@ export class ForgotpasswordComponent implements OnInit {
         this.authService.resetpassword(this.f.email.value)
             .subscribe(
               data => {
-                if(data.success == true) {
+                //if(data.success == true) {
                   this.emailSuccessDiv=true;
                   this.textDiv=false;
                   this.toastr.success(data.msg, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
-                  this.router.navigateByUrl(this.returnUrl);                    
-                }
+                  //this.router.navigateByUrl(this.returnUrl);                    
+                //}
                 this.loading = false;
             },
             error => {
