@@ -24,9 +24,9 @@ export class LoginComponent implements OnInit {
 
     ngOnInit() {
         this.form = this.formBuilder.group({
-            username: [''],
+            username: ['', [Validators.required, Validators.email]],
             //username: ['', [Validators.required]],
-            password: ['']
+            password: ['', [Validators.required]]
         });
 
         // get return url from route parameters or default to '/'
