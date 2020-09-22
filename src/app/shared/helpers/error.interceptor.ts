@@ -4,6 +4,7 @@ import { Observable, throwError } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 import { ToastrService } from 'ngx-toastr';
 import { AuthService } from '../services/auth.service';
+import Swal from 'sweetalert2';
 
 @Injectable()
 export class ErrorInterceptor implements HttpInterceptor {
@@ -18,7 +19,7 @@ export class ErrorInterceptor implements HttpInterceptor {
             }
             const responseServerJson = err.error;
             var errorsArray = [];
-            //var errorsArray = ["Email is not allowed to be empty", "Password is not allowed to be empty"];
+            let errorString = "";
             if(responseServerJson != undefined && responseServerJson) {
                 const isArray = responseServerJson.errors instanceof Array;
                 if(isArray) {
@@ -26,21 +27,20 @@ export class ErrorInterceptor implements HttpInterceptor {
                     for (let errorMsg of errorsArray) {
                         if(errorMsg) {
                             this.toastr.error(errorMsg, 'Error!', { timeOut: 5000, closeButton: true, progressBar: true });
+                            errorString = errorString ? errorString + "<br />" + errorMsg : errorMsg;                            
                         }
-                    }           
+                    } 
                 } else if(!isArray) {
                     errorsArray = responseServerJson.errors.errors;
                     for (let errorMsg of errorsArray) {
                         if(errorMsg) {
                             this.toastr.error(errorMsg, 'Error!', { timeOut: 5000, closeButton: true, progressBar: true });
+                            errorString = errorString ? errorString + "<br />" + errorMsg : errorMsg;  
                         }
-                    }           
+                    }                               
                 }
-                if(responseServerJson.password) {
-                    this.toastr.error(responseServerJson.password, 'Error!', { timeOut: 5000, closeButton: true, progressBar: true });
-                }
-                if(responseServerJson.email) {
-                    this.toastr.error(responseServerJson.email, 'Error!', { timeOut: 5000, closeButton: true, progressBar: true });
+                if(errorString) {
+                    Swal.fire('Error!', errorString, 'error');//(Heading, message, Type of message)
                 }
             }
             const error = err.error.msg || err.statusText;

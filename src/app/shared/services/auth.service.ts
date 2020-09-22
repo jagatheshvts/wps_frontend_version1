@@ -27,7 +27,7 @@ export class AuthService {
     login(email, password) {
         return this.http.post<any>(`${environment.apiUrl}/auth/login`, { email: email, password: password })
             .pipe(map(responseData => {
-                console.log(responseData);
+                //console.log(responseData);
                 if(responseData.success == true) {
                     var sessionUser: User = {
                         id: responseData.user._id,
