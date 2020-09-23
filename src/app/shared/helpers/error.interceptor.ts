@@ -13,6 +13,20 @@ export class ErrorInterceptor implements HttpInterceptor {
     intercept(request: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
         return next.handle(request).pipe(catchError(err => {
             console.log(err);
+
+            /*let errorMessage = 'Unknown error!';
+            if (err.error instanceof ErrorEvent) {
+                // Client-side errors
+                errorMessage = `Error: ${err.error.message}`;
+            } else {
+                // Server-side errors
+                errorMessage = `Error Code: ${err.status}\nMessage: ${err.message}`;
+            }
+            if(errorMessage) {
+                //window.alert(errorMessage);
+                Swal.fire('Error!', errorMessage, 'error');//(Heading, message, Type of message)
+            }*/
+            
             if (err.status === 401) {
                 // auto logout if 401 response returned from api
                 this.authService.logout();
