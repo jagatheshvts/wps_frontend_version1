@@ -35,6 +35,8 @@
     return false;
   });
 
+  $('.back-to-top').click(function() {});
+
   // Initiate superfish on nav menu
   $('.nav-menu').superfish({
     animation: {
@@ -43,8 +45,11 @@
     speed: 400
   });
 
+
   // Mobile Navigation
   if ($('#nav-menu-container').length) {
+
+    alert('sdfsdf');
     var $mobile_nav = $('#nav-menu-container').clone().prop({
       id: 'mobile-nav'
     });
