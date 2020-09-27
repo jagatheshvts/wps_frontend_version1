@@ -30,7 +30,7 @@ export class LoginComponent implements OnInit {
         });
 
         // get return url from route parameters or default to '/'
-        this.returnUrl = this.route.snapshot.queryParams['returnUrl'] || 'screenplay';
+        this.returnUrl = this.route.snapshot.queryParams['returnUrl'] || 'projects';
     }
 
     // convenience getter for easy access to form fields

@@ -1,6 +1,7 @@
 import { NgModule, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
+import { ReactiveFormsModule } from '@angular/forms';
 import { ProjectsRoutingModule } from './projects-routing.module';
 import { ProjectsComponent } from './projects.component';
 import { ElementsComponent } from './elements/elements.component';
@@ -8,10 +9,13 @@ import {MatMenuModule} from '@angular/material/menu';
 import {MatButtonModule} from '@angular/material/button';
 import {MatToolbarModule} from '@angular/material/toolbar';
 import {MatRadioModule} from '@angular/material/radio';
+import { ProjectModalComponent } from './project-modal/project-modal.component';
 
 @NgModule({
-  declarations: [ProjectsComponent, ElementsComponent],
+  declarations: [ProjectsComponent, ElementsComponent, ProjectModalComponent],
+  entryComponents: [ProjectModalComponent],
   imports: [
+    ReactiveFormsModule,
     CommonModule,
     ProjectsRoutingModule,
     MatMenuModule,

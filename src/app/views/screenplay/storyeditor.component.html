@@ -1,21 +1,26 @@
-<div id="toolbar">           
-    <button class="ql-scene buttonCustomClass">Scene Setting</button>
-    <button class="ql-action buttonCustomClass">Action</button>
-    <button class="ql-character buttonCustomClass">Character</button>
-    <button class="ql-paranthetical buttonCustomClass">Paranthetical</button>
-    <button class="ql-dialogue buttonCustomClass">Dialogue</button>
-    <button class="ql-transition buttonCustomClass">Transition</button>
+<div class="text-right">
+    <button class="btn btn-primary" style="outline: none; box-shadow: none;" (click)="saveScenes()">Save Script</button>
 </div>
-<div class="editorDiv">
-    <quill-editor 
-        [(ngModel)]="content"
-        scrollingContainer="body"
-        [styles]="editorStyle"
-        [modules]="modules"
-        (onFocus)="focus($event)" 
-        (onEditorChanged)="changedEditor($event)"
-        (onBlur)="blur($event)" 
-        (onEditorCreated)="editorCreated($event)"
-    >  
-    </quill-editor>
+<div class="screenplayContentDiv"> 
+    <div id="toolbar">           
+        <button class="ql-scene buttonCustomClass">Scene Setting</button>
+        <button class="ql-action buttonCustomClass">Action</button>
+        <button class="ql-character buttonCustomClass">Character</button>
+        <button class="ql-paranthetical buttonCustomClass">Paranthetical</button>
+        <button class="ql-dialogue buttonCustomClass">Dialogue</button>
+        <button class="ql-transition buttonCustomClass">Transition</button>
+    </div>
+    <div class="editorDiv">
+        <quill-editor 
+            [(ngModel)]="content"
+            scrollingContainer="body"
+            [styles]="editorStyle"
+            [modules]="modules"
+            (onFocus)="focus($event)" 
+            (onEditorChanged)="changedEditor($event)"
+            (onBlur)="blur($event)" 
+            (onEditorCreated)="editorCreated($event)"
+        >  
+        </quill-editor>
+    </div>
 </div>

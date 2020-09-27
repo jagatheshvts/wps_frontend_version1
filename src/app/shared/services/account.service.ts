@@ -29,7 +29,7 @@ export class AccountService {
     register(user: User) {
         return this.http.post<any>(`${environment.apiUrl}/auth/register`, user)
         .pipe(map(responseData => {
-          debugger
+          //debugger
             console.log(responseData);
             return responseData;
         }));
