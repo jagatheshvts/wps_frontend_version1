@@ -29,8 +29,10 @@ export class ProjectsComponent implements OnInit {
     this.projectService.getMyProjects()
     .subscribe(
       data => {
-        console.log(data);
-        //this.projects = data.result;
+        if(data.success == true) {
+          this.projects = data.response;
+        }
+        console.log(this.projects);
       }
     );
   }
@@ -39,6 +41,9 @@ export class ProjectsComponent implements OnInit {
     this.modalService.open(ProjectModalComponent, { ariaLabelledBy: 'modal-basic-title' })
     .result.then((result) => {
       console.log(result);
+      if(result == "added") {
+        this.getAllProjects();
+      }
     }, (reason) => {
       console.log('Err!', reason);
     });

@@ -23,7 +23,7 @@
 
 <div class="separator-breadcrumb border-top"></div>
 
-<div class="card card-ecommerce-3 o-hidden mb-10 col-md-12 container row" style="margin-bottom: 2% !important;display: -webkit-box;">
+<div *ngFor="let project of projects" class="card card-ecommerce-3 o-hidden mb-10 col-md-12 container row" style="margin-bottom: 2% !important;display: -webkit-box;">
 
   <div class="card1 card-ecommerce-3 o-hidden mb-10 col-md-2"
     style="padding: 45px 0px 10px 0px; text-align: center; margin-left: 5px; margin-top: 15px; margin-bottom: 15px;">
@@ -31,8 +31,8 @@
       <img src="../../../assets/images/project_logo/joker.jpg">
     </div>
     <div class="flex-grow-1 p-4">
-      <h4 class="m-0 ">Joker Movie</h4>
-      <p class="m-0 text-small text-muted ">by Todd Phillips</p>
+      <h4 class="m-0 ">{{project.projectname}}</h4>
+      <p class="m-0 text-small text-muted ">by {{project.user.first_name}}</p>
     </div>
   </div>
 

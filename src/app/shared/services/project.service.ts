@@ -27,7 +27,7 @@ export class ProjectService {
     getMyProjects() {
         return this.http.post<any>(`${environment.apiUrl}/project/getallmyproject`, {})
         .pipe(map(responseData => {
-            console.log(responseData);
+            //console.log(responseData);
             return responseData;
         }));
     }
@@ -35,7 +35,7 @@ export class ProjectService {
     createProject(projectname) {
         return this.http.post<any>(`${environment.apiUrl}/project/create`, {projectname: projectname, projecttype: "serial", "projectrole": "admin"})
         .pipe(map(responseData => {
-            console.log(responseData);
+            //console.log(responseData);
             return responseData;
         }));
     }
@@ -44,7 +44,7 @@ export class ProjectService {
         const user = this.userValue;
         return this.http.post<any>(`${environment.apiUrl}/scenes/saveScenes`, {productId: productId, createdBy: user.id, createdDate: createdDate, scenes: scenesArray})
         .pipe(map(responseData => {
-            console.log(responseData);
+            //console.log(responseData);
             return responseData;
         }));
     }

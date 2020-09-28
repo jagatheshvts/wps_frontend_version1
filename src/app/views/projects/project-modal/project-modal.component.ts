@@ -35,6 +35,9 @@ export class ProjectModalComponent {
   isShowDivIf1 = false;
 
   toggleDiv() {
+    if (this.myForm.invalid) {
+      return;
+  }
     this.isShowDivIf =  !this.isShowDivIf ;
     this.isShowDivIf1 = true;
   }
@@ -65,7 +68,7 @@ export class ProjectModalComponent {
                 //console.log(data);
                 if(data.success == true) {
                     this.toastr.success(data.msg, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
-                    this.activeModal.close(this.myForm.value);
+                    this.activeModal.close("added");
                 }
                 this.loading = false;
             },
