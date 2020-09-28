@@ -2,6 +2,8 @@ import { Component, ViewChild, Input, Output, EventEmitter } from '@angular/core
 
 import { QuillEditorComponent, EditorChangeContent, EditorChangeSelection } from 'ngx-quill';
 
+import { AuthService } from '@app/shared/services/auth.service';
+
 import Quill from 'quill/dist/quill';
 
 import * as uuid from 'uuid';
@@ -118,7 +120,7 @@ export class StoryeditorComponent {
 
   StoryeditorComponent = StoryeditorComponent;
 
-  constructor() {
+  constructor(private authService: AuthService) {
     StoryeditorComponent.BlotTypes = {
       scene: {value: 0, name: 'scene', shortkey: 'S', description: 'Scene'},
       action: {value: 1, name: 'action', shortkey: 'A', description: 'Action'},
@@ -528,7 +530,8 @@ export class StoryeditorComponent {
         tempArray.push(sceneTempObject);//insert previous scene / first scene temp json top main json object
     //}
     //console.log(tempArray);
-    finalJsonObject = {"productId": "5f70c1a22712e3252e8190be", "createdBy": "5f65f1dbd07bec2f09f10ac3", "createdDate":"2020-09-27T22:45:22.571Z", "scenes": tempArray };
+    const user = this.authService.userValue;
+    finalJsonObject = {"productId": "5f70c1a22712e3252e8190be", "createdBy": user.id, "createdDate":"2020-09-27T22:45:22.571Z", "scenes": tempArray };
     console.log(finalJsonObject);
     //console.log(JSON.stringify(finalJsonObject));
     this.scenesObject = finalJsonObject;

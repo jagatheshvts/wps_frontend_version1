@@ -40,8 +40,9 @@ export class ProjectService {
         }));
     }
 
-    saveScenes(productId, createdBy, createdDate, scenesArray) {
-        return this.http.post<any>(`${environment.apiUrl}/scenes/saveScenes`, {productId: productId, createdBy: createdBy, createdDate: createdDate, scenes: scenesArray})
+    saveScenes(productId, createdDate, scenesArray) {
+        const user = this.userValue;
+        return this.http.post<any>(`${environment.apiUrl}/scenes/saveScenes`, {productId: productId, createdBy: user.id, createdDate: createdDate, scenes: scenesArray})
         .pipe(map(responseData => {
             console.log(responseData);
             return responseData;
