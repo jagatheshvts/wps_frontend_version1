@@ -51,7 +51,7 @@ export class PasswordComponent implements OnInit {
       });
       // get return url from route parameters or default to '/'
       if(this.setpassword!="" && this.setpassword!=undefined) {
-        this.returnUrl = this.route.snapshot.queryParams['returnUrl'] || 'screenplay';
+        this.returnUrl = this.route.snapshot.queryParams['returnUrl'] || 'projects';
       } else if(this.reset!="" && this.reset!=undefined) {
         this.returnUrl = this.route.snapshot.queryParams['returnUrl'] || 'account/login';
       }

@@ -1,8 +1,7 @@
 import { Component, OnInit, } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { ToastrService } from 'ngx-toastr';
-import { Router, ActivatedRoute } from '@angular/router';
+import { ProjectService } from '@app/shared/services/project.service';
+import { ProjectModalComponent } from './project-modal/project-modal.component';
 
 @Component({
   selector: 'app-projects',
@@ -17,101 +16,67 @@ export class ProjectsComponent implements OnInit {
 
   products: any[] = [];
   submitted = false;
-  form: FormGroup;
+
   loading = false;
   returnUrl: string;
   projectDIV = true;
   ProjectDashboard = false;
 
-  constructor(private modalService: NgbModal  ) {
 
-    // let pro_dashboard = document.querySelector('.pro_dashboard')
-    // pro_dashboard.addEventListener("click", function(){
-    //   alert('hi')
-    // })
+  projects: any[] = [];
 
-   }
+  constructor(
+    private modalService: NgbModal,
+    private projectService: ProjectService
+  ) { }
 
   ngOnInit(): void {
+    this.getAllProjects();
   }
 
-  open(content) {
-    this.modalService.open(content, { ariaLabelledBy: 'modal-basic-title' })
+  getAllProjects() {
+    this.projectService.getMyProjects()
+    .subscribe(
+      data => {
+        if(data.success == true) {
+          this.projects = data.response;
+        }
+        console.log(this.projects);
+      }
+    );
+  }
+
+  openFormModal() {
+    this.modalService.open(ProjectModalComponent, { ariaLabelledBy: 'modal-basic-title' })
     .result.then((result) => {
       console.log(result);
+      if(result == "added") {
+        this.getAllProjects();
+      }
     }, (reason) => {
       console.log('Err!', reason);
     });
   }
 
-  isShowDivIf = true;
-  isShowDivIf1 = false;
+  selectAll(e) {
+    this.projects = this.projects.map(p => {
+      p.isSelected = this.allSelected;
+      return p;
+    });
 
-  toggleDiv() {
-    this.isShowDivIf =  !this.isShowDivIf ;
-    this.isShowDivIf1 = true;
-}
+    if (this.allSelected) {
 
-  toggleDiv1() {
-    this.isShowDivIf1 = !this.isShowDivIf1;
-    this.isShowDivIf = true;
-}
-
-// showDiv = {
-//   isShowDivIf: false,
-//   isShowDivIf1: false,
-// }
-
-selectAll(e) {
-  this.products = this.products.map(p => {
-    p.isSelected = this.allSelected;
-    return p;
-  });
-
-  if (this.allSelected) {
+    }
+    console.log(this.allSelected);
+  }
+  Projectdocuments () {
 
   }
-  console.log(this.allSelected);
-}
 
-onSubmit() {
-  this.submitted = true;
-
-
-  if (this.form.invalid) {
-      return;
-  }
-
-  this.loading = true;
-
-  // this.accountService.register(this.form.value)
-  //     .subscribe(
-  //         data => {
-  //             //console.log(data);
-  //             if(data.success == true) {
-  //                 this.toastr.success(data.msg, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
-  //                 this.router.navigateByUrl(this.returnUrl);
-  //             }
-  //             this.loading = false;
-  //         },
-  //         error => {
-  //             //this.toastr.error('Something went wrong. Try again later', 'Error!', { timeOut: 3000, closeButton: true, progressBar: true });
-  //             //this.toastr.error('Username/Mobile is already exists', 'Registration error!', { timeOut: 3000, closeButton: true, progressBar: true });
-  //             this.loading = false;
-  //         });
-}
-
-  Projectdocuments(){
-
-  }
 
   pro_dashboard(){
     this.projectDIV = false;
     this.ProjectDashboard = true;
   }
-
-
-
-
 
 }

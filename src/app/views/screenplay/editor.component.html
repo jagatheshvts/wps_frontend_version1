@@ -1,9 +1,7 @@
 <div class="p-4 screenplayDiv">
     <div class="container">
-        <h1>Quill Editor - Screen Writing Software</h1>
-        <div class="screenplayContentDiv">      
-            <app-storyeditor></app-storyeditor>
-        </div>
+        <h1>Quill Editor - Screen Writing Software</h1>        
+        <app-storyeditor [scenesObject]=dbScenesObject (contentChanged)="saveScenes($event)"></app-storyeditor>
         <router-outlet></router-outlet>
     </div>
 </div>

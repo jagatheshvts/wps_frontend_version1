@@ -1,6 +1,8 @@
-import { Component, ViewChild } from '@angular/core';
+import { Component, ViewChild, Input, Output, EventEmitter } from '@angular/core';
 
 import { QuillEditorComponent, EditorChangeContent, EditorChangeSelection } from 'ngx-quill';
+
+import { AuthService } from '@app/shared/services/auth.service';
 
 import Quill from 'quill/dist/quill';
 
@@ -37,6 +39,10 @@ Quill.register({'formats/data-scene': ScriptDataScene}, true);
 export class StoryeditorComponent {
 
   @ViewChild(QuillEditorComponent, { static: true }) editorInstance: QuillEditorComponent
+
+  @Input() scenesObject: any;
+
+  @Output() contentChanged: EventEmitter<any> =   new EventEmitter();
   
   public keyPressBindings: any;
   public modules: any;
@@ -59,10 +65,9 @@ export class StoryeditorComponent {
   static popupHandler = null;
   static sceneNumbersChanged;
   static isScriptLockedFirst = false;
-  //content = '<div class="divblottype_0" data-block="scene" id="14e930fd-1378-4028-a63e-f697efca67fb" data-scene="1">INT. DRISKILL HOTEL SEMINAR ROOM - day</div><div class="divblottype_1" data-block="action" id="c6ae7261-5440-4ddb-820b-8c7b5900efac">JOE and APRIL burst through the doors into a clean, well-lit seminar room.</div><div class="divblottype_2" data-block="character" id="0c27cf75-e1c2-4a04-a485-c6fbb07702f7">joe</div><div class="divblottype_4" data-block="dialogue" id="3b4202b2-4ea3-48d5-8bd8-1ba0e722c379">Are we in time?</div><div class="divblottype_2" data-block="character" id="e109707c-290b-4e4e-ae70-084283174530">April</div><div class="divblottype_4" data-block="dialogue" id="908ea975-f12f-48a0-9c59-870ce055f46e">How could they start without us?</div><div class="divblottype_4" data-block="dialogue" id="224d020e-8769-41d7-8cad-f327590e6a55">We\'re the main attraction.</div><div class="divblottype_1" data-block="action" id="b6d9a22d-53da-43cd-be26-41e533e8c8d3">Joe catches his breath as he leans against the podium at the front of the room.</div><div class="divblottype_2" data-block="character" id="3e240a61-329c-4c7c-9b97-e621502452dd">Joe</div><div class="divblottype_3" data-block="paranthetical" id="295fc0e0-9406-488b-8ef2-bdad16ba631f">looking about</div><div class="divblottype_3" data-block="paranthetical" id="ed07375d-0cfb-41c9-aac9-0e48e99bf32f">the room</div><div class="divblottype_4" data-block="dialogue" id="1831e073-67cd-4e29-b719-177b73626628">We are?</div><div class="divblottype_1" data-block="action" id="ba80ba5c-d3c7-4f60-98b8-9332a8512768"><br></div><div class="divblottype_0" data-block="scene" id="32fc46ec-fbd5-4f7b-b629-1c5ee8cce4cd" data-scene="2">INT. DRISKILL HOTEL HALLWAY - afternoon</div><div class="divblottype_1" data-block="action" id="12578803-7492-4fb7-914c-a3e33497aaa8">Joe glances up and down the hallway, then reaches back to open the door.</div><div class="divblottype_2" data-block="character" id="97890d04-a010-41dd-a980-b434e76e23a1">JOE</div><div class="divblottype_3" data-block="paranthetical" id="c4555787-204a-46ab-8ad4-62a3fea2bc7e"><span style="color: rgb(0, 0, 0);">calling</span></div><div class="divblottype_4" data-block="dialogue" id="5c00edc8-076d-4b52-9e13-43387bd7ce9d">April - come on! There’s no one</div><div class="divblottype_4" data-block="dialogue" id="cb6d4e9f-45f8-4ad3-aab6-f67bd4da7e89">here.</div>';
-  content = '';
+  content = '<div class="divblottype_0" data-block="scene" id="14e930fd-1378-4028-a63e-f697efca67fb" data-scene="1">INT. DRISKILL HOTEL SEMINAR ROOM - day</div><div class="divblottype_1" data-block="action" id="c6ae7261-5440-4ddb-820b-8c7b5900efac">JOE and APRIL burst through the doors into a clean, well-lit seminar room.</div><div class="divblottype_2" data-block="character" id="0c27cf75-e1c2-4a04-a485-c6fbb07702f7">joe</div><div class="divblottype_4" data-block="dialogue" id="3b4202b2-4ea3-48d5-8bd8-1ba0e722c379">Are we in time?</div><div class="divblottype_2" data-block="character" id="e109707c-290b-4e4e-ae70-084283174530">April</div><div class="divblottype_4" data-block="dialogue" id="908ea975-f12f-48a0-9c59-870ce055f46e">How could they start without us?</div><div class="divblottype_4" data-block="dialogue" id="224d020e-8769-41d7-8cad-f327590e6a55">We\'re the main attraction.</div><div class="divblottype_1" data-block="action" id="b6d9a22d-53da-43cd-be26-41e533e8c8d3">Joe catches his breath as he leans against the podium at the front of the room.</div><div class="divblottype_2" data-block="character" id="3e240a61-329c-4c7c-9b97-e621502452dd">Joe</div><div class="divblottype_3" data-block="paranthetical" id="295fc0e0-9406-488b-8ef2-bdad16ba631f">looking about</div><div class="divblottype_3" data-block="paranthetical" id="ed07375d-0cfb-41c9-aac9-0e48e99bf32f">the room</div><div class="divblottype_4" data-block="dialogue" id="1831e073-67cd-4e29-b719-177b73626628">We are?</div><div class="divblottype_1" data-block="action" id="ba80ba5c-d3c7-4f60-98b8-9332a8512768"><br></div><div class="divblottype_0" data-block="scene" id="32fc46ec-fbd5-4f7b-b629-1c5ee8cce4cd" data-scene="2">INT. DRISKILL HOTEL HALLWAY - afternoon</div><div class="divblottype_1" data-block="action" id="12578803-7492-4fb7-914c-a3e33497aaa8">Joe glances up and down the hallway, then reaches back to open the door.</div><div class="divblottype_2" data-block="character" id="97890d04-a010-41dd-a980-b434e76e23a1">JOE</div><div class="divblottype_3" data-block="paranthetical" id="c4555787-204a-46ab-8ad4-62a3fea2bc7e"><span style="color: rgb(0, 0, 0);">calling</span></div><div class="divblottype_4" data-block="dialogue" id="5c00edc8-076d-4b52-9e13-43387bd7ce9d">April - come on! There’s no one</div><div class="divblottype_4" data-block="dialogue" id="cb6d4e9f-45f8-4ad3-aab6-f67bd4da7e89">here.</div>';
+  //content = '';
   static LineSep = ' - ';
-  jsonObject = [];  
   static SceneTypes = ['INT.', 'EXT.', "INT/EXT.", "EXT/INT."];
   static Transitions = ["Cut to:", "Fade in:", "Fade out.", "Fade to:", "Fade out", "Fade to:", "Dissolve to:", "Back to:", "Match cut to:", "Jump cut to:", "Fade to black."];
   static TimesOfDay = ['day', 'night', 'dawn', 'sunrise', 'morning','afternoon', 'noon', 'dusk', 'sunset', 'evening', 'twilight', 'midnight', 'this moment', 'that moment', 'moments later', 'later', 'continuous', 'same time', 'immediately after','the next day', 'later that day', 'same day','late night', 'same night', 'same morning','late afternoon', 'same afternoon', 'high noon', 'same evening', 'later that evening', 'late evening','later that night', 'late night'];
@@ -115,7 +120,7 @@ export class StoryeditorComponent {
 
   StoryeditorComponent = StoryeditorComponent;
 
-  constructor() {
+  constructor(private authService: AuthService) {
     StoryeditorComponent.BlotTypes = {
       scene: {value: 0, name: 'scene', shortkey: 'S', description: 'Scene'},
       action: {value: 1, name: 'action', shortkey: 'A', description: 'Action'},
@@ -525,12 +530,21 @@ export class StoryeditorComponent {
         tempArray.push(sceneTempObject);//insert previous scene / first scene temp json top main json object
     //}
     //console.log(tempArray);
-    finalJsonObject = {"scenes": tempArray };
+    const user = this.authService.userValue;
+    finalJsonObject = {"productId": "5f70c1a22712e3252e8190be", "createdBy": user.id, "createdDate":"2020-09-27T22:45:22.571Z", "scenes": tempArray };
     console.log(finalJsonObject);
     //console.log(JSON.stringify(finalJsonObject));
+    this.scenesObject = finalJsonObject;
+    //console.log(this.scenesObject);
     //var currentHTMLString = quill.editor.root.innerHTML;
     //console.log(currentHTMLString);
   }
+
+  saveScenes() {
+    console.log(this.scenesObject);
+    this.contentChanged.emit(this.scenesObject);
+  }
+
 
   static onBackspaceKey(range, context, quillEditor) {
     //if at the begining of the line dont alllow to backspace into previous block

@@ -1,0 +1,217 @@
+.dots{
+    color: gray;
+    font-size: 10px;
+    padding: 9px;
+    margin-left: 4px;
+    background: #dcdcdcbd;
+    outline: none;
+    box-shadow: none;
+}
+
+.v1{
+    border-left: 1px solid #d0d1d2 !important;
+    max-width: 0.5%;
+    // margin: 0px -15px 0px 50px;
+}
+
+.title{
+    font-weight: 400;
+    text-align: center;
+    // text-transform: uppercase;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+.title1{
+    font-weight: 400;
+    text-align: center;
+    font-size: 13px;
+    margin-top: 10px;
+    // margin-left: 10px;
+    margin-bottom: 10px;
+}
+
+.lbl{
+    font-weight: 400;
+    text-align: initial !important;
+    /* text-transform: uppercase; */
+    // padding-bottom: 10px;
+    font-size: 1.01625rem;
+    color: #373c54;
+}
+
+.lbl_1{
+    font-weight: 400;
+    text-align: initial !important;
+    /* text-transform: uppercase; */
+    // padding-bottom: 10px;
+    font-size: 1.01625rem;
+    color: #69719d!important;
+}
+
+.separator{
+    border-top: 1px solid #dee2e6 !important;
+    // margin: 7px;
+    margin-top: 63px;
+}
+
+.script_img{
+    padding: 5px; 
+    max-width: 70% !important;
+}
+
+.script_img1{
+    padding: 5px;
+    max-width: 90% !important;
+}
+
+.btn-icon {
+    width: 70px !important;
+    height: 70px !important;
+    padding: 0 !important;
+}
+
+.p-4 {
+    padding: 0.5rem !important;
+}
+
+.btn-sm{
+    background-color: #d4d4d43d !important;
+}
+
+.avatar{
+    width: 90px;
+    height: 90px;
+    overflow: hidden;
+    margin: auto;
+    border-radius: 50%;
+    transition: transform .2s;
+}
+
+.avatar1{
+    width: 75px;
+    height: 75px;
+    overflow: hidden;
+    margin: auto;
+    border-radius: 50%;
+    outline:none;
+    box-shadow: none;
+}
+
+.avatar2 {
+    width: 60px;
+    height: 60px;
+    overflow: hidden;
+    margin: auto;
+    border-radius: 50%;
+    transition: transform .2s;
+    border: 3px solid #66339940;
+}
+
+.avatar3 {
+    width: 70px;
+    height: 70px;
+    overflow: hidden;
+    margin: auto;
+    border-radius: 50%;
+    transition: transform .2s;
+    border: 3px solid #66339940;
+}
+
+.avatar:hover,
+.avatar:focus {
+    box-shadow: 0 0.5em 0.5em -0.4em var(--hover);
+    transform: translateY(-0.25em);
+}
+
+.avatar3:hover,
+.avatar3:focus {
+    box-shadow: 0 0.5em 0.5em -0.4em var(--hover);
+    transform: translateY(-0.25em);
+}
+
+.card-icon [class^="i-"] {
+    font-size: 25px !important;
+}
+
+.inproj{
+    outline: none;
+    box-shadow: none;
+    border: none;
+    border-bottom: 1px solid #9e9b9bd4;
+    width: 95%;
+    padding: 9px;
+    border-radius: 5px;
+    margin-left: 20px;
+}
+
+// .modal-content {
+//     border-top-right-radius: 0px;
+//     border-bottom-left-radius: 0px;
+//     border-top-left-radius: 50px;
+//     border-bottom-right-radius: 50px;
+// }
+
+.card-icon1{
+    font-size: 23px !important;
+}
+
+.cardicon{
+    font-size: 25px;
+    color: #663399;
+    line-height: 1.3;
+}
+.proimg{
+    border-right: 0.5px solid #dadada;
+}
+.modal-content form {
+    max-width: 100% !important;
+}
+
+.modal-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 125%;
+    pointer-events: auto;
+    background-color: #fff;
+    background-clip: padding-box;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 0.3rem;
+    outline: 0;
+    height: auto;
+    margin-left: -20px;
+}
+
+.sidetxt{
+    // border-right: 0.5px solid #dadada;
+    padding: 40px 0px 40px 40px;
+
+}
+
+.card1 {
+    border-radius: 10px;
+    box-shadow: 0 4px 20px 1px rgba(0, 0, 0, 0.06), 0 1px 4px rgba(0, 0, 0, 0.08);
+    border: 0;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    // word-wrap: break-word;
+    background-color: #fff;
+    background-clip: border-box;
+    // border: 1px solid rgba(0, 0, 0, 0.125);
+    // border-radius: 0.25rem;
+}
+
+.mat-radio-button .mat-accent .mat-radio-checked .mat-radio-outer-circle{
+    border-color: #ff4081;
+    width: 16px !important;
+    height: 16px !important;
+}
+
+.mat-radio-inner-circle{
+    background-color: #ff4081;
+    width: 16px !important;
+    height: 16px !important;
+}

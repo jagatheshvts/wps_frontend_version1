@@ -9,7 +9,7 @@
     </ul>
   </div>
   <div class="col-md-5 text-right">
-    <button class="btn btn-primary" style="outline: none; box-shadow: none;" (click)="open(newproject)">+ New
+    <button class="btn btn-primary" style="outline: none; box-shadow: none;" (click)="openFormModal()">+ New
       Project</button>
 
     <button class="btn dots" [matMenuTriggerFor]="menu">ooo</button>
@@ -23,7 +23,7 @@
 
 <div class="separator-breadcrumb border-top"></div>
 
-<div class="card card-ecommerce-3 o-hidden mb-10 col-md-12 container row" style="margin-bottom: 2% !important;display: -webkit-box;">
+<div *ngFor="let project of projects" class="card card-ecommerce-3 o-hidden mb-10 col-md-12 container row" style="margin-bottom: 2% !important;display: -webkit-box;">
 
   <div class="card1 card-ecommerce-3 o-hidden mb-10 col-md-2"
     style="padding: 45px 0px 10px 0px; text-align: center; margin-left: 5px; margin-top: 15px; margin-bottom: 15px;">
@@ -31,8 +31,8 @@
       <img src="../../../assets/images/project_logo/joker.jpg">
     </div>
     <div class="flex-grow-1 p-4">
-      <h4 class="m-0 ">Joker Movie</h4>
-      <p class="m-0 text-small text-muted ">by Todd Phillips</p>
+      <h4 class="m-0 ">{{project.projectname}}</h4>
+      <p class="m-0 text-small text-muted ">by {{project.user.first_name}}</p>
     </div>
   </div>
 
@@ -118,219 +118,10 @@
             <img src="../../../assets/images/text.png" class="script_img1">
           </button>
           <div>
-            <label class="title1">Shoot</label>
+            <label class="title1">Write Script</label>
           </div>
         </div>
 
     </div>
   </div>
-
 </div>
-
-</div>
-
-
-<ng-template #newproject let-modal>
-  <div class="modal-content">
-    <form>
-      <!-- <div class="modal-header" style="padding: 2rem !important; border-bottom: none !important;">
-     <h4 class="modal-title" id="modal-basic-title">Modal With large content</h4>
-      <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
-      <span aria-hidden="true">&times;</span>
-    </button>
-  </div> -->
-      <div class="modal-body" *ngIf="isShowDivIf" style="padding: 2px !important;">
-
-        <div class="col-md-12 row">
-          <div class="col-md-5 sidetxt">
-            <div style="border-right: 0.5px solid #dadada; height: 330px;">
-            <div style="padding: 100px 0px 15px 40px;">
-              <!-- <div style="padding: 20px  0px 0px 0px; text-align: center;"> -->
-              <div class="btn btn-sm avatar2 box-shadow-1 mb-1">
-                <img src="../../../assets/images/portfolio.png" class="script_img"
-                  style="max-width: 100% !important; margin-top: 3px !important;">
-              </div>
-              <!-- <div>
-            <img src="../../../assets/images/portfolio.png" style="padding: 5px; max-width: 40% !important;">-->
-            </div>
-            <div style="padding: 7px 0px 0px 0px;">
-              <h3 style="font-weight: 400 !important; color: #737272 !important;font-size: 18px !important;">
-                Name Your Project</h3>
-            </div>
-          </div>
-          </div>
-
-
-          <div class="text-center col-md-7" style="padding: 20px;">
-
-            <div style="padding-top: 100px; padding-bottom: 15px;">
-              <form>
-                <input class="inproj" type="text" placeholder="Project Name">
-              </form>
-            </div>
-
-            <div style="padding: 30px 0px 10px 0px;">
-              <mat-radio-group aria-label="Select an option">
-                <mat-radio-button value="1" [checked]="true"></mat-radio-button>
-                <mat-radio-button value="2" (click)="toggleDiv();"></mat-radio-button>
-              </mat-radio-group>
-            </div>
-
-            <div style="padding: 30px 0px 30px 0px;">
-              <button class="btn btn-primary" style="width: 25% !important; padding: 7px !important;"
-                (click)="toggleDiv();">
-                Next</button>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-      <div class="modal-body" *ngIf="isShowDivIf1" style="padding: 2px !important;">
-
-        <div class="col-md-12 row">
-          <div class="col-md-5 sidetxt">
-            <div style="border-right: 0.5px solid #dadada; height: 330px;">
-            <div style="padding: 100px 0px 15px 40px;">
-              <!-- <div style="padding: 20px  0px 0px 0px; text-align: center;"> -->
-              <div class="btn btn-sm avatar2 box-shadow-1 mb-1">
-                <img src="../../../assets/images/portfolio.png" class="script_img"
-                  style="max-width: 100% !important; margin-top: 3px !important;">
-              </div>
-              <!-- <div>
-            <img src="../../../assets/images/portfolio.png" style="padding: 5px; max-width: 40% !important;">-->
-            </div>
-            <div style="padding: 7px 0px 0px 0px;">
-              <h3 style="font-weight: 400 !important; color: #737272 !important;font-size: 18px !important;">
-                Create Your Project</h3>
-            </div>
-          </div>
-          </div>
-
-
-          <div class="text-center col-md-7" style="padding: 20px 10px 20px 40px;">
-
-            <div style="padding-top: 20px; padding-bottom: 15px;">
-              <div class="col-md-12  card">
-                <div class="row d-flex">
-
-                  <div class="col-md-2" style="padding: 10px 0px 10px 0px;">
-                    <!-- TUMBNAIL -->
-                    <img src="../../../assets/images/createPro/text-document.png" alt="" style="max-width: 50%;">
-                  </div>
-
-                  <div class="col-md-8" style="padding: 13px 0px 0px 0px;">
-                    <label>Write Script</label>
-                  </div>
-
-                  <div class="col-md-2" style="padding: 0px 0px 0px 20px;">
-                    <div class="align-self-center item-select">
-                      <label class="checkbox checkbox-outline-light">
-                        <input type="checkbox" checked>
-                        <span></span>
-                        <span class="checkmark"></span>
-                      </label>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="col-md-12  card" style="margin-top: 2%;">
-                <div class="row d-flex">
-
-                  <div class="col-md-2" style="padding: 10px 0px 10px 0px;">
-                    <!-- TUMBNAIL -->
-                    <img src="../../../assets/images/createPro/checklist.png" alt="" style="max-width: 50%;">
-                  </div>
-
-                  <div class="col-md-8" style="padding: 13px 0px 0px 0px;">
-                    <label>Plan Script</label>
-                  </div>
-
-                  <div class="col-md-2" style="padding: 0px 0px 0px 20px;">
-                    <div class="align-self-center item-select">
-                      <label class="checkbox checkbox-outline-light">
-                        <input type="checkbox" checked>
-                        <span></span>
-                        <span class="checkmark"></span>
-                      </label>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="col-md-12  card" style="margin-top: 2%;">
-                <div class="row d-flex">
-
-                  <div class="col-md-2" style="padding: 10px 0px 10px 0px;">
-                    <!-- TUMBNAIL -->
-                    <img src="../../../assets/images/createPro/action-camera.png" alt="" style="max-width: 50%;">
-                  </div>
-
-                  <div class="col-md-8" style="padding: 13px 0px 0px 0px;">
-                    <label>Shoot</label>
-                  </div>
-
-                  <div class="col-md-2" style="padding: 0px 0px 0px 20px;">
-                    <div class="align-self-center item-select">
-                      <label class="checkbox checkbox-outline-light">
-                        <input type="checkbox" checked>
-                        <span></span>
-                        <span class="checkmark"></span>
-                      </label>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="col-md-12  card" style="margin-top: 2%;">
-                <div class="row d-flex">
-
-                  <div class="col-md-2" style="padding: 10px 0px 10px 0px;">
-                    <!-- TUMBNAIL -->
-                    <img src="../../../assets/images/createPro/view.png" alt="" style="max-width: 50%;">
-                  </div>
-
-                  <div class="col-md-8" style="padding: 13px 0px 0px 0px;">
-                    <label>View Script</label>
-                  </div>
-                  <div class="col-md-2" style="padding: 0px 0px 0px 20px;">
-                    <div class="align-self-center item-select">
-                      <label class="checkbox checkbox-outline-light">
-                        <input type="checkbox" checked>
-                        <span></span>
-                        <span class="checkmark"></span>
-                      </label>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div style="padding: 30px 0px 10px 0px;">
-              <mat-radio-group aria-label="Select an option">
-                <mat-radio-button value="1" (click)="toggleDiv1();"></mat-radio-button>
-                <mat-radio-button value="2" [checked]="true"></mat-radio-button>
-              </mat-radio-group>
-            </div>
-
-            <div style="padding: 20px 0px 20px 0px;">
-              <button class="btn btn-primary" style="width: 35% !important; padding: 7px !important;"
-                (click)="toggleDiv1();">
-                Create Project</button>
-            </div>
-
-
-          </div>
-        </div>
-      </div>
-      <!-- <div class="modal-footer" style="padding: 2rem !important; border-top: none !important;">
-    <button type="button" class="btn btn-outline-dark btn-rounded" (click)="modal.close('ok')">Ok</button>
-  </div> -->
-
-    </form>
-  </div>
-</ng-template>
-
-
-<app-projectdashboard *ngIf="ProjectDashboard"></app-projectdashboard>
