@@ -98,7 +98,17 @@ export class NavigationService {
         sub: [
             { icon: 'i-File-Edit', name: 'Script Breakdown', state: '/Breakdown', type: 'link' },
         ]
-    },  
+    }, {
+      name: 'Project',
+      description: 'Lorem ipsum dolor sit amet, consectetur adipisicing elit.',
+      type: 'dropDown',
+      icon: 'i-Windows-2',
+      sub: [
+          { icon: 'i-Add-File', name: 'Project List', state: '/projects/', type: 'link' },
+          { icon: 'i-Bell', name: 'Elements', state: '/projects/elements', type: 'link' },
+          { icon: 'i-Folders', name: 'Documents', state: '/projects/documents', type: 'link' }
+      ]
+  },
         {
             name: 'Doc',
             type: 'extLink',

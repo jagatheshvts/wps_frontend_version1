@@ -8,16 +8,20 @@ import {MatMenuModule} from '@angular/material/menu';
 import {MatButtonModule} from '@angular/material/button';
 import {MatToolbarModule} from '@angular/material/toolbar';
 import {MatRadioModule} from '@angular/material/radio';
+import { ProjectdashboardComponent } from './projectdashboard/projectdashboard.component';
+import {MatIconModule} from '@angular/material/icon';
+
 
 @NgModule({
-  declarations: [ProjectsComponent, ElementsComponent],
+  declarations: [ProjectsComponent, ElementsComponent, ProjectdashboardComponent],
   imports: [
     CommonModule,
     ProjectsRoutingModule,
     MatMenuModule,
     MatButtonModule,
     MatToolbarModule,
-    MatRadioModule
+    MatRadioModule,
+    MatIconModule
   ],
   schemas: [ CUSTOM_ELEMENTS_SCHEMA ]
 })

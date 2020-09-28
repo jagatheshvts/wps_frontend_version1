@@ -1,0 +1,219 @@
+
+// Cards design //
+
+.color01 {
+  --bg-color:#f44337;
+  --bg-color-light: #ffffff;
+  --text-color-hover: #f44337;
+  --box-shadow-color: rgba(223, 223, 223, 0.48);
+}
+
+.color02 {
+  --bg-color: #e81f64;
+  --bg-color-light: #ffffff;
+  --text-color-hover: #e81f64;
+  --box-shadow-color: rgba(220, 233, 255, 0.48);
+}
+
+.color03 {
+  --bg-color:#ac48bd;
+  --bg-color-light: #f2fff8;
+  --text-color-hover: #ac48bd;
+  --box-shadow-color: rgba(240, 240, 240, 0.48);
+}
+
+.color04 {
+  --bg-color:#7f58c4;
+  --bg-color-light: #fffcf2;
+  --text-color-hover: #7f58c4;
+  --box-shadow-color: rgba(252, 252, 252, 0.48);
+}
+
+.color05{
+  --bg-color: #4051b5;
+  --bg-color-light: #ffffff;
+  --text-color-hover: #4051b5;
+  --box-shadow-color: rgba(223, 223, 223, 0.48);
+}
+
+.color06 {
+  --bg-color: #2ab7f6;
+  --bg-color-light: #ffffff;
+  --text-color-hover: #2ab7f6;
+  --box-shadow-color: rgba(220, 233, 255, 0.48);
+}
+
+.color07 {
+  --bg-color:#4fd1e2;
+  --bg-color-light: #f2fff8;
+  --text-color-hover: #4fd1e2;
+  --box-shadow-color: rgba(240, 240, 240, 0.48);
+}
+
+.color08 {
+  --bg-color: #4daf52;
+  --bg-color-light: #fffcf2;
+  --text-color-hover: #4daf52;
+  --box-shadow-color: rgba(252, 252, 252, 0.48);
+}
+
+
+.color09 {
+  --bg-color:#9ecd68;
+  --bg-color-light: #ffffff;
+  --text-color-hover: #9ecd68;
+  --box-shadow-color: rgba(220, 233, 255, 0.48);
+}
+
+.color10 {
+  --bg-color:#fdec4f;
+  --bg-color-light: #f2fff8;
+  --text-color-hover: #fdec4f;
+  --box-shadow-color: rgba(240, 240, 240, 0.48);
+}
+
+.color11 {
+  --bg-color:#fec008;
+  --bg-color-light: #fffcf2;
+  --text-color-hover:#fec008;
+  --box-shadow-color: rgba(252, 252, 252, 0.48);
+}
+
+.color12{
+  --bg-color:#ff9700;
+  --bg-color-light: #ffffff;
+  --text-color-hover:#ff9700;
+  --box-shadow-color: rgba(223, 223, 223, 0.48);
+}
+
+.color13 {
+  --bg-color: #fe5722;
+  --bg-color-light: #ffffff;
+  --text-color-hover: #fe5722;
+  --box-shadow-color: rgba(220, 233, 255, 0.48);
+}
+
+.color14 {
+  --bg-color:#795547;
+  --bg-color-light: #f2fff8;
+  --text-color-hover:#795547;
+  --box-shadow-color: rgba(240, 240, 240, 0.48);
+}
+
+.color15 {
+  --bg-color:#424242;
+  --bg-color-light: #fffcf2;
+  --text-color-hover:#424242;
+  --box-shadow-color: rgba(252, 252, 252, 0.48);
+}
+
+.card0 {
+  width: 270px;
+  height: 152px;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  box-shadow: 0 4px 20px 1px #00000008, 0 1px 4px #0000000a;
+  // box-shadow: 0 4px 20px 1px rgb(0 0 0 / 3%), 0 1px 4px rgb(0 0 0 / 2%);
+  transition: all 0.3s ease-out;
+  text-decoration: none;
+}
+
+.card0:hover {
+  transform: translateY(-5px) scale(1.005) translateZ(0);
+  // box-shadow: 0 4px 20px 1px #00000008, 0 1px 4px #0000000a;
+}
+
+.card0:hover .overlay {
+  transform: scale(5) translateZ(0);
+}
+
+.card0:hover .circle {
+  border-color: var(--bg-color-light);
+  background: var(--bg-color);
+}
+
+.card0:hover .circle:after {
+  background: var(--bg-color-light);
+}
+
+.card0:hover h4 {
+  color: white;
+}
+
+.card0:hover mat-icon {
+  color: var(--text-color-hover);
+}
+
+.card0:active {
+  transform: scale(1) translateZ(0);
+  box-shadow: 0 15px 24px rgba(0,0,0,0.11),
+    0 15px 24px var(--box-shadow-color);
+}
+
+.card0 h4 {
+  font-size: 14px;
+  color: #4C5656;
+  // margin-top: 30px;
+  font-weight: 700;
+  z-index: 1;
+  transition: color 0.3s ease-out;
+}
+
+.circle {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--bg-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+  transition: all 0.3s ease-out;
+}
+
+.circle:after {
+  content: "";
+  width: 52px;
+  height: 52px;
+  display: block;
+  position: absolute;
+  background: var(--bg-color);
+  border-radius: 50%;
+  top: 3px;
+  left: 3px;
+  transition: opacity 0.3s ease-out;
+}
+
+.circle mat-icon {
+  z-index: 10000;
+  transform: translateZ(0);
+  width: 46%;
+    font-size: 28px;
+    height: 46%;
+  color: white;
+}
+
+.overlay {
+  width: 62px;
+  position: absolute;
+  height: 62px;
+  border-radius: 50%;
+  background: var(--bg-color);
+  top: 15px;
+  left: 70px;
+  z-index: 0;
+  transition: transform 0.3s ease-out;
+}
+
+.cardtitle{
+  padding-top: 21px;
+}
+// card design //

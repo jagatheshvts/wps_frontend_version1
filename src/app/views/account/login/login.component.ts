@@ -4,9 +4,10 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { first } from 'rxjs/operators';
 import { ToastrService } from 'ngx-toastr';
 import { AuthService } from '@app/shared/services/auth.service';
-import { HttpErrorResponse } from '@angular/common/http';
 
-@Component({ templateUrl: 'login.component.html' })
+@Component({ templateUrl: 'login.component.html',
+styleUrls: ['./login.component.scss']
+})
 
 export class LoginComponent implements OnInit {
     form: FormGroup;
@@ -26,7 +27,7 @@ export class LoginComponent implements OnInit {
         this.form = this.formBuilder.group({
             username: ['', [Validators.required, Validators.email]],
             //username: ['', [Validators.required]],
-            password: ['', [Validators.required]]
+            password: ['', Validators.required]
         });
 
         // get return url from route parameters or default to '/'
@@ -47,16 +48,16 @@ export class LoginComponent implements OnInit {
         
         this.loading = true;
         this.authService.login(this.f.username.value, this.f.password.value)
+            .pipe(first())
             .subscribe(
                 data => {
-                    console.log(data);
-                    if(data.success == true) {
-                        this.toastr.success('Successfully Logging...', 'Login success!', { timeOut: 3000, closeButton: true, progressBar: true });
-                        this.router.navigateByUrl(this.returnUrl);
-                    }
+                    this.toastr.success('Successfully Logging...', 'Login success!', { timeOut: 3000, closeButton: true, progressBar: true });
+                    this.router.navigateByUrl(this.returnUrl);
+                    //this.router.navigate([this.returnUrl]);
                     this.loading = false;
                 },
                 error => {
+                    this.toastr.error('Username/password is incorrect', 'Login error!', { timeOut: 3000, closeButton: true, progressBar: true });
                     this.loading = false;
                 });
     }

@@ -1,11 +1,11 @@
-<div class="col-md-12 row">
+
+ <div class="container-fluid" *ngIf="projectDIV">
+<div class="col-md-12 row" >
   <div class="col-md-7 breadcrumb">
     <h1>Projects</h1>
     <ul>
       <li><a href="../projects">Projects</a></li>
-      <li>Hangover Movie name</li>
-      <li>third Movie name</li>
-      <li>Second Movie name</li>
+
     </ul>
   </div>
   <div class="col-md-5 text-right">
@@ -36,7 +36,7 @@
     </div>
   </div>
 
-  <div class="card1 card-ecommerce-3 o-hidden mb-10 col-md-6" style="margin-left: 10px; margin-top: 15px; margin-bottom: 15px; max-width: 47%;">
+  <div class="card1 card-ecommerce-3 o-hidden mb-10 col-md-6" style="margin-left: 10px; margin-top: 15px; margin-bottom: 15px; max-width: 46%;">
     <div class="d-flex">
 
       <div class="col-md-12" style="padding: 20px 5px 15px 5px;">
@@ -87,7 +87,7 @@
 
     </div>
 
-  <div class="card1 card-ecommerce-3 o-hidden mb-10 col-md-2" style="margin-left: 10px; margin-top: 15px; margin-bottom: 15px;">
+  <div (click)="pro_dashboard()" class="card1 card-ecommerce-3 o-hidden mb-10 col-md-2 pro_dashboard" style="margin-left: 10px; margin-top: 15px; margin-bottom: 15px;">
     <div style="display: block !important; padding-left: 15px;">
 
       <div style="text-align: center; padding: 20px 20px 0px 0px;">
@@ -99,14 +99,14 @@
             <img src="../../../assets/images/text.png" class="script_img1">
           </button>
           <div>
-            <label class="title1">Write Script</label>
+            <label class="title1">Planning</label>
           </div>
         </div>
 
     </div>
   </div>
 
-  <div class="card1 card-ecommerce-3 o-hidden mb-10 col-md-2" style="margin-left: 10px; margin-top: 15px; margin-bottom: 15px;">
+  <div (click)="pro_dashboard()" class="card1 card-ecommerce-3 o-hidden mb-10 col-md-2 pro_dashboard" style="margin-left: 10px; margin-top: 15px; margin-bottom: 15px;">
     <div style="display: block !important; padding-left: 15px;">
 
       <div style="text-align: center; padding: 20px 20px 0px 0px;">
@@ -118,7 +118,7 @@
             <img src="../../../assets/images/text.png" class="script_img1">
           </button>
           <div>
-            <label class="title1">Write Script</label>
+            <label class="title1">Shoot</label>
           </div>
         </div>
 
@@ -126,564 +126,8 @@
   </div>
 
 </div>
-<!--
-<div class="card card-ecommerce-3 o-hidden mb-10 col-md-12 container row" style="margin-bottom: 2% !important;display: -webkit-box;">
-
-  <div class="card1 card-ecommerce-3 o-hidden mb-10 col-md-2"
-    style="padding: 55px 0px 0px 0px; text-align: center; margin-left: 5px; margin-top: 15px; margin-bottom: 15px;">
-    <div class="avatar box-shadow-1 mb-2" style="border-radius: 50% !important;">
-      <img src="../../../assets/images/project_logo/joker.jpg">
-    </div>
-    <div class="flex-grow-1 p-4">
-      <h4 class="m-0 ">Joker Movie</h4>
-      <p class="m-0 text-small text-muted ">by Todd Phillips</p>
-    </div>
-  </div>
-
-  <div class="card1 card-ecommerce-3 o-hidden mb-10 col-md-4" style="margin-left: 10px; margin-top: 15px; margin-bottom: 15px; max-width: 30%;">
-    <div class="d-flex">
-
-      <div class="col-md-12" style="padding: 25px 5px 15px 5px;">
-        <div class="row" style="text-align: center;">
-          <div class="col-md-4">
-            <button class="btn btn-sm avatar3 box-shadow-1 mb-1">
-              <img src="../../../assets/images/text.png" class="script_img1">
-            </button>
-            <div>
-              <label class="title">Write Script</label>
-            </div>
-          </div>
-          <div class="col-md-4">
-            <button class="btn btn-sm avatar3 box-shadow-1 mb-1">
-              <img src="../../../assets/images/list.png" class="script_img1">
-            </button>
-            <div>
-              <label class="title">Plan</label>
-            </div>
-          </div>
-          <div class="col-md-4">
-            <button class="btn btn-sm avatar3 box-shadow-1 mb-1">
-              <img src="../../../assets/images/video.png" class="script_img1">
-            </button>
-            <div>
-              <label class="title">Shoot</label>
-            </div>
-          </div>
-        </div>
-        <div class="row" style="text-align: center;margin-top: 4%;">
-          <div class="col-md-4">
-            <button class="btn btn-sm avatar3 box-shadow-1 mb-1">
-              <img src="../../../assets/images/text.png" class="script_img1">
-            </button>
-            <div>
-              <label class="title">Write Script</label>
-            </div>
-          </div>
-          <div class="col-md-4">
-            <button class="btn btn-sm avatar3 box-shadow-1 mb-1">
-              <img src="../../../assets/images/list.png" class="script_img1">
-            </button>
-            <div>
-              <label class="title">Plan</label>
-            </div>
-          </div>
-          <div class="col-md-4">
-            <button class="btn btn-sm avatar3 box-shadow-1 mb-1">
-              <img src="../../../assets/images/video.png" class="script_img1">
-            </button>
-            <div>
-              <label class="title">Shoot</label>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <div class="card1 card-ecommerce-3 o-hidden mb-10 col-md-3" style="margin-left: 10px; margin-top: 15px; margin-bottom: 15px;">
-    <div style="display: block !important; padding-left: 15px;">
-
-      <div class="col-md-12 row" style="padding: 25px 0px 0px 25px;">
-        <div class="col-md-6">
-          <button class="btn btn-sm avatar3 box-shadow-1 mb-1">
-            <img src="../../../assets/images/text.png" class="script_img1">
-          </button>
-          <div>
-            <label class="title1">Write Script</label>
-          </div>
-        </div>
-        <div class="col-md-6">
-          <button class="btn btn-sm avatar3 box-shadow-1 mb-1">
-            <img src="../../../assets/images/text.png" class="script_img1">
-          </button>
-          <div>
-            <label class="title1">Write Script</label>
-          </div>
-        </div>
-      </div>
-      <div class="col-md-12 row" style="padding: 15px 0px 0px 25px;">
-        <div class="col-md-6">
-          <button class="btn btn-sm avatar3 box-shadow-1 mb-1">
-            <img src="../../../assets/images/text.png" class="script_img1">
-          </button>
-          <div>
-            <label class="title1">Write Script</label>
-          </div>
-        </div>
-        <div class="col-md-6">
-          <button class="btn btn-sm avatar3 box-shadow-1 mb-1">
-            <img src="../../../assets/images/text.png" class="script_img1">
-          </button>
-          <div>
-            <label class="title1">Write Script</label>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <div class="card1 card-ecommerce-3 o-hidden mb-10 col-md-3" style="margin-left: 10px; margin-top: 15px; margin-bottom: 15px;">
-    <div style="display: block !important; padding-left: 15px;">
-
-      <div class="col-md-12 row" style="padding: 25px 0px 0px 25px;">
-        <div class="col-md-6">
-          <button class="btn btn-sm avatar3 box-shadow-1 mb-1">
-            <img src="../../../assets/images/text.png" class="script_img1">
-          </button>
-          <div>
-            <label class="title1">Write Script</label>
-          </div>
-        </div>
-        <div class="col-md-6">
-          <button class="btn btn-sm avatar3 box-shadow-1 mb-1">
-            <img src="../../../assets/images/text.png" class="script_img1">
-          </button>
-          <div>
-            <label class="title1">Write Script</label>
-          </div>
-        </div>
-      </div>
-      <div class="col-md-12 row" style="padding: 15px 0px 0px 25px;">
-        <div class="col-md-6">
-          <button class="btn btn-sm avatar3 box-shadow-1 mb-1">
-            <img src="../../../assets/images/text.png" class="script_img1">
-          </button>
-          <div>
-            <label class="title1">Write Script</label>
-          </div>
-        </div>
-        <div class="col-md-6">
-          <button class="btn btn-sm avatar3 box-shadow-1 mb-1">
-            <img src="../../../assets/images/text.png" class="script_img1">
-          </button>
-          <div>
-            <label class="title1">Write Script</label>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
 
 </div>
-
-<div class="col-md-12 container row" style="margin-bottom: 2% !important;">
-  <div class="card card-ecommerce-3 o-hidden mb-10 col-md-2"
-    style="padding: 30px 0px 0px 0px; text-align: center; margin-left: 2px;">
-    <div class="avatar box-shadow-1 mb-2" style="border-radius: 50% !important;">
-      <img src="../../../assets/images/project_logo/hangover.jpg">
-    </div>
-    <div class="flex-grow-1 p-4">
-      <h4 class="m-0 ">Hangover Movie</h4>
-      <p class="m-0 text-small text-muted ">by Raghul</p>
-    </div>
-  </div>
-
-  <div class="card card-ecommerce-3 o-hidden mb-10 col-md-9" style="margin-left: 10px;">
-    <div class="d-flex">
-
-      <div class="col-md-9" style="padding: 35px  0px 0px 55px;">
-        <div class="row" style="text-align: center;">
-          <div class="col-md-3">
-            <button class="btn btn-sm avatar box-shadow-1 mb-1">
-              <img src="../../../assets/images/text.png" class="script_img">
-            </button>
-            <div>
-              <label class="title">Write Script</label>
-            </div>
-          </div>
-          <div class="col-md-3">
-            <button class="btn btn-sm avatar box-shadow-1 mb-1">
-              <img src="../../../assets/images/list.png" class="script_img">
-            </button>
-            <div>
-              <label class="title">Plan</label>
-            </div>
-          </div>
-          <div class="col-md-3">
-            <button class="btn btn-sm avatar box-shadow-1 mb-1">
-              <img src="../../../assets/images/video.png" class="script_img">
-            </button>
-            <div>
-              <label class="title">Shoot</label>
-            </div>
-          </div>
-          <div class="col-md-3">
-            <button class="btn btn-sm avatar box-shadow-1 mb-1">
-              <img src="../../../assets/images/view.png" class="script_img">
-            </button>
-            <div>
-              <label class="title">View Script</label>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-md-3 card-icon" style="padding: 0px; text-align: end;">
-        <div class="col-md-12 row" style="padding: 35px 0px 0px 30px;">
-          <div class="col-md-6">
-            <i class="i-Add-User"></i>
-            <p class="text-primary" style="font-size: 15px;">21</p>
-          </div>
-          <div class="col-md-6">
-            <i class="i-Gear"></i>
-            <p class="text-primary" style="font-size: 15px;">4021</p>
-          </div>
-        </div>
-        <div class="col-md-12 row" style="padding: 10px 0px 20px 30px;">
-          <div class="col-md-6">
-            <i class="i-Bell"></i>
-            <p class="text-primary" style="font-size: 15px;">01</p>
-          </div>
-          <div class="col-md-6">
-            <i class="i-Money-2"></i>
-            <p class="text-primary" style="font-size: 15px;">4021</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div class="col-md-12 container row" style="margin-bottom: 2% !important;">
-  <div class="card card-ecommerce-3 o-hidden mb-10 col-md-2"
-    style="padding: 30px 0px 0px 0px; text-align: center; margin-left: 0px;">
-    <div class="avatar box-shadow-1 mb-2" style="border-radius: 50% !important;">
-      <img src="../../../assets/images/project_logo/joker.jpg">
-    </div>
-    <div class="flex-grow-1 p-4">
-      <h4 class="m-0 ">Joker Movie</h4>
-      <p class="m-0 text-small text-muted ">by Todd Phillips</p>
-    </div>
-  </div>
-
-  <div class="col-md-7 row" style="margin-left: 0px;">
-
-    <div class="card card-ecommerce-3 o-hidden mb-10 col-md-3" style="padding: 0px; max-width: 23%; margin-left: -5px;">
-      <div style="padding: 35px  0px 0px 0px; text-align: center;">
-        <button class="btn btn-sm avatar box-shadow-1 mb-1">
-          <img src="../../../assets/images/text.png" class="script_img">
-        </button>
-        <div>
-          <label class="title">Write Script</label>
-        </div>
-      </div>
-    </div>
-
-    <div class="card card-ecommerce-3 o-hidden mb-10 col-md-3" style="padding: 0px; max-width: 23%; margin-left: 10px;">
-      <div style="padding: 35px  0px 0px 0px; text-align: center;">
-        <button class="btn btn-sm avatar box-shadow-1 mb-1">
-          <img src="../../../assets/images/list.png" class="script_img">
-        </button>
-        <div>
-          <label class="title">Plan</label>
-        </div>
-      </div>
-    </div>
-
-    <div class="card card-ecommerce-3 o-hidden mb-10 col-md-3" style="padding: 0px; max-width: 23%; margin-left: 10px;">
-      <div style="padding: 35px  0px 0px 0px; text-align: center;">
-        <button class="btn btn-sm avatar box-shadow-1 mb-1">
-          <img src="../../../assets/images/video.png" class="script_img">
-        </button>
-        <div>
-          <label class="title">Shoot</label>
-        </div>
-      </div>
-    </div>
-
-    <div class="card card-ecommerce-3 o-hidden mb-10 col-md-3" style="padding: 0px; max-width: 23%; margin-left: 10px;">
-      <div style="padding: 35px  0px 0px 0px; text-align: center;">
-        <button class="btn btn-sm avatar box-shadow-1 mb-1">
-          <img src="../../../assets/images/view.png" class="script_img">
-        </button>
-        <div>
-          <label class="title">View Script</label>
-        </div>
-      </div>
-    </div>
-
-  </div>
-
-  <div class="card card-ecommerce-3 o-hidden mb-10 col-md-2" style="margin-left: -10px;">
-
-    <div class="card-icon" style="padding: 0px; text-align: end;">
-      <div class="col-md-12 row" style="padding: 35px 0px 0px 0px;">
-        <div class="col-md-6">
-          <i class="i-Add-User"></i>
-          <p class="text-primary" style="font-size: 15px;">21</p>
-        </div>
-        <div class="col-md-6">
-          <i class="i-Gear"></i>
-          <p class="text-primary" style="font-size: 15px;">4021</p>
-        </div>
-      </div>
-      <div class="col-md-12 row" style="padding: 10px 0px 20px 0px;">
-        <div class="col-md-6">
-          <i class="i-Bell"></i>
-          <p class="text-primary" style="font-size: 15px;">01</p>
-        </div>
-        <div class="col-md-6">
-          <i class="i-Money-2"></i>
-          <p class="text-primary" style="font-size: 15px;">4021</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-</div>
-
-<div class="col-md-12 container row" style="margin-bottom: 2% !important;">
-
-  <div class="card card-ecommerce-3 o-hidden mb-10 col-md-4"
-    style="padding: 30px 0px 0px 0px; text-align: center; margin-left: 0px;">
-    <div class="avatar box-shadow-1 mb-2" style="border-radius: 50% !important;">
-      <img src="../../../assets/images/project_logo/joker.jpg">
-    </div>
-    <div class="flex-grow-1 p-4">
-      <h4 class="m-0 ">Joker Movie</h4>
-      <p class="m-0 text-small text-muted ">by Todd Phillips</p>
-
-      <div class="card-icon" style="text-align: end;">
-        <div class="col-md-12 row" style="padding: 45px 15px 0px 0px; margin: 5px 0px 0px -15px;">
-          <div class="col-md-3">
-            <i class="i-Add-User"></i>
-            <p class="text-primary" style="font-size: 15px;">21</p>
-          </div>
-          <div class="col-md-3">
-            <i class="i-Gear"></i>
-            <p class="text-primary" style="font-size: 15px;">4021</p>
-          </div>
-          <div class="col-md-3">
-            <i class="i-Bell"></i>
-            <p class="text-primary" style="font-size: 15px;">01</p>
-          </div>
-          <div class="col-md-3">
-            <i class="i-Money-2"></i>
-            <p class="text-primary" style="font-size: 15px;">4021</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-  </div>
-
-  <div class="col-md-7 row" style="margin-left: 0px;">
-
-    <div class="col-md-12 row">
-
-      <div class="card card-ecommerce-3 o-hidden mb-10 col-md-4"
-        style="padding: 0px; max-width: 30%; margin-left: 15px;">
-        <div style="padding: 25px  0px 0px 0px; text-align: center;">
-          <button class="btn btn-sm avatar box-shadow-1 mb-1">
-            <img src="../../../assets/images/text.png" class="script_img">
-          </button>
-          <div>
-            <label class="title" style="margin-bottom: 10px;">Write Script</label>
-          </div>
-        </div>
-      </div>
-
-      <div class="card card-ecommerce-3 o-hidden mb-10 col-md-4"
-        style="padding: 0px; max-width: 30%; margin-left: 15px;">
-        <div style="padding: 25px  0px 0px 0px; text-align: center;">
-          <button class="btn btn-sm avatar box-shadow-1 mb-1">
-            <img src="../../../assets/images/list.png" class="script_img">
-          </button>
-          <div>
-            <label class="title" style="margin-bottom: 10px;">Plan</label>
-          </div>
-        </div>
-      </div>
-
-      <div class="card card-ecommerce-3 o-hidden mb-10 col-md-4"
-        style="padding: 0px; max-width: 30%; margin-left: 15px;">
-        <div style="padding: 25px  0px 0px 0px; text-align: center;">
-          <button class="btn btn-sm avatar box-shadow-1 mb-1">
-            <img src="../../../assets/images/list.png" class="script_img">
-          </button>
-          <div>
-            <label class="title" style="margin-bottom: 10px;">Schedule</label>
-          </div>
-        </div>
-      </div>
-
-    </div>
-
-    <div class="col-md-12 row" style="margin-top: 1%;">
-
-      <div class="card card-ecommerce-3 o-hidden mb-10 col-md-4"
-        style="padding: 0px; max-width: 30%; margin-left: 15px;">
-        <div style="padding: 25px  0px 0px 0px; text-align: center;">
-          <button class="btn btn-sm avatar box-shadow-1 mb-1">
-            <img src="../../../assets/images/video.png" class="script_img">
-          </button>
-          <div>
-            <label class="title" style="margin-bottom: 10px;">Shoot</label>
-          </div>
-        </div>
-      </div>
-
-      <div class="card card-ecommerce-3 o-hidden mb-10 col-md-4"
-        style="padding: 0px; max-width: 30%; margin-left: 15px;">
-        <div style="padding: 35px  0px 0px 0px; text-align: center;">
-          <button class="btn btn-sm avatar box-shadow-1 mb-1">
-            <img src="../../../assets/images/view.png" class="script_img">
-          </button>
-          <div>
-            <label class="title" style="margin-bottom: 10px;">View Script</label>
-          </div>
-        </div>
-      </div>
-
-      <div class="card card-ecommerce-3 o-hidden mb-10 col-md-4"
-        style="padding: 0px; max-width: 30%; margin-left: 15px;">
-        <div style="padding: 35px  0px 0px 0px; text-align: center;">
-          <button class="btn btn-sm avatar box-shadow-1 mb-1">
-            <img src="../../../assets/images/view.png" class="script_img">
-          </button>
-          <div>
-            <label class="title" style="margin-bottom: 10px;">Breakdown</label>
-          </div>
-        </div>
-      </div>
-
-    </div>
-
-  </div>
-
-</div>
-
-<div class="col-md-12 container row" style="margin-bottom: 2% !important;">
-
-  <div class="card card-ecommerce-3 o-hidden mb-10 col-md-4"
-    style="padding: 85px 0px 0px 0px; text-align: center; margin-left: 0px;">
-    <div class="row">
-      <div class="col-md-6 proimg">
-        <div class="avatar box-shadow-1 mb-2" style="border-radius: 50% !important;">
-          <img src="../../../assets/images/project_logo/joker.jpg">
-        </div>
-
-      </div>
-      <div class="col-md-6" style="margin-top: 10px;">
-        <div class="flex-grow-1 p-4">
-          <h4 class="m-0 ">Joker Movie</h4>
-          <p class="m-0 text-small text-muted ">by Todd Phillips</p>
-        </div>
-      </div>
-    </div>
-
-  </div>
-
-  <div class="col-md-5 row" style="margin-left: 0px; margin-right: -20px;">
-
-    <div class="col-md-12 row">
-
-      <div class="card card-ecommerce-3 o-hidden mb-10 col-md-6"
-        style="padding: 0px; max-width: 45%; margin-left: 15px;">
-        <div style="padding: 20px  0px 0px 0px; text-align: center;">
-          <button class="btn btn-sm avatar2 box-shadow-1 mb-1">
-            <img src="../../../assets/images/text.png" class="script_img" style="max-width: 100% !important;">
-          </button>
-          <div>
-            <label class="title" style="margin-bottom: 10px;">Write Script</label>
-          </div>
-        </div>
-      </div>
-
-      <div class="card card-ecommerce-3 o-hidden mb-10 col-md-6"
-        style="padding: 0px; max-width: 45%; margin-left: 15px;">
-        <div style="padding: 20px  0px 0px 0px; text-align: center;">
-          <button class="btn btn-sm avatar2 box-shadow-1 mb-1">
-            <img src="../../../assets/images/list.png" class="script_img" style="max-width: 100% !important;">
-          </button>
-          <div>
-            <label class="title" style="margin-bottom: 10px;">Plan</label>
-          </div>
-        </div>
-      </div>
-
-    </div>
-
-    <div class="col-md-12 row" style="margin-top: 1%;">
-
-      <div class="card card-ecommerce-3 o-hidden mb-10 col-md-6"
-        style="padding: 0px; max-width: 45%; margin-left: 15px;">
-        <div style="padding: 20px  0px 0px 0px; text-align: center;">
-          <button class="btn btn-sm avatar2 box-shadow-1 mb-1">
-            <img src="../../../assets/images/video.png" class="script_img" style="max-width: 100% !important;">
-          </button>
-          <div>
-            <label class="title" style="margin-bottom: 10px;">Shoot</label>
-          </div>
-        </div>
-      </div>
-
-      <div class="card card-ecommerce-3 o-hidden mb-10 col-md-6"
-        style="padding: 0px; max-width: 45%; margin-left: 15px;">
-        <div style="padding: 20px  0px 0px 0px; text-align: center;">
-          <button class="btn btn-sm avatar2 box-shadow-1 mb-1">
-            <img src="../../../assets/images/view.png" class="script_img" style="max-width: 100% !important;">
-          </button>
-          <div>
-            <label class="title" style="margin-bottom: 10px;">View Script</label>
-          </div>
-        </div>
-      </div>
-
-    </div>
-
-  </div>
-
-  <div class="card card-ecommerce-3 o-hidden mb-10 col-md-2" style="margin-left: -5px;">
-
-    <div class="card-icon1" style="padding: 0px; text-align: end;">
-      <div class="col-md-12 row" style="padding: 40px 0px 0px 0px;">
-        <div class="col-md-6">
-          <i class="i-Add-User cardicon"></i>
-          <p class="text-primary" style="font-size: 14px;">21</p>
-        </div>
-        <div class="col-md-6">
-          <i class="i-Gear cardicon"></i>
-          <p class="text-primary" style="font-size: 14px;">4021</p>
-        </div>
-      </div>
-      <div class="col-md-12 row" style="padding: 50px 0px 20px 0px;">
-        <div class="col-md-6">
-          <i class="i-Bell cardicon"></i>
-          <p class="text-primary" style="font-size: 14px;">01</p>
-        </div>
-        <div class="col-md-6">
-          <i class="i-Money-2 cardicon"></i>
-          <p class="text-primary" style="font-size: 14px;">4021</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-</div> -->
 
 
 <ng-template #newproject let-modal>
@@ -887,3 +331,6 @@
     </form>
   </div>
 </ng-template>
+
+
+<app-projectdashboard *ngIf="ProjectDashboard"></app-projectdashboard>

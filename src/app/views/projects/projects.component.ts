@@ -1,4 +1,4 @@
-import { Component, OnInit} from '@angular/core';
+import { Component, OnInit, } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
@@ -20,10 +20,17 @@ export class ProjectsComponent implements OnInit {
   form: FormGroup;
   loading = false;
   returnUrl: string;
+  projectDIV = true;
+  ProjectDashboard = false;
 
-  constructor(
-    private modalService: NgbModal
-  ) { }
+  constructor(private modalService: NgbModal  ) {
+
+    // let pro_dashboard = document.querySelector('.pro_dashboard')
+    // pro_dashboard.addEventListener("click", function(){
+    //   alert('hi')
+    // })
+
+   }
 
   ngOnInit(): void {
   }
@@ -94,8 +101,17 @@ onSubmit() {
   //         });
 }
 
-Projectdocuments(){
+  Projectdocuments(){
 
-}
+  }
+
+  pro_dashboard(){
+    this.projectDIV = false;
+    this.ProjectDashboard = true;
+  }
+
+
+
+
 
 }

@@ -1,9 +1,8 @@
-$font-family-heading: 'Nunito', sans-serif !important;
-$font-family-base: 'Nunito', sans-serif !important;
-$headings-font-family :'Nunito', sans-serif !important;
-$sidebar-left-width : "80px" !important;
-$font-size-base: .813rem;
-
+$font-family-heading: "Nunito", sans-serif !important;
+$font-family-base: "Nunito", sans-serif !important;
+$headings-font-family: "Nunito", sans-serif !important;
+$sidebar-left-width: "80px" !important;
+$font-size-base: 0.813rem;
 
 // // LAYOUT VARS
 // $topbar-height: 80px;
@@ -20,8 +19,34 @@ $facebook: rgb(55, 101, 201);
 $google: rgb(236, 65, 44);
 $twitter: rgb(3, 159, 245);
 
-
-.pagehead{
+.pagehead {
   margin: 0px !important;
-    padding: 0px 10px 0px 0px;
+  padding: 0px 10px 0px 0px;
+}
+
+.headerpage {
+  margin: 0px !important;
+}
+
+input {
+  font-family: "Nunito", sans-serif !important;
+}
+
+.butcss1 {
+  padding: 6px 13px 6px 13px;
+  background-color: #663399 !important;
+  outline: none;
+  border: none;
+  border-radius: 4px;
+  width: max-content;
+  color: white;
+}
+
+.butcss2 {
+  padding: 8px 13px 8px 13px;
+  background-color: gray !important;
+  outline: none;
+  border-radius: 5px;
+  width: max-content;
+  color: white;
 }
