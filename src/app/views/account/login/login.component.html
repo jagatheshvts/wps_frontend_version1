@@ -7,17 +7,27 @@
 
 
   <div class="row">
-    <div class="col-md-3"></div>
-    <div class="col-md-6">
+    <div class="col-md-3">
+      <div>
+        <img class="logo" src="./assets/images/logo2.png">
+      </div>
+    </div>
+    <div class="col-md-7">
       <div class="card card-layout">
-        <h1 class="heading">Writeplanshoot</h1>
-        <div class="row">
-          <div class="col-sm-6 left">
 
-            <img src="./assets/images/login.jpg" class="image">
+        <div class="row" style="margin: 0px;">
+          <div class="col-sm-7 left">
+
+            <div style="font-size: 11px;font-weight: 500;" (click)="goback()">
+              <i class="i-Arrow-Left back"></i>
+              <label>Back To Home screen</label>
+            </div>
+            <div class="centers">
+              <img src="./assets/images/cardimg.png" class="image">
+            </div>
           </div>
 
-          <div class="col-sm-6 right">
+          <div class="col-sm-5 right">
             <div class="card fields">
               <header class="form-header">
 
@@ -26,7 +36,7 @@
               <div class="card-body">
 
                 <header class="heading-colour form-header ">
-                  <h2>Login</h2>
+                  <h2 style="color: #0095fc !important;font-size: 18px;">Login</h2>
                 </header>
 
                 <p>Welcome! Please, fill username and password to sign in into your account.</p>

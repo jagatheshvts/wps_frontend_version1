@@ -34,7 +34,7 @@ input {
 
 .butcss1 {
   padding: 6px 13px 6px 13px;
-  background-color: #663399 !important;
+  background-color: #0095fc !important;
   outline: none;
   border: none;
   border-radius: 4px;
@@ -49,4 +49,11 @@ input {
   border-radius: 5px;
   width: max-content;
   color: white;
+}
+
+
+.centers{
+  display: flex;
+    align-items: center;
+    justify-content: center;
 }

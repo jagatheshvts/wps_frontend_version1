@@ -1,12 +1,7 @@
 .card-layout {
-    // padding-left: 26px;
-    // // padding-top: 20px;
-     padding: 30px;
-    // padding-bottom: 26px;
-    top: 50px;
-     border: 2px solid rgba(0, 0, 0, 0.125);
-     border-radius: 0.25rem;
-    //padding: 20px;
+  padding: 27px;
+  top: 80px;
+  border-radius: 0px !important;
 }
 
 
@@ -23,7 +18,10 @@
 }
 
 .image{
-    width: 330px; height:380px;border-radius: 10px 0px 0px 10px;
+  width: 65%;
+  height: auto;
+  border-radius: 10px 0px 0px 10px;
+  padding: 120px 20px 0px 0px;
 }
 
 .right{
@@ -76,9 +74,10 @@ h1{
 }
 
 header.heading-colour {
+  text-align: center;
 
-    background-color: gainsboro;
-    padding-left: 40%;
+    // background-color: gainsboro;
+    // paddingk-left: 40%;
 }
 
 .fbtn{
@@ -92,3 +91,15 @@ header.heading-colour {
     justify-content: center;
 }
 
+.logo{
+  image-rendering: -webkit-optimize-contrast;
+  width: 35%;
+  margin: 15px 5px;
+}
+
+.back{
+  font-size: 13px;
+  font-weight: bolder;
+  color: #0095fc;
+  padding: 1px 4px 0px 0px;
+}

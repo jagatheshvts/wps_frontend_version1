@@ -9,7 +9,7 @@
     </ul>
   </div>
   <div class="col-md-5 text-right">
-    <button class="btn btn-primary" style="outline: none; box-shadow: none;" (click)="openFormModal()">+ New
+    <button class="butcss1" style="outline: none; box-shadow: none;" (click)="openFormModal()">+ New
       Project</button>
 
     <button class="btn dots" [matMenuTriggerFor]="menu">ooo</button>
@@ -106,7 +106,7 @@
     </div>
   </div>
 
-  <div (click)="pro_dashboard()" class="card1 card-ecommerce-3 o-hidden mb-10 col-md-2 pro_dashboard" style="margin-left: 10px; margin-top: 15px; margin-bottom: 15px;">
+  <div  class="card1 card-ecommerce-3 o-hidden mb-10 col-md-2 pro_dashboard" style="margin-left: 10px; margin-top: 15px; margin-bottom: 15px;">
     <div style="display: block !important; padding-left: 15px;">
 
       <div style="text-align: center; padding: 20px 20px 0px 0px;">
@@ -125,3 +125,6 @@
     </div>
   </div>
 </div>
+</div>
+
+<app-projectdashboard *ngIf="ProjectDashboard"></app-projectdashboard>

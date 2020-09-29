@@ -37,7 +37,7 @@ export class LoginComponent implements OnInit {
     // convenience getter for easy access to form fields
     get f() { return this.form.controls; }
 
-    onSubmit() {       
+    onSubmit() {
 
         this.submitted = true;
 
@@ -45,7 +45,7 @@ export class LoginComponent implements OnInit {
         if (this.form.invalid) {
             return;
         }
-        
+
         this.loading = true;
         this.authService.login(this.f.username.value, this.f.password.value)
             .pipe(first())
@@ -60,5 +60,10 @@ export class LoginComponent implements OnInit {
                     this.toastr.error('Username/password is incorrect', 'Login error!', { timeOut: 3000, closeButton: true, progressBar: true });
                     this.loading = false;
                 });
+    }
+
+    goback(){
+      this.router.navigateByUrl("");
+
     }
 }

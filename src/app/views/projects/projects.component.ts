@@ -1,3 +1,4 @@
+import { ProjectdashboardComponent } from './projectdashboard/projectdashboard.component';
 import { Component, OnInit, } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ProjectService } from '@app/shared/services/project.service';
@@ -76,7 +77,9 @@ export class ProjectsComponent implements OnInit {
 
   pro_dashboard(){
     this.projectDIV = false;
+
     this.ProjectDashboard = true;
+
   }
 
 }
