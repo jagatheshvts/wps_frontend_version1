@@ -51,7 +51,7 @@ export class ProjectService {
 
     fetchScenes(productId) {
         const user = this.userValue;
-        return this.http.post<any>(`${environment.apiUrl}/scenes/fetchScenes`, {productId: productId})
+        return this.http.get<any>(`${environment.apiUrl}/scenes/fetchScenes?productId=` + productId)
         .pipe(map(responseData => {
             //console.log(responseData);
             return responseData;

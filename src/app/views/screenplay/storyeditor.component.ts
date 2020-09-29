@@ -442,7 +442,7 @@ export class StoryeditorComponent {
         }
         StoryeditorComponent.isFirstTextChange++;
     }
-    this.generateJsonObject(quill);
+    //this.generateJsonObject(quill);
   }
 
   generateJsonObject(quill) {
@@ -531,7 +531,7 @@ export class StoryeditorComponent {
     //}
     //console.log(tempArray);
     const user = this.authService.userValue;
-    finalJsonObject = {"productId": "5f70c1a22712e3252e8190be", "createdBy": user.id, "createdDate":"2020-09-27T22:45:22.571Z", "scenes": tempArray };
+    finalJsonObject = tempArray;
     console.log(finalJsonObject);
     //console.log(JSON.stringify(finalJsonObject));
     this.scenesObject = finalJsonObject;
@@ -541,7 +541,9 @@ export class StoryeditorComponent {
   }
 
   saveScenes() {
-    console.log(this.scenesObject);
+    const quill = this.editorInstance.quillEditor;
+    this.generateJsonObject(quill);
+    //console.log(this.scenesObject);
     this.contentChanged.emit(this.scenesObject);
   }
 

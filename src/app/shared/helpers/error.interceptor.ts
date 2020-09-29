@@ -50,7 +50,7 @@ export class ErrorInterceptor implements HttpInterceptor {
 
                     if(responseServerJson.message != undefined && responseServerJson.message) {
                         if(responseServerJson.success == true) {
-                            this.toastr.error(responseServerJson.message, 'Success!', { timeOut: 5000, closeButton: true, progressBar: true });
+                            this.toastr.success(responseServerJson.message, 'Success!', { timeOut: 5000, closeButton: true, progressBar: true });
                         } else if(responseServerJson.success == false) {
                             errorMessage = responseServerJson.message;
                         }
