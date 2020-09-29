@@ -37,13 +37,23 @@ export class ErrorInterceptor implements HttpInterceptor {
                             }
                         } 
                     } else if(!isArray) {
-                        errorsArray = responseServerJson.errors.errors;
-                        for (let errorMsg of errorsArray) {
-                            if(errorMsg) {
-                                //this.toastr.error(errorMsg, 'Error!', { timeOut: 5000, closeButton: true, progressBar: true });
-                                errorMessage = errorMessage ? errorMessage + "<br />" + errorMsg : errorMsg;  
-                            }
-                        }                               
+                        if(responseServerJson.errors?.errors) {
+                            errorsArray = responseServerJson.errors.errors;
+                            for (let errorMsg of errorsArray) {
+                                if(errorMsg) {
+                                    //this.toastr.error(errorMsg, 'Error!', { timeOut: 5000, closeButton: true, progressBar: true });
+                                    errorMessage = errorMessage ? errorMessage + "<br />" + errorMsg : errorMsg;  
+                                }
+                            } 
+                        }
+                    }
+
+                    if(responseServerJson.message != undefined && responseServerJson.message) {
+                        if(responseServerJson.success == true) {
+                            this.toastr.error(responseServerJson.message, 'Success!', { timeOut: 5000, closeButton: true, progressBar: true });
+                        } else if(responseServerJson.success == false) {
+                            errorMessage = responseServerJson.message;
+                        }
                     }
                 }
             }
@@ -52,7 +62,7 @@ export class ErrorInterceptor implements HttpInterceptor {
                 Swal.fire('Error!', errorMessage, 'error');//(Heading, message, Type of message)
             }
             
-            const error = err.error.msg || err.statusText;
+            const error = err.error.message || err.statusText;
             return throwError(error);
         }))
     }

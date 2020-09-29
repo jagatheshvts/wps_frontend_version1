@@ -48,4 +48,13 @@ export class ProjectService {
             return responseData;
         }));
     }
+
+    fetchScenes(productId) {
+        const user = this.userValue;
+        return this.http.post<any>(`${environment.apiUrl}/scenes/fetchScenes`, {productId: productId})
+        .pipe(map(responseData => {
+            //console.log(responseData);
+            return responseData;
+        }));
+    }
 }

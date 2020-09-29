@@ -16,7 +16,17 @@ export class EditorComponent implements OnInit {
   }
 
   ngOnInit() {
-    
+    this.fetchScenes();
+  }
+
+  fetchScenes() {
+    let productId = "5f70c1a22712e3252e8190be" ;
+    this.projectService.fetchScenes(productId)
+    .subscribe(
+      data => {
+        console.log(data);
+      }
+    );
   }
 
   saveScenes(scenesObject: any) {
