@@ -1,1 +1,137 @@
-<p>documents works!</p>
+    <!-- <div class="row"> -->
+        <div class="col-md-12 row" >
+            <div class="col-md-7 breadcrumb">
+              <h1>Projects</h1>
+              <ul>
+                <li><a href="../projects">Projects</a></li>
+                <li><a href=".././documents">Document</a></li>
+              </ul>
+            </div>
+                <div class="col-md-5 text-right">    
+                    <button ejs-class="btnclass btn btn-outline-secondary"
+                    tooltip tooltip-placement="bottom" class="butcss1" (click)="open(newcategory)"> + New Document</button>
+                    
+                       <button class="btn dots" [matMenuTriggerFor]="menu">ooo</button>
+                        <mat-menu #menu="matMenu">
+                            <button mat-menu-item style="outline: none;">Item 1</button>
+                            <button mat-menu-item style="outline: none;">Item 2</button>
+                        </mat-menu> 
+                </div>
+        </div>
+    <!-- </div> -->
+
+
+<ng-template #newcategory >
+
+    <div class="modal-content">
+        <div class="container-fluid" >
+            <div class="row padding" >
+                <div class="col-sm-5 card-style" >
+    
+                    <div class="card-content left" >
+                        <div class="card-body-content-image">
+    
+                            <img src="./assets/images/pencil.png" class="image-style">
+    
+                        </div>
+    
+                        <div class="card-body-content-text">
+    
+                            <h3 class="text heading">Name Your Document</h3>
+    
+                        </div>
+                    </div>
+                </div>
+    
+                <div class="col-sm-7 card-layout-style">
+                    <div class="card-content right" >
+                        <div class="card-body input-fileds">
+                            <div class= "form-wrapper padding-field" >
+    
+                                <form [formGroup]="categoryFormControl"  class="category-form" >
+
+                                    <mat-form-field class=" form-group category-full-width">
+                                      <input matInput [formControl]="documentNameControl" placeholder="Enter document name">
+                                      
+                                      <mat-error *ngIf="documentNameControl.hasError('category') && documentNameControl.hasError('required')">
+                                        Enter document name
+                                      </mat-error>
+                                      <mat-error *ngIf="documentNameControl.hasError('required')">
+                                        Name is <strong>required</strong> 
+                                      </mat-error>
+                                      
+                                    </mat-form-field>
+                                    <div class="btnalign" >
+
+                                    <div class="card-footer">
+                                    <button type="button" [disabled] = "documentNameControl.hasError('required')" class="butcss1" (click)="createDocument(documentNameControl)">CREATE DOCUMENT</button>
+                                    </div>
+                                    </div>
+
+                    
+                                </form>
+                            </div>
+                        </div>
+    
+                     </div>
+                
+                </div>
+            </div>
+        </div>
+    </div>
+
+</ng-template>
+
+
+<div _ngcontent-qyr-c18="" class="separator-breadcrumb border-top">
+
+</div>
+
+
+<div class="main-content">
+    <div appsidebarcontainer="" class="card chat-sidebar-container sidebar-container">
+        
+        <div class="border-bottom">
+            <div class="row">
+                <div class="col-md-1">
+                </div>
+                <div class="col-md-3">
+                    <h4>NAME</h4>
+                </div>
+
+                <!-- <div class="col-md-2">
+                </div> -->
+
+                <div class="col-md-3">
+                    <h4>LAST MODIFIED</h4>
+                </div>
+
+                <div class="col-md-2">
+                </div>
+
+                <div class="col-md-3">
+                    <h4>MEMBERS</h4>
+                </div>   
+            </div>
+        </div>
+
+        <!-- <div _ngcontent-qyr-c18="" class="separator-breadcrumb border-top">
+
+        </div> -->
+
+        
+           <div class="ng-tns-c23-1">
+               <div cdkDropList   (cdkDropListDropped)="drop($event)" > 
+                            <div class="d-flex pl-3 pr-3 pt-2 pb-2 o-hidden box-shadow-1 chat-topbar documentBorder" *ngFor = "let element of documentList" cdkDrag>
+                                <img src="./assets/images/papers.png">
+                                <p class="m-1 text-title text-16 flex-grow-1"><a href="../../screenplay">{{element.name}}</a></p> 
+                                <!-- <p class="m-0 text-title text-16 flex-grow-1">{{list.id}}</p> -->
+                                <p class="m-1 text-title text-16 flex-grow-1">{{element.time}}</p>
+                                <p class="m-1 text-title text-16 flex-grow-1">{{element.member}}</p>
+                            </div>
+                </div>
+
+
+        </div>  
+    </div>
+</div>

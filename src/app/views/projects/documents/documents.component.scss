@@ -1,0 +1,137 @@
+
+
+
+.flex-wrap {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+.modal-content{
+    width: 650px; 
+    height: 500px;
+}
+
+.padding {
+
+    padding-top: 25px;
+     padding-bottom: 30px;
+}
+
+.card-style{
+    background-color:#fff;
+     padding: 0%;
+    border-radius: 10px 0px 0px 10px;
+    text-align: center;
+    border-right: 0.5px solid #dadada;
+    // height: 330px;
+    // width: 500px;
+    
+}
+
+.card-body-content{
+    padding-top: 40px;
+    // padding-bottom: 20px;
+    padding-left: 50px;
+}
+
+.card-layout-style{
+    background-color:#fff; 
+    padding: 0px;
+     border-radius: 0px 10px 10px 0px; 
+}
+
+.card-footer{
+    background-color: white;
+    border-top: 0px;
+    // min-width: 150px;
+    // max-width: 500px;
+    padding-left: 0px;
+   // width: 100px;
+}
+
+.card-body-content-text{
+    padding: 7px 0px 0px 0px;
+}
+
+.card-content.left{
+    padding-top: 60px;
+    padding-bottom: 54px;
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+.image-style{
+    padding-top: 40%;
+    width: 100px;
+}
+
+.card-body.input-fileds{
+    padding-top: 160px;
+    padding-left: 40px;
+    padding-right: 40px;
+    padding-bottom: 140px;
+}
+
+
+.category-form {
+    min-width: 150px;
+    max-width: 500px;
+    width: 85%;
+}
+  
+  .category-full-width {
+    width: 100%;
+}
+
+.btnalign{
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sidebar-container{
+    // border: 1px solid gray;
+    border-radius: 10px 10px 10px 10px;
+}
+
+// .row{
+//     background-color: #dfd5d562;
+// }
+
+.btn-outline-secondary{
+    background-color: gray;
+}
+
+
+h2{
+    font-family: "Nunito", sans-serif !important;
+}
+
+.dots{
+    color: gray;
+    font-size: 10px;
+    padding: 9px;
+    margin-left: 4px;
+    background: #dcdcdcbd;
+    outline: none;
+    box-shadow: none;
+}
+
+.documentBorder{
+    border-top: 2px solid #dee2e6 !important;
+}
+
+.line{
+    border-bottom: gray;
+}
+
+.butcss1 {
+    
+    outline: none !important;
+}
+

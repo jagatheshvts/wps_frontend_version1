@@ -3,6 +3,7 @@ import { Routes, RouterModule } from '@angular/router';
 import { ProjectsComponent } from './projects.component';
 import { ElementsComponent } from './elements/elements.component';
 import { ProjectdashboardComponent } from './projectdashboard/projectdashboard.component';
+import { DocumentsComponent } from './documents/documents.component';
 
 const routes: Routes = [
   {
@@ -15,6 +16,10 @@ const routes: Routes = [
   {
     path: 'Projectdashboard', component: ProjectdashboardComponent
 
+  },
+  {
+	  path: 'documents', component: DocumentsComponent
+ 
   }
 ];
 

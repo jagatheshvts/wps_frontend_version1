@@ -12,12 +12,13 @@ import {MatRadioModule} from '@angular/material/radio';
 import { ProjectdashboardComponent } from './projectdashboard/projectdashboard.component';
 import {MatIconModule} from '@angular/material/icon';
 import { ProjectModalComponent } from './project-modal/project-modal.component';
+import { DocumentsComponent } from './documents/documents.component';
 
 
 
 
 @NgModule({
-  declarations: [ProjectsComponent, ElementsComponent, ProjectModalComponent, ProjectdashboardComponent],
+  declarations: [ProjectsComponent, ElementsComponent, ProjectModalComponent, ProjectdashboardComponent, DocumentsComponent],
   entryComponents: [ProjectModalComponent],
   imports: [
     ReactiveFormsModule,
