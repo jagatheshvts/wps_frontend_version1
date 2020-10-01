@@ -19,7 +19,7 @@ const projectsModule = () => import('./views/projects/projects.module').then(x =
 
 const sessionRoutes: Routes = [
    // { path: 'users', loadChildren: usersModule },
-    { path: 'screenplay', loadChildren: screenplayModule },
+    { path: 'screenplay/:project_id', loadChildren: screenplayModule },
     { path: 'Shotlist', loadChildren: ShotlistRoutingModule },
     { path: 'Breakdown', loadChildren: BreakdownModule },
     { path: 'projects', loadChildren: projectsModule },

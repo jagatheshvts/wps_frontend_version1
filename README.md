@@ -19,3 +19,12 @@
                     shotlist
   pushed by
   dolly.
+
+============ 01st October 2020 ============
+  
+- Design changes on screenplay folder and app.component.css file.
+- Bacground color of the body has been changes on 
+   (src/assets/styles/app/globals/layouts/sidebar-large/_layout-sidebar-large.scss)
+	
+Pushed by
+Raghul.K

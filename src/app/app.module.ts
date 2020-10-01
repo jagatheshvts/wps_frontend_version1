@@ -3,7 +3,7 @@ import { NgModule } from '@angular/core';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { ReactiveFormsModule } from '@angular/forms';
 import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
-
+import {DatePipe} from '@angular/common';
 import {MatButtonModule} from '@angular/material/button';
 // used to create fake backend
 //import { fakeBackendProvider } from './shared/helpers';
@@ -28,6 +28,7 @@ import {DragDropModule} from '@angular/cdk/drag-drop';
     MatButtonModule
   ],
   providers: [
+    DatePipe,
     { provide: HTTP_INTERCEPTORS, useClass: JwtInterceptor, multi: true },
     { provide: HTTP_INTERCEPTORS, useClass: ErrorInterceptor, multi: true },
     // provider used to create fake backend
