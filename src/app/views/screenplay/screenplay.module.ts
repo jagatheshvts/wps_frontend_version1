@@ -5,6 +5,8 @@ import { ScreenplayRoutingModule } from './screenplay-routing.module';
 import { EditorComponent } from './editor.component';
 import { QuillModule } from 'ngx-quill'
 import { StoryeditorComponent } from './storyeditor.component';
+import {MatToolbarModule} from '@angular/material/toolbar';
+import {MatTooltipModule} from '@angular/material/tooltip';
 
 @NgModule({
   declarations: [EditorComponent, StoryeditorComponent],
@@ -12,6 +14,8 @@ import { StoryeditorComponent } from './storyeditor.component';
     CommonModule,
     FormsModule,
     ScreenplayRoutingModule,
+    MatToolbarModule,
+    MatTooltipModule,
     QuillModule.forRoot()
   ]
 })

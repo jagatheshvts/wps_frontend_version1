@@ -4,8 +4,9 @@
 :host ::ng-deep .screenplayContentDiv {
   padding-top: 48px !important;
   padding-bottom: 96px !important;
-  width:820px; 
+  width:823px; 
   background-color: #FFFFFF;
+  position: relative;
 }
 :host ::ng-deep .editorDiv {
   width: 100%; margin-left: 96px
@@ -20,10 +21,16 @@
   width: 100%;
 }
 :host ::ng-deep #toolbar {
-  width: 130px;
+  /* left: 171px; */
   position: fixed;
-  right: 0;
+  z-index: 1;
+  border: none !important;
+  width: 61%;
+  background-color: #ffffff;
+  padding: 10px 18px 10px 18px;
+  top: 90px;
 }
+
 :host ::ng-deep .ql-container.ql-snow {
   border-color: #eee;
   background: #FFFFFF;

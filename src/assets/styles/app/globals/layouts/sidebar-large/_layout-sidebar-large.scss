@@ -12,7 +12,7 @@
   padding: 2rem 2rem 0;
   position: relative;
   min-height: calc(100vh - #{$topbar-height});
-  background: $white;
+  background: #eaeff2;
   &.sidenav-open {
     width: calc(100% - #{$sidebar-left-width});
   }
