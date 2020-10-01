@@ -1,6 +1,7 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { EditorComponent } from './editor.component';
+import { StoryeditorComponent } from './storyeditor.component';
 
 const routes: Routes = [
   {
