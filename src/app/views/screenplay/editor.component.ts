@@ -6,6 +6,9 @@ import { AuthService } from '@app/shared//services/auth.service';
 
 import { ToastrService } from 'ngx-toastr';
 
+import { Router, ActivatedRoute } from '@angular/router';
+import { DatePipe } from '@angular/common';
+
 @Component({
   templateUrl: './editor.component.html',
   styleUrls: ['./editor.component.css']
@@ -13,17 +16,27 @@ import { ToastrService } from 'ngx-toastr';
 export class EditorComponent implements OnInit {
   title = 'story-writing';
   dbScenesObject = {};
-  constructor(private projectService: ProjectService, private authService: AuthService, private toastr: ToastrService) {
+  project_id;
+  constructor(
+    private datePipe: DatePipe,
+    private projectService: ProjectService, 
+    private authService: AuthService, 
+    private toastr: ToastrService, 
+    private router: Router,
+    private Activatedroute:ActivatedRoute) {
     
   }
 
   ngOnInit() {
-    this.fetchScenes();
+    this.Activatedroute.paramMap.subscribe(params => { 
+      this.project_id = params.get('project_id'); 
+      this.fetchScenes();
+    });
   }
 
   fetchScenes() {
-    let productId = "gk" ;
-    this.projectService.fetchScenes(productId)
+    let projectId = this.project_id ;
+    this.projectService.fetchScenes(projectId)
     .subscribe(
       data => {
         console.log(data);
@@ -32,19 +45,22 @@ export class EditorComponent implements OnInit {
   }
 
   saveScenes(scenesObject: any) {
-    console.log("saveScenes function in editor comp");
-    console.log(scenesObject);
+    //console.log("saveScenes function in editor comp");
+    //console.log(scenesObject);
     const user = this.authService.userValue;
-    console.log(user);
-    let productId = "gk" ;
-    let createdDate = "29-09-2020";
-    this.projectService.saveScenes(productId, createdDate, scenesObject)
+    //console.log(user);
+    let projectId = this.project_id ;
+    var date = new Date();
+    let createdDate = this.datePipe.transform(date,"yyyy-MM-dd");
+    //console.log(productId);
+    //console.log(createdDate);
+    this.projectService.saveScenes(projectId, createdDate, scenesObject)
     .subscribe(
       data => {
         console.log(data);
         if(data.success == true) {
           this.toastr.success(data.message, 'Success!', { timeOut: 5000, closeButton: true, progressBar: true });
-      }
+        }
       }
     );
   }

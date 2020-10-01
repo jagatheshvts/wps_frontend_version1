@@ -3,6 +3,7 @@ import { Component, OnInit, } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ProjectService } from '@app/shared/services/project.service';
 import { ProjectModalComponent } from './project-modal/project-modal.component';
+import { Router, NavigationExtras } from '@angular/router';
 
 @Component({
   selector: 'app-projects',
@@ -28,7 +29,8 @@ export class ProjectsComponent implements OnInit {
 
   constructor(
     private modalService: NgbModal,
-    private projectService: ProjectService
+    private projectService: ProjectService,
+    private router: Router,
   ) { }
 
   ngOnInit(): void {
@@ -70,8 +72,13 @@ export class ProjectsComponent implements OnInit {
     }
     console.log(this.allSelected);
   }
-  Projectdocuments () {
-
+  Projectdocuments (projectId) {
+    /*let navigationExtras: NavigationExtras = {
+      queryParams: { 'project_id': projectId }
+    };*/
+    
+    // Navigate to the screenplay page with extras
+    this.router.navigate(['/screenplay', projectId]);
   }
 
 

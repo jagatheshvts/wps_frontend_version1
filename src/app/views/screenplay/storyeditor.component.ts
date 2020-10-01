@@ -42,6 +42,8 @@ export class StoryeditorComponent {
 
   @Input() scenesObject: any;
 
+  @Input() projectId: any;
+
   @Output() contentChanged: EventEmitter<any> =   new EventEmitter();
   
   public keyPressBindings: any;

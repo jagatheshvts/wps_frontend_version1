@@ -73,15 +73,6 @@ export class NavigationService {
             ]
         },
         {
-            name: 'Editor',
-            description: 'Lorem ipsum dolor sit amet, consectetur adipisicing elit.',
-            type: 'dropDown',
-            icon: 'i-Computer-Secure',
-            sub: [
-                { icon: 'i-Add-File', name: 'Screenplay Editor', state: '/screenplay', type: 'link' },
-            ]
-        },
-        {
           name: 'Shot Lists',
           description: 'Lorem ipsum dolor sit amet, consectetur adipisicing elit.',
           type: 'dropDown',
