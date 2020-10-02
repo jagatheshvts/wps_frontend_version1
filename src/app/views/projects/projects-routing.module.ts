@@ -5,6 +5,8 @@ import { ElementsComponent } from './elements/elements.component';
 import { ProjectdashboardComponent } from './projectdashboard/projectdashboard.component';
 import { DocumentsComponent } from './documents/documents.component';
 
+const screenplayModule = () => import('./screenplay/screenplay.module').then(x => x.ScreenplayModule);
+
 const routes: Routes = [
   {
     path: '', component: ProjectsComponent
@@ -18,9 +20,10 @@ const routes: Routes = [
 
   },
   {
-	  path: 'documents', component: DocumentsComponent
+	  path: ':project_id/documents', component: DocumentsComponent
  
-  }
+  },
+  { path: ':project_id/documents/:document_id/screenplay', loadChildren: screenplayModule }
 ];
 
 @NgModule({

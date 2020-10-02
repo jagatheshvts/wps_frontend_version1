@@ -13,9 +13,7 @@ import { ProjectdashboardComponent } from './projectdashboard/projectdashboard.c
 import {MatIconModule} from '@angular/material/icon';
 import { ProjectModalComponent } from './project-modal/project-modal.component';
 import { DocumentsComponent } from './documents/documents.component';
-
-
-
+import { QuillModule } from 'ngx-quill';
 
 @NgModule({
   declarations: [ProjectsComponent, ElementsComponent, ProjectModalComponent, ProjectdashboardComponent, DocumentsComponent],
@@ -28,7 +26,8 @@ import { DocumentsComponent } from './documents/documents.component';
     MatButtonModule,
     MatToolbarModule,
     MatRadioModule,
-    MatIconModule
+    MatIconModule,
+    QuillModule.forRoot()
   ],
   schemas: [ CUSTOM_ELEMENTS_SCHEMA ]
 })

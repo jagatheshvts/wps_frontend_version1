@@ -23,6 +23,7 @@ export class ProjectsComponent implements OnInit {
   returnUrl: string;
   projectDIV = true;
   ProjectDashboard = false;
+  moduleInnerLoading: boolean = false;
   toggle:boolean = true;
   url = "../../../assets/images/project_logo/joker.png";
 
@@ -39,13 +40,15 @@ export class ProjectsComponent implements OnInit {
   }
 
   getAllProjects() {
+    this.moduleInnerLoading = true;
     this.projectService.getMyProjects()
     .subscribe(
       data => {
         if(data.success == true) {
           this.projects = data.response;
         }
-        console.log(this.projects);
+        this.moduleInnerLoading = false;
+        //console.log(this.projects);
       }
     );
   }
@@ -79,7 +82,7 @@ export class ProjectsComponent implements OnInit {
     };*/
     
     // Navigate to the screenplay page with extras
-    this.router.navigate(['/screenplay', projectId]);
+    this.router.navigate(['/projects/', projectId, 'documents']);
   }
 
 

@@ -14,7 +14,7 @@ export class HomeComponent {
     user: User;
     checkuser : any;
 
-    constructor(private accountService: AccountService, private authService: AuthService, private Router : Router) {
+    constructor(private accountService: AccountService, private authService: AuthService, private router : Router) {
         this.user = this.accountService.userValue;
     }
 
@@ -27,9 +27,8 @@ export class HomeComponent {
     }
 
     checklogin(){
-
       if(this.user){
-        this.Router.navigateByUrl("/screenplay");
+        this.router.navigateByUrl("/projects");
       }
     }
 }

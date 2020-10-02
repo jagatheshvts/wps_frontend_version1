@@ -1,5 +1,6 @@
 ﻿import { Injectable } from '@angular/core';
 import { Router } from '@angular/router';
+import { Location } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
@@ -14,7 +15,8 @@ export class AuthService {
 
     constructor(
         private router: Router,
-        private http: HttpClient
+        private http: HttpClient,
+        private location:Location
     ) {
         this.userSubject = new BehaviorSubject<User>(JSON.parse(localStorage.getItem('user')));
         this.user = this.userSubject.asObservable();
@@ -51,6 +53,7 @@ export class AuthService {
         localStorage.removeItem('user');
         this.userSubject.next(null);
         //this.router.navigate(['/account/login']);
+        this.location.replaceState('/'); // clears browser history so they can't navigate with back button
 	    this.router.navigateByUrl("/account/login");
     }
 
