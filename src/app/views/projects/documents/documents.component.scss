@@ -1,6 +1,3 @@
-
-
-
 .flex-wrap {
     display: flex;
     flex-wrap: wrap;
@@ -97,7 +94,18 @@
 .sidebar-container{
     // border: 1px solid gray;
     border-radius: 10px 10px 10px 10px;
+    height: auto;
+
 }
+
+
+// .bkd{
+//     background-size: contain;
+//     background-repeat: no-repeat;
+//     width: 100%;
+//     height: 0;
+//     // padding-top: 66.64%;
+// }
 
 // .row{
 //     background-color: #dfd5d562;
@@ -123,9 +131,9 @@ h2{
 }
 
 .documentBorder{
-    border-top: 2px solid #dee2e6 !important;
+    border-bottom: 1px solid #e9e9e9 !important;
+    padding: 31px 0px 51px 0px !important;
 }
-
 .line{
     border-bottom: gray;
 }
@@ -135,3 +143,17 @@ h2{
     outline: none !important;
 }
 
+.i0{
+    font-size: 21px;
+    border: 1px solid #d7d7d7;
+    border-radius: 4px;
+    padding: 9px;
+    color: #259dff;
+}
+.i1{
+    font-size: 21px;
+   
+  
+    padding: 9px;
+    color: #259dff;
+}

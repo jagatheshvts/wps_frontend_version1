@@ -92,49 +92,68 @@
 
 
 <div class="main-content">
-    <div appsidebarcontainer="" class="card chat-sidebar-container sidebar-container">
-        
+    <div appsidebarcontainer="" class="card chat-sidebar-container sidebar-container">        
         <div class="border-bottom">
             <div class="row">
-                <div class="col-md-1">
-                </div>
-                <div class="col-md-3">
+                <!-- <div class="col-md-1">
+                </div> -->
+                <div class="col-md-6">
                     <h4>NAME</h4>
+                </div>
+
+                <div class="col-md-3">
+                    <h4>LAST MODIFIED</h4>
                 </div>
 
                 <!-- <div class="col-md-2">
                 </div> -->
 
                 <div class="col-md-3">
-                    <h4>LAST MODIFIED</h4>
-                </div>
-
-                <div class="col-md-2">
-                </div>
-
-                <div class="col-md-3">
                     <h4>MEMBERS</h4>
-                </div>   
+                </div>
             </div>
         </div>
-
         <!-- <div _ngcontent-qyr-c18="" class="separator-breadcrumb border-top">
 
         </div> -->
-
-        
-           <div class="ng-tns-c23-1">
-               <div cdkDropList   (cdkDropListDropped)="drop($event)" > 
-                            <div class="d-flex pl-3 pr-3 pt-2 pb-2 o-hidden box-shadow-1 chat-topbar documentBorder" *ngFor = "let document of documentList" cdkDrag>
-                                <img src="./assets/images/papers.png">
-                                <p class="m-1 text-title text-16 flex-grow-1" (click)="gotoscreenplay(project_id, document._id)">{{document.documentname}}</p> 
-                                <!-- <p class="m-0 text-title text-16 flex-grow-1">{{list.id}}</p> -->
-                                <p class="m-1 text-title text-16 flex-grow-1">{{document.updated_at}}</p>
-                                <p class="m-1 text-title text-16 flex-grow-1">1 member</p>
+        <div class="ng-tns-c23-1">
+            <div cdkDropList   (cdkDropListDropped)="drop($event)" > 
+                <div class="pr-3 pt-2 pb-2 o-hidden box-shadow-1 chat-topbar documentBorder"
+                    *ngFor="let document of documentList " cdkDrag>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="row">
+                                <div class="col-md-2"> <i class="i-Folder i0"></i></div>
+                                <div class="col-md-10">
+                                    <p class="m-1 text-title text-16 flex-grow-1"(click)="gotoscreenplay(project_id, document._id)">{{document.documentname}}</p> 
+                                </div>
                             </div>
+                        </div>
+                        <div class="col-md-3">
+                            <p class="m-1 text-title text-16 flex-grow-1">{{document.updated_at}}</p>
+                        </div>
+                        <div class="col-md-3">
+                            <!-- <p class="m-1 text-title text-16 flex-grow-1">{{document.member}}</p>
+                            <i class="i-Folder-Delete i1"></i> -->
+                            <div class="row">
+                                <div class="col-md-6"> <p class="m-1 text-title text-16 flex-grow-1">1 member</p></div>
+                                <div class="col-md-3"><i class="i-Share i1"></i></div>
+                                <div class="col-md-3"><i class="i-Folder-Delete i1"></i></div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- <p class="m-0 text-title text-16 flex-grow-1">{{list.id}}</p> -->
+                    <!-- let index = index; -->
+
+                    <!-- <div contenteditable="true">
+                            <mat-checkbox
+                                value="checked"
+                                (click)="delete(checked, $event)"
+                            ></mat-checkbox>
+                        </div> -->
+
                 </div>
-
-
+            </div>
         </div>  
     </div>
 </div>

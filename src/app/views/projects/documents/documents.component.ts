@@ -84,6 +84,20 @@ export class DocumentsComponent implements OnInit {
           });
   }
 
+  // delete(event,index) {
+  //   if(event.checked){
+  //     this.removeItems.push(this.documentList[index]);
+  //     console.log(index,this.documentList[index],this.removeItems);
+  //   }
+  //   else{
+  //     var ind = this.removeItems.indexOf(this.documentList[index]);
+  //       if(ind >= 0){
+  //         this.removeItems.splice(ind,1);
+  //       }
+  //   }
+  //   console.log(index,this.documentList[index],this.removeItems);
+  // }
+
   closeResult = '';
 
   open(newcategory) {
