@@ -2,8 +2,8 @@
     <div class="spinner spinner-bubble spinner-bubble-primary mr-3"></div>
 </div>
 <div class="p-4 screenplayDiv">
-    <!-- <div class="container"> -->
+    <div class="container">
         <app-storyeditor *ngIf="loadEditor" [scenesObject]="dbScenesObject" [projectId]="project_id" [documentId]="document_id" [editorContent]="editorContent" (contentChanged)="saveScenes($event)"></app-storyeditor>
-    <!-- </div> -->
+    </div>
 </div>
 
