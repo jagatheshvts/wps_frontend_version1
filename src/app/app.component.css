@@ -1,5 +1,5 @@
 :host ::ng-deep .screenplayDiv {
-  background-color: #EAEFF2;
+  background-color: #f7f7f7;
 }
 :host ::ng-deep .screenplayContentDiv {
   padding-top: 48px !important;
@@ -27,7 +27,7 @@
   border: none !important;
   width: 61%;
   background-color: #ffffff;
-  padding: 10px 18px 10px 18px;
+  padding: 10px 18px 0px 18px;
   top: 90px;
 }
 

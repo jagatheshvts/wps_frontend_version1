@@ -1,111 +1,6 @@
 
 // Cards design //
 
-.color01 {
-  --bg-color:#f44337;
-  --bg-color-light: #ffffff;
-  --text-color-hover: #f44337;
-  --box-shadow-color: rgba(223, 223, 223, 0.48);
-}
-
-.color02 {
-  --bg-color: #e81f64;
-  --bg-color-light: #ffffff;
-  --text-color-hover: #e81f64;
-  --box-shadow-color: rgba(220, 233, 255, 0.48);
-}
-
-.color03 {
-  --bg-color:#ac48bd;
-  --bg-color-light: #f2fff8;
-  --text-color-hover: #ac48bd;
-  --box-shadow-color: rgba(240, 240, 240, 0.48);
-}
-
-.color04 {
-  --bg-color:#7f58c4;
-  --bg-color-light: #fffcf2;
-  --text-color-hover: #7f58c4;
-  --box-shadow-color: rgba(252, 252, 252, 0.48);
-}
-
-.color05{
-  --bg-color: #4051b5;
-  --bg-color-light: #ffffff;
-  --text-color-hover: #4051b5;
-  --box-shadow-color: rgba(223, 223, 223, 0.48);
-}
-
-.color06 {
-  --bg-color: #2ab7f6;
-  --bg-color-light: #ffffff;
-  --text-color-hover: #2ab7f6;
-  --box-shadow-color: rgba(220, 233, 255, 0.48);
-}
-
-.color07 {
-  --bg-color:#4fd1e2;
-  --bg-color-light: #f2fff8;
-  --text-color-hover: #4fd1e2;
-  --box-shadow-color: rgba(240, 240, 240, 0.48);
-}
-
-.color08 {
-  --bg-color: #4daf52;
-  --bg-color-light: #fffcf2;
-  --text-color-hover: #4daf52;
-  --box-shadow-color: rgba(252, 252, 252, 0.48);
-}
-
-
-.color09 {
-  --bg-color:#9ecd68;
-  --bg-color-light: #ffffff;
-  --text-color-hover: #9ecd68;
-  --box-shadow-color: rgba(220, 233, 255, 0.48);
-}
-
-.color10 {
-  --bg-color:#fdec4f;
-  --bg-color-light: #f2fff8;
-  --text-color-hover: #fdec4f;
-  --box-shadow-color: rgba(240, 240, 240, 0.48);
-}
-
-.color11 {
-  --bg-color:#fec008;
-  --bg-color-light: #fffcf2;
-  --text-color-hover:#fec008;
-  --box-shadow-color: rgba(252, 252, 252, 0.48);
-}
-
-.color12{
-  --bg-color:#ff9700;
-  --bg-color-light: #ffffff;
-  --text-color-hover:#ff9700;
-  --box-shadow-color: rgba(223, 223, 223, 0.48);
-}
-
-.color13 {
-  --bg-color: #fe5722;
-  --bg-color-light: #ffffff;
-  --text-color-hover: #fe5722;
-  --box-shadow-color: rgba(220, 233, 255, 0.48);
-}
-
-.color14 {
-  --bg-color:#795547;
-  --bg-color-light: #f2fff8;
-  --text-color-hover:#795547;
-  --box-shadow-color: rgba(240, 240, 240, 0.48);
-}
-
-.color15 {
-  --bg-color:#424242;
-  --bg-color-light: #fffcf2;
-  --text-color-hover:#424242;
-  --box-shadow-color: rgba(252, 252, 252, 0.48);
-}
 
 .card0 {
   width: 270px;
@@ -125,17 +20,18 @@
 }
 
 .card0:hover {
-  transform: translateY(-5px) scale(1.005) translateZ(0);
-  // box-shadow: 0 4px 20px 1px #00000008, 0 1px 4px #0000000a;
+  border: 1px solid var(--bg-color);
 }
 
-.card0:hover .overlay {
-  transform: scale(5) translateZ(0);
+.card0:hover .titldiv {
+  // transform: scale(5) translateZ(0);
 }
 
-.card0:hover .circle {
+.card0:hover .titldiv {
   border-color: var(--bg-color-light);
   background: var(--bg-color);
+  bottom: 0px;
+
 }
 
 .card0:hover .circle:after {
@@ -144,6 +40,7 @@
 
 .card0:hover h4 {
   color: white;
+  font-weight: 100;
 }
 
 .card0:hover mat-icon {
@@ -159,13 +56,24 @@
 .card0 h4 {
   font-size: 14px;
   color: #4C5656;
-  // margin-top: 30px;
-  font-weight: 700;
+  // margin-bottom: 12px;
+  // font-weight: 700;
+  /* line-height: 35px; */
   z-index: 1;
   transition: color 0.3s ease-out;
 }
 
+.titldiv{
+
+    width: 100%;
+    position: absolute;
+    bottom: 9px;
+    text-align: center;
+    padding-top: 10px;
+}
+
 .circle {
+  top: -30px;
   width: 62px;
   height: 62px;
   border-radius: 50%;
@@ -217,3 +125,16 @@
   padding-top: 21px;
 }
 // card design //
+
+.headrow{
+  background: #f8f9fa;
+  /* padding-top: 3px; */
+  border-radius: 10px;
+  margin-bottom: 19px;
+}
+
+h3{
+  margin-top: 6px;
+    padding-left: 10px;
+    margin-bottom: 6px;
+}

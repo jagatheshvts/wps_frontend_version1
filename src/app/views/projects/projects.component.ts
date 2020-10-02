@@ -24,6 +24,8 @@ export class ProjectsComponent implements OnInit {
   projectDIV = true;
   ProjectDashboard = false;
   moduleInnerLoading: boolean = false;
+  toggle:boolean = true;
+  url = "../../../assets/images/project_logo/joker.png";
 
   projects: any[] = [];
 
@@ -91,4 +93,22 @@ export class ProjectsComponent implements OnInit {
 
   }
 
+
+  onSelectFile(event, project_index) {
+
+    this.toggle = !this.toggle;
+
+    console.log(project_index);
+
+    if (event.target.files && event.target.files[0]) {
+      var reader = new FileReader();
+
+      reader.readAsDataURL(event.target.files[0]); // read file as data url
+
+      reader.onload = (event) => { // called once readAsDataURL is completed
+        // this.url = event.target.result;
+        this.projects[project_index].url = event.target.result;
+      }
+    }
+  }
 }
