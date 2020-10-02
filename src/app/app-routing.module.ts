@@ -9,7 +9,7 @@ import { AdminLayoutSidebarLargeComponent } from './shared/components/layouts/ad
 
 const accountModule = () => import('./views/account/account.module').then(x => x.AccountModule);
 //const usersModule = () => import('./views/users/users.module').then(x => x.UsersModule);
-const screenplayModule = () => import('./views/screenplay/screenplay.module').then(x => x.ScreenplayModule);
+//const screenplayModule = () => import('./views/screenplay/screenplay.module').then(x => x.ScreenplayModule);
 const otherModule = () => import('./views/others/others.module').then(x => x.OthersModule);
 const homeModule = () => import('./views/home/home.module').then(x => x.HomeModule);
 const ShotlistRoutingModule = () => import('./views/shotlist/shotlist.module').then(x => x.ShotlistModule);
@@ -19,7 +19,7 @@ const projectsModule = () => import('./views/projects/projects.module').then(x =
 
 const sessionRoutes: Routes = [
    // { path: 'users', loadChildren: usersModule },
-    { path: 'screenplay/:project_id', loadChildren: screenplayModule },
+    //{ path: 'screenplay/:project_id', loadChildren: screenplayModule },//screenplay moved inside projects
     { path: 'Shotlist', loadChildren: ShotlistRoutingModule },
     { path: 'Breakdown', loadChildren: BreakdownModule },
     { path: 'projects', loadChildren: projectsModule },

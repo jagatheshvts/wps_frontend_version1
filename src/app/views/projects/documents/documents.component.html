@@ -1,10 +1,13 @@
-    <!-- <div class="row"> -->
+<div class="module-loader" *ngIf="moduleInnerLoading">
+    <div class="spinner spinner-bubble spinner-bubble-primary mr-3"></div>
+</div>
+<!-- <div class="row"> -->
         <div class="col-md-12 row" >
             <div class="col-md-7 breadcrumb">
               <h1>Projects</h1>
               <ul>
                 <li><a href="../projects">Projects</a></li>
-                <li><a href=".././documents">Document</a></li>
+                <li>Document</li>
               </ul>
             </div>
                 <div class="col-md-5 text-right">    
@@ -122,12 +125,12 @@
         
            <div class="ng-tns-c23-1">
                <div cdkDropList   (cdkDropListDropped)="drop($event)" > 
-                            <div class="d-flex pl-3 pr-3 pt-2 pb-2 o-hidden box-shadow-1 chat-topbar documentBorder" *ngFor = "let element of documentList" cdkDrag>
+                            <div class="d-flex pl-3 pr-3 pt-2 pb-2 o-hidden box-shadow-1 chat-topbar documentBorder" *ngFor = "let document of documentList" cdkDrag>
                                 <img src="./assets/images/papers.png">
-                                <p class="m-1 text-title text-16 flex-grow-1"><a href="../../screenplay">{{element.name}}</a></p> 
+                                <p class="m-1 text-title text-16 flex-grow-1" (click)="gotoscreenplay(project_id, document._id)">{{document.documentname}}</p> 
                                 <!-- <p class="m-0 text-title text-16 flex-grow-1">{{list.id}}</p> -->
-                                <p class="m-1 text-title text-16 flex-grow-1">{{element.time}}</p>
-                                <p class="m-1 text-title text-16 flex-grow-1">{{element.member}}</p>
+                                <p class="m-1 text-title text-16 flex-grow-1">{{document.updated_at}}</p>
+                                <p class="m-1 text-title text-16 flex-grow-1">1 member</p>
                             </div>
                 </div>
 

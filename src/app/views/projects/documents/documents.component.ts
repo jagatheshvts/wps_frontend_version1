@@ -3,6 +3,11 @@ import { NgbModal,ModalDismissReasons } from '@ng-bootstrap/ng-bootstrap';
 import { Form, FormBuilder,FormControl,FormGroup,Validators } from '@angular/forms';
 import { CdkDragDrop, moveItemInArray } from '@angular/cdk/drag-drop';
 import { StoryDocument } from '../../../shared/models/document'
+import { Router, ActivatedRoute } from '@angular/router';
+import { ToastrService } from 'ngx-toastr';
+import { DatePipe } from '@angular/common';
+import { ProjectService } from '@app/shared/services/project.service';
+import { AuthService } from '@app/shared//services/auth.service';
 
 @Component({      
   selector: 'app-documents',
@@ -11,20 +16,50 @@ import { StoryDocument } from '../../../shared/models/document'
 })
 export class DocumentsComponent implements OnInit {
   documentList : any[] = [];
+  project_id: string = "";
+  moduleInnerLoading: boolean = false;
+
   modalReference : any;
   categoryFormControl: FormGroup;
   documentNameControl = new FormControl('', [Validators.required]);
- constructor( private formBuilder: FormBuilder, private modalService: NgbModal) { }
+
+ constructor( 
+   private formBuilder: FormBuilder, 
+   private modalService: NgbModal, 
+   private datePipe: DatePipe,
+    private projectService: ProjectService, 
+    private authService: AuthService, 
+    private toastr: ToastrService, 
+    private router: Router,
+    private Activatedroute:ActivatedRoute) {
+
+     }
   
   ngOnInit() {
 
-     this.categoryFormControl = this.formBuilder.group({
-      
+    this.Activatedroute.paramMap.subscribe(params => { 
+      this.project_id = params.get('project_id'); 
+      this.fetchProjectDocuments();
+    });
+    this.categoryFormControl = this.formBuilder.group({      
        documentNameControl:  ['',Validators.required,Validators.minLength(3),Validators.maxLength(10)], 
+    }); 
+  }
 
-      });   
-
-
+  fetchProjectDocuments() {
+    this.moduleInnerLoading = true;
+    let projectId = this.project_id ;
+    this.projectService.fetchDocuments(projectId)
+    .subscribe(
+      data => {
+        //console.log(data);
+        if(data.success == true) {
+          this.documentList = data.response;
+        }
+        this.moduleInnerLoading = false;
+        //console.log(this.documentList);
+      }
+    );
   }
 
   drop(event: CdkDragDrop<string[]>) {
@@ -35,14 +70,18 @@ export class DocumentsComponent implements OnInit {
  // documentName = new FormControl('', [Validators.required]); 
 
   createDocument(documentName: FormControl) {
-    var element = new StoryDocument();
-     element.name= documentName.value;
-   element.time = new Date();
-    element.member = "1 member" ;
-   console.log(documentName);
-
-    this.documentList.push(element); 
-    this.modalReference.close();
+    this.projectService.createDocument(this.project_id, documentName.value)
+      .subscribe(
+          data => {
+              //console.log(data);
+              if(data.success == true) {
+                  this.toastr.success(data.msg, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
+                  this.fetchProjectDocuments();
+                  this.modalReference.close();
+              }
+          },
+          error => {
+          });
   }
 
   closeResult = '';
@@ -70,6 +109,10 @@ export class DocumentsComponent implements OnInit {
   //   this.selectionDiv=false;
   //   this.textDiv=true;
   // }
+
+  gotoscreenplay(projectId, documentId) {
+    this.router.navigate(['/projects/', projectId, 'documents', documentId, 'screenplay']);
+  }
 
 
 }

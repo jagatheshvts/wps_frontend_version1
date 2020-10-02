@@ -40,18 +40,35 @@ export class ProjectService {
         }));
     }
 
-    saveScenes(projectId, createdDate, scenesArray) {
+    fetchDocuments(projectId) {
         const user = this.userValue;
-        return this.http.post<any>(`${environment.apiUrl}/scenes/saveScenes`, {productId: projectId, createdBy: user.id, createdDate: createdDate, scenes: scenesArray})
+        return this.http.post<any>(`${environment.apiUrl}/document/getallprojectdocument`, {project: projectId})
         .pipe(map(responseData => {
             //console.log(responseData);
             return responseData;
         }));
     }
 
-    fetchScenes(projectId) {
+    createDocument(projectId, documentname) {
+        return this.http.post<any>(`${environment.apiUrl}/document/create`, {documentname: documentname, project: projectId})
+        .pipe(map(responseData => {
+            //console.log(responseData);
+            return responseData;
+        }));
+    }
+
+    saveScenes(projectId, documentId, businessId, createdDate, scenesArray) {
         const user = this.userValue;
-        return this.http.get<any>(`${environment.apiUrl}/scenes/fetchScenes?productId=` + projectId)
+        return this.http.post<any>(`${environment.apiUrl}/scenes/saveScenes`, {productId: projectId, documentId: documentId, businessId: businessId, createdBy: user.id, createdDate: createdDate, scenes: scenesArray})
+        .pipe(map(responseData => {
+            //console.log(responseData);
+            return responseData;
+        }));
+    }
+
+    fetchScenes(projectId, documentId, businessId) {
+        const user = this.userValue;
+        return this.http.get<any>(`${environment.apiUrl}/scenes/fetchScenes?productId=` + projectId + `&documentId=` + documentId + `&businessId=` + businessId)
         .pipe(map(responseData => {
             //console.log(responseData);
             return responseData;

@@ -62,7 +62,7 @@ export class NavigationService {
                 { icon: 'i-Clock', name: 'Version 4', state: '/dashboard/v4', type: 'link' },
             ]
         },*/
-        {
+        /*{
             name: 'Manage Users',
             description: 'Add/Edit users',
             type: 'dropDown',
@@ -71,42 +71,43 @@ export class NavigationService {
                 { icon: 'i-Bell', name: 'List Users', state: '/users/', type: 'link' },
                 { icon: 'i-Split-Horizontal-2-Window', name: 'Add User', state: '/users/add', type: 'link' }
             ]
+        },*/        
+        {
+            name: 'Project',
+            description: 'Lorem ipsum dolor sit amet, consectetur adipisicing elit.',
+            type: 'dropDown',
+            icon: 'i-Windows-2',
+            sub: [
+                { icon: 'i-Add-File', name: 'Project List', state: '/projects/', type: 'link' },
+                { icon: 'i-Bell', name: 'Elements', state: '/projects/elements', type: 'link' },
+                /*{ icon: 'i-Folders', name: 'Documents', state: '/projects/documents', type: 'link' }*/
+            ]
         },
         {
-          name: 'Shot Lists',
-          description: 'Lorem ipsum dolor sit amet, consectetur adipisicing elit.',
-          type: 'dropDown',
-          icon: 'i-Computer-Secure',
-          sub: [
-              { icon: 'i-Add-File', name: 'Shot Lists & Storyboards', state: '/Shotlist', type: 'link' },
-          ]
-      },
-      {
-        name: 'Script Breakdown',
-        description: 'Lorem ipsum dolor sit amet, consectetur adipisicing elit.',
-        type: 'dropDown',
-        icon: 'i-File-Edit',
-        sub: [
-            { icon: 'i-File-Edit', name: 'Script Breakdown', state: '/Breakdown', type: 'link' },
-        ]
-    }, {
-      name: 'Project',
-      description: 'Lorem ipsum dolor sit amet, consectetur adipisicing elit.',
-      type: 'dropDown',
-      icon: 'i-Windows-2',
-      sub: [
-          { icon: 'i-Add-File', name: 'Project List', state: '/projects/', type: 'link' },
-          { icon: 'i-Bell', name: 'Elements', state: '/projects/elements', type: 'link' },
-          { icon: 'i-Folders', name: 'Documents', state: '/projects/documents', type: 'link' }
-      ]
-  },
+            name: 'Shot Lists',
+            description: 'Lorem ipsum dolor sit amet, consectetur adipisicing elit.',
+            type: 'dropDown',
+            icon: 'i-Computer-Secure',
+            sub: [
+                { icon: 'i-Add-File', name: 'Shot Lists & Storyboards', state: '/Shotlist', type: 'link' },
+            ]
+        },
         {
+            name: 'Script Breakdown',
+            description: 'Lorem ipsum dolor sit amet, consectetur adipisicing elit.',
+            type: 'dropDown',
+            icon: 'i-File-Edit',
+            sub: [
+                { icon: 'i-File-Edit', name: 'Script Breakdown', state: '/Breakdown', type: 'link' },
+            ]
+        },
+        /*{
             name: 'Doc',
             type: 'extLink',
             tooltip: 'Documentation',
             icon: 'i-Safe-Box1',
             state: 'http://demos.ui-lib.com/gull-doc'
-        }
+        }*/
     ];
 
 
