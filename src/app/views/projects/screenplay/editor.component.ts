@@ -68,10 +68,10 @@ export class EditorComponent implements OnInit {
                     console.log(sceneInnerObject);
                 }*/
             }
-            this.loadEditor = true;
             //console.log(this.editorContent);             
           }
         }
+        this.loadEditor = true;
         this.moduleInnerLoading = false;
       }
     );
