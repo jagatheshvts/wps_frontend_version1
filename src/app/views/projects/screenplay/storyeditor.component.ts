@@ -29,11 +29,17 @@ var BlockId = new Parchment.Attributor.Attribute('id', 'id', {
 Quill.register({'attributors/attribute/id': BlockId}, true);
 Quill.register({'formats/id': BlockId,}, true);
 
-var ScriptDataScene = new Parchment.Attributor.Attribute('data-scene', 'data-scene', {
+var ScriptDataSlugline = new Parchment.Attributor.Attribute('data-slugline', 'data-slugline', {
     scope: Parchment.Scope.BLOCK
 });
-Quill.register({'attributors/attribute/data-scene': ScriptDataScene}, true);
-Quill.register({'formats/data-scene': ScriptDataScene}, true);
+Quill.register({'attributors/attribute/data-slugline': ScriptDataSlugline}, true);
+Quill.register({'formats/data-slugline': ScriptDataSlugline}, true);
+
+var ScriptDataSceneTitle = new Parchment.Attributor.Attribute('data-scenetitle', 'data-scenetitle', {
+    scope: Parchment.Scope.BLOCK
+});
+Quill.register({'attributors/attribute/data-scenetitle': ScriptDataSceneTitle}, true);
+Quill.register({'formats/data-scenetitle': ScriptDataSceneTitle}, true);
 
 @Component({
   selector: 'app-storyeditor',
@@ -52,7 +58,11 @@ export class StoryeditorComponent {
 
   @Input() documentId: string;
 
+  @Input() screenplayId: string;
+
   @Output() contentChanged: EventEmitter<any> = new EventEmitter();
+
+  @Output() userChangedContent: EventEmitter<any> = new EventEmitter();
   
   public keyPressBindings: any;
   public modules: any;
@@ -61,6 +71,9 @@ export class StoryeditorComponent {
   static PopupBlotTypes: any;
   static popupTypes: any;
   static KEYS: any;
+  static popupListData: any;
+
+  userChanged: boolean = false;
 
   static cursorPos = 0;
   static isProcessPopup = false;
@@ -73,12 +86,12 @@ export class StoryeditorComponent {
   static isFirstTime = true;
   static isPopupOpen = false;
   static popupHandler = null;
-  static sceneNumbersChanged;
+  static sluglineNumbersChanged;
+  static sceneTitleNumbersChanged;
   static isScriptLockedFirst = false;
-  //editorContent = '<div class="divblottype_0" data-block="scene" id="14e930fd-1378-4028-a63e-f697efca67fb" data-scene="1">INT. DRISKILL HOTEL SEMINAR ROOM - day</div><div class="divblottype_1" data-block="action" id="c6ae7261-5440-4ddb-820b-8c7b5900efac">JOE and APRIL burst through the doors into a clean, well-lit seminar room.</div><div class="divblottype_2" data-block="character" id="0c27cf75-e1c2-4a04-a485-c6fbb07702f7">joe</div><div class="divblottype_4" data-block="dialogue" id="3b4202b2-4ea3-48d5-8bd8-1ba0e722c379">Are we in time?</div><div class="divblottype_2" data-block="character" id="e109707c-290b-4e4e-ae70-084283174530">April</div><div class="divblottype_4" data-block="dialogue" id="908ea975-f12f-48a0-9c59-870ce055f46e">How could they start without us?</div><div class="divblottype_4" data-block="dialogue" id="224d020e-8769-41d7-8cad-f327590e6a55">We\'re the main attraction.</div><div class="divblottype_1" data-block="action" id="b6d9a22d-53da-43cd-be26-41e533e8c8d3">Joe catches his breath as he leans against the podium at the front of the room.</div><div class="divblottype_2" data-block="character" id="3e240a61-329c-4c7c-9b97-e621502452dd">Joe</div><div class="divblottype_3" data-block="paranthetical" id="295fc0e0-9406-488b-8ef2-bdad16ba631f">looking about</div><div class="divblottype_3" data-block="paranthetical" id="ed07375d-0cfb-41c9-aac9-0e48e99bf32f">the room</div><div class="divblottype_4" data-block="dialogue" id="1831e073-67cd-4e29-b719-177b73626628">We are?</div><div class="divblottype_1" data-block="action" id="ba80ba5c-d3c7-4f60-98b8-9332a8512768"><br></div><div class="divblottype_0" data-block="scene" id="32fc46ec-fbd5-4f7b-b629-1c5ee8cce4cd" data-scene="2">INT. DRISKILL HOTEL HALLWAY - afternoon</div><div class="divblottype_1" data-block="action" id="12578803-7492-4fb7-914c-a3e33497aaa8">Joe glances up and down the hallway, then reaches back to open the door.</div><div class="divblottype_2" data-block="character" id="97890d04-a010-41dd-a980-b434e76e23a1">JOE</div><div class="divblottype_3" data-block="paranthetical" id="c4555787-204a-46ab-8ad4-62a3fea2bc7e"><span style="color: rgb(0, 0, 0);">calling</span></div><div class="divblottype_4" data-block="dialogue" id="5c00edc8-076d-4b52-9e13-43387bd7ce9d">April - come on! There’s no one</div><div class="divblottype_4" data-block="dialogue" id="cb6d4e9f-45f8-4ad3-aab6-f67bd4da7e89">here.</div>';
   //editorContent = '';
   static LineSep = ' - ';
-  static SceneTypes = ['INT.', 'EXT.', "INT/EXT.", "EXT/INT."];
+  static SluglineTypes = ['INT.', 'EXT.', "INT/EXT.", "EXT/INT."];
   static Transitions = ["Cut to:", "Fade in:", "Fade out.", "Fade to:", "Fade out", "Fade to:", "Dissolve to:", "Back to:", "Match cut to:", "Jump cut to:", "Fade to black."];
   static TimesOfDay = ['day', 'night', 'dawn', 'sunrise', 'morning','afternoon', 'noon', 'dusk', 'sunset', 'evening', 'twilight', 'midnight', 'this moment', 'that moment', 'moments later', 'later', 'continuous', 'same time', 'immediately after','the next day', 'later that day', 'same day','late night', 'same night', 'same morning','late afternoon', 'same afternoon', 'high noon', 'same evening', 'later that evening', 'late evening','later that night', 'late night'];
   static CharAp = ['(V.O.)','(O.S.)','(O.C.)','(SUBTITLE)', "(CONT'D)"];
@@ -138,21 +151,25 @@ export class StoryeditorComponent {
     ) {
 
     StoryeditorComponent.BlotTypes = {
-      scene: {value: 0, name: 'scene', shortkey: 'S', description: 'Scene'},
+      scenetitle: {value: 6, name: 'scenetitle', shortkey: 'T', description: 'Scene Title'},
+      slugline: {value: 0, name: 'slugline', shortkey: 'S', description: 'Slugline'},
       action: {value: 1, name: 'action', shortkey: 'A', description: 'Action'},
       character: {value: 2, name: 'character', shortkey: 'C', description: 'Character'},
       paranthetical: {value: 3, name: 'paranthetical', shortkey: 'P', description: 'Parenthetical'},
       dialogue: {value: 4, name: 'dialogue', shortkey: 'D', description: 'Dialogue'},
-      transition: {value: 5, name: 'transition', shortkey: 'T', description: 'Transition'}
+      transition: {value: 5, name: 'transition', shortkey: 'T', description: 'Transition'},      
+      note: {value: 7, name: 'note', shortkey: 'T', description: 'Notes'}
     };
 
     StoryeditorComponent.PopupBlotTypes = [
-        {id: 0, value: 'Scene'},
+        {id: 6, value: 'SceneTitle'},
+        {id: 0, value: 'Slugline'},
         {id: 1, value: 'Action'},
         {id: 2, value: 'Character'},
         {id: 3, value: 'Parenthetical'},
         {id: 4, value: 'Dialogue'},
-        {id: 5, value: 'Transition'}
+        {id: 5, value: 'Transition'},        
+        {id: 7, value: 'Note'}
     ];
 
     StoryeditorComponent.popupTypes = {
@@ -161,9 +178,9 @@ export class StoryeditorComponent {
           values: StoryeditorComponent.Transitions,
           blotType: StoryeditorComponent.BlotTypes.transition.value
       },
-      SceneType: {name: "SceneType", values: StoryeditorComponent.SceneTypes, blotType: StoryeditorComponent.BlotTypes.scene.value},
-      Location: {name: "Location", blotType: StoryeditorComponent.BlotTypes.scene.value},
-      DayTime: {name: "DayTime", values: StoryeditorComponent.TimesOfDay, blotType: StoryeditorComponent.BlotTypes.scene.value},
+      SluglineType: {name: "SluglineType", values: StoryeditorComponent.SluglineTypes, blotType: StoryeditorComponent.BlotTypes.slugline.value},
+      Location: {name: "Location", blotType: StoryeditorComponent.BlotTypes.slugline.value},
+      DayTime: {name: "DayTime", values: StoryeditorComponent.TimesOfDay, blotType: StoryeditorComponent.BlotTypes.slugline.value},
       CharAp: {name: "CharAp", values: StoryeditorComponent.CharAp, blotType: StoryeditorComponent.BlotTypes.character.value},
       Character: {name: "Character", blotType: StoryeditorComponent.BlotTypes.character.value},
       BlotTypes: {name: "BlotTypes", values: StoryeditorComponent.PopupBlotTypes},
@@ -250,6 +267,9 @@ export class StoryeditorComponent {
         }
       },
       toolbar: "#toolbar",
+      clipboard: {
+        matchVisual: false
+      },
       keyboard: {
         bindings: this.keyPressBindings
       }
@@ -300,9 +320,9 @@ export class StoryeditorComponent {
               //console.log("formats(domNode) function called==>blotName==>" + blotName);
               //console.log(this.domNode);
 
-              /*var prop = this.domNode.getAttribute('data-scene');
+              /*var prop = this.domNode.getAttribute('data-slugline');
               if (prop) {
-                formats['data-scene'] = prop;
+                formats['data-slugline'] = prop;
               }*/
               //console.log(formats);
               return StoryeditorComponent.hasBlockFormat(formats, blotName);
@@ -352,10 +372,10 @@ export class StoryeditorComponent {
     //console.log('editor-created', quill); 
     //console.log(this.scenesObject);
     quill.clipboard.addMatcher(Node.ELEMENT_NODE, function (node, delta) {//paste content event
-        console.log(node);
-        console.log('pasted content');
+        //console.log(node);
+        //console.log('pasted content');
         delta.ops.forEach(function (match) {
-            console.log(match);
+            //console.log(match);
             var attrs = match.attributes;
             if (attrs) {
                 var blotId = attrs.id;
@@ -381,19 +401,34 @@ export class StoryeditorComponent {
                     }
                 }
 
-                var isScene = attrs.scene === true;
-                if (isScene) {
-                    var sceneNumber = attrs['data-scene'];
+                var isSceneTitle = attrs.scenetitle === true;
+                if (isSceneTitle) {
+                    var sceneTitleNumber = attrs['data-scenetitle'];
                     if (l > 0) {
                         ch.forEach(function (node) {
-                            var s = node && node.dataset ? node.dataset.scene : null;
-                            if (s && s.toLowerCase() === sceneNumber) {
-                                delete match.attributes['data-scene'];
+                            var s = node && node.dataset ? node.dataset.scenetitle : null;
+                            if (s && s.toLowerCase() === sceneTitleNumber) {
+                                delete match.attributes['data-scenetitle'];
                             }
                         });
                     }
                 } else {
-                    delete match.attributes['data-scene'];
+                    delete match.attributes['data-scenetitle'];
+                }
+
+                var isSlugline = attrs.slugline === true;
+                if (isSlugline) {
+                    var sluglineNumber = attrs['data-slugline'];
+                    if (l > 0) {
+                        ch.forEach(function (node) {
+                            var s = node && node.dataset ? node.dataset.slugline : null;
+                            if (s && s.toLowerCase() === sluglineNumber) {
+                                delete match.attributes['data-slugline'];
+                            }
+                        });
+                    }
+                } else {
+                    delete match.attributes['data-slugline'];
                 }
 
                 delete match.attributes['style'];
@@ -408,7 +443,8 @@ export class StoryeditorComponent {
     // tslint:disable-next-line:no-console
     //console.log('editor-change', quill);
     var thisEditor = quill;
-    if (thisEditor.source === Quill.sources.USER) {        
+    if (thisEditor.source === Quill.sources.USER) {     
+        
         //console.log(thisEditor.event);
         if(thisEditor.event == "text-change") {
             //console.log(thisEditor.content.ops);
@@ -416,46 +452,55 @@ export class StoryeditorComponent {
             //console.log(thisEditor.editor.root.innerHTML);
             //var contents = quill.getContents();
             //console.log('contents', contents);        
-            if (StoryeditorComponent.sceneNumbersChanged) {
-                StoryeditorComponent.sceneNumbersChanged = false;
+            if (StoryeditorComponent.sluglineNumbersChanged) {
+                StoryeditorComponent.sluglineNumbersChanged = false;
+                //console.log('none ');
+                return;
+            }
+            if (StoryeditorComponent.sceneTitleNumbersChanged) {
+                StoryeditorComponent.sceneTitleNumbersChanged = false;
                 //console.log('none ');
                 return;
             }
             var type = 'onTextChange';
             if (thisEditor.delta && thisEditor.delta.ops) {
                 if (thisEditor.delta.ops.length >= 2 && thisEditor.delta.ops[1].delete && thisEditor.delta.ops[1].delete > 0) {
-                    //update scene numbers after delete
-                    StoryeditorComponent.autosetSceneNumbers(quill.editor);
+                    //update slugline numbers after delete
+                    StoryeditorComponent.autosetSluglineNumbers(quill.editor);
                 } else if (StoryeditorComponent.pastedItems === true) {
                     StoryeditorComponent.pastedItems = false;
-                    StoryeditorComponent.autosetSceneNumbers(quill.editor);
+                    //StoryeditorComponent.autosetSceneTitleNumbers(quill.editor);
+                    StoryeditorComponent.autosetSluglineNumbers(quill.editor);
                 }
             }
             //console.log(thisEditor.delta);            
             StoryeditorComponent.checkScriptFormat(quill.editor, type);
+            this.userChanged = true;
+            this.userChangedContent.emit(this.userChanged);
         } else if(thisEditor.event == "selection-change") {
             //console.log(thisEditor);
             //console.log(thisEditor.editor.root.innerHTML);
             if (thisEditor.source === Quill.sources.USER && thisEditor.range) {
                 StoryeditorComponent.checkScriptFormat(quill.editor, 'onSelectionChange', true);
             }
-        }        
+        }                
     } else if (thisEditor.source === Quill.sources.API) {
         if (StoryeditorComponent.isFirstTextChange === 0) {
             StoryeditorComponent.cursorPos = 1;
             var node = StoryeditorComponent.setCursorPosition(quill.editor, true);
             if (!StoryeditorComponent.getContentLength(quill.editor)) { //is empty
-                //update scene numbers
+                //update scene title numbers
                 var ch = quill.editor.scroll.children;
                 if (ch.length === 1) {
                     type = StoryeditorComponent.getBlotType(node);
-                    if (type !== StoryeditorComponent.BlotTypes.scene.value) {
-                        StoryeditorComponent.changeScriptFormat(quill.editor, StoryeditorComponent.BlotTypes.scene.name, Quill.sources.API);
+                    if (type !== StoryeditorComponent.BlotTypes.scenetitle.value) {
+                        StoryeditorComponent.changeScriptFormat(quill.editor, StoryeditorComponent.BlotTypes.scenetitle.name, Quill.sources.API);
                     }
                 }
                 //console.log('cursorPos = ' + _this.cursorPos);
             } else {
-                StoryeditorComponent.autosetSceneNumbers(quill.editor);
+                //StoryeditorComponent.autosetSceneTitleNumbers(quill.editor);
+                StoryeditorComponent.autosetSluglineNumbers(quill.editor);
             }
         }
         StoryeditorComponent.isFirstTextChange++;
@@ -473,87 +518,156 @@ export class StoryeditorComponent {
     var ch = quill.editor.scroll.children;
     var finalJsonObject = {};
     var tempArray = [];
-    var currentSceneNumber, prevSceneNumber;
-    var sceneTempObject = {"heading": {}, "body": [], "htmlcontent": ""};
-    var sceneBodyTempArray = [];
-    var sceneHTMLTempString = "";
+    var tempSluglineArray = [];
+
+    var currentSceneTitleNumber, prevSceneTitleNumber;
+    var sceneTitleTempObject = {"scene_id": "", "locations":[], "characters":[], "elements":[], "scene_heading": {}, "scene_body": [], "htmlcontent": ""};
+    var sceneTitleHTMLTempString = "";
+    var sceneTempLocationArray = [], sceneTempCharacterArray = [];
+
+    var currentSluglineNumber, prevSluglineNumber;
+    var sluglineTempObject = {"slugline_id": "", "slugline_locations":[], "slugline_characters":[], "slugline_elements":[], "slugline_heading": {}, "slugline_body": [], "slugline_htmlcontent": ""};
+    var sluglineBodyTempArray = [], sluglineLocationTempArray = [], sluglineCharacterTempArray = [];
+    var sluglineHTMLTempString = "";
+
     ch.forEach(function (node) {
         //console.log(node);
         var domNodeObject = node.domNode;
         //console.log(domNodeObject);
         if (domNodeObject) {
             var divId = domNodeObject.id;
-            //console.log("divId====>" + divId);
-            var isScene = domNodeObject.dataset.scene;
-            var blockType = domNodeObject.dataset.block;
-            //console.log("isScene====>" + isScene);
-            if (isScene) {
-                currentSceneNumber = domNodeObject.dataset.scene;
+            var isSceneTitle = domNodeObject.dataset.scenetitle;
+            if (isSceneTitle) {
+                currentSceneTitleNumber = domNodeObject.dataset.scenetitle;
             }
-            //console.log("currentSceneNumber==>" + currentSceneNumber);
-            if(prevSceneNumber!=currentSceneNumber) {
-                if(currentSceneNumber > 1) {
-                    sceneTempObject["body"] = sceneBodyTempArray;
-                    sceneTempObject["htmlcontent"] = sceneHTMLTempString;
-                    tempArray.push(sceneTempObject);//insert previous scene temp json top main json object
-                    sceneBodyTempArray = [];
-                    sceneHTMLTempString = "";
-                    sceneTempObject = {"heading": {}, "body": [], "htmlcontent": ""};
+            var blockType = domNodeObject.dataset.block;
+            if(prevSceneTitleNumber!=currentSceneTitleNumber) {
+                if(currentSceneTitleNumber > 1) {
+                    sluglineTempObject["slugline_body"] = sluglineBodyTempArray;
+                    sluglineTempObject["slugline_htmlcontent"] = sluglineHTMLTempString;
+                    sluglineTempObject["slugline_locations"] = sluglineLocationTempArray;
+                    sluglineTempObject["slugline_characters"] = sluglineCharacterTempArray;
+                    tempSluglineArray.push(sluglineTempObject);//insert previous slugline temp json top main json object
+
+                    sluglineBodyTempArray = [], sluglineLocationTempArray = [], sluglineCharacterTempArray = [];
+                    sluglineHTMLTempString = "";
+                    sluglineTempObject = {"slugline_id": "", "slugline_locations":[], "slugline_characters":[], "slugline_elements":[], "slugline_heading": {}, "slugline_body": [], "slugline_htmlcontent": ""};
+                    
+                    sceneTitleTempObject["scene_body"] = tempSluglineArray;
+                    sceneTitleTempObject["htmlcontent"] = sceneTitleHTMLTempString;
+                    sceneTitleTempObject["locations"] = sceneTempLocationArray;
+                    sceneTitleTempObject["characters"] = sceneTempCharacterArray;
+                    tempArray.push(sceneTitleTempObject);//insert previous scene title temp json top main json object
+                    tempSluglineArray = [];
+                    prevSluglineNumber = "";
+                    sceneTitleHTMLTempString = "";
+                    sceneTempLocationArray = [], sceneTempCharacterArray = []
+                    sceneTitleTempObject = {"scene_id": "", "locations":[], "characters":[], "elements":[], "scene_heading": {}, "scene_body": [], "htmlcontent": ""};
                 }
-                //console.log("different scene");
-                //console.log(node);
-                var sceneScript = StoryeditorComponent.getSceneHeadingInfo(domNodeObject.innerHTML);
-                //console.log(sceneScript);
-                var tempHeadingTempJson = {
+                var tempSceneHeadingTempJson = {
                     "div_id": divId,
-                    "numbering": isScene,
+                    "type": blockType,
+                    "numbering": isSceneTitle,
                     "content": {
                         "en":  domNodeObject.innerHTML
-                    },
-                    "context": {
-                        "en": sceneScript ? sceneScript.sceneType : ""
-                    },
-                    "setting": {
-                        "en": sceneScript ? sceneScript.location : ""
-                    },
-                    "sequence": {
-                        "en": sceneScript ? sceneScript.exactTime : ""
                     }
                 };
                 //console.log(tempHeadingTempJson);
-                sceneTempObject["heading"] = tempHeadingTempJson;
-                prevSceneNumber = currentSceneNumber;
+                sceneTitleTempObject["scene_id"] = divId;
+                sceneTitleTempObject["scene_heading"] = tempSceneHeadingTempJson;
+                prevSceneTitleNumber = currentSceneTitleNumber;
             } else {
-                var tempBodyTypeJson = {
-                    "div_id": divId,
-                    "type": blockType,
-                    "lang": "en",
-                    "charset": "utf8",
-                    "dir": "ltr",
-                    "omitted": false,
-                    "locked": false,
-                    "content": {
-                        "en":  domNodeObject.innerHTML
-                    }
-                };
-                sceneBodyTempArray.push(tempBodyTypeJson);                
-            }
+                var isSlugline = domNodeObject.dataset.slugline;
+                if (isSlugline) {
+                    currentSluglineNumber = domNodeObject.dataset.slugline;
+                }
+                //console.log("currentSluglineNumber==>" + currentSluglineNumber);
+                if(prevSluglineNumber!=currentSluglineNumber) {
+                    if(currentSluglineNumber > 1 && prevSluglineNumber) {
+                        sluglineTempObject["slugline_body"] = sluglineBodyTempArray;
+                        sluglineTempObject["slugline_htmlcontent"] = sluglineHTMLTempString;
+                        sluglineTempObject["slugline_locations"] = sluglineLocationTempArray;
+                        sluglineTempObject["slugline_characters"] = sluglineCharacterTempArray;
+                        tempSluglineArray.push(sluglineTempObject);//insert previous slugline temp json top main json object
 
-            sceneHTMLTempString += domNodeObject.outerHTML;
+                        sluglineBodyTempArray = [], sluglineLocationTempArray = [], sluglineCharacterTempArray = [];
+                        sluglineHTMLTempString = "";
+                        sluglineTempObject = {"slugline_id": "", "slugline_locations":[], "slugline_characters":[], "slugline_elements":[], "slugline_heading": {}, "slugline_body": [], "slugline_htmlcontent": ""};
+                    }
+                    var sluglineScript = StoryeditorComponent.getSluglineHeadingInfo(domNodeObject.innerHTML);
+                    //console.log(sluglineScript);
+                    var tempHeadingTempJson = {
+                        "div_id": divId,
+                        "numbering": isSlugline,
+                        "content": {
+                            "en":  domNodeObject.innerHTML
+                        },
+                        "context": {
+                            "en": sluglineScript ? sluglineScript.sluglineType : ""
+                        },
+                        "setting": {
+                            "en": sluglineScript ? sluglineScript.location : ""
+                        },
+                        "sequence": {
+                            "en": sluglineScript ? sluglineScript.exactTime : ""
+                        }
+                    };
+                    //console.log(tempHeadingTempJson);
+                    sluglineTempObject["slugline_id"] = divId;
+                    sluglineTempObject["slugline_heading"] = tempHeadingTempJson;
+                    if(sluglineScript.location && isSlugline) {
+                        let locationName = sluglineScript.location;
+                        if(sluglineLocationTempArray.indexOf(locationName)==-1) {
+                            sluglineLocationTempArray.push(locationName);
+                        }
+                        if(sceneTempLocationArray.indexOf(locationName)==-1) {
+                            sceneTempLocationArray.push(locationName);
+                        }
+                    }
+                    prevSluglineNumber = currentSluglineNumber;
+                } else {
+                    var tempBodyTypeJson = {
+                        "div_id": divId,
+                        "type": blockType,
+                        "lang": "en",
+                        "charset": "utf8",
+                        "dir": "ltr",
+                        "omitted": false,
+                        "locked": false,
+                        "content": {
+                            "en":  domNodeObject.innerHTML
+                        }
+                    };
+                    sluglineBodyTempArray.push(tempBodyTypeJson);  
+                    if(blockType == "character") {
+                        let characterName = domNodeObject.innerHTML;
+                        if(sluglineCharacterTempArray.indexOf(characterName)==-1) {
+                            sluglineCharacterTempArray.push(characterName);
+                        }
+                        if(sceneTempCharacterArray.indexOf(characterName)==-1) {
+                            sceneTempCharacterArray.push(characterName);
+                        }
+                    }              
+                }
+                sluglineHTMLTempString += domNodeObject.outerHTML;
+            }
+            sceneTitleHTMLTempString += domNodeObject.outerHTML;
         }
     });
-    //if(tempArray.length > 0) {
-        sceneTempObject["body"] = sceneBodyTempArray;
-        sceneTempObject["htmlcontent"] = sceneHTMLTempString;
-        tempArray.push(sceneTempObject);//insert previous scene / first scene temp json top main json object
-    //}
+    sluglineTempObject["slugline_body"] = sluglineBodyTempArray;
+    sluglineTempObject["slugline_htmlcontent"] = sluglineHTMLTempString;
+    sluglineTempObject["slugline_locations"] = sluglineLocationTempArray;
+    sluglineTempObject["slugline_characters"] = sluglineCharacterTempArray;
+    tempSluglineArray.push(sluglineTempObject);//insert previous slugline temp json top main json object
+
+    sceneTitleTempObject["scene_body"] = tempSluglineArray;
+    sceneTitleTempObject["htmlcontent"] = sceneTitleHTMLTempString;
+    sceneTitleTempObject["locations"] = sceneTempLocationArray;
+    sceneTitleTempObject["characters"] = sceneTempCharacterArray;
+    tempArray.push(sceneTitleTempObject);//insert previous sceneTitle / first sceneTitle temp json top main json object
     //console.log(tempArray);
-    const user = this.authService.userValue;
     finalJsonObject = tempArray;
-    console.log(finalJsonObject);
-    //console.log(JSON.stringify(finalJsonObject));
     this.scenesObject = finalJsonObject;
-    //console.log(this.scenesObject);
     //var currentHTMLString = quill.editor.root.innerHTML;
     //console.log(currentHTMLString);
   }
@@ -561,7 +675,8 @@ export class StoryeditorComponent {
   saveScenes() {
     const quill = this.editorInstance.quillEditor;
     this.generateJsonObject(quill);
-    //console.log(this.scenesObject);
+    console.log(this.scenesObject);
+    //console.log(JSON.stringify(this.scenesObject));
     this.contentChanged.emit(this.scenesObject);
   }
 
@@ -572,15 +687,17 @@ export class StoryeditorComponent {
     /*console.log(node);
     console.log(context);
     console.log(range);*/
-    if (node && !context.empty && !context.prefix && range && range.length === 0) {
+    //if (node && !context.empty && !context.prefix && range && range.length === 0) {
+    if (node && !context.prefix && range && range.length === 0) {
         var prev = node ? node.prev : null;
         /*console.log(prev);
         console.log(StoryeditorComponent.getBlotType(node));
         console.log(StoryeditorComponent.getBlotType(prev));*/
-        if (prev && StoryeditorComponent.getBlotType(node) !== StoryeditorComponent.getBlotType(prev)) {
+        if (prev && StoryeditorComponent.getBlotType(node.domNode) !== StoryeditorComponent.getBlotType(prev.domNode)) {
             return false;
         }
     }
+    StoryeditorComponent.cursorPos = range.index;
     return true;
   }
 
@@ -631,10 +748,10 @@ export class StoryeditorComponent {
           break;
   
           case StoryeditorComponent.BlotTypes.transition.name:
-            nextBlot = StoryeditorComponent.BlotTypes.scene.name;
+            nextBlot = StoryeditorComponent.BlotTypes.slugline.name;
           break;
 
-          case StoryeditorComponent.BlotTypes.scene.name:
+          case StoryeditorComponent.BlotTypes.slugline.name:
             nextBlot = StoryeditorComponent.BlotTypes.action.name;
           break;
         }
@@ -665,13 +782,13 @@ export class StoryeditorComponent {
         //console.log(range);
         //console.log(context);
         if(isEmpty) {
-            //nextBlot = StoryeditorComponent.BlotTypes.scene.name;
+            //nextBlot = StoryeditorComponent.BlotTypes.slugline.name;
             StoryeditorComponent.showPopup(quillEditor, StoryeditorComponent.popupTypes.BlotTypes);
         } else {
             var node = StoryeditorComponent.getCurrentBlot(quillEditor, range.index);
             //console.log("node==>");
             //console.log(node);
-            if (currentBlot === StoryeditorComponent.BlotTypes.scene.name) {
+            if (currentBlot === StoryeditorComponent.BlotTypes.slugline.name) {
                 var nextPopup = StoryeditorComponent.getNextPopup(quillEditor, node);                
                 if (nextPopup) {
                     StoryeditorComponent.showPopup(quillEditor, StoryeditorComponent.popupTypes[nextPopup]);
@@ -682,6 +799,17 @@ export class StoryeditorComponent {
                 }
             } else {
                 switch (currentBlot) {
+
+                    case StoryeditorComponent.BlotTypes.scenetitle.name:
+                        nextBlot = StoryeditorComponent.BlotTypes.slugline.name;
+                        popupType = StoryeditorComponent.popupTypes.SluglineType.name;
+                    break;
+
+                    case StoryeditorComponent.BlotTypes.note.name:
+                        nextBlot = StoryeditorComponent.BlotTypes.slugline.name;
+                        popupType = StoryeditorComponent.popupTypes.SluglineType.name;
+                    break;
+
                     case StoryeditorComponent.BlotTypes.character.name:
                         nextBlot = StoryeditorComponent.BlotTypes.dialogue.name;
                     break;
@@ -695,8 +823,8 @@ export class StoryeditorComponent {
                     break;
             
                     case StoryeditorComponent.BlotTypes.transition.name:
-                        nextBlot = StoryeditorComponent.BlotTypes.scene.name;
-                        popupType = StoryeditorComponent.popupTypes.SceneType.name;
+                        nextBlot = StoryeditorComponent.BlotTypes.slugline.name;
+                        popupType = StoryeditorComponent.popupTypes.SluglineType.name;
                     break;
             
                     case StoryeditorComponent.BlotTypes.action.name:
@@ -706,8 +834,8 @@ export class StoryeditorComponent {
                             if (prefix.match(/fade out/gi)) {
                                 nextBlot = StoryeditorComponent.BlotTypes.action.name;
                             } else {
-                                nextBlot = StoryeditorComponent.BlotTypes.scene.name;
-                                popupType = StoryeditorComponent.popupTypes.SceneType.name;
+                                nextBlot = StoryeditorComponent.BlotTypes.slugline.name;
+                                popupType = StoryeditorComponent.popupTypes.SluglineType.name;
                             }
                         } else {
                             nextBlot = StoryeditorComponent.BlotTypes.action.name;
@@ -729,19 +857,6 @@ export class StoryeditorComponent {
                     StoryeditorComponent.showPopup(quillEditor, StoryeditorComponent.popupTypes[popupType]);
                 }
             }
-
-            /*if(currentBlot == StoryeditorComponent.BlotTypes.action.name) {
-                //console.log("Enter key pressed==>Current==>" + currentBlot);            
-                StoryeditorComponent.currentBlot = currentBlot;
-                StoryeditorComponent.insertEmbed(quillEditor, node, currentBlot, true);
-            } else {      
-                //console.log("Next==>" + nextBlot);
-                if(nextBlot) {
-                    StoryeditorComponent.currentBlot = nextBlot;
-                    StoryeditorComponent.insertEmbed(quillEditor, node, nextBlot, true);
-                    return nextBlot;
-                }         
-            }*/
         }
     }
   }
@@ -774,9 +889,9 @@ export class StoryeditorComponent {
     var val = StoryeditorComponent.processNodeValue(quillEditor, node),
         hasVal = val && val.trim().length > 1;
     switch (StoryeditorComponent.getBlotType(node)) {
-        case StoryeditorComponent.BlotTypes.scene.value:
-            if (!StoryeditorComponent.hasSceneType(node)) {
-                return 'SceneType';
+        case StoryeditorComponent.BlotTypes.slugline.value:
+            if (!StoryeditorComponent.hasSluglineType(node)) {
+                return 'SluglineType';
             } else if (!StoryeditorComponent.hasLocation(node)) {
                 return 'Location';
             } else if (!StoryeditorComponent.hasDayTime(node)) {
@@ -814,17 +929,17 @@ export class StoryeditorComponent {
       var blotType = StoryeditorComponent.getBlotType(node);
       //console.log(blotType);
       //console.log(StoryeditorComponent.isFirstTime);
-      //if is first scene
-      if (StoryeditorComponent.isFirstTime && quillEditor.scroll.children.length === 1 && StoryeditorComponent.getNodeValue(quillEditor, node).trim() === '' && blotType !== StoryeditorComponent.BlotTypes.scene.value) {
+      //if is first slugline
+      if (StoryeditorComponent.isFirstTime && quillEditor.scroll.children.length === 1 && StoryeditorComponent.getNodeValue(quillEditor, node).trim() === '' && blotType !== StoryeditorComponent.BlotTypes.slugline.value) {
           StoryeditorComponent.isFirstTime = false;
           if (StoryeditorComponent.isPopupOpen) {
             StoryeditorComponent.hidePopupList();
             //console.log('close popup');
           }
-          node = StoryeditorComponent.changeScriptFormat(quillEditor, StoryeditorComponent.BlotTypes.scene.name);
+          node = StoryeditorComponent.changeScriptFormat(quillEditor, StoryeditorComponent.BlotTypes.scenetitle.name);
           offset = node.offset();
-          nextPopup = StoryeditorComponent.popupTypes.SceneType.name;
-          //console.log("first scene==>" + nextPopup);
+          nextPopup = StoryeditorComponent.popupTypes.SluglineType.name;
+          //console.log("first slugline==>" + nextPopup);
       }
       var cursorParId = node?node.domNode.id:0;
       //console.log(cursorParId);
@@ -848,18 +963,18 @@ export class StoryeditorComponent {
           var offset1 = node.offset();
           //console.log("outside loop==>" + blotType + "<===>" + offset1);
           if (type === 'onTextChange') {
-              if (blotType === StoryeditorComponent.BlotTypes.transition.value || blotType === StoryeditorComponent.BlotTypes.scene.value && nextPopup === StoryeditorComponent.popupTypes.SceneType.name || blotType === StoryeditorComponent.BlotTypes.character.value && nextPopup === StoryeditorComponent.popupTypes.Character.name) {
+              if (blotType === StoryeditorComponent.BlotTypes.transition.value || blotType === StoryeditorComponent.BlotTypes.slugline.value && nextPopup === StoryeditorComponent.popupTypes.SluglineType.name || blotType === StoryeditorComponent.BlotTypes.character.value && nextPopup === StoryeditorComponent.popupTypes.Character.name) {
                   offset = offset1;
               } else {
                   var hasSpaceBefore,
                       val = StoryeditorComponent.getNodeValue(quillEditor, node),
                       prevText = quillEditor.editor.getText(offset1, StoryeditorComponent.cursorPos - offset1);
-                  if (blotType === StoryeditorComponent.BlotTypes.scene.value && nextPopup) {
+                  if (blotType === StoryeditorComponent.BlotTypes.slugline.value && nextPopup) {
                       //onSpaceLineAdded
                       var hasLineBefore = prevText.match(/ -(\s)*$/);
                       if (hasLineBefore) {
                           if (!prevText.match(/ - $/)) {
-                             StoryeditorComponent.setSceneHeader(quillEditor, node, prevText.replace(/ -(\s)*$/, ' - '));
+                             StoryeditorComponent.setSluglineHeader(quillEditor, node, prevText.replace(/ -(\s)*$/, ' - '));
                           }
                           offset = StoryeditorComponent.cursorPos;
                       }
@@ -871,6 +986,7 @@ export class StoryeditorComponent {
                               if (isEmpty) {
                                   var index = StoryeditorComponent.cursorPos, l = node.length();
                                   if (l === 0) {// remove the space
+                                    console.log("deleteText called==>");
                                     quillEditor.editor.deleteText(StoryeditorComponent.cursorPos - 1, 1, Quill.sources.API);
                                   } else { //range is selected so remove all the selected  text
                                       StoryeditorComponent.setNodeValue(quillEditor, node, '');
@@ -894,8 +1010,8 @@ export class StoryeditorComponent {
                   } else if (blotType === StoryeditorComponent.BlotTypes.action.value) {
                       //onDot
                       if (prevText.match(/(int|ext)(\.)$/gi)) {
-                          node = StoryeditorComponent.changeScriptFormat(quillEditor, StoryeditorComponent.BlotTypes.scene.name);
-                          StoryeditorComponent.setSceneHeader(quillEditor, node, val);
+                          node = StoryeditorComponent.changeScriptFormat(quillEditor, StoryeditorComponent.BlotTypes.slugline.name);
+                          StoryeditorComponent.setSluglineHeader(quillEditor, node, val);
                           nextPopup = StoryeditorComponent.popupTypes.Location.name;
                           offset = StoryeditorComponent.cursorPos;
                       }
@@ -956,8 +1072,12 @@ export class StoryeditorComponent {
 
         index = index + 1;
 
-        if (format === StoryeditorComponent.BlotTypes.scene.name) {
-            _this.autosetSceneNumbers(quillEditor);
+        if (format === StoryeditorComponent.BlotTypes.slugline.name) {
+            _this.autosetSluglineNumbers(quillEditor);
+        }
+
+        if (format === StoryeditorComponent.BlotTypes.scenetitle.name) {
+            _this.autosetSluglineNumbers(quillEditor);
         }
 
         if (!removeExtraPar) {
@@ -967,8 +1087,8 @@ export class StoryeditorComponent {
         _this.setSelection(quillEditor, index);
         _this.setCursorPosition(quillEditor, true);
   }
-  static autosetSceneNumbers = function (quillEditor, renumber = '') {
-    //console.log('ScriptingModule.prototype.autosetSceneNumbers');
+  static autosetSluglineNumbers = function (quillEditor, renumber = '') {
+    //console.log('ScriptingModule.prototype.autosetSluglineNumbers');
     var _this = StoryeditorComponent;
     var isLocked, isLockedFirst;
     if (renumber) {//sort based on numbers
@@ -976,40 +1096,40 @@ export class StoryeditorComponent {
         if (isLocked) {
             _this.isScriptLockedFirst = false;
         }
-        StoryeditorComponent.setNumericalSceneNumbers(quillEditor);
+        StoryeditorComponent.setNumericalSluglineNumbers(quillEditor);
         if (isLocked) {
             _this.isScriptLockedFirst = true;
         }
     } else if (_this.isScriptLockedFirst) {
-        StoryeditorComponent.setAlphaNumericalSceneNumbers(quillEditor);
+        StoryeditorComponent.setAlphaNumericalSluglineNumbers(quillEditor);
     } else {
-        StoryeditorComponent.setNumericalSceneNumbers(quillEditor);
+        StoryeditorComponent.setNumericalSluglineNumbers(quillEditor);
     }    
   };
 
-  static setNumericalSceneNumbers = function (quillEditor) {
-    //console.log('setNumericalSceneNumbers');
+  static setNumericalSluglineNumbers = function (quillEditor) {
+    //console.log('setNumericalSluglineNumbers');
     /*if (_this.isScriptLockedFirst) {
         return;
     }*/
     var changed = false;
-    StoryeditorComponent.processEmptySceneNumber(quillEditor, function (node, s, sn) {
+    StoryeditorComponent.processEmptySluglineNumber(quillEditor, function (node, s, sn) {
         if (!s || s && (s.n !== sn || s.b || s.a)) {
             changed = true;
-            //console.log("setNumericalSceneNumbers function called===>" + sn);
-            StoryeditorComponent.setScene(node, sn);
+            //console.log("setNumericalSluglineNumbers function called===>" + sn);
+            StoryeditorComponent.setSlugline(node, sn);
         }
     });
     if (changed) {
-        StoryeditorComponent.sceneNumbersChanged = true;
+        StoryeditorComponent.sluglineNumbersChanged = true;
     }
  }
- static setAlphaNumericalSceneNumbers = function (quillEditor) {
+ static setAlphaNumericalSluglineNumbers = function (quillEditor) {
      var _this = StoryeditorComponent;
     if (!_this.isScriptLockedFirst) {
         return;
     }
-    //console.log('setNumericalSceneNumbers');
+    //console.log('setNumericalSluglineNumbers');
     var node, i = 0, j = -1,
         ch = quillEditor.scroll.children,
         l = ch && ch.length > 0 ? ch.length : 0, prev;
@@ -1020,10 +1140,10 @@ export class StoryeditorComponent {
             if (!node) {
                 break;
             }
-            if (_this.getBlotType(node) === _this.BlotTypes.scene.value) {
+            if (_this.getBlotType(node) === _this.BlotTypes.slugline.value || _this.getBlotType(node) === _this.BlotTypes.scenetitle.value) {
                 j++;
-                var s = _this.getSceneNumber(node.domNode);
-                if (!s || s && (s.n === undefined || s.n === null)) {//if there is no scene upfront start them with 1
+                var s = _this.getSluglineNumber(node.domNode, node);
+                if (!s || s && (s.n === undefined || s.n === null)) {//if there is no slugline upfront start them with 1
                     el = {node: node, pos: j};
                     el.prev = prev ? prev : null;
                     unnumbered.push(el);
@@ -1046,7 +1166,7 @@ export class StoryeditorComponent {
 
                     function process(el, s) {
                         if (s.a) {
-                            var val = getCharFromScene(s.a);
+                            var val = getCharFromSlugline(s.a);
                             //keep only max
                             el.maxLetter = el.maxLetter === undefined ? val : (el.maxLetter > val ? el.maxLetter : val);
                         }
@@ -1071,20 +1191,20 @@ export class StoryeditorComponent {
                         prev = el.prev;
                     if (prev) {
                         if (lastIncremented) {
-                            StoryeditorComponent.setScene(el.node, (++lastIncremented).toString());
-                            //el.node.setScene((++lastIncremented).toString());
+                            StoryeditorComponent.setSlugline(el.node, (++lastIncremented).toString());
+                            //el.node.setSlugline((++lastIncremented).toString());
                         } else {
                             for (var j = 0; j < nl; j++) {
                                 var sc = numbered[j];
                                 if (sc.n === prev) {
-                                    if (hasLastItem && el.pos > lastPos) {//prev is last element -> increment scene number
+                                    if (hasLastItem && el.pos > lastPos) {//prev is last element -> increment slugline number
                                         lastIncremented = prev + 1;
-                                        StoryeditorComponent.setScene(el.node, (lastIncremented).toString());
-                                        //el.node.setScene(lastIncremented.toString());
+                                        StoryeditorComponent.setSlugline(el.node, (lastIncremented).toString());
+                                        //el.node.setSlugline(lastIncremented.toString());
                                     } else {
                                         var maxLetter = sc.maxLetter === undefined ? 0 : (sc.maxLetter + 1);
-                                        StoryeditorComponent.setScene(el.node, getSceneWithChar(prev, maxLetter));
-                                        //el.node.setScene(getSceneWithChar(prev, maxLetter));//prefserve after
+                                        StoryeditorComponent.setSlugline(el.node, getSluglineWithChar(prev, maxLetter));
+                                        //el.node.setSlugline(getSluglineWithChar(prev, maxLetter));//prefserve after
                                         numbered[j].maxLetter = maxLetter;
                                     }
                                     break;
@@ -1094,31 +1214,31 @@ export class StoryeditorComponent {
                     } else {//there is no prev elements in front of first numbered
                         nullScMaxLetter = nullScMaxLetter === undefined ? 0 : (nullScMaxLetter + 1);
                         var sn = numbered.length > 0 ? (numbered[0].n - 1) : 1;
-                        StoryeditorComponent.setScene(el.node, getSceneWithChar(0, nullScMaxLetter));
-                        //el.node.setScene(getSceneWithChar(0, nullScMaxLetter));//prefserve after
+                        StoryeditorComponent.setSlugline(el.node, getSluglineWithChar(0, nullScMaxLetter));
+                        //el.node.setSlugline(getSluglineWithChar(0, nullScMaxLetter));//prefserve after
                     }
                 }
             } else {//order alphabetically
                 for (i = 0; i < ul; i++) {
                     var el = unnumbered[i];
-                    StoryeditorComponent.setScene(el.node, (i + 1));
-                    //el.node.setScene(i + 1);
+                    StoryeditorComponent.setSlugline(el.node, (i + 1));
+                    //el.node.setSlugline(i + 1);
                 }
             }
         }
     }
 
-    function getSceneWithChar(scene, letter) {
-        return scene.toString() + String.fromCharCode('A'.charCodeAt(0) + letter);
+    function getSluglineWithChar(slugline, letter) {
+        return slugline.toString() + String.fromCharCode('A'.charCodeAt(0) + letter);
     }
 
-    function getCharFromScene(scene) {
-        return scene.toUpperCase().charCodeAt(0) - 'A'.charCodeAt(0);
+    function getCharFromSlugline(slugline) {
+        return slugline.toUpperCase().charCodeAt(0) - 'A'.charCodeAt(0);
     }
 }
-static hasMissingSceneNumbers = function(_this) {
+static hasMissingSluglineNumbers = function(_this) {
     var hasEmpty = false;
-    StoryeditorComponent.processEmptySceneNumber(_this, function (node, s) {
+    StoryeditorComponent.processEmptySluglineNumber(_this, function (node, s) {
         if (!s) {
             hasEmpty = true;
             return true;
@@ -1128,9 +1248,9 @@ static hasMissingSceneNumbers = function(_this) {
     return hasEmpty;
 }
 
-static processEmptySceneNumber = function(_this, next) {    
-    //console.log("processEmptySceneNumber function called==>");
-    var node, i = 0, j = 0,
+static processEmptySluglineNumber = function(_this, next) {    
+    //console.log("processEmptySluglineNumber function called==>");
+    var node, i = 0, j = 0, k = 0,
         ch = _this.editor.scroll.children,
         l = ch && ch.length > 0 ? ch.length : 0;
     if (l > 0) {
@@ -1139,32 +1259,45 @@ static processEmptySceneNumber = function(_this, next) {
                 break;
             }
             //console.log(node);
-            if (StoryeditorComponent.getBlotType(node) === StoryeditorComponent.BlotTypes.scene.value) {
-                var s = StoryeditorComponent.getSceneNumber(node.domNode), sn;
+            if (StoryeditorComponent.getBlotType(node) === StoryeditorComponent.BlotTypes.slugline.value) {
+                var s = StoryeditorComponent.getSluglineNumber(node.domNode, node), sn;
                 sn = j + 1;
                 if (next(node, s, sn)) {
                     break;
                 }
                 j++;
+            } else if (StoryeditorComponent.getBlotType(node) === StoryeditorComponent.BlotTypes.scenetitle.value) {
+                var s = StoryeditorComponent.getSluglineNumber(node.domNode, node), sn;
+                sn = k + 1;
+                if (next(node, s, sn)) {
+                    break;
+                }
+                k++;
             }
             i++;
         }
     }
 }
-static getSceneNumber = function(domNode) {
-    var scene = domNode.dataset.scene;
-    if (!scene) {
+static getSluglineNumber = function(domNode, node) {
+    var dataNumber;
+    if (StoryeditorComponent.getBlotType(node) === StoryeditorComponent.BlotTypes.slugline.value) {
+        dataNumber = domNode.dataset.slugline;
+    } else if (StoryeditorComponent.getBlotType(node) === StoryeditorComponent.BlotTypes.scenetitle.value) {
+        dataNumber = domNode.dataset.scenetitle;
+    }
+    
+    if (!dataNumber) {
         return null;
     }
 
-    var m = scene.match(/\d+/);
+    var m = dataNumber.match(/\d+/);
     if (m) {
         var ns = m[0], index = m.index, n, a, b;
         if (index > 0) {
-            b = scene.substring(0, index - 1);
+            b = dataNumber.substring(0, index - 1);
         }
-        if (index + 1 < scene.length) {
-            a = scene.substring(index + ns.length);
+        if (index + 1 < dataNumber.length) {
+            a = dataNumber.substring(index + ns.length);
         }
         n = parseInt(ns, 10);
         if (n !== null || n !== undefined) {
@@ -1182,32 +1315,43 @@ static getSceneNumber = function(domNode) {
     return null;
 }
 
-static setScene = function(node, value) {
-    var name = 'data-scene';
+static setSlugline = function(node, value) {
+    var name;
+    if (StoryeditorComponent.getBlotType(node) === StoryeditorComponent.BlotTypes.slugline.value) {
+        name = 'data-slugline';
+    }  else if (StoryeditorComponent.getBlotType(node) === StoryeditorComponent.BlotTypes.scenetitle.value) {
+        name = 'data-scenetitle';
+    }
     var prop =  value ?  value : node.getAttribute(name),
         pl = prop ? prop.toString().toLowerCase() : null;
 
-    //console.log(value);
-    //console.log(StoryeditorComponent.getCurrentFormat(format));
-    //console.log(StoryeditorComponent.BlotTypes.scene.value);
-    //if (pl && pl !== '' && pl !== 'null' && StoryeditorComponent.currentBlot === StoryeditorComponent.BlotTypes.scene.value) {
-    if (pl && pl !== '' && pl !== 'null') {
-        /*console.log('setScene==>' + prop);
-        console.log('node==> ');
-        console.log(node);*/
-        node.domNode.setAttribute(name, prop);
-        node.domNode.dataset.scene = prop;
-    } else {
-        node.domNode.removeAttribute(name);
-        delete node.domNode.dataset.scene;
+    if (StoryeditorComponent.getBlotType(node) === StoryeditorComponent.BlotTypes.slugline.value) {
+        //if (pl && pl !== '' && pl !== 'null' && StoryeditorComponent.currentBlot === StoryeditorComponent.BlotTypes.slugline.value) {
+        if (pl && pl !== '' && pl !== 'null') {
+            node.domNode.setAttribute(name, prop);
+            node.domNode.dataset.slugline = prop;
+        } else {
+            node.domNode.removeAttribute(name);
+            delete node.domNode.dataset.slugline;
+        }
+    } else if (StoryeditorComponent.getBlotType(node) === StoryeditorComponent.BlotTypes.scenetitle.value) {
+        //if (pl && pl !== '' && pl !== 'null' && StoryeditorComponent.currentBlot === StoryeditorComponent.BlotTypes.scenetitle.value) {
+        if (pl && pl !== '' && pl !== 'null') {  
+            node.domNode.setAttribute(name, prop);
+            node.domNode.dataset.scenetitle = prop;
+        } else {
+            node.domNode.removeAttribute(name);
+            delete node.domNode.dataset.scenetitle;
+        }
     }
 }
   static getItemData = function () {
-    //return StoryeditorComponent.popupList.childNodes[StoryeditorComponent.popupInfo.itemIndex].dataset;
+    return StoryeditorComponent.popupListData[StoryeditorComponent.popupInfo.itemIndex];
   };
   static selectItem = function (quillEditor, value) {
     var _this = StoryeditorComponent;
     //console.log('selectItem function ()==>' + value);
+    //console.log('current cursorPos==>' + _this.cursorPos);
     var item;
     /*if (value === undefined) {
         try {
@@ -1236,14 +1380,14 @@ static setScene = function(node, value) {
             //console.log("popupTypeName==>" + _this.popupInfo.popupType + "<==textBeforePopup=>" + textBeforePopup + "<==textAfterPopup=>" + textAfterPopup);
 
             switch (_this.popupInfo.popupType) {
-                case _this.popupTypes.SceneType.name:
-                    _this.setSceneHeader(quillEditor, node, (textBeforePopup ? (textBeforePopup + ' ') : '') + value + ' ' + textAfterPopup);
+                case _this.popupTypes.SluglineType.name:
+                    _this.setSluglineHeader(quillEditor, node, (textBeforePopup ? (textBeforePopup + ' ') : '') + value + ' ' + textAfterPopup);
                     break;
                 case _this.popupTypes.Location.name:
-                    _this.setSceneHeader(quillEditor, node, textBeforePopup + StoryeditorComponent.LineSep + value + StoryeditorComponent.LineSep + textAfterPopup);
+                    _this.setSluglineHeader(quillEditor, node, textBeforePopup + StoryeditorComponent.LineSep + value + StoryeditorComponent.LineSep + textAfterPopup);
                     break;
                 case _this.popupTypes.DayTime.name:
-                    _this.setSceneHeader(quillEditor, node, textBeforePopup + StoryeditorComponent.LineSep + value);
+                    _this.setSluglineHeader(quillEditor, node, textBeforePopup + StoryeditorComponent.LineSep + value);
                     _this.insertEmbed(quillEditor, node, StoryeditorComponent.BlotTypes.action.name, true);//create next blot
                     break;
                 case _this.popupTypes.Character.name:
@@ -1256,7 +1400,7 @@ static setScene = function(node, value) {
                     _this.setNodeValue(quillEditor, node, value);
                     _this.hidePopupList();
                     var isFadeOut = value.match(/fade out/gi);
-                    _this.insertEmbed(quillEditor, node, (isFadeOut ? _this.BlotTypes.action : _this.BlotTypes.scene).name, true);
+                    _this.insertEmbed(quillEditor, node, (isFadeOut ? _this.BlotTypes.action : _this.BlotTypes.slugline).name, true);
                     if (!isFadeOut) {
                         _this.showPopup(quillEditor, StoryeditorComponent.popupTypes.BlotTypes);
                     }
@@ -1264,8 +1408,9 @@ static setScene = function(node, value) {
                 case _this.popupTypes.BlotTypes.name:
                     _this.hidePopupList();
                     if (!item) {
-                        //console.log(_this.popupInfo.popupType);
-                        //console.log(_this.popupTypes);
+                        /*console.log(_this.popupInfo.popupType);
+                        console.log(_this.popupTypes);
+                        console.log(value);*/
                         var blotTypeArray = _this.popupTypes[_this.popupInfo.popupType].values;
                         Object.keys(blotTypeArray).forEach(key => {
                             if (blotTypeArray[key].value === value) {
@@ -1283,104 +1428,104 @@ static setScene = function(node, value) {
     }
 };
 
-  static setSceneHeader = function (quillEditor, node, text) {
-    var sceneInfo = StoryeditorComponent.getSceneHeadingInfo(text);
+  static setSluglineHeader = function (quillEditor, node, text) {
+    var sluglineInfo = StoryeditorComponent.getSluglineHeadingInfo(text);
     var val = '';
-    if (sceneInfo.sceneType) {
-        val = sceneInfo.sceneType + ' ';
+    if (sluglineInfo.sluglineType) {
+        val = sluglineInfo.sluglineType + ' ';
     }
 
-    if (sceneInfo.location) {
-        val += sceneInfo.location + StoryeditorComponent.LineSep;
+    if (sluglineInfo.location) {
+        val += sluglineInfo.location + StoryeditorComponent.LineSep;
     }
 
-    if (sceneInfo.dayTime) {
-        val += sceneInfo.exactTime;
+    if (sluglineInfo.dayTime) {
+        val += sluglineInfo.exactTime;
     }
-    if (sceneInfo.sceneScript) {
-        StoryeditorComponent.setScene(node, sceneInfo.sceneScript);        
+    if (sluglineInfo.sluglineScript) {
+        StoryeditorComponent.setSlugline(node, sluglineInfo.sluglineScript);        
     }
 
     StoryeditorComponent.setNodeValue(quillEditor, node, val);
-    return sceneInfo
+    return sluglineInfo
   };
 
   static setCharactersLine = function (quillEditor, node, text) {
-      var sceneInfo = StoryeditorComponent.getCharactersInfo(text);
+      var sluglineInfo = StoryeditorComponent.getCharactersInfo(text);
       var val = '';
-      if (sceneInfo.charText) {
-          val = sceneInfo.charText;
+      if (sluglineInfo.charText) {
+          val = sluglineInfo.charText;
       }
 
-      if (sceneInfo.characterAp) {
-          val += ' ' + sceneInfo.characterAp;
+      if (sluglineInfo.characterAp) {
+          val += ' ' + sluglineInfo.characterAp;
       }
 
       StoryeditorComponent.setNodeValue(quillEditor, node, val);
   };
 
-  static hasSceneType = function (node) {
-      return StoryeditorComponent.hasSceneInfoProp(node, 'sceneType');
+  static hasSluglineType = function (node) {
+      return StoryeditorComponent.hasSluglineInfoProp(node, 'sluglineType');
   };
 
-  static getSceneType = function (node) {
-      StoryeditorComponent.getSceneInfoProp(node, 'sceneType');
+  static getSluglineType = function (node) {
+      StoryeditorComponent.getSluglineInfoProp(node, 'sluglineType');
   };
 
   static hasLocation = function (node) {
-      return StoryeditorComponent.hasSceneInfoProp(node, 'location');
+      return StoryeditorComponent.hasSluglineInfoProp(node, 'location');
   };
 
   static getLocation = function (node) {
-      return StoryeditorComponent.getSceneInfoProp(node, 'location');
+      return StoryeditorComponent.getSluglineInfoProp(node, 'location');
   };
 
   static hasDayTime = function (node) {
-      var val = StoryeditorComponent.getSceneInfoProp(node, 'dayTime');
+      var val = StoryeditorComponent.getSluglineInfoProp(node, 'dayTime');
       return val ? true : false;
   };
 
   static getDayTime = function (node) {
-      return StoryeditorComponent.getSceneInfoProp(node, 'exactTime');
+      return StoryeditorComponent.getSluglineInfoProp(node, 'exactTime');
   };
 
   static hasCharacter = function (node) {
-      return StoryeditorComponent.hasSceneInfoProp(node, 'charText');
+      return StoryeditorComponent.hasSluglineInfoProp(node, 'charText');
   };
 
   static getCharacter = function (node) {
-      return StoryeditorComponent.getSceneInfoProp(node, 'character');
+      return StoryeditorComponent.getSluglineInfoProp(node, 'character');
   };
 
   static hasCharacterAp = function (node) {
-      return StoryeditorComponent.hasSceneInfoProp(node, 'characterAp');
+      return StoryeditorComponent.hasSluglineInfoProp(node, 'characterAp');
   };
 
   static getCharacterAp = function (node) {
-      return StoryeditorComponent.getSceneInfoProp(node, 'characterAp');
+      return StoryeditorComponent.getSluglineInfoProp(node, 'characterAp');
   };
 
-  static setSceneInfoProp = function (node, prop, value) {
-      if (!node.domNode.sceneInfo) {
-          node.domNode.sceneInfo = {};
+  static setSluglineInfoProp = function (node, prop, value) {
+      if (!node.domNode.sluglineInfo) {
+          node.domNode.sluglineInfo = {};
       }
-      node.domNode.sceneInfo[prop] = value;
+      node.domNode.sluglineInfo[prop] = value;
   };
 
 
-  static hasSceneInfoProp = function (node, prop) {
-      var val = StoryeditorComponent.getSceneInfoProp(node, prop);
+  static hasSluglineInfoProp = function (node, prop) {
+      var val = StoryeditorComponent.getSluglineInfoProp(node, prop);
       return val && val.length > 1 ? true : false;
   };
 
-  static getSceneInfoProp = function (node, prop) {
-      var sceneInfo = node.domNode.sceneInfo;
+  static getSluglineInfoProp = function (node, prop) {
+      var sluglineInfo = node.domNode.sluglineInfo;
       //console.log(node);
-      //var sceneInfo;
-      if (!sceneInfo) {
+      //var sluglineInfo;
+      if (!sluglineInfo) {
           return false;
       }
-      return sceneInfo[prop];
+      return sluglineInfo[prop];
   };
 
   static popupSource(quillEditor, searchTerm, popupType) {
@@ -1401,7 +1546,7 @@ static setScene = function(node, value) {
         }) : [];
 
         //var values = popupTypes.values;
-
+        StoryeditorComponent.popupListData = values;
         //console.log(values);
 
         if (searchTerm && searchTerm.length > 0) {
@@ -1433,7 +1578,7 @@ static setScene = function(node, value) {
     //console.log('getLocations');
     var list = [], location, _this = this;
     quillEditor.editor.scroll.children.forEach(function (node) {
-        if (StoryeditorComponent.getBlotType(node) === StoryeditorComponent.BlotTypes.scene.value && StoryeditorComponent.selectedNode.domNode.id !== node.domNode.id) {
+        if (StoryeditorComponent.getBlotType(node) === StoryeditorComponent.BlotTypes.slugline.value && StoryeditorComponent.selectedNode.domNode.id !== node.domNode.id) {
             StoryeditorComponent.processNodeValue(quillEditor, node);
             location = StoryeditorComponent.getLocation(node);
             if (location) {
@@ -1506,9 +1651,9 @@ static setScene = function(node, value) {
     return exp && str && word ? StoryeditorComponent.getMatch(str, exp) : null;
   }
 
-  static getSceneHeadingInfo(name) {
-      //console.log("getSceneHeadingInfo==>" + name);
-    var result = {sceneScript: "", sceneType: "", dayTime: "", location: "", exactTime: ""};
+  static getSluglineHeadingInfo(name) {
+      //console.log("getSluglineHeadingInfo==>" + name);
+    var result = {sluglineScript: "", sluglineType: "", dayTime: "", location: "", exactTime: ""};
     if(name===''){return result;}
     var s = name.toLowerCase().trim().replace('\t', '').replace('\n', '').replace('  ', ' ').replace(/â€”/g, '-').replace(/â€“/, '-').replace(/--/, '-').replace(/\t/g, ' ').replace(/\u00A0/g, ' ').replace(/'/g, 'â€™').replace(/\((.*?)\)/, '').trim().replace(/-$/, '').trim();
     //check if day is sep by ', '
@@ -1531,18 +1676,18 @@ static setScene = function(node, value) {
 
     var firstpart = s.length>0?s[0].trim():'';
     if(firstpart.length>0) {
-        //check if contains scene number in front
+        //check if contains slugline number in front
         var match = StoryeditorComponent.getMatch(firstpart, /^[0-9]+[A-z]*(\.|\s)/g);
         if (match) {
-            result.sceneScript = match[0].trim();
+            result.sluglineScript = match[0].trim();
             firstpart = firstpart.replace(match[0], '').trim();
         }
     }
 
-    var k, el,prevType = null;//todo get from prev scene
+    var k, el,prevType = null;//todo get from prev slugline
     if (s.length > 0) {
-        var st = StoryeditorComponent.getSceneTypeService(firstpart.trim());
-        result.sceneType = StoryeditorComponent.getSceneByType(st.v);
+        var st = StoryeditorComponent.getSluglineTypeService(firstpart.trim());
+        result.sluglineType = StoryeditorComponent.getSluglineByType(st.v);
         var tlin = st.t.trim();
         if (tlin === '') {
             s.splice(0, 1);
@@ -1632,7 +1777,7 @@ static setScene = function(node, value) {
       return {r: 0};
   }
 
-  static getSceneByType(type){
+  static getSluglineByType(type){
       switch (type) {
           case 1: return 'INT.';
           case 2: return 'INT/EXT.';
@@ -1693,7 +1838,7 @@ static setScene = function(node, value) {
     return false;
   }
 
-  static getSceneTypeService(lt) {
+  static getSluglineTypeService(lt) {
     for (var j = 0, lj = StoryeditorComponent.ListTypes.length; j < lj; j++) {
         var el = StoryeditorComponent.ListTypes[j];
         var t = el.t;
@@ -1714,7 +1859,7 @@ static setScene = function(node, value) {
   static getBlotType(node) {
     //console.log("getBlotType==>" + StoryeditorComponent.getCurrentFormat(node.formats()));
     var blotType = StoryeditorComponent.BlotTypes[StoryeditorComponent.getCurrentFormat(node.formats())];
-    //var blotType = StoryeditorComponent.BlotTypes['scene'];
+    //var blotType = StoryeditorComponent.BlotTypes['slugline'];
     return blotType ? blotType.value : null;
   } 
   static setNodeValue = function (quillEditor, node, value) {
@@ -1722,7 +1867,7 @@ static setScene = function(node, value) {
     quillEditor.editor.deleteText(index, node.length() - 1, Quill.sources.API);
     quillEditor.editor.insertText(index, value, Quill.sources.API);
     if (!value || value === '') {
-        delete node.domNode.sceneInfo;
+        delete node.domNode.sluglineInfo;
     }
     StoryeditorComponent.setSelection(quillEditor, index + value.length);
     //console.log('setNodeValue: index: ' + index + '; value: ' + value);
@@ -1746,12 +1891,12 @@ static setScene = function(node, value) {
     //console.log(text);
     //console.log("blotType===>");
     //console.log(blotType);
-    if (blotType === StoryeditorComponent.BlotTypes.scene.value) {
-        domNode.sceneInfo = StoryeditorComponent.getSceneHeadingInfo(text);
+    if (blotType === StoryeditorComponent.BlotTypes.slugline.value) {
+        domNode.sluglineInfo = StoryeditorComponent.getSluglineHeadingInfo(text);
     } else if (blotType === StoryeditorComponent.BlotTypes.character.value) {
-        domNode.sceneInfo = StoryeditorComponent.getCharactersInfo(text);
+        domNode.sluglineInfo = StoryeditorComponent.getCharactersInfo(text);
     } else {
-        delete domNode.sceneInfo;
+        delete domNode.sluglineInfo;
     }
 
     return StoryeditorComponent.getNodeValue(quillEditor, node);
@@ -1761,7 +1906,7 @@ static setScene = function(node, value) {
   static changeScriptFormat = function (quillEditor, format, source = '') {
     //console.log('changeScriptFormat: ' + format);
     quillEditor.format(format, true, source ? source : Quill.sources.USER);
-    StoryeditorComponent.autosetSceneNumbers(quillEditor);
+    StoryeditorComponent.autosetSluglineNumbers(quillEditor);
     StoryeditorComponent.setSelection(quillEditor, StoryeditorComponent.cursorPos);
     return StoryeditorComponent.getCurrentBlot(quillEditor, StoryeditorComponent.cursorPos);
   };

@@ -9,16 +9,23 @@ import { ToastrService } from 'ngx-toastr';
 import { Router, ActivatedRoute } from '@angular/router';
 import { DatePipe } from '@angular/common';
 
+import { ComponentCanDeactivate } from '@app/shared/helpers/pending-changes.guard';
+import { HostListener } from '@angular/core';
+import { Observable } from 'rxjs/Observable';
+
 @Component({
   templateUrl: './editor.component.html',
   styleUrls: ['./editor.component.css']
 })
-export class EditorComponent implements OnInit {
+export class EditorComponent implements OnInit  {
+
   title = 'story-writing';
   dbScenesObject = {};
   project_id: string = "";
   document_id: string = "";
+  screenplay_id: string = "";
   loadEditor: boolean = false;
+  userChanged: boolean = false;
   editorContent: string = "";
   moduleInnerLoading: boolean = false;
 
@@ -40,6 +47,28 @@ export class EditorComponent implements OnInit {
     });
   }
 
+  // @HostListener allows us to also guard against browser refresh, close, etc.
+  @HostListener('window:beforeunload', ['$event'])
+  beforeUnloadHandler(event) {
+    if(this.userChanged) {
+      return false;
+    } else {
+      return true;
+    } 
+  }
+  
+  canDeactivate(): Observable<boolean> | Promise<boolean> | boolean {
+    // insert logic to check if there are pending changes here;
+    // returning true will navigate without confirmation
+    // returning false will show a confirm dialog before navigating away
+    //console.log("canDeactivate called==>", this.userChanged);
+    if(this.userChanged) {
+      return false;
+    } else {
+      return true;
+    } 
+  }
+
   fetchScenes() {
     this.moduleInnerLoading = true;
     const user = this.authService.userValue;
@@ -48,33 +77,37 @@ export class EditorComponent implements OnInit {
     .subscribe(
       data => {
         console.log(data);
-        //console.log(data.scenesList.length);
         if(data.success == true) {
           let count = data.scenesList.length;
           if(count > 0) {
             let dbScenesObject = data.scenesList[count-1];
-            let scenesList = JSON.parse(dbScenesObject.scenesList);
+            let scenesList;
+            this.screenplay_id = dbScenesObject._id;//screenplay - autoincrement id
+            try {
+              scenesList = JSON.parse(dbScenesObject.scenesList);
+            } catch (e) {
+              scenesList = dbScenesObject.scenesList;      
+            }
             this.dbScenesObject = dbScenesObject;
             //console.log(scenesList);
             this.editorContent = "";
             for (let [key, sceneObject] of Object.entries(scenesList)) {
-                //console.log(key);
-                //console.log(sceneObject);
                 if(sceneObject['htmlcontent']!=undefined) {
                     this.editorContent += sceneObject['htmlcontent'];
                 }
-                /*for (let [keyInner, sceneInnerObject] of Object.entries(sceneObject)) {
-                    console.log(keyInner);
-                    console.log(sceneInnerObject);
-                }*/
             }
-            //console.log(this.editorContent);             
           }
         }
+        //sample content to load and test
+        //this.editorContent = '<div class="divblottype_6" data-block="scenetitle" id="1b35f666-aecc-41a0-aad6-e72ea4986547e" data-scenetitle="1">Bigg Boss Season 4 - Week 1</div><div class="divblottype_0" data-block="slugline" id="1b35f666-aecc-41a0-aad6-e72ea487614e" data-slugline="1">INT. VIJAY TV SET - DAY</div><div class="divblottype_1" data-block="action" id="4ba7d2fe-311b-415c-8b08-815f43209b52">Introduction of all celebrities participating in the show</div><div class="divblottype_2" data-block="character" id="6f430772-25a8-4b05-a947-f01022b88439">KAMAL HAASAN</div><div class="divblottype_4" data-block="dialogue" id="a7d88723-44c3-4ae5-94f2-616a2b6eef0a">Welcome back to Bigg Boss - Season 4</div><div class="divblottype_1" data-block="action" id="9189b4ea-9257-4d82-b5c7-c9f6b9df5a81"><br></div><div class="divblottype_0" data-block="slugline" id="4ef6e268-a919-4272-9326-d1c3b435bb63" data-slugline="2">INT. VIJAY TV SET - AFTERNOON</div><div class="divblottype_1" data-block="action" id="4ba7d2fe-311b-415c-8b08-8fdghjjh52">2nd SL Introduction of all celebrities participating in the show</div><div class="divblottype_6" data-block="scenetitle" id="1bdfgr66-aecc-41a0-aad6-e72ea4986547e" data-scenetitle="2">Bigg Boss Season 4 - Week 2</div><div class="divblottype_0" data-block="slugline" id="1b387996-aecc-41a0-aad6-e72ea487614e" data-slugline="3">INT. VIJAY TV SET - NIGHT</div><div class="divblottype_1" data-block="action" id="4ba7d2fe-311b-415c-8b08-815f423efr552">Dance program of all celebrities participating in the show</div>';
         this.loadEditor = true;
         this.moduleInnerLoading = false;
       }
     );
+  }
+  updateUserChanged(userChangedContent: boolean) {
+    console.log("updateUserChanged called");
+    this.userChanged = userChangedContent;
   }
 
   saveScenes(scenesObject: any) {
@@ -84,22 +117,38 @@ export class EditorComponent implements OnInit {
     //console.log(user);
     let projectId = this.project_id ;
     let documentId = this.document_id ;
+    let screenplayId = this.screenplay_id ;
     let businessId = user.id ;
     var date = new Date();
     let createdDate = this.datePipe.transform(date,"yyyy-MM-dd");
     //console.log(productId);
-    console.log(scenesObject);
+    //console.log(screenplayId);
     this.moduleInnerLoading = true;
-    this.projectService.saveScenes(projectId, documentId, businessId, createdDate, scenesObject)
-    .subscribe(
-      data => {
-        console.log(data);
-        if(data.success == true) {
-          this.toastr.success(data.message, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
+    if(screenplayId == "") {
+      this.projectService.insertScripts(projectId, documentId, businessId, createdDate, scenesObject)
+      .subscribe(
+        data => {
+          console.log(data);
+          if(data.success == true) {
+            this.userChanged = false;
+            this.toastr.success(data.message, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
+          }
+          this.moduleInnerLoading = false;
         }
-        this.moduleInnerLoading = false;
-      }
-    );
+      );
+    } else {
+      this.projectService.updateScripts(projectId, documentId, businessId, screenplayId, scenesObject)
+      .subscribe(
+        data => {
+          console.log(data);
+          if(data.success == true) {
+            this.userChanged = false;
+            this.toastr.success(data.message, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
+          }
+          this.moduleInnerLoading = false;
+        }
+      );
+    }    
   }
   
 }
