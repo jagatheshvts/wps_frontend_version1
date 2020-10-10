@@ -32,10 +32,11 @@ export class ProjectService {
         }));
     }
 
-    createProject(projectname) {
-        return this.http.post<any>(`${environment.apiUrl}/project/create`, {projectname: projectname, projecttype: "serial", "projectrole": "admin"})
+    createProject(projectname, projecttype, featureslist, languageslist) {
+        return this.http.post<any>(`${environment.apiUrl}/project/create`, {projectname: projectname, featureslist: featureslist,
+            languageslist: languageslist, projecttype: projecttype, "projectrole": "admin"})
         .pipe(map(responseData => {
-            //console.log(responseData);
+            console.log(responseData);
             return responseData;
         }));
     }
@@ -71,6 +72,18 @@ export class ProjectService {
         return this.http.get<any>(`${environment.apiUrl}/scenes/fetchScenes?productId=` + projectId + `&documentId=` + documentId + `&businessId=` + businessId)
         .pipe(map(responseData => {
             //console.log(responseData);
+            return responseData;
+        }));
+    }
+
+    postFile(fileToUpload: File, projectId) {
+        const formData: FormData = new FormData();
+        const user = this.userValue;
+        formData.append('fileKey', fileToUpload, fileToUpload.name);
+        formData.append('project', projectId );
+        return this.http.post<any>(`${environment.apiUrl}/uploads`, formData)
+        .pipe(map(responseData => {
+            console.log(responseData);
             return responseData;
         }));
     }

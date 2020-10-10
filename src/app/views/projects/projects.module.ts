@@ -1,7 +1,7 @@
 import { NgModule, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
-import { ReactiveFormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ProjectsRoutingModule } from './projects-routing.module';
 import { ProjectsComponent } from './projects.component';
 import { ElementsComponent } from './elements/elements.component';
@@ -14,6 +14,7 @@ import {MatIconModule} from '@angular/material/icon';
 import { ProjectModalComponent } from './project-modal/project-modal.component';
 import { DocumentsComponent } from './documents/documents.component';
 import { QuillModule } from 'ngx-quill';
+import {MatStepperModule} from '@angular/material/stepper';
 
 @NgModule({
   declarations: [ProjectsComponent, ElementsComponent, ProjectModalComponent, ProjectdashboardComponent, DocumentsComponent],
@@ -27,6 +28,8 @@ import { QuillModule } from 'ngx-quill';
     MatToolbarModule,
     MatRadioModule,
     MatIconModule,
+    MatStepperModule,
+    FormsModule,
     QuillModule.forRoot()
   ],
   schemas: [ CUSTOM_ELEMENTS_SCHEMA ]

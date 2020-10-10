@@ -36,7 +36,14 @@
 
       <img [src]="project.url ? project.url : url" (click)="fileInput.click()"
       class="proimg0" [ngClass]="{'proimg0': !project.url, 'proimg1': project.url}">
-      <input type='file' style="display: none" (change)="onSelectFile($event, i)" #fileInput>
+      <input type='file' style="display: none" (change)="onSelectFile($event.target.files, i)" #fileInput>
+
+      <!-- <div class="form-group">
+        <label for="file">Choose File</label>
+        <input type="file"
+               id="file"
+               (change)="handleFileInput($event.target.files)">
+    </div> -->
 
 
     </div>

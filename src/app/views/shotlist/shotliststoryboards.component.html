@@ -123,7 +123,7 @@
     </button>
   </div>
   <div class="modal-body">
-    <p>{{selectedText}}</p>
+    <p [innerHtml]="htmlToAdd"></p>
   </div>
   <div class="modal-footer">
     <button type="button" class="btn btn-outline-dark btn-rounded" (click)="modal.close('ok')">Ok</button>

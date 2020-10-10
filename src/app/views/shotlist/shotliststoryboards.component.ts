@@ -27,6 +27,7 @@ export class ShotliststoryboardsComponent implements OnInit {
 
    }
   selectedText: string = '';
+  htmlToAdd: string = '';
   content0: string = "";
   ngOnInit(): void {
     this.colorpallet = this.ShotlistarrayComponent.Colorpallets;
@@ -108,9 +109,10 @@ export class ShotliststoryboardsComponent implements OnInit {
     if (window.getSelection) {
       text = window.getSelection().toString();
     } else {
-      text = "jello";
+      text = "Hello";
     }
-    this.selectedText = text;
+    // this.selectedText = text; 
+    this.htmlToAdd = `<div style="font-size: 20px;">` + text + `</div>`;
   }
 
   openSmall(content) {
