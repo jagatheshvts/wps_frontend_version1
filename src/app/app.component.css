@@ -48,13 +48,13 @@
 }
 :host ::ng-deep .ql-editor .divblottype_0::before, :host ::ng-deep .ql-editor .divblottype_0::after {
   width: calc(16px*2.5);
-  content: attr(data-scene);
+  content: attr(data-slugline);
   position: absolute;
 }
 :host ::ng-deep .ql-editor .divblottype_0, :host ::ng-deep .ql-editor .divblottype_1, :host ::ng-deep .ql-editor .divblottype_2, :host ::ng-deep .ql-editor .divblottype_6, :host ::ng-deep .ql-editor .divblottype_7, :host ::ng-deep .ql-editor .divblottype_9, :host ::ng-deep .ql-editor .divblottype_10 {
   margin-top: 16px;
 }
-:host ::ng-deep .ql-editor .divblottype_0, :host ::ng-deep .ql-editor .divblottype_7 {
+:host ::ng-deep .ql-editor .divblottype_0, :host ::ng-deep .ql-editor .divblottype_6 {
   margin-top: 32px;
 }
 :host ::ng-deep .ql-editor .divblottype_0, :host ::ng-deep .ql-editor .divblottype_2, :host ::ng-deep .ql-editor .divblottype_5, :host ::ng-deep .ql-editor .divblottype_6, :host ::ng-deep .ql-editor .divblottype_8 {
@@ -65,6 +65,29 @@
 }
 :host ::ng-deep .ql-editor .divblottype_0 {
   font-weight: 600;
+}
+:host ::ng-deep .ql-editor .divblottype_6::after {
+  left: 100%;
+  top: 0;
+  text-align: left;
+}
+:host ::ng-deep .ql-editor .divblottype_6::before {
+  right: 100%;
+  text-align: left;
+}
+:host ::ng-deep .ql-editor .divblottype_6::before, :host ::ng-deep .ql-editor .divblottype_6::after {
+  width: calc(16px*4);
+  content: "SC " attr(data-scenetitle);
+  position: absolute;
+}
+:host ::ng-deep .ql-editor .divblottype_6 {
+  font-weight: 600;
+  text-transform: uppercase;
+}
+:host ::ng-deep .ql-editor .divblottype_7 {
+  font-style: italic;
+  margin-top: 32px;
+  margin-bottom: 16px;
 }
 :host ::ng-deep .ql-editor .divblottype_2 {
   max-width: 67.23%;

@@ -20,8 +20,8 @@ export class ErrorInterceptor implements HttpInterceptor {
                 errorMessage = `Error: ${err.error.message}`;
             } else {
                 // Server-side errors
-                if (err.status === 401) {
-                    // auto logout if 401 response returned from api
+                if (err.status === 400) {
+                    // auto logout if 400 response returned from api
                     this.authService.logout();
                 }
                 const responseServerJson = err.error;
@@ -36,15 +36,39 @@ export class ErrorInterceptor implements HttpInterceptor {
                                 errorMessage = errorMessage ? errorMessage + "<br />" + errorMsg : errorMsg;                            
                             }
                         } 
+                        console.log("inside array");
                     } else if(!isArray) {
-                        if(responseServerJson.errors?.errors) {
-                            errorsArray = responseServerJson.errors.errors;
-                            for (let errorMsg of errorsArray) {
-                                if(errorMsg) {
-                                    //this.toastr.error(errorMsg, 'Error!', { timeOut: 5000, closeButton: true, progressBar: true });
-                                    errorMessage = errorMessage ? errorMessage + "<br />" + errorMsg : errorMsg;  
-                                }
-                            } 
+                        const isObject = responseServerJson.errors instanceof Object;
+                        if(isObject) {
+                            if(responseServerJson.errors?.errors) {
+                                errorsArray = responseServerJson.errors.errors;
+                                for (let errorMsg of errorsArray) {
+                                    if(errorMsg) {
+                                        //this.toastr.error(errorMsg, 'Error!', { timeOut: 5000, closeButton: true, progressBar: true });
+                                        errorMessage = errorMessage ? errorMessage + "<br />" + errorMsg : errorMsg;  
+                                    } else {
+                                        errorMessage = "Something went wrong. Try again later";
+                                    }
+                                } 
+                                console.log("inside object");
+                            }
+                            if(!errorMessage) {
+                                errorMessage = "Something went wrong. Try again later";
+                            }
+                        } else {
+                            if(responseServerJson.errors?.errors) {
+                                errorsArray = responseServerJson.errors.errors;
+                                for (let errorMsg of errorsArray) {
+                                    if(errorMsg) {
+                                        //this.toastr.error(errorMsg, 'Error!', { timeOut: 5000, closeButton: true, progressBar: true });
+                                        errorMessage = errorMessage ? errorMessage + "<br />" + errorMsg : errorMsg;  
+                                    }
+                                } 
+                                console.log("inside errors");
+                            }
+                            if(!errorMessage) {
+                                errorMessage = "Something went wrong. Try again later";
+                            }
                         }
                     }
 
@@ -57,6 +81,7 @@ export class ErrorInterceptor implements HttpInterceptor {
                     }
                 }
             }
+            console.log(errorMessage, errorsArray);
             if(errorMessage) {
                 //window.alert(errorMessage);
                 Swal.fire('Error!', errorMessage, 'error');//(Heading, message, Type of message)

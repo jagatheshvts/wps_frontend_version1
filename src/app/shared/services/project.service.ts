@@ -57,9 +57,18 @@ export class ProjectService {
         }));
     }
 
-    saveScenes(projectId, documentId, businessId, createdDate, scenesArray) {
+    insertScripts(projectId, documentId, businessId, createdDate, scenesArray) {
         const user = this.userValue;
         return this.http.post<any>(`${environment.apiUrl}/scenes/saveScenes`, {productId: projectId, documentId: documentId, businessId: businessId, createdBy: user.id, createdDate: createdDate, scenes: scenesArray})
+        .pipe(map(responseData => {
+            //console.log(responseData);
+            return responseData;
+        }));
+    }
+
+    updateScripts(projectId, documentId, businessId, screenplayId, scenesArray) {
+        const user = this.userValue;
+        return this.http.put<any>(`${environment.apiUrl}/scenes/updateScripts`, {productId: projectId, documentId: documentId, docId: screenplayId, businessId: businessId, scenesList: scenesArray})
         .pipe(map(responseData => {
             //console.log(responseData);
             return responseData;
