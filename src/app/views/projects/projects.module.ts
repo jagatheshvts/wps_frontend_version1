@@ -14,9 +14,10 @@ import {MatIconModule} from '@angular/material/icon';
 import { ProjectModalComponent } from './project-modal/project-modal.component';
 import { DocumentsComponent } from './documents/documents.component';
 import { QuillModule } from 'ngx-quill';
+import { ShotDivisonComponent } from './shot-divison/shot-divison.component';
 
 @NgModule({
-  declarations: [ProjectsComponent, ElementsComponent, ProjectModalComponent, ProjectdashboardComponent, DocumentsComponent],
+  declarations: [ProjectsComponent, ElementsComponent, ProjectModalComponent, ProjectdashboardComponent, DocumentsComponent, ShotDivisonComponent],
   entryComponents: [ProjectModalComponent],
   imports: [
     ReactiveFormsModule,
