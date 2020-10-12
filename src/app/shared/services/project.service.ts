@@ -32,11 +32,10 @@ export class ProjectService {
         }));
     }
 
-    createProject(projectname, projecttype, featureslist, languageslist) {
-        return this.http.post<any>(`${environment.apiUrl}/project/create`, {projectname: projectname, featureslist: featureslist,
-            languageslist: languageslist, projecttype: projecttype, "projectrole": "admin"})
+    createProject(projectname) {
+        return this.http.post<any>(`${environment.apiUrl}/project/create`, {projectname: projectname, projecttype: "serial", "projectrole": "admin"})
         .pipe(map(responseData => {
-            console.log(responseData);
+            //console.log(responseData);
             return responseData;
         }));
     }
@@ -58,9 +57,18 @@ export class ProjectService {
         }));
     }
 
-    saveScenes(projectId, documentId, businessId, createdDate, scenesArray) {
+    insertScripts(projectId, documentId, businessId, createdDate, scenesArray) {
         const user = this.userValue;
         return this.http.post<any>(`${environment.apiUrl}/scenes/saveScenes`, {productId: projectId, documentId: documentId, businessId: businessId, createdBy: user.id, createdDate: createdDate, scenes: scenesArray})
+        .pipe(map(responseData => {
+            //console.log(responseData);
+            return responseData;
+        }));
+    }
+
+    updateScripts(projectId, documentId, businessId, screenplayId, scenesArray) {
+        const user = this.userValue;
+        return this.http.put<any>(`${environment.apiUrl}/scenes/updateScripts`, {productId: projectId, documentId: documentId, docId: screenplayId, businessId: businessId, scenesList: scenesArray})
         .pipe(map(responseData => {
             //console.log(responseData);
             return responseData;
@@ -72,18 +80,6 @@ export class ProjectService {
         return this.http.get<any>(`${environment.apiUrl}/scenes/fetchScenes?productId=` + projectId + `&documentId=` + documentId + `&businessId=` + businessId)
         .pipe(map(responseData => {
             //console.log(responseData);
-            return responseData;
-        }));
-    }
-
-    postFile(fileToUpload: File, projectId) {
-        const formData: FormData = new FormData();
-        const user = this.userValue;
-        formData.append('fileKey', fileToUpload, fileToUpload.name);
-        formData.append('project', projectId );
-        return this.http.post<any>(`${environment.apiUrl}/uploads`, formData)
-        .pipe(map(responseData => {
-            console.log(responseData);
             return responseData;
         }));
     }
