@@ -7,6 +7,7 @@ import { QuillModule } from 'ngx-quill'
 import { StoryeditorComponent } from './storyeditor.component';
 import {MatToolbarModule} from '@angular/material/toolbar';
 import {MatTooltipModule} from '@angular/material/tooltip';
+import { PendingChangesGuard } from '@app/shared/helpers/pending-changes.guard';
 
 @NgModule({
   declarations: [EditorComponent, StoryeditorComponent],
@@ -17,6 +18,7 @@ import {MatTooltipModule} from '@angular/material/tooltip';
     MatToolbarModule,
     MatTooltipModule,
     QuillModule.forRoot()
-  ]
+  ],
+  providers: [PendingChangesGuard]
 })
 export class ScreenplayModule { }
