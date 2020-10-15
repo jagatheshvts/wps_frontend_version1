@@ -73,3 +73,119 @@ border-bottom: 4px solid #0095fc;
     color: white !important;
     background-color: #0877c3 !important;
   }
+
+ .cardHead {
+    padding: 5px;
+    margin-bottom: 0px;
+    color: #8e8e8e;
+    font-size: 17px !important;
+    font-weight: 500;
+  }
+
+ .cardbody  {
+  padding: 15px 10px 5px 10px;
+  cursor: pointer;
+  display: -webkit-inline-box !important;
+}
+
+.card{
+  box-shadow: 0 4px 8px 1px #0000000a, 0px 1px 3px #0000000a !important;
+  //box-shadow: 1px 2px 1px 0px #c5c5c50d, 1px 2px 4px 1px #31313112 !important;
+  border-radius: 0px !important;
+  margin-top: 8px !important;
+  margin-bottom: 8px !important;
+}
+
+::-webkit-scrollbar {
+  width: 0px;  /* Remove scrollbar space */
+  background: transparent;  /* Optional: just make scrollbar invisible */
+}
+/* Optional: show position indicator in red */
+::-webkit-scrollbar-track {
+  background: #f1f1f1; 
+}
+
+.uncheckicon{
+    // float: right;
+    // font-size: 20px;
+    // font-weight: 600;
+    // color: #e4e3e1;
+    color: #cacaca !important;
+    float: right !important;
+}
+
+.checkicon{
+  // color: #ffffff;
+  // background-color: #21de15;
+  // border-radius: 50%;
+  // font-size: 23px;
+  // font-weight: 600;
+  // float: right;
+  color: #21de15 !important;
+  float: right !important;
+}
+ 
+/* Handle */
+::-webkit-scrollbar-thumb {
+  background: #88888866; 
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+  background: #888; 
+}
+
+.textcont{
+  width: 100%;
+  border: 0.5px solid #8080801f;
+  outline: none;
+  padding: 10px;
+  margin: 0px;
+  height: 100px;
+  border-radius: 3px;
+  background-color: #f5f5f585;
+  resize: none;
+}
+
+.close {
+  padding: 6px 13px 6px 13px !important;
+  background-color: #0095fc !important;
+  outline: none !important;
+  border: none !important;
+  border-radius: 4px !important;
+  width: max-content !important;
+  color: white !important;
+  outline: none !important;
+ border: none !important;
+ float: none !important;
+ font-size: 14px !important;
+ font-weight: 400 !important;
+ line-height: 1.5 !important;
+ text-shadow: none !important;
+ opacity: inherit !important;
+}
+
+.close:hover {
+  background-color: #1b6ba2 !important;
+  outline: none !important;
+  border: none !important;
+  color: white !important;
+  outline: none !important;
+ border: none !important;
+ float: none !important;
+ font-size: 14px !important;
+ font-weight: 400 !important;
+ line-height: 1.5 !important;
+ text-shadow: none !important;
+ opacity: inherit !important;
+}
+
+.darkDotClass{
+  color: #8e8e8e !important;
+  font-size: 30px !important;
+}
+
+.lightDotClass{
+  color: #d4d4d4 !important;
+  font-size: 30px !important;
+}

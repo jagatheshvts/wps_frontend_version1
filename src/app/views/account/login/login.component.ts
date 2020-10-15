@@ -57,7 +57,7 @@ export class LoginComponent implements OnInit {
                     this.loading = false;
                 },
                 error => {
-                    //this.toastr.error('Username/password is incorrect', 'Login error!', { timeOut: 3000, closeButton: true, progressBar: true });
+                    this.toastr.error('Username/password is incorrect', 'Login error!', { timeOut: 3000, closeButton: true, progressBar: true });
                     this.loading = false;
                 });
     }

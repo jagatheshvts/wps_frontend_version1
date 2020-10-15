@@ -1,18 +1,14 @@
-import { Component, ViewChild, Input, Output, EventEmitter } from '@angular/core';
-
+import { Component, ViewChild, Input, Output, EventEmitter, OnInit, Renderer2 } from '@angular/core';
 import { QuillEditorComponent, EditorChangeContent, EditorChangeSelection } from 'ngx-quill';
-
 import { AuthService } from '@app/shared/services/auth.service';
-
 import { ProjectService } from '@app/shared/services/project.service';
-
 import { Router, ActivatedRoute } from '@angular/router';
-
 import Quill from 'quill/dist/quill';
-
 import * as uuid from 'uuid';
-
 import 'quill-mention';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { FormGroup, FormControl, FormBuilder, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { of } from 'rxjs';
 
 var Keyboard = Quill.import('modules/keyboard');
 var Parchment = Quill.import('parchment');
@@ -92,6 +88,19 @@ export class StoryeditorComponent {
   @Output() contentChanged: EventEmitter<any> = new EventEmitter();
 
   @Output() userChangedContent: EventEmitter<any> = new EventEmitter();
+
+  revisionlist = [
+
+    { revision: 'Lorem ipsum, dolor sit amet consectetur adipisicing elit', check : 'false' },
+    { revision: 'Libero quis beatae officia saepe perferendis voluptatum minima eveniet', check : 'false'},
+    { revision: 'voluptates dolorum, temporibus nisi maxime nesciunt totam', check : 'false'},
+    { revision: 'repudiandae commodi sequi dolor quibusdam sunt.', check : 'false'},
+    { revision: 'Content going to be Revise-2..!!', check : 'false'},
+    { revision: 'Content going to be Revise-1..!!', check : 'false'}
+];
+
+  selectedindex = 0;
+  selectedcontent = this.revisionlist[this.selectedindex].revision;
   
   public keyPressBindings: any;
   public modules: any;
@@ -101,7 +110,8 @@ export class StoryeditorComponent {
   static popupTypes: any;
   static KEYS: any;
   static popupListData: any;
-
+  confirmResut;
+  editorForm: FormGroup;
   userChanged: boolean = false;
 
   static cursorPos = 0;
@@ -169,6 +179,23 @@ export class StoryeditorComponent {
   editorStyle = {
     
   }
+  
+  enableDisableRule(event,index) {
+    this.selectedindex = index;
+    this.selectedcontent  = this.revisionlist[index].revision; 
+    var revisioncheck = this.revisionlist[index].check;
+    // console.log(revisioncheck);
+
+    if( revisioncheck == "true"){
+        this.revisionlist[index].check = 'false';
+    }
+    else {
+        this.revisionlist[index].check = 'true';
+    }
+
+    // console.log(this.revisionlist[index].check);
+
+}
 
   StoryeditorComponent = StoryeditorComponent;
 
@@ -176,7 +203,10 @@ export class StoryeditorComponent {
     private authService: AuthService,
     private projectService: ProjectService, 
     private router: Router,
-    private Activatedroute:ActivatedRoute
+    private Activatedroute:ActivatedRoute,
+    private modalService: NgbModal,
+    private renderer: Renderer2,
+    private formBuilder: FormBuilder
     ) {
 
     StoryeditorComponent.BlotTypes = {
@@ -235,6 +265,10 @@ export class StoryeditorComponent {
       delete: 46,
       comma: 188
     };
+
+    this.editorForm = new FormGroup({
+        editor: new FormControl(null)
+      })
 
     this.keyPressBindings = {
       // This will overwrite the default binding also named 'tab'
@@ -2042,4 +2076,24 @@ static setSlugline = function(node, value) {
         }
     }
   }
+
+  confirm(content) {
+    this.modalService.open(content, { ariaLabelledBy: 'modal-basic-title', centered: true })
+    .result.then((result) => {     
+      this.confirmResut = `Closed with: ${result}`;
+    }, (reason) => {
+      this.confirmResut = `Dismissed with: ${reason}`;
+    });
+  }
+
+  close(){
+
+      if(this.revisionlist[this.selectedindex].revision == this.selectedcontent){
+        console.log("Updated Revision : ", this.selectedcontent)
+      }
+      else if(this.revisionlist[this.selectedindex].revision != this.selectedcontent) {
+          console.log("Insert Revision :", this.selectedcontent)
+      }
+  }
+  
 }

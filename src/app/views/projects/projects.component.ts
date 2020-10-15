@@ -26,7 +26,7 @@ export class ProjectsComponent implements OnInit {
   moduleInnerLoading: boolean = false;
   toggle:boolean = true;
   url = "../../../assets/images/project_logo/joker.png";
-
+  fileToUpload: File = null;
   projects: any[] = [];
 
   constructor(
@@ -48,7 +48,7 @@ export class ProjectsComponent implements OnInit {
           this.projects = data.response;
         }
         this.moduleInnerLoading = false;
-        //console.log(this.projects);
+        console.log(this.projects);
       }
     );
   }
@@ -94,21 +94,42 @@ export class ProjectsComponent implements OnInit {
   }
 
 
-  onSelectFile(event, project_index) {
+  onSelectFile( files: FileList, project_index) {
 
-    this.toggle = !this.toggle;
+    this.fileToUpload = files.item(0);
 
-    console.log(project_index);
+    var projectId = this.projects[project_index]._id;
 
-    if (event.target.files && event.target.files[0]) {
+    if (files && files.item(0)) {
       var reader = new FileReader();
 
-      reader.readAsDataURL(event.target.files[0]); // read file as data url
+      reader.readAsDataURL(files.item(0)); // read file as data url
 
       reader.onload = (event) => { // called once readAsDataURL is completed
         // this.url = event.target.result;
-        this.projects[project_index].url = event.target.result;
+        // this.projects[project_index].url = event.target.result;
+        console.log(this.fileToUpload);
+
+        this.projectService.postFile(this.fileToUpload, projectId).subscribe(data => {
+
+          this.projects[project_index].url = event.target.result;
+
+          }, error => {
+            console.log(error);
+          });
       }
     }
   }
+
+//   handleFileInput(files: FileList) {
+//     this.fileToUpload = files.item(0);
+//     console.log(this.fileToUpload);
+//     this.projectService.postFile(this.fileToUpload).subscribe(data => {
+//       //console.log(data);
+//       // do something, if upload success
+//       }, error => {
+//         console.log(error);
+//       });
+// }
+
 }

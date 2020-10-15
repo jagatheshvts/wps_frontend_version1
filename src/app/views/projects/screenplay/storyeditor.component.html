@@ -1,53 +1,92 @@
- <div class="col-md-12 row">
-        <div class="col-md-8" style="margin-top: 15px;">
+<div class="col-md-12 row">
+    <div class="col-md-8" style="margin-top: 15px;">
 
-            <div id="toolbar" class="container">
-                <button class="ql-scenetitle buttonCustomClass" matTooltip="Scene Title" matTooltipClass="ttcls">
-                    <i class="i-Tag-5"></i>
-                </button>
-                <button class="ql-slugline buttonCustomClass" matTooltip="Slug line" matTooltipClass="ttcls">
-                    <i class="i-Landscape"></i>
-                </button>
-                <button class="ql-action buttonCustomClass"  matTooltip="Action" matTooltipClass="ttcls">
-                    <i class="i-Film"></i>
-                </button>
-                <button class="ql-character buttonCustomClass"
-                matTooltip="Character" matTooltipClass="ttcls">
+        <div id="toolbar" class="container">
+            <button class="ql-scenetitle buttonCustomClass" matTooltip="Scene Title" matTooltipClass="ttcls">
+                <i class="i-Tag-5"></i>
+            </button>
+            <button class="ql-slugline buttonCustomClass" matTooltip="Slug line" matTooltipClass="ttcls">
+                <i class="i-Landscape"></i>
+            </button>
+            <button class="ql-action buttonCustomClass" matTooltip="Action" matTooltipClass="ttcls">
+                <i class="i-Film"></i>
+            </button>
+            <button class="ql-character buttonCustomClass" matTooltip="Character" matTooltipClass="ttcls">
                 <i class="i-Add-UserStar"></i>
-                </button>
-                <button class="ql-paranthetical buttonCustomClass" matTooltip="Paranthetical" matTooltipClass="ttcls">
-                    <div style="transform: rotate(-120deg);">
+            </button>
+            <button class="ql-paranthetical buttonCustomClass" matTooltip="Paranthetical" matTooltipClass="ttcls">
+                <div style="transform: rotate(-120deg);">
                     <i class="i-Repeat-3"></i>
                 </div>
-                </button>
-                <button class="ql-dialogue buttonCustomClass"  matTooltip="Dialogue" matTooltipClass="ttcls">
-                    <i class="i-Speach-Bubble-13"></i>
-                </button>
-                <button class="ql-transition buttonCustomClass"  matTooltip="Transition" matTooltipClass="ttcls">
-                    <i class="i-Sync"></i>
-                </button>
-                <button class="ql-note buttonCustomClass"  matTooltip="Script Note" matTooltipClass="ttcls">
-                    <i class="i-File"></i>
-                </button>
-                <button class="butcss1 sn" (click)="saveScenes()">Save
-                    Script</button>
+            </button>
+            <button class="ql-dialogue buttonCustomClass" matTooltip="Dialogue" matTooltipClass="ttcls">
+                <i class="i-Speach-Bubble-13"></i>
+            </button>
+            <button class="ql-transition buttonCustomClass" matTooltip="Transition" matTooltipClass="ttcls">
+                <i class="i-Sync"></i>
+            </button>
+            <button class="ql-note buttonCustomClass" matTooltip="Script Note" matTooltipClass="ttcls">
+                <i class="i-File"></i>
+            </button>
+            <button class="butcss1 sn" (click)="saveScenes()">Save
+                Script</button>
         </div>
 
         <div class="screenplayContentDiv">
 
             <div class="editorDiv">
-                <quill-editor [(ngModel)]="editorContent" scrollingContainer="body" [styles]="editorStyle" [modules]="modules"
-                    (onFocus)="focus($event)" (onEditorChanged)="changedEditor($event)" (onBlur)="blur($event)"
-                    (onEditorCreated)="editorCreated($event)">
+                <quill-editor [(ngModel)]="editorContent" scrollingContainer="body" [styles]="editorStyle"
+                    [modules]="modules" (onFocus)="focus($event)" (onEditorChanged)="changedEditor($event)"
+                    (onBlur)="blur($event)" (onEditorCreated)="editorCreated($event)">
                 </quill-editor>
             </div>
         </div>
     </div>
 
     <div class="col-md-4">
-        <div style="background-color: white;">
+        <!-- <button class="btn btn-outline-primary btn-rounded" style="float: right;" (click)="confirm(modalConfirm)">Revision</button> -->
+        <span type="button" class="material-icons darkDotClass" data-toggle="modal" data-target="#modalConfirm" style="float: right;">
+            more_horiz
+            </span>
+    </div>
 
+
+
+</div>
+
+<div class="modal fade" id="modalConfirm" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-body" style="margin: 0px 0px -15px 0px !important;">
+                <p class="cardHead">Revision</p>
+                <div style="margin-top: 2%; margin-bottom: 4%;">
+                    <textarea [(ngModel)]="selectedcontent" class="textcont" placeholder="Input text here...">
+            {{revisionlist[selectedindex].revision}}
+        </textarea>
+                </div>
+                <div style="overflow-y: scroll; height:200px;">
+
+                    <div class="card col-md-12 cardbody" *ngFor="let revisionlist of revisionlist  let i = index"
+                        (click)="enableDisableRule($event,i)">
+                        <div class="col-md-10">
+                            <label style="cursor: pointer;">{{revisionlist.revision}}</label>
+                        </div>
+                        <div class="col-md-2">
+                            <div *ngIf="selectedindex == i">
+                                <span type="radio" class="material-icons checkicon">
+                                    check_circle</span>
+                            </div>
+                            <div *ngIf="selectedindex != i">
+                                <span type="radio" class="material-icons uncheckicon">
+                                    check_circle</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="close" data-dismiss="modal" (click)="close()">Update</button>
+            </div>
         </div>
     </div>
-
-    </div>
+</div>

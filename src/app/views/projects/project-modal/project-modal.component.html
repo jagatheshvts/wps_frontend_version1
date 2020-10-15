@@ -1,193 +1,187 @@
 <div class="modal-content">
-    <form [formGroup]="myForm" (ngSubmit)="onSubmit()">
-      <div class="modal-body" *ngIf="isShowDivIf" style="padding: 2px !important;">
-        <div class="col-md-12 row">
-          <div class="col-md-5 sidetxt">
-            <div style="border-right: 0.5px solid #dadada; height: 330px;">
-            <div style="padding: 100px 0px 15px 40px;">
-              <!-- <div style="padding: 20px  0px 0px 0px; text-align: center;"> -->
-              <div class="btn btn-sm avatar2 box-shadow-1 mb-1">
+  <!-- <form [formGroup]="myForm" (ngSubmit)="onSubmit()"> -->
+
+  <div class="modal-body" *ngIf="isShowDivIf == 1" style="padding: 2px !important;">
+    <div class="col-md-12 row">
+      <div class="col-md-5 sidetxt">
+        <div style="border-right: 0.5px solid #dadada; height: 440px;">
+          <div style="padding: 160px 0px 30px 80px;">
+            <!-- <div class="btn btn-sm avatar2 box-shadow-1 mb-1">
                 <img src="../../../assets/images/portfolio.png" class="script_img"
                   style="max-width: 100% !important; margin-top: 3px !important;">
-              </div>
-              <!-- <div>
-            <img src="../../../assets/images/portfolio.png" style="padding: 5px; max-width: 40% !important;">-->
-            </div>
-            <div style="padding: 7px 0px 0px 0px;">
-              <h3 style="font-weight: 400 !important; color: #737272 !important;font-size: 18px !important;">
-                Name Your Project</h3>
-            </div>
+              </div> -->
+            <i class="i-Management" style="font-size: 50px; color: #949090;"></i>
           </div>
+          <div style="padding: 8px 0px 0px 18px;">
+            <h3
+              style="font-weight: 400 !important; color: #949090 !important;font-size: 18px !important; padding: 0px 0px 0px 10px !important;">
+              Create Your Project</h3>
           </div>
-
-
-          <div class="text-center col-md-7" style="padding: 20px;">
-
-            <div style="padding-top: 100px; padding-bottom: 15px;">
-              <input formControlName="project_name" class="form-control inproj" type="text" placeholder="Project Name" [ngClass]="{ 'is-invalid': submitted && f.project_name.errors }">
-              <div *ngIf="submitted && f.project_name.errors" class="invalid-feedback">
-                <div *ngIf="f.project_name.errors.required">Project name is required</div>
-              </div>
-            </div>
-
-            <div style="padding: 30px 0px 10px 0px;">
-              <mat-radio-group aria-label="Select an option">
-                <mat-radio-button value="1" [checked]="true"></mat-radio-button>
-                <mat-radio-button value="2" (click)="toggleDiv();"></mat-radio-button>
-              </mat-radio-group>
-            </div>
-
-            <div style="padding: 30px 0px 30px 0px;">
-              <button class="butcss1" style="width: 25% !important; padding: 7px !important;"
-                (click)="toggleDiv();">
-                Next</button>
-            </div>
-          </div>
-
         </div>
       </div>
 
-      <div class="modal-body" *ngIf="isShowDivIf1" style="padding: 2px !important;">
 
-        <div class="col-md-12 row">
-          <div class="col-md-5 sidetxt">
-            <div style="border-right: 0.5px solid #dadada; height: 330px;">
-            <div style="padding: 100px 0px 15px 40px;">
-              <!-- <div style="padding: 20px  0px 0px 0px; text-align: center;"> -->
-              <div class="btn btn-sm avatar2 box-shadow-1 mb-1">
-                <img src="../../../assets/images/portfolio.png" class="script_img"
-                  style="max-width: 100% !important; margin-top: 3px !important;">
+      <div class="text-center col-md-7" style="padding: 10px;
+          padding-left: 30px;">
+
+        <mat-horizontal-stepper labelPosition="bottom" #stepper>
+          <mat-step [stepControl]="firstFormGroup">
+            <form [formGroup]="firstFormGroup" (ngSubmit)="submitForm1()" #formone="ngForm">
+              <!-- <ng-template matStepLabel>Fill out your name</ng-template> -->
+
+              <div style="padding: 0px 0px 0px 0px;">
+                <h3 style="font-weight: 400 !important; color: #737272 !important;font-size: 16px !important;">
+                  Name Your Project</h3>
               </div>
-              <!-- <div>
-            <img src="../../../assets/images/portfolio.png" style="padding: 5px; max-width: 40% !important;">-->
-            </div>
-            <div style="padding: 7px 0px 0px 0px;">
-              <h3 style="font-weight: 400 !important; color: #737272 !important;font-size: 18px !important;">
-                Create Your Project</h3>
-            </div>
-          </div>
-          </div>
 
-
-          <div class="text-center col-md-7" style="padding: 20px 10px 20px 40px;">
-
-            <div style="padding-top: 20px; padding-bottom: 15px;">
-              <div class="col-md-12  card">
-                <div class="row d-flex">
-
-                  <div class="col-md-2" style="padding: 10px 0px 10px 0px;">
-                    <!-- TUMBNAIL -->
-                    <img src="../../../assets/images/createPro/text-document.png" alt="" style="max-width: 50%;">
-                  </div>
-
-                  <div class="col-md-8" style="padding: 13px 0px 0px 0px;">
-                    <label>Write Script</label>
-                  </div>
-
-                  <div class="col-md-2" style="padding: 0px 0px 0px 20px;">
-                    <div class="align-self-center item-select">
-                      <label class="checkbox checkbox-outline-light">
-                        <input type="checkbox" checked>
-                        <span></span>
-                        <span class="checkmark"></span>
-                      </label>
-                    </div>
-                  </div>
+              <div style="padding-top: 95px; padding-bottom: 0px;">
+                <input formControlName="project_name" class="form-control inproj" type="text" placeholder="Project Name"
+                  [ngClass]="{ 'is-invalid': submitted && f.project_name.errors }">
+                <div *ngIf="submitted && f.project_name.errors" class="invalid-feedback">
+                  <div *ngIf="f.project_name.errors.required">Project name is required</div>
                 </div>
               </div>
 
-              <div class="col-md-12  card" style="margin-top: 2%;">
-                <div class="row d-flex">
+              <div style="padding-top: 125px;">
+                <button mat-button matStepperNext class="butcss1">Next</button>
+                <!-- <button type="submit" mat-button>submit</button> -->
+              </div>
+            </form>
+          </mat-step>
+          <mat-step [stepControl]="secondFormGroup">
 
-                  <div class="col-md-2" style="padding: 10px 0px 10px 0px;">
-                    <!-- TUMBNAIL -->
-                    <img src="../../../assets/images/createPro/checklist.png" alt="" style="max-width: 50%;">
-                  </div>
+            <div style="padding-bottom: 10px;">
+              <h3 style="font-weight: 400 !important; color: #737272 !important;font-size: 16px !important;">
+                Select Project Type</h3>
+            </div>
 
-                  <div class="col-md-8" style="padding: 13px 0px 0px 0px;">
-                    <label>Plan Script</label>
-                  </div>
+            <form [formGroup]="secondFormGroup" #formtwo="ngForm" (ngSubmit)="submitForm2()">
+              <div style="padding-top: 0px; padding-bottom: 10px;"
+                *ngFor="let projecttypelist of projecttypelist; let i=index">
 
-                  <div class="col-md-2" style="padding: 0px 0px 0px 20px;">
-                    <div class="align-self-center item-select">
-                      <label class="checkbox checkbox-outline-light">
-                        <input type="checkbox" checked>
-                        <span></span>
-                        <span class="checkmark"></span>
-                      </label>
+                <div class="col-md-12  card">
+                  <div class="row d-flex">
+
+                    <div class="col-md-2 ficons" style="padding: 10px 0px 10px 0px;">
+                      <i [class]="projecttypelist.icons"></i>
+                    </div>
+
+                    <div class="col-md-8" style="padding: 13px 0px 0px 0px;">
+                      <label>{{projecttypelist.name}}</label>
+                    </div>
+
+                    <div class="col-md-2" style="padding: 0px 0px 0px 20px;">
+                      <div class="align-self-center item-select">
+                        <label class="checkbox checkbox-outline-light">
+                          <input type="radio" formControlName="projecttypelist" name="projecttypelist"
+                            [value]="projecttypelist.value">
+                          <span></span>
+                          <span class="checkmark"></span>
+                        </label>
+                      </div>
                     </div>
                   </div>
                 </div>
+
               </div>
+              <div style="padding-top: 25px;">
+                <button mat-button matStepperPrevious class="bckbtn">Back</button>
+                <button mat-button matStepperNext class="butcss1" [disabled]="!secondFormGroup.valid">Next</button>
+              </div>
+            </form>
 
-              <div class="col-md-12  card" style="margin-top: 2%;">
-                <div class="row d-flex">
+          </mat-step>
+          <mat-step [stepControl]="thirdFormGroup">
 
-                  <div class="col-md-2" style="padding: 10px 0px 10px 0px;">
-                    <!-- TUMBNAIL -->
-                    <img src="../../../assets/images/createPro/action-camera.png" alt="" style="max-width: 50%;">
-                  </div>
+            <div style="padding-bottom: 10px;">
+              <h3 style="font-weight: 400 !important; color: #737272 !important;font-size: 16px !important;">
+                Select Features</h3>
+            </div>
 
-                  <div class="col-md-8" style="padding: 13px 0px 0px 0px;">
-                    <label>Shoot</label>
-                  </div>
+            <form [formGroup]="thirdFormGroup" #formtwo="ngForm" (ngSubmit)="submitForm3()">
+              <div style="padding-top: 0px; padding-bottom: 10px;" formArrayName="featureslist"
+                *ngFor="let Features of thirdFormGroup.controls.featureslist.controls  let i = index">
 
-                  <div class="col-md-2" style="padding: 0px 0px 0px 20px;">
-                    <div class="align-self-center item-select">
-                      <label class="checkbox checkbox-outline-light">
-                        <input type="checkbox" checked>
-                        <span></span>
-                        <span class="checkmark"></span>
-                      </label>
+                <div class="col-md-12  card">
+                  <div class="row d-flex">
+
+                    <div class="col-md-2 ficons" style="padding: 10px 0px 10px 0px;">
+                      <i class="{{featureslist[i].icons}}"></i>
+                    </div>
+
+                    <div class="col-md-8" style="padding: 13px 0px 0px 0px;">
+                      <label>{{featureslist[i].name}}</label>
+                    </div>
+
+                    <div class="col-md-2" style="padding: 0px 0px 0px 20px;">
+                      <div class="align-self-center item-select">
+                        <label class="checkbox checkbox-outline-light">
+                          <input type="checkbox" [formControlName]="i">
+                          <span></span>
+                          <span class="checkmark"></span>
+                        </label>
+                      </div>
                     </div>
                   </div>
                 </div>
+
               </div>
+              <div style="padding-top: 40px;">
+                <button mat-button matStepperPrevious class="bckbtn">Back</button>
+                <button mat-button matStepperNext class="butcss1" [disabled]="!thirdFormGroup.valid">Next</button>
+              </div>
+            </form>
 
-              <div class="col-md-12  card" style="margin-top: 2%;">
-                <div class="row d-flex">
+          </mat-step>
+          <mat-step [stepControl]="fourthFormGroup">
+            <div style="padding: 0px 0px 0px 0px;">
+              <h3 style="font-weight: 400 !important; color: #737272 !important;font-size: 16px !important;">
+                Select Language</h3>
+            </div>
 
-                  <div class="col-md-2" style="padding: 10px 0px 10px 0px;">
-                    <!-- TUMBNAIL -->
-                    <img src="../../../assets/images/createPro/view.png" alt="" style="max-width: 50%;">
-                  </div>
+            <form [formGroup]="fourthFormGroup" #formthree="ngForm">
+              <div style="padding-top: 0px; padding-bottom: 10px;"
+                *ngFor="let languageslist of languageslist  let i = index">
+                <div class="col-md-12  card">
+                  <div class="row d-flex">
 
-                  <div class="col-md-8" style="padding: 13px 0px 0px 0px;">
-                    <label>View Script</label>
-                  </div>
-                  <div class="col-md-2" style="padding: 0px 0px 0px 20px;">
-                    <div class="align-self-center item-select">
-                      <label class="checkbox checkbox-outline-light">
-                        <input type="checkbox" checked>
-                        <span></span>
-                        <span class="checkmark"></span>
-                      </label>
+                    <div class="col-md-2 ficons" style="padding: 10px 0px 10px 0px;">
+                      <i>{{languageslist.icons}}</i>
+                    </div>
+
+                    <div class="col-md-8" style="padding: 13px 0px 0px 0px;">
+                      <label>{{languageslist.name}}</label>
+                    </div>
+
+                    <div class="col-md-2" style="padding: 0px 0px 0px 20px;">
+                      <div class="align-self-center item-select">
+                        <label class="checkbox checkbox-outline-light">
+                          <input type="radio" formControlName="languageslist" name="languageslist"
+                            [value]="languageslist.value">
+                          <span></span>
+                          <span class="checkmark"></span>
+                        </label>
+                      </div>
                     </div>
                   </div>
                 </div>
+
               </div>
+            </form>
+            <div style="padding-top: 25px;">
+              <button mat-button matStepperPrevious class="bckbtn">Back</button>
+              <button mat-button (click)="onSubmit()" class="butcss1" [disabled]="!fourthFormGroup.valid">Create
+                Project</button>
             </div>
+          </mat-step>
+        </mat-horizontal-stepper>
 
-            <div style="padding: 30px 0px 10px 0px;">
-              <mat-radio-group aria-label="Select an option">
-                <mat-radio-button value="1" (click)="toggleDiv1();"></mat-radio-button>
-                <mat-radio-button value="2" [checked]="true"></mat-radio-button>
-              </mat-radio-group>
-            </div>
-
-            <div style="padding: 20px 0px 20px 0px;">
-              <button [disabled]="loading" class="butcss1" style="width: 45% !important; padding: 7px !important;">
-                <span *ngIf="loading" class="spinner-border spinner-border-sm mr-1"></span>
-                Create Project
-              </button>
-              <!-- <button class="btn btn-primary" style="width: 35% !important; padding: 7px !important;"
-                (click)="toggleDiv1();">
-                Create Project</button>-->
-            </div>
-
-
-          </div>
-        </div>
       </div>
-    </form>
+
+    </div>
   </div>
+
+
+  <!-- 
+  </form> -->
+</div>
