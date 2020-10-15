@@ -360,17 +360,28 @@ export class StoryeditorComponent {
           static blotName = blotName;
           static className = CustomScriptBlot.divType + blotValue;
           static tagName = 'div';
-          domNode = '';
+          domNode;
           
           constructor(domNode) {
             super(domNode);
             this.domNode = domNode;
           }
-          static create(id) {
-              let node = super.create();
-              node.setAttribute('data-block', blotName);
-              node.setAttribute('id', uuid.v4());
-              return node;    
+          static create() {
+            let node = super.create();
+            node.setAttribute('data-block', blotName);
+            node.setAttribute('id', uuid.v4());
+              
+            node.addEventListener('click', function(e) {
+                var revisionProp = node.getAttribute('data-revision');    
+                //console.log(node, revisionProp);         
+                if(revisionProp == "Y") {        
+                    var divId = node.getAttribute("id");         
+                    // e.target should always be node since it is attached to node
+                    console.log("revision dot clicked", divId);
+                    // Do what you want with blot
+                }
+            });
+            return node;    
           } 
 
           static formats(domNode) {

@@ -129,6 +129,8 @@
   border-radius: 50%;
   background-color: #d4d4d4;
   box-shadow: 15px 0px 0px #d4d4d4, 30px 0px 0px 0px #d4d4d4;
+  color: #d4d4d4 !important;
+  font-size: 30px !important;
 }
 
 :host ::ng-deep .darkDotClass{
@@ -137,11 +139,15 @@
   border-radius: 50%;
   background-color: #8e8e8e;
   box-shadow: 15px 0px 0px #8e8e8e, 30px 0px 0px 0px #8e8e8e;
+  color: #8e8e8e !important;
+  font-size: 30px !important;
 }
-
+:host ::ng-deep .ql-editor .divblottype_1, :host ::ng-deep .ql-editor .divblottype_4 {
+  pointer-events:none;
+}
 :host ::ng-deep .ql-editor .divblottype_1[data-revision="Y"]::after, :host ::ng-deep .ql-editor .divblottype_4[data-revision="Y"]::after {
   /* Attribute has this exact value */
-  content: ' ';
+  content: '';
   width: 10px;
   height: 10px;
   border-radius: 50%;
@@ -151,11 +157,14 @@
   left: 100%;
   top: 0;
   text-align: left;
+  color: #d4d4d4 !important;
+  font-size: 30px !important;
+  pointer-events:auto;
 }
 
 :host ::ng-deep .ql-editor .divblottype_1[data-revision="Y"]:hover::after, :host ::ng-deep .ql-editor .divblottype_4[data-revision="Y"]:hover::after {
   /* Attribute has this exact value */
-  content: ' ';
+  content: '';
   width: 10px;
   height: 10px;
   border-radius: 50%;
@@ -165,4 +174,7 @@
   left: 100%;
   top: 0;
   text-align: left;
+  color: #8e8e8e !important;
+  font-size: 30px !important;
+  pointer-events:auto;
 }

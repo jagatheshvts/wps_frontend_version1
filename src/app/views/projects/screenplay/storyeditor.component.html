@@ -61,11 +61,10 @@
                 <p class="cardHead">Revision</p>
                 <div style="margin-top: 2%; margin-bottom: 4%;">
                     <textarea [(ngModel)]="selectedcontent" class="textcont" placeholder="Input text here...">
-            {{revisionlist[selectedindex].revision}}
-        </textarea>
+                        {{revisionlist[selectedindex].revision}}
+                    </textarea>
                 </div>
                 <div style="overflow-y: scroll; height:200px;">
-
                     <div class="card col-md-12 cardbody" *ngFor="let revisionlist of revisionlist  let i = index"
                         (click)="enableDisableRule($event,i)">
                         <div class="col-md-10">
