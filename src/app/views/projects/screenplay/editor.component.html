@@ -3,7 +3,7 @@
 </div>
 <div class="p-4 screenplayDiv">
     <div class="container" (window:beforeunload)="doBeforeUnload()">
-        <app-storyeditor *ngIf="loadEditor" [scenesObject]="dbScenesObject" [projectId]="project_id" [documentId]="document_id" [screenplayId]="screenplay_id" [editorContent]="editorContent" (userChangedContent)="updateUserChanged($event)" (contentChanged)="saveScenes($event)"></app-storyeditor>
+        <app-storyeditor *ngIf="loadEditor" [scenesObject]="dbScenesObject" [projectId]="project_id" [documentId]="document_id" [screenplayId]="screenplay_id" [editorContent]="editorContent" (userChangedContent)="updateUserChanged($event)" (contentChanged)="saveScenes($event)" (revisionclicked)="openrevision($event)"></app-storyeditor>
     </div>
 </div>
 

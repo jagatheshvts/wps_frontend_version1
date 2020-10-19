@@ -9,6 +9,7 @@ import 'quill-mention';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormGroup, FormControl, FormBuilder, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { of } from 'rxjs';
+import { Content } from '@angular/compiler/src/render3/r3_ast';
 
 var Keyboard = Quill.import('modules/keyboard');
 var Parchment = Quill.import('parchment');
@@ -88,20 +89,9 @@ export class StoryeditorComponent {
   @Output() contentChanged: EventEmitter<any> = new EventEmitter();
 
   @Output() userChangedContent: EventEmitter<any> = new EventEmitter();
-
-  revisionlist = [
-
-    { revision: 'Lorem ipsum, dolor sit amet consectetur adipisicing elit', check : 'false' },
-    { revision: 'Libero quis beatae officia saepe perferendis voluptatum minima eveniet', check : 'false'},
-    { revision: 'voluptates dolorum, temporibus nisi maxime nesciunt totam', check : 'false'},
-    { revision: 'repudiandae commodi sequi dolor quibusdam sunt.', check : 'false'},
-    { revision: 'Content going to be Revise-2..!!', check : 'false'},
-    { revision: 'Content going to be Revise-1..!!', check : 'false'}
-];
-
-  selectedindex = 0;
-  selectedcontent = this.revisionlist[this.selectedindex].revision;
   
+  @Output() revisionclicked: EventEmitter<any> = new EventEmitter();
+
   public keyPressBindings: any;
   public modules: any;
   static popupInfo: any;
@@ -179,23 +169,6 @@ export class StoryeditorComponent {
   editorStyle = {
     
   }
-  
-  enableDisableRule(event,index) {
-    this.selectedindex = index;
-    this.selectedcontent  = this.revisionlist[index].revision; 
-    var revisioncheck = this.revisionlist[index].check;
-    // console.log(revisioncheck);
-
-    if( revisioncheck == "true"){
-        this.revisionlist[index].check = 'false';
-    }
-    else {
-        this.revisionlist[index].check = 'true';
-    }
-
-    // console.log(this.revisionlist[index].check);
-
-}
 
   StoryeditorComponent = StoryeditorComponent;
 
@@ -340,6 +313,12 @@ export class StoryeditorComponent {
     this.createCustomEditorBlots();    
   }
 
+  revision(divId){
+    console.log(divId);
+    this.revisionclicked.emit(divId); 
+}
+
+
   createCustomEditorBlots() {
     //console.log(StoryeditorComponent.BlotTypes);
     for (var prop in StoryeditorComponent.BlotTypes) {
@@ -353,7 +332,8 @@ export class StoryeditorComponent {
     }
 
     function getCustomScriptBlotBlock(blotName, blotValue) {
-        class CustomScriptBlot extends BlotBlock {     
+
+       class CustomScriptBlot extends BlotBlock {     
 
           static divType = 'divblottype_';
           static allowedChildren = [TextBlock, Block, Inline, BlockEmbed, Break];
@@ -361,7 +341,9 @@ export class StoryeditorComponent {
           static className = CustomScriptBlot.divType + blotValue;
           static tagName = 'div';
           domNode;
-          
+          divId;
+         static revisionclicked: EventEmitter<any> = new EventEmitter();
+
           constructor(domNode) {
             super(domNode);
             this.domNode = domNode;
@@ -372,16 +354,20 @@ export class StoryeditorComponent {
             node.setAttribute('id', uuid.v4());
               
             node.addEventListener('click', function(e) {
+
                 var revisionProp = node.getAttribute('data-revision');    
                 //console.log(node, revisionProp);         
                 if(revisionProp == "Y") {        
-                    var divId = node.getAttribute("id");         
+                     this.divId = node.getAttribute("id");         
                     // e.target should always be node since it is attached to node
-                    console.log("revision dot clicked", divId);
-                    // Do what you want with blot
-                }
+                    console.log("revision dot clicked", this.divId);
+                    // Do what you want with blot          
+                    //this.revision(this.divId); 
+                    //StoryeditorComponent.revisionclicked.emit(this.divId);
+                }              
+                
             });
-            return node;    
+            return node;              
           } 
 
           static formats(domNode) {
@@ -402,6 +388,7 @@ export class StoryeditorComponent {
               //console.log(formats);
               return StoryeditorComponent.hasBlockFormat(formats, blotName);
           }
+          
         }
         return CustomScriptBlot;
     }
@@ -754,7 +741,6 @@ export class StoryeditorComponent {
     //console.log(JSON.stringify(this.scenesObject));
     this.contentChanged.emit(this.scenesObject);
   }
-
 
   static onBackspaceKey(range, context, quillEditor) {
     //if at the begining of the line dont alllow to backspace into previous block
@@ -2086,25 +2072,6 @@ static setSlugline = function(node, value) {
             i++;
         }
     }
-  }
-
-  confirm(content) {
-    this.modalService.open(content, { ariaLabelledBy: 'modal-basic-title', centered: true })
-    .result.then((result) => {     
-      this.confirmResut = `Closed with: ${result}`;
-    }, (reason) => {
-      this.confirmResut = `Dismissed with: ${reason}`;
-    });
-  }
-
-  close(){
-
-      if(this.revisionlist[this.selectedindex].revision == this.selectedcontent){
-        console.log("Updated Revision : ", this.selectedcontent)
-      }
-      else if(this.revisionlist[this.selectedindex].revision != this.selectedcontent) {
-          console.log("Insert Revision :", this.selectedcontent)
-      }
   }
   
 }

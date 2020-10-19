@@ -13,6 +13,9 @@ import { ComponentCanDeactivate } from '@app/shared/helpers/pending-changes.guar
 import { HostListener } from '@angular/core';
 import { Observable } from 'rxjs/Observable';
 
+import { RevisionModalComponent } from './revision-modal/revision-modal.component';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+
 @Component({
   templateUrl: './editor.component.html',
   styleUrls: ['./editor.component.css']
@@ -35,6 +38,7 @@ export class EditorComponent implements OnInit  {
     private authService: AuthService, 
     private toastr: ToastrService, 
     private router: Router,
+    private modalService: NgbModal,
     private Activatedroute:ActivatedRoute) {
     
   }
@@ -158,5 +162,19 @@ export class EditorComponent implements OnInit  {
       );
     }    
   }
+
+  openrevision(contentId: any) {
+
+    const revmodal = this.modalService.open( RevisionModalComponent , {ariaLabelledBy: 'modal-basic-title', centered: true});
+    revmodal.componentInstance.dialogueid = contentId ; 
+ //    result.then((result) => {
+ //       console.log(result);
+ //     //   if(result == "added") {
+ //     //     //this.getAllProjects();
+ //     //   }
+ //     }, (reason) => {
+ //       console.log('Err!', reason);
+ //      });
+   }
   
 }
