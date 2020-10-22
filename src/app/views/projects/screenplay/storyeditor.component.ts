@@ -363,6 +363,9 @@ export class StoryeditorComponent {
                     //this.revision(this.divId); 
                     //StoryeditorComponent.apply(this.revisionclicked.emit(this.divId));
                     //this.revisionclicked.emit(this.divId);
+                    StoryeditorComponent.showPopup(this.quillEditor, StoryeditorComponent.popupTypes['RevisionType']);
+                    //StoryeditorComponent.popupSource(this.quillEditor, StoryeditorComponent.popupTypes['RevisionType'], 'popupType');
+                     //StoryeditorComponent.revisionclicked.emit(this.divId);
                 }              
                 
             });

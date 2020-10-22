@@ -124,7 +124,7 @@ export class EditorComponent implements OnInit  {
 
   saveScenes(scenesObject: any) {
     //console.log("saveScenes function in editor comp");
-    //console.log(scenesObject);
+    console.log(scenesObject);
     const user = this.authService.userValue;
     //console.log(user);
     let projectId = this.project_id ;
