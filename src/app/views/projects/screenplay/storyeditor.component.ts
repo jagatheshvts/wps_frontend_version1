@@ -228,6 +228,7 @@ export class StoryeditorComponent {
       CharAp: {name: "CharAp", values: StoryeditorComponent.CharAp, blotType: StoryeditorComponent.BlotTypes.character.value},
       Character: {name: "Character", blotType: StoryeditorComponent.BlotTypes.character.value},
       BlotTypes: {name: "BlotTypes", values: StoryeditorComponent.PopupBlotTypes},
+      RevisionType: {name: "RevisionTypes", values: ["New Revision", "Edit"]},
     };
 
     StoryeditorComponent.popupInfo = {
