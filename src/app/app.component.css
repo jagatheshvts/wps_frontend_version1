@@ -139,30 +139,54 @@
   box-shadow: 15px 0px 0px #8e8e8e, 30px 0px 0px 0px #8e8e8e;
 }
 
+:host ::ng-deep .ql-editor .divblottype_1, :host ::ng-deep .ql-editor .divblottype_4 {
+  pointer-events:none;
+}
+
 :host ::ng-deep .ql-editor .divblottype_1[data-revision="Y"]::after, :host ::ng-deep .ql-editor .divblottype_4[data-revision="Y"]::after {
   /* Attribute has this exact value */
-  content: ' ';
+  /* content: ' ';
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background-color: #d4d4d4;
+   background-color: #d4d4d4;
   box-shadow: 15px 0px 0px #d4d4d4, 30px 0px 0px 0px #d4d4d4;
+  background-image: url("../assets/images/dots.png");
   position: absolute;
   left: 100%;
   top: 0;
-  text-align: left;
+  text-align: left; */
+
+  content: ' ';
+  background-image: url("../assets/images/dots.png");
+  position: absolute;
+  margin: -10px 20px 0px 10px;
+  padding: 5px 10px 4px 20px;
+  opacity: 0.1;
+  cursor: pointer;
+  pointer-events:auto;
 }
 
 :host ::ng-deep .ql-editor .divblottype_1[data-revision="Y"]:hover::after, :host ::ng-deep .ql-editor .divblottype_4[data-revision="Y"]:hover::after {
   /* Attribute has this exact value */
-  content: ' ';
+  /* content: ' ';
   width: 10px;
   height: 10px;
   border-radius: 50%;
   background-color: #8e8e8e;
   box-shadow: 15px 0px 0px #8e8e8e, 30px 0px 0px 0px #8e8e8e;
+  background-image: url("../assets/images/dots.png");
   position: absolute;
   left: 100%;
   top: 0;
-  text-align: left;
+  text-align: left; */
+
+  content: ' ';
+  background-image: url("../assets/images/dots.png");
+  position: absolute;
+  margin: -10px 20px 0px 10px;
+  padding: 5px 10px 4px 20px;
+  opacity: 0.5;
+  cursor: pointer;
+  pointer-events:auto;
 }

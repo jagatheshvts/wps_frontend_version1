@@ -341,8 +341,6 @@ export class StoryeditorComponent {
           static className = CustomScriptBlot.divType + blotValue;
           static tagName = 'div';
           domNode;
-          divId;
-         static revisionclicked: EventEmitter<any> = new EventEmitter();
 
           constructor(domNode) {
             super(domNode);
@@ -358,12 +356,13 @@ export class StoryeditorComponent {
                 var revisionProp = node.getAttribute('data-revision');    
                 //console.log(node, revisionProp);         
                 if(revisionProp == "Y") {        
-                     this.divId = node.getAttribute("id");         
+                     var divId = node.getAttribute("id");         
                     // e.target should always be node since it is attached to node
-                    console.log("revision dot clicked", this.divId);
+                    console.log("revision dot clicked", divId);
                     // Do what you want with blot          
                     //this.revision(this.divId); 
-                    //StoryeditorComponent.revisionclicked.emit(this.divId);
+                    //StoryeditorComponent.apply(this.revisionclicked.emit(this.divId));
+                    //this.revisionclicked.emit(this.divId);
                 }              
                 
             });
