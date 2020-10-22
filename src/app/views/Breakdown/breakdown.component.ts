@@ -1,17 +1,12 @@
-import { OnInit } from '@angular/core';
-import { Component, ViewEncapsulation, ViewChild, Injectable ,NgModule} from '@angular/core';
-import { DocumentEditorComponent,PrintService } from '@syncfusion/ej2-angular-documenteditor';
-import { NgbModal,ModalDismissReasons} from '@ng-bootstrap/ng-bootstrap';
-import { shareReplay } from 'rxjs/operators';
-
-// import { NONE_TYPE } from '@angular/compiler';
-// import { CdkDragDrop} from '@angular/cdk/drag-drop';
-
-// import { Renderer2,  ElementRef, RendererFactory2 } from '@angular/core';
-// import { DragDropModule } from '@angular/cdk/drag-drop';
-// import {  moveItemInArray } from '@angular/cdk/drag-drop';
-// import { interval, timer } from 'rxjs';
-// import { map } from 'rxjs/operators'
+import { OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ViewEncapsulation, ViewChild, Injectable, NgModule } from '@angular/core';
+import { DocumentEditorComponent, PrintService } from '@syncfusion/ej2-angular-documenteditor';
+import { NgbModal, ModalDismissReasons } from '@ng-bootstrap/ng-bootstrap';
+import { ShareService } from '@app/shared/services/share.service';
+import { AuthService } from '@app/shared/services/auth.service';
+import { BreakdownService } from '@app/shared/services/breakdown.service';
+import { CdkDragDrop, moveItemInArray } from '@angular/cdk/drag-drop';
+import { DomSanitizer } from '@angular/platform-browser'
 
 @Component({
   selector: 'app-breakdown',
@@ -22,85 +17,205 @@ import { shareReplay } from 'rxjs/operators';
 
 })
 
+
 @Injectable({
   providedIn: 'root'
-})   
+})
+
 
 export class BreakdownComponent implements OnInit {
 
-          constructor(private modalService: NgbModal) {
+  elementList = new Map<String, any>();
+  elementmembers: any;
+  numbers = [];
+  Scene: any;
+  show: boolean = false;
+  selectedValue: string;
+  SlugLine: any;
+  checked = false;
+  @ViewChild('document_editor')
+  public documentEditor: DocumentEditorComponent;
+  constructor(private modalService: NgbModal, 
+    private share: ShareService, 
+    private authService: AuthService, 
+    private BreakdownService:BreakdownService, 
+    private sanitized: DomSanitizer
+    ) {
 
-             }
-                  content0: string = "";
-                  selectedText: string = '';
+  }
+  content0: string = "";
+  selectedText: string = '';
+  Scenes: any = this.share.scenesList;
+  scenesList : any; 
 
+  allScenesList: any = [];
+  selectedSceneId: any;
+  selectedSceneDetails: any;
+  sluglinesList: any;
+  selectedSlugline: any;
+  selectedSluglineIndex: number;
+  selectedSluglineContent: any = "";
+  selectedSluglineCharacters: any;
+  selectedSluglineElements: any;
+  // Scenes: any = [];
 
-             ngOnInit() {
+  ngOnInit() {
+    this.GetBreakdownData();
+  }  
 
+  GetBreakdownData() {
+    const user = this.authService.userValue;
+    let businessId = user.id;
+    //let businessId ='Test17Oct2020';
+    //"5f70c1a22712e3252e8190be", "5f7acfd016b3442212751351"
+    this.BreakdownService.FetchSceneNameList("5f70c1a22712e3252e8190be", "5f90df22e208ec2826f14df0", businessId)
+      .subscribe(
+        data => {
+          console.log('GetBreakdownData',data);
+          if (data.success == true) {
+            let count = data.scenesList.length;
+            if(count>0){
+              let dbScenesObject = data.scenesList[count - 1];
+              var allScenesList;
+              try {
+                allScenesList = JSON.parse(dbScenesObject.scenesNameList);              
+              } catch (e) {
+                allScenesList = dbScenesObject.scenesNameList;                
               }
-
-
-     @ViewChild('document_editor')
-      public documentEditor: DocumentEditorComponent;
-
-      public onFileOpenClick(): void {
-
-              document.getElementById('open_sfdt').click();
-       }
-
-      public onFileChange(e: any): void {
-    
-            if (e.target.files[0]) {
-            let file = e.target.files[0];
-            if (file.name.substr(file.name.lastIndexOf('.')) === '.sfdt') {
-            let fileReader: FileReader = new FileReader();
-            fileReader.onload = (e: any) => {
-            let contents: string = e.target.result;
-            this.documentEditor.open(contents);
-        };
-
-            fileReader.readAsText(file);
-            this.documentEditor.documentName = file.name.substr(0, file.name.lastIndexOf('.'));
+              
+              for (let [key, sceneObject] of Object.entries(allScenesList)) {
+                this.allScenesList.push({value: sceneObject['sceneId'], viewValue: sceneObject['sceneName']});
+                if(!this.selectedSceneId) {
+                  this.selectedSceneId = sceneObject['sceneId'];
+                  //To-do: call API to get scene details
+                  this.GetSceneInfo();
+                }
+                //console.log(sceneObject['sceneName'], sceneObject['sceneId']);
+              }
+            }
 
           }
-      }
+        }
+      );
   }
 
-  // drop(event: CdkDragDrop<string[]>) {
-  //   // moveItemInArray(this.movies, event.previousIndex, event.currentIndex);
-  //   moveItemInArray(this.users, event.previousIndex, event.currentIndex);
-  // }
+  GetSceneInfo() {
+    const user = this.authService.userValue;
+    let scene_id = this.selectedSceneId;
+    //"5f70c1a22712e3252e8190be", "5f7acfd016b3442212751351"
+    this.BreakdownService.FetchSceneInfobySceneId("5f70c1a22712e3252e8190be", "5f90df22e208ec2826f14df0", scene_id)
+      .subscribe(
+        data => {
+          console.log('GetSceneInfo',data);
+          if (data.success == true) {
+            let count = data.scenesList.length;
+            if(count>0){
+              let dbScenesObject = data.scenesList[count - 1];             
+              this.selectedSceneDetails = dbScenesObject;
+              this.sluglinesList = dbScenesObject.scenesList.scene_body;
+              this.selectedSluglineIndex = 0;
+              this.selectedSlugline = this.sluglinesList[this.selectedSluglineIndex];//Assign first slugline
+              this.selectedSluglineContent = this.sanitized.bypassSecurityTrustHtml(this.selectedSlugline['slugline_htmlcontent']);
+              this.selectedSluglineCharacters = this.selectedSlugline['slugline_characters'];
+              this.selectedSluglineElements = this.selectedSlugline['slugline_elements'];
+            }
+          }
+        }
+      );
+  }
 
-        open(content) {
-              this.modalService.open(content, { ariaLabelledBy: 'modal-basic-title' })
-              .result.then((result) => {
-              console.log(result);
-              }, (reason) => {
-              console.log('Err!', reason);
-              });
+  public onFileOpenClick(): void {
+
+    document.getElementById('open_sfdt').click();
+  }
+
+  public selectSlugLine(slugline_id: any) {
+    var index = 0;
+    for (let [key, slugline] of Object.entries(this.sluglinesList)) {
+      if(slugline['slugline_id'] == slugline_id) {
+        this.selectedSluglineIndex = index;
+        this.selectedSlugline = slugline;
+        this.selectedSluglineContent = this.sanitized.bypassSecurityTrustHtml(this.selectedSlugline['slugline_htmlcontent']);
+        this.selectedSluglineCharacters = this.selectedSlugline['slugline_characters'];
+        this.selectedSluglineElements = this.selectedSlugline['slugline_elements'];
       }
+      index++;
+    };
+  }
+
+
+  public getSceneid(): any {
+
+    return this.Scene.scene_id;
+  }
+
+  public sceneChange(selectedSceneId: any) {
+    console.log("Scene changed==>", selectedSceneId);
+    this.selectedSceneId = selectedSceneId;
+    //To-do: call API to get scene details
+    this.GetSceneInfo();
+  }
+
+  public onFileChange(e: any): void {
+
+    if (e.target.files[0]) {
+      let file = e.target.files[0];
+      if (file.name.substr(file.name.lastIndexOf('.')) === '.sfdt') {
+
+        let fileReader: FileReader = new FileReader();
+
+        fileReader.onload = (e: any) => {
+
+          let contents: string = e.target.result;
+          this.documentEditor.open(contents);
+
+        };
+
+        fileReader.readAsText(file);
+        this.documentEditor.documentName = file.name.substr(0, file.name.lastIndexOf('.'));
+
+      }
+    }
+  }
+
+  open(content) {
+
+    this.modalService.open(content, { ariaLabelledBy: 'modal-basic-title' })
+      .result.then((result) => {
+        console.log(result);
+      }, (reason) => {
+        console.log('Err!', reason);
+      });
+  }
 
   handleClick() {
+
     var selection = window.getSelection();
+
     if (selection.toString().length === 0) {
       alert('you clicked');
+
     }
 
   }
 
 
   showSelectedText(content) {
-    var text = "";
-    if (window.getSelection) {
-      text = window.getSelection().toString();
-    } else {
-      text = "jello";
-    }
-    this.selectedText = text;
 
-    // setTimeout(() => {                           //<<<---using ()=> syntax
-    // this.openSmall(this.content0);
-    // }, 1000);
+    var text = "";
+
+    if (window.getSelection) {
+
+      text = window.getSelection().toString();
+    }
+    else {
+
+      text = document.getSelection().toString();
+    }
+
+    console.log(text);
+
+    this.selectedText = text;
 
     if (text != "") {
 
@@ -114,8 +229,8 @@ export class BreakdownComponent implements OnInit {
 
   }
 
-  mufunction(){
-   
+  mufunction() {
+
     var input, filter, ul, li, a, i, txtValue;
     input = document.getElementById("myInput");
     filter = input.value.toUpperCase();
@@ -132,17 +247,18 @@ export class BreakdownComponent implements OnInit {
     }
   }
 
-
-
   sortOrders: string[] = ["Year", "Title", "Author"];
   selectedSortOrder: string = "Sort by...";
-  
-  ChangeSortOrder(newSortOrder: string) { 
 
-    
+  ChangeSortOrder(newSortOrder: string) {
+
+
     this.selectedSortOrder = newSortOrder;
     alert(this.selectedSortOrder);
   }
+
+
+
 
 
 }
@@ -151,49 +267,48 @@ export class NgbdModalBasic {
 
   closeResult = '';
 
-  constructor(private modalService: NgbModal) {}
-
-
-  
+  constructor(private modalService: NgbModal) { }
 
   open(sharewindow) {
-    this.modalService.open(sharewindow, {ariaLabelledBy: 'modal-basic-title'}).result.then((result) => {
+
+    this.modalService.open(sharewindow, { ariaLabelledBy: 'modal-basic-title' }).result.then((result) => {
+
       this.closeResult = `Closed with: ${result}`;
-    }, (reason) => {
-      this.closeResult = `Dismissed ${this.getDismissReason(reason)}`;
-    });
+    },
+
+      (reason) => {
+
+        this.closeResult = `Dismissed ${this.getDismissReason(reason)}`;
+
+      });
   }
 
+
+
   private getDismissReason(reason: any): string {
+
     if (reason === ModalDismissReasons.ESC) {
+
       return 'by pressing ESC';
-    } else if (reason === ModalDismissReasons.BACKDROP_CLICK) {
+    }
+    else if (reason === ModalDismissReasons.BACKDROP_CLICK) {
+
       return 'by clicking on a backdrop';
-    } else {
+    }
+    else {
+
       return `with: ${reason}`;
     }
   }
-//   print(): void {
-//     console.log("sekhr");
-//     alert("sekhr");
-//     let printContents, popupWin;
-//     printContents = document.getElementById('print-section').innerHTML;
-//     popupWin = window.open('', '_blank', 'top=0,left=0,height=100%,width=auto');
-//     popupWin.document.open();
-//     popupWin.document.write(`
-//       <html>
-//         <head>
-//           <title>Print tab</title>
-//           <style>
-//           //........Customized style.......
-//           </style>
-//         </head>
-//     <body onload="window.print();window.close()">${printContents}</body>
-//       </html>`
-//     );
-//     popupWin.document.close();
-// }
+
 }
+
+
+
+
+
+
+
 
 
 

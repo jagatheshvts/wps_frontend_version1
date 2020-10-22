@@ -1,18 +1,16 @@
 import { Component, ViewChild, Input, Output, EventEmitter ,ElementRef} from '@angular/core';
 
 import { QuillEditorComponent, EditorChangeContent, EditorChangeSelection } from 'ngx-quill';
-
 import { AuthService } from '@app/shared/services/auth.service';
-
 import { ProjectService } from '@app/shared/services/project.service';
-
 import { Router, ActivatedRoute } from '@angular/router';
-
 import Quill from 'quill/dist/quill';
-
 import * as uuid from 'uuid';
-
 import 'quill-mention';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { FormGroup, FormControl, FormBuilder, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { of } from 'rxjs';
+import { Content } from '@angular/compiler/src/render3/r3_ast';
 
 
 var Keyboard = Quill.import('modules/keyboard');
@@ -22,22 +20,51 @@ Block.tagName = 'DIV';
 Quill.register(Block, true);
 var BlotBlock = Quill.import('blots/block');
 var Delta = Quill.import('delta');
+const Container = Quill.import('blots/container');
+const BlockEmbed = Quill.import('blots/block/embed');
+const Inline = Quill.import('blots/inline');
+const TextBlock = Quill.import('blots/text');
+const Break = Quill.import('blots/break');
 
 //attempt to preserve id upon import
 var BlockId = new Parchment.Attributor.Attribute('id', 'id', {
-    scope: Parchment.Scope.BLOCK
+    scope: Parchment.Scope.BLOCK_BLOT
 });
 Quill.register({'attributors/attribute/id': BlockId}, true);
 Quill.register({'formats/id': BlockId,}, true);
 
+var inlineId = new Parchment.Attributor.Attribute('id', 'id', {
+    scope: Parchment.Scope.INLINE
+});
+Quill.register({'attributors/attribute/id': inlineId}, true);
+Quill.register({'formats/id': inlineId,}, true);
+
+var inlineClass = new Parchment.Attributor.Attribute('class', 'class', {
+    scope: Parchment.Scope.INLINE
+});
+Quill.register({'attributors/attribute/class': inlineClass}, true);
+Quill.register({'formats/class': inlineClass}, true);
+
+var dataColor = new Parchment.Attributor.Attribute('data-color', 'data-color', {
+    scope: Parchment.Scope.INLINE
+});
+Quill.register({'attributors/attribute/data-color': dataColor}, true);
+Quill.register({'formats/data-color': dataColor}, true);
+
+var dataRevision = new Parchment.Attributor.Attribute('data-revision', 'data-revision', {
+    scope: Parchment.Scope.BLOCK_BLOT
+});
+Quill.register({'attributors/attribute/data-revision': dataRevision}, true);
+Quill.register({'formats/data-revision': dataRevision}, true);
+
 var ScriptDataSlugline = new Parchment.Attributor.Attribute('data-slugline', 'data-slugline', {
-    scope: Parchment.Scope.BLOCK
+    scope: Parchment.Scope.BLOCK_BLOT
 });
 Quill.register({'attributors/attribute/data-slugline': ScriptDataSlugline}, true);
 Quill.register({'formats/data-slugline': ScriptDataSlugline}, true);
 
 var ScriptDataSceneTitle = new Parchment.Attributor.Attribute('data-scenetitle', 'data-scenetitle', {
-    scope: Parchment.Scope.BLOCK
+    scope: Parchment.Scope.BLOCK_BLOT
 });
 Quill.register({'attributors/attribute/data-scenetitle': ScriptDataSceneTitle}, true);
 Quill.register({'formats/data-scenetitle': ScriptDataSceneTitle}, true);
@@ -71,11 +98,13 @@ export class StoryeditorComponent {
   public modules: any;
   static popupInfo: any;
   static BlotTypes: any;
+  static BlotTypesMarginHeight: any;
   static PopupBlotTypes: any;
   static popupTypes: any;
   static KEYS: any;
   static popupListData: any;
-
+  confirmResut;
+  editorForm: FormGroup;
   userChanged: boolean = false;
 
   static cursorPos = 0;
@@ -150,7 +179,10 @@ export class StoryeditorComponent {
     private authService: AuthService,
     private projectService: ProjectService,
     private router: Router,
-    private Activatedroute:ActivatedRoute
+    private Activatedroute:ActivatedRoute,
+    private modalService: NgbModal,
+    //private renderer: Renderer2,
+    private formBuilder: FormBuilder
     ) {
 
     StoryeditorComponent.BlotTypes = {
@@ -163,6 +195,17 @@ export class StoryeditorComponent {
       transition: {value: 5, name: 'transition', shortkey: 'T', description: 'Transition'},
       note: {value: 7, name: 'note', shortkey: 'T', description: 'Notes'}
     };
+
+    StoryeditorComponent.BlotTypesMarginHeight = {
+        scenetitle: 32,
+        slugline: 32,
+        action: 16,
+        character: 16,
+        paranthetical: 0,
+        dialogue: 0,
+        transition: 0,
+        note: 32
+      };
 
     StoryeditorComponent.PopupBlotTypes = [
         {id: 6, value: 'SceneTitle'},
@@ -187,6 +230,7 @@ export class StoryeditorComponent {
       CharAp: {name: "CharAp", values: StoryeditorComponent.CharAp, blotType: StoryeditorComponent.BlotTypes.character.value},
       Character: {name: "Character", blotType: StoryeditorComponent.BlotTypes.character.value},
       BlotTypes: {name: "BlotTypes", values: StoryeditorComponent.PopupBlotTypes},
+      RevisionType: {name: "RevisionTypes", values: ["New Revision", "Edit"]},
     };
 
     StoryeditorComponent.popupInfo = {
@@ -209,6 +253,10 @@ export class StoryeditorComponent {
       delete: 46,
       comma: 188
     };
+
+    this.editorForm = new FormGroup({
+        editor: new FormControl(null)
+      })
 
     this.keyPressBindings = {
       // This will overwrite the default binding also named 'tab'
@@ -298,6 +346,7 @@ export class StoryeditorComponent {
         class CustomScriptBlot extends BlotBlock {
 
           static divType = 'divblottype_';
+          static allowedChildren = [TextBlock, Block, Inline, BlockEmbed, Break];
           static blotName = blotName;
           static className = CustomScriptBlot.divType + blotValue;
           static tagName = 'div';
@@ -332,6 +381,7 @@ export class StoryeditorComponent {
               //console.log(formats);
               return StoryeditorComponent.hasBlockFormat(formats, blotName);
           }
+
         }
         return CustomScriptBlot;
     }
@@ -546,6 +596,7 @@ export class StoryeditorComponent {
                 currentSceneTitleNumber = domNodeObject.dataset.scenetitle;
             }
             var blockType = domNodeObject.dataset.block;
+            var marginHeight = StoryeditorComponent.BlotTypesMarginHeight[blockType];
             if(prevSceneTitleNumber!=currentSceneTitleNumber) {
                 if(currentSceneTitleNumber > 1) {
                     sluglineTempObject["slugline_body"] = sluglineBodyTempArray;
@@ -571,6 +622,8 @@ export class StoryeditorComponent {
                 }
                 var tempSceneHeadingTempJson = {
                     "div_id": divId,
+                    "class_name": domNodeObject.className,
+                    "offset_height": parseInt(domNodeObject.offsetHeight) + parseInt(marginHeight),
                     "type": blockType,
                     "numbering": isSceneTitle,
                     "content": {
@@ -603,6 +656,8 @@ export class StoryeditorComponent {
                     //console.log(sluglineScript);
                     var tempHeadingTempJson = {
                         "div_id": divId,
+                        "class_name": domNodeObject.className,
+                        "offset_height": parseInt(domNodeObject.offsetHeight) + parseInt(marginHeight),
                         "numbering": isSlugline,
                         "content": {
                             "en":  domNodeObject.innerHTML
@@ -622,10 +677,10 @@ export class StoryeditorComponent {
                     sluglineTempObject["slugline_heading"] = tempHeadingTempJson;
                     if(sluglineScript.location && isSlugline) {
                         let locationName = sluglineScript.location;
-                        if(sluglineLocationTempArray.indexOf(locationName)==-1) {
+                        if(sluglineLocationTempArray.indexOf(locationName) === -1) {
                             sluglineLocationTempArray.push(locationName);
                         }
-                        if(sceneTempLocationArray.indexOf(locationName)==-1) {
+                        if(sceneTempLocationArray.indexOf(locationName) === -1) {
                             sceneTempLocationArray.push(locationName);
                         }
                     }
@@ -633,6 +688,8 @@ export class StoryeditorComponent {
                 } else {
                     var tempBodyTypeJson = {
                         "div_id": divId,
+                        "class_name": domNodeObject.className,
+                        "offset_height": parseInt(domNodeObject.offsetHeight) + parseInt(marginHeight),
                         "type": blockType,
                         "lang": "en",
                         "charset": "utf8",
@@ -646,10 +703,10 @@ export class StoryeditorComponent {
                     sluglineBodyTempArray.push(tempBodyTypeJson);
                     if(blockType == "character") {
                         let characterName = domNodeObject.innerHTML;
-                        if(sluglineCharacterTempArray.indexOf(characterName)==-1) {
+                        if(sluglineCharacterTempArray.indexOf(characterName) === -1) {
                             sluglineCharacterTempArray.push(characterName);
                         }
-                        if(sceneTempCharacterArray.indexOf(characterName)==-1) {
+                        if(sceneTempCharacterArray.indexOf(characterName) === -1) {
                             sceneTempCharacterArray.push(characterName);
                         }
                     }
@@ -680,11 +737,10 @@ export class StoryeditorComponent {
   saveScenes() {
     const quill = this.editorInstance.quillEditor;
     this.generateJsonObject(quill);
-    console.log(this.scenesObject);
+    //console.log(this.scenesObject);
     //console.log(JSON.stringify(this.scenesObject));
     this.contentChanged.emit(this.scenesObject);
   }
-
 
   static onBackspaceKey(range, context, quillEditor) {
     //if at the begining of the line dont alllow to backspace into previous block
@@ -1369,6 +1425,7 @@ static setSlugline = function(node, value) {
     //console.log(l);
     if (l) {
         var node = _this.getCurrentBlot(quillEditor, _this.cursorPos);
+        //console.log(node);
         if (!node) {
             _this.hidePopupList();
         } else {
@@ -1376,6 +1433,7 @@ static setSlugline = function(node, value) {
             //console.log(node.length());
             //console.log("startBlot==>" + quillEditor.getIndex(node) + "<==popupInfo.startPos=>" + _this.popupInfo.startPos + "<==cursorPos=>" + _this.cursorPos);
             //console.log(StoryeditorComponent.popupInfo.popupType);
+            var nextBlot = node.next;
             var startBlot = quillEditor.getIndex(node),
                 startPos = _this.popupInfo.startPos,
                 //startPos = 0,
@@ -1404,10 +1462,12 @@ static setSlugline = function(node, value) {
                 case _this.popupTypes.Transition.name:
                     _this.setNodeValue(quillEditor, node, value);
                     _this.hidePopupList();
-                    var isFadeOut = value.match(/fade out/gi);
-                    _this.insertEmbed(quillEditor, node, (isFadeOut ? _this.BlotTypes.action : _this.BlotTypes.slugline).name, true);
-                    if (!isFadeOut) {
-                        _this.showPopup(quillEditor, StoryeditorComponent.popupTypes.BlotTypes);
+                    if(nextBlot === null) {
+                        var isFadeOut = value.match(/fade out/gi);
+                        _this.insertEmbed(quillEditor, node, (isFadeOut ? _this.BlotTypes.action : _this.BlotTypes.slugline).name, true);
+                        if (!isFadeOut) {
+                            _this.showPopup(quillEditor, StoryeditorComponent.popupTypes.BlotTypes);
+                        }
                     }
                     break;
                 case _this.popupTypes.BlotTypes.name:

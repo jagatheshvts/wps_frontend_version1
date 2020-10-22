@@ -13,6 +13,9 @@ import { ComponentCanDeactivate } from '@app/shared/helpers/pending-changes.guar
 import { HostListener } from '@angular/core';
 import { Observable } from 'rxjs/Observable';
 
+import { RevisionModalComponent } from './revision-modal/revision-modal.component';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+
 @Component({
   templateUrl: './editor.component.html',
   styleUrls: ['./editor.component.css']
@@ -35,6 +38,7 @@ export class EditorComponent implements OnInit  {
     private authService: AuthService, 
     private toastr: ToastrService, 
     private router: Router,
+    private modalService: NgbModal,
     private Activatedroute:ActivatedRoute) {
     
   }
@@ -48,8 +52,16 @@ export class EditorComponent implements OnInit  {
   }
 
   // @HostListener allows us to also guard against browser refresh, close, etc.
-  @HostListener('window:beforeunload', ['$event'])
+  //@HostListener('window:beforeunload', ['$event'])
   beforeUnloadHandler(event) {
+    if(this.userChanged) {
+      return false;
+    } else {
+      return true;
+    } 
+  }
+//function called in windoe unload - check component html file
+  doBeforeUnload() {
     if(this.userChanged) {
       return false;
     } else {
@@ -99,20 +111,20 @@ export class EditorComponent implements OnInit  {
           }
         }
         //sample content to load and test
-        //this.editorContent = '<div class="divblottype_6" data-block="scenetitle" id="1b35f666-aecc-41a0-aad6-e72ea4986547e" data-scenetitle="1">Bigg Boss Season 4 - Week 1</div><div class="divblottype_0" data-block="slugline" id="1b35f666-aecc-41a0-aad6-e72ea487614e" data-slugline="1">INT. VIJAY TV SET - DAY</div><div class="divblottype_1" data-block="action" id="4ba7d2fe-311b-415c-8b08-815f43209b52">Introduction of all celebrities participating in the show</div><div class="divblottype_2" data-block="character" id="6f430772-25a8-4b05-a947-f01022b88439">KAMAL HAASAN</div><div class="divblottype_4" data-block="dialogue" id="a7d88723-44c3-4ae5-94f2-616a2b6eef0a">Welcome back to Bigg Boss - Season 4</div><div class="divblottype_1" data-block="action" id="9189b4ea-9257-4d82-b5c7-c9f6b9df5a81"><br></div><div class="divblottype_0" data-block="slugline" id="4ef6e268-a919-4272-9326-d1c3b435bb63" data-slugline="2">INT. VIJAY TV SET - AFTERNOON</div><div class="divblottype_1" data-block="action" id="4ba7d2fe-311b-415c-8b08-8fdghjjh52">2nd SL Introduction of all celebrities participating in the show</div><div class="divblottype_6" data-block="scenetitle" id="1bdfgr66-aecc-41a0-aad6-e72ea4986547e" data-scenetitle="2">Bigg Boss Season 4 - Week 2</div><div class="divblottype_0" data-block="slugline" id="1b387996-aecc-41a0-aad6-e72ea487614e" data-slugline="3">INT. VIJAY TV SET - NIGHT</div><div class="divblottype_1" data-block="action" id="4ba7d2fe-311b-415c-8b08-815f423efr552">Dance program of all celebrities participating in the show</div>';
+        //this.editorContent = '<div class="divblottype_6" data-block="scenetitle" id="1b35f666-aecc-41a0-aad6-e72ea4986547e" data-scenetitle="1">Bigg Boss Season 4 - Week 1</div><div class="divblottype_0" data-block="slugline" id="1b35f666-aecc-41a0-aad6-e72ea487614e" data-slugline="1">INT. VIJAY TV SET - DAY</div><div class="divblottype_1" data-block="action" data-revision="Y" id="4ba7d2fe-311b-415c-8b08-815f43209b52">Introduction of all celebrities participating in the show <span class="with-highlight" id="el5f85bab008c336472a7e88da" data-color="#007ACC" style="color: rgb(0, 122, 204); cursor: pointer;">empty chairs</span></div><div class="divblottype_2" data-block="character" id="6f430772-25a8-4b05-a947-f01022b88439">KAMAL HAASAN</div><div class="divblottype_4" data-block="dialogue" id="a7d88723-44c3-4ae5-94f2-616a2b6eef0a">Welcome back to Bigg Boss - Season 4</div><div class="divblottype_1" data-block="action" id="9189b4ea-9257-4d82-b5c7-c9f6b9df5a81"><br></div><div class="divblottype_0" data-block="slugline" id="4ef6e268-a919-4272-9326-d1c3b435bb63" data-slugline="2">INT. VIJAY TV SET - AFTERNOON</div><div class="divblottype_1" data-block="action" id="4ba7d2fe-311b-415c-8b08-8fdghjjh52">2nd SL Introduction of all celebrities participating in the show</div><div class="divblottype_6" data-block="scenetitle" id="1bdfgr66-aecc-41a0-aad6-e72ea4986547e" data-scenetitle="2">Bigg Boss Season 4 - Week 2</div><div class="divblottype_0" data-block="slugline" id="1b387996-aecc-41a0-aad6-e72ea487614e" data-slugline="3">INT. VIJAY TV SET - NIGHT</div><div class="divblottype_1" data-block="action" id="4ba7d2fe-311b-415c-8b08-815f423efr552">Dance program of all celebrities participating in the show</div>';
         this.loadEditor = true;
         this.moduleInnerLoading = false;
       }
     );
   }
   updateUserChanged(userChangedContent: boolean) {
-    console.log("updateUserChanged called");
+    //console.log("updateUserChanged called");
     this.userChanged = userChangedContent;
   }
 
   saveScenes(scenesObject: any) {
     //console.log("saveScenes function in editor comp");
-    //console.log(scenesObject);
+    console.log(scenesObject);
     const user = this.authService.userValue;
     //console.log(user);
     let projectId = this.project_id ;
@@ -150,5 +162,19 @@ export class EditorComponent implements OnInit  {
       );
     }    
   }
+
+  openrevision(contentId: any) {
+
+    const revmodal = this.modalService.open( RevisionModalComponent , {ariaLabelledBy: 'modal-basic-title', centered: true});
+    revmodal.componentInstance.dialogueid = contentId ; 
+ //    result.then((result) => {
+ //       console.log(result);
+ //     //   if(result == "added") {
+ //     //     //this.getAllProjects();
+ //     //   }
+ //     }, (reason) => {
+ //       console.log('Err!', reason);
+ //      });
+   }
   
 }

@@ -8,15 +8,18 @@ import { StoryeditorComponent } from './storyeditor.component';
 import {MatToolbarModule} from '@angular/material/toolbar';
 import {MatTooltipModule} from '@angular/material/tooltip';
 import { PendingChangesGuard } from '@app/shared/helpers/pending-changes.guard';
+import { RevisionModalComponent } from './revision-modal/revision-modal.component';
+import {MatMenuModule} from '@angular/material/menu';
 
 @NgModule({
-  declarations: [EditorComponent, StoryeditorComponent],
+  declarations: [EditorComponent, StoryeditorComponent, RevisionModalComponent],
   imports: [
     CommonModule,
     FormsModule,
     ScreenplayRoutingModule,
     MatToolbarModule,
     MatTooltipModule,
+    MatMenuModule,
     QuillModule.forRoot()
   ],
   providers: [PendingChangesGuard]
