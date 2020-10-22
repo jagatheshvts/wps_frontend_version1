@@ -4,21 +4,39 @@ body {
   margin: 0;
   padding: 0;
   background-color: #FAFAFA;
-  font: 12pt "Tahoma";
+  // font: 12pt "Tahoma";
 }
-* {
-  box-sizing: border-box;
-  -moz-box-sizing: border-box;
-}
+
 .page {
+      /* width: 210mm; */
+      min-height: 297mm;
+      padding:9mm 0mm 10mm 1mm;
+      /* margin: 10mm auto; */
+      /* border: 1px #D3D3D3 solid; */
+      border-radius: 5px;
+      background: white;
+      /* box-shadow: 0 0 5px rgba(0, 0, 0, 0.1); */
+}
+.page0{
+    width: 240mm;
+    min-height: 297mm;
+    padding: 3mm;
+    margin: 5mm auto 10mm auto;
+    // border: 1px #D3D3D3 solid;
+    border-radius: 5px;
+    background: white;
+    box-shadow: 0 0 5px rgba(15, 15, 15, 0.171);
+}
+.pagetop{
   width: 210mm;
-  min-height: 297mm;
-  padding: 20mm;
-  margin: 10mm auto;
-  border: 1px #D3D3D3 solid;
+  padding: 7mm;
+  margin: 0mm auto;
+  color: white;
   border-radius: 5px;
-  background: white;
-  box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+  text-transform: uppercase;
+  background: #9f927b;
+
+
 }
 .subpage {
   padding: 1cm;
@@ -36,7 +54,7 @@ body {
       width: 210mm;
       height: 297mm;
   }
-  .page {
+  .page-break {
       margin: 0;
       border: initial;
       border-radius: initial;
@@ -46,4 +64,111 @@ body {
       background: initial;
       page-break-after: always;
   }
+}
+.myPageBreak{
+  margin: 10px 0 0 0;
+  padding: 10px 0;
+  background: burlywood;
+  border-top: 1px dotted #c5c5c5;
+}
+
+
+// @media all {
+//   .page-break { display: none; }
+// }
+
+// @media print {
+//   .page-break { display: block; page-break-before: auto; }
+// }
+
+// @media print {
+//   footer {page-break-after: always;}
+// }
+
+
+:host ::ng-deep .divblottype_0::after {
+  left: 100%;
+  top: 0;
+  text-align: left;
+}
+:host ::ng-deep .divblottype_0::before {
+  right: 100%;
+  text-align: left;
+}
+:host ::ng-deep .divblottype_0::before, :host ::ng-deep .divblottype_0::after {
+  width: calc(16px*2.5);
+  content: attr(data-slugline);
+  position: absolute;
+}
+:host ::ng-deep .divblottype_0, :host ::ng-deep .divblottype_1, :host ::ng-deep .divblottype_2, :host ::ng-deep .divblottype_6, :host ::ng-deep .divblottype_7, :host ::ng-deep .divblottype_9, :host ::ng-deep .divblottype_10 {
+  line-height: 30px;
+}
+:host ::ng-deep .divblottype_0, :host ::ng-deep .divblottype_6 {
+  line-height: 60px;
+
+}
+:host ::ng-deep .divblottype_0, :host ::ng-deep .divblottype_2, :host ::ng-deep .divblottype_5, :host ::ng-deep .divblottype_6, :host ::ng-deep .divblottype_8 {
+  text-transform: uppercase;
+}
+:host ::ng-deep .divblottype_0, :host ::ng-deep .divblottype_1, :host ::ng-deep .divblottype_2, :host ::ng-deep .divblottype_3, :host ::ng-deep .divblottype_4, :host ::ng-deep .divblottype_5 :host ::ng-deep .divblottype_6, :host ::ng-deep .divblottype_7, :host ::ng-deep .divblottype_9, :host ::ng-deep .divblottype_10 {
+  white-space: pre-wrap;
+}
+:host ::ng-deep .divblottype_0 {
+  font-weight: 600;
+}
+:host ::ng-deep .divblottype_6::after {
+  left: 100%;
+  top: 0;
+  text-align: left;
+}
+:host ::ng-deep .divblottype_6::before {
+  right: 100%;
+  text-align: left;
+}
+:host ::ng-deep .divblottype_6::before, :host ::ng-deep .divblottype_6::after {
+  width: calc(16px*4);
+  content: "SC " attr(data-scenetitle);
+  position: absolute;
+}
+:host ::ng-deep .divblottype_6 {
+  font-weight: 600;
+  text-transform: uppercase;
+}
+:host ::ng-deep .divblottype_7 {
+  font-style: italic;
+  margin-top: 32px;
+  margin-bottom: 16px;
+}
+:host ::ng-deep .divblottype_2 {
+  max-width: 67.23%;
+  margin-left: 31.05%;
+}
+:host ::ng-deep .divblottype_3 {
+  max-width: 42.66%;
+  margin-left: 22.86%;
+}
+:host ::ng-deep .divblottype_4 {
+  max-width: 59.04%;
+  margin-left: 14.67%;
+}
+:host ::ng-deep .divblottype_3:before {
+  content: '(';
+}
+:host ::ng-deep .divblottype_3:after {
+  content: ')';
+}
+:host ::ng-deep .divblottype_5 {
+  text-align: right;
+}
+:host ::ng-deep>div {
+  padding-left: 5px;
+  padding-right: 5px;
+  border-radius: 4px;
+  // font-family: Courier, monospace;
+  word-wrap: break-word;
+  word-break: break-word;
+  color: #000;
+  line-height: 1;
+  -webkit-user-select: text;
+  position: relative;
 }
