@@ -228,7 +228,6 @@ export class StoryeditorComponent {
       CharAp: {name: "CharAp", values: StoryeditorComponent.CharAp, blotType: StoryeditorComponent.BlotTypes.character.value},
       Character: {name: "Character", blotType: StoryeditorComponent.BlotTypes.character.value},
       BlotTypes: {name: "BlotTypes", values: StoryeditorComponent.PopupBlotTypes},
-      RevisionType: {name: "RevisionTypes", values: ["New Revision", "Edit"]},
     };
 
     StoryeditorComponent.popupInfo = {
@@ -354,8 +353,6 @@ export class StoryeditorComponent {
           static className = CustomScriptBlot.divType + blotValue;
           static tagName = 'div';
           domNode;
-          divId;
-         static revisionclicked: EventEmitter<any> = new EventEmitter();
 
           constructor(domNode) {
             super(domNode);
@@ -371,14 +368,16 @@ export class StoryeditorComponent {
                 var revisionProp = node.getAttribute('data-revision');    
                 //console.log(node, revisionProp);         
                 if(revisionProp == "Y") {        
-                     this.divId = node.getAttribute("id");         
+                     var divId = node.getAttribute("id");         
                     // e.target should always be node since it is attached to node
-                    console.log("revision dot clicked", this.divId);
+                    console.log("revision dot clicked", divId);
                     // Do what you want with blot          
                     //this.revision(this.divId); 
+                    //StoryeditorComponent.apply(this.revisionclicked.emit(this.divId));
+                    //this.revisionclicked.emit(this.divId);
                     StoryeditorComponent.showPopup(this.quillEditor, StoryeditorComponent.popupTypes['RevisionType']);
-                   //StoryeditorComponent.popupSource(this.quillEditor, StoryeditorComponent.popupTypes['RevisionType'], 'popupType');
-                    //StoryeditorComponent.revisionclicked.emit(this.divId);
+                    //StoryeditorComponent.popupSource(this.quillEditor, StoryeditorComponent.popupTypes['RevisionType'], 'popupType');
+                     //StoryeditorComponent.revisionclicked.emit(this.divId);
                 }              
                 
             });
@@ -945,7 +944,7 @@ export class StoryeditorComponent {
   }
 
   static showPopup = function (quillEditor, popup, searchTerm = '', startPos = '') {
-    console.log(popup);
+    //console.log(popup);
     var popupType = popup ? popup.name : null;
     //console.log(popupType);
     if (!popupType) {
