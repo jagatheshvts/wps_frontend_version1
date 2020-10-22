@@ -6,7 +6,7 @@ import { ShareService } from '@app/shared/services/share.service';
 import { AuthService } from '@app/shared/services/auth.service';
 import { BreakdownService } from '@app/shared/services/breakdown.service';
 import { CdkDragDrop, moveItemInArray } from '@angular/cdk/drag-drop';
-
+import { DomSanitizer } from '@angular/platform-browser'
 
 @Component({
   selector: 'app-breakdown',
@@ -35,7 +35,12 @@ export class BreakdownComponent implements OnInit {
   checked = false;
   @ViewChild('document_editor')
   public documentEditor: DocumentEditorComponent;
-  constructor(private modalService: NgbModal, private share: ShareService, private authService: AuthService, private BreakdownService:BreakdownService) {
+  constructor(private modalService: NgbModal, 
+    private share: ShareService, 
+    private authService: AuthService, 
+    private BreakdownService:BreakdownService, 
+    private sanitized: DomSanitizer
+    ) {
 
   }
   content0: string = "";
@@ -48,29 +53,15 @@ export class BreakdownComponent implements OnInit {
   selectedSceneDetails: any;
   sluglinesList: any;
   selectedSlugline: any;
-
+  selectedSluglineIndex: number;
+  selectedSluglineContent: any = "";
+  selectedSluglineCharacters: any;
+  selectedSluglineElements: any;
   // Scenes: any = [];
+
   ngOnInit() {
-
     this.GetBreakdownData();
-    for (let scene of this.Scenes) {
-      this.Scene = scene;
-      break;
-    }
-    console.log("All Scenes==>", this.Scenes);
-    console.log("Selected Scene==>", this.Scene);
-
-    for (let slugline of this.Scene.scenesList.scene_body) {
-      this.SlugLine = slugline;
-      break;
-    }
-
-    console.log("Selected Slugline==>", this.SlugLine);
-
-    //this.GetSceneInfo();
-
-  }
-  
+  }  
 
   GetBreakdownData() {
     const user = this.authService.userValue;
@@ -110,7 +101,7 @@ export class BreakdownComponent implements OnInit {
 
   GetSceneInfo() {
     const user = this.authService.userValue;
-    let scene_id = this.selectedSceneId ? this.selectedSceneId : '1bdfgr66-aecc-41a0-aad6-e72ea4986547e';
+    let scene_id = this.selectedSceneId;
     //"5f70c1a22712e3252e8190be", "5f7acfd016b3442212751351"
     this.BreakdownService.FetchSceneInfobySceneId("5f70c1a22712e3252e8190be", "5f90df22e208ec2826f14df0", scene_id)
       .subscribe(
@@ -122,7 +113,11 @@ export class BreakdownComponent implements OnInit {
               let dbScenesObject = data.scenesList[count - 1];             
               this.selectedSceneDetails = dbScenesObject;
               this.sluglinesList = dbScenesObject.scenesList.scene_body;
-              this.selectedSlugline = this.sluglinesList[0];//Assign first slugline
+              this.selectedSluglineIndex = 0;
+              this.selectedSlugline = this.sluglinesList[this.selectedSluglineIndex];//Assign first slugline
+              this.selectedSluglineContent = this.sanitized.bypassSecurityTrustHtml(this.selectedSlugline['slugline_htmlcontent']);
+              this.selectedSluglineCharacters = this.selectedSlugline['slugline_characters'];
+              this.selectedSluglineElements = this.selectedSlugline['slugline_elements'];
             }
           }
         }
@@ -134,8 +129,18 @@ export class BreakdownComponent implements OnInit {
     document.getElementById('open_sfdt').click();
   }
 
-  public selectSlugLine(slugline: any) {
-    this.selectedSlugline = slugline;
+  public selectSlugLine(slugline_id: any) {
+    var index = 0;
+    for (let [key, slugline] of Object.entries(this.sluglinesList)) {
+      if(slugline['slugline_id'] == slugline_id) {
+        this.selectedSluglineIndex = index;
+        this.selectedSlugline = slugline;
+        this.selectedSluglineContent = this.sanitized.bypassSecurityTrustHtml(this.selectedSlugline['slugline_htmlcontent']);
+        this.selectedSluglineCharacters = this.selectedSlugline['slugline_characters'];
+        this.selectedSluglineElements = this.selectedSlugline['slugline_elements'];
+      }
+      index++;
+    };
   }
 
 
@@ -145,22 +150,10 @@ export class BreakdownComponent implements OnInit {
   }
 
   public sceneChange(selectedSceneId: any) {
-
     console.log("Scene changed==>", selectedSceneId);
-
     this.selectedSceneId = selectedSceneId;
     //To-do: call API to get scene details
     this.GetSceneInfo();
-  }
-
-  public getElementsList(): any {
-
-    return this.SlugLine.slugline_elements;
-  }
-
-  public getCastMembers(): any {
-
-    return this.SlugLine.slugline_characters;
   }
 
   public onFileChange(e: any): void {
@@ -219,6 +212,8 @@ export class BreakdownComponent implements OnInit {
 
       text = document.getSelection().toString();
     }
+
+    console.log(text);
 
     this.selectedText = text;
 

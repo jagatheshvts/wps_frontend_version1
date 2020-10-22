@@ -49,12 +49,12 @@
             <div class="main-content">
                 <div appsidebarcontainer="" class="card chat-sidebar-container sidebar-container"> 
                     <div class="border-header">
-                        <div class="row header-selection">
+                        <div class="row header-selection" *ngIf="selectedSlugline">
                             <div class="col-md-1">
                                 <i class="i-Arrow-Back-3" ></i>
                             </div>
                             <div class="col-md-1">
-                                <h4>{{selectedSlugline.slugline_id}}</h4>
+                                <h4>{{selectedSluglineIndex+1}}</h4>
                             </div>
                             <div class="col-md-2"> 
                                 <h4>{{selectedSlugline.slugline_heading.context.en}}</h4>
@@ -82,10 +82,9 @@
                 </div>
             </div>
         </div>  
-        <div class="container content" type="text" id="my-textarea"  (mouseup)="showSelectedText(modalSmall)">
-                <textarea type="text" id="my-textarea"  (mouseup)="showSelectedText(modalSmall)">
-                    {{selectedSlugline.slugline_htmlcontent}}
-                </textarea>
+        <div class="container content"  (mouseup)="showSelectedText(modalSmall)">
+            <div id="my-textarea" [innerHTML]="selectedSluglineContent" (mouseup)="showSelectedText(modalSmall)">
+            </div>
         </div>
     </div>
     <div class="col-md-3" style="width: 20%; float: right;">
@@ -120,7 +119,7 @@
                         <div class="cont" [class.show]="show">
                             <ul class="fancy-scrollbar sluglist" >
                                 <li class = "slugline" *ngFor= "let slugline of sluglinesList">
-                                    <a href="javascript:void(0)" (click) = "selectSlugLine(slugline)">
+                                    <a href="javascript:void(0)" (click) = "selectSlugLine(slugline.slugline_id)">
                                         {{slugline.slugline_heading.content.en}}
                                     </a>
                                 </li>                                       
@@ -142,7 +141,7 @@
                         <mat-tab-group animationDuration="0ms">
                             <mat-tab label="CAST">
                                 <ul class="fancy-scrollbar cast" >
-                                    <li style= "padding: 5px; border-bottom: 1px solid gray;" *ngFor = "let cast of getCastMembers()">
+                                    <li style= "padding: 5px; border-bottom: 1px solid gray;" *ngFor = "let cast of selectedSluglineCharacters">
                                         <input type="text" [value]="30" style="width: 27px;
                                                         border-radius: 10px 10px 10px 10px;
                                                         height: 18px;  text-align: center;">
@@ -156,7 +155,7 @@
                             <div>
                                 <mat-tab label="ELEMENTS">
                                     <div class="fancy-scrollbar elementlist">
-                                    <mat-accordion *ngFor= "let category of getElementsList()"  >
+                                    <mat-accordion *ngFor= "let category of selectedSluglineElements"  >
                                         <mat-expansion-panel >
                                                 <mat-expansion-panel-header  >
                                                     <mat-panel-title >
@@ -216,7 +215,7 @@
                       </label>
                         <div class="list">
                             <ul id="myUL" class="fancy-scrollbar popup">
-                                <div *ngFor= "let category of getElementsList()">            
+                                <div *ngFor= "let category of selectedSluglineElements">            
                                 <li> <a>{{category.name}}</a> </li> 
                                 <!-- <li><a href="../projects/elements/elementlist">+ add category</a></li>         -->
                                 </div>

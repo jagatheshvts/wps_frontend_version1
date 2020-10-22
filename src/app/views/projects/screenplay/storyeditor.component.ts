@@ -96,6 +96,7 @@ export class StoryeditorComponent {
   public modules: any;
   static popupInfo: any;
   static BlotTypes: any;
+  static BlotTypesMarginHeight: any;
   static PopupBlotTypes: any;
   static popupTypes: any;
   static KEYS: any;
@@ -192,6 +193,17 @@ export class StoryeditorComponent {
       transition: {value: 5, name: 'transition', shortkey: 'T', description: 'Transition'},      
       note: {value: 7, name: 'note', shortkey: 'T', description: 'Notes'}
     };
+
+    StoryeditorComponent.BlotTypesMarginHeight = {
+        scenetitle: 32,
+        slugline: 32,
+        action: 16,
+        character: 16,
+        paranthetical: 0,
+        dialogue: 0,
+        transition: 0,      
+        note: 32
+      };
 
     StoryeditorComponent.PopupBlotTypes = [
         {id: 6, value: 'SceneTitle'},
@@ -606,6 +618,7 @@ export class StoryeditorComponent {
                 currentSceneTitleNumber = domNodeObject.dataset.scenetitle;
             }
             var blockType = domNodeObject.dataset.block;
+            var marginHeight = StoryeditorComponent.BlotTypesMarginHeight[blockType];
             if(prevSceneTitleNumber!=currentSceneTitleNumber) {
                 if(currentSceneTitleNumber > 1) {
                     sluglineTempObject["slugline_body"] = sluglineBodyTempArray;
@@ -631,6 +644,8 @@ export class StoryeditorComponent {
                 }
                 var tempSceneHeadingTempJson = {
                     "div_id": divId,
+                    "class_name": domNodeObject.className,
+                    "offset_height": parseInt(domNodeObject.offsetHeight) + parseInt(marginHeight),
                     "type": blockType,
                     "numbering": isSceneTitle,
                     "content": {
@@ -663,6 +678,8 @@ export class StoryeditorComponent {
                     //console.log(sluglineScript);
                     var tempHeadingTempJson = {
                         "div_id": divId,
+                        "class_name": domNodeObject.className,
+                        "offset_height": parseInt(domNodeObject.offsetHeight) + parseInt(marginHeight),
                         "numbering": isSlugline,
                         "content": {
                             "en":  domNodeObject.innerHTML
@@ -693,6 +710,8 @@ export class StoryeditorComponent {
                 } else {
                     var tempBodyTypeJson = {
                         "div_id": divId,
+                        "class_name": domNodeObject.className,
+                        "offset_height": parseInt(domNodeObject.offsetHeight) + parseInt(marginHeight),
                         "type": blockType,
                         "lang": "en",
                         "charset": "utf8",
@@ -740,7 +759,7 @@ export class StoryeditorComponent {
   saveScenes() {
     const quill = this.editorInstance.quillEditor;
     this.generateJsonObject(quill);
-    console.log(this.scenesObject);
+    //console.log(this.scenesObject);
     //console.log(JSON.stringify(this.scenesObject));
     this.contentChanged.emit(this.scenesObject);
   }
@@ -937,7 +956,6 @@ export class StoryeditorComponent {
     if (!StoryeditorComponent.isPopupOpen || StoryeditorComponent.isPopupOpen && StoryeditorComponent.popupInfo.popupType !== popupType) {
         StoryeditorComponent.popupInfo.startPos = (startPos !== undefined && startPos!="") ? startPos : StoryeditorComponent.cursorPos;
         StoryeditorComponent.popupInfo.popupType = popupType;
-        console.log(searchTerm);
         StoryeditorComponent.popupSource(quillEditor, searchTerm ? searchTerm : '', popupType);
     }
     //console.log("showPopup function called===cursorPos=>" + StoryeditorComponent.cursorPos);
