@@ -216,6 +216,7 @@ export class StoryeditorComponent {
       CharAp: {name: "CharAp", values: StoryeditorComponent.CharAp, blotType: StoryeditorComponent.BlotTypes.character.value},
       Character: {name: "Character", blotType: StoryeditorComponent.BlotTypes.character.value},
       BlotTypes: {name: "BlotTypes", values: StoryeditorComponent.PopupBlotTypes},
+      RevisionType: {name: "RevisionTypes", values: ["New Revision", "Edit"]},
     };
 
     StoryeditorComponent.popupInfo = {
@@ -363,6 +364,8 @@ export class StoryeditorComponent {
                     console.log("revision dot clicked", this.divId);
                     // Do what you want with blot          
                     //this.revision(this.divId); 
+                    StoryeditorComponent.showPopup(this.quillEditor, StoryeditorComponent.popupTypes['RevisionType']);
+                   //StoryeditorComponent.popupSource(this.quillEditor, StoryeditorComponent.popupTypes['RevisionType'], 'popupType');
                     //StoryeditorComponent.revisionclicked.emit(this.divId);
                 }              
                 
@@ -923,7 +926,7 @@ export class StoryeditorComponent {
   }
 
   static showPopup = function (quillEditor, popup, searchTerm = '', startPos = '') {
-    //console.log(popup);
+    console.log(popup);
     var popupType = popup ? popup.name : null;
     //console.log(popupType);
     if (!popupType) {
@@ -934,6 +937,7 @@ export class StoryeditorComponent {
     if (!StoryeditorComponent.isPopupOpen || StoryeditorComponent.isPopupOpen && StoryeditorComponent.popupInfo.popupType !== popupType) {
         StoryeditorComponent.popupInfo.startPos = (startPos !== undefined && startPos!="") ? startPos : StoryeditorComponent.cursorPos;
         StoryeditorComponent.popupInfo.popupType = popupType;
+        console.log(searchTerm);
         StoryeditorComponent.popupSource(quillEditor, searchTerm ? searchTerm : '', popupType);
     }
     //console.log("showPopup function called===cursorPos=>" + StoryeditorComponent.cursorPos);

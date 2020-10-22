@@ -1,140 +1,246 @@
 
-
 <!-- <div class="container" id="component1"> -->
+<div class="container-fluid">
 
-    <div class="row">
-        <div class="col-md-7">
-
+    <div class="col-md-12 row">
+        <div class="col-md-7 breadcrumb">
+            <h1>Breakdown</h1>
+                <ul>
+                  <li><a href="../projects">Projects</a></li>
+                  <li><a href="../projects/documents">Document</a></li>
+                  <li><a href="../Breakdown">Breakdown</a></li>
+                  <!-- <li>Document</li> -->
+                </ul>
         </div>
-                  <div class="col-md-4">
+
+        <div class="col-md-5 text-right">
 
                     <input id="open_sfdt" #open_sfdt class="btn btn-outline-secondary m-1"
                     style="position:fixed; left:-100em" type="file" (change)="onFileChange($event)" accept=".sfdt"/>
 
-                    <button  ejs-button (click)="onFileOpenClick()" ejs-class="btnclass btn btn-outline-secondary m-1"
-                    tooltip tooltip-placement="bottom" class="btn btn-small with-marigin-left">Import script</button>
+                    <button  ejs-button (click)="onFileOpenClick()" ejs-class="btn btn-outline-secondary m-1"
+                    tooltip tooltip-placement="bottom" class="butcss1 with-marigin-left">Import script</button>
 
-                    <!-- <button type="button" class="btn btn-outline-secondary m-1 pop" ngbPopover="more"
-                    triggers="mouseenter:mouseleave" ><i class="i-Arrow-Down-2"></i></button> -->
-
-                    <button type="button" class="btn btn-outline-secondary m-1 pop"  ngbPopover="comments"
+                    <button type="button" class="butcss1"  ngbPopover="comments"
                     triggers="mouseenter:mouseleave"><i class="i-Speach-Bubbles"></i></button>
 
-                    <button type="button" ejs-class="btnclass btn btn-outline-secondary m-1" ngbPopover="Share" tooltip='share'
-                    triggers="mouseenter:mouseleave" class="btn btn-small with-marigin-right" (click)="open(sharewindow)"><i class="i-Left"></i>
+                    <button type="button" ejs-class="btn btn-outline-secondary m-1 pop" ngbPopover="Share" tooltip='share'
+                    triggers="mouseenter:mouseleave" class="butcss1 with-marigin-right" (click)="open(sharewindow)"><i class="i-Share"></i>
                     </button>
-                </div>
 
-            <div class="col-md-1">
+                    <button class="butcss1 cls" [matMenuTriggerFor]="menu">ooo</button>
+                        <mat-menu #menu="matMenu">
+                            <button mat-menu-item style="outline: none;" onclick="window.print()">print</button>
+                            <button mat-menu-item style="outline: none;">Full preview</button>
+                            <button mat-menu-item style="outline: none;">Tutorial</button>
 
-                    <div ngbDropdown [placement]="'bottom-right'" class="user col align-self-end" >
-                        <!-- <img src="./assets/images/faces/1.jpg" id="userDropdown" ngbDropdownToggle alt=""> -->
-                        <button type="button" class="btn btn-outline-secondary m-1" id="userDropdown" ngbDropdownToggle>
-                          <span class="material-icons">menu</span>
-                        </button>
-
-                        <div ngbDropdownMenu aria-labelledby="userDropdown">
-                            <!-- <div class="dropdown-header">
-                                <i class="i-Lock-User mr-1"></i> hello all
-                            </div> -->
-                            <button class="dropdown-item" onclick="window.print()">print</button>
-                            <button class="dropdown-item">Full preview</button>
-                            <button class="dropdown-item">Tutorial</button>
-                        </div>
-                      </div>
-                </div>
-                 <!-- <div class="col-md-1">
-
-                 </div> -->
-
-
-    </div>
-
-
-        <div class="modal-body">
-            <h3>Script</h3>
-                  <textarea type="text" id="my-textarea" style="width:100%; height:390px;" (mouseup)="showSelectedText(modalSmall)"  >
-                    India, officially the Republic of India (Hindi: Bhārat Gaṇarājya),[23] is a country in South Asia.
-                     It is the second-most populous country, the seventh-largest country by land area, and the most populous
-                    democracy in the world. Bounded by the Indian Ocean on the south, the Arabian Sea on the southwest,
-                    and the Bay of Bengal on the southeast, it shares land borders with Pakistan to the west;[f] China,
-                    Nepal, and Bhutan to the north; and Bangladesh and Myanmar to the east. In the Indian Ocean, India
-                    is in the vicinity of Sri Lanka and the Maldives; its Andaman and Nicobar Islands share a maritime
-                    border with Thailand and Indonesia. Modern humans arrived on the Indian subcontinent from Africa no
-                    later than 55,000 years ago.[24] Their long occupation, initially in varying forms of isolation as
-                     hunter-gatherers, has made the region highly diverse, second only to Africa in human genetic diversity.
-                  </textarea>
+                        </mat-menu> 
         </div>
 
+    </div>
+</div>
 
-    <!-- <ng-template>
-          <div class="modal-footer">
-                <button type="button" class="btn btn-outline-dark btn-rounded" (click)="modal.close('ok')">Ok</button>
-          </div>
-    </ng-template> -->
+<div _ngcontent-qyr-c18="" class="separator-breadcrumb border-top">
+</div>
 
-    <ng-template #modalSmall let-modal>
-
-         <!-- <div class="modal-header">
-                <mat-form-field appearance="fill">
-                      <mat-label class="modal-title" id="modal-basic-title">Element Name</mat-label>
-                            <label>
-                               <input type="text" [value]=selectedText />
-                            </label>
-                </mat-form-field>
-                            <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
-                                  <span aria-hidden="true">&times;</span>
-                            </button>
-         </div> -->
-
-
-
-          <div class="modal-body">
-                <div class="with-side-padding header-small clearfix spacing-half-top">
-                  select category
-                      <label>
-
-                          <input type="text" id="myInput" (keyup)="mufunction()" placeholder="Search for names.." title="Type in a name">
-                      </label>
-
-                      <ul id="myUL">
-                          <li><a>Caste members</a></li>
-                          <li><a >Extras</a></li>
-                          <li><a>Props</a></li>
-                          <li><a>Set dressing</a></li>
-                          <li><a>Costumes</a></li>
-                          <li><a>makeup</a></li>
-                          <li><a>Vehicle</a></li>
-                          <li><a>Stunts</a></li>
-                          <li><a>makeup</a></li>
-                          <li><a>Vehicle</a></li>
-                      </ul>
-                </div>
-          </div>
-
-
-            <div class="modal-footer">
-                  <div class="padding custom-checkbox-">
-                        <form>
-                             <label>
-                                 <input type="checkbox" >
-                                  Tag all mentions in script
-                             </label>
-                        </form>
-                  </div>
-            </div>
-
-
-                <div class="modal-footer">
-                    <div class="button">
-                         <button type="button" class="btn btn-outline-dark btn-rounded"  (click)="modal.close('Sumbit')">Submit</button>
+<div class ="col-md-12 row">
+    <div class="col-md-9" style="width: 80%; float:left;">
+        <div class ="col-md-12 row">
+            <div class="main-content">
+                <div appsidebarcontainer="" class="card chat-sidebar-container sidebar-container"> 
+                    <div class="border-header">
+                        <div class="row header-selection">
+                            <div class="col-md-1">
+                                <i class="i-Arrow-Back-3" ></i>
+                            </div>
+                            <div class="col-md-1">
+                                <h4>{{selectedSlugline.slugline_id}}</h4>
+                            </div>
+                            <div class="col-md-2"> 
+                                <h4>{{selectedSlugline.slugline_heading.context.en}}</h4>
+                            </div>
+                            <div class="col-md-3">
+                                <h4>{{selectedSlugline.slugline_heading.setting.en}}</h4>
+                            </div>
+                            <div class="col-md-2">
+                                         
+                                <h4>{{selectedSlugline.slugline_heading.sequence.en}}</h4> 
+                            </div>
+                          
+                        
+                            <div class="col-md-2">
+                                <span class="sidepin fontello pin-filled">
+                                </span>
+                                <h4>{{selectedSlugline.slugline_locations}}</h4>
+                            </div>
+                            
+                            <div class="col-md-1" >
+                                <i class="i-Arrow-Forward-2" ></i>
+                            </div>
+                        </div>
                     </div>
                 </div>
+            </div>
+        </div>  
+        <div class="container content" type="text" id="my-textarea"  (mouseup)="showSelectedText(modalSmall)">
+                <textarea type="text" id="my-textarea"  (mouseup)="showSelectedText(modalSmall)">
+                    {{selectedSlugline.slugline_htmlcontent}}
+                </textarea>
+        </div>
+    </div>
+    <div class="col-md-3" style="width: 20%; float: right;">
+        <div class="row">
+            <div appsidebarcontainer="" class="card chat-sidebar-container sidebar-container scene"> 
+                <div class="border-header scene">
+                    <div class="container scene-elements">
+                        <div class="row sidebar-heading">
+                            <div class="col-md-2" style="margin-top: 15px;">
+                                <!-- <i class="i-Arrow-Back-3" ></i> -->
+                            </div>
+                            <div class="col-md-8">
+                                <div class="scene-selection ">                                            
+                                   <!--<mat-form-field appearance="fill">-->
+                                        <mat-select [(value)]= "selectedSceneId" (selectionChange) = "sceneChange(selectedSceneId)">                                        
+                                            <h5 style="margin-top: 10px; margin-left: 27px; border-bottom: darkgray;">JUMP TO SCENE BREAKDOWN</h5>
+                                                <div class="fancy-scrollbar scenelist">
+                                                    <mat-option [value]="scene.value" *ngFor="let scene of allScenesList"  style="border-bottom: 0.5px solid gray;">
+                                                        <div style="width: 100%; margin-top: 18px; padding-left: 16px; float:left; border-right: 0.5px solid lightgray;">
+                                                            <h6>{{scene.viewValue}}</h6>
+                                                        </div>
+                                                    </mat-option>
+                                                </div>
+                                        </mat-select>
+                                    <!--</mat-form-field>-->
+                                </div>
+                            </div>
+                            <div class="col-md-1" style="margin-top: 15px;">
+                                <!-- <i class="i-Arrow-Forward-2" ></i> -->
+                           </div>
+                        </div>
+                        <div class="cont" [class.show]="show">
+                            <ul class="fancy-scrollbar sluglist" >
+                                <li class = "slugline" *ngFor= "let slugline of sluglinesList">
+                                    <a href="javascript:void(0)" (click) = "selectSlugLine(slugline)">
+                                        {{slugline.slugline_heading.content.en}}
+                                    </a>
+                                </li>                                       
+                            </ul>
+                        </div>
+                        <div class="more-less">
+                            <a (click)="show = !show">
+                                {{ show ? 'View less': 'View More' }}
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div appsidebarcontainer="" class="card chat-sidebar-container sidebar-container content"> 
+                <div class="border-bottom">
+                    <div class="container scene-elementlist">
+                        <mat-tab-group animationDuration="0ms">
+                            <mat-tab label="CAST">
+                                <ul class="fancy-scrollbar cast" >
+                                    <li style= "padding: 5px; border-bottom: 1px solid gray;" *ngFor = "let cast of getCastMembers()">
+                                        <input type="text" [value]="30" style="width: 27px;
+                                                        border-radius: 10px 10px 10px 10px;
+                                                        height: 18px;  text-align: center;">
+                                        {{cast}}
+                                        <input type="text" [value]="20" style="width: 28px;
+                                                         border-radius: 10px 10px 10px 10px;
+                                                         height: 18px; margin-left: 62px; text-align: center;">
+                                    </li>
+                                </ul>
+                            </mat-tab>
+                            <div>
+                                <mat-tab label="ELEMENTS">
+                                    <div class="fancy-scrollbar elementlist">
+                                    <mat-accordion *ngFor= "let category of getElementsList()"  >
+                                        <mat-expansion-panel >
+                                                <mat-expansion-panel-header  >
+                                                    <mat-panel-title >
+                                                        <ul >
+                                                
+                                                        {{category.name}}
+                                              
+                                                        </ul>
+                                                    </mat-panel-title>
+                                                </mat-expansion-panel-header>
+
+                                                <ul class="fancy-scrollbar element">
+                                                    
+                                                    <li *ngFor = "let elementList of category.elementlist.list" class="elementlist-inside">
+                                                         <input type="text" [value]="30" style="width: 28px;
+                                                        border-radius: 10px 10px 10px 10px;
+                                                        height: 18px; margin-right: 10px; text-align: center;"> 
+                                                         {{elementList}}
+                                                          <input type="text" [value]="20" style="width: 27px;
+                                                         border-radius: 10px 10px 10px 10px;
+                                                         height: 18px; margin-left: 108px;text-align: center;"> 
+                                                    </li>
+                                                </ul>
+                                        </mat-expansion-panel>
+                                    </mat-accordion>
+                                        
+                                    </div>
+                                </mat-tab>
+                            </div>
+                        </mat-tab-group>
+                    </div>   
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <ng-template #modalSmall let-modal>
+        <div class="modal-header word-selection" style="border-bottom: 1px solid grey;">
+            <!-- <button type="button" class="btn btn-outline-success"> -->
+            <div class="picking">
+                <h4>ELEMENT NAME</h4>
+                <input [(ngModel)]="selectedText" placeholder="add element" style="box-shadow:0 0 0 1 darkgray;">
+            </div>
+            <div class="quntity">
+                <h4>QTY</h4>
+                <input style="width: 30px; box-shadow:0 0 0 1 darkgray;">
+            </div>
+            <!-- </button> -->
+        </div>
+        <div class="modal-body" style="border-bottom: 1px solid grey;">
+                <div class="with-side-padding header-small clearfix spacing-half-top">
+                  <h4 style="margin-left: 64px;">Select Category</h4> 
+                        <label>
+                          <input type="text" id="myInput"  (keyup)="mufunction()" placeholder="Search for names.." title="Type in a name"
+                          autocomplete="off" autocapitalize="off" spellcheck="false" class="form-control with-underline">
+                      </label>
+                        <div class="list">
+                            <ul id="myUL" class="fancy-scrollbar popup">
+                                <div *ngFor= "let category of getElementsList()">            
+                                <li> <a>{{category.name}}</a> </li> 
+                                <!-- <li><a href="../projects/elements/elementlist">+ add category</a></li>         -->
+                                </div>
+                        </ul>
+                    </div>
+                </div>
+        </div>
+        <div class="modal-footer" style="border-bottom: 1px solid grey; margin-bottom: 10px;" >
+            <div class="padding custom-checkbox-">
+                <form>
+                    <!-- <label>
+                    <input type="checkbox" >
+                    Tag all mentions in script
+                    </label> -->
+                    <section class="example-section">
+                        <mat-checkbox class="example-margin">Tag all mentions in script!</mat-checkbox>
+                    </section>
+                </form>
+            </div>
+        </div>
+        <div class="butcss1 but">
+                <button type="button" class="butcss1"  (click)="modal.close('Sumbit')">ADD ELEMENT</button>
+        </div>
     </ng-template>
-
-
-
-
 
     <ng-template #sharewindow>
 
@@ -156,7 +262,7 @@
 
                                 <div class="grow-column">
                                     <span class="uppercase semibold">Link to share</span>
-                                    <span style="font-size: 11px; padding-left: 3px; color: #6e7a89;"
+                                    <span class="view"
                                     tooltip="Anyone with this share URL will get 'view only' this access to specific page only.
                                     you can expire this link at anytime" tooltip-placement="bottom">(view only)</span>
 
@@ -196,7 +302,7 @@
 
                         <div class="link-wrapper" style="padding-left:24px;padding-right:17px;max-height:296px">
 
-                            <div class="fancy-scrollbar vertical" style="max-height:280px;padding-right:17px;padding-top:20px;padding-bottom:20px">
+                            <div class="fancy-scrollbar vertical">
 
                                 <div class="repeater-container shares list" style="width: 100%" ng-style="existing.length>0&amp;&amp;{'padding-bottom':'100px'}">
 
@@ -227,20 +333,12 @@
                     </div>
 
           </div>
-
-          <!-- <div class="modal-footer">
-              <div class="grow-column">
-                  <span class="upperclass semibold">who has access</span>
-
-              </div>
-          </div> -->
-
           <div class="modal-footer">
               <div class="grow-column">
             <p>INVITE NEW MEMBERS</p>
               </div>
         </div>
-
-
     </ng-template>
+
+
 
