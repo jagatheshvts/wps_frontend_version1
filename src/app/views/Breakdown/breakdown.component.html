@@ -1,50 +1,45 @@
-
+<div class="module-loader" *ngIf="moduleInnerLoading">
+    <div class="spinner spinner-bubble spinner-bubble-primary mr-3"></div>
+</div>
 <!-- <div class="container" id="component1"> -->
 <div class="container-fluid">
-
     <div class="col-md-12 row">
         <div class="col-md-7 breadcrumb">
             <h1>Breakdown</h1>
-                <ul>
-                  <li><a href="../projects">Projects</a></li>
-                  <li><a href="../projects/documents">Document</a></li>
-                  <li><a href="../Breakdown">Breakdown</a></li>
-                  <!-- <li>Document</li> -->
-                </ul>
+            <ul>
+                <li><a href="../projects">Projects</a></li>
+                <li><a href="../projects/documents">Document</a></li>
+                <li><a href="../Breakdown">Breakdown</a></li>
+                <!-- <li>Document</li> -->
+            </ul>
         </div>
-
         <div class="col-md-5 text-right">
+            <input id="open_sfdt" #open_sfdt class="btn btn-outline-secondary m-1"
+            style="position:fixed; left:-100em" type="file" (change)="onFileChange($event)" accept=".sfdt"/>
 
-                    <input id="open_sfdt" #open_sfdt class="btn btn-outline-secondary m-1"
-                    style="position:fixed; left:-100em" type="file" (change)="onFileChange($event)" accept=".sfdt"/>
+            <button  ejs-button (click)="onFileOpenClick()" ejs-class="btn btn-outline-secondary m-1"
+            tooltip tooltip-placement="bottom" class="butcss1 with-marigin-left">Import script</button>
 
-                    <button  ejs-button (click)="onFileOpenClick()" ejs-class="btn btn-outline-secondary m-1"
-                    tooltip tooltip-placement="bottom" class="butcss1 with-marigin-left">Import script</button>
+            <button type="button" class="butcss1"  ngbPopover="comments"
+            triggers="mouseenter:mouseleave"><i class="i-Speach-Bubbles"></i></button>
 
-                    <button type="button" class="butcss1"  ngbPopover="comments"
-                    triggers="mouseenter:mouseleave"><i class="i-Speach-Bubbles"></i></button>
+            <button type="button" ejs-class="btn btn-outline-secondary m-1 pop" ngbPopover="Share" tooltip='share'
+            triggers="mouseenter:mouseleave" class="butcss1 with-marigin-right" (click)="open(sharewindow)"><i class="i-Share"></i>
+            </button>
 
-                    <button type="button" ejs-class="btn btn-outline-secondary m-1 pop" ngbPopover="Share" tooltip='share'
-                    triggers="mouseenter:mouseleave" class="butcss1 with-marigin-right" (click)="open(sharewindow)"><i class="i-Share"></i>
-                    </button>
-
-                    <button class="butcss1 cls" [matMenuTriggerFor]="menu">ooo</button>
-                        <mat-menu #menu="matMenu">
-                            <button mat-menu-item style="outline: none;" onclick="window.print()">print</button>
-                            <button mat-menu-item style="outline: none;">Full preview</button>
-                            <button mat-menu-item style="outline: none;">Tutorial</button>
-
-                        </mat-menu> 
+            <button class="butcss1 cls" [matMenuTriggerFor]="menu">ooo</button>
+            <mat-menu #menu="matMenu">
+                <button mat-menu-item style="outline: none;" onclick="window.print()">print</button>
+                <button mat-menu-item style="outline: none;">Full preview</button>
+                <button mat-menu-item style="outline: none;">Tutorial</button>
+            </mat-menu> 
         </div>
-
     </div>
 </div>
-
 <div _ngcontent-qyr-c18="" class="separator-breadcrumb border-top">
 </div>
-
 <div class ="col-md-12 row">
-    <div class="col-md-9" style="width: 80%; float:left;">
+    <div class="col-md-9">
         <div class ="col-md-12 row">
             <div class="main-content">
                 <div appsidebarcontainer="" class="card chat-sidebar-container sidebar-container"> 
@@ -54,7 +49,7 @@
                                 <i class="i-Arrow-Back-3" ></i>
                             </div>
                             <div class="col-md-1">
-                                <h4>{{selectedSluglineIndex+1}}</h4>
+                                <h4>{{selectedSlugline.slugline_heading.numbering}}</h4>
                             </div>
                             <div class="col-md-2"> 
                                 <h4>{{selectedSlugline.slugline_heading.context.en}}</h4>
@@ -62,18 +57,14 @@
                             <div class="col-md-3">
                                 <h4>{{selectedSlugline.slugline_heading.setting.en}}</h4>
                             </div>
-                            <div class="col-md-2">
-                                         
+                            <div class="col-md-2">                                         
                                 <h4>{{selectedSlugline.slugline_heading.sequence.en}}</h4> 
                             </div>
-                          
-                        
                             <div class="col-md-2">
                                 <span class="sidepin fontello pin-filled">
                                 </span>
                                 <h4>{{selectedSlugline.slugline_locations}}</h4>
                             </div>
-                            
                             <div class="col-md-1" >
                                 <i class="i-Arrow-Forward-2" ></i>
                             </div>
@@ -82,10 +73,15 @@
                 </div>
             </div>
         </div>  
-        <div class="container content"  (mouseup)="showSelectedText(modalSmall)">
-            <div id="my-textarea" [innerHTML]="selectedSluglineContent" (mouseup)="showSelectedText(modalSmall)">
+        <div class="screenplayContentDiv">
+            <div class="editorDiv" (mouseup)="showSelectedText(modalSmall)">
+                <quill-view-html [content]="selectedSluglineContent" theme="snow"></quill-view-html>
             </div>
         </div>
+        <!--<div class="container content">
+            <div id="my-textarea" [innerHTML]="selectedSluglineContent" (mouseup)="showSelectedText(modalSmall)">
+            </div>
+        </div>-->
     </div>
     <div class="col-md-3" style="width: 20%; float: right;">
         <div class="row">

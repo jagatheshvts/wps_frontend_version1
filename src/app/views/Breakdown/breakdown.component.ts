@@ -48,6 +48,10 @@ export class BreakdownComponent implements OnInit {
   Scenes: any = this.share.scenesList;
   scenesList : any; 
 
+  project_id: string = "";
+  document_id: string = "";
+  screenplay_id: string = "";
+
   allScenesList: any = [];
   selectedSceneId: any;
   selectedSceneDetails: any;
@@ -57,6 +61,7 @@ export class BreakdownComponent implements OnInit {
   selectedSluglineContent: any = "";
   selectedSluglineCharacters: any;
   selectedSluglineElements: any;
+  moduleInnerLoading: boolean = false;
   // Scenes: any = [];
 
   ngOnInit() {
@@ -115,13 +120,30 @@ export class BreakdownComponent implements OnInit {
               this.sluglinesList = dbScenesObject.scenesList.scene_body;
               this.selectedSluglineIndex = 0;
               this.selectedSlugline = this.sluglinesList[this.selectedSluglineIndex];//Assign first slugline
-              this.selectedSluglineContent = this.sanitized.bypassSecurityTrustHtml(this.selectedSlugline['slugline_htmlcontent']);
+              //this.selectedSluglineContent = this.sanitized.bypassSecurityTrustHtml(this.selectedSlugline['slugline_htmlcontent']);
+              //Removing Header div from html content
+              this.selectedSluglineContent = this.removeHeaderDiv(this.selectedSlugline['slugline_htmlcontent']);
+              //Removing Header div from html content
               this.selectedSluglineCharacters = this.selectedSlugline['slugline_characters'];
               this.selectedSluglineElements = this.selectedSlugline['slugline_elements'];
+              this.moduleInnerLoading = false;
             }
           }
         }
       );
+  }
+
+  removeHeaderDiv(slugline_htmlcontent) {
+    //Removing Header div from html content
+    var el = document.createElement('div');
+    el.innerHTML = this.selectedSlugline['slugline_htmlcontent'];
+    el.querySelectorAll('div').forEach(function(item, index){
+      if(item.className == "divblottype_0") {
+        item.parentNode.removeChild(item);
+      }
+    });
+    return el.innerHTML;
+    //Removing Header div from html content
   }
 
   public onFileOpenClick(): void {
@@ -135,23 +157,22 @@ export class BreakdownComponent implements OnInit {
       if(slugline['slugline_id'] == slugline_id) {
         this.selectedSluglineIndex = index;
         this.selectedSlugline = slugline;
-        this.selectedSluglineContent = this.sanitized.bypassSecurityTrustHtml(this.selectedSlugline['slugline_htmlcontent']);
+        //this.selectedSluglineContent = this.sanitized.bypassSecurityTrustHtml(this.selectedSlugline['slugline_htmlcontent']);
+        //Removing Header div from html content
+        this.selectedSluglineContent = this.removeHeaderDiv(this.selectedSlugline['slugline_htmlcontent']);
+        //Removing Header div from html content
         this.selectedSluglineCharacters = this.selectedSlugline['slugline_characters'];
         this.selectedSluglineElements = this.selectedSlugline['slugline_elements'];
+        this.moduleInnerLoading = false;
       }
       index++;
     };
   }
 
-
-  public getSceneid(): any {
-
-    return this.Scene.scene_id;
-  }
-
   public sceneChange(selectedSceneId: any) {
     console.log("Scene changed==>", selectedSceneId);
     this.selectedSceneId = selectedSceneId;
+    this.moduleInnerLoading = true;
     //To-do: call API to get scene details
     this.GetSceneInfo();
   }
@@ -218,11 +239,13 @@ export class BreakdownComponent implements OnInit {
     this.selectedText = text;
 
     if (text != "") {
-
+      
       this.modalService.open(content, { ariaLabelledBy: 'modal-basic-title', size: 'sm' })
         .result.then((result) => {
           console.log(result);
         }, (reason) => {
+          this.selectedSluglineContent = this.selectedSluglineContent.replace(this.selectedText, '<span style="color: red">' + this.selectedText + '</span>');
+          //this.selectedSluglineContent = this.selectedSluglineContent.replace('/' + this.selectedText + '/g', '<span style="color: red">' + this.selectedText + '</span>');
           console.log('Err!', reason);
         });
     }
