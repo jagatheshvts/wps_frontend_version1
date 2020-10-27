@@ -35,10 +35,10 @@ export class BreakdownComponent implements OnInit {
   checked = false;
   @ViewChild('document_editor')
   public documentEditor: DocumentEditorComponent;
-  constructor(private modalService: NgbModal, 
-    private share: ShareService, 
-    private authService: AuthService, 
-    private BreakdownService:BreakdownService, 
+  constructor(private modalService: NgbModal,
+    private share: ShareService,
+    private authService: AuthService,
+    private BreakdownService:BreakdownService,
     private sanitized: DomSanitizer
     ) {
 
@@ -46,7 +46,7 @@ export class BreakdownComponent implements OnInit {
   content0: string = "";
   selectedText: string = '';
   Scenes: any = this.share.scenesList;
-  scenesList : any; 
+  scenesList : any;
 
   project_id: string = "";
   document_id: string = "";
@@ -66,14 +66,15 @@ export class BreakdownComponent implements OnInit {
 
   ngOnInit() {
     this.GetBreakdownData();
-  }  
+  }
 
   GetBreakdownData() {
     const user = this.authService.userValue;
-    let businessId = user.id;
-    //let businessId ='Test17Oct2020';
+    // let businessId =  user.id;
+    let businessId ='5f65f1dbd07bec2f09f10ac3';
     //"5f70c1a22712e3252e8190be", "5f7acfd016b3442212751351"
     this.BreakdownService.FetchSceneNameList("5f70c1a22712e3252e8190be", "5f90df22e208ec2826f14df0", businessId)
+    // this.BreakdownService.FetchSceneNameList("5f72d12c758caa01ed17a35e", "5f87eaf8ae92932dd807e7e7", businessId)
       .subscribe(
         data => {
           console.log('GetBreakdownData',data);
@@ -83,11 +84,11 @@ export class BreakdownComponent implements OnInit {
               let dbScenesObject = data.scenesList[count - 1];
               var allScenesList;
               try {
-                allScenesList = JSON.parse(dbScenesObject.scenesNameList);              
+                allScenesList = JSON.parse(dbScenesObject.scenesNameList);
               } catch (e) {
-                allScenesList = dbScenesObject.scenesNameList;                
+                allScenesList = dbScenesObject.scenesNameList;
               }
-              
+
               for (let [key, sceneObject] of Object.entries(allScenesList)) {
                 this.allScenesList.push({value: sceneObject['sceneId'], viewValue: sceneObject['sceneName']});
                 if(!this.selectedSceneId) {
@@ -109,13 +110,14 @@ export class BreakdownComponent implements OnInit {
     let scene_id = this.selectedSceneId;
     //"5f70c1a22712e3252e8190be", "5f7acfd016b3442212751351"
     this.BreakdownService.FetchSceneInfobySceneId("5f70c1a22712e3252e8190be", "5f90df22e208ec2826f14df0", scene_id)
+    // this.BreakdownService.FetchSceneNameList("5f72d12c758caa01ed17a35e", "5f87eaf8ae92932dd807e7e7", scene_id)
       .subscribe(
         data => {
           console.log('GetSceneInfo',data);
           if (data.success == true) {
             let count = data.scenesList.length;
             if(count>0){
-              let dbScenesObject = data.scenesList[count - 1];             
+              let dbScenesObject = data.scenesList[count - 1];
               this.selectedSceneDetails = dbScenesObject;
               this.sluglinesList = dbScenesObject.scenesList.scene_body;
               this.selectedSluglineIndex = 0;
@@ -239,7 +241,7 @@ export class BreakdownComponent implements OnInit {
     this.selectedText = text;
 
     if (text != "") {
-      
+
       this.modalService.open(content, { ariaLabelledBy: 'modal-basic-title', size: 'sm' })
         .result.then((result) => {
           console.log(result);

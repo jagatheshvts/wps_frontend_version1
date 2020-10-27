@@ -5,7 +5,7 @@ import { ElementsComponent } from './elements/elements.component';
 import { ProjectdashboardComponent } from './projectdashboard/projectdashboard.component';
 import { DocumentsComponent } from './documents/documents.component';
 import { ShotDivisonComponent } from './shot-divison/shot-divison.component';
-
+import { ShotDivisionsComponent} from './shot-divisions/shot-divisions.component';
 
 const screenplayModule = () => import('./screenplay/screenplay.module').then(x => x.ScreenplayModule);
 
@@ -30,6 +30,10 @@ const routes: Routes = [
   },
   {
 	  path: 'shot-divison', component: ShotDivisonComponent
+
+  },
+  {
+	  path: 'shot-divisions', component: ShotDivisionsComponent
 
   },
 ];

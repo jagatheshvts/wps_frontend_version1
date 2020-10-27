@@ -33,7 +33,7 @@ input {
 }
 
 .butcss1 {
-  padding: 6px 13px 6px 13px;
+  padding: 8px 20px 8px 20px;
   background-color: #0095fc !important;
   outline: none;
   border: none;
@@ -43,7 +43,7 @@ input {
 }
 
 .butcss2 {
-  padding: 8px 13px 8px 13px;
+  padding: 8px 20px 8px 20px;
   background-color: gray !important;
   outline: none;
   border-radius: 5px;
@@ -165,4 +165,8 @@ input {
   --bg-color-light: #fffcf2;
   --text-color-hover:#ffef2e;
   --box-shadow-color: rgba(252, 252, 252, 0.48);
+}
+
+.mat-input-element{
+  caret-color: #0095fc;
 }
