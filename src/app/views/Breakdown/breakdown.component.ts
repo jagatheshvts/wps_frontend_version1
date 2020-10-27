@@ -6,7 +6,11 @@ import { ShareService } from '@app/shared/services/share.service';
 import { AuthService } from '@app/shared/services/auth.service';
 import { BreakdownService } from '@app/shared/services/breakdown.service';
 import { CdkDragDrop, moveItemInArray } from '@angular/cdk/drag-drop';
-import { DomSanitizer } from '@angular/platform-browser'
+import { DomSanitizer } from '@angular/platform-browser';
+import { ElementPopupComponent } from './element-popup/element-popup.component';
+import * as uuid from 'uuid';
+declare var angular: any;
+declare var $: any;
 
 @Component({
   selector: 'app-breakdown',
@@ -62,6 +66,14 @@ export class BreakdownComponent implements OnInit {
   selectedSluglineCharacters: any;
   selectedSluglineElements: any;
   moduleInnerLoading: boolean = false;
+  selectedTagCategory: any;
+  tagAllCheckbox: boolean = false;
+  popupSubmitDisableButton: boolean = true;
+  taggingClass = '.sceneTaggingSelector';
+  withTagging = true;
+  canEdit = true;
+  sceneWrapper: any;
+  
   // Scenes: any = [];
 
   ngOnInit() {
@@ -71,6 +83,7 @@ export class BreakdownComponent implements OnInit {
   GetBreakdownData() {
     const user = this.authService.userValue;
     let businessId = user.id;
+    console.log(businessId);
     //let businessId ='Test17Oct2020';
     //"5f70c1a22712e3252e8190be", "5f7acfd016b3442212751351"
     this.BreakdownService.FetchSceneNameList("5f70c1a22712e3252e8190be", "5f90df22e208ec2826f14df0", businessId)
@@ -120,10 +133,11 @@ export class BreakdownComponent implements OnInit {
               this.sluglinesList = dbScenesObject.scenesList.scene_body;
               this.selectedSluglineIndex = 0;
               this.selectedSlugline = this.sluglinesList[this.selectedSluglineIndex];//Assign first slugline
-              //this.selectedSluglineContent = this.sanitized.bypassSecurityTrustHtml(this.selectedSlugline['slugline_htmlcontent']);
+              console.log(this.selectedSlugline);
               //Removing Header div from html content
               this.selectedSluglineContent = this.removeHeaderDiv(this.selectedSlugline['slugline_htmlcontent']);
               //Removing Header div from html content
+              this.selectedSluglineContent = this.sanitized.bypassSecurityTrustHtml(this.selectedSluglineContent);
               this.selectedSluglineCharacters = this.selectedSlugline['slugline_characters'];
               this.selectedSluglineElements = this.selectedSlugline['slugline_elements'];
               this.moduleInnerLoading = false;
@@ -157,10 +171,11 @@ export class BreakdownComponent implements OnInit {
       if(slugline['slugline_id'] == slugline_id) {
         this.selectedSluglineIndex = index;
         this.selectedSlugline = slugline;
-        //this.selectedSluglineContent = this.sanitized.bypassSecurityTrustHtml(this.selectedSlugline['slugline_htmlcontent']);
+        console.log(this.selectedSlugline);
         //Removing Header div from html content
         this.selectedSluglineContent = this.removeHeaderDiv(this.selectedSlugline['slugline_htmlcontent']);
         //Removing Header div from html content
+        this.selectedSluglineContent = this.sanitized.bypassSecurityTrustHtml(this.selectedSluglineContent);
         this.selectedSluglineCharacters = this.selectedSlugline['slugline_characters'];
         this.selectedSluglineElements = this.selectedSlugline['slugline_elements'];
         this.moduleInnerLoading = false;
@@ -221,11 +236,401 @@ export class BreakdownComponent implements OnInit {
   }
 
 
-  showSelectedText(content) {
+  clearSelection(selection) {
+      if (!selection) {
+          return;
+      }
+      if (typeof selection.empty === 'function') {
+          selection.empty();
+      }
+      else if (typeof selection.removeAllRanges === 'function') {
+          selection.removeAllRanges();
+      }
+  }
+
+  getRangeContent(range) {
+      var clonedSelection = range.cloneContents();
+      var div = document.createElement('div');
+      div.appendChild(clonedSelection);
+      return div.innerHTML;
+  }
+
+  hasDivs(range) {
+      var content = this.getRangeContent(range);
+      if (content.indexOf('</div>') !== -1 || content.indexOf('<div ') !== -1) {
+          return true;
+      }
+      /*else if (content.indexOf('</tagging-selector>') !== -1 || content.indexOf('<tagging-selector ') !== -1) {
+          return true;
+      }*/
+      return false;
+  }
+
+  getOffsetWithinParent(el, range) {
+      var preCaretRange = range.cloneRange();
+      preCaretRange.selectNodeContents(el);
+      preCaretRange.setEnd(range.endContainer, range.endOffset);
+      var length = preCaretRange.toString().length;
+      preCaretRange.detach();
+      return length;
+  }
+
+  getPosition(r, text) {
+      var length = text.length;
+      var range = r.cloneRange();
+      range.startContainer.parentNode.normalize();
+      var el = range.startContainer;
+      var divPar = null, tagName = 'div';
+      if (el.tagName && el.tagName.toLowerCase() === tagName && el.id) {
+          divPar = el;
+      }
+      else {
+          var parentNode = getParent(el);
+          while (parentNode) {
+              if (parentNode.tagName && parentNode.tagName.toLowerCase() === tagName) {
+                  divPar = parentNode;
+                  break;
+              }
+              parentNode = getParent(parentNode);
+          }
+      }
+
+      // Find first ancestor of el with tagName = div
+      function getParent(el) {
+          return el ? el.parentNode : null;
+      }
+
+      var endOffset = this.getOffsetWithinParent(divPar, range);
+      range.detach();
+      var divId = $(divPar).attr('id');
+      try {
+          divId = divId ? divId : '0';
+      } catch (e) {
+      }
+
+      return {
+          length: length,
+          divId: divId ? divId : null,
+          offset: endOffset !== undefined ? (endOffset-length) : 0,
+          variant: text
+      };
+  }
+
+  addTaggingSelector(text, range, sceneElement, content) {
+    var parentObject = this;
+    var id = sceneElement ? (sceneElement.id) : null;
+    //console.log('addTaggingSelector:' + text, id, sceneElement);
+    if (id && $('.scene-wrapper').find('#' + id).length > 0) {
+        return;
+    }
+    var hasd = content ? false : this.hasDivs(range);
+    if (text !== "" && !hasd) {
+        var span = document.createElement("span"),
+            rangec = range.extractContents();
+        $(span).html(content ? content : rangec);
+
+        if (sceneElement) {
+            span.setAttribute("class", "with-highlight");
+            span.setAttribute("id", id);
+            var c = this.selectedTagCategory;
+            if (c) {
+                var color = c.color;
+                span.style.color = color;
+                span.setAttribute('data-color', color);
+            } else {
+                //console.log('category:' + sceneElement.categoryId);
+            }
+
+            var $spanPar = $(span);
+            //console.log("sceneElement", sceneElement);
+            if (this.canEdit && this.withTagging) {
+                $spanPar.css('cursor', 'pointer');
+                //    $spanPar.unbind('click');
+                $spanPar.on('click', {
+                    range: range,
+                    text: text,
+                    sceneElement: sceneElement
+                }, function (e) {
+                    console.log('tagged element click');
+                    var target = $(e.target);
+                    console.log(target);
+                    /*if (target.parents('.sceneTaggingSelector').length !== 0) {
+                        return;
+                    }*/
+                    var data = e.data, span = target;
+                    console.log(data);
+                    if (data.sceneElement && !span.hasClass('active')) {
+                        span.addClass('active');
+                        data.sceneElement.name = data.text;
+                    }
+                    parentObject.createTaggingSelector(data.range, data.sceneElement, id, 'Edit');
+                });
+            }
+            range.insertNode(span);
+        }
+        else {
+            id = 'el_' + uuid.v4();
+            //console.log(id);
+            span.setAttribute("class", 'new-highlight');
+            span.setAttribute("id", id);
+            //console.log(range);
+            range.insertNode(span);
+            //console.log(range);
+            var position = this.getPosition(range, text);
+            //console.log(position);
+            this.createTaggingSelector(range, {
+                isNew: true,
+                count: 1,
+                allScenes: this.tagAllCheckbox,
+                position: position,
+                name: text
+            }, id, 'Create');
+        }
+    }
+    
+  }
+
+  createTaggingSelector(range, sceneElement, id, type) {
+    //console.log(range, sceneElement, id, type);
+    sceneElement.id = id;
+    const modalRef = this.modalService.open(ElementPopupComponent, { ariaLabelledBy: 'modal-basic-title', size: 'sm' });
+    modalRef.componentInstance.selectedText = sceneElement.name;
+    modalRef.result.then((result) => {
+        //console.log(result);
+        if(result.action == "add") {
+          //console.log(result.selectedText, result.selectedTagCategory, result.tagAllCheckbox);
+          this.selectedTagCategory = result.selectedTagCategory;
+          this.tagAllCheckbox = result.tagAllCheckbox;
+          if(type == "Edit") {
+            this.onReloadTagElement(null, {range: range, item: sceneElement, type:'Edit', cancel:false });
+          } else {
+            this.onReloadTagElement(null, {range: range, item: sceneElement, type:'Create', cancel:false, popupAnchor: id});
+          }          
+          //this.selectedSluglineContent = $(".sceneTaggingSelector").html();
+          console.log(this.selectedSluglineContent);
+          //this.selectedSluglineContent = this.selectedSluglineContent.replace(this.selectedText, '<span style="color: ' + this.selectedTagCategory.color + '">' + this.selectedText + '</span>');
+          //this.selectedSluglineContent = this.selectedSluglineContent.replace('/' + this.selectedText + '/g', '<span style="color: red">' + this.selectedText + '</span>');
+        }
+      }, (reason) => {
+        //console.log('Err!', reason);
+        if(type == "Edit") {
+          this.onReloadTagElement(null, {range: range, item: sceneElement, type:'Edit', cancel:true });
+        } else {
+          this.onReloadTagElement(null, {range: range, item: sceneElement, type:'Create', cancel:true, popupAnchor: id});
+        }  
+      });
+      
+}
+
+  initTree(divNodes) {
+    // the array containing our textNodes
+    var textNodeList = [];
+    //console.log(divNodes);
+    var treeWalker = document.createTreeWalker(divNodes, NodeFilter.SHOW_TEXT, null, false);
+    while (treeWalker.nextNode()) {
+        textNodeList.push(treeWalker.currentNode);
+    }
+    //console.log(textNodeList);
+    return textNodeList;
+  }
+
+  getRangeFromPosition(position) {
+    //console.log(position);
+    if (!position) {
+        return null;
+    }
+
+    var divId = position.divId, start = position.offset, end = start + position.length - 1;
+    //console.log(start, end, divId);
+    if (start > end || start < 0) {
+        return null;
+    }
+    var par = $('.scene-wrapper').find("#" + divId);
+    //console.log($('.scene-wrapper'), par);
+    if (par.length === 0) {
+        return null;
+    }
+    //console.log(par[0]);
+    var textNodeList = this.initTree(par[0]);
+    if (!textNodeList || textNodeList.length === 0) {
+        return null;
+    }
+    var length = 0, startNode, endNode, current = 0, startPos, endPos;
+
+    while (length <= end) {
+        // we'been too far ? return
+        if (current >= textNodeList.length) {
+            return null;
+        }
+        // add the length of current node to our total length
+        length += textNodeList[current].textContent.length;
+        // start is less than the actual total length ?
+        if (start < length && !startNode) {
+            // then our startNode is here
+            startPos = start - (length - textNodeList[current].textContent.length);
+            startNode = textNodeList[current];
+        }
+        // same for the end
+        if (end < length && !endNode) {
+            endPos = end - (length - textNodeList[current].textContent.length) + 1;
+            endNode = textNodeList[current];
+        }
+
+        current++;
+    }
+
+    var range = document.createRange();
+    range.setStart(startNode, startPos);
+    range.setEnd(endNode, endPos);
+
+    /*    var selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    return selection;*/
+
+    var variant = position.variant ? position.variant.toLowerCase() : null;
+    if (variant) {
+        var content = this.getRangeContent(range);
+        return content && content.toLowerCase() === variant ? range : null;
+    }
+
+    return range;
+  }
+
+  addTaggingSelectorForElement(sceneEl) {
+    //console.log('addTaggingSelectorForElement', sceneEl);
+    if (!sceneEl) {
+        return;
+    }
+    var el = sceneEl;
+    if (!el) {
+        return;
+    }
+    var position = sceneEl.position;
+    if (position && position.length > 0) {
+        var range = this.getRangeFromPosition(position);
+        //console.log(el.name, range, sceneEl);
+        if (range) {
+          this.addTaggingSelector(el.name, range, sceneEl, "");
+        }
+    }
+  }
+
+  onReloadTagElement(e, data) {
+    //console.log('RELOAD_TAG_ELEMENT');
+    var sceneEl = data.item, range = data.range, type = data.type, cancel = data.cancel;
+    //console.log(sceneEl);
+    if (sceneEl && sceneEl.position && !range) {
+        range = this.getRangeFromPosition(sceneEl.position);
+    }
+    if (!range) {
+        return;
+    }
+
+    console.log('RELOAD_TAG_ELEMENT: ' + type + '; isCancel:' + (cancel === true));
+
+    if (type === 'Remove') {
+        this.removeTag(type, data, sceneEl);
+    }
+    else {
+        if (cancel) {
+            if (type === 'Edit') {
+              this.removeTagSelector(type, data, sceneEl);
+            }
+            else if (type === 'Create') {
+              this.removeTag(type, data, sceneEl);
+            }
+        } else { // if create or edit succeeded remove tag and tagging-selector and reload tag
+          this.removeTag(type, data, sceneEl);
+          this.addTaggingSelectorForElement(sceneEl);
+        }
+    }    
+  }
+
+  removeTag(type, data, sceneEl) {
+    var el = this.removeTagSelector(type, data, sceneEl);
+    //console.log(el);
+    if (el) {
+        el.off('click');
+        el.after(el.html()); // add text content after el
+        el.detach(); //remove el
+    }
+  }
+
+ removeTagSelector(type, data, sceneEl) {
+
+    var id = type === 'Create' ? (data.popupAnchor ? ("#" + data.popupAnchor):null): (sceneEl ? ("#" + sceneEl.id) : null);
+    //console.log(type, data, sceneEl, id);
+    if (id) {
+        //var el = $('.scene-wrapper').find("#el" + sceneEl._id);
+        var el = $('.scene-wrapper').find(id);
+        if (el && el.length > 0) {
+            el.removeClass('active');
+        }
+
+        return el;
+    }
+    return null;
+ }
+
+  showSelectedText(event: MouseEvent) {
 
     var text = "";
 
-    if (window.getSelection) {
+    console.log(event);
+
+    var target = $(".ql-editor");
+    var taggingClass = '.sceneTaggingSelector';
+    this.sceneWrapper = target.find('.scene-wrapper');
+    //if is click inside an tagging-selector popover or on a span that is already element return
+    if (target.parents(taggingClass).length === 0 && !target.hasClass('with-highlight')) {
+      var text = "", selection, range;
+      selection = window.getSelection();
+      console.log(typeof selection);
+      if (selection) {
+          if (selection.rangeCount > 0) {
+              range = selection.getRangeAt(0);
+              var regex = /\b/g, changedLeft, changedRight;
+              if (range && !range.collapsed) {
+                  while (range.startOffset > 0 && range.toString && range.toString().length > 0 && range.toString()[0].match(regex)) {
+                      range.setStart(range.startContainer, range.startOffset - 1);
+                      changedLeft = true;
+                  }
+                  if (changedLeft) {
+                      range.setStart(range.startContainer, range.startOffset + 1);
+                  }
+                  while (range.endOffset < range.endContainer.length && range.toString && range.toString().length > 0 && range.toString()[range.toString().length - 1].match(regex)) {
+                      range.setEnd(range.endContainer, range.endOffset + 1);
+                      changedRight = true;
+                  }
+                  if (changedRight) {
+                      range.setEnd(range.endContainer, range.endOffset - 1);
+                  }
+              }
+              text = range.toString();
+          }
+      } else {
+          selection = document.getSelection();
+          if (selection && selection.type === "Text") {
+              range = selection.createRange();
+              // expand range to enclose any word partially enclosed in it
+              range.expand("word");
+              text = range.text;
+          }
+      }
+      //console.log('text:' + text);
+      if (text && text !== '') {
+          this.addTaggingSelector(text.trim(), range, null, "");
+          //console.log("add tagging");
+      }
+      console.log(range);
+      //clearSelection(selection);
+      //console.log("clear tagging");
+    } else {
+      console.log('already with-highlight');
+    }
+
+    /*if (window.getSelection) {
 
       text = window.getSelection().toString();
     }
@@ -236,39 +641,34 @@ export class BreakdownComponent implements OnInit {
 
     console.log(text);
 
+    console.log(document.getSelection());
+
     this.selectedText = text;
+
+    this.tagAllCheckbox = false;
+
+    this.popupSubmitDisableButton = true;
+
+    this.selectedTagCategory = "";
 
     if (text != "") {
       
-      this.modalService.open(content, { ariaLabelledBy: 'modal-basic-title', size: 'sm' })
+      this.modalService.open("#modalSmall", { ariaLabelledBy: 'modal-basic-title', size: 'sm' })
         .result.then((result) => {
           console.log(result);
+          if(result == "Submit") {
+            console.log(this.selectedText, this.selectedTagCategory, this.tagAllCheckbox);
+            this.selectedSluglineContent = this.selectedSluglineContent.replace(this.selectedText, '<span style="color: ' + this.selectedTagCategory.color + '">' + this.selectedText + '</span>');
+            //this.selectedSluglineContent = this.selectedSluglineContent.replace('/' + this.selectedText + '/g', '<span style="color: red">' + this.selectedText + '</span>');
+          }
         }, (reason) => {
-          this.selectedSluglineContent = this.selectedSluglineContent.replace(this.selectedText, '<span style="color: red">' + this.selectedText + '</span>');
-          //this.selectedSluglineContent = this.selectedSluglineContent.replace('/' + this.selectedText + '/g', '<span style="color: red">' + this.selectedText + '</span>');
           console.log('Err!', reason);
         });
-    }
+    }*/
 
   }
 
-  mufunction() {
-
-    var input, filter, ul, li, a, i, txtValue;
-    input = document.getElementById("myInput");
-    filter = input.value.toUpperCase();
-    ul = document.getElementById("myUL");
-    li = ul.getElementsByTagName("li");
-    for (i = 0; i < li.length; i++) {
-      a = li[i].getElementsByTagName("a")[0];
-      txtValue = a.textContent || a.innerText;
-      if (txtValue.toUpperCase().indexOf(filter) > -1) {
-        li[i].style.display = "";
-      } else {
-        li[i].style.display = "none";
-      }
-    }
-  }
+  
 
   sortOrders: string[] = ["Year", "Title", "Author"];
   selectedSortOrder: string = "Sort by...";
@@ -325,21 +725,3 @@ export class NgbdModalBasic {
   }
 
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

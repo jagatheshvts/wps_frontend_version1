@@ -18,9 +18,10 @@ import {MatSelectModule} from '@angular/material/select';
 import {MatCheckboxModule} from '@angular/material/checkbox';
 import {MatTabsModule} from '@angular/material/tabs';
 import { ScrollingModule} from'@angular/cdk/scrolling';
+import { ElementPopupComponent } from './element-popup/element-popup.component';
 
 @NgModule({
-  declarations: [BreakdownComponent],
+  declarations: [BreakdownComponent, ElementPopupComponent],
   //bootstrap: [BreakdownComponent]
 
   imports: [
