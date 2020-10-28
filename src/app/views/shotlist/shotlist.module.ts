@@ -18,10 +18,13 @@ import {MatSelectModule} from '@angular/material/select';
 import {MatCheckboxModule} from '@angular/material/checkbox';
 import {MatTabsModule} from '@angular/material/tabs';
 import { ScrollingModule} from'@angular/cdk/scrolling';
+import { ShotDivisionComponent } from './shot-division/shot-division.component';
+import { ShotDivisionLeftComponent } from './shot-division-left/shot-division-left.component';
+import { ShotDivisionRightComponent } from './shot-division-right/shot-division-right.component';
 // import { MatTabsModule } from  '@angular/material';
 
 @NgModule({
-  declarations: [ShotliststoryboardsComponent,ShotlistarrayComponent],
+  declarations: [ShotliststoryboardsComponent,ShotlistarrayComponent, ShotDivisionComponent, ShotDivisionLeftComponent, ShotDivisionRightComponent],
   imports: [
     CommonModule,
     ShotlistRoutingModule,
