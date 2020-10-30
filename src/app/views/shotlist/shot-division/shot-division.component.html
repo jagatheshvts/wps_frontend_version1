@@ -1,0 +1,10 @@
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-sm-7" style="float: left;">
+            <app-shot-division-left [selectedSceneID]="sceneID"></app-shot-division-left>
+        </div>
+        <div class="col-sm-4" style="float: left;">
+            <app-shot-division-right (newItemEvent)="addItem($event)"></app-shot-division-right>
+        </div>
+    </div>
+</div>

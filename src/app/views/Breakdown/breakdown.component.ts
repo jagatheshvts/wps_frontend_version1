@@ -32,10 +32,10 @@ export class BreakdownComponent implements OnInit {
   show: boolean = false;
   @ViewChild('document_editor')
   public documentEditor: DocumentEditorComponent;
-  constructor(private modalService: NgbModal, 
-    private share: ShareService, 
-    private authService: AuthService, 
-    private BreakdownService:BreakdownService, 
+  constructor(private modalService: NgbModal,
+    private share: ShareService,
+    private authService: AuthService,
+    private BreakdownService:BreakdownService,
     private sanitized: DomSanitizer
     ) {
 
@@ -64,12 +64,12 @@ export class BreakdownComponent implements OnInit {
   withTagging = true;
   canEdit = true;
   sceneWrapper: any;
-  
+
   // Scenes: any = [];
 
   ngOnInit() {
     this.GetBreakdownData();
-  }  
+  }
 
   GetBreakdownData() {
     const user = this.authService.userValue;
@@ -78,6 +78,7 @@ export class BreakdownComponent implements OnInit {
     //let businessId ='Test17Oct2020';
     //"5f70c1a22712e3252e8190be", "5f7acfd016b3442212751351"
     this.BreakdownService.FetchSceneNameList("5f70c1a22712e3252e8190be", "5f90df22e208ec2826f14df0", businessId)
+    // this.BreakdownService.FetchSceneNameList("5f72d12c758caa01ed17a35e", "5f87eaf8ae92932dd807e7e7", businessId)
       .subscribe(
         data => {
           console.log('GetBreakdownData',data);
@@ -87,11 +88,11 @@ export class BreakdownComponent implements OnInit {
               let dbScenesObject = data.scenesList[count - 1];
               var allScenesList;
               try {
-                allScenesList = JSON.parse(dbScenesObject.scenesNameList);              
+                allScenesList = JSON.parse(dbScenesObject.scenesNameList);
               } catch (e) {
-                allScenesList = dbScenesObject.scenesNameList;                
+                allScenesList = dbScenesObject.scenesNameList;
               }
-              
+
               for (let [key, sceneObject] of Object.entries(allScenesList)) {
                 this.allScenesList.push({value: sceneObject['sceneId'], viewValue: sceneObject['sceneName']});
                 if(!this.selectedSceneId) {
@@ -113,13 +114,14 @@ export class BreakdownComponent implements OnInit {
     let scene_id = this.selectedSceneId;
     //"5f70c1a22712e3252e8190be", "5f7acfd016b3442212751351"
     this.BreakdownService.FetchSceneInfobySceneId("5f70c1a22712e3252e8190be", "5f90df22e208ec2826f14df0", scene_id)
+    // this.BreakdownService.FetchSceneNameList("5f72d12c758caa01ed17a35e", "5f87eaf8ae92932dd807e7e7", scene_id)
       .subscribe(
         data => {
           console.log('GetSceneInfo',data);
           if (data.success == true) {
             let count = data.scenesList.length;
             if(count>0){
-              let dbScenesObject = data.scenesList[count - 1];             
+              let dbScenesObject = data.scenesList[count - 1];
               this.selectedSceneDetails = dbScenesObject;
               this.sluglinesList = dbScenesObject.scenesList.scene_body;
               this.selectedSluglineIndex = 0;
@@ -378,7 +380,7 @@ export class BreakdownComponent implements OnInit {
             }, id, 'Create');
         }
     }
-    
+
   }
 
   createTaggingSelector(range, sceneElement, id, type) {
@@ -408,9 +410,9 @@ export class BreakdownComponent implements OnInit {
           this.onReloadTagElement(null, {range: range, item: sceneElement, type:'Edit', cancel:true });
         } else {
           this.onReloadTagElement(null, {range: range, item: sceneElement, type:'Create', cancel:true, popupAnchor: id});
-        }  
+        }
       });
-      
+
 }
 
   initTree(divNodes) {
@@ -535,7 +537,7 @@ export class BreakdownComponent implements OnInit {
           this.removeTag(type, data, sceneEl);
           this.addTaggingSelectorForElement(sceneEl);
         }
-    }    
+    }
   }
 
   removeTag(type, data, sceneEl) {
