@@ -29,14 +29,7 @@ declare var $: any;
 
 export class BreakdownComponent implements OnInit {
 
-  elementList = new Map<String, any>();
-  elementmembers: any;
-  numbers = [];
-  Scene: any;
   show: boolean = false;
-  selectedValue: string;
-  SlugLine: any;
-  checked = false;
   @ViewChild('document_editor')
   public documentEditor: DocumentEditorComponent;
   constructor(private modalService: NgbModal, 
@@ -49,8 +42,6 @@ export class BreakdownComponent implements OnInit {
   }
   content0: string = "";
   selectedText: string = '';
-  Scenes: any = this.share.scenesList;
-  scenesList : any; 
 
   project_id: string = "";
   document_id: string = "";
@@ -406,8 +397,8 @@ export class BreakdownComponent implements OnInit {
           } else {
             this.onReloadTagElement(null, {range: range, item: sceneElement, type:'Create', cancel:false, popupAnchor: id});
           }          
-          //this.selectedSluglineContent = $(".sceneTaggingSelector").html();
-          console.log(this.selectedSluglineContent);
+          //this.selectedSluglineContent = this.sanitized.bypassSecurityTrustHtml($(".sceneTaggingSelector").html());
+          //console.log(this.selectedSluglineContent);
           //this.selectedSluglineContent = this.selectedSluglineContent.replace(this.selectedText, '<span style="color: ' + this.selectedTagCategory.color + '">' + this.selectedText + '</span>');
           //this.selectedSluglineContent = this.selectedSluglineContent.replace('/' + this.selectedText + '/g', '<span style="color: red">' + this.selectedText + '</span>');
         }
@@ -577,18 +568,20 @@ export class BreakdownComponent implements OnInit {
 
     var text = "";
 
-    console.log(event);
+    //console.log(event);
 
     var target = $(".ql-editor");
+    var currentTarget = $(event.target);
     var taggingClass = '.sceneTaggingSelector';
     this.sceneWrapper = target.find('.scene-wrapper');
     //if is click inside an tagging-selector popover or on a span that is already element return
-    if (target.parents(taggingClass).length === 0 && !target.hasClass('with-highlight')) {
+    if (target.parents(taggingClass).length === 0 && !currentTarget.hasClass('with-highlight')) {
       var text = "", selection, range;
       selection = window.getSelection();
-      console.log(typeof selection);
       if (selection) {
+        //console.log(selection);
           if (selection.rangeCount > 0) {
+              //console.log("Range Count exist", selection.rangeCount);
               range = selection.getRangeAt(0);
               var regex = /\b/g, changedLeft, changedRight;
               if (range && !range.collapsed) {
@@ -609,13 +602,17 @@ export class BreakdownComponent implements OnInit {
               }
               text = range.toString();
           }
+          //console.log(range);
       } else {
           selection = document.getSelection();
+          //console.log(selection);
           if (selection && selection.type === "Text") {
               range = selection.createRange();
               // expand range to enclose any word partially enclosed in it
               range.expand("word");
               text = range.text;
+
+              //console.log(range);
           }
       }
       //console.log('text:' + text);
@@ -624,66 +621,20 @@ export class BreakdownComponent implements OnInit {
           //console.log("add tagging");
       }
       console.log(range);
-      //clearSelection(selection);
+      this.clearSelection(selection);
       //console.log("clear tagging");
     } else {
       console.log('already with-highlight');
     }
-
-    /*if (window.getSelection) {
-
-      text = window.getSelection().toString();
-    }
-    else {
-
-      text = document.getSelection().toString();
-    }
-
-    console.log(text);
-
-    console.log(document.getSelection());
-
-    this.selectedText = text;
-
-    this.tagAllCheckbox = false;
-
-    this.popupSubmitDisableButton = true;
-
-    this.selectedTagCategory = "";
-
-    if (text != "") {
-      
-      this.modalService.open("#modalSmall", { ariaLabelledBy: 'modal-basic-title', size: 'sm' })
-        .result.then((result) => {
-          console.log(result);
-          if(result == "Submit") {
-            console.log(this.selectedText, this.selectedTagCategory, this.tagAllCheckbox);
-            this.selectedSluglineContent = this.selectedSluglineContent.replace(this.selectedText, '<span style="color: ' + this.selectedTagCategory.color + '">' + this.selectedText + '</span>');
-            //this.selectedSluglineContent = this.selectedSluglineContent.replace('/' + this.selectedText + '/g', '<span style="color: red">' + this.selectedText + '</span>');
-          }
-        }, (reason) => {
-          console.log('Err!', reason);
-        });
-    }*/
-
   }
-
-  
 
   sortOrders: string[] = ["Year", "Title", "Author"];
   selectedSortOrder: string = "Sort by...";
 
   ChangeSortOrder(newSortOrder: string) {
-
-
     this.selectedSortOrder = newSortOrder;
     alert(this.selectedSortOrder);
   }
-
-
-
-
-
 }
 
 export class NgbdModalBasic {
