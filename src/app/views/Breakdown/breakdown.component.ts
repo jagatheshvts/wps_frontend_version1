@@ -50,6 +50,7 @@ export class BreakdownComponent implements OnInit {
   allScenesList: any = [];
   selectedSceneId: any;
   selectedSceneDetails: any;
+  selectedSceneList: any;
   sluglinesList: any;
   selectedSlugline: any;
   selectedSluglineIndex: number;
@@ -123,6 +124,8 @@ export class BreakdownComponent implements OnInit {
             if(count>0){
               let dbScenesObject = data.scenesList[count - 1];
               this.selectedSceneDetails = dbScenesObject;
+              this.selectedSceneList = dbScenesObject.scenesList;
+              console.log(this.selectedSceneDetails);
               this.sluglinesList = dbScenesObject.scenesList.scene_body;
               this.selectedSluglineIndex = 0;
               this.selectedSlugline = this.sluglinesList[this.selectedSluglineIndex];//Assign first slugline
@@ -183,6 +186,79 @@ export class BreakdownComponent implements OnInit {
     this.moduleInnerLoading = true;
     //To-do: call API to get scene details
     this.GetSceneInfo();
+  }
+
+  public updateSceneLevelElementJson(selectedJson: any) {
+    //foo.results.find(item => item.id === 2)
+    var selectedSceneList = this.selectedSceneList;
+    var selectedCategoryName = this.selectedTagCategory.name.split(" ").join("").toLowerCase();
+    var selectedText = selectedJson.item.name;
+    //console.log("elements length==>" + selectedSceneList["elements"].length);
+    //console.log("sceneList", selectedSceneList);
+    /************To update Elements in selected slugline level *****************************/
+    var selectedSluglineList = this.selectedSlugline;
+    var elementLength = selectedSluglineList["slugline_elements"].length;    
+    if(elementLength == 0) {
+      //console.log("selectedJson", selectedJson);
+      //console.log("selectedTagCategory", this.selectedTagCategory);
+      var tempObject = {[selectedCategoryName]: [selectedText]};
+      selectedSluglineList["slugline_elements"].push(tempObject);
+    } else {
+      //console.log(selectedCategoryName);
+      var checkElementExist = false;
+      for(var i = 0; i < elementLength; i++){
+        if (selectedSluglineList["slugline_elements"][i].hasOwnProperty(selectedCategoryName)) {
+          checkElementExist = true;
+          //console.log("same element");
+          var checkElementTextExist = selectedSluglineList["slugline_elements"][i][selectedCategoryName].includes(selectedText);
+          if(!checkElementTextExist) {
+            selectedSluglineList["slugline_elements"][i][selectedCategoryName].push(selectedText);
+          }
+        }
+      }
+      if(!checkElementExist) {
+        var tempObject = {[selectedCategoryName]: [selectedText]};
+        selectedSluglineList["slugline_elements"].push(tempObject);
+      }
+    }
+
+    /************To update Elements in selected slugline level *****************************/
+
+    /************To update Elements in scene level *****************************/
+    var elementLength = selectedSceneList["elements"].length;    
+    if(elementLength == 0) {
+      //console.log("selectedJson", selectedJson);
+      //console.log("selectedTagCategory", this.selectedTagCategory);
+      var tempObject = {[selectedCategoryName]: [selectedText]};
+      selectedSceneList["elements"].push(tempObject);
+    } else {
+      //console.log(selectedCategoryName);
+      var checkElementExist = false;
+      for(var i = 0; i < elementLength; i++){
+        if (selectedSceneList["elements"][i].hasOwnProperty(selectedCategoryName)) {
+          checkElementExist = true;
+          //console.log("same element");
+          var checkElementTextExist = selectedSceneList["elements"][i][selectedCategoryName].includes(selectedText);
+          if(!checkElementTextExist) {
+            selectedSceneList["elements"][i][selectedCategoryName].push(selectedText);
+          }
+        }
+      }
+      if(!checkElementExist) {
+        var tempObject = {[selectedCategoryName]: [selectedText]};
+        selectedSceneList["elements"].push(tempObject);
+      }
+    }
+    /************To update Elements in scene level *****************************/
+
+    selectedSluglineList["slugline_htmlcontent"] = $(".sceneTaggingSelector").html();
+
+    //this.selectedSluglineContent = this.sanitized.bypassSecurityTrustHtml($(".sceneTaggingSelector").html());
+
+    console.log("updatedLocalSceneList", selectedSceneList);    
+
+    this.selectedSceneList = selectedSceneList;
+    //To-do: Update scene level json to DB - Call API
   }
 
   public onFileChange(e: any): void {
@@ -396,9 +472,12 @@ export class BreakdownComponent implements OnInit {
           this.tagAllCheckbox = result.tagAllCheckbox;
           if(type == "Edit") {
             this.onReloadTagElement(null, {range: range, item: sceneElement, type:'Edit', cancel:false });
+            this.updateSceneLevelElementJson({range: range, item: sceneElement, type:'Edit'});
           } else {
             this.onReloadTagElement(null, {range: range, item: sceneElement, type:'Create', cancel:false, popupAnchor: id});
+            this.updateSceneLevelElementJson({range: range, item: sceneElement, type:'Edit'});
           }          
+          
           //this.selectedSluglineContent = this.sanitized.bypassSecurityTrustHtml($(".sceneTaggingSelector").html());
           //console.log(this.selectedSluglineContent);
           //this.selectedSluglineContent = this.selectedSluglineContent.replace(this.selectedText, '<span style="color: ' + this.selectedTagCategory.color + '">' + this.selectedText + '</span>');
