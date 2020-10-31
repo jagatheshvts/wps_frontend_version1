@@ -61,6 +61,7 @@ export class BreakdownComponent implements OnInit {
   selectedTagCategory: any;
   tagAllCheckbox: boolean = false;
   popupSubmitDisableButton: boolean = true;
+  removedHeaderHtml: string = "";
   taggingClass = '.sceneTaggingSelector';
   withTagging = true;
   canEdit = true;
@@ -69,17 +70,15 @@ export class BreakdownComponent implements OnInit {
   // Scenes: any = [];
 
   ngOnInit() {
+    this.project_id = "5f70c1a22712e3252e8190be";
+    this.document_id = "5f90df22e208ec2826f14df0";
     this.GetBreakdownData();
   }
 
   GetBreakdownData() {
     const user = this.authService.userValue;
     let businessId = user.id;
-    console.log(businessId);
-    //let businessId ='Test17Oct2020';
-    //"5f70c1a22712e3252e8190be", "5f7acfd016b3442212751351"
-    this.BreakdownService.FetchSceneNameList("5f70c1a22712e3252e8190be", "5f90df22e208ec2826f14df0", businessId)
-    // this.BreakdownService.FetchSceneNameList("5f72d12c758caa01ed17a35e", "5f87eaf8ae92932dd807e7e7", businessId)
+    this.BreakdownService.FetchSceneNameList(this.project_id, this.document_id, businessId)
       .subscribe(
         data => {
           console.log('GetBreakdownData',data);
@@ -113,9 +112,7 @@ export class BreakdownComponent implements OnInit {
   GetSceneInfo() {
     const user = this.authService.userValue;
     let scene_id = this.selectedSceneId;
-    //"5f70c1a22712e3252e8190be", "5f7acfd016b3442212751351"
-    this.BreakdownService.FetchSceneInfobySceneId("5f70c1a22712e3252e8190be", "5f90df22e208ec2826f14df0", scene_id)
-    // this.BreakdownService.FetchSceneNameList("5f72d12c758caa01ed17a35e", "5f87eaf8ae92932dd807e7e7", scene_id)
+    this.BreakdownService.FetchSceneInfobySceneId(this.project_id, this.document_id, scene_id)
       .subscribe(
         data => {
           console.log('GetSceneInfo',data);
@@ -125,11 +122,12 @@ export class BreakdownComponent implements OnInit {
               let dbScenesObject = data.scenesList[count - 1];
               this.selectedSceneDetails = dbScenesObject;
               this.selectedSceneList = dbScenesObject.scenesList;
-              console.log(this.selectedSceneDetails);
+              this.screenplay_id = dbScenesObject._id;
+              //console.log(this.selectedSceneDetails);
               this.sluglinesList = dbScenesObject.scenesList.scene_body;
               this.selectedSluglineIndex = 0;
               this.selectedSlugline = this.sluglinesList[this.selectedSluglineIndex];//Assign first slugline
-              console.log(this.selectedSlugline);
+              //console.log(this.selectedSlugline);
               //Removing Header div from html content
               this.selectedSluglineContent = this.removeHeaderDiv(this.selectedSlugline['slugline_htmlcontent']);
               //Removing Header div from html content
@@ -144,14 +142,17 @@ export class BreakdownComponent implements OnInit {
   }
 
   removeHeaderDiv(slugline_htmlcontent) {
+    var parentObject = this;
     //Removing Header div from html content
     var el = document.createElement('div');
     el.innerHTML = this.selectedSlugline['slugline_htmlcontent'];
     el.querySelectorAll('div').forEach(function(item, index){
       if(item.className == "divblottype_0") {
+        parentObject.removedHeaderHtml = item.outerHTML;
         item.parentNode.removeChild(item);
       }
     });
+    //console.log(parentObject.removedHeaderHtml);
     return el.innerHTML;
     //Removing Header div from html content
   }
@@ -195,6 +196,7 @@ export class BreakdownComponent implements OnInit {
     var selectedText = selectedJson.item.name;
     //console.log("elements length==>" + selectedSceneList["elements"].length);
     //console.log("sceneList", selectedSceneList);
+
     /************To update Elements in selected slugline level *****************************/
     var selectedSluglineList = this.selectedSlugline;
     var elementLength = selectedSluglineList["slugline_elements"].length;    
@@ -251,14 +253,19 @@ export class BreakdownComponent implements OnInit {
     }
     /************To update Elements in scene level *****************************/
 
-    selectedSluglineList["slugline_htmlcontent"] = $(".sceneTaggingSelector").html();
-
-    //this.selectedSluglineContent = this.sanitized.bypassSecurityTrustHtml($(".sceneTaggingSelector").html());
+    selectedSluglineList["slugline_htmlcontent"] = this.removedHeaderHtml + $(".sceneTaggingSelector").html();
 
     console.log("updatedLocalSceneList", selectedSceneList);    
 
     this.selectedSceneList = selectedSceneList;
     //To-do: Update scene level json to DB - Call API
+
+    this.BreakdownService.updateBreakdownChanges(this.screenplay_id, selectedSceneList.scene_id, selectedSceneList)
+    .subscribe(
+      data => {
+        console.log('UpdateBreakdownData', data);
+      }
+    );
   }
 
   public onFileChange(e: any): void {
@@ -430,6 +437,7 @@ export class BreakdownComponent implements OnInit {
                     console.log(data);
                     if (data.sceneElement && !span.hasClass('active')) {
                         span.addClass('active');
+                        data.sceneElement.isNew = false;
                         data.sceneElement.name = data.text;
                     }
                     parentObject.createTaggingSelector(data.range, data.sceneElement, id, 'Edit');
@@ -460,29 +468,29 @@ export class BreakdownComponent implements OnInit {
   }
 
   createTaggingSelector(range, sceneElement, id, type) {
-    //console.log(range, sceneElement, id, type);
+    console.log(range, sceneElement, id, type);
     sceneElement.id = id;
     const modalRef = this.modalService.open(ElementPopupComponent, { ariaLabelledBy: 'modal-basic-title', size: 'sm' });
     modalRef.componentInstance.selectedText = sceneElement.name;
+    modalRef.componentInstance.textType = type;
+    modalRef.componentInstance.sceneElement = sceneElement;
     modalRef.result.then((result) => {
         //console.log(result);
+        this.selectedTagCategory = result.selectedTagCategory;
+        this.tagAllCheckbox = result.tagAllCheckbox;
+        sceneElement.count = result.count;
+
         if(result.action == "add") {
-          //console.log(result.selectedText, result.selectedTagCategory, result.tagAllCheckbox);
-          this.selectedTagCategory = result.selectedTagCategory;
-          this.tagAllCheckbox = result.tagAllCheckbox;
-          if(type == "Edit") {
-            this.onReloadTagElement(null, {range: range, item: sceneElement, type:'Edit', cancel:false });
-            this.updateSceneLevelElementJson({range: range, item: sceneElement, type:'Edit'});
-          } else {
-            this.onReloadTagElement(null, {range: range, item: sceneElement, type:'Create', cancel:false, popupAnchor: id});
-            this.updateSceneLevelElementJson({range: range, item: sceneElement, type:'Edit'});
-          }          
-          
-          //this.selectedSluglineContent = this.sanitized.bypassSecurityTrustHtml($(".sceneTaggingSelector").html());
-          //console.log(this.selectedSluglineContent);
-          //this.selectedSluglineContent = this.selectedSluglineContent.replace(this.selectedText, '<span style="color: ' + this.selectedTagCategory.color + '">' + this.selectedText + '</span>');
-          //this.selectedSluglineContent = this.selectedSluglineContent.replace('/' + this.selectedText + '/g', '<span style="color: red">' + this.selectedText + '</span>');
+          this.onReloadTagElement(null, {range: range, item: sceneElement, type:'Create', cancel:false, popupAnchor: id});
+          this.updateSceneLevelElementJson({range: range, item: sceneElement, type:'Create'});
+        } else if(result.action == "update") {
+          this.onReloadTagElement(null, {range: range, item: sceneElement, type:'Edit', cancel:false });
+          this.updateSceneLevelElementJson({range: range, item: sceneElement, type:'Edit'});
+        } else if(result.action == "remove") {
+          this.onReloadTagElement(null, {range: range, item: sceneElement, type:'Remove', cancel:false });
+          this.updateSceneLevelElementJson({range: range, item: sceneElement, type:'Remove'});
         }
+
       }, (reason) => {
         //console.log('Err!', reason);
         if(type == "Edit") {
@@ -570,7 +578,7 @@ export class BreakdownComponent implements OnInit {
   }
 
   addTaggingSelectorForElement(sceneEl) {
-    //console.log('addTaggingSelectorForElement', sceneEl);
+    console.log('addTaggingSelectorForElement', sceneEl);
     if (!sceneEl) {
         return;
     }
