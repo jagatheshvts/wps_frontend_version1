@@ -96,4 +96,31 @@ export class ProjectService {
             return responseData;
         }));
     }
+
+    saveRevision(productId, documentId, businessId, slugline_id, div_id, sluglineDivList) {
+        return this.http.post<any>(`${environment.apiUrl}/scenes/saveRevisionByDiv`, {productId: productId, documentId: documentId,
+            businessId: businessId, slugline_id: slugline_id, div_id: div_id, sluglineDivList: sluglineDivList})
+        .pipe(map(responseData => {
+            console.log(responseData);
+            return responseData;
+        }));
+    }
+
+    updateRevision(productId, documentId, businessId, slugline_id, div_id, sluglineDivList){
+        return this.http.post<any>(`${environment.apiUrl}/scenes/updateRevision`, {productId: productId, documentId: documentId,
+            businessId: businessId, slugline_id: slugline_id, div_id: div_id, sluglineDivList: sluglineDivList})
+        .pipe(map(responseData => {
+            //console.log(responseData);
+            return responseData;
+        }));
+    }
+
+    fetchRevision(projectId, documentId, businessId, slugline_id, div_id) {
+        return this.http.get<any>(`${environment.apiUrl}/scenes/findRevisionListByDiv?productId=` + projectId + `&documentId=` + documentId + `&businessId=` + businessId +
+        `&slugline_id=` + slugline_id + `&div_id=` + div_id)
+        .pipe(map(responseData => {
+            //console.log(responseData);
+            return responseData;
+        }));
+    }
 }

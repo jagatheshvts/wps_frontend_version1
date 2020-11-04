@@ -11,6 +11,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormGroup, FormControl, FormBuilder, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { of } from 'rxjs';
 import { Content } from '@angular/compiler/src/render3/r3_ast';
+import { RevisionModalComponent } from './revision-modal/revision-modal.component';
 
 
 var Keyboard = Quill.import('modules/keyboard');
@@ -2074,6 +2075,18 @@ static setSlugline = function(node, value) {
     }
   }
 
+  openrevision(contentId: any) {
 
-
+    const revmodal = this.modalService.open( RevisionModalComponent , {ariaLabelledBy: 'modal-basic-title', centered: true});
+    revmodal.componentInstance.dialogueid = contentId ; 
+ //    result.then((result) => {
+ //       console.log(result);
+ //     //   if(result == "added") {
+ //     //     //this.getAllProjects();
+ //     //   }
+ //     }, (reason) => {
+ //       console.log('Err!', reason);
+ //      });
+   }
+  
 }
