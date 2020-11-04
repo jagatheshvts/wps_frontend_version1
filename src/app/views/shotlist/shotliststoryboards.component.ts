@@ -78,11 +78,9 @@ export class ShotliststoryboardsComponent implements OnInit {
     }
   ];
 
-
-
-
   drop(event: CdkDragDrop<string[]>) {
     // moveItemInArray(this.movies, event.previousIndex, event.currentIndex);
+    //alert('');
     moveItemInArray(this.users, event.previousIndex, event.currentIndex);
   }
 
