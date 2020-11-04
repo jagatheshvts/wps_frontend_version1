@@ -1,22 +1,91 @@
+<div class="module-loader" *ngIf="moduleInnerLoading">
+  <div class="spinner spinner-bubble spinner-bubble-primary mr-3"></div>
+</div>
+
+<div class="col-md-12 row" >
+  <div class="col-md-7 breadcrumb">
+    <h1>Projects</h1>
+    <ul>
+      <li><a href="../projects">Projects</a></li>
+
+    </ul>
+  </div>
+  <div class="col-md-5 text-right">
+    <button class="butcss1" style="outline: none; box-shadow: none;" (click)="generatePDF()">Print Script
+      Project</button>
+  </div>
+
+</div>
+<div class="separator-breadcrumb border-top"></div>
+
+<br><br><br><br>
 <div class="book">
-  <div class="page">
-    <div class="subpage">
-      <div id="1">The format is structured so that one page equates to roughly one</div>
-      <div id="2">minute of screen time, though this is only used as a ballpark estimate </div>
-      <div id="3">and often bears little resemblance to the running time of the final movie.</div>
-      <div id="4">[1] The standard font is 12 point, 10 pitch Courier Typeface.[2]</div>
-      <div id="5">The major components are action (sometimes called "screen direction") and dialogue</div>
-      <div id="6">The action is written in the present tense and is limited to what can be heard </div>
-      <div id="7">or seen by the audience, for example descriptions of settings, character movements</div>
-      <div id="8">or sound effects. The dialogue is the words the characters speak</div>
-      <div id="9">and is written in a center column.</div>
-      <div id="10">Unique to the screenplay (as opposed to a stage play)</div>
-      <div id="11">is the use of slug lines. A slug line, also called a</div>
-      <div id="12">master scene heading, occurs at the start of every scene </div>
-      <div id="13">and typically contains three pieces of information: whether</div>
-      <div id="14">the scene is set inside (interior/INT.) or outside (exterior/EXT.),</div>
-      <div id="15">the specific location, and the time of day. Each slug </div>
-      <div id="13">line begins a new scene. In a "shooting script" the slug lines</div>
+  <div class="row pagetop" >
+    <div class="col-md-2" >{{this.sluglinesession}}</div>
+    <div class="col-md-2" >{{this.sluglineintext}}</div>
+    <div class="col-md-5" >{{this.sluglineheading}}</div>
+    <div class="col-md-3" >{{this.sluglinesession}}</div>
+  </div>
+  <div class="print">
+  <div class="page0">
+    <div class="page" id="print_script">
+
+      <div class="row">
+        <div class="col-md-2" id="div_can">
+          <canvas id="mycanvas" #myCanvas height="500" width="100"></canvas>
+        </div>
+        <div class="col-md-8" id="div_content">
+          <div id="editordiv" [innerHTML]="editorContent">
+
+          </div>
+        </div>
+        <div class="col-md-2" id="div_can">
+          <canvas id="rightCanvas" #rightCanvas height="500" width="100"></canvas>
+        </div>
+      </div>
+
     </div>
+
+
+
   </div>
 </div>
+</div>
+
+
+    <div class="myPageBreak" >
+      <div>To calculate from degrees to radians: degreesMath.PI/180.
+        Example: to rotate 5 degrees, specify the following: 5Math.PI/180</div>
+        <div>To calculate from degrees to radians: degreesMath.PI/180.
+          Example: to rotate 5 degrees, specify the following: 5Math.PI/180</div>
+          <div>To calculate from degrees to radians: degreesMath.PI/180.
+            Example: to rotate 5 degrees, specify the following: 5Math.PI/180</div>
+            <div>To calculate from degrees to radians: degreesMath.PI/180.
+              Example: to rotate 5 degrees, specify the following: 5Math.PI/180</div>
+              <div>To calculate from degrees to radians: degreesMath.PI/180.
+                Example: to rotate 5 degrees, specify the following: 5Math.PI/180</div>
+    </div>
+    <div class="myPageBreak" style="page-break-before: always">
+      <div>To calculate from degrees to radians: degreesMath.PI/180.
+        Example: to rotate 5 degrees, specify the following: 5Math.PI/180</div>
+        <div>To calculate from degrees to radians: degreesMath.PI/180.
+          Example: to rotate 5 degrees, specify the following: 5Math.PI/180</div>
+          <div>To calculate from degrees to radians: degreesMath.PI/180.
+            Example: to rotate 5 degrees, specify the following: 5Math.PI/180</div>
+            <div>To calculate from degrees to radians: degreesMath.PI/180.
+              Example: to rotate 5 degrees, specify the following: 5Math.PI/180</div>
+              <div>To calculate from degrees to radians: degreesMath.PI/180.
+                Example: to rotate 5 degrees, specify the following: 5Math.PI/180</div>
+    </div>
+    <div class="myPageBreak" >
+      <div>To calculate from degrees to radians: degreesMath.PI/180.
+        Example: to rotate 5 degrees, specify the following: 5Math.PI/180</div>
+        <div>To calculate from degrees to radians: degreesMath.PI/180.
+          Example: to rotate 5 degrees, specify the following: 5Math.PI/180</div>
+          <div>To calculate from degrees to radians: degreesMath.PI/180.
+            Example: to rotate 5 degrees, specify the following: 5Math.PI/180</div>
+            <div>To calculate from degrees to radians: degreesMath.PI/180.
+              Example: to rotate 5 degrees, specify the following: 5Math.PI/180</div>
+              <div>To calculate from degrees to radians: degreesMath.PI/180.
+                Example: to rotate 5 degrees, specify the following: 5Math.PI/180</div>
+    </div>

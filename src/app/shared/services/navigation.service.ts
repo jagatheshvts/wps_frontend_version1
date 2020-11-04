@@ -71,7 +71,7 @@ export class NavigationService {
                 { icon: 'i-Bell', name: 'List Users', state: '/users/', type: 'link' },
                 { icon: 'i-Split-Horizontal-2-Window', name: 'Add User', state: '/users/add', type: 'link' }
             ]
-        },*/        
+        },*/
         {
             name: 'Project',
             description: 'Lorem ipsum dolor sit amet, consectetur adipisicing elit.',
@@ -90,6 +90,9 @@ export class NavigationService {
             icon: 'i-Computer-Secure',
             sub: [
                 { icon: 'i-Add-File', name: 'Shot Lists & Storyboards', state: '/Shotlist', type: 'link' },
+                { icon: 'i-Add-File', name: 'Shot Divisions', state: '/projects/shot-divison', type: 'link' },
+                { icon: 'i-Add-File', name: 'Shot List', state: '/projects/shot-divisions', type: 'link' },
+
             ]
         },
         {

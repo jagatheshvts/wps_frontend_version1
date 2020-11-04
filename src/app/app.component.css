@@ -139,10 +139,12 @@
   box-shadow: 15px 0px 0px #8e8e8e, 30px 0px 0px 0px #8e8e8e;
 }
 
-:host ::ng-deep .ql-editor .divblottype_1, :host ::ng-deep .ql-editor .divblottype_4 {
+/*:host ::ng-deep .ql-editor .divblottype_1, :host ::ng-deep .ql-editor .divblottype_4 {
   pointer-events:none;
+}*/
+:host ::ng-deep .ql-editor .with-highlight {
+  font-weight: bold;
 }
-
 :host ::ng-deep .ql-editor .divblottype_1[data-revision="Y"]::after, :host ::ng-deep .ql-editor .divblottype_4[data-revision="Y"]::after {
   /* Attribute has this exact value */
   /* content: ' ';

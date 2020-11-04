@@ -1,0 +1,9 @@
+<p>shot-division-right works!</p>
+<mat-form-field appearance="fill">
+  <mat-label>Select Scene</mat-label>
+  <mat-select (selectionChange)="onFetchInfo($event)">
+    <mat-option *ngFor="let sceneList of sceneNameList" [value]="sceneList.sceneId">
+      {{sceneList.sceneName}}
+    </mat-option>
+  </mat-select>
+</mat-form-field>

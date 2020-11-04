@@ -1,60 +1,58 @@
-
+<div class="module-loader" *ngIf="moduleInnerLoading">
+    <div class="spinner spinner-bubble spinner-bubble-primary mr-3"></div>
+</div>
 <!-- <div class="container" id="component1"> -->
 <div class="container-fluid">
-
     <div class="col-md-12 row">
         <div class="col-md-7 breadcrumb">
             <h1>Breakdown</h1>
-                <ul>
-                  <li><a href="../projects">Projects</a></li>
-                  <li><a href="../projects/documents">Document</a></li>
-                  <li><a href="../Breakdown">Breakdown</a></li>
-                  <!-- <li>Document</li> -->
-                </ul>
+            <ul>
+                <li><a href="../projects">Projects</a></li>
+                <li><a href="../projects/documents">Document</a></li>
+                <li><a href="../Breakdown">Breakdown</a></li>
+                <!-- <li>Document</li> -->
+            </ul>
         </div>
-
         <div class="col-md-5 text-right">
 
-                    <input id="open_sfdt" #open_sfdt class="btn btn-outline-secondary m-1"
-                    style="position:fixed; left:-100em" type="file" (change)="onFileChange($event)" accept=".sfdt"/>
+            
 
-                    <button  ejs-button (click)="onFileOpenClick()" ejs-class="btn btn-outline-secondary m-1"
-                    tooltip tooltip-placement="bottom" class="butcss1 with-marigin-left">Import script</button>
+            <input id="open_sfdt" #open_sfdt class="btn btn-outline-secondary m-1"
+            style="position:fixed; left:-100em" type="file" (change)="onFileChange($event)" accept=".sfdt"/>
 
-                    <button type="button" class="butcss1"  ngbPopover="comments"
-                    triggers="mouseenter:mouseleave"><i class="i-Speach-Bubbles"></i></button>
+            <button  ejs-button (click)="onFileOpenClick()" ejs-class="btn btn-outline-secondary m-1"
+            tooltip tooltip-placement="bottom" class="butcss1 with-marigin-left">Import script</button>
 
-                    <button type="button" ejs-class="btn btn-outline-secondary m-1 pop" ngbPopover="Share" tooltip='share'
-                    triggers="mouseenter:mouseleave" class="butcss1 with-marigin-right" (click)="open(sharewindow)"><i class="i-Share"></i>
-                    </button>
+            <button type="button" class="butcss1"  ngbPopover="comments"
+            triggers="mouseenter:mouseleave"><i class="i-Speach-Bubbles"></i></button>
 
-                    <button class="butcss1 cls" [matMenuTriggerFor]="menu">ooo</button>
-                        <mat-menu #menu="matMenu">
-                            <button mat-menu-item style="outline: none;" onclick="window.print()">print</button>
-                            <button mat-menu-item style="outline: none;">Full preview</button>
-                            <button mat-menu-item style="outline: none;">Tutorial</button>
+            <button type="button" ejs-class="btn btn-outline-secondary m-1 pop" ngbPopover="Share" tooltip='share'
+            triggers="mouseenter:mouseleave" class="butcss1 with-marigin-right" (click)="open(sharewindow)"><i class="i-Share"></i>
+            </button>
 
-                        </mat-menu> 
+            <button class="butcss1 cls" [matMenuTriggerFor]="menu">ooo</button>
+            <mat-menu #menu="matMenu">
+                <button mat-menu-item style="outline: none;" onclick="window.print()">print</button>
+                <button mat-menu-item style="outline: none;">Full preview</button>
+                <button mat-menu-item style="outline: none;">Tutorial</button>
+            </mat-menu> 
         </div>
-
     </div>
 </div>
-
 <div _ngcontent-qyr-c18="" class="separator-breadcrumb border-top">
 </div>
-
 <div class ="col-md-12 row">
-    <div class="col-md-9" style="width: 80%; float:left;">
+    <div class="col-md-9">
         <div class ="col-md-12 row">
             <div class="main-content">
                 <div appsidebarcontainer="" class="card chat-sidebar-container sidebar-container"> 
                     <div class="border-header">
-                        <div class="row header-selection">
+                        <div class="row header-selection" *ngIf="selectedSlugline">
                             <div class="col-md-1">
                                 <i class="i-Arrow-Back-3" ></i>
                             </div>
                             <div class="col-md-1">
-                                <h4>{{selectedSlugline.slugline_id}}</h4>
+                                <h4>{{selectedSlugline.slugline_heading.numbering}}</h4>
                             </div>
                             <div class="col-md-2"> 
                                 <h4>{{selectedSlugline.slugline_heading.context.en}}</h4>
@@ -62,18 +60,14 @@
                             <div class="col-md-3">
                                 <h4>{{selectedSlugline.slugline_heading.setting.en}}</h4>
                             </div>
-                            <div class="col-md-2">
-                                         
+                            <div class="col-md-2">                                         
                                 <h4>{{selectedSlugline.slugline_heading.sequence.en}}</h4> 
                             </div>
-                          
-                        
                             <div class="col-md-2">
                                 <span class="sidepin fontello pin-filled">
                                 </span>
                                 <h4>{{selectedSlugline.slugline_locations}}</h4>
                             </div>
-                            
                             <div class="col-md-1" >
                                 <i class="i-Arrow-Forward-2" ></i>
                             </div>
@@ -82,10 +76,12 @@
                 </div>
             </div>
         </div>  
-        <div class="container content" type="text" id="my-textarea"  (mouseup)="showSelectedText(modalSmall)">
-                <textarea type="text" id="my-textarea"  (mouseup)="showSelectedText(modalSmall)">
-                    {{selectedSlugline.slugline_htmlcontent}}
-                </textarea>
+        <div class="screenplayContentDiv">
+            <div class="editorDiv" (mouseup)="showSelectedText($event)">
+                <!--<quill-view-html [content]="selectedSluglineContent" theme="snow"></quill-view-html>-->
+                <div class="ql-editor sceneTaggingSelector scene-wrapper" style="width: 596px; margin-left: 0px;" [(innerHTML)]="selectedSluglineContent">
+                </div>
+            </div>
         </div>
     </div>
     <div class="col-md-3" style="width: 20%; float: right;">
@@ -120,7 +116,7 @@
                         <div class="cont" [class.show]="show">
                             <ul class="fancy-scrollbar sluglist" >
                                 <li class = "slugline" *ngFor= "let slugline of sluglinesList">
-                                    <a href="javascript:void(0)" (click) = "selectSlugLine(slugline)">
+                                    <a href="javascript:void(0)" (click) = "selectSlugLine(slugline.slugline_id)">
                                         {{slugline.slugline_heading.content.en}}
                                     </a>
                                 </li>                                       
@@ -142,47 +138,42 @@
                         <mat-tab-group animationDuration="0ms">
                             <mat-tab label="CAST">
                                 <ul class="fancy-scrollbar cast" >
-                                    <li style= "padding: 5px; border-bottom: 1px solid gray;" *ngFor = "let cast of getCastMembers()">
-                                        <input type="text" [value]="30" style="width: 27px;
+                                    <li style= "padding: 5px; border-bottom: 1px solid gray;" *ngFor = "let cast of selectedSluglineCharacters">
+                                        <!--<input type="text" [value]="30" style="width: 27px;
                                                         border-radius: 10px 10px 10px 10px;
-                                                        height: 18px;  text-align: center;">
+                                                        height: 18px;  text-align: center;">-->
                                         {{cast}}
-                                        <input type="text" [value]="20" style="width: 28px;
+                                        <!--<input type="text" [value]="20" style="width: 28px;
                                                          border-radius: 10px 10px 10px 10px;
-                                                         height: 18px; margin-left: 62px; text-align: center;">
+                                                         height: 18px; margin-left: 62px; text-align: center;">-->
                                     </li>
                                 </ul>
                             </mat-tab>
                             <div>
                                 <mat-tab label="ELEMENTS">
                                     <div class="fancy-scrollbar elementlist">
-                                    <mat-accordion *ngFor= "let category of getElementsList()"  >
-                                        <mat-expansion-panel >
+                                    <mat-accordion *ngFor= "let elementsList of selectedSluglineElements"  >
+                                        <mat-expansion-panel *ngFor= "let taggedList of elementsList | keyvalue">
                                                 <mat-expansion-panel-header  >
                                                     <mat-panel-title >
-                                                        <ul >
-                                                
-                                                        {{category.name}}
-                                              
+                                                        <ul >                                                
+                                                            {{taggedList.key}}                                              
                                                         </ul>
                                                     </mat-panel-title>
                                                 </mat-expansion-panel-header>
-
-                                                <ul class="fancy-scrollbar element">
-                                                    
-                                                    <li *ngFor = "let elementList of category.elementlist.list" class="elementlist-inside">
-                                                         <input type="text" [value]="30" style="width: 28px;
+                                                <ul class="fancy-scrollbar element">                                                    
+                                                    <li *ngFor = "let taggedText of taggedList.value" class="elementlist-inside">
+                                                         <!--<input type="text" [value]="30" style="width: 28px;
                                                         border-radius: 10px 10px 10px 10px;
-                                                        height: 18px; margin-right: 10px; text-align: center;"> 
-                                                         {{elementList}}
-                                                          <input type="text" [value]="20" style="width: 27px;
+                                                        height: 18px; margin-right: 10px; text-align: center;"> -->
+                                                         {{taggedText}}
+                                                          <!--<input type="text" [value]="20" style="width: 27px;
                                                          border-radius: 10px 10px 10px 10px;
-                                                         height: 18px; margin-left: 108px;text-align: center;"> 
+                                                         height: 18px; margin-left: 108px;text-align: center;"> -->
                                                     </li>
                                                 </ul>
                                         </mat-expansion-panel>
-                                    </mat-accordion>
-                                        
+                                    </mat-accordion>                                        
                                     </div>
                                 </mat-tab>
                             </div>
@@ -193,54 +184,6 @@
         </div>
     </div>
 </div>
-
-    <ng-template #modalSmall let-modal>
-        <div class="modal-header word-selection" style="border-bottom: 1px solid grey;">
-            <!-- <button type="button" class="btn btn-outline-success"> -->
-            <div class="picking">
-                <h4>ELEMENT NAME</h4>
-                <input [(ngModel)]="selectedText" placeholder="add element" style="box-shadow:0 0 0 1 darkgray;">
-            </div>
-            <div class="quntity">
-                <h4>QTY</h4>
-                <input style="width: 30px; box-shadow:0 0 0 1 darkgray;">
-            </div>
-            <!-- </button> -->
-        </div>
-        <div class="modal-body" style="border-bottom: 1px solid grey;">
-                <div class="with-side-padding header-small clearfix spacing-half-top">
-                  <h4 style="margin-left: 64px;">Select Category</h4> 
-                        <label>
-                          <input type="text" id="myInput"  (keyup)="mufunction()" placeholder="Search for names.." title="Type in a name"
-                          autocomplete="off" autocapitalize="off" spellcheck="false" class="form-control with-underline">
-                      </label>
-                        <div class="list">
-                            <ul id="myUL" class="fancy-scrollbar popup">
-                                <div *ngFor= "let category of getElementsList()">            
-                                <li> <a>{{category.name}}</a> </li> 
-                                <!-- <li><a href="../projects/elements/elementlist">+ add category</a></li>         -->
-                                </div>
-                        </ul>
-                    </div>
-                </div>
-        </div>
-        <div class="modal-footer" style="border-bottom: 1px solid grey; margin-bottom: 10px;" >
-            <div class="padding custom-checkbox-">
-                <form>
-                    <!-- <label>
-                    <input type="checkbox" >
-                    Tag all mentions in script
-                    </label> -->
-                    <section class="example-section">
-                        <mat-checkbox class="example-margin">Tag all mentions in script!</mat-checkbox>
-                    </section>
-                </form>
-            </div>
-        </div>
-        <div class="butcss1 but">
-                <button type="button" class="butcss1"  (click)="modal.close('Sumbit')">ADD ELEMENT</button>
-        </div>
-    </ng-template>
 
     <ng-template #sharewindow>
 

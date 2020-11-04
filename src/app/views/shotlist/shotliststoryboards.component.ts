@@ -105,11 +105,13 @@ export class ShotliststoryboardsComponent implements OnInit {
   showSelectedText(oField) {
     var text = "";
     if (window.getSelection) {
+      alert('');
+      console.log(window.getSelection().anchorNode.parentNode);
       text = window.getSelection().toString();
     } else {
       text = "Hello";
     }
-    // this.selectedText = text; 
+    // this.selectedText = text;
     this.htmlToAdd = `<div style="font-size: 20px;">` + text + `</div>`;
   }
 
