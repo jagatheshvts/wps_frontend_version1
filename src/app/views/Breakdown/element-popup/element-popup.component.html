@@ -38,7 +38,7 @@
             Tag all mentions in script
             </label> -->
             <section class="example-section">
-                <mat-checkbox class="example-margin" (click)="tagAllCheckboxClicked()">Tag all mentions in script! {{textType}}</mat-checkbox>
+                <mat-checkbox class="example-margin" (click)="tagAllCheckboxClicked()">Tag all mentions in script!</mat-checkbox>
             </section>
         </form>
     </div>
@@ -47,6 +47,8 @@
     <button type="button" class="butcss1" [disabled]="!selectedTagCategory" (click)="addElement()">ADD ELEMENT</button>
 </div>
 <div class="butcss1" style="margin: 10px" *ngIf='textType == "Edit"'>
-    <button type="button" class="butcss1" (click)="updateElement()">UPDATE</button>
-    <button type="button" class="butcss1" (click)="removeElement()">REMOVE</button>
+    <button type="button" class="butcss1" [disabled]="!selectedTagCategory" (click)="updateElement()">UPDATE</button>
+</div>
+<div class="butcss1" style="margin: 10px" *ngIf='textType == "Edit"'>
+    <button type="button" class="butcss1" [disabled]="!selectedTagCategory" (click)="removeElement()">REMOVE</button>
 </div>

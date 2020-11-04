@@ -114,21 +114,21 @@ export class ElementPopupComponent implements OnInit {
   addElement() {
     console.log(this.sceneElement);
     console.log(this.selectedText, this.selectedTagCategory, this.tagAllCheckbox);
-    var passData = {"selectedText": this.selectedText, "popupSceneElement": this.sceneElement, "selectedTagCategory": this.selectedTagCategory, "tagAllCheckbox": this.tagAllCheckbox, "action": "add", "count": "2"}
+    var passData = {"selectedText": this.selectedText, "popupSceneElement": this.sceneElement, "selectedTagCategory": this.selectedTagCategory, "tagAllCheckbox": this.tagAllCheckbox, "action": "add", "count": "1"}
     this.activeModal.close(passData);
   }
 
   updateElement() {
     console.log(this.sceneElement);
     console.log(this.selectedText, this.selectedTagCategory, this.tagAllCheckbox);
-    var passData = {"selectedText": this.selectedText, "popupSceneElement": this.sceneElement, "selectedTagCategory": this.selectedTagCategory, "tagAllCheckbox": this.tagAllCheckbox, "action": "update", "count": "2"}
+    var passData = {"selectedText": this.selectedText, "popupSceneElement": this.sceneElement, "selectedTagCategory": this.selectedTagCategory, "tagAllCheckbox": this.tagAllCheckbox, "action": "update", "count": "1"}
     this.activeModal.close(passData);
   }
 
   removeElement() {
     console.log(this.sceneElement);
     console.log(this.selectedText, this.selectedTagCategory, this.tagAllCheckbox);
-    var passData = {"selectedText": this.selectedText, "popupSceneElement": this.sceneElement, "selectedTagCategory": this.selectedTagCategory, "tagAllCheckbox": this.tagAllCheckbox, "action": "remove", "count": "2"}
+    var passData = {"selectedText": this.selectedText, "popupSceneElement": this.sceneElement, "selectedTagCategory": this.selectedTagCategory, "tagAllCheckbox": this.tagAllCheckbox, "action": "remove", "count": "1"}
     this.activeModal.close(passData);
   }
 }
