@@ -1,0 +1,268 @@
+
+<div class="col-md-12 row" >
+    <div class="col-md-7 breadcrumb">
+      <h1>ElementsList</h1>
+      <ul>
+        <li><a href="../projects">Projects</a></li>
+        <li><a href="../../../projects/elements">Category</a></li>
+        <li>ElementsList</li>
+      </ul>
+    </div>
+        <div class="col-md-5 text-right">    
+            <button ejs-class="btnclass btn btn-outline-secondary"
+            tooltip tooltip-placement="bottom" class="butcss1" (click)="open(newelement)">+ New Element</button>
+            
+               <button class="btn dots" [matMenuTriggerFor]="menu">ooo</button>
+               <mat-menu #menu="matMenu">
+                    <button mat-menu-item style="outline: none;" onclick="window.print()">
+                        <mat-icon>print</mat-icon>
+                        <span>PRINT</span>
+                    </button>
+                    <button mat-menu-item style="outline: none;">
+                        <mat-icon>fullscreen</mat-icon>
+                        <span>Full preview</span>
+                    </button>
+                    <button mat-menu-item style="outline: none;">
+                        <mat-icon>help_outline</mat-icon>
+                        <span>Tutorial</span>
+                    </button>
+                </mat-menu>
+        </div>
+</div>
+
+<ng-template #newelement>
+
+<div class="modal-content">
+    <div class="container-fluid" >
+        <div class="row padding" >
+            <div class="col-sm-5 card-style" >
+                <div class="card-content left" >
+
+                    <div class="card-body-content">
+                        <!-- <img src="./assets/images/list.png" class="image-style"> -->
+                        <mat-icon class="icon">group_add</mat-icon>
+                    <!-- </div> -->
+
+                    <!-- <div class="card-body-content-text"> -->
+                        <h4 class="text heading">Add New Element</h4>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="col-sm-7 card-layout-style">
+                <div class="card-content right" >
+                    <div class="card-body input-fileds">
+                        <div class= "form-wrapper padding-field" >
+                            
+                            <form class="category-form">
+                                <mat-form-field class="category-full-width"> 
+                               
+                                  <input matInput [formControl]="newElementNameControl" placeholder="Element name">
+                                  
+                                  <mat-error *ngIf="newElementNameControl.hasError('Element') && !newElementNameControl.hasError('required')">
+                                    Please enter element name
+                                  </mat-error>
+                                  <mat-error *ngIf="newElementNameControl.hasError('required')">
+                                    <strong>Element name required</strong>
+                                  </mat-error>
+                                </mat-form-field>
+                            </form>       
+                        </div>
+
+                            <div class="card-footer">
+
+                            
+                             <!-- <button type="button" [disabled] = "newElementNameControl.hasError('required')" class="butcss1 half-width size" (click)="createcategory()">SAVE & CLOSE</button> -->
+                                <button type="button" [disabled] = "newElementNameControl.hasError('required')" class="butcss1 popup" (click)="createElement(newElementNameControl)">SAVE</button>
+                            </div>
+
+                    </div>
+
+                </div>
+            
+            </div>
+        </div>
+    </div>
+</div>
+</ng-template>
+
+
+<div _ngcontent-qyr-c18="" class="separator-breadcrumb border-top">
+
+</div>
+
+<div class ="col-md-12 row">    
+    <div class="col-md-9" style="width: 90%; float:left;">
+        <div class ="col-md-12 row">
+            <div class="main-content">
+                <div appsidebarcontainer="" class="card chat-sidebar-container sidebar-container elementsname"> 
+                    <div class="border-header">
+                        <div class="row header-selection">
+                            <div class="col-md-1">
+                                <!-- <i class="i-Arrow-Back-3" ></i> -->
+                            </div>
+                            <div class="col-md-2">
+                                <h4>ELEMENT</h4>
+                            </div>
+                            <div class="col-md-1"> 
+                                <h4></h4>
+                            </div>
+                            <div class="col-md-3">
+                                <h4></h4>
+                            </div>
+                            <div class="col-md-1">
+                                <h4></h4> 
+                            </div>
+                            <div class="col-md-1">
+                                <h4></h4> 
+                            </div>
+                            <div class="col-md-2">
+                                <h4>SCENES</h4>
+                            </div>
+                            <div class="col-md-1" >
+                                <!-- <i class="i-Arrow-Forward-2" ></i> -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div> 
+         <div class="container content-strip">
+            <div class="view">                
+                <div class="drag">
+                    <div cdkDropList   (cdkDropListDropped)="drop($event)" > 
+                        <div class="pr-3 pt-2 pb-2 o-hidden box-shadow-1 chat-topbar documentBorder"
+                                *ngFor = "let element of elementArray; let i = index" cdkDrag>
+                            <div class="row">
+                                <div class="col-md-8">
+                                    <div class="row">
+                                        <div class="col-md-10">
+                                            <p class="m-1 text-title text-16 flex-grow-1"(click)="gotoscreenplay(project_id, document._id)">{{element}}</p> 
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-1">
+
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="row">
+                                        <div class="col-md-6"> <p class="m-1 text-title text-16 flex-grow-1">0</p>
+                                        </div>
+                                        <div class="col-md-3">
+                                        </div>
+                                        <div class="col-md-3">
+                                            <button mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu" class="menu">
+                                                <mat-icon>more_vert</mat-icon>
+                                            </button>                                        
+                                                    
+                                                <mat-menu #menu="matMenu" >
+                                                        <button mat-menu-item class="buttons-1" (click)="open(extrawindow)">
+                                                          <span>RENAME EXTRA</span>
+                                                        </button>
+                                                        <button mat-menu-item class="buttons-2" (click)="press(removewindow)">
+                                                          <span>REMOVE EXTRA</span>
+                                                        </button>
+                                                </mat-menu>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div> 
+    </div>
+    
+    <div class="col-md-3" style="width: 10%; float: right;">
+        <div class ="col-md-12 row">
+            <div class="main-content">
+                <div appsidebarcontainer="" class="card chat-sidebar-container sidebar-container categoryname"> 
+                    <div class="border-header">
+                        <div class="row header-selection">
+                            <div class="col-md-4">
+                            </div>
+                            <div class="col-md-6">
+                                <h4>ELEMENTS</h4>
+                            </div>
+                            <div class="col-md-2"> 
+                                <h4></h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div> 
+        <div class="container content"> 
+            <div class="scene-selection">
+                <div class="elementsname-list" *ngFor = " let ell of elements " >
+                        <div class="element-icon" >
+                        <h4 style="align-items: center; padding-left: 100px; padding-top: 2px; margin-bottom: 0px;" >
+                            <span><a>{{ell.name}}</a></span>
+                        </h4><br>
+                        </div>
+                </div>       
+            </div>                                    
+        </div>
+    </div>
+</div>
+
+
+<ng-template #extrawindow>
+    <div class="modal-header remove-header">
+        <div class="form-wrapper inside-content">
+            <div class="circled-icon medium fontello spacing-bottom-half trash" ng-class="extraParam.icon">
+                <mat-icon class="icon-remove">group</mat-icon>
+            </div>
+            <h3 class="text-center spacing-half-top ng-binding" style="text-transform:capitalize" ng-bind="extraParam.title">
+                Remove item?
+            </h3>
+        </div>
+    </div>
+    <div class="modal-body remove-body">
+            <div class="form-wrapper margin-bottom-full">
+                <!-- <p class="text-center medium-size ng-binding" ng-bind-html="extraParam.message|unsafe">Are you sure you want to remove this item? This cannot be undone.</p> -->
+                <mat-form-field class="example-full-width">
+                    <input matInput placeholder="NAME">
+                </mat-form-field>
+            </div>
+    </div>
+    <div class="modal-footer remove-footer">
+            <div class="form-wrapper text-center ">
+                <button type="submit" class="btn btn-primary ng-binding" ng-click="select()"
+                 ng-class="{'disabled': isUpdating}" ng-disabled="isUpdating === true">
+                 <span class="fontello" ng-class="{'loadingicon animate-spin': isUpdating === true}">
+                 </span> Remove item</button>
+            </div>
+    </div>
+</ng-template>
+
+
+<ng-template #removewindow>
+    <div class="modal-header remove-header">
+        <div class="form-wrapper inside-content">
+            <div class="circled-icon medium fontello spacing-bottom-half trash" ng-class="extraParam.icon">
+                <mat-icon class="icon-remove">delete</mat-icon>
+            </div>
+            <h3 class="text-center spacing-half-top ng-binding" style="text-transform:capitalize" ng-bind="extraParam.title">
+                Remove item?
+            </h3>
+        </div>
+    </div>
+    <div class="modal-body remove-body">
+            <div class="form-wrapper margin-bottom-half">
+                <p class="text-center medium-size ng-binding" ng-bind-html="extraParam.message|unsafe">Are you sure you want to remove this item? This cannot be undone.</p>
+            </div>
+    </div>
+    <div class="modal-footer remove-footer">
+            <div class="form-wrapper text-center ">
+                <button type="submit" class="btn btn-primary ng-binding" ng-click="select()"
+                 ng-class="{'disabled': isUpdating}" ng-disabled="isUpdating === true">
+                 <span class="fontello" ng-class="{'loadingicon animate-spin': isUpdating === true}">
+                 </span> Remove item</button>
+            </div>
+    </div>
+</ng-template>
+
+
