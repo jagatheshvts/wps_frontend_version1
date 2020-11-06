@@ -91,7 +91,7 @@ export class NavigationService {
             sub: [
                 { icon: 'i-Add-File', name: 'Shot Lists & Storyboards', state: '/Shotlist', type: 'link' },
                 { icon: 'i-Add-File', name: 'Shot Divisions', state: '/projects/shot-divison', type: 'link' },
-                { icon: 'i-Add-File', name: 'Shot List', state: '/projects/shot-divisions', type: 'link' },
+                { icon: 'i-Add-File', name: 'Shot List', state: '/Shotlist/shot-division', type: 'link' },
 
             ]
         },

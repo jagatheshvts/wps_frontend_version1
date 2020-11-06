@@ -10,7 +10,7 @@ const routes: Routes = [
     // children: [
     //     { path: 'ShotList', component: ShotliststoryboardsComponent }
     // ]
-},{path:'shotDivision', component:ShotDivisionComponent}
+},{path:'shot-division', component:ShotDivisionComponent}
 ];
 
 @NgModule({

@@ -1,1 +1,141 @@
-<p>elements works!</p>
+<div class="col-md-12 row" >
+    <div class="col-md-7 breadcrumb">
+      <h1>Category</h1>
+      <ul>
+        <li><a href="../projects">Projects</a></li>
+        <li>Category</li>
+      </ul>
+    </div>
+        <div class="col-md-5 text-right">    
+            <button ejs-class="btnclass btn btn-outline-secondary"
+            tooltip tooltip-placement="bottom" class="butcss1" (click)="open(newcategory)">+ New category</button>
+            
+               <button class="btn dots" [matMenuTriggerFor]="menu">ooo</button>
+               <mat-menu #menu="matMenu">
+                    <button mat-menu-item style="outline: none;" onclick="window.print()">
+                        <mat-icon>print</mat-icon>
+                        <span>PRINT</span>
+                    </button>
+                    <button mat-menu-item style="outline: none;">
+                        <mat-icon>fullscreen</mat-icon>
+                        <span>Full preview</span>
+                    </button>
+                    <button mat-menu-item style="outline: none;">
+                        <mat-icon>help_outline</mat-icon>
+                        <span>Tutorial</span>
+                    </button>
+                </mat-menu>
+        </div>
+</div>
+
+
+<ng-template #newcategory>
+    <div class="container-fluid" >
+        <div class="row" >
+            <div class="col-sm-4 card-style" >
+
+                <div class="modal-header-content" >
+                    <div class="card-body-content">
+                        <!-- <img src="./assets/images/checklist.png" class="image-style"> -->
+                        <mat-icon> category</mat-icon>
+                        <h4 class="text">Create New Category</h4>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-sm-8 card-layout-style">
+                <div class="card-content" >
+                    <div class="modal-body">
+                        <div class= "form-wrapper padding-field" >
+
+                            <form class="category-form">
+                                <mat-form-field class="category-full-width">
+                                  <!-- <mat-label>Ta</mat-label> -->
+                                  <input matInput [formControl]="categoryFormControl" placeholder="Category name">
+                                  
+                                  <mat-error *ngIf="categoryFormControl.hasError('category') && !categoryFormControl.hasError('required')">
+                                    Please enter a Category name
+                                  </mat-error>
+                                  <mat-error *ngIf="categoryFormControl.hasError('required')">
+                                    Category name <strong>required</strong>
+                                  </mat-error>
+                                </mat-form-field>
+                            </form>
+                            
+                            <form class="color-form">
+                                <mat-form-field class="color-full-width" >
+                                    <input matInput  [formcontrol]="categorycolorFormControl"  [value]="categorycolorFormControl.value"  [(colorPicker)]="categorycolorFormControl.value" [style.background]="categorycolorFormControl.value" 
+                                    class="colorpikr" placeholder="category color">
+                                    <!-- <label [value]="color"></label> -->
+                                    <mat-error *ngIf="categorycolorFormControl.hasError('category') && !categorycolorFormControl.hasError('required')">
+                                        Please select color 
+                                      </mat-error>
+                                      <mat-error *ngIf="categorycolorFormControl.hasError('required')">
+                                        Color <strong>required</strong>
+                                      </mat-error>
+                                  </mat-form-field>
+                            </form>
+    
+                        <!-- <button type="button" class="btn btn-primary size" (click)="createcategory()">
+                                    Create
+                        </button> -->
+                    </div>
+                <div class="modal-footer">
+
+                    <button type="button"  class="butcss1-1" (click)="createelementcategory(categoryFormControl)" >
+                        Create
+                    </button>
+
+                </div>
+
+                 </div>
+            
+                </div>
+            </div>
+        </div>
+    </div>
+</ng-template>
+
+
+<!-- line separator -->
+
+<div _ngcontent-qyr-c18="" class="separator-breadcrumb border-top">
+
+</div>
+
+
+<div style=" min-height:210px;" class="flex-wrap">
+
+
+<div _ngcontent-qyr-c18="" class="row col-md-12">
+    <div _ngcontent-qyr-c18="" class="col-lg-3 col-md-6 col-sm-6" *ngFor="let ell of elements;  let i = index" >
+        <div _ngcontent-qyr-c18="" class="card card-icon-bg card-icon-bg-primary o-hidden mb-4" (click)="elementlist()">
+            <div _ngcontent-qyr-c18="" class="card-body text-center">
+                <div class="img-col" [style.background-color]="ell.color">
+                    <div class="stretchy-wrapper  imageRatio-0" >
+                        <mat-icon> category</mat-icon>
+                    </div>
+                </div>
+                <div _ngcontent-qyr-c18="" class="content">
+                    <p _ngcontent-qyr-c18="" class="text-muted mt-2 mb-0">
+                        <strong>
+                            <a routerLink="../elements/elementlist">{{ell.name}}</a>
+                        </strong>
+                    </p><br>
+                    <h5>49 Elements</h5>
+                    <!-- <p>{{ell.elementlist.list}}</p> -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+</div>
+   
+
+
+
+
+
+
+
