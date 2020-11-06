@@ -21,8 +21,9 @@ export class RevisionModalComponent implements OnInit {
   businessId: string;
   documentId: string;
   productId: string;
-  slugline_id: string;
-  div_id: string;
+  projectId: string;
+  sluglineId: string;
+  divId: string;
   revisiondata: any;
   sluglineDivList: [{}];
   revisionContent = [];
@@ -67,25 +68,21 @@ export class RevisionModalComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    console.log(this.dialogueid)
+    const user = this.authService.userValue;
+    let businessId = user.id ;
+    this.businessId = businessId;
     this.fetchRevision();
   }
 
   close(){
 
-    this.fetchRevision();
-
-    this.businessId = "5f685db7ef722d1e4cea86a0";
-    this.documentId = "5f840571abc8312eed2112f6";
-    this.productId = "5f840530abc8312eed2112f5";
-    this.slugline_id = "0efe13d1-2fb0-4135-96c1-986b05055174";
-    this.div_id = "5e23d269-b64e-48e9-9952-c93e0ec6c698";
+    //this.fetchRevision();
     
     this.submitted = true;
 
     this.sluglineDivList = [
       {
-        "div_id": "5e23d269-b64e-48e9-9952-c93e0ec6c698",
+        "div_id": this.divId,
         "type": "action",
         "lang": "en",
         "charset": "utf8",
@@ -99,6 +96,7 @@ export class RevisionModalComponent implements OnInit {
       }
   ];
 
+  if(this.revisionContent.length > 0) {
     if(this.revisionContent[this.selectedindex].revisionContent == this.selectedcontent){
       console.log("Updated Revision : ", this.selectedcontent);     
       this.toastr.success("Revision Updated", 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
@@ -106,11 +104,34 @@ export class RevisionModalComponent implements OnInit {
       this.sluglineDivList[0]["revision"] = this.selectedRevision_id;
       console.log(this.sluglineDivList);
     }
-
     else if(this.revisionContent[this.selectedindex].revisionContent != this.selectedcontent) {
-        console.log("Insert Revision :", this.selectedcontent);
-        
-        this.projectService.saveRevision(this.productId, this.documentId, this.businessId, this.slugline_id, this.div_id, this.sluglineDivList)
+        console.log("Insert Revision :", this.selectedcontent);        
+        this.projectService.saveRevision(this.projectId, this.documentId, this.businessId, this.sluglineId, this.divId, this.sluglineDivList)
+        .subscribe(
+            data => {
+                console.log(data);
+                if(data.success == true) {
+                    this.toastr.success("Revision Added", 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
+                    var returnObject = {"selectedContent": this.selectedcontent, "selectedRevision": this.selectedRevision_id, "sluglineId": this.sluglineId, "divId": this.divId};
+                    this.activeModal.close("added");
+                    //  if (this.sluglineDivList[0].hasOwnProperty("revision")) {
+                    //   this.sluglineDivList[0]["revision"] = data.revisionId;
+                    //   } else {
+                    //   var tempObject = {"revision": data.revisionId};
+                    //   this.sluglineDivList[0].push(tempObject);
+                    //   }
+                    this.sluglineDivList[0]["revision"] = data.revisionId;
+                    console.log(this.sluglineDivList)
+                }
+                this.loading = false;
+            },
+            error => {
+                this.loading = false;
+            });
+    }
+  } else {
+    console.log("New Insert Revision :", this.selectedcontent);        
+        this.projectService.saveRevision(this.projectId, this.documentId, this.businessId, this.sluglineId, this.divId, this.sluglineDivList)
         .subscribe(
             data => {
                 console.log(data);
@@ -131,22 +152,21 @@ export class RevisionModalComponent implements OnInit {
             error => {
                 this.loading = false;
             });
-    }
-
+  }
 }
 
 fetchRevision() {
   
-  this.businessId = "5f685db7ef722d1e4cea86a0";
+  /*this.businessId = "5f685db7ef722d1e4cea86a0";
   this.documentId = "5f840571abc8312eed2112f6";
   this.productId = "5f840530abc8312eed2112f5";
   this.slugline_id = "0efe13d1-2fb0-4135-96c1-986b05055174";
-  this.div_id = "5e23d269-b64e-48e9-9952-c93e0ec6c698";
+  this.div_id = "5e23d269-b64e-48e9-9952-c93e0ec6c698";*/
 
   this.moduleInnerLoading = true;
   // const user = this.authService.userValue;
   // let businessId = user.id;
-  this.projectService.fetchRevision(this.productId, this.documentId, this.businessId, this.slugline_id, this.div_id)
+  this.projectService.fetchRevision(this.projectId, this.documentId, this.businessId, this.sluglineId, this.divId)
   .subscribe(
     data => {
       console.log(data);

@@ -1,0 +1,460 @@
+<div class="col-md-12 row" >
+    <div class="col-md-7 breadcrumb">
+      <h1>Shoot locations</h1>
+      <ul>
+        <li><a href="../projects">Projects</a></li>
+        <li><a href="../projects/documents/">documents</a></li>
+        <li><a href="./shootlocations">shootlocations</a></li>
+      </ul>
+    </div>
+        <div class="col-md-5 text-right">    
+            <button ejs-class="btnclass btn btn-outline-secondary"
+            tooltip tooltip-placement="bottom" class="butcss1" (click)="open(newcategory)">+ New Shoot locations</button>
+            
+               <button class="btn dots" [matMenuTriggerFor]="menu">ooo</button>
+               <mat-menu #menu="matMenu">
+                    <button mat-menu-item style="outline: none;" onclick="window.print()">
+                        <mat-icon>print</mat-icon>
+                        <span>PRINT</span>
+                    </button>
+                    <button mat-menu-item style="outline: none;">
+                        <mat-icon>fullscreen</mat-icon>
+                        <span>Full preview</span>
+                    </button>
+                    <button mat-menu-item style="outline: none;">
+                        <mat-icon>help_outline</mat-icon>
+                        <span>Tutorial</span>
+                    </button>
+                </mat-menu>
+        </div>
+</div>
+
+<ng-template #newcategory>
+
+    <!-- <div class="modal-content"> -->
+        <div class="container-fluid" >
+            <div class="row padding" >
+                <div class="col-sm-5 card-style" >
+                    <div class="card-content left" >
+    
+                        <div class="card-body-content">
+                            <!-- <img src="./assets/images/list.png" class="image-style"> -->
+                            <mat-icon class="icon">add_location</mat-icon>
+                        <!-- </div> -->
+    
+                        <!-- <div class="card-body-content-text"> -->
+                            <h4 class="text heading">Add New Shoot Location</h4>
+                        </div>
+    
+                    </div>
+                </div>
+    
+                <div class="col-sm-7 card-layout-style">
+                    <div class="card-content right" >
+                        <div class="card-body input-fileds">
+
+                          <form [formGroup]="form" class="category-form">
+                            <div class= "form-wrapper padding-field" >
+                                
+                                    <mat-form-field class="category-full-width"> 
+                                   
+                                      <input matInput formControlName ="locationName" placeholder="Location name">
+                                      
+                                      <mat-error *ngIf="form.controls.locationName.hasError('category') && !form.controls.locationName.hasError('required')">
+                                        Please Location Name
+                                      </mat-error>
+                                      <mat-error *ngIf="form.controls.locationName.hasError('required')">
+                                        <strong>Location name required</strong>
+                                      </mat-error>
+                                    </mat-form-field>
+                                    
+                            </div>
+                            <div class= "form-wrapper padding-field" >            
+                        
+                                    <mat-form-field class="category-full-width"> 
+                                   
+                                      <input matInput formControlName="shootLocation" placeholder="Shoot Location">
+                                      
+                                      <mat-error *ngIf="form.controls.shootLocation.hasError('category') && !form.controls.shootLocation.hasError('required')">
+                                        Please Enter Shoot Location
+                                      </mat-error>
+                                      <mat-error *ngIf="form.controls.shootLocation.hasError('required')">
+                                        <strong>Shoot Location required</strong>
+                                      </mat-error>
+                                    </mat-form-field>
+                                  
+                            </div>
+                            <div class= "form-wrapper padding-field" >
+                               
+                                    <mat-form-field class="category-full-width"> 
+                                   
+                                      <input matInput formControlName="parkingLocation" placeholder="Parking Location">
+                                      
+                                      <mat-error *ngIf="form.controls.parkingLocation.hasError('category') && !form.controls.parkingLocation.hasError('required')">
+                                        Please Enter Parking Location
+                                      </mat-error>
+                                      <mat-error *ngIf="form.controls.parkingLocation.hasError('required')">
+                                        <strong>Parking Location required</strong>
+                                      </mat-error>
+                                    </mat-form-field>
+                                      
+                            </div>
+                            <div class= "form-wrapper padding-field" >
+                                
+                                    <mat-form-field class="category-full-width"> 
+                                   
+                                      <input matInput formControlName="phonenumber" placeholder="+91-1122334455">
+                                      
+                                      <mat-error *ngIf="form.controls.phonenumber.hasError('category') && !form.controls.phonenumber.hasError('required')">
+                                        Insert a valid phone number
+                                      </mat-error>
+                                      <mat-error *ngIf="form.controls.phonenumber.hasError('required')">
+                                        <strong>Phone number required</strong>
+                                      </mat-error>
+                                    </mat-form-field>
+                                     
+                            </div>
+                            <div class= "form-wrapper padding-field" >
+                              
+                                    <mat-form-field class="category-full-width"> 
+                                   
+                                      <input matInput formControlName="additionalnotes" placeholder="Additional Notes">
+                                      
+                                      <mat-error *ngIf="form.controls.additionalnotes.hasError('category') && !form.controls.additionalnotes.hasError('required')">
+                                        Insert a valid phone number
+                                      </mat-error>
+                                      <mat-error *ngIf="form.controls.additionalnotes.hasError('required')">
+                                        <strong>Phone number required</strong>
+                                      </mat-error> 
+                                    </mat-form-field>
+                                 
+                            </div>
+                          </form>                            
+                                <div class="card-footer">
+                                    <button type="save" [disabled] = "form.controls.locationName.hasError('required')" class="butcss1 popup"  (click)="saveAddress()">SAVE</button>
+                                </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    <!-- </div> -->
+</ng-template>
+
+<div _ngcontent-qyr-c18="" class="separator-breadcrumb border-top">
+</div>
+
+<!-- *ngFor="let shoot of locationlist" -->
+<div _ngcontent-qyr-c18="" class="row col-md-12">
+  <div _ngcontent-qyr-c18="" class="col-lg-4 col-md-6 col-sm-6" *ngFor="let shoot of shootLocations">
+
+<!-- <div class ="col-md-12 row" *ngFor="let shoot of shootLocations">     -->
+    <div class ="col-md-12 row">
+      <div class="main-content" >
+        <div appsidebarcontainer="" class="card chat-sidebar-container sidebar-container elementsname"> 
+          <div class="border-header">
+            <div class="row header-selection">
+              <div class="col-md-12 row">
+                <div class="col-md-1">
+                </div>
+                <div class="col-md-9 touch" (click)="open(extrawindow)"> 
+                  <!-- <button class="butcss1" (click)="open(extrawindow)"> -->
+                    <h2 class="locationname">{{shoot.locationName}}</h2>
+                  <!-- </button> -->
+                  <div class="col-md-12 row">
+                    <div><h5 class="text"> {{shoot.shootLocation}}</h5></div>
+                  </div>
+                </div>
+                <div class="col-md-2">
+                  <button mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu" class="menu-inside">
+                    <mat-icon>more_vert</mat-icon>
+                  </button>                                        
+                        
+                    <mat-menu #menu="matMenu" >
+                            <button mat-menu-item class="buttons-1" (click)="open(editlocation)">
+                              <span>EDIT LOCATION</span>
+                            </button>
+                            <button mat-menu-item class="buttons-2" (click)="press(removewindow)">
+                              <span>REMOVE EXTRA</span>
+                            </button>
+                    </mat-menu>
+
+                </div>
+              </div>
+
+              <!-- <div class="location-info row" style="display:flex" >
+                <div class="edit-row one-line-tooltip" style="max-width:100%">
+                  <div class="location-name-padding">
+                    <table id="locationsSection" class="viewLocation" style="width:100%" >
+                      <tbody>
+                        <tr>
+                          <td class="side-icon">
+                            <span class="fontello pin">
+                              <mat-icon>add_location</mat-icon>
+                            </span>
+                          </td>
+                          <td>
+                            <div class="title"><strong>Set Location</strong></div>
+                            <div class="descshot">
+                              <div><h5 class="text"> {{shoot.shootLocation}}</h5></div>
+                            </div>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td class="side-icon">
+                            <span class="fontello parking">
+                              <mat-icon>local_parking</mat-icon>
+                            </span>
+                          </td>
+                          <td>
+                            <div class="title"><strong>Parking Address</strong></div>
+                            <div class="descshot">
+                              <div><h5 class="text">{{shoot.parkingLocation}}</h5></div>
+                            </div>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td class="side-icon">
+                            <span class="fontello phone">
+                              <mat-icon>phone_in_talk</mat-icon>
+                            </span>
+                          </td>
+                          <td class="side-icon">
+                            <div class="title"><strong>Location Contact</strong></div>
+                            <div class="descshot">
+                              <div><h5 class="number"></h5>{{shoot.phonenumber}}</div>
+                            </div>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td class="side-icon">
+                            <span class="fontello phone">
+                              <mat-icon> notes</mat-icon>
+                            </span>
+                          </td>
+                          <td>
+                            <div class="title"><strong>Additional Notes</strong></div>
+                            <div class="descshot">
+                              <div><h5 class="text">{{shoot.additionalnotes}}</h5></div>
+                            </div>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div> -->
+              
+              <ng-template #extrawindow>
+                <div class="modal-body-popup ">
+                  <div class="form-wrapper margin-bottom-full">
+                          <div class="location-info row" style="display:flex" >
+                            <div class="edit-row one-line-tooltip" style="max-width:100%">
+                              <div class="location-name-padding">
+                                <table id="locationsSection" class="viewLocation" style="width:100%" >
+                        <tbody>
+                          <tr>
+                            <td class="side-icon">
+                              <span class="fontello pin">
+                                <mat-icon>add_location</mat-icon>
+                              </span>
+                            </td>
+                            <td>
+                              <div class="title"><strong>Set Location</strong></div>
+                              <div class="descshot">
+                                <div><h5 class="text">{{shoot.shootLocation}}</h5></div>
+                              </div>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td class="side-icon">
+                              <span class="fontello parking">
+                                <mat-icon>local_parking</mat-icon>
+                              </span>
+                            </td>
+                            <td>
+                              <div class="title"><strong>Parking Address</strong></div>
+                              <div class="descshot">
+                                <div><h5 class="text">{{shoot.parkingLocation}}</h5></div>
+                              </div>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td class="side-icon">
+                              <span class="fontello phone">
+                                <mat-icon>phone_in_talk</mat-icon>
+                              </span>
+                            </td>
+                            <td class="side-icon">
+                              <div class="title"><strong>Location Contact</strong></div>
+                              <div class="descshot">
+                                <div><h5 class="number"></h5>{{shoot.phonenumber}}</div>
+                              </div>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td class="side-icon">
+                              <span class="fontello phone">
+                                <mat-icon> notes</mat-icon>
+                              </span>
+                            </td>
+                            <td>
+                              <div class="title"><strong>Additional Notes</strong></div>
+                              <div class="descshot">
+                                <div><h5 class="text">{{shoot.additionalnotes}}</h5></div>
+                              </div>
+                            </td>
+                          </tr>
+                        </tbody>
+                                </table>
+                              </div>
+                            </div>
+                          </div>
+                  </div>
+                </div>
+              </ng-template>
+
+            </div>
+        </div>
+      </div>
+    </div> 
+    </div>
+  </div>
+</div>
+
+<ng-template #editlocation>
+  <!-- <div class="modal-content"> -->
+    
+    <div class="container-fluid" >
+        <div class="row padding" >
+            <div class="col-sm-5 card-style" >
+                <div class="card-content left" >
+
+                    <div class="card-body-content">
+                        <!-- <img src="./assets/images/list.png" class="image-style"> -->
+                        <mat-icon class="icon">add_location</mat-icon>
+                    <!-- </div> -->
+
+                    <!-- <div class="card-body-content-text"> -->
+                        <h4 class="text heading">Add New Shoot Location</h4>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="col-sm-7 card-layout-style">
+                <div class="card-content right" >
+                    <div class="card-body input-fileds">
+                      <form [formGroup]="form" class="category-form">
+                        <div class= "form-wrapper padding-field" >
+                            
+                                <mat-form-field class="category-full-width"> 
+                               
+                                  <input matInput formControlName ="locationName" placeholder="Location name">
+                                  
+                                  <mat-error *ngIf="form.controls.locationName.hasError('category') && !form.controls.locationName.hasError('required')">
+                                    Please Location Name
+                                  </mat-error>
+                                  <mat-error *ngIf="form.controls.locationName.hasError('required')">
+                                    <strong>Location name required</strong>
+                                  </mat-error>
+                                </mat-form-field>
+                                
+                        </div>
+                        <div class= "form-wrapper padding-field" >            
+                    
+                                <mat-form-field class="category-full-width"> 
+                               
+                                  <input matInput formControlName="shootLocation" placeholder="Shoot Location">
+                                  
+                                  <mat-error *ngIf="form.controls.shootLocation.hasError('category') && !form.controls.shootLocation.hasError('required')">
+                                    Please Enter Shoot Location
+                                  </mat-error>
+                                  <mat-error *ngIf="form.controls.shootLocation.hasError('required')">
+                                    <strong>Shoot Location required</strong>
+                                  </mat-error>
+                                </mat-form-field>
+                              
+                        </div>
+                        <div class= "form-wrapper padding-field" >
+                           
+                                <mat-form-field class="category-full-width"> 
+                               
+                                  <input matInput formControlName="parkingLocation" placeholder="Parking Location">
+                                  
+                                  <mat-error *ngIf="form.controls.parkingLocation.hasError('category') && !form.controls.parkingLocation.hasError('required')">
+                                    Please Enter Parking Location
+                                  </mat-error>
+                                  <mat-error *ngIf="form.controls.parkingLocation.hasError('required')">
+                                    <strong>Parking Location required</strong>
+                                  </mat-error>
+                                </mat-form-field>
+                                  
+                        </div>
+                        <div class= "form-wrapper padding-field" >
+                            
+                                <mat-form-field class="category-full-width"> 
+                               
+                                  <input matInput formControlName="phonenumber" placeholder="+91-1122334455">
+                                  
+                                  <mat-error *ngIf="form.controls.phonenumber.hasError('category') && !form.controls.phonenumber.hasError('required')">
+                                    Insert a valid phone number
+                                  </mat-error>
+                                  <mat-error *ngIf="form.controls.phonenumber.hasError('required')">
+                                    <strong>Phone number required</strong>
+                                  </mat-error>
+                                </mat-form-field>
+                                 
+                        </div>
+                        <div class= "form-wrapper padding-field" >
+                          
+                                <mat-form-field class="category-full-width"> 
+                               
+                                  <input matInput formControlName="additionalnotes" placeholder="Additional Notes">
+                                  
+                                  <mat-error *ngIf="form.controls.additionalnotes.hasError('category') && !form.controls.additionalnotes.hasError('required')">
+                                    Insert a valid phone number
+                                  </mat-error>
+                                  <mat-error *ngIf="form.controls.additionalnotes.hasError('required')">
+                                    <strong>Phone number required</strong>
+                                  </mat-error> 
+                                </mat-form-field>
+                             
+                        </div>
+                      </form>                            
+                            <div class="card-footer">
+                                <button type="save" [disabled] = "form.controls.locationName.hasError('required')" class="butcss1 popup"  (click)="saveAddress()">SAVE</button>
+                            </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+  <!-- </div> -->
+</ng-template>
+
+<ng-template #removewindow>
+  <div class="modal-header remove-header">
+      <div class="form-wrapper inside-content">
+          <div class="circled-icon medium fontello spacing-bottom-half trash" ng-class="extraParam.icon">
+              <mat-icon class="icon-remove">delete</mat-icon>
+          </div>
+          <h3 class="text-center spacing-half-top ng-binding" style="text-transform:capitalize" ng-bind="extraParam.title">
+              Remove item?
+          </h3>
+      </div>
+  </div>
+  <div class="modal-body remove-body">
+          <div class="form-wrapper margin-bottom-half">
+              <p class="text-center medium-size ng-binding" ng-bind-html="extraParam.message|unsafe">Are you sure you want to remove this item? This cannot be undone.</p>
+          </div>
+  </div>
+  <div class="modal-footer remove-footer">
+          <div class="form-wrapper text-center ">
+              <button type="submit" class="btn btn-primary ng-binding" ng-click="select()"
+               ng-class="{'disabled': isUpdating}" ng-disabled="isUpdating === true">
+               <span class="fontello" ng-class="{'loadingicon animate-spin': isUpdating === true}">
+               </span> Remove item</button>
+          </div>
+  </div>
+</ng-template>
