@@ -43,6 +43,12 @@
         </form>
     </div>
 </div>
-<div class="butcss1 but">
-    <button type="button" class="butcss1" (click)="addElement()">ADD ELEMENT</button>
+<div class="butcss1 but" *ngIf='textType == "Create"'>
+    <button type="button" class="butcss1" [disabled]="!selectedTagCategory" (click)="addElement()">ADD ELEMENT</button>
+</div>
+<div class="butcss1" style="margin: 10px" *ngIf='textType == "Edit"'>
+    <button type="button" class="butcss1" [disabled]="!selectedTagCategory" (click)="updateElement()">UPDATE</button>
+</div>
+<div class="butcss1" style="margin: 10px" *ngIf='textType == "Edit"'>
+    <button type="button" class="butcss1" [disabled]="!selectedTagCategory" (click)="removeElement()">REMOVE</button>
 </div>

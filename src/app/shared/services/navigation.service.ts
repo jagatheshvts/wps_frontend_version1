@@ -80,7 +80,7 @@ export class NavigationService {
             sub: [
                 { icon: 'i-Add-File', name: 'Project List', state: '/projects/', type: 'link' },
                 { icon: 'i-Bell', name: 'Elements', state: '/projects/elements', type: 'link' },
-                /*{ icon: 'i-Folders', name: 'Documents', state: '/projects/documents', type: 'link' }*/
+                { icon: 'i-Folders', name: 'shooting-schedule', state: '/projects/shooting-schedule', type: 'link' }
             ]
         },
         {
@@ -91,7 +91,7 @@ export class NavigationService {
             sub: [
                 { icon: 'i-Add-File', name: 'Shot Lists & Storyboards', state: '/Shotlist', type: 'link' },
                 { icon: 'i-Add-File', name: 'Shot Divisions', state: '/projects/shot-divison', type: 'link' },
-                { icon: 'i-Add-File', name: 'Shot List', state: '/projects/shot-divisions', type: 'link' },
+                { icon: 'i-Add-File', name: 'Shot List', state: '/Shotlist/shot-division', type: 'link' },
 
             ]
         },

@@ -11,6 +11,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormGroup, FormControl, FormBuilder, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { of } from 'rxjs';
 import { Content } from '@angular/compiler/src/render3/r3_ast';
+import { RevisionModalComponent } from './revision-modal/revision-modal.component';
 
 
 var Keyboard = Quill.import('modules/keyboard');
@@ -581,7 +582,7 @@ export class StoryeditorComponent {
     var sceneTempLocationArray = [], sceneTempCharacterArray = [];
 
     var currentSluglineNumber, prevSluglineNumber;
-    var sluglineTempObject = {"slugline_id": "", "slugline_locations":[], "slugline_characters":[], "slugline_elements":[], "slugline_heading": {}, "slugline_body": [], "slugline_htmlcontent": ""};
+    var sluglineTempObject = {"slugline_id": "", "slugline_locations":[], "slugline_characters":[], "slugline_elements":[], "slugline_elements_data":[], "slugline_heading": {}, "slugline_body": [], "slugline_htmlcontent": ""};
     var sluglineBodyTempArray = [], sluglineLocationTempArray = [], sluglineCharacterTempArray = [];
     var sluglineHTMLTempString = "";
 
@@ -607,7 +608,7 @@ export class StoryeditorComponent {
 
                     sluglineBodyTempArray = [], sluglineLocationTempArray = [], sluglineCharacterTempArray = [];
                     sluglineHTMLTempString = "";
-                    sluglineTempObject = {"slugline_id": "", "slugline_locations":[], "slugline_characters":[], "slugline_elements":[], "slugline_heading": {}, "slugline_body": [], "slugline_htmlcontent": ""};
+                    sluglineTempObject = {"slugline_id": "", "slugline_locations":[], "slugline_characters":[], "slugline_elements":[], "slugline_elements_data":[], "slugline_heading": {}, "slugline_body": [], "slugline_htmlcontent": ""};
 
                     sceneTitleTempObject["scene_body"] = tempSluglineArray;
                     sceneTitleTempObject["htmlcontent"] = sceneTitleHTMLTempString;
@@ -650,7 +651,7 @@ export class StoryeditorComponent {
 
                         sluglineBodyTempArray = [], sluglineLocationTempArray = [], sluglineCharacterTempArray = [];
                         sluglineHTMLTempString = "";
-                        sluglineTempObject = {"slugline_id": "", "slugline_locations":[], "slugline_characters":[], "slugline_elements":[], "slugline_heading": {}, "slugline_body": [], "slugline_htmlcontent": ""};
+                        sluglineTempObject = {"slugline_id": "", "slugline_locations":[], "slugline_characters":[], "slugline_elements":[], "slugline_elements_data":[], "slugline_heading": {}, "slugline_body": [], "slugline_htmlcontent": ""};
                     }
                     var sluglineScript = StoryeditorComponent.getSluglineHeadingInfo(domNodeObject.innerHTML);
                     //console.log(sluglineScript);
@@ -2074,6 +2075,18 @@ static setSlugline = function(node, value) {
     }
   }
 
+  openrevision(contentId: any) {
 
-
+    const revmodal = this.modalService.open( RevisionModalComponent , {ariaLabelledBy: 'modal-basic-title', centered: true});
+    revmodal.componentInstance.dialogueid = contentId ; 
+ //    result.then((result) => {
+ //       console.log(result);
+ //     //   if(result == "added") {
+ //     //     //this.getAllProjects();
+ //     //   }
+ //     }, (reason) => {
+ //       console.log('Err!', reason);
+ //      });
+   }
+  
 }

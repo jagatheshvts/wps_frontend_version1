@@ -1,10 +1,48 @@
 <div class="container-fluid">
+    <!-- <div class="module-loader">
+        <div class="spinner spinner-bubble spinner-bubble-primary mr-3"></div>
+    </div> -->
+        <div class="col-md-12 row">
+            <div class="col-md-7 breadcrumb">
+                <h1>Breakdown</h1>
+                <ul>
+                    <li><a href="../projects">Projects</a></li>
+                    <li><a href="../projects/documents">Document</a></li>
+                    <li><a href="../Breakdown">Breakdown</a></li>
+                    
+                </ul>
+            </div>
+            <div class="col-md-5 text-right">               
+    
+                <!-- <input id="open_sfdt" #open_sfdt class="btn btn-outline-secondary m-1"
+                style="position:fixed; left:-100em" type="file" accept=".sfdt"/> -->
+    
+                <button  ejs-button ejs-class="btn btn-outline-secondary m-1"
+                 class="butcss1 with-marigin-left">Import script</button>
+    
+                <button type="button" class="butcss1"><i class="i-Speach-Bubbles"></i></button>
+    
+                <button type="button" ejs-class="btn btn-outline-secondary m-1 pop"
+                 class="butcss1 with-marigin-right"><i class="i-Share"></i>
+                </button>
+    
+                <button class="butcss1 cls" [matMenuTriggerFor]="menu">ooo</button>
+                <mat-menu #menu="matMenu">
+                    <button mat-menu-item style="outline: none;">print</button>
+                    <button mat-menu-item style="outline: none;">Full preview</button>
+                    <button mat-menu-item style="outline: none;">Tutorial</button>
+                </mat-menu> 
+            </div>
+        </div>
+
+    <div class="separator-breadcrumb border-top">
+    </div>
     <div class="row">
-        <div class="col-sm-7" style="float: left;">
-            <app-shot-division-left [selectedSceneID]="sceneID"></app-shot-division-left>
+        <div class="col-sm-8" style="float: left;">
+            <app-shot-division-left [SceneID]="sceneID" [sluglineID]="selectSlugLineID"></app-shot-division-left>
         </div>
         <div class="col-sm-4" style="float: left;">
-            <app-shot-division-right (newItemEvent)="addItem($event)"></app-shot-division-right>
+            <app-shot-division-right (newItemEvent)="addItem($event)" (SlugLineid)="selectSlugLine($event)"></app-shot-division-right>
         </div>
     </div>
 </div>

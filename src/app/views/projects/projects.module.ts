@@ -16,8 +16,10 @@ import { DocumentsComponent } from './documents/documents.component';
 //import { ShotdivisionComponent} from './shotdivision/shotdivision.component';
 import { QuillModule } from 'ngx-quill';
 import { MatStepperModule } from '@angular/material/stepper';
-import { ShotDivisionsComponent } from './shot-divisions/shot-divisions.component';
-
+import { ShootingScheduleComponent } from './shooting-schedule/shooting-schedule.component';
+import { DragDropModule } from '@angular/cdk/drag-drop';
+import {MatTooltipModule} from '@angular/material/tooltip';
+import {AgmCoreModule} from '@agm/core';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { MatSelectModule } from '@angular/material/select';
 import { MatCheckboxModule } from '@angular/material/checkbox';
@@ -25,11 +27,18 @@ import { MatTabsModule } from '@angular/material/tabs';
 import { ScrollingModule } from '@angular/cdk/scrolling';
 import { MatInputModule } from '@angular/material/input';
 import {NgbModule} from '@ng-bootstrap/ng-bootstrap';
-import {DragDropModule} from '@angular/cdk/drag-drop';
 import { DocumentEditorAllModule } from '@syncfusion/ej2-angular-documenteditor';
+import { ShotDivisionsComponent } from './shot-divisions/shot-divisions.component';
 
 @NgModule({
-  declarations: [ProjectsComponent, ElementsComponent, ProjectModalComponent, ProjectdashboardComponent, DocumentsComponent, ShotDivisionsComponent],
+  declarations: [ProjectsComponent,
+    ElementsComponent,
+    ProjectModalComponent,
+    ProjectdashboardComponent,
+    DocumentsComponent,
+    ShootingScheduleComponent,
+    ShotDivisionsComponent],
+    
   entryComponents: [ProjectModalComponent],
   imports: [
     ReactiveFormsModule,
@@ -41,10 +50,18 @@ import { DocumentEditorAllModule } from '@syncfusion/ej2-angular-documenteditor'
     MatRadioModule,
     MatIconModule,
     MatStepperModule,
-    FormsModule, MatExpansionModule,DocumentEditorAllModule,
+    FormsModule,
+    DragDropModule,
+    MatTooltipModule,
+    MatExpansionModule,DocumentEditorAllModule,
     MatCheckboxModule, MatSelectModule,DragDropModule,
     MatTabsModule, MatInputModule, ScrollingModule,NgbModule,
-    QuillModule.forRoot()
+    QuillModule.forRoot(),
+    AgmCoreModule.forRoot({
+      //apiKey: 'AIzaSyBrq1je1sWFJluYR3IiK2EyAcH0_2hU7s4',
+      libraries: ['places'],
+      // apiVersion: 'quarterly'
+    })
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })

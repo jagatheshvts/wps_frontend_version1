@@ -8,6 +8,7 @@ import { BreakdownService } from '@app/shared/services/breakdown.service';
 import { CdkDragDrop, moveItemInArray } from '@angular/cdk/drag-drop';
 import { DomSanitizer } from '@angular/platform-browser';
 import { ElementPopupComponent } from './element-popup/element-popup.component';
+import { ToastrService } from 'ngx-toastr';
 import * as uuid from 'uuid';
 declare var angular: any;
 declare var $: any;
@@ -29,28 +30,20 @@ declare var $: any;
 
 export class BreakdownComponent implements OnInit {
 
-  elementList = new Map<String, any>();
-  elementmembers: any;
-  numbers = [];
-  Scene: any;
   show: boolean = false;
-  selectedValue: string;
-  SlugLine: any;
-  checked = false;
   @ViewChild('document_editor')
   public documentEditor: DocumentEditorComponent;
   constructor(private modalService: NgbModal,
     private share: ShareService,
     private authService: AuthService,
     private BreakdownService:BreakdownService,
-    private sanitized: DomSanitizer
+    private sanitized: DomSanitizer,
+    private toastr: ToastrService, 
     ) {
 
   }
   content0: string = "";
   selectedText: string = '';
-  Scenes: any = this.share.scenesList;
-  scenesList : any;
 
   project_id: string = "";
   document_id: string = "";
@@ -59,6 +52,7 @@ export class BreakdownComponent implements OnInit {
   allScenesList: any = [];
   selectedSceneId: any;
   selectedSceneDetails: any;
+  selectedSceneList: any;
   sluglinesList: any;
   selectedSlugline: any;
   selectedSluglineIndex: number;
@@ -69,25 +63,27 @@ export class BreakdownComponent implements OnInit {
   selectedTagCategory: any;
   tagAllCheckbox: boolean = false;
   popupSubmitDisableButton: boolean = true;
+  removedHeaderHtml: string = "";
   taggingClass = '.sceneTaggingSelector';
   withTagging = true;
   canEdit = true;
   sceneWrapper: any;
 
+  popupOpened: boolean = false;
+
   // Scenes: any = [];
 
   ngOnInit() {
+    this.project_id = "5f70c1a22712e3252e8190be";
+    this.document_id = "5f90df22e208ec2826f14df0";
     this.GetBreakdownData();
+    this.enableClickForTaggedElements();
   }
 
   GetBreakdownData() {
     const user = this.authService.userValue;
     let businessId = user.id;
-    console.log(businessId);
-    //let businessId ='Test17Oct2020';
-    //"5f70c1a22712e3252e8190be", "5f7acfd016b3442212751351"
-    this.BreakdownService.FetchSceneNameList("5f70c1a22712e3252e8190be", "5f90df22e208ec2826f14df0", businessId)
-    // this.BreakdownService.FetchSceneNameList("5f72d12c758caa01ed17a35e", "5f87eaf8ae92932dd807e7e7", businessId)
+    this.BreakdownService.FetchSceneNameList(this.project_id, this.document_id, businessId)
       .subscribe(
         data => {
           console.log('GetBreakdownData',data);
@@ -121,9 +117,7 @@ export class BreakdownComponent implements OnInit {
   GetSceneInfo() {
     const user = this.authService.userValue;
     let scene_id = this.selectedSceneId;
-    //"5f70c1a22712e3252e8190be", "5f7acfd016b3442212751351"
-    this.BreakdownService.FetchSceneInfobySceneId("5f70c1a22712e3252e8190be", "5f90df22e208ec2826f14df0", scene_id)
-    // this.BreakdownService.FetchSceneNameList("5f72d12c758caa01ed17a35e", "5f87eaf8ae92932dd807e7e7", scene_id)
+    this.BreakdownService.FetchSceneInfobySceneId(this.project_id, this.document_id, scene_id)
       .subscribe(
         data => {
           console.log('GetSceneInfo',data);
@@ -132,17 +126,20 @@ export class BreakdownComponent implements OnInit {
             if(count>0){
               let dbScenesObject = data.scenesList[count - 1];
               this.selectedSceneDetails = dbScenesObject;
+              this.selectedSceneList = dbScenesObject.scenesList;
+              this.screenplay_id = dbScenesObject._id;
+              //console.log(this.selectedSceneDetails);
               this.sluglinesList = dbScenesObject.scenesList.scene_body;
               this.selectedSluglineIndex = 0;
               this.selectedSlugline = this.sluglinesList[this.selectedSluglineIndex];//Assign first slugline
-              console.log(this.selectedSlugline);
+              //console.log(this.selectedSlugline);
               //Removing Header div from html content
               this.selectedSluglineContent = this.removeHeaderDiv(this.selectedSlugline['slugline_htmlcontent']);
               //Removing Header div from html content
               this.selectedSluglineContent = this.sanitized.bypassSecurityTrustHtml(this.selectedSluglineContent);
               this.selectedSluglineCharacters = this.selectedSlugline['slugline_characters'];
               this.selectedSluglineElements = this.selectedSlugline['slugline_elements'];
-              this.moduleInnerLoading = false;
+              this.moduleInnerLoading = false;              
             }
           }
         }
@@ -150,14 +147,17 @@ export class BreakdownComponent implements OnInit {
   }
 
   removeHeaderDiv(slugline_htmlcontent) {
+    var parentObject = this;
     //Removing Header div from html content
     var el = document.createElement('div');
     el.innerHTML = this.selectedSlugline['slugline_htmlcontent'];
     el.querySelectorAll('div').forEach(function(item, index){
       if(item.className == "divblottype_0") {
+        parentObject.removedHeaderHtml = item.outerHTML;
         item.parentNode.removeChild(item);
       }
     });
+    //console.log(parentObject.removedHeaderHtml);
     return el.innerHTML;
     //Removing Header div from html content
   }
@@ -181,6 +181,7 @@ export class BreakdownComponent implements OnInit {
         this.selectedSluglineCharacters = this.selectedSlugline['slugline_characters'];
         this.selectedSluglineElements = this.selectedSlugline['slugline_elements'];
         this.moduleInnerLoading = false;
+        //this.enableClickForTaggedElements();
       }
       index++;
     };
@@ -194,49 +195,164 @@ export class BreakdownComponent implements OnInit {
     this.GetSceneInfo();
   }
 
-  public onFileChange(e: any): void {
+  public updateSceneLevelElementJson(selectedJson: any) {
+    //foo.results.find(item => item.id === 2)
+    var selectedSceneList = this.selectedSceneList;
+    var selectedCategoryName = this.selectedTagCategory.name.split(" ").join("").toLowerCase();
+    var selectedText = selectedJson.item.name;
+    var selectedItem = selectedJson.item;
+    var selectedActionType = selectedJson.type;
+    var sluglineDivId = selectedItem.position.divId;
+    //console.log("elements length==>" + selectedSceneList["elements"].length);
+    //console.log("sceneList", selectedSceneList);
 
-    if (e.target.files[0]) {
-      let file = e.target.files[0];
-      if (file.name.substr(file.name.lastIndexOf('.')) === '.sfdt') {
+    /************To update Elements in selected slugline level *****************************/
+    var selectedSluglineList = this.selectedSlugline;
+    var elements_data = {"count": selectedItem.count, "name": selectedItem.name, "position": selectedItem.position, "id": selectedItem.id, "selectedCategory": this.selectedTagCategory };
+    var tempObject = {[selectedCategoryName]: [selectedText]};
+    var previousElementData = {"count": "", "name": "", "position": {}, "id": "", "selectedCategory": {id: "", color: "", name: ""}};
 
-        let fileReader: FileReader = new FileReader();
-
-        fileReader.onload = (e: any) => {
-
-          let contents: string = e.target.result;
-          this.documentEditor.open(contents);
-
-        };
-
-        fileReader.readAsText(file);
-        this.documentEditor.documentName = file.name.substr(0, file.name.lastIndexOf('.'));
-
+    if (!selectedSluglineList.hasOwnProperty("slugline_elements_data")) {
+      if(selectedActionType == "Create" || selectedActionType == "Edit") {
+        selectedSluglineList["slugline_elements_data"] = [];
+        selectedSluglineList["slugline_elements_data"].push(elements_data);
+      }
+    } else {
+      const elementDataIndex = selectedSluglineList["slugline_elements_data"].findIndex( elementsData => elementsData['id'] === elements_data.id );
+      //console.log(elementDataIndex);
+      if(elementDataIndex === -1 && selectedActionType == "Create") {
+        selectedSluglineList["slugline_elements_data"].push(elements_data);
+      } else if(elementDataIndex >= 0 &&  selectedActionType == "Edit") {
+        //Replace object
+        previousElementData = selectedSluglineList["slugline_elements_data"][elementDataIndex];
+        selectedSluglineList["slugline_elements_data"][elementDataIndex] = elements_data;
+      } else if(elementDataIndex >= 0 &&  selectedActionType == "Remove") {
+        //Remove object
+        selectedSluglineList["slugline_elements_data"].splice(elementDataIndex, 1);
       }
     }
-  }
 
-  open(content) {
-
-    this.modalService.open(content, { ariaLabelledBy: 'modal-basic-title' })
-      .result.then((result) => {
-        console.log(result);
-      }, (reason) => {
-        console.log('Err!', reason);
-      });
-  }
-
-  handleClick() {
-
-    var selection = window.getSelection();
-
-    if (selection.toString().length === 0) {
-      alert('you clicked');
-
+    if (!selectedSluglineList.hasOwnProperty("slugline_elements")) {
+      if(selectedActionType == "Create" || selectedActionType == "Edit") {
+        selectedSluglineList["slugline_elements"] = [];
+        selectedSluglineList["slugline_elements"].push(tempObject);
+      }
     }
 
+    var elementLength = selectedSluglineList["slugline_elements"].length;    
+    if(elementLength == 0) {
+      if(selectedActionType == "Create" || selectedActionType == "Edit") {
+        selectedSluglineList["slugline_elements"].push(tempObject);
+      }
+    } else {
+      var checkElementExist = false;
+      for(var i = 0; i < elementLength; i++){
+        if (selectedSluglineList["slugline_elements"][i].hasOwnProperty(selectedCategoryName)) {
+          checkElementExist = true;
+          var checkElementTextExist = selectedSluglineList["slugline_elements"][i][selectedCategoryName].includes(selectedText);
+          if(!checkElementTextExist) {
+            if(selectedActionType == "Create" || selectedActionType == "Edit") {
+              selectedSluglineList["slugline_elements"][i][selectedCategoryName].push(selectedText);
+            }
+          } else {
+            if(selectedActionType == "Remove") {
+              const index = selectedSluglineList["slugline_elements"][i][selectedCategoryName].indexOf(selectedText);
+              if (index > -1) {
+                selectedSluglineList["slugline_elements"][i][selectedCategoryName].splice(index, 1);
+              }
+            }
+          }
+        }
+      }
+      if(!checkElementExist) {
+        if(selectedActionType == "Create" || selectedActionType == "Edit") {
+          selectedSluglineList["slugline_elements"].push(tempObject);
+        }
+      }
+      //if user changes category in edit mode, selected text will be pushed to new categoryname, remove text from previous category
+      if(selectedActionType == "Edit") {        
+        if(previousElementData.selectedCategory.id !== elements_data.selectedCategory.id) {
+          console.log("User changed category==>", previousElementData.selectedCategory.id, elements_data.selectedCategory.id);
+          var prevCategoryName = previousElementData.selectedCategory.name.split(" ").join("").toLowerCase();
+          var elementNewLength = selectedSluglineList["slugline_elements"].length;
+          for(var i = 0; i < elementNewLength; i++){
+            if (selectedSluglineList["slugline_elements"][i].hasOwnProperty(prevCategoryName)) {
+              const index = selectedSluglineList["slugline_elements"][i][prevCategoryName].indexOf(selectedText);
+              if (index > -1) {
+                selectedSluglineList["slugline_elements"][i][prevCategoryName].splice(index, 1);
+              }
+            }
+          }          
+        }
+      }
+    }
+    
+    /************To update Elements in selected slugline level *****************************/
+
+    /************To update Elements in scene level *****************************/
+    var elementLength = selectedSceneList["elements"].length;    
+    if(elementLength == 0) {
+      //console.log("selectedJson", selectedJson);
+      //console.log("selectedTagCategory", this.selectedTagCategory);
+      var tempObject = {[selectedCategoryName]: [selectedText]};
+      selectedSceneList["elements"].push(tempObject);
+    } else {
+      //console.log(selectedCategoryName);
+      var checkElementExist = false;
+      for(var i = 0; i < elementLength; i++){
+        if (selectedSceneList["elements"][i].hasOwnProperty(selectedCategoryName)) {
+          checkElementExist = true;
+          //console.log("same element");
+          var checkElementTextExist = selectedSceneList["elements"][i][selectedCategoryName].includes(selectedText);
+          if(!checkElementTextExist) {
+            selectedSceneList["elements"][i][selectedCategoryName].push(selectedText);
+          }
+        }
+      }
+      if(!checkElementExist) {
+        var tempObject = {[selectedCategoryName]: [selectedText]};
+        selectedSceneList["elements"].push(tempObject);
+      }
+    }
+    /************To update Elements in scene level *****************************/
+
+    selectedSluglineList["slugline_htmlcontent"] = this.removedHeaderHtml + $(".sceneTaggingSelector").html();
+
+    var sceneHTML = this.replaceSceneHtmlContent(this.selectedSceneList.htmlcontent, sluglineDivId, $("#" + sluglineDivId).html());
+
+    this.selectedSceneList.htmlcontent = sceneHTML;
+    
+    console.log("updatedLocalSceneList", selectedSceneList);  
+
+    this.selectedSceneList = selectedSceneList;
+    //To-do: Update scene level json to DB - Call API
+
+    this.BreakdownService.updateBreakdownChanges(this.screenplay_id, selectedSceneList.scene_id, selectedSceneList)
+    .subscribe(
+      data => {
+        console.log('UpdateBreakdownData', data);
+        if(data.success == true) {
+          //this.userChanged = false;
+          this.toastr.success(data.message, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
+        }
+      }
+    );
   }
 
+  replaceSceneHtmlContent(htmlcontent, replaceHtmlDivId, replaceHtml) {
+    var parentObject = this;
+    //Removing Header div from html content
+    var el = document.createElement('div');
+    el.innerHTML = htmlcontent;
+    el.querySelectorAll('div').forEach(function(item, index){
+      if(item.id == replaceHtmlDivId) {
+        item.innerHTML = replaceHtml;
+      }
+    });
+    //console.log(parentObject.removedHeaderHtml);
+    return el.innerHTML;
+    //Removing Header div from html content
+  }
 
   clearSelection(selection) {
       if (!selection) {
@@ -326,6 +442,7 @@ export class BreakdownComponent implements OnInit {
         return;
     }
     var hasd = content ? false : this.hasDivs(range);
+    //console.log(hasd);
     if (text !== "" && !hasd) {
         var span = document.createElement("span"),
             rangec = range.extractContents();
@@ -355,23 +472,33 @@ export class BreakdownComponent implements OnInit {
                 }, function (e) {
                     console.log('tagged element click');
                     var target = $(e.target);
-                    console.log(target);
+                    //console.log(target);
                     /*if (target.parents('.sceneTaggingSelector').length !== 0) {
                         return;
                     }*/
                     var data = e.data, span = target;
-                    console.log(data);
+                    //console.log(data);
                     if (data.sceneElement && !span.hasClass('active')) {
                         span.addClass('active');
+                        data.sceneElement.isNew = false;
                         data.sceneElement.name = data.text;
+                        //get previous selected category for the elements added currently in this page load
+                        var selectedSluglineList = parentObject.selectedSlugline;
+                        var elementSelectedCategory;
+                        const elementDataIndex = selectedSluglineList["slugline_elements_data"].findIndex( elementsData => elementsData['id'] === id );
+                        if(elementDataIndex >= 0) {
+                          elementSelectedCategory = selectedSluglineList["slugline_elements_data"][elementDataIndex].selectedCategory;
+                          data.sceneElement.selectedCategory = elementSelectedCategory;
+                        }
                     }
+                    //console.log(data);
                     parentObject.createTaggingSelector(data.range, data.sceneElement, id, 'Edit');
                 });
             }
             range.insertNode(span);
         }
         else {
-            id = 'el_' + uuid.v4();
+            id = 'tag_' + uuid.v4();
             //console.log(id);
             span.setAttribute("class", 'new-highlight');
             span.setAttribute("id", id);
@@ -393,27 +520,39 @@ export class BreakdownComponent implements OnInit {
   }
 
   createTaggingSelector(range, sceneElement, id, type) {
-    //console.log(range, sceneElement, id, type);
+    console.log(range, sceneElement, id, type);
     sceneElement.id = id;
+    if(this.popupOpened) {
+      return;
+    }
+    this.popupOpened = true;
     const modalRef = this.modalService.open(ElementPopupComponent, { ariaLabelledBy: 'modal-basic-title', size: 'sm' });
     modalRef.componentInstance.selectedText = sceneElement.name;
+    modalRef.componentInstance.textType = type;
+    modalRef.componentInstance.sceneElement = sceneElement;
+    if(sceneElement.selectedCategory) {
+      modalRef.componentInstance.selectedTagCategory = sceneElement.selectedCategory;
+    }
     modalRef.result.then((result) => {
         //console.log(result);
+        this.popupOpened = false;
+        this.selectedTagCategory = result.selectedTagCategory;
+        this.tagAllCheckbox = result.tagAllCheckbox;
+        sceneElement.count = result.count;
+
         if(result.action == "add") {
-          //console.log(result.selectedText, result.selectedTagCategory, result.tagAllCheckbox);
-          this.selectedTagCategory = result.selectedTagCategory;
-          this.tagAllCheckbox = result.tagAllCheckbox;
-          if(type == "Edit") {
-            this.onReloadTagElement(null, {range: range, item: sceneElement, type:'Edit', cancel:false });
-          } else {
-            this.onReloadTagElement(null, {range: range, item: sceneElement, type:'Create', cancel:false, popupAnchor: id});
-          }
-          //this.selectedSluglineContent = $(".sceneTaggingSelector").html();
-          console.log(this.selectedSluglineContent);
-          //this.selectedSluglineContent = this.selectedSluglineContent.replace(this.selectedText, '<span style="color: ' + this.selectedTagCategory.color + '">' + this.selectedText + '</span>');
-          //this.selectedSluglineContent = this.selectedSluglineContent.replace('/' + this.selectedText + '/g', '<span style="color: red">' + this.selectedText + '</span>');
+          this.onReloadTagElement(null, {range: range, item: sceneElement, type:'Create', cancel:false, popupAnchor: id});
+          this.updateSceneLevelElementJson({range: range, item: sceneElement, type:'Create'});
+        } else if(result.action == "update") {
+          this.onReloadTagElement(null, {range: range, item: sceneElement, type:'Edit', cancel:false });
+          this.updateSceneLevelElementJson({range: range, item: sceneElement, type:'Edit'});
+        } else if(result.action == "remove") {
+          this.onReloadTagElement(null, {range: range, item: sceneElement, type:'Remove', cancel:false });
+          this.updateSceneLevelElementJson({range: range, item: sceneElement, type:'Remove'});
         }
+
       }, (reason) => {
+        this.popupOpened = false;
         //console.log('Err!', reason);
         if(type == "Edit") {
           this.onReloadTagElement(null, {range: range, item: sceneElement, type:'Edit', cancel:true });
@@ -499,6 +638,42 @@ export class BreakdownComponent implements OnInit {
     return range;
   }
 
+  searchValueinObject(propKey, value, myArray){
+    const elementDataIndex = myArray.findIndex( elementsData => elementsData[propKey] === value );
+    if(elementDataIndex >= 0) {
+      return myArray[elementDataIndex];
+    }
+  }
+  enableClickForTaggedElements() {
+    //console.log("enableClickForTaggedElements called");
+    var parentObject = this;
+    $(document).on("click", ".with-highlight", function(){
+      var currentElementId = $(this).attr('id');
+      //console.log(currentElementId);
+      var selectedSluglineList = parentObject.selectedSlugline;
+      //console.log(selectedSluglineList);
+      if (selectedSluglineList.hasOwnProperty("slugline_elements_data")) {
+        var getCurrentElementData = parentObject.searchValueinObject("id", currentElementId, selectedSluglineList['slugline_elements_data']);
+        //console.log(getCurrentElementData);
+        if(getCurrentElementData) {
+          var position = getCurrentElementData.position;
+          if (position && position.length > 0) {
+              if(getCurrentElementData.name == undefined) {
+                getCurrentElementData.name = position.variant;
+              }
+              var range = parentObject.getRangeFromPosition(position);
+              //console.log(getCurrentElementData.name, range, getCurrentElementData);
+              if (range) {
+                getCurrentElementData.isNew = false;
+                console.log('dynamic tagged element click');
+                parentObject.createTaggingSelector(range, getCurrentElementData, currentElementId, 'Edit');
+              }
+          }
+        }
+      }
+  });
+  }
+
   addTaggingSelectorForElement(sceneEl) {
     //console.log('addTaggingSelectorForElement', sceneEl);
     if (!sceneEl) {
@@ -529,7 +704,7 @@ export class BreakdownComponent implements OnInit {
         return;
     }
 
-    console.log('RELOAD_TAG_ELEMENT: ' + type + '; isCancel:' + (cancel === true));
+    //console.log('RELOAD_TAG_ELEMENT: ' + type + '; isCancel:' + (cancel === true));
 
     if (type === 'Remove') {
         this.removeTag(type, data, sceneEl);
@@ -579,18 +754,20 @@ export class BreakdownComponent implements OnInit {
 
     var text = "";
 
-    console.log(event);
+    //console.log(event);
 
     var target = $(".ql-editor");
+    var currentTarget = $(event.target);
     var taggingClass = '.sceneTaggingSelector';
     this.sceneWrapper = target.find('.scene-wrapper');
     //if is click inside an tagging-selector popover or on a span that is already element return
-    if (target.parents(taggingClass).length === 0 && !target.hasClass('with-highlight')) {
+    if (target.parents(taggingClass).length === 0 && !currentTarget.hasClass('with-highlight')) {
       var text = "", selection, range;
       selection = window.getSelection();
-      console.log(typeof selection);
       if (selection) {
+        //console.log(selection);
           if (selection.rangeCount > 0) {
+              //console.log("Range Count exist", selection.rangeCount);
               range = selection.getRangeAt(0);
               var regex = /\b/g, changedLeft, changedRight;
               if (range && !range.collapsed) {
@@ -611,13 +788,17 @@ export class BreakdownComponent implements OnInit {
               }
               text = range.toString();
           }
+          //console.log(range);
       } else {
           selection = document.getSelection();
+          //console.log(selection);
           if (selection && selection.type === "Text") {
               range = selection.createRange();
               // expand range to enclose any word partially enclosed in it
               range.expand("word");
               text = range.text;
+
+              //console.log(range);
           }
       }
       //console.log('text:' + text);
@@ -625,67 +806,64 @@ export class BreakdownComponent implements OnInit {
           this.addTaggingSelector(text.trim(), range, null, "");
           //console.log("add tagging");
       }
-      console.log(range);
-      //clearSelection(selection);
+      //console.log(range);
+      this.clearSelection(selection);
       //console.log("clear tagging");
     } else {
-      console.log('already with-highlight');
+      //console.log('already with-highlight');
     }
-
-    /*if (window.getSelection) {
-
-      text = window.getSelection().toString();
-    }
-    else {
-
-      text = document.getSelection().toString();
-    }
-
-    console.log(text);
-
-    console.log(document.getSelection());
-
-    this.selectedText = text;
-
-    this.tagAllCheckbox = false;
-
-    this.popupSubmitDisableButton = true;
-
-    this.selectedTagCategory = "";
-
-    if (text != "") {
-
-      this.modalService.open("#modalSmall", { ariaLabelledBy: 'modal-basic-title', size: 'sm' })
-        .result.then((result) => {
-          console.log(result);
-          if(result == "Submit") {
-            console.log(this.selectedText, this.selectedTagCategory, this.tagAllCheckbox);
-            this.selectedSluglineContent = this.selectedSluglineContent.replace(this.selectedText, '<span style="color: ' + this.selectedTagCategory.color + '">' + this.selectedText + '</span>');
-            //this.selectedSluglineContent = this.selectedSluglineContent.replace('/' + this.selectedText + '/g', '<span style="color: red">' + this.selectedText + '</span>');
-          }
-        }, (reason) => {
-          console.log('Err!', reason);
-        });
-    }*/
-
   }
 
+  public onFileChange(e: any): void {
 
+    if (e.target.files[0]) {
+      let file = e.target.files[0];
+      if (file.name.substr(file.name.lastIndexOf('.')) === '.sfdt') {
+
+        let fileReader: FileReader = new FileReader();
+
+        fileReader.onload = (e: any) => {
+
+          let contents: string = e.target.result;
+          this.documentEditor.open(contents);
+
+        };
+
+        fileReader.readAsText(file);
+        this.documentEditor.documentName = file.name.substr(0, file.name.lastIndexOf('.'));
+
+      }
+    }
+  }
+
+  open(content) {
+
+    this.modalService.open(content, { ariaLabelledBy: 'modal-basic-title' })
+      .result.then((result) => {
+        console.log(result);
+      }, (reason) => {
+        console.log('Err!', reason);
+      });
+  }
+
+  handleClick() {
+
+    var selection = window.getSelection();
+
+    if (selection.toString().length === 0) {
+      alert('you clicked');
+
+    }
+
+  }
 
   sortOrders: string[] = ["Year", "Title", "Author"];
   selectedSortOrder: string = "Sort by...";
 
   ChangeSortOrder(newSortOrder: string) {
-
-
     this.selectedSortOrder = newSortOrder;
     alert(this.selectedSortOrder);
   }
-
-
-
-
-
 }
 
 export class NgbdModalBasic {
