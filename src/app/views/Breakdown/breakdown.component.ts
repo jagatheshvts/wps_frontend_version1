@@ -74,8 +74,11 @@ export class BreakdownComponent implements OnInit {
   // Scenes: any = [];
 
   ngOnInit() {
-    this.project_id = "5f70c1a22712e3252e8190be";
-    this.document_id = "5f90df22e208ec2826f14df0";
+    // this.project_id = "5f70c1a22712e3252e8190be";
+    // this.document_id = "5f90df22e208ec2826f14df0";
+    this.project_id = localStorage.getItem('projectId');
+    this.document_id = localStorage.getItem('documentId');
+    //this.BreakdownService.FetchSceneNameList("5f70c1a22712e3252e8190be", "5f90df22e208ec2826f14df0", '5f65f1dbd07bec2f09f10ac3')
     this.GetBreakdownData();
     this.enableClickForTaggedElements();
   }
@@ -83,7 +86,10 @@ export class BreakdownComponent implements OnInit {
   GetBreakdownData() {
     const user = this.authService.userValue;
     let businessId = user.id;
+    //let businessId = '5f685db7ef722d1e4cea86a0';
     this.BreakdownService.FetchSceneNameList(this.project_id, this.document_id, businessId)
+    //this.BreakdownService.FetchSceneNameList("5f72d12c758caa01ed17a35e", "5f87eaf8ae92932dd807e7e7", businessId)
+    //this.BreakdownService.FetchSceneNameList("5f70c1a22712e3252e8190be", "5f90df22e208ec2826f14df0", '5f65f1dbd07bec2f09f10ac3')
       .subscribe(
         data => {
           console.log('GetBreakdownData',data);
@@ -118,6 +124,7 @@ export class BreakdownComponent implements OnInit {
     const user = this.authService.userValue;
     let scene_id = this.selectedSceneId;
     this.BreakdownService.FetchSceneInfobySceneId(this.project_id, this.document_id, scene_id)
+    //this.BreakdownService.FetchSceneInfobySceneId("5f70c1a22712e3252e8190be", "5f90df22e208ec2826f14df0", scene_id)
       .subscribe(
         data => {
           console.log('GetSceneInfo',data);

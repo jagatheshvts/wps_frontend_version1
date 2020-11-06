@@ -46,7 +46,14 @@ export class NavigationService {
     };
     selectedItem: IMenuItem;
 
+    projectId: string = "";
+    documentId: string = "";
+
     constructor() {
+    }
+    ngOnInit() {
+    this.projectId = localStorage.getItem('projectId');
+    this.documentId = localStorage.getItem('documentId');
     }
 
     defaultMenu: IMenuItem[] = [
@@ -112,6 +119,8 @@ export class NavigationService {
             state: 'http://demos.ui-lib.com/gull-doc'
         }*/
     ];
+
+
 
 
     // sets iconMenu as default;
