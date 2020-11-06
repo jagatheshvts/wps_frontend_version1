@@ -8,6 +8,7 @@ import { Component, OnInit } from '@angular/core';
 export class ShotDivisionComponent implements OnInit {
 
   sceneID;
+  selectSlugLineID;
   constructor() { }
 
   ngOnInit(): void {
@@ -15,6 +16,11 @@ export class ShotDivisionComponent implements OnInit {
 
   addItem(data) {
     this.sceneID = data;
+  }
+
+  selectSlugLine(data){
+    this.selectSlugLineID = data;
+    //console.log(this.selectSlugLineID);
   }
 
 }
