@@ -193,10 +193,6 @@ td {
   box-sizing: border-box;
 }
 
-div {
-  display: block;
-}
-
 .table-div.full-width {
   width: 100%;
 }
@@ -861,67 +857,55 @@ ul {
 //   // height: 100px !important;
 // }
 
-.modal-content {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  pointer-events: auto;
-  background-color: #fff;
-  background-clip: padding-box;
-  border: 1px solid rgba(0, 0, 0, 0.2);
-  border-radius: 0.3rem;
-  outline: 0;
-  // height: 510px;
-  //margin-left: -65px;
+.editorDiv {
+  margin-left: 150px !important;
 }
-.brush {
-  border: 1px solid gainsboro;
-  padding: 5px;
+
+.cs_title {
+  margin-bottom: 14px;
+  float: right;
+  color: #2ca3fe;
+  border: 2px solid #2ca3fe;
+  padding: 4px;
+  box-shadow: 2px 3px 5px -1px #d8d8d8;
   border-radius: 3px;
-  color: #8a8a89;
-}
-
-.ico {
-  position: absolute;
-  margin-top: -5px;
-  font-size: 15px;
-  margin-left: -23px;
-  color: darkgrey;
-}
-
-.mat-form-field {
-  width: 100%;
-}
-
-.showoptions {
-  overflow: visible;
-  // height: 220px !important;
-  height: auto !important;
-}
-
-.showup {
-  font-size: 16px;
-  line-height: 23px;
-  height: 170px;
-  overflow: hidden;
-  margin-top: 10px;
-}
-
-.mat-form-field-infix {
-  font-size: 13px !important;
-}
-.popmoreless {
-  color: #5ca50c;
-  font-size: 12px;
-  margin-top: 20px;
-  margin-bottom: 20px;
-  text-align: right;
-}
-
-.sidetxt{
-  position: absolute;
-  top: 35%;
-  left: 25%;
+  font-size: 11px;
   text-align: center;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.SL_heads {
+  // background-color: green;
+  height: 452px;
+  width: 11%;
+  float: left;
+}
+
+.ql-editor .divblottype_0,
+.ql-editor .divblottype_1,
+.ql-editor .divblottype_2,
+.ql-editor .divblottype_6,
+.ql-editor .divblottype_7,
+.ql-editor .divblottype_9,
+.ql-editor .divblottype_10 {
+  padding-top: 16px !important;
+  border-radius: 0 !important;
+  margin-top: 0px !important;
+}
+
+.highlight {
+  background: #c3f4ff;
+}
+
+
+.screenplayContentDiv {
+  position: absolute !important;
+}
+.ql-editor {
+  min-height:none !important;
+}
+.editorDiv{
+  width: auto !important;
 }

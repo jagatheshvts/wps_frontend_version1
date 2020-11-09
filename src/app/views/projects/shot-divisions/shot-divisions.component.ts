@@ -7,6 +7,14 @@ import { AuthService } from '@app/shared/services/auth.service';
 import { BreakdownService } from '@app/shared/services/breakdown.service';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { DomSanitizer } from '@angular/platform-browser'
+import * as uuid from 'uuid';
+import { ShotpopupComponent } from '../shot-divisions/shotpopup/shotpopup.component';
+// import * as $ from 'jquery';
+declare var angular: any;
+declare var $: any;
+let labels = [];
+
+var classname = [document.getElementsByClassName("cs_title")];
 
 @Component({
   selector: 'app-shot-divisions',
@@ -49,6 +57,13 @@ export class ShotDivisionsComponent implements OnInit {
   selectedValue: string;
   SlugLine: any;
   checked = false;
+  sceneWrapper: any;
+  getlines: any;
+  getlabelarr: any;
+  Title: any;
+  Titles : any;
+  SluglineHeading :string;
+
   @ViewChild('document_editor')
   public documentEditor: DocumentEditorComponent;
   constructor(
@@ -57,18 +72,21 @@ export class ShotDivisionsComponent implements OnInit {
     private authService: AuthService,
     private BreakdownService: BreakdownService,
     private sanitized: DomSanitizer
-  ) { }
+  ) {
+
+  }
 
   ngOnInit(): void {
+
     this.GetBreakdownData();
   }
 
   GetBreakdownData() {
     const user = this.authService.userValue;
-    // let businessId =  user.id;
-    let businessId = '5f65f1dbd07bec2f09f10ac3';
+    let businessId = user.id;
+    //let businessId = '5f65f1dbd07bec2f09f10ac3';
     //"5f70c1a22712e3252e8190be", "5f7acfd016b3442212751351"
-    this.BreakdownService.FetchSceneNameList("5f70c1a22712e3252e8190be", "5f90df22e208ec2826f14df0", businessId)
+    this.BreakdownService.FetchSceneNameList("5f71a222e1dfaa46e6e1aa56", "5f9d5f8c0271193888489dbd", businessId)
       // this.BreakdownService.FetchSceneNameList("5f72d12c758caa01ed17a35e", "5f87eaf8ae92932dd807e7e7", businessId)
       .subscribe(
         data => {
@@ -104,7 +122,7 @@ export class ShotDivisionsComponent implements OnInit {
     const user = this.authService.userValue;
     let scene_id = this.selectedSceneId;
     //"5f70c1a22712e3252e8190be", "5f7acfd016b3442212751351"
-    this.BreakdownService.FetchSceneInfobySceneId("5f70c1a22712e3252e8190be", "5f90df22e208ec2826f14df0", scene_id)
+    this.BreakdownService.FetchSceneInfobySceneId("5f71a222e1dfaa46e6e1aa56", "5f9d5f8c0271193888489dbd", scene_id)
       // this.BreakdownService.FetchSceneNameList("5f72d12c758caa01ed17a35e", "5f87eaf8ae92932dd807e7e7", scene_id)
       .subscribe(
         data => {
@@ -117,9 +135,11 @@ export class ShotDivisionsComponent implements OnInit {
               this.sluglinesList = dbScenesObject.scenesList.scene_body;
               this.selectedSluglineIndex = 0;
               this.selectedSlugline = this.sluglinesList[this.selectedSluglineIndex];//Assign first slugline
-              //this.selectedSluglineContent = this.sanitized.bypassSecurityTrustHtml(this.selectedSlugline['slugline_htmlcontent']);
+              this.getlines = this.selectedSlugline['slugline_body'];
+
               //Removing Header div from html content
               this.selectedSluglineContent = this.removeHeaderDiv(this.selectedSlugline['slugline_htmlcontent']);
+              // this.selectedSluglineContent = this.sanitized.bypassSecurityTrustHtml(this.selectedSluglineContent);
               //Removing Header div from html content
               this.selectedSluglineCharacters = this.selectedSlugline['slugline_characters'];
               this.selectedSluglineElements = this.selectedSlugline['slugline_elements'];
@@ -139,6 +159,7 @@ export class ShotDivisionsComponent implements OnInit {
         item.parentNode.removeChild(item);
       }
     });
+
     return el.innerHTML;
     //Removing Header div from html content
   }
@@ -156,7 +177,10 @@ export class ShotDivisionsComponent implements OnInit {
         this.selectedSlugline = slugline;
         //this.selectedSluglineContent = this.sanitized.bypassSecurityTrustHtml(this.selectedSlugline['slugline_htmlcontent']);
         //Removing Header div from html content
+        this.SluglineHeading = this.selectedSlugline['slugline_heading'];
+              console.log(this.SluglineHeading)
         this.selectedSluglineContent = this.removeHeaderDiv(this.selectedSlugline['slugline_htmlcontent']);
+        // this.selectedSluglineContent = this.sanitized.bypassSecurityTrustHtml(this.selectedSluglineContent);
         //Removing Header div from html content
         this.selectedSluglineCharacters = this.selectedSlugline['slugline_characters'];
         this.selectedSluglineElements = this.selectedSlugline['slugline_elements'];
@@ -198,36 +222,188 @@ export class ShotDivisionsComponent implements OnInit {
       });
   }
 
-  handleClick() {
-    var selection = window.getSelection();
-    if (selection.toString().length === 0) {
-      alert('you clicked');
-    }
-  }
 
 
-  showSelectedText(content) {
+
+  // showSelectedText(content) {
+  //   var text = "";
+  //   if (window.getSelection) {
+  //     text = window.getSelection().toString();
+  //   }
+  //   else {
+  //     text = document.getSelection().toString();
+  //   }
+  //   console.log(text);
+  //   //console.log(SP.ListOperation.Selection.getSelectedItems()[0].id);
+  //   this.selectedText = text;
+  //   if (text != "") {
+  //     this.modalService.open(content, { ariaLabelledBy: 'modal-basic-title', size: 'lg'})
+  //       .result.then((result) => {
+  //         console.log(result);
+  //       }, (reason) => {
+  //         this.selectedSluglineContent = this.selectedSluglineContent.replace(this.selectedText, '<span style="color: red">' + this.selectedText + '</span>');
+  //         //this.selectedSluglineContent = this.selectedSluglineContent.replace('/' + this.selectedText + '/g', '<span style="color: red">' + this.selectedText + '</span>');
+  //         console.log('Err!', reason);
+  //       });
+  //   }
+  // }
+
+
+  showSelectedText(event: MouseEvent) {
+
     var text = "";
-    if (window.getSelection) {
-      text = window.getSelection().toString();
-    }
-    else {
-      text = document.getSelection().toString();
-    }
-    console.log(text);
-    //console.log(SP.ListOperation.Selection.getSelectedItems()[0].id);
-    this.selectedText = text;
-    if (text != "") {
-      this.modalService.open(content, { ariaLabelledBy: 'modal-basic-title', size: 'lg'})
-        .result.then((result) => {
-          console.log(result);
-        }, (reason) => {
-          this.selectedSluglineContent = this.selectedSluglineContent.replace(this.selectedText, '<span style="color: red">' + this.selectedText + '</span>');
-          //this.selectedSluglineContent = this.selectedSluglineContent.replace('/' + this.selectedText + '/g', '<span style="color: red">' + this.selectedText + '</span>');
-          console.log('Err!', reason);
-        });
+    var startid = "";
+    var endid = "";
+    var i = 0;
+    var startcount = 0;
+    var endcount = 0;
+    var totalcount = 0;
+    var val = 0;
+    console.log(event);
+
+    var target = $(".ql-editor");
+    var taggingClass = '.sceneTaggingSelector';
+    this.sceneWrapper = target.find('.scene-wrapper');
+    //if is click inside an tagging-selector popover or on a span that is already element return
+    if (target.parents(taggingClass).length === 0 && !target.hasClass('with-highlight')) {
+      var text = "", selection, range;
+
+      selection = window.getSelection();
+      console.log(typeof selection);
+      if (selection) {
+        if (selection.rangeCount > 0) {
+          range = selection.getRangeAt(0);
+          // console.log(this.getlines, range.startContainer.parentNode.id, range.endContainer.parentNode.id);
+          startid = range.startContainer.parentNode.id; endid = range.endContainer.parentNode.id;
+          if (startid != "" && endid != "") {
+            this.getlines.forEach(function (value, index) {
+              // console.log(startid,endid,value.div_id, value.offset_height);
+              if (startid == value.div_id) {
+                startcount = index;
+              }
+              if (endid == value.div_id) {
+                endcount = index;
+              }
+            });
+            for (i = startcount; i <= endcount; i++) {
+              console.log(this.getlines[i].div_id, this.getlines[i].offset_height);
+              totalcount += this.getlines[i].offset_height;
+
+            }
+            let getlabelarr = {
+              SD_title: "SD_title_" + totalcount,
+              startid: startid,
+              endid: endid,
+              totalcount: totalcount
+            }
+            console.log(totalcount, getlabelarr)
+
+            labels.push(getlabelarr);
+            console.log(labels);
+            //this.bindtitle();
+            this.createTaggingSelector(text.trim(), range, null, "");
+          }
+        }
+      } else {
+        selection = document.getSelection();
+        if (selection && selection.type === "Text") {
+          range = selection.createRange();
+          // expand range to enclose any word partially enclosed in it
+          range.expand("word");
+          text = range.text;
+        }
+      }
     }
   }
+
+
+  bindtitle() {
+    var i = 0;
+    let shotTitle = [];
+    var el = document.createElement('div');
+    for (i = 0; i < labels.length; i++) {
+      var div = "<div class='cs_title' id='" + i + "' (click)='HighlightSD(" + i + ")'>" + labels[i].SD_title + "</div>";
+
+      shotTitle.push(div);
+    }
+    console.log(shotTitle.toString())
+    el.innerHTML = shotTitle.toString();
+    this.Title = el.innerHTML.replace(",", "");
+    this.Title = this.sanitized.bypassSecurityTrustHtml(this.Title);
+
+    $(document).on('click', '.cs_title', function (event) {
+      alert('click');
+    });
+
+    //   var classname = document.getElementsByClassName("classname");
+
+
+    //   for (var i = 0; i < classname.length; i++) {
+    //       classname[i].addEventListener('click', myFunction, false);
+    //   }
+    //   var myFunction = function() {
+    //     var attribute = this.getAttribute("data-myattribute");
+    //     alert(attribute);
+    // };
+
+  }
+
+  HighlightSD(count) {
+
+    $('.ql-editor>div').removeClass("highlight");
+
+    var startid = "";
+    var endid = "";
+    var i = 0;
+    var startcount = 0;
+    var endcount = 0;
+    var totalcount = 0;
+
+    this.getlines.forEach(function (value, index) {
+      // console.log(startid,endid,value.div_id, value.offset_height);
+      if (labels[count].startid == value.div_id) {
+        startcount = index;
+      }
+      if (labels[count].endid == value.div_id) {
+        endcount = index;
+      }
+    });
+
+    for (i = startcount; i <= endcount; i++) {
+      // $('#'+this.getlines[i].div_id).css('background','#c3f4ff');
+      // $('#'+this.getlines[i].div_id).addclass('hello');
+      let SelectedID = document.getElementById(this.getlines[i].div_id);
+      SelectedID.classList.add('highlight');
+      console.log(this.getlines[i].div_id);
+    }
+
+  }
+
+
+
+
+  createTaggingSelector(range, sceneElement, id, type) {
+    //console.log(range, sceneElement, id, type);
+    sceneElement.id = id;
+    const modalRef = this.modalService.open(ShotpopupComponent, { ariaLabelledBy: 'modal-basic-title', size: 'lg' });
+    //modalRef.componentInstance.model = new Company();
+    //modalRef.componentInstance.selectedText = 'sceneElement.name';
+    modalRef.componentInstance.selectedText = labels[0];
+    modalRef.result.then((result) => {
+      //console.log(result, 'this.Title', labels);
+      this.Title = labels;
+      let shotdivision = [{shotType: result, ShotHighlight : this.Title}];
+      console.log(shotdivision);
+      $("#SL_heads").load(location.href + "#SL_heads");
+
+    }, (reason) => {
+      console.log('Err!', reason);
+
+    });
+
+  }
+
+
 
   mufunction() {
 
@@ -254,6 +430,8 @@ export class ShotDivisionsComponent implements OnInit {
     this.selectedSortOrder = newSortOrder;
     alert(this.selectedSortOrder);
   }
+
+
 
 }
 

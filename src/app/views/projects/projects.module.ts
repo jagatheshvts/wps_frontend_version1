@@ -27,9 +27,10 @@ import { MatInputModule } from '@angular/material/input';
 import {NgbModule} from '@ng-bootstrap/ng-bootstrap';
 import {DragDropModule} from '@angular/cdk/drag-drop';
 import { DocumentEditorAllModule } from '@syncfusion/ej2-angular-documenteditor';
+import { ShotpopupComponent } from './shot-divisions/shotpopup/shotpopup.component';
 
 @NgModule({
-  declarations: [ProjectsComponent, ElementsComponent, ProjectModalComponent, ProjectdashboardComponent, DocumentsComponent, ShotDivisionsComponent],
+  declarations: [ProjectsComponent, ElementsComponent, ProjectModalComponent, ProjectdashboardComponent, DocumentsComponent, ShotDivisionsComponent, ShotpopupComponent],
   entryComponents: [ProjectModalComponent],
   imports: [
     ReactiveFormsModule,

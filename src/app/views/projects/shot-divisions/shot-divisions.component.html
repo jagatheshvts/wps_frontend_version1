@@ -75,7 +75,22 @@
       </div>
     </div>
     <div class="screenplayContentDiv">
-      <div class="editorDiv" (mouseup)="showSelectedText(modalSmall)">
+      <!-- <div class="SL_heads">
+        <div [innerHTML]="Title"></div>
+      </div>
+      <div class="editorDiv" (mouseup)="showSelectedText($event)">
+        <div class="ql-editor sceneTaggingSelector scene-wrapper" style="width: 596px; margin-left: 0px;"
+          [(innerHTML)]="selectedSluglineContent">
+        </div>
+      </div> -->
+      <div class="SL_heads">
+        <div *ngFor="let Title of this.Title; let i = index">
+          <div class='cs_title' (click)='HighlightSD(i)'>{{this.Title.SD_title}}</div>
+        </div>
+        <!-- <div [innerHTML]="Title"></div> -->
+      </div>
+      <div class="editorDiv" (mouseup)="showSelectedText($event)">
+
         <quill-view-html [content]="selectedSluglineContent" theme="snow"></quill-view-html>
       </div>
     </div>
@@ -173,12 +188,12 @@
 
                           <li *ngFor="let elementList of category.elementlist.list" class="elementlist-inside">
                             <input type="text" [value]="30" style="width: 28px;
-                                                      border-radius: 10px 10px 10px 10px;
-                                                      height: 18px; margin-right: 10px; text-align: center;">
+                           border-radius: 10px 10px 10px 10px;
+                           height: 18px; margin-right: 10px; text-align: center;">
                             {{elementList}}
                             <input type="text" [value]="20" style="width: 27px;
-                                                       border-radius: 10px 10px 10px 10px;
-                                                       height: 18px; margin-left: 108px;text-align: center;">
+                            border-radius: 10px 10px 10px 10px;
+                            height: 18px; margin-left: 108px;text-align: center;">
                           </li>
                         </ul>
                       </mat-expansion-panel>
@@ -195,8 +210,8 @@
   </div>
 </div>
 
-<ng-template #modalSmall let-modal>
-  <!-- <div class="modal-header word-selection" style="border-bottom: 1px solid grey;">
+<!-- <ng-template #modalSmall let-modal> -->
+<!-- <div class="modal-header word-selection" style="border-bottom: 1px solid grey;">
     <div class="picking">
       <h4>ELEMENT NAME</h4>
       <input [(ngModel)]="selectedText" placeholder="add element" style="box-shadow:0 0 0 1 darkgray;">
@@ -206,16 +221,17 @@
       <input style="width: 30px; box-shadow:0 0 0 1 darkgray;">
     </div>
   </div> -->
-  <div class="modal-body" style="border-bottom: 1px solid grey;">
+<!-- <div class="modal-body" style="border-bottom: 1px solid grey;">
     <div class="row">
-      <div class="col-md-4"  style="position: relative;border-right: 0.5px solid #dadada;">
+      <div class="col-md-4" style="position: relative;border-right: 0.5px solid #dadada;">
         <div class="sidetxt">
           <div>
             <i class="i-Management" style="font-size: 50px; color: #949090;"></i>
           </div>
           <div>
             <h3 class="text-center" style="margin-bottom: 6px">Edit Shot for Scene 1</h3>
-            <div class="text-center" style="font-size: 11px; font-weight: 600;margin-bottom: 24px;color: #0095fc;">1 · EXT. MAST FARM -
+            <div class="text-center" style="font-size: 11px; font-weight: 600;margin-bottom: 24px;color: #0095fc;">1 ·
+              EXT. MAST FARM -
               NIGHT</div>
           </div>
         </div>
@@ -226,7 +242,6 @@
             <div class="row">
               <div class="col-md-2"><span class="material-icons brush">brush</span></div>
               <div class="col-md-10">
-                <!-- <input formControlName="shot_desc" class="form-control" type="text" placeholder="Shot Description..."> -->
                 <mat-form-field class="example-full-width">
                   <input matInput placeholder="Shot Description...">
                 </mat-form-field>
@@ -234,11 +249,15 @@
             </div>
             <div class="row">
               <div class="col-md-6">
-                <mat-form-field class="example-full-width">
-                  <input matInput placeholder="Shot Size...">
+                <mat-form-field class="example-full-width" (focus)="focusShotSize($event)">
+                  <input matInput placeholder="Shot Size..." class="CS_shotsize">
                   <span class="material-icons ico">expand_more</span>
                 </mat-form-field>
+                <div class="image">
+                  Image here
+                </div>
               </div>
+
               <div class="col-md-6">
                 <mat-form-field class="example-full-width">
                   <input matInput placeholder="Shot Type...">
@@ -264,7 +283,7 @@
             <div class="row">
               <div class="col-md-6">
                 <mat-form-field class="example-full-width">
-                  <input matInput placeholder="VFX...">
+                  <input matInput placeholder="VFX..." [matMenuTriggerFor]="menu">
                   <span class="material-icons ico">expand_more</span>
                 </mat-form-field>
               </div>
@@ -317,25 +336,10 @@
 
       </div>
     </div>
-    <!-- <div class="with-side-padding header-small clearfix spacing-half-top">
-                <h4 style="margin-left: 64px;">Select Category</h4>
-                      <label>
-                        <input type="text" id="myInput"  (keyup)="mufunction()" placeholder="Search for names.." title="Type in a name"
-                        autocomplete="off" autocapitalize="off" spellcheck="false" class="form-control with-underline">
-                    </label>
-                      <div class="list">
-                          <ul id="myUL" class="fancy-scrollbar popup">
-                              <div *ngFor= "let category of selectedSluglineElements">
-                              <li> <a>{{category.name}}</a> </li>
-
-                              </div>
-                      </ul>
-                  </div>
-              </div> -->
-  </div>
+  </div> -->
 
 
-</ng-template>
+<!-- </ng-template> -->
 
 <ng-template #sharewindow>
 

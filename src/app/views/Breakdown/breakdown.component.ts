@@ -82,7 +82,8 @@ export class BreakdownComponent implements OnInit {
 
   GetBreakdownData() {
     const user = this.authService.userValue;
-    let businessId = user.id;
+    // let businessId = user.id;
+    let businessId ='5f65f1dbd07bec2f09f10ac3';
     console.log(businessId);
     //let businessId ='Test17Oct2020';
     //"5f70c1a22712e3252e8190be", "5f7acfd016b3442212751351"

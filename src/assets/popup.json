@@ -1,0 +1,238 @@
+{
+  "shotdivision": {
+      "scene_body": [
+          {
+              "shotsize": [
+                  {
+                      "CLOSE_UPS": {
+                          "title": "CLOSE_UPS",
+                          "options": [
+                              "Close-up",
+                              "Medium Close-up",
+                              "Extreme Close-up",
+                              "Wide Close-up"
+                          ]
+                      },
+                      "longshots": {
+                          "title": "LONG SHOTS",
+                          "options": [
+                              "Wide Shot",
+                              "Extreme Wide Shot",
+                              "Full Shot",
+                              "Medium Full Shot",
+                              "Long Shot",
+                              "Extreme Long Shot"
+                          ]
+                      },
+                      "mediumshots": {
+                          "title": "MEDIUM SHOTS",
+                          "options": [
+                              "Medium Shot",
+                              "Close Shot",
+                              "Medium Close Shot"
+                          ]
+                      }
+                  }
+              ],
+              "shottype": [
+                  {
+                      "cameraheight": {
+                          "title": "CAMERA HEIGHT",
+                          "options": [
+                              "Eye Level",
+                              "Low Angle",
+                              "High Angle",
+                              "Overhead",
+                              "Shoulder Level",
+                              "Hip Level",
+                              "Knee Level",
+                              "Ground Level"
+                          ]
+                      },
+                      "framing": {
+                          "title": "FRAMING",
+                          "options": [
+                              "Single",
+                              "Two Shot",
+                              "Three Shot",
+                              "Over-the-Shoulder",
+                              "Over-the-Hip",
+                              "Point of View"
+                          ]
+                      },
+                      "dutchangle": {
+                          "title": "DUTCH ANGLE",
+                          "options": [
+                              "Dutch (left)",
+                              "Dutch (right)"
+                          ]
+                      },
+                      "focus_dof": {
+                          "title": "FOCUS / DOF",
+                          "options": [
+                              "Rack Focus",
+                              "Shallow Focus",
+                              "Deep Focus",
+                              "Tilt-Shift",
+                              "Zoom"
+                          ]
+                      }
+                  }
+              ],
+              "movement": [
+                  {
+                      "cameraheight": {
+                          "title": "CAMERA MOVEMENT",
+                          "options": [
+                              "Static",
+                              "Pan",
+                              "Tilt",
+                              "Swish Pan",
+                              "Swish Tilt",
+                              "Tracking"
+                          ]
+                      }
+                  }
+              ],
+              "vfx": [
+                  {
+                      "cameraheight": {
+                          "title": "VFX",
+                          "options": [
+                              "Motion Graphics",
+                              "Matte Painting",
+                              "Composite"
+                          ]
+                      }
+                  }
+              ],
+              "camera": [
+                  {
+                      "cameraheight": {
+                          "title": "CAMERA",
+                          "options": [
+                              "CAM A",
+                              "CAM B",
+                              "CAM C",
+                              "CAM D"
+                          ]
+                      }
+                  }
+              ],
+              "equipments": [
+                  {
+                      "mechanism": {
+                          "title": "MECHANISM",
+                          "options": [
+                              "Sticks",
+                              "Hand Held",
+                              "Gimbal",
+                              "Slider",
+                              "Jib",
+                              "Drone",
+                              "Dolly",
+                              "Steadicam",
+                              "Crane"
+                          ]
+                      },
+                      "direction": {
+                          "title": "DIRECTION",
+                          "options": [
+                              "Forward",
+                              "Backward",
+                              "Left",
+                              "Right",
+                              "Up",
+                              "Down"
+                          ]
+                      },
+                      "tracks": {
+                          "title": "TRACKS",
+                          "options": [
+                              "Straight",
+                              "Circular"
+                          ]
+                      }
+                  }
+              ],
+              "lens": [
+                  {
+                      "angleofview": {
+                          "title": "ANGLE OF VIEW",
+                          "options": [
+                              "Normal",
+                              "Telephoto",
+                              "Wide Angle",
+                              "Fish-eye",
+                              "Zoom"
+                          ]
+                      },
+                      "primes": {
+                          "title": "PRIMES",
+                          "options": [
+                              "10mm",
+                              "12mm",
+                              "14mm",
+                              "16mm",
+                              "18mm",
+                              "20mm",
+                              "24mm",
+                              "25mm",
+                              "28mm",
+                              "30mm",
+                              "32mm",
+                              "35mm",
+                              "40mm",
+                              "50mm",
+                              "65mm",
+                              "75mm",
+                              "85mm",
+                              "100mm",
+                              "135mm",
+                              "150mm",
+                              "180mm"
+                          ]
+                      }
+                  }
+              ],
+              "framerate": [
+                  {
+                      "title": "FRAME RATE",
+                      "options": [
+                          "24 fps",
+                          "23.98 fps",
+                          "25 fps",
+                          "30 fps",
+                          "29.97 fps",
+                          "48 fps",
+                          "47.95 fps",
+                          "50 fps",
+                          "59.94 fps",
+                          "60 fps",
+                          "75 fps",
+                          "100 fps",
+                          "120 fps",
+                          "240 fps",
+                          "300 fps"
+                      ]
+                  }
+              ],
+              "specialequipments": [
+                  {
+                      "title": "SPECIAL EQUIPMENT",
+                      "options": [
+                          "GoPro",
+                          "Drone",
+                          "High Speed",
+                          "360° VR",
+                          "Under-Water",
+                          "Hand Cranked",
+                          "3D",
+                          "IMAX"
+                      ]
+                  }
+              ]
+          }
+      ]
+  }
+}
