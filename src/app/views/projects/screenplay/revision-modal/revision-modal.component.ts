@@ -100,7 +100,8 @@ export class RevisionModalComponent implements OnInit {
     if(this.revisionContent[this.selectedindex].revisionContent == this.selectedcontent){
       console.log("Updated Revision : ", this.selectedcontent);     
       this.toastr.success("Revision Updated", 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
-      this.activeModal.close("added");
+      var returnObject = {"selectedContent": this.selectedcontent, "selectedRevision": this.selectedRevision_id, "sluglineId": this.sluglineId, "divId": this.divId};
+      this.activeModal.close(returnObject);
       this.sluglineDivList[0]["revision"] = this.selectedRevision_id;
       console.log(this.sluglineDivList);
     }
@@ -113,7 +114,7 @@ export class RevisionModalComponent implements OnInit {
                 if(data.success == true) {
                     this.toastr.success("Revision Added", 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
                     var returnObject = {"selectedContent": this.selectedcontent, "selectedRevision": this.selectedRevision_id, "sluglineId": this.sluglineId, "divId": this.divId};
-                    this.activeModal.close("added");
+                    this.activeModal.close(returnObject);
                     //  if (this.sluglineDivList[0].hasOwnProperty("revision")) {
                     //   this.sluglineDivList[0]["revision"] = data.revisionId;
                     //   } else {
@@ -137,7 +138,8 @@ export class RevisionModalComponent implements OnInit {
                 console.log(data);
                 if(data.success == true) {
                     this.toastr.success("Revision Added", 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
-                    this.activeModal.close("added");
+                    var returnObject = {"selectedContent": this.selectedcontent, "selectedRevision": this.selectedRevision_id, "sluglineId": this.sluglineId, "divId": this.divId};
+                    this.activeModal.close(returnObject);
                     //  if (this.sluglineDivList[0].hasOwnProperty("revision")) {
                     //   this.sluglineDivList[0]["revision"] = data.revisionId;
                     //   } else {

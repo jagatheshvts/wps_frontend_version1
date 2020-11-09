@@ -27,7 +27,7 @@ const Inline = Quill.import('blots/inline');
 const TextBlock = Quill.import('blots/text');
 const Break = Quill.import('blots/break');
 
-//attempt to preserve id upon import
+//attempt to preserve data-attributes & attributes upon import
 var BlockId = new Parchment.Attributor.Attribute('id', 'id', {
     scope: Parchment.Scope.BLOCK_BLOT
 });
@@ -357,11 +357,20 @@ export class StoryeditorComponent {
             super(domNode);
             this.domNode = domNode;
           }
-          static create(id) {
+          static create(htmlElement) {
               let node = super.create();
+              //console.log(htmlElement);
+              if(htmlElement == true) {
+                node.setAttribute('id', uuid.v4());
+              } else {
+                node.id = htmlElement.id;
+              }
               node.setAttribute('data-block', blotName);
-              node.setAttribute('id', uuid.v4());
               return node;
+          }
+
+          static value(node) {
+            return node.getAttribute('id');
           }
 
           static formats(domNode) {
@@ -371,15 +380,6 @@ export class StoryeditorComponent {
           formats(domNode) {
               const formats = super.formats();
               formats[blotName] = CustomScriptBlot.formats(this.domNode);
-
-              //console.log("formats(domNode) function called==>blotName==>" + blotName);
-              //console.log(this.domNode);
-
-              /*var prop = this.domNode.getAttribute('data-slugline');
-              if (prop) {
-                formats['data-slugline'] = prop;
-              }*/
-              //console.log(formats);
               return StoryeditorComponent.hasBlockFormat(formats, blotName);
           }
 

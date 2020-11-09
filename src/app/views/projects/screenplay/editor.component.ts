@@ -181,15 +181,29 @@ export class EditorComponent implements OnInit  {
     revmodal.componentInstance.projectId = projectId ; 
     revmodal.componentInstance.documentId = documentId ; 
     revmodal.componentInstance.screenplayId = screenplayId ; 
- //    result.then((result) => {
- //       console.log(result);
- //     //   if(result == "added") {
- //     //     //this.getAllProjects();
- //     //   }
- //     }, (reason) => {
- //       console.log('Err!', reason);
- //      });
-   }
+    revmodal.result.then((result) => {
+      console.log(result, result.divId, result.selectedContent);        
+      //result.selectedRevision
+      var sceneHTML = this.replaceSceneHtmlContent(this.editorContent, result.divId, result.selectedContent);
+      this.editorContent = sceneHTML;
+      this.userChanged = true;
+
+    }, (reason) => {
+      console.log('Err!', reason);
+    });
+  }
+
+  replaceSceneHtmlContent(htmlcontent, replaceHtmlDivId, replaceHtml) {
+    var parentObject = this;
+    var el = document.createElement('div');
+    el.innerHTML = htmlcontent;
+    el.querySelectorAll('div').forEach(function(item, index){
+      if(item.id == replaceHtmlDivId) {
+        item.innerHTML = replaceHtml;
+      }
+    });
+    return el.innerHTML;
+  }
 
    enableClickForRevisionDivs() {
     //console.log("enableClickForTaggedElements called");
