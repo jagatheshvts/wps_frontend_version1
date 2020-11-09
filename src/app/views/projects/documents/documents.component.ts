@@ -40,6 +40,7 @@ export class DocumentsComponent implements OnInit {
     this.Activatedroute.paramMap.subscribe(params => { 
       this.project_id = params.get('project_id'); 
       this.fetchProjectDocuments();
+      console.log(localStorage.getItem('projectId'));
     });
     this.categoryFormControl = this.formBuilder.group({      
        documentNameControl:  ['',Validators.required,Validators.minLength(3),Validators.maxLength(10)], 
@@ -126,6 +127,7 @@ export class DocumentsComponent implements OnInit {
 
   gotoscreenplay(projectId, documentId) {
     this.router.navigate(['/projects/', projectId, 'documents', documentId, 'screenplay']);
+    localStorage.setItem('documentId', documentId);
   }
 
 

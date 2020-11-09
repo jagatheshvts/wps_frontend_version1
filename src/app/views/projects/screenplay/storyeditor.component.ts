@@ -1,4 +1,4 @@
-import { Component, ViewChild, Input, Output, EventEmitter ,ElementRef} from '@angular/core';
+import { Component, ViewChild, Input, Output, EventEmitter ,ElementRef, OnInit} from '@angular/core';
 
 import { QuillEditorComponent, EditorChangeContent, EditorChangeSelection } from 'ngx-quill';
 import { AuthService } from '@app/shared/services/auth.service';
@@ -172,6 +172,12 @@ export class StoryeditorComponent {
 
   editorStyle = {
 
+  }
+
+  ngOnInit() {
+
+      console.log( 'projectId:',localStorage.getItem('projectId'),'documentId:',localStorage.getItem('documentId'));
+    
   }
 
   StoryeditorComponent = StoryeditorComponent;

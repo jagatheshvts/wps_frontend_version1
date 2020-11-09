@@ -83,6 +83,7 @@ export class ProjectsComponent implements OnInit {
     
     // Navigate to the screenplay page with extras
     this.router.navigate(['/projects/', projectId, 'documents']);
+    localStorage.setItem('projectId', projectId);
   }
 
 
