@@ -13,6 +13,7 @@ import { JwtInterceptor, ErrorInterceptor } from './shared/helpers';
 import { AppComponent } from './app.component';
 import { SharedModule } from './shared/shared.module';
 import {DragDropModule} from '@angular/cdk/drag-drop';
+import {AgmCoreModule} from '@agm/core';
 
 @NgModule({
   declarations: [
@@ -26,7 +27,12 @@ import {DragDropModule} from '@angular/cdk/drag-drop';
     AppRoutingModule,
     DragDropModule,
     FormsModule,
-    MatButtonModule
+    MatButtonModule,
+    AgmCoreModule.forRoot({
+      //apiKey: 'AIzaSyBrq1je1sWFJluYR3IiK2EyAcH0_2hU7s4',
+      libraries: ['places'],
+      // apiVersion: 'quarterly'
+    })
   ],
   providers: [
     DatePipe,

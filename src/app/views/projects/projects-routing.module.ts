@@ -2,6 +2,7 @@ import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { ProjectsComponent } from './projects.component';
 import { ElementsComponent } from './elements/elements.component';
+import { ShootingScheduleComponent } from './shooting-schedule/shooting-schedule.component';
 import { ProjectdashboardComponent } from './projectdashboard/projectdashboard.component';
 import { DocumentsComponent } from './documents/documents.component';
 import { ShotDivisonComponent } from './shot-divison/shot-divison.component';
@@ -15,6 +16,10 @@ const routes: Routes = [
   },
   {
     path: 'elements', component: ElementsComponent
+
+  },
+  {
+    path: 'shooting-schedule', component: ShootingScheduleComponent
 
   },
   {

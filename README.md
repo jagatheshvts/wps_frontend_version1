@@ -28,3 +28,14 @@
 	
 Pushed by
 Raghul.K
+
+============ 04th November 2020 ============
+
+- these are the npm's used from Assign Location (Map) on Shooting Schedule
+
+npm install @agm/core --save
+
+npm i @types/googlemaps@3.39.12
+
+Pushed by
+Raghul.K

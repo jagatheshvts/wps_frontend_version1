@@ -1,0 +1,252 @@
+
+<div class="col-md-12 row" >
+    <div class="col-md-7 breadcrumb">
+      <h1>Departments</h1>
+      <ul>
+        <li><a href="../projects">Projects</a></li>
+        <li><a href="../projects/documents/">documents</a></li>
+        <li><a href="./departments">Departments</a></li>
+      </ul>
+    </div>
+        <div class="col-md-5 text-right">    
+            <button ejs-class="btnclass btn btn-outline-secondary"
+            tooltip tooltip-placement="bottom" class="butcss1" (click)="open(newdepartment)">+ New Department</button>
+            
+               <button class="btn dots" [matMenuTriggerFor]="menu">ooo</button>
+               <mat-menu #menu="matMenu">
+                    <button mat-menu-item style="outline: none;" onclick="window.print()">
+                        <mat-icon>print</mat-icon>
+                        <span>PRINT</span>
+                    </button>
+                    <button mat-menu-item style="outline: none;">
+                        <mat-icon>fullscreen</mat-icon>
+                        <span>Full preview</span>
+                    </button>
+                    <button mat-menu-item style="outline: none;">
+                        <mat-icon>help_outline</mat-icon>
+                        <span>Tutorial</span>
+                    </button>
+                </mat-menu>
+        </div>
+</div>
+
+<ng-template #newdepartment>
+
+    <div class="modal-content">
+        <div class="container-fluid" >
+            <div class="row padding" >
+                <div class="col-sm-5 card-style" >
+                    <div class="card-content left" >
+    
+                        <div class="card-body-content">
+                            <!-- <img src="./assets/images/list.png" class="image-style"> -->
+                            <mat-icon class="icon">group_add</mat-icon>
+                        <!-- </div> -->
+    
+                        <!-- <div class="card-body-content-text"> -->
+                            <h4 class="text heading">Add New Department</h4>
+                        </div>
+    
+                    </div>
+                </div>
+    
+                <div class="col-sm-7 card-layout-style">
+                    <div class="card-content right" >
+                        <div class="card-body input-fileds">
+                            <div class= "form-wrapper padding-field" >
+                                
+                                <form [formGroup]="form" class="category-form">
+                                    <mat-form-field class="category-full-width"> 
+                                   
+                                      <input matInput formControlName="departmentNameControl" placeholder="Department name">
+                                      
+                                      <mat-error *ngIf="form.controls.departmentNameControl.touched && !form.controls.departmentNameControl.hasError('required')">
+                                        Please enter Department name
+                                      </mat-error>
+                                      <mat-error *ngIf="form.controls.departmentNameControl.hasError('required')">
+                                        <strong>Department name required</strong>
+                                      </mat-error>
+                                    </mat-form-field>
+                                </form>      
+                            </div>
+    
+                                <div class="card-footer">
+                                    <button type="button" [disabled] = "form.controls.departmentNameControl.hasError('required')" class="butcss1 popup" (click)="newDepartment()">SAVE</button>
+                                </div>
+    
+                        </div>
+    
+                    </div>
+                
+                </div>
+            </div>
+        </div>                      
+    </div>
+</ng-template>
+
+
+<div _ngcontent-qyr-c18="" class="separator-breadcrumb border-top">
+</div>
+
+<div class="col-md-12 row">
+        <div class ="col-md-12 row">
+            <div class="main-content">
+                <div appsidebarcontainer="" class="card chat-sidebar-container sidebar-container elementsname"> 
+                    <div class="border-header">
+                        <div class="row header-selection">
+                            <div class="col-md-1">
+                            </div>
+                            <div class="col-md-10">
+                                <h4>Department Name</h4>
+                            </div>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div> 
+        <div class="col-md-12 row" *ngFor= "let dept of departments.keys()" cdkDropList   (cdkDropListDropped)="drop($event)">
+            <mat-accordion cdkDrag>
+                <mat-expansion-panel >
+                  <mat-expansion-panel-header>
+                    <mat-panel-title>
+                      {{dept}}
+                    </mat-panel-title>
+                  </mat-expansion-panel-header>
+                 
+                  <div class="row positionline">
+                      <div class="col-md-1">
+                      </div>
+                    <div class="col-md-3">
+                        <h5><strong>NAME</strong></h5>
+                    </div>
+                    <div class="col-md-2">
+                        <h5><strong>SHORT NAME</strong></h5>
+                    </div>
+                  </div>
+                   
+                    <!-- <div class ="col-md-12 row" >
+                        <div class="main-content" cdkDropList   (cdkDropListDropped)="drop($event)">
+                            <div appsidebarcontainer="" class="card chat-sidebar-container sidebar-container elementsname" cdkDrag> 
+                                <div class="border-header" >
+                                    <div class="row header-selection" >
+                                        <div class="col-md-1" >
+                                        </div>
+                                        <div class="col-md-3"  *ngFor = "let name of departments.get(dept).positionName" >
+                                            <h4>{{name}}</h4>
+                                        </div>
+                                        <div class="col-md-3"  *ngFor = " let sName of departments.get(dept).shortName">
+                                            <h4>{{sName}}</h4>
+                                        </div>
+                                        <div class="col-md-5">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div> -->
+                    <div class ="col-md-12 row line" *ngFor = "let position of departments.get(dept)">
+                        <div class="main-content" >
+                            <div appsidebarcontainer="" class="card chat-sidebar-container sidebar-container elementsname"> 
+                                <div class="border-header" >
+                                    <div class="row header-selection" >
+                                        <div class="col-md-1" >
+                                        </div>
+                                        <div class="col-md-3"   >
+                                            <h4>{{position.positionName}}</h4>
+                                        </div>
+                                        <div class="col-md-2 short"  >
+                                            <h4>{{position.shortName}}</h4>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+            
+                    <div class="row new">
+                      <div class="col-md-1">
+                      </div>
+                      <div class="col-md-2">
+                        <h4><a (click)="openPositionPopup(newposition, dept)">+ new position</a></h4>
+                      </div>
+                    </div>
+                </mat-expansion-panel>
+            </mat-accordion>
+        </div>         
+</div>
+
+
+<ng-template #newposition>
+
+    <div class="modal-content">
+        <div class="container-fluid" >
+            <div class="row padding" >
+                <div class="col-sm-5 card-style" >
+                    <div class="card-content left" >
+    
+                        <div class="card-body-content">
+                            <!-- <img src="./assets/images/list.png" class="image-style"> -->
+                            <mat-icon class="icon">group_add</mat-icon>
+                        <!-- </div> -->
+    
+                        <!-- <div class="card-body-content-text"> -->
+                            <h4 class="text heading">Add New Department</h4>
+                        </div>
+    
+                    </div>
+                </div>
+    
+                <div class="col-sm-7 card-layout-style">
+                    <div class="card-content right" >
+                        <div class="card-body input-fileds">
+                            <form [formGroup]="form" class="category-form">
+
+                            <div class= "form-wrapper padding-field" >
+                                
+                                <div class="category-form">
+                                    <mat-form-field class="category-full-width">
+                                   
+                                      <input matInput formControlName="positionName" placeholder="position name">
+                                      
+                                      <mat-error *ngIf="form.controls.positionName.touched && !form.controls.positionName.hasError('required')">
+                                        Please enter Department name
+                                      </mat-error>
+                                      <mat-error *ngIf="form.controls.positionName.hasError('required')">
+                                        <strong>Department name required</strong>
+                                      </mat-error>
+                                    </mat-form-field>
+                                </div>       
+                            </div>
+                            <div class= "form-wrapper padding-field" >
+                                
+                                <div class="category-form">
+                                    <mat-form-field class="category-full-width"> 
+                                   
+                                      <input matInput formControlName="shortName" placeholder="short name">
+                                      
+                                      <mat-error *ngIf="form.controls.shortName.touched && !form.controls.shortName.hasError('required')">
+                                        Please enter Department name
+                                      </mat-error>
+                                      <mat-error *ngIf="form.controls.shortName.hasError('required')">
+                                        <strong>Department name required</strong>
+                                      </mat-error>
+                                    </mat-form-field>
+                                </div>       
+                            </div>
+                            
+                            </form> 
+    
+                                <div class="card-footer">
+                                    <button type="button" [disabled] = "form.controls.positionName.hasError('required') && form.controls.shortName.hasError('required')" class="butcss1 popup" (click)="newDepartment(dept)">SAVE</button>
+                                </div>
+    
+                        </div>
+    
+                    </div>
+                
+                </div>
+            </div>
+        </div>                      
+    </div>
+</ng-template>

@@ -1,0 +1,108 @@
+<!-- <p>shot-division-right works!</p>
+<mat-form-field appearance="fill">
+  <mat-label>Select Scene</mat-label>
+  <mat-select (selectionChange)="onFetchInfo($event)">
+    <mat-option *ngFor="let sceneList of sceneNameList" [value]="sceneList.sceneId">
+      {{sceneList.sceneName}}
+    </mat-option>
+  </mat-select>
+</mat-form-field> -->
+
+<div class="row">
+    <div appsidebarcontainer="" class="card chat-sidebar-container sidebar-container scene"> 
+        <div class="border-header scene">
+            <div class="container scene-elements">
+                <div class="row sidebar-heading">
+                    <div class="col-md-2" style="margin-top: 15px;">
+                        <!-- <i class="i-Arrow-Back-3" ></i> -->
+                    </div>
+                    <div class="col-md-8">
+                        <div class="scene-selection ">                                            
+                           <!--<mat-form-field appearance="fill">-->
+                                <mat-select [(value)]= "selectedSceneId" (selectionChange) = "sceneChange(selectedSceneId)">                                        
+                                    <h5 style="margin-top: 10px; margin-left: 27px; border-bottom: darkgray;">JUMP TO SCENE BREAKDOWN</h5>
+                                        <div class="fancy-scrollbar scenelist">
+                                            <mat-option [value]="scene.value" *ngFor="let scene of allScenesList"  style="border-bottom: 0.5px solid gray;">
+                                                <div style="width: 100%; margin-top: 18px; padding-left: 16px; float:left; border-right: 0.5px solid lightgray;">
+                                                    <h6>{{scene.viewValue}}</h6>
+                                                </div>
+                                            </mat-option>
+                                        </div>
+                                </mat-select>
+                            <!--</mat-form-field>-->
+                        </div>
+                    </div>
+                    <div class="col-md-1" style="margin-top: 15px;">
+                        <!-- <i class="i-Arrow-Forward-2" ></i> -->
+                   </div>
+                </div>
+                <div class="cont" [class.show]="show">
+                    <ul class="fancy-scrollbar sluglist" >
+                        <li class = "slugline" *ngFor= "let slugline of sluglinesList">
+                            <a href="javascript:void(0)" (click)="selectSlugLine(slugline.slugline_id)">
+                                {{slugline.slugline_heading.content.en}}
+                            </a>
+                        </li>                                       
+                    </ul>
+                </div>
+                <div class="more-less">
+                    <a (click)="show = !show">
+                        {{ show ? 'View less': 'View More' }}
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div appsidebarcontainer="" class="card chat-sidebar-container sidebar-container content"> 
+        <div class="border-bottom">
+            <div class="container scene-elementlist">
+                <mat-tab-group animationDuration="0ms">
+                    <mat-tab label="CAST">
+                        <ul class="fancy-scrollbar cast" >
+                            <li style= "padding: 5px; border-bottom: 1px solid gray;" *ngFor = "let cast of selectedSluglineCharacters">
+                                <!--<input type="text" [value]="30" style="width: 27px;
+                                                border-radius: 10px 10px 10px 10px;
+                                                height: 18px;  text-align: center;">-->
+                                {{cast}}
+                                <!--<input type="text" [value]="20" style="width: 28px;
+                                                 border-radius: 10px 10px 10px 10px;
+                                                 height: 18px; margin-left: 62px; text-align: center;">-->
+                            </li>
+                        </ul>
+                    </mat-tab>
+                    <div>
+                        <mat-tab label="ELEMENTS">
+                            <div class="fancy-scrollbar elementlist">
+                            <mat-accordion *ngFor= "let elementsList of selectedSluglineElements"  >
+                                <mat-expansion-panel *ngFor= "let taggedList of elementsList | keyvalue">
+                                        <mat-expansion-panel-header  >
+                                            <mat-panel-title >
+                                                <ul >                                                
+                                                    {{taggedList.key}}                                              
+                                                </ul>
+                                            </mat-panel-title>
+                                        </mat-expansion-panel-header>
+                                        <ul class="fancy-scrollbar element">                                                    
+                                            <li *ngFor = "let taggedText of taggedList.value" class="elementlist-inside">
+                                                 <!--<input type="text" [value]="30" style="width: 28px;
+                                                border-radius: 10px 10px 10px 10px;
+                                                height: 18px; margin-right: 10px; text-align: center;"> -->
+                                                 {{taggedText}}
+                                                  <!--<input type="text" [value]="20" style="width: 27px;
+                                                 border-radius: 10px 10px 10px 10px;
+                                                 height: 18px; margin-left: 108px;text-align: center;"> -->
+                                            </li>
+                                        </ul>
+                                </mat-expansion-panel>
+                            </mat-accordion>                                        
+                            </div>
+                        </mat-tab>
+                    </div>
+                </mat-tab-group>
+            </div>   
+        </div>
+    </div>
+</div>

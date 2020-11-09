@@ -1,6 +1,7 @@
 import { ShotliststoryboardsComponent } from './shotliststoryboards.component';
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
+import { ShotDivisionComponent } from './shot-division/shot-division.component';
 
 
 const routes: Routes = [
@@ -9,7 +10,7 @@ const routes: Routes = [
     // children: [
     //     { path: 'ShotList', component: ShotliststoryboardsComponent }
     // ]
-}
+},{path:'shot-division', component:ShotDivisionComponent}
 ];
 
 @NgModule({

@@ -1,0 +1,44 @@
+<!-- <p>shot-division-left works!</p> -->
+
+<!-- <div [innerHTML]="selectedSluglineContent"></div> -->
+<div class ="col-md-12 row">
+    <div class="main-content">
+        <div appsidebarcontainer="" class="card chat-sidebar-container sidebar-container"> 
+            <div class="border-header">
+                <div class="row header-selection" *ngIf="selectedSlugline">
+                    <div class="col-md-1">
+                        <i class="i-Arrow-Back-3" ></i>
+                    </div>
+                    <div class="col-md-1">
+                        <h4>{{selectedSlugline.slugline_heading.numbering}}</h4>
+                    </div>
+                    <div class="col-md-2"> 
+                        <h4>{{selectedSlugline.slugline_heading.context.en}}</h4>
+                    </div>
+                    <div class="col-md-3">
+                        <h4>{{selectedSlugline.slugline_heading.setting.en}}</h4>
+                    </div>
+                    <div class="col-md-2">                                         
+                        <h4>{{selectedSlugline.slugline_heading.sequence.en}}</h4> 
+                    </div>
+                    <div class="col-md-2">
+                        <span class="sidepin fontello pin-filled">
+                        </span>
+                        <h4>{{selectedSlugline.slugline_locations}}</h4>
+                    </div>
+                    <div class="col-md-1" >
+                        <i class="i-Arrow-Forward-2" ></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>  
+
+<div class="screenplayContent">
+    <div class="editorDiv">
+        <!--<quill-view-html [content]="selectedSluglineContent" theme="snow"></quill-view-html>-->
+        <div class="ql-editor sceneTaggingSelector scene-wrapper" style="width: 596px; margin-left: 0px;" [(innerHTML)]="selectedSluglineContent">
+        </div>
+    </div>
+</div>

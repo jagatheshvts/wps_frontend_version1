@@ -139,46 +139,41 @@
                             <mat-tab label="CAST">
                                 <ul class="fancy-scrollbar cast" >
                                     <li style= "padding: 5px; border-bottom: 1px solid gray;" *ngFor = "let cast of selectedSluglineCharacters">
-                                        <input type="text" [value]="30" style="width: 27px;
+                                        <!--<input type="text" [value]="30" style="width: 27px;
                                                         border-radius: 10px 10px 10px 10px;
-                                                        height: 18px;  text-align: center;">
+                                                        height: 18px;  text-align: center;">-->
                                         {{cast}}
-                                        <input type="text" [value]="20" style="width: 28px;
+                                        <!--<input type="text" [value]="20" style="width: 28px;
                                                          border-radius: 10px 10px 10px 10px;
-                                                         height: 18px; margin-left: 62px; text-align: center;">
+                                                         height: 18px; margin-left: 62px; text-align: center;">-->
                                     </li>
                                 </ul>
                             </mat-tab>
                             <div>
                                 <mat-tab label="ELEMENTS">
                                     <div class="fancy-scrollbar elementlist">
-                                    <mat-accordion *ngFor= "let category of selectedSluglineElements"  >
-                                        <mat-expansion-panel >
+                                    <mat-accordion *ngFor= "let elementsList of selectedSluglineElements"  >
+                                        <mat-expansion-panel *ngFor= "let taggedList of elementsList | keyvalue">
                                                 <mat-expansion-panel-header  >
                                                     <mat-panel-title >
-                                                        <ul >
-                                                
-                                                        {{category.name}}
-                                              
+                                                        <ul >                                                
+                                                            {{taggedList.key}}                                              
                                                         </ul>
                                                     </mat-panel-title>
                                                 </mat-expansion-panel-header>
-
-                                                <ul class="fancy-scrollbar element">
-                                                    
-                                                    <li *ngFor = "let elementList of category.elementlist.list" class="elementlist-inside">
-                                                         <input type="text" [value]="30" style="width: 28px;
+                                                <ul class="fancy-scrollbar element">                                                    
+                                                    <li *ngFor = "let taggedText of taggedList.value" class="elementlist-inside">
+                                                         <!--<input type="text" [value]="30" style="width: 28px;
                                                         border-radius: 10px 10px 10px 10px;
-                                                        height: 18px; margin-right: 10px; text-align: center;"> 
-                                                         {{elementList}}
-                                                          <input type="text" [value]="20" style="width: 27px;
+                                                        height: 18px; margin-right: 10px; text-align: center;"> -->
+                                                         {{taggedText}}
+                                                          <!--<input type="text" [value]="20" style="width: 27px;
                                                          border-radius: 10px 10px 10px 10px;
-                                                         height: 18px; margin-left: 108px;text-align: center;"> 
+                                                         height: 18px; margin-left: 108px;text-align: center;"> -->
                                                     </li>
                                                 </ul>
                                         </mat-expansion-panel>
-                                    </mat-accordion>
-                                        
+                                    </mat-accordion>                                        
                                     </div>
                                 </mat-tab>
                             </div>
