@@ -19,7 +19,7 @@ import { MatStepperModule } from '@angular/material/stepper';
 import { ShootingScheduleComponent } from './shooting-schedule/shooting-schedule.component';
 import { DragDropModule } from '@angular/cdk/drag-drop';
 import { MatTooltipModule } from '@angular/material/tooltip';
-// import { AgmCoreModule } from '@agm/core';
+import { AgmCoreModule } from '@agm/core';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { MatSelectModule } from '@angular/material/select';
 import { MatCheckboxModule } from '@angular/material/checkbox';
@@ -32,7 +32,11 @@ import { ShotpopupComponent } from './shot-divisions/shotpopup/shotpopup.compone
 import { ShotDivisionsComponent } from './shot-divisions/shot-divisions.component';
 
 @NgModule({
-  declarations: [ProjectsComponent, ElementsComponent, ProjectModalComponent, ProjectdashboardComponent, DocumentsComponent, ShotDivisionsComponent, ShotpopupComponent],
+  declarations: [ProjectsComponent,
+    ShootingScheduleComponent,
+     ElementsComponent, ProjectModalComponent,
+      ProjectdashboardComponent, DocumentsComponent,
+      ShotDivisionsComponent, ShotpopupComponent],
 
 
   // @NgModule({

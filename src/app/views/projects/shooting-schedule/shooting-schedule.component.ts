@@ -184,8 +184,8 @@ export class ShootingScheduleComponent implements OnInit {
                         sluglineid: this.sluglineid,
                         sceneno: "SC1",
                         numbering: this.numbering, //SL.No
-                        context: this.context, //I.E                       
-                        setting: this.setting, //slug line setting                        
+                        context: this.context, //I.E
+                        setting: this.setting, //slug line setting
                         sequence: this.sequence, //D.N
                         castid: "2",
                         shootloctaion: "",

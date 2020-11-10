@@ -77,7 +77,8 @@ export class ShotDivisionsComponent implements OnInit {
   }
 
   ngOnInit(): void {
-
+  this.project_id = localStorage.getItem('projectId');
+    this.document_id = localStorage.getItem('documentId');
     this.GetBreakdownData();
   }
 
@@ -86,8 +87,8 @@ export class ShotDivisionsComponent implements OnInit {
     let businessId = user.id;
     //let businessId = '5f65f1dbd07bec2f09f10ac3';
     //"5f70c1a22712e3252e8190be", "5f7acfd016b3442212751351"
-    this.BreakdownService.FetchSceneNameList("5f71a222e1dfaa46e6e1aa56", "5f9d5f8c0271193888489dbd", businessId)
-      // this.BreakdownService.FetchSceneNameList("5f72d12c758caa01ed17a35e", "5f87eaf8ae92932dd807e7e7", businessId)
+    // this.BreakdownService.FetchSceneNameList("5f71a222e1dfaa46e6e1aa56", "5f9d5f8c0271193888489dbd", businessId)
+    this.BreakdownService.FetchSceneNameList(this.project_id, this.document_id, businessId)
       .subscribe(
         data => {
           console.log('GetBreakdownData', data);
@@ -122,8 +123,8 @@ export class ShotDivisionsComponent implements OnInit {
     const user = this.authService.userValue;
     let scene_id = this.selectedSceneId;
     //"5f70c1a22712e3252e8190be", "5f7acfd016b3442212751351"
-    this.BreakdownService.FetchSceneInfobySceneId("5f71a222e1dfaa46e6e1aa56", "5f9d5f8c0271193888489dbd", scene_id)
-      // this.BreakdownService.FetchSceneNameList("5f72d12c758caa01ed17a35e", "5f87eaf8ae92932dd807e7e7", scene_id)
+    // this.BreakdownService.FetchSceneInfobySceneId("5f71a222e1dfaa46e6e1aa56", "5f9d5f8c0271193888489dbd", scene_id)
+    this.BreakdownService.FetchSceneInfobySceneId(this.project_id, this.document_id, scene_id)
       .subscribe(
         data => {
           console.log('GetSceneInfo', data);

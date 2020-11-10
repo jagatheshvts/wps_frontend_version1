@@ -5,11 +5,11 @@
 <div class="container-fluid">
   <div class="col-md-12 row">
     <div class="col-md-7 breadcrumb">
-      <h1>Breakdown</h1>
+      <h1>Shot List</h1>
       <ul>
         <li><a href="../projects">Projects</a></li>
         <li><a href="../projects/documents">Document</a></li>
-        <li><a href="../Breakdown">Breakdown</a></li>
+        <li><a href="../shot-divisions">Shot List</a></li>
         <!-- <li>Document</li> -->
       </ul>
     </div>
@@ -75,271 +75,118 @@
       </div>
     </div>
     <div class="screenplayContentDiv">
-      <!-- <div class="SL_heads">
-        <div [innerHTML]="Title"></div>
-      </div>
-      <div class="editorDiv" (mouseup)="showSelectedText($event)">
-        <div class="ql-editor sceneTaggingSelector scene-wrapper" style="width: 596px; margin-left: 0px;"
-          [(innerHTML)]="selectedSluglineContent">
-        </div>
-      </div> -->
       <div class="SL_heads">
         <div *ngFor="let Title of this.Title; let i = index">
           <div class='cs_title' (click)='HighlightSD(i)'>{{this.Title.SD_title}}</div>
         </div>
-        <!-- <div [innerHTML]="Title"></div> -->
       </div>
       <div class="editorDiv" (mouseup)="showSelectedText($event)">
-
         <quill-view-html [content]="selectedSluglineContent" theme="snow"></quill-view-html>
       </div>
     </div>
-    <!--<div class="container content">
-          <div id="my-textarea" [innerHTML]="selectedSluglineContent" (mouseup)="showSelectedText(modalSmall)">
-          </div>
-      </div>-->
   </div>
   <div class="col-md-3" style="width: 20%; float: right;">
     <div class="row">
-      <div appsidebarcontainer="" class="card chat-sidebar-container sidebar-container scene">
-        <div class="border-header scene">
-          <div class="container scene-elements">
-            <div class="row sidebar-heading">
-              <div class="col-md-2" style="margin-top: 15px;">
-                <!-- <i class="i-Arrow-Back-3" ></i> -->
-              </div>
-              <div class="col-md-8">
-                <div class="scene-selection ">
-                  <!--<mat-form-field appearance="fill">-->
-                  <mat-select [(value)]="selectedSceneId" (selectionChange)="sceneChange(selectedSceneId)">
-                    <h5 style="margin-top: 10px; margin-left: 27px; border-bottom: darkgray;">JUMP TO SCENE BREAKDOWN
-                    </h5>
-                    <div class="fancy-scrollbar scenelist">
-                      <mat-option [value]="scene.value" *ngFor="let scene of allScenesList"
-                        style="border-bottom: 0.5px solid gray;">
-
-                        <div
-                          style="width: 100%; margin-top: 18px; padding-left: 16px; float:left; border-right: 0.5px solid lightgray;">
-                          <h6>{{scene.viewValue}}</h6>
+        <div appsidebarcontainer="" class="card chat-sidebar-container sidebar-container scene">
+            <div class="border-header scene">
+                <div class="container scene-elements">
+                    <div class="row sidebar-heading">
+                        <div class="col-md-2" style="margin-top: 15px;">
+                            <!-- <i class="i-Arrow-Back-3" ></i> -->
                         </div>
-                      </mat-option>
+                        <div class="col-md-8">
+                            <div class="scene-selection ">
+                               <!--<mat-form-field appearance="fill">-->
+                                    <mat-select [(value)]= "selectedSceneId" (selectionChange) = "sceneChange(selectedSceneId)">
+                                        <h5 style="margin-top: 10px; margin-left: 27px; border-bottom: darkgray;">JUMP TO SCENE BREAKDOWN</h5>
+                                            <div class="fancy-scrollbar scenelist">
+                                                <mat-option [value]="scene.value" *ngFor="let scene of allScenesList"  style="border-bottom: 0.5px solid gray;">
+                                                    <div style="width: 100%; margin-top: 18px; padding-left: 16px; float:left; border-right: 0.5px solid lightgray;">
+                                                        <h6>{{scene.viewValue}}</h6>
+                                                    </div>
+                                                </mat-option>
+                                            </div>
+                                    </mat-select>
+                                <!--</mat-form-field>-->
+                            </div>
+                        </div>
+                        <div class="col-md-1" style="margin-top: 15px;">
+                            <!-- <i class="i-Arrow-Forward-2" ></i> -->
+                       </div>
                     </div>
-                  </mat-select>
-                  <!--</mat-form-field>-->
+                    <div class="cont" [class.show]="show">
+                        <ul class="fancy-scrollbar sluglist" >
+                            <li class = "slugline" *ngFor= "let slugline of sluglinesList">
+                                <a href="javascript:void(0)" (click) = "selectSlugLine(slugline.slugline_id)">
+                                    {{slugline.slugline_heading.content.en}}
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="more-less">
+                        <a (click)="show = !show">
+                            {{ show ? 'View less': 'View More' }}
+                        </a>
+                    </div>
                 </div>
-              </div>
-              <div class="col-md-1" style="margin-top: 15px;">
-                <!-- <i class="i-Arrow-Forward-2" ></i> -->
-              </div>
             </div>
-            <div class="cont" [class.show]="show">
-              <ul class="fancy-scrollbar sluglist">
-                <li class="slugline" *ngFor="let slugline of sluglinesList">
-                  <a href="javascript:void(0)" (click)="selectSlugLine(slugline.slugline_id)">
-                    {{slugline.slugline_heading.content.en}}
-                  </a>
-                </li>
-              </ul>
-            </div>
-            <div class="more-less">
-              <a (click)="show = !show">
-                {{ show ? 'View less': 'View More' }}
-              </a>
-            </div>
-          </div>
         </div>
-      </div>
     </div>
     <div class="row">
-      <div appsidebarcontainer="" class="card chat-sidebar-container sidebar-container content">
-        <div class="border-bottom">
-          <div class="container scene-elementlist">
-            <mat-tab-group animationDuration="0ms">
-              <mat-tab label="CAST">
-                <ul class="fancy-scrollbar cast">
-                  <li style="padding: 5px; border-bottom: 1px solid gray;"
-                    *ngFor="let cast of selectedSluglineCharacters">
-                    <input type="text" [value]="30" style="width: 27px;
-                                                      border-radius: 10px 10px 10px 10px;
-                                                      height: 18px;  text-align: center;">
-                    {{cast}}
-                    <input type="text" [value]="20" style="width: 28px;
-                                                       border-radius: 10px 10px 10px 10px;
-                                                       height: 18px; margin-left: 62px; text-align: center;">
-                  </li>
-                </ul>
-              </mat-tab>
-              <div>
-                <mat-tab label="ELEMENTS">
-                  <div class="fancy-scrollbar elementlist">
-                    <mat-accordion *ngFor="let category of selectedSluglineElements">
-                      <mat-expansion-panel>
-                        <mat-expansion-panel-header>
-                          <mat-panel-title>
-                            <ul>
-
-                              {{category.name}}
-
+        <div appsidebarcontainer="" class="card chat-sidebar-container sidebar-container content">
+            <div class="border-bottom">
+                <div class="container scene-elementlist">
+                    <mat-tab-group animationDuration="0ms">
+                        <mat-tab label="CAST">
+                            <ul class="fancy-scrollbar cast" >
+                                <li style= "padding: 5px; border-bottom: 1px solid gray;" *ngFor = "let cast of selectedSluglineCharacters">
+                                    <!--<input type="text" [value]="30" style="width: 27px;
+                                                    border-radius: 10px 10px 10px 10px;
+                                                    height: 18px;  text-align: center;">-->
+                                    {{cast}}
+                                    <!--<input type="text" [value]="20" style="width: 28px;
+                                                     border-radius: 10px 10px 10px 10px;
+                                                     height: 18px; margin-left: 62px; text-align: center;">-->
+                                </li>
                             </ul>
-                          </mat-panel-title>
-                        </mat-expansion-panel-header>
-
-                        <ul class="fancy-scrollbar element">
-
-                          <li *ngFor="let elementList of category.elementlist.list" class="elementlist-inside">
-                            <input type="text" [value]="30" style="width: 28px;
-                           border-radius: 10px 10px 10px 10px;
-                           height: 18px; margin-right: 10px; text-align: center;">
-                            {{elementList}}
-                            <input type="text" [value]="20" style="width: 27px;
-                            border-radius: 10px 10px 10px 10px;
-                            height: 18px; margin-left: 108px;text-align: center;">
-                          </li>
-                        </ul>
-                      </mat-expansion-panel>
-                    </mat-accordion>
-
-                  </div>
-                </mat-tab>
-              </div>
-            </mat-tab-group>
-          </div>
+                        </mat-tab>
+                        <div>
+                            <mat-tab label="ELEMENTS">
+                                <div class="fancy-scrollbar elementlist">
+                                <mat-accordion *ngFor= "let elementsList of selectedSluglineElements"  >
+                                    <mat-expansion-panel *ngFor= "let taggedList of elementsList | keyvalue">
+                                            <mat-expansion-panel-header  >
+                                                <mat-panel-title >
+                                                    <ul >
+                                                        {{taggedList.key}}
+                                                    </ul>
+                                                </mat-panel-title>
+                                            </mat-expansion-panel-header>
+                                            <ul class="fancy-scrollbar element">
+                                                <li *ngFor = "let taggedText of taggedList.value" class="elementlist-inside">
+                                                     <!--<input type="text" [value]="30" style="width: 28px;
+                                                    border-radius: 10px 10px 10px 10px;
+                                                    height: 18px; margin-right: 10px; text-align: center;"> -->
+                                                     {{taggedText}}
+                                                      <!--<input type="text" [value]="20" style="width: 27px;
+                                                     border-radius: 10px 10px 10px 10px;
+                                                     height: 18px; margin-left: 108px;text-align: center;"> -->
+                                                </li>
+                                            </ul>
+                                    </mat-expansion-panel>
+                                </mat-accordion>
+                                </div>
+                            </mat-tab>
+                        </div>
+                    </mat-tab-group>
+                </div>
+            </div>
         </div>
-      </div>
     </div>
-  </div>
+</div>
 </div>
 
-<!-- <ng-template #modalSmall let-modal> -->
-<!-- <div class="modal-header word-selection" style="border-bottom: 1px solid grey;">
-    <div class="picking">
-      <h4>ELEMENT NAME</h4>
-      <input [(ngModel)]="selectedText" placeholder="add element" style="box-shadow:0 0 0 1 darkgray;">
-    </div>
-    <div class="quntity">
-      <h4>QTY</h4>
-      <input style="width: 30px; box-shadow:0 0 0 1 darkgray;">
-    </div>
-  </div> -->
-<!-- <div class="modal-body" style="border-bottom: 1px solid grey;">
-    <div class="row">
-      <div class="col-md-4" style="position: relative;border-right: 0.5px solid #dadada;">
-        <div class="sidetxt">
-          <div>
-            <i class="i-Management" style="font-size: 50px; color: #949090;"></i>
-          </div>
-          <div>
-            <h3 class="text-center" style="margin-bottom: 6px">Edit Shot for Scene 1</h3>
-            <div class="text-center" style="font-size: 11px; font-weight: 600;margin-bottom: 24px;color: #0095fc;">1 ·
-              EXT. MAST FARM -
-              NIGHT</div>
-          </div>
-        </div>
-      </div>
-      <div class="col-md-8" style="padding: 50px;">
-        <form class="example-form">
-          <div class="showup" [class.showoptions]="showoptions">
-            <div class="row">
-              <div class="col-md-2"><span class="material-icons brush">brush</span></div>
-              <div class="col-md-10">
-                <mat-form-field class="example-full-width">
-                  <input matInput placeholder="Shot Description...">
-                </mat-form-field>
-              </div>
-            </div>
-            <div class="row">
-              <div class="col-md-6">
-                <mat-form-field class="example-full-width" (focus)="focusShotSize($event)">
-                  <input matInput placeholder="Shot Size..." class="CS_shotsize">
-                  <span class="material-icons ico">expand_more</span>
-                </mat-form-field>
-                <div class="image">
-                  Image here
-                </div>
-              </div>
 
-              <div class="col-md-6">
-                <mat-form-field class="example-full-width">
-                  <input matInput placeholder="Shot Type...">
-                  <span class="material-icons ico">expand_more</span>
-                </mat-form-field>
-              </div>
-            </div>
-            <div class="row">
-              <div class="col-md-6">
-                <mat-form-field class="example-full-width">
-                  <input matInput placeholder="Movement...">
-                  <span class="material-icons ico">expand_more</span>
-                </mat-form-field>
-              </div>
-              <div class="col-md-6">
-                <mat-form-field class="example-full-width">
-                  <input matInput placeholder="Subject...">
-                  <span class="material-icons ico">expand_more</span>
-                </mat-form-field>
-              </div>
-            </div>
-
-            <div class="row">
-              <div class="col-md-6">
-                <mat-form-field class="example-full-width">
-                  <input matInput placeholder="VFX..." [matMenuTriggerFor]="menu">
-                  <span class="material-icons ico">expand_more</span>
-                </mat-form-field>
-              </div>
-              <div class="col-md-6">
-                <mat-form-field class="example-full-width">
-                  <input matInput placeholder="Camera...">
-                  <span class="material-icons ico">expand_more</span>
-                </mat-form-field>
-              </div>
-            </div>
-            <div class="row">
-              <div class="col-md-6">
-                <mat-form-field class="example-full-width">
-                  <input matInput placeholder="Equipment...">
-                  <span class="material-icons ico">expand_more</span>
-                </mat-form-field>
-              </div>
-              <div class="col-md-6">
-                <mat-form-field class="example-full-width">
-                  <input matInput placeholder="Lens...">
-                  <span class="material-icons ico">expand_more</span>
-                </mat-form-field>
-              </div>
-            </div>
-            <div class="row">
-              <div class="col-md-6">
-                <mat-form-field class="example-full-width">
-                  <input matInput placeholder="Frame Rate...">
-                  <span class="material-icons ico">expand_more</span>
-                </mat-form-field>
-              </div>
-              <div class="col-md-6">
-                <mat-form-field class="example-full-width">
-                  <input matInput placeholder="special Equipment...">
-                  <span class="material-icons ico">expand_more</span>
-                </mat-form-field>
-              </div>
-            </div>
-          </div>
-          <div class="popmoreless">
-            <a (click)="showoptions = !showoptions">
-              {{ showoptions ? 'View less': 'View More' }}
-            </a>
-          </div>
-        </form>
-
-        <div class="text-center">
-          <button ngbAutofocus type="button" class="butcss1" (click)="modal.close('Sumbit')">Save</button>
-        </div>
-
-      </div>
-    </div>
-  </div> -->
-
-
-<!-- </ng-template> -->
 
 <ng-template #sharewindow>
 
