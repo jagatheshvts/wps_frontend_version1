@@ -24,7 +24,8 @@ declare var $: any;
 export class EditorComponent implements OnInit  {
 
   title = 'story-writing';
-  dbScenesObject = {};
+  dbScenesObject: any;
+  scenesList: any;
   project_id: string = "";
   document_id: string = "";
   screenplay_id: string = "";
@@ -102,6 +103,7 @@ export class EditorComponent implements OnInit  {
               scenesList = dbScenesObject.scenesList;      
             }
             this.dbScenesObject = dbScenesObject;
+            this.scenesList = scenesList;
             //console.log(scenesList);
             this.editorContent = "";
             for (let [key, sceneObject] of Object.entries(scenesList)) {
@@ -166,27 +168,78 @@ export class EditorComponent implements OnInit  {
     }    
   }
 
-  openrevision(contentId: any, sluglineId: any) {
+  openrevision(contentId: any, sluglineId: any, sceneId: any, currentElementHTML: string) {
     console.log("openrevision popup in editor component===>" + contentId);
     
     let projectId = this.project_id ;
     let documentId = this.document_id ;
     let screenplayId = this.screenplay_id ;
+    let selectedRevisionId;
+    
 
-    console.log("divId==>", contentId, "<==parentSluglineId==>", sluglineId);
-
+    for (let [key, sceneObject] of Object.entries(this.scenesList)) {
+      if(sceneObject['scene_id'] == sceneId) {
+        //console.log("rev scene id matched");
+        for (let [keySlugline, sluglineObject] of Object.entries(sceneObject['scene_body'])) {
+          if(sluglineObject['slugline_id'] == sluglineId) {
+            //console.log("rev slugline id matched");
+            for (let [keyDiv, sluglineBodyObject] of Object.entries(sluglineObject['slugline_body'])) {
+              if(sluglineBodyObject['div_id'] == contentId) {
+                //console.log("rev div id matched");
+                selectedRevisionId = sluglineBodyObject['revision'];
+                break;
+              }
+            }
+            break;
+          }
+        }
+        break;
+      }
+    }
+    console.log("divId==>", contentId, "<==parentSluglineId==>", sluglineId, "<==parentSceneId==>", sceneId, currentElementHTML, "<==selectedRevisionId==>", selectedRevisionId);
     const revmodal = this.modalService.open( RevisionModalComponent , {ariaLabelledBy: 'modal-basic-title', centered: true});
     revmodal.componentInstance.divId = contentId ; 
     revmodal.componentInstance.sluglineId = sluglineId ; 
     revmodal.componentInstance.projectId = projectId ; 
     revmodal.componentInstance.documentId = documentId ; 
     revmodal.componentInstance.screenplayId = screenplayId ; 
+    revmodal.componentInstance.currentElementHTML = currentElementHTML ; 
+    revmodal.componentInstance.selectedRevisionId = selectedRevisionId ;
     revmodal.result.then((result) => {
       console.log(result, result.divId, result.selectedContent);        
       //result.selectedRevision
+
+      //console.log(this.scenesList, sceneId, sluglineId, contentId); 
+
+      for (let [key, sceneObject] of Object.entries(this.scenesList)) {
+        if(sceneObject['scene_id'] == sceneId) {
+          //console.log("scene id matched");
+          sceneObject['htmlcontent'] = this.replaceSceneHtmlContent(sceneObject['htmlcontent'], result.divId, result.selectedContent);
+          for (let [keySlugline, sluglineObject] of Object.entries(sceneObject['scene_body'])) {
+            if(sluglineObject['slugline_id'] == sluglineId) {
+              //console.log("slugline id matched");
+              sluglineObject['slugline_htmlcontent'] = this.replaceSceneHtmlContent(sluglineObject['slugline_htmlcontent'], result.divId, result.selectedContent);
+              for (let [keyDiv, sluglineBodyObject] of Object.entries(sluglineObject['slugline_body'])) {
+                if(sluglineBodyObject['div_id'] == contentId) {
+                  //console.log("div id matched");
+                  sluglineBodyObject['revision'] = result.selectedRevisionId;
+                  sluglineBodyObject['content']['en'] = result.selectedContent;
+                  break;
+                }
+              }
+              break;
+            }
+          }
+          break;
+        }
+      }
+
+      console.log(this.scenesList);   
+
       var sceneHTML = this.replaceSceneHtmlContent(this.editorContent, result.divId, result.selectedContent);
       this.editorContent = sceneHTML;
-      this.userChanged = true;
+      //this.userChanged = true;
+      this.saveScenes(this.scenesList);//save changed content to DB
 
     }, (reason) => {
       console.log('Err!', reason);
@@ -199,6 +252,7 @@ export class EditorComponent implements OnInit  {
     el.innerHTML = htmlcontent;
     el.querySelectorAll('div').forEach(function(item, index){
       if(item.id == replaceHtmlDivId) {
+        item.setAttribute("data-revision", "Y");//to insert data-attribute for new revision
         item.innerHTML = replaceHtml;
       }
     });
@@ -208,11 +262,13 @@ export class EditorComponent implements OnInit  {
    enableClickForRevisionDivs() {
     //console.log("enableClickForTaggedElements called");
     var parentObject = this;
-    $(document).on("click", 'div[data-revision="Y"]', function(){
+    $(document).on("click", 'div.divblottype_1, div.divblottype_4', function(){
       var currentElementId = $(this).attr('id');
-      var parentSluglineId = $(this).prev(".divblottype_0").attr('id');
-      console.log("divId==>", currentElementId, "<==parentSluglineId==>",parentSluglineId);
-      parentObject.openrevision(currentElementId, parentSluglineId);
+      var currentElementHTML = $(this).html();
+      var parentSluglineId = $(this).prevAll(".divblottype_0").first().attr('id');
+      var parentSceneId = $(this).prevAll(".divblottype_6").first().attr('id');
+      //console.log("divId==>", currentElementId, "<==parentSluglineId==>", parentSluglineId, "<==parentSceneId==>", parentSceneId, currentElementHTML);
+      parentObject.openrevision(currentElementId, parentSluglineId, parentSceneId, currentElementHTML);
     });
   }
   
