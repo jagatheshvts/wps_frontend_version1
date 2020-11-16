@@ -32,9 +32,11 @@ export class ShootingScheduleComponent implements OnInit {
 
   moduleInnerLoading: boolean = false;
 
-  businessId: string = "5f685db7ef722d1e4cea86a0";
-  document_id: string = "5f840571abc8312eed2112f6";
-  project_id: string = "5f840530abc8312eed2112f5";
+  //businessId: string = "5f685db7ef722d1e4cea86a0";
+  // document_id: string = "5f840571abc8312eed2112f6";
+  // project_id: string = "5f840530abc8312eed2112f5";
+  document_id: string;
+  project_id: string;
   screenplay_id: string = "";
   dbScenesObject = {};
   loadEditor: boolean = false;
@@ -53,6 +55,9 @@ export class ShootingScheduleComponent implements OnInit {
   ) { }
 
   ngOnInit() {
+    this.project_id = localStorage.getItem('projectId');
+    this.document_id = localStorage.getItem('documentId');
+
     this.zoom = 8;
     this.latitude = 39.8282;
     this.longitude = -98.5795;

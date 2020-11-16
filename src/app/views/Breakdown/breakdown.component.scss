@@ -281,9 +281,9 @@ user-select: none;
 }
 
 a, a:visited, a:link {
-  color: #626263;
-  font-weight: 500;
-text-decoration: none;
+  color: #626263 !important;
+  font-weight: 500 !important;
+text-decoration: none !important;
 }
 
 
@@ -475,11 +475,26 @@ padding: 31px 0px 51px 0px !important;
 background-color: white;
 }
 
+.screenplayContentDiv { 
+  // padding-top: 48px !important;
+  // padding-bottom: 96px !important;
+  /* width: 823px !important; */
+  padding: 60px 100px 60px 10px !important;
+  width: auto !important;
+  background-color: #FFFFFF !important;
+  position: inherit !important;
+  //position: absolute !important;
+}
+
+.ql-container.ql-snow{
+  width: auto !important;
+}
+
 .sidebar-container{
 // border: 1px solid gray;
 // border-radius: 10px 10px 10px 10px;
 height: auto !important;
-width: 823px !important;
+//width: 823px !important;
 margin-bottom: 10px !important;
 
 }
@@ -538,7 +553,9 @@ background-color: white;
 .slugline{
   padding: 5px 5px 5px 13px;
   border-bottom: 1px solid gainsboro;
-  font-size: 12px;
+  font-size: 12px !important;
+  max-width: 96% !important;
+  //margin-left: 10px !important;
 }
 .mat-tab-group {
 margin-bottom: 5px;
@@ -587,7 +604,7 @@ height: 50px !important;
 
 .scene-selection{
 // background-color: rgb(232, 203, 240);
-margin-top: 27px;
+//margin-top: 27px;
 margin-left: 8px;
 border-bottom: none;
 // height: 190px !important;
@@ -623,6 +640,7 @@ letter-spacing: 0px;
 text-transform: capitalize;
 color: gray;
 margin-bottom: 0px;
+padding: 0px 0px 0px 10px !important;
 }
 
 .fancy-scrollbar.vertical {
@@ -647,7 +665,8 @@ width: 270px !important;
 }
 
 .elementlist{
-height: 191px !important;
+height: 200px !important;
+//height: auto !important;
 }
 
 .list {
@@ -678,15 +697,16 @@ height: 50px;
   /* text-align: center !important; */
   padding: 8px 1px 9px 30px !important;
   letter-spacing: 0px;
-  background-color: aliceblue;
+  background-color: #eaeaea73;
 }
 
 .more-less{
-color: rgb(141, 191, 224);
-padding-left: 20px;
-margin-top: 05px;
-margin-bottom: 20px;
-margin-left: 95px;
+// color: rgb(141, 191, 224);
+// padding-left: 20px;
+// margin-top: 05px;
+// margin-bottom: 20px;
+// margin-left: 95px;
+text-align: center;
 }
 
 #mat-select-0-panel{
@@ -694,12 +714,12 @@ min-width: calc(86% + 0px) !important;
 }
 
 .cont {
-font-size: 16px;
-line-height: 23px;
-height: 100px;
-overflow: hidden;
-margin-top: 10px;
-width: auto !important;
+  font-size: 16px;
+  line-height: 23px;
+  height: 100px !important;
+  overflow: hidden;
+  margin-top: 10px;
+  width: auto !important;
 }
 
 .show {
@@ -819,12 +839,14 @@ width: 5px;
 .elementlist::-webkit-scrollbar-track {
 box-shadow: inset 0 0 5px grey;
   border-radius: 10px;
+  //display: none;
 }
 
 /* Handle */
 .elementlist::-webkit-scrollbar-thumb {
 background: rgb(131, 141, 148);
   border-radius: 10px;
+  //display: none;
 }
 
 /* Handle on hover */
@@ -874,7 +896,7 @@ margin: 0 4px !important;
 // }
 
 .mat-expansion-panel-body{
-border-top: 0.5px solid gray !important;
+border-top: 0.5px solid #80808000 !important;
 padding: 0px 0px 0px !important;
 }
 // .mat-tab-body {
@@ -917,7 +939,7 @@ background-color:#d8d7d1;
 }
 
 .castelement{
-  padding: 10px 5px 10px 30px;
+  padding: 10px 5px 10px 10px;
   border-bottom: 1px solid #d6d6d6;
   /* text-align: left; */
   letter-spacing: 0px;
@@ -934,7 +956,66 @@ background-color:#d8d7d1;
   display: flex !important;
   flex-direction: row !important;
   align-items: center !important;
-  padding: 0px 15px 0px 10px !important;
+  padding: 0px 15px 0px 0px !important;
   border-radius: inherit !important;
   transition: height 225ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.editorDiv {
+  width: auto !important;
+  //margin-left: 130px !important;
+  margin-left: 130px !important;
+}
+
+.sidebarhead{
+  margin: 10px !important;
+  text-align: center;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  text-transform: capitalize;
+}
+
+.scenename{
+  width: 100%;
+  //margin-top: 18px;
+  padding-left: 16px;
+  padding: 5px 5px 5px 13px;
+  border-bottom: 1px solid gainsboro;
+  font-size: 12px !important;
+}
+
+.sceneAtag{
+    font-weight: 500 !important;
+    font-size: 12px;
+    text-decoration: none !important;
+    color: #626263fa !important;
+    font-family: "Nunito", sans-serif !important;
+}
+
+.mat-select-panel {
+  min-width: 112px !important;
+}
+
+.scenebreak{
+  margin: 0px !important;
+  padding: 7px 0px 0px 14px !important;
+  color: #888888;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  /* font-family: Roboto, "Helvetica Neue", sans-serif !important; */
+  /* font: 400 15px/24px Roboto, "Helvetica Neue", sans-serif; */
+  letter-spacing: 0px;
+  /* margin: 0 0 16px; */
+  text-transform: capitalize !important;
+  /* text-decoration: underline;*/
+}
+
+.matselect{
+  padding: 0 15px !important;
+  margin: 5px 0px 0px 0px !important;
+  font-size: 13px !important;
+}
+
+.selectedslug {
+  background-color: #dddddda8;
 }

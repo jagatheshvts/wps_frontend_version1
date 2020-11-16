@@ -50,10 +50,11 @@ export class NavigationService {
   documentId: string = "";
 
   constructor() {
-  }
-  ngOnInit() {
     this.projectId = localStorage.getItem('projectId');
     this.documentId = localStorage.getItem('documentId');
+    console.log(this.projectId , this.documentId);
+  }
+  ngOnInit() {
   }
 
   defaultMenu: IMenuItem[] = [
