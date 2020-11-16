@@ -145,7 +145,10 @@
 :host ::ng-deep .ql-editor .with-highlight {
   font-weight: bold;
 }
-:host ::ng-deep .ql-editor .divblottype_1[data-revision="Y"]::after, :host ::ng-deep .ql-editor .divblottype_4[data-revision="Y"]::after {
+:host ::ng-deep .ql-editor .divblottype_1, :host ::ng-deep .ql-editor .divblottype_4 {
+  pointer-events:none;
+}
+:host ::ng-deep .ql-editor .divblottype_1::after, :host ::ng-deep .ql-editor .divblottype_4::after {
   /* Attribute has this exact value */
   /* content: ' ';
   width: 10px;

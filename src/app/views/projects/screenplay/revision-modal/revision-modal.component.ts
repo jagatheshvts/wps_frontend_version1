@@ -15,7 +15,6 @@ export class RevisionModalComponent implements OnInit {
   dialogueid: any;
   loading = false;
   moduleInnerLoading: boolean = false;
-  revisionListByDiv_id : string = "";
   dbRevisionObject = {};
 
   businessId: string;
@@ -27,6 +26,8 @@ export class RevisionModalComponent implements OnInit {
   revisiondata: any;
   sluglineDivList: [{}];
   revisionContent = [];
+  currentElementHTML: string;
+  selectedRevisionId: string;
 
 //   revisionlist = [
 
@@ -74,12 +75,12 @@ export class RevisionModalComponent implements OnInit {
     this.fetchRevision();
   }
 
-  close(){
+  updateRevision() {
 
     //this.fetchRevision();
     
     this.submitted = true;
-
+    //No need to assign revision id - to insert/update in revision table
     this.sluglineDivList = [
       {
         "div_id": this.divId,
@@ -89,7 +90,6 @@ export class RevisionModalComponent implements OnInit {
         "dir": "ltr",
         "omitted": false,
         "locked": false,
-        "revision": this.revisionListByDiv_id,
         "content": {
             "en": this.selectedcontent
         }
@@ -98,14 +98,16 @@ export class RevisionModalComponent implements OnInit {
 
   if(this.revisionContent.length > 0) {
     if(this.revisionContent[this.selectedindex].revisionContent == this.selectedcontent){
-      console.log("Updated Revision : ", this.selectedcontent);     
+      //If user selecting content from revision list, update revision id in screenplay collection and update content in editor
+      console.log("Updated Revision ID: ", this.selectedcontent);     
       this.toastr.success("Revision Updated", 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
-      var returnObject = {"selectedContent": this.selectedcontent, "selectedRevision": this.selectedRevision_id, "sluglineId": this.sluglineId, "divId": this.divId};
+      var returnObject = {"selectedContent": this.selectedcontent, "selectedRevisionId": this.selectedRevision_id, "sluglineId": this.sluglineId, "divId": this.divId};
       this.activeModal.close(returnObject);
-      this.sluglineDivList[0]["revision"] = this.selectedRevision_id;
-      console.log(this.sluglineDivList);
+      //this.sluglineDivList[0]["revision"] = this.selectedRevision_id;
+      //console.log(this.sluglineDivList);
     }
     else if(this.revisionContent[this.selectedindex].revisionContent != this.selectedcontent) {
+        //If user changed content after selecting from revision list, insert content as new and update new revision id in screenplay collection and update content in editor
         console.log("Insert Revision :", this.selectedcontent);        
         this.projectService.saveRevision(this.projectId, this.documentId, this.businessId, this.sluglineId, this.divId, this.sluglineDivList)
         .subscribe(
@@ -113,16 +115,8 @@ export class RevisionModalComponent implements OnInit {
                 console.log(data);
                 if(data.success == true) {
                     this.toastr.success("Revision Added", 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
-                    var returnObject = {"selectedContent": this.selectedcontent, "selectedRevision": this.selectedRevision_id, "sluglineId": this.sluglineId, "divId": this.divId};
+                    var returnObject = {"selectedContent": this.selectedcontent, "selectedRevisionId": data.revisionId, "sluglineId": this.sluglineId, "divId": this.divId};
                     this.activeModal.close(returnObject);
-                    //  if (this.sluglineDivList[0].hasOwnProperty("revision")) {
-                    //   this.sluglineDivList[0]["revision"] = data.revisionId;
-                    //   } else {
-                    //   var tempObject = {"revision": data.revisionId};
-                    //   this.sluglineDivList[0].push(tempObject);
-                    //   }
-                    this.sluglineDivList[0]["revision"] = data.revisionId;
-                    console.log(this.sluglineDivList)
                 }
                 this.loading = false;
             },
@@ -131,6 +125,7 @@ export class RevisionModalComponent implements OnInit {
             });
     }
   } else {
+    //No revision list, insert content as new and update new revision id in screenplay collection and update content in editor
     console.log("New Insert Revision :", this.selectedcontent);        
         this.projectService.saveRevision(this.projectId, this.documentId, this.businessId, this.sluglineId, this.divId, this.sluglineDivList)
         .subscribe(
@@ -138,16 +133,8 @@ export class RevisionModalComponent implements OnInit {
                 console.log(data);
                 if(data.success == true) {
                     this.toastr.success("Revision Added", 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
-                    var returnObject = {"selectedContent": this.selectedcontent, "selectedRevision": this.selectedRevision_id, "sluglineId": this.sluglineId, "divId": this.divId};
+                    var returnObject = {"selectedContent": this.selectedcontent, "selectedRevisionId": data.revisionId, "sluglineId": this.sluglineId, "divId": this.divId};
                     this.activeModal.close(returnObject);
-                    //  if (this.sluglineDivList[0].hasOwnProperty("revision")) {
-                    //   this.sluglineDivList[0]["revision"] = data.revisionId;
-                    //   } else {
-                    //   var tempObject = {"revision": data.revisionId};
-                    //   this.sluglineDivList[0].push(tempObject);
-                    //   }
-                    this.sluglineDivList[0]["revision"] = data.revisionId;
-                    console.log(this.sluglineDivList)
                 }
                 this.loading = false;
             },
@@ -179,7 +166,6 @@ fetchRevision() {
 
             let dbRevisionObject = data.revisionListByDiv[index];
             let sluglineDivList;
-            this.revisionListByDiv_id = dbRevisionObject._id;//revisionByDiv - autoincrement id
             try {
               sluglineDivList = JSON.parse(dbRevisionObject.sluglineDivList);
             } catch (e) {
@@ -191,18 +177,26 @@ fetchRevision() {
              for (let [key, revisionObject] of Object.entries(sluglineDivList)) {
               if(revisionObject['content']['en']!=undefined) {
                   this.revisiondata = revisionObject['content']['en'];
+                  var checked = false;
+                  if(this.selectedRevisionId == dbRevisionObject._id) {
+                    checked = true;
+                    this.selectedcontent = this.revisiondata;
+                    this.selectedindex = index;
+                  }
                   this.revisionContent.push (
                     {
                       revisionContent: this.revisiondata,
-                      check: "false",
-                      revision_id: this.revisionListByDiv_id
+                      check: checked,
+                      revision_id: dbRevisionObject._id
                     });
                   //console.log(this.revisionContent);
                 }
               }
-              this.selectedcontent = this.revisionContent[this.selectedindex].revisionContent;
+              
             }
 
+          } else {
+            this.selectedcontent = this.currentElementHTML;
           }
       }
 
