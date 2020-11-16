@@ -148,6 +148,7 @@ export class EditorComponent implements OnInit  {
           console.log(data);
           if(data.success == true) {
             this.userChanged = false;
+            this.screenplay_id = data.scenesList;//Assign screenplay auto increment id
             this.toastr.success(data.message, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
           }
           this.moduleInnerLoading = false;
