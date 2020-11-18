@@ -14,6 +14,7 @@ import { AppComponent } from './app.component';
 import { SharedModule } from './shared/shared.module';
 import {DragDropModule} from '@angular/cdk/drag-drop';
 import {AgmCoreModule} from '@agm/core';
+import {SidebarLargeComponent} from '@app/shared/components/layouts/admin-layout-sidebar-large/sidebar-large/sidebar-large.component.ts';
 
 @NgModule({
   declarations: [
@@ -36,8 +37,10 @@ import {AgmCoreModule} from '@agm/core';
   ],
   providers: [
     DatePipe,
+    SidebarLargeComponent,
     { provide: HTTP_INTERCEPTORS, useClass: JwtInterceptor, multi: true },
     { provide: HTTP_INTERCEPTORS, useClass: ErrorInterceptor, multi: true },
+
     // provider used to create fake backend
    // fakeBackendProvider
   ],

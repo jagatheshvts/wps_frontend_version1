@@ -1,4 +1,4 @@
-import { Component, OnInit, HostListener, ViewChildren, QueryList } from '@angular/core';
+import { Component, OnInit, HostListener, ViewChildren, QueryList, Injectable } from '@angular/core';
 import {
   NavigationService,
   IMenuItem,
@@ -15,20 +15,29 @@ import { Utils } from '../../../../utils';
   templateUrl: './sidebar-large.component.html',
   styleUrls: ['./sidebar-large.component.scss']
 })
+
+@Injectable({ providedIn: 'root' })
+
 export class SidebarLargeComponent implements OnInit {
   selectedItem: IMenuItem;
+  projectId: string = null;
+  documentId: string = null;
   nav: IMenuItem[];
   @ViewChildren(PerfectScrollbarDirective) psContainers:QueryList<PerfectScrollbarDirective>;
   psContainerSecSidebar: PerfectScrollbarDirective;
 
   constructor(public router: Router, public navService: NavigationService) {
-    setTimeout(() => {
-      this.psContainerSecSidebar = this.psContainers.toArray()[1];
-    });
+    // setTimeout(() => {
+    //   this.psContainerSecSidebar = this.psContainers.toArray()[1];
+    // });
   }
 
   ngOnInit() {
     //alert(this.selectedItem);
+    this.projectId = localStorage.getItem('projectId');
+    this.documentId = localStorage.getItem('documentId');
+    console.log("projectId =>",this.projectId , "documentId =>", this.documentId);
+
     this.updateSidebar();
     // CLOSE SIDENAV ON ROUTE CHANGE
     this.router.events
@@ -40,11 +49,28 @@ export class SidebarLargeComponent implements OnInit {
         }
       });
 
-    this.navService.menuItems$.subscribe(items => {
-      this.nav = items;
-      this.setActiveFlag();
-    });
-  }
+      this.navService.menuItems$.subscribe(items => {
+        this.nav = items;
+        this.setActiveFlag();
+      });
+    
+      //this.navfunction(this.projectId, this.documentId);
+      
+    }
+
+  // navfunction(projectId, documentId){
+  //   if (projectId != null || documentId != null) {
+  //     this.navService.menuItems$.subscribe(items => {
+  //       this.nav = items;
+  //       this.setActiveFlag();
+  //     });
+  //   } else if (projectId == null && documentId == null) {
+  //     this.navService.menudefault$.subscribe(items => {
+  //       this.nav = items;
+  //       this.setActiveFlag();
+  //     });
+  //   }
+  // }
 
   selectItem(item) {
     this.navService.sidebarState.childnavOpen = true;
@@ -52,10 +78,10 @@ export class SidebarLargeComponent implements OnInit {
     this.setActiveMainItem(item);
 
     // Scroll to top secondary sidebar
-    setTimeout(() => {
-      this.psContainerSecSidebar.update();
-      this.psContainerSecSidebar.scrollToTop(0, 400);
-    });
+    // setTimeout(() => {
+    //   this.psContainerSecSidebar.update();
+    //   this.psContainerSecSidebar.scrollToTop(0, 400);
+    // });
   }
   closeChildNav() {
     this.navService.sidebarState.childnavOpen = false;

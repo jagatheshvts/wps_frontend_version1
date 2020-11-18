@@ -2,6 +2,7 @@ import { OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Component, ViewEncapsulation, ViewChild, Injectable, NgModule } from '@angular/core';
 import { DocumentEditorComponent, PrintService } from '@syncfusion/ej2-angular-documenteditor';
 import { NgbModal, ModalDismissReasons } from '@ng-bootstrap/ng-bootstrap';
+import { Router, ActivatedRoute } from '@angular/router';
 import { ShareService } from '@app/shared/services/share.service';
 import { AuthService } from '@app/shared/services/auth.service';
 import { BreakdownService } from '@app/shared/services/breakdown.service';
@@ -13,6 +14,11 @@ import { ShotpopupComponent } from '../shot-divisions/shotpopup/shotpopup.compon
 declare var angular: any;
 declare var $: any;
 let labels = [];
+import {
+  NavigationService,
+  IMenuItem,
+  IChildItem
+} from '@app/shared/services/navigation.service';
 
 var classname = [document.getElementsByClassName("cs_title")];
 
@@ -72,15 +78,32 @@ export class ShotDivisionsComponent implements OnInit {
     private share: ShareService,
     private authService: AuthService,
     private BreakdownService: BreakdownService,
-    private sanitized: DomSanitizer
+    private sanitized: DomSanitizer,
+    private router: Router,
+    private navigationService: NavigationService,
+    private Activatedroute:ActivatedRoute,
   ) {
 
   }
 
   ngOnInit(): void {
-  this.project_id = localStorage.getItem('projectId');
+    this.project_id = localStorage.getItem('projectId');
     this.document_id = localStorage.getItem('documentId');
+    this.check();
     this.GetBreakdownData();
+  //   this.Activatedroute.paramMap.subscribe(params => { 
+  //     this.project_id = params.get('project_id'); 
+  //     this.document_id = params.get('document_id');
+  // })
+    this.navigationService.publishNavigationChange(this.project_id, this.document_id);
+  }
+
+  check(){
+    if (this.project_id == null && this.document_id == null) {
+      this.router.navigate(['/projects/'])
+    } else if (this.document_id == null) {
+      this.router.navigate(['/projects/', this.project_id , 'documents'])
+    }
   }
 
   GetBreakdownData() {

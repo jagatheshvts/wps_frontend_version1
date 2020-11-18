@@ -12,6 +12,11 @@ import { FormGroup, FormControl, FormBuilder, FormsModule, ReactiveFormsModule }
 import { of } from 'rxjs';
 import { Content } from '@angular/compiler/src/render3/r3_ast';
 import { RevisionModalComponent } from './revision-modal/revision-modal.component';
+import {
+    NavigationService,
+    IMenuItem,
+    IChildItem
+  } from '@app/shared/services/navigation.service';
 
 
 var Keyboard = Quill.import('modules/keyboard');
@@ -107,6 +112,8 @@ export class StoryeditorComponent {
   confirmResut;
   editorForm: FormGroup;
   userChanged: boolean = false;
+  project_id: string = "";
+  document_id: string = "";
 
   static cursorPos = 0;
   static isProcessPopup = false;
@@ -175,8 +182,16 @@ export class StoryeditorComponent {
   }
 
   ngOnInit() {
+    //this.project_id = localStorage.getItem('projectId');
+    //this.document_id = localStorage.getItem('documentId');
 
-      console.log( 'projectId:',localStorage.getItem('projectId'),'documentId:',localStorage.getItem('documentId'));
+    this.Activatedroute.paramMap.subscribe(params => { 
+        this.project_id = params.get('project_id'); 
+        this.document_id = params.get('document_id');
+        console.log("projectId =>", this.project_id , "documentId =>", this.document_id);
+    })
+      
+      this.navigationService.publishNavigationChange(this.project_id, this.document_id);
     
   }
 
@@ -189,7 +204,8 @@ export class StoryeditorComponent {
     private Activatedroute:ActivatedRoute,
     private modalService: NgbModal,
     //private renderer: Renderer2,
-    private formBuilder: FormBuilder
+    private formBuilder: FormBuilder,
+    private navigationService: NavigationService,
     ) {
 
     StoryeditorComponent.BlotTypes = {
