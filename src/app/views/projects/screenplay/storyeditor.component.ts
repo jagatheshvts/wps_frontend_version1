@@ -645,6 +645,8 @@ export class StoryeditorComponent {
                 sceneTitleTempObject["scene_id"] = divId;
                 sceneId = divId;
                 sceneTitleTempObject["scene_heading"] = tempSceneHeadingTempJson;
+                var elementsData = parentObject.checkSceneElementsList(sceneId);//to get previous elements for the scene
+                sceneTitleTempObject["elements"] = elementsData;
                 prevSceneTitleNumber = currentSceneTitleNumber;
             } else {
                 var isSlugline = domNodeObject.dataset.slugline;
@@ -688,6 +690,11 @@ export class StoryeditorComponent {
                     sluglineTempObject["slugline_id"] = divId;
                     sluglineId = divId;
                     sluglineTempObject["slugline_heading"] = tempHeadingTempJson;
+                    var elementsData = parentObject.checkSluglineElementsList(sceneId, sluglineId);//to get previous elements for the slugline
+                    sluglineTempObject["slugline_elements"] = elementsData;
+                    var elementsDataList = parentObject.checkSluglineElementsDataList(sceneId, sluglineId);//to get previous elements data list for the slugline
+                    sluglineTempObject["slugline_elements_data"] = elementsDataList;
+
                     if(sluglineScript.location && isSlugline) {
                         let locationName = sluglineScript.location;
                         if(sluglineLocationTempArray.indexOf(locationName) === -1) {
@@ -754,10 +761,56 @@ export class StoryeditorComponent {
   saveScenes() {
     const quill = this.editorInstance.quillEditor;
     this.generateJsonObject(quill);
-    //console.log(this.scenesObject);
-    //console.log(this.generatedSceneJsonObject);
-    //console.log(JSON.stringify(this.sceneJsonObject));
+    console.log("DB Scene Object", this.scenesObject);
+    console.log("Generated Scene Object", this.generatedSceneJsonObject);
+    //console.log(JSON.stringify(this.generatedSceneJsonObject));
     this.contentChanged.emit(this.generatedSceneJsonObject);
+  }
+
+  checkSceneElementsList(sceneId) {
+    let elementsData = [];
+    for (let [key, sceneObject] of Object.entries(this.scenesObject)) {
+        if(sceneObject['scene_id'] == sceneId) {
+          //console.log("scene id matched");
+          elementsData = sceneObject['elements'];
+          break;
+        }
+      }
+      return elementsData;
+  }
+
+  checkSluglineElementsList(sceneId, sluglineId) {
+    let elementsData = [];
+    for (let [key, sceneObject] of Object.entries(this.scenesObject)) {
+        if(sceneObject['scene_id'] == sceneId) {
+          //console.log("scene id matched");
+          for (let [keySlugline, sluglineObject] of Object.entries(sceneObject['scene_body'])) {
+            if(sluglineObject['slugline_id'] == sluglineId) {
+                elementsData = sluglineObject['slugline_elements'];
+              break;
+            }
+          }
+          break;
+        }
+      }
+      return elementsData;
+  }
+
+  checkSluglineElementsDataList(sceneId, sluglineId) {
+    let elementsData = [];
+    for (let [key, sceneObject] of Object.entries(this.scenesObject)) {
+        if(sceneObject['scene_id'] == sceneId) {
+          //console.log("scene id matched");
+          for (let [keySlugline, sluglineObject] of Object.entries(sceneObject['scene_body'])) {
+            if(sluglineObject['slugline_id'] == sluglineId) {
+              elementsData = sluglineObject['slugline_elements_data'];
+              break;
+            }
+          }
+          break;
+        }
+      }
+      return elementsData;
   }
 
   checkDivSelectedRevisionIds(sceneId, sluglineId, divId) {

@@ -104,7 +104,7 @@ export class EditorComponent implements OnInit  {
             }
             this.dbScenesObject = dbScenesObject;
             this.scenesList = scenesList;
-            //console.log(scenesList);
+            console.log(scenesList);
             this.editorContent = "";
             for (let [key, sceneObject] of Object.entries(scenesList)) {
                 if(sceneObject['htmlcontent']!=undefined) {

@@ -143,6 +143,7 @@
   pointer-events:none;
 }*/
 :host ::ng-deep .ql-editor .with-highlight {
+  cursor: pointer;
   font-weight: bold;
 }
 :host ::ng-deep #screenPlayEditorDiv .ql-editor .divblottype_1, :host ::ng-deep #screenPlayEditorDiv .ql-editor .divblottype_4 {
