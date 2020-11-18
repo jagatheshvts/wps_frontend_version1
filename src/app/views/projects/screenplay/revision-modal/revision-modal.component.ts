@@ -99,7 +99,7 @@ export class RevisionModalComponent implements OnInit {
   if(this.revisionContent.length > 0) {
     if(this.revisionContent[this.selectedindex].revisionContent == this.selectedcontent){
       //If user selecting content from revision list, update revision id in screenplay collection and update content in editor
-      console.log("Updated Revision ID: ", this.selectedcontent);     
+      //console.log("Updated Revision ID: ", this.selectedcontent);     
       this.toastr.success("Revision Updated", 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
       var returnObject = {"selectedContent": this.selectedcontent, "selectedRevisionId": this.selectedRevision_id, "sluglineId": this.sluglineId, "divId": this.divId};
       this.activeModal.close(returnObject);
@@ -108,7 +108,7 @@ export class RevisionModalComponent implements OnInit {
     }
     else if(this.revisionContent[this.selectedindex].revisionContent != this.selectedcontent) {
         //If user changed content after selecting from revision list, insert content as new and update new revision id in screenplay collection and update content in editor
-        console.log("Insert Revision :", this.selectedcontent);        
+        //console.log("Insert Revision :", this.selectedcontent);        
         this.projectService.saveRevision(this.projectId, this.documentId, this.businessId, this.sluglineId, this.divId, this.sluglineDivList)
         .subscribe(
             data => {
@@ -126,7 +126,7 @@ export class RevisionModalComponent implements OnInit {
     }
   } else {
     //No revision list, insert content as new and update new revision id in screenplay collection and update content in editor
-    console.log("New Insert Revision :", this.selectedcontent);        
+      //console.log("New Insert Revision :", this.selectedcontent);        
         this.projectService.saveRevision(this.projectId, this.documentId, this.businessId, this.sluglineId, this.divId, this.sluglineDivList)
         .subscribe(
             data => {
@@ -158,7 +158,7 @@ fetchRevision() {
   this.projectService.fetchRevision(this.projectId, this.documentId, this.businessId, this.sluglineId, this.divId)
   .subscribe(
     data => {
-      console.log(data);
+      //console.log(data);
       if(data.success == true) {
         let count = data.revisionListByDiv.length;
         if(count > 0) {
@@ -175,6 +175,7 @@ fetchRevision() {
             //console.log(sluglineDivList);
              this.revisiondata = "";
              for (let [key, revisionObject] of Object.entries(sluglineDivList)) {
+               //console.log(revisionObject);
               if(revisionObject['content']['en']!=undefined) {
                   this.revisiondata = revisionObject['content']['en'];
                   var checked = false;

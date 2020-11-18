@@ -33,9 +33,7 @@
         </div>
 
         <div class="screenplayContentDiv_1">
-
-
-            <div class="editorDiv">
+            <div class="editorDiv" id="screenPlayEditorDiv">
                 <quill-editor [(ngModel)]="editorContent" scrollingContainer="body" [styles]="editorStyle"
                     [modules]="modules" (onFocus)="focus($event)" (onEditorChanged)="changedEditor($event)"
                     (onBlur)="blur($event)" (onEditorCreated)="editorCreated($event)">
