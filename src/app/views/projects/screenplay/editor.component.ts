@@ -130,6 +130,7 @@ export class EditorComponent implements OnInit  {
   saveScenes(scenesObject: any) {
     //console.log("saveScenes function in editor comp");
     console.log(scenesObject);
+    this.scenesList = scenesObject;
     const user = this.authService.userValue;
     //console.log(user);
     let projectId = this.project_id ;
@@ -166,7 +167,7 @@ export class EditorComponent implements OnInit  {
           this.moduleInnerLoading = false;
         }
       );
-    }    
+    } 
   }
 
   openrevision(contentId: any, sluglineId: any, sceneId: any, currentElementHTML: string) {
@@ -197,8 +198,7 @@ export class EditorComponent implements OnInit  {
         break;
       }
     }
-    //console.log("divId==>", contentId, "<==parentSluglineId==>", sluglineId, "<==parentSceneId==>", sceneId, currentElementHTML, "<==selectedRevisionId==>", selectedRevisionId);
-
+    console.log("divId==>", contentId, "<==parentSluglineId==>", sluglineId, "<==parentSceneId==>", sceneId, currentElementHTML, "<==selectedRevisionId==>", selectedRevisionId);
     const revmodal = this.modalService.open( RevisionModalComponent , {ariaLabelledBy: 'modal-basic-title', centered: true});
     revmodal.componentInstance.divId = contentId ; 
     revmodal.componentInstance.sluglineId = sluglineId ; 
@@ -208,9 +208,9 @@ export class EditorComponent implements OnInit  {
     revmodal.componentInstance.currentElementHTML = currentElementHTML ; 
     revmodal.componentInstance.selectedRevisionId = selectedRevisionId ;
     revmodal.result.then((result) => {
-      //console.log(result, result.divId, result.selectedContent);        
+      console.log(result, result.divId, result.selectedContent);        
       //result.selectedRevision
-      //console.log(this.scenesList, sceneId, sluglineId, contentId); 
+      console.log(this.scenesList, sceneId, sluglineId, contentId); 
       for (let [key, sceneObject] of Object.entries(this.scenesList)) {
         if(sceneObject['scene_id'] == sceneId) {
           //console.log("scene id matched");
@@ -237,9 +237,17 @@ export class EditorComponent implements OnInit  {
       //console.log(this.scenesList);   
 
       this.dbScenesObject.scenesList = this.scenesList;
+      console.log("Content", this.editorContent);
 
-      var sceneHTML = this.replaceSceneHtmlContent(this.editorContent, result.divId, result.selectedContent);
-      this.editorContent = sceneHTML;
+      this.editorContent = "";
+      for (let [key, sceneObject] of Object.entries(this.scenesList)) {
+          if(sceneObject['htmlcontent']!=undefined) {
+              this.editorContent += sceneObject['htmlcontent'];
+          }
+      }      
+      //var sceneHTML = this.replaceSceneHtmlContent(this.editorContent, result.divId, result.selectedContent);
+      //this.editorContent = sceneHTML;
+      console.log("After replace revision content", this.editorContent);
       //this.userChanged = true;
       this.saveScenes(this.scenesList);//save changed content to DB
 
