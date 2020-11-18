@@ -33,6 +33,7 @@ export class EditorComponent implements OnInit  {
   userChanged: boolean = false;
   editorContent: string = "";
   moduleInnerLoading: boolean = false;
+  popupOpened: boolean = false;
 
   constructor(
     private datePipe: DatePipe,
@@ -111,6 +112,8 @@ export class EditorComponent implements OnInit  {
                     this.editorContent += sceneObject['htmlcontent'];
                 }
             }
+
+            console.log(this.editorContent);
           }
         }
         //sample content to load and test
@@ -177,7 +180,10 @@ export class EditorComponent implements OnInit  {
     let documentId = this.document_id ;
     let screenplayId = this.screenplay_id ;
     let selectedRevisionId;
-    
+    if(this.popupOpened) {
+      return;
+    }
+    this.popupOpened = true;
 
     for (let [key, sceneObject] of Object.entries(this.scenesList)) {
       if(sceneObject['scene_id'] == sceneId) {
@@ -210,6 +216,7 @@ export class EditorComponent implements OnInit  {
     revmodal.result.then((result) => {
       console.log(result, result.divId, result.selectedContent);        
       //result.selectedRevision
+      this.popupOpened = false;
       console.log(this.scenesList, sceneId, sluglineId, contentId); 
       for (let [key, sceneObject] of Object.entries(this.scenesList)) {
         if(sceneObject['scene_id'] == sceneId) {
@@ -252,6 +259,7 @@ export class EditorComponent implements OnInit  {
       this.saveScenes(this.scenesList);//save changed content to DB
 
     }, (reason) => {
+      this.popupOpened = false;
       //console.log('Err!', reason);
     });
   }

@@ -39,11 +39,11 @@ var BlockId = new Parchment.Attributor.Attribute('id', 'id', {
 Quill.register({'attributors/attribute/id': BlockId}, true);
 Quill.register({'formats/id': BlockId,}, true);
 
-var inlineId = new Parchment.Attributor.Attribute('id', 'id', {
+/*var inlineId = new Parchment.Attributor.Attribute('id', 'id', {
     scope: Parchment.Scope.INLINE
 });
 Quill.register({'attributors/attribute/id': inlineId}, true);
-Quill.register({'formats/id': inlineId,}, true);
+Quill.register({'formats/id': inlineId,}, true);*/
 
 var inlineClass = new Parchment.Attributor.Attribute('class', 'class', {
     scope: Parchment.Scope.INLINE
@@ -383,7 +383,7 @@ export class StoryeditorComponent {
           }
           static create(htmlElement) {
               let node = super.create();
-              //console.log(htmlElement);
+              console.log(htmlElement);
               if(htmlElement == true) {
                 node.setAttribute('id', uuid.v4());
               } else {
@@ -394,7 +394,7 @@ export class StoryeditorComponent {
           }
 
           static value(node) {
-            return node.getAttribute('id');
+            return node;
           }
 
           static formats(domNode) {
@@ -615,7 +615,7 @@ export class StoryeditorComponent {
     ch.forEach(function (node) {
         //console.log(node);
         var domNodeObject = node.domNode;
-        //console.log(domNodeObject);
+        console.log(domNodeObject);
         if (domNodeObject) {
             var divId = domNodeObject.id;
             var isSceneTitle = domNodeObject.dataset.scenetitle;
