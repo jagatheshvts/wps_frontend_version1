@@ -7,6 +7,7 @@ import { MapsAPILoader, AgmMap } from '@agm/core';
 import { } from "googlemaps";
 import { ProjectService } from '@app/shared/services/project.service';
 import { AuthService } from '@app/shared//services/auth.service';
+import { ToastrService } from 'ngx-toastr';
 import {
   NavigationService,
   IMenuItem,
@@ -60,6 +61,7 @@ export class ShootingScheduleComponent implements OnInit {
     private authService: AuthService,
     private navigationService: NavigationService,
     private router: Router,
+    private toastr: ToastrService,
   ) { }
 
   ngOnInit() {
@@ -103,6 +105,7 @@ export class ShootingScheduleComponent implements OnInit {
       this.router.navigate(['/projects/'])
     } else if (this.document_id == null) {
       this.router.navigate(['/projects/', this.project_id , 'documents'])
+      this.toastr.error("Please Select a Document", '', { timeOut: 3000, closeButton: true, progressBar: true });
     }
   }
 
