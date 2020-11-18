@@ -90,7 +90,7 @@ export class EditorComponent implements OnInit  {
     this.projectService.fetchScenes(this.project_id, this.document_id, businessId)
     .subscribe(
       data => {
-        console.log(data);
+        //console.log(data);
         if(data.success == true) {
           let count = data.scenesList.length;
           if(count > 0) {
@@ -170,7 +170,7 @@ export class EditorComponent implements OnInit  {
   }
 
   openrevision(contentId: any, sluglineId: any, sceneId: any, currentElementHTML: string) {
-    console.log("openrevision popup in editor component===>" + contentId);
+    //console.log("openrevision popup in editor component===>" + contentId);
     
     let projectId = this.project_id ;
     let documentId = this.document_id ;
@@ -197,7 +197,8 @@ export class EditorComponent implements OnInit  {
         break;
       }
     }
-    console.log("divId==>", contentId, "<==parentSluglineId==>", sluglineId, "<==parentSceneId==>", sceneId, currentElementHTML, "<==selectedRevisionId==>", selectedRevisionId);
+    //console.log("divId==>", contentId, "<==parentSluglineId==>", sluglineId, "<==parentSceneId==>", sceneId, currentElementHTML, "<==selectedRevisionId==>", selectedRevisionId);
+
     const revmodal = this.modalService.open( RevisionModalComponent , {ariaLabelledBy: 'modal-basic-title', centered: true});
     revmodal.componentInstance.divId = contentId ; 
     revmodal.componentInstance.sluglineId = sluglineId ; 
@@ -207,11 +208,9 @@ export class EditorComponent implements OnInit  {
     revmodal.componentInstance.currentElementHTML = currentElementHTML ; 
     revmodal.componentInstance.selectedRevisionId = selectedRevisionId ;
     revmodal.result.then((result) => {
-      console.log(result, result.divId, result.selectedContent);        
+      //console.log(result, result.divId, result.selectedContent);        
       //result.selectedRevision
-
       //console.log(this.scenesList, sceneId, sluglineId, contentId); 
-
       for (let [key, sceneObject] of Object.entries(this.scenesList)) {
         if(sceneObject['scene_id'] == sceneId) {
           //console.log("scene id matched");
@@ -235,7 +234,9 @@ export class EditorComponent implements OnInit  {
         }
       }
 
-      console.log(this.scenesList);   
+      //console.log(this.scenesList);   
+
+      this.dbScenesObject.scenesList = this.scenesList;
 
       var sceneHTML = this.replaceSceneHtmlContent(this.editorContent, result.divId, result.selectedContent);
       this.editorContent = sceneHTML;
@@ -243,7 +244,7 @@ export class EditorComponent implements OnInit  {
       this.saveScenes(this.scenesList);//save changed content to DB
 
     }, (reason) => {
-      console.log('Err!', reason);
+      //console.log('Err!', reason);
     });
   }
 
@@ -263,7 +264,7 @@ export class EditorComponent implements OnInit  {
    enableClickForRevisionDivs() {
     //console.log("enableClickForTaggedElements called");
     var parentObject = this;
-    $(document).on("click", 'div.divblottype_1, div.divblottype_4', function(){
+    $(document).on("click", '#screenPlayEditorDiv div.divblottype_1, #screenPlayEditorDiv div.divblottype_4', function(){
       var currentElementId = $(this).attr('id');
       var currentElementHTML = $(this).html();
       var parentSluglineId = $(this).prevAll(".divblottype_0").first().attr('id');
