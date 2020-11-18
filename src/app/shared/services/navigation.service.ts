@@ -52,95 +52,122 @@ export class NavigationService {
   constructor() {
     this.projectId = localStorage.getItem('projectId');
     this.documentId = localStorage.getItem('documentId');
-    console.log(this.projectId , this.documentId);
+    console.log("projectId =>",this.projectId , "documentId =>", this.documentId);
   }
   ngOnInit() {
   }
 
   defaultMenu: IMenuItem[] = [
-    /*{
-        name: 'Dashboard',
-        description: 'Lorem ipsum dolor sit amet, consectetur adipisicing elit.',
-        type: 'dropDown',
-        icon: 'i-Bar-Chart',
-        sub: [
-            { icon: 'i-Clock-3', name: 'Version 1', state: '/dashboard/v1', type: 'link' },
-            { icon: 'i-Clock-4', name: 'Version 2', state: '/dashboard/v2', type: 'link' },
-            { icon: 'i-Over-Time', name: 'Version 3', state: '/dashboard/v3', type: 'link' },
-            { icon: 'i-Clock', name: 'Version 4', state: '/dashboard/v4', type: 'link' },
-        ]
-    },*/
-    /*{
-        name: 'Manage Users',
-        description: 'Add/Edit users',
-        type: 'dropDown',
-        icon: 'i-Library',
-        sub: [
-            { icon: 'i-Bell', name: 'List Users', state: '/users/', type: 'link' },
-            { icon: 'i-Split-Horizontal-2-Window', name: 'Add User', state: '/users/add', type: 'link' }
-        ]
-    },*/
     {
-      name: 'Project',
+        name: 'Project',
+        type: 'link',
+        tooltip: 'Documentation',
+        icon: 'i-Safe-Box1',
+        state:'/projects/'
+    },
+
+    {
+      name: 'Sessions',
       description: 'Lorem ipsum dolor sit amet, consectetur adipisicing elit.',
       type: 'dropDown',
-      icon: 'i-Windows-2',
+      icon: 'i-Administrator',
       sub: [
-        { icon: 'i-Add-File', name: 'Project List', state: '/projects/', type: 'link' },
-        { icon: 'i-Bell', name: 'Elements', state: '/projects/elements', type: 'link' },
-        { icon: 'i-Folders', name: 'shooting-schedule', state: '/projects/shooting-schedule', type: 'link' }
+          { icon: 'i-Add-User', name: 'Sign up', state: '/account/register', type: 'link' },
+          { icon: 'i-Checked-User', name: 'Sign in', state: '/account/login', type: 'link' },
+          { icon: 'i-Find-User', name: 'Forgot', state: '/account/forgotpassword', type: 'link' }
       ]
+  },
+  {
+    name: 'Users',
+    description: 'Lorem ipsum dolor sit amet, consectetur adipisicing elit.',
+    type: 'dropDown',
+    icon: 'i-Windows-2',
+    sub: [
+        { icon: 'i-Male', name: 'User Profile', state: '/pages/profile', type: 'link' }
+    ]
+  },
+  {
+    name: 'Contacts',
+    type: 'link',
+    tooltip: 'Documentation',
+    icon: 'i-Support',
+    state: '/projects/'
     },
+
+  ];
+
+  
+  userMenu: IMenuItem[] = [
     {
-      name: 'Shot Lists',
+      name: 'Project',
+      type: 'link',
+      tooltip: 'Project',
+      icon: 'i-Safe-Box1',
+      state:'/projects/'
+    },
+
+    {
+      name: 'Plan',
       description: 'Lorem ipsum dolor sit amet, consectetur adipisicing elit.',
       type: 'dropDown',
       icon: 'i-Computer-Secure',
       sub: [
         // { icon: 'i-Add-File', name: 'Shot Lists & Storyboards', state: '/Shotlist', type: 'link' },
-        { icon: 'i-Add-File', name: 'Shot List', state: '/projects/shot-divisions', type: 'link' },
-        { icon: 'i-Add-File', name: 'Shot List Preview', state: '/projects/shot-divison', type: 'link' },
+        { icon: 'i-File-Edit', name: 'Script Breakdown', state: '/Breakdown', type: 'link' },
+        { icon: 'i-Blinklist', name: 'Shot List', state: '/projects/shot-divisions', type: 'link' },
+        { icon: 'i-Letter-Open', name: 'Shot List Preview', state: '/projects/shot-divison', type: 'link' },
         // { icon: 'i-Add-File', name: 'Shot List', state: '/Shotlist/shot-division', type: 'link' },
       ]
     },
     {
-      name: 'Script Breakdown',
+      name: 'Shoot',
       description: 'Lorem ipsum dolor sit amet, consectetur adipisicing elit.',
       type: 'dropDown',
-      icon: 'i-File-Edit',
+      icon: 'i-Calendar-4',
       sub: [
-        { icon: 'i-File-Edit', name: 'Script Breakdown', state: '/Breakdown', type: 'link' },
+        { icon: 'i-Shuffle-2', name: 'shooting-schedule', state: '/projects/shooting-schedule', type: 'link' },
+        { icon: 'i-Dollar', name: 'Budget', state: '', type: 'link' },
+        { icon: 'i-Calendar', name: 'Call Sheet', state: '', type: 'link' },
       ]
     },
-    /*{
-        name: 'Doc',
-        type: 'extLink',
-        tooltip: 'Documentation',
-        icon: 'i-Safe-Box1',
-        state: 'http://demos.ui-lib.com/gull-doc'
-    }*/
+    {
+        name: 'Reports',
+        type: 'link',
+        tooltip: 'Reports',
+        icon: 'i-Book',
+        state: ''
+    }
   ];
 
 
 
 
   // sets iconMenu as default;
-  menuItems = new BehaviorSubject<IMenuItem[]>(this.defaultMenu);
-  // navigation component has subscribed to this Observable
-  menuItems$ = this.menuItems.asObservable();
+   menuItems = new BehaviorSubject<IMenuItem[]>(this.defaultMenu);
+  // menudefault = new BehaviorSubject<IMenuItem[]>(this.defaultMenu);
+  // // navigation component has subscribed to this Observable
+   menuItems$ = this.menuItems.asObservable();
+   //menudefault$ = this.menudefault.asObservable();
 
   // You can customize this method to supply different menu for
   // different user type.
-  // publishNavigationChange(menuType: string) {
-  //   switch (userType) {
-  //     case 'admin':
-  //       this.menuItems.next(this.adminMenu);
-  //       break;
-  //     case 'user':
-  //       this.menuItems.next(this.userMenu);
-  //       break;
-  //     default:
-  //       this.menuItems.next(this.defaultMenu);
-  //   }
-  // }
+  publishNavigationChange(projectId , documentId) {
+    //console.log(menuType)
+    // switch (userType) {
+    //   case 'admin':
+    //     this.menuItems.next(this.adminMenu);
+    //     break;
+    //   case 'user':
+    //     this.menuItems.next(this.userMenu);
+    //     break;
+    //   default:
+    //     this.menuItems.next(this.defaultMenu);
+    // }
+     if (projectId != null || documentId != null) {
+      this.menuItems.next(this.userMenu);
+          }
+     else if (projectId == null && documentId == null) {
+      this.menuItems.next(this.defaultMenu);
+        }
+  }
 }

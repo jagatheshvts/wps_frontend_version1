@@ -9,9 +9,15 @@ import { CdkDragDrop, moveItemInArray } from '@angular/cdk/drag-drop';
 import { DomSanitizer } from '@angular/platform-browser';
 import { ElementPopupComponent } from './element-popup/element-popup.component';
 import { ToastrService } from 'ngx-toastr';
+import { Router, ActivatedRoute } from '@angular/router';
 import * as uuid from 'uuid';
 declare var angular: any;
 declare var $: any;
+import {
+  NavigationService,
+  IMenuItem,
+  IChildItem
+} from '@app/shared/services/navigation.service';
 
 @Component({
   selector: 'app-breakdown',
@@ -39,6 +45,9 @@ export class BreakdownComponent implements OnInit {
     private BreakdownService:BreakdownService,
     private sanitized: DomSanitizer,
     private toastr: ToastrService,
+    private router: Router,
+    private navigationService: NavigationService,
+    private Activatedroute:ActivatedRoute,
     ) {
 
   }
@@ -78,9 +87,23 @@ export class BreakdownComponent implements OnInit {
     // this.document_id = "5f90df22e208ec2826f14df0";
     this.project_id = localStorage.getItem('projectId');
     this.document_id = localStorage.getItem('documentId');
+  //   this.Activatedroute.paramMap.subscribe(params => { 
+  //     this.project_id = params.get('project_id'); 
+  //     this.document_id = params.get('document_id');
+  // })
     //this.BreakdownService.FetchSceneNameList("5f70c1a22712e3252e8190be", "5f90df22e208ec2826f14df0", '5f65f1dbd07bec2f09f10ac3')
+    this.check();
     this.GetBreakdownData();
     this.enableClickForTaggedElements();
+    this.navigationService.publishNavigationChange(this.project_id, this.document_id);
+  }
+
+  check(){
+    if (this.project_id == null && this.document_id == null) {
+      this.router.navigate(['/projects/'])
+    } else if (this.document_id == null) {
+      this.router.navigate(['/projects/', this.project_id , 'documents'])
+    }
   }
 
   GetBreakdownData() {

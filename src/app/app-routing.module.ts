@@ -6,6 +6,7 @@ import { AuthLayoutComponent } from './shared/components/layouts/auth-layout/aut
 import { BlankLayoutComponent } from './shared/components/layouts/blank-layout/blank-layout.component';
 //import { AdminLayoutSidebarCompactComponent } from './shared/components/layouts/admin-layout-sidebar-compact/admin-layout-sidebar-compact.component';
 import { AdminLayoutSidebarLargeComponent } from './shared/components/layouts/admin-layout-sidebar-large/admin-layout-sidebar-large.component';
+//import{HeaderSidebarLargeComponent} from './shared/components/layouts/admin-layout-sidebar-large/header-sidebar-large/header-sidebar-large.component'
 
 const accountModule = () => import('./views/account/account.module').then(x => x.AccountModule);
 //const usersModule = () => import('./views/users/users.module').then(x => x.UsersModule);

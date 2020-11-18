@@ -7,6 +7,12 @@ import { MapsAPILoader, AgmMap } from '@agm/core';
 import { } from "googlemaps";
 import { ProjectService } from '@app/shared/services/project.service';
 import { AuthService } from '@app/shared//services/auth.service';
+import {
+  NavigationService,
+  IMenuItem,
+  IChildItem
+} from '@app/shared/services/navigation.service';
+import { Router, ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-shooting-schedule',
@@ -52,11 +58,15 @@ export class ShootingScheduleComponent implements OnInit {
     private ngZone: NgZone,
     private projectService: ProjectService,
     private authService: AuthService,
+    private navigationService: NavigationService,
+    private router: Router,
   ) { }
 
   ngOnInit() {
     this.project_id = localStorage.getItem('projectId');
     this.document_id = localStorage.getItem('documentId');
+    this.navigationService.publishNavigationChange(this.project_id, this.document_id);
+    this.check();
 
     this.zoom = 8;
     this.latitude = 39.8282;
@@ -86,6 +96,14 @@ export class ShootingScheduleComponent implements OnInit {
       });
     });
     this.fetchScenes();
+  }
+
+  check(){
+    if (this.project_id == null && this.document_id == null) {
+      this.router.navigate(['/projects/'])
+    } else if (this.document_id == null) {
+      this.router.navigate(['/projects/', this.project_id , 'documents'])
+    }
   }
 
   private setCurrentPosition() {
