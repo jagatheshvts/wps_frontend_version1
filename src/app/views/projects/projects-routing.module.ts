@@ -7,6 +7,9 @@ import { ProjectdashboardComponent } from './projectdashboard/projectdashboard.c
 import { DocumentsComponent } from './documents/documents.component';
 import { ShotDivisonComponent } from './shot-divison/shot-divison.component';
 import { ShotDivisionsComponent} from './shot-divisions/shot-divisions.component';
+import { DepartmentsComponent } from './departments/departments.component';
+import { ElementlistComponent} from './elements/elementlist/elementlist.component'
+
 
 const screenplayModule = () => import('./screenplay/screenplay.module').then(x => x.ScreenplayModule);
 
@@ -15,7 +18,14 @@ const routes: Routes = [
     path: '', component: ProjectsComponent
   },
   {
-    path: 'elements', component: ElementsComponent
+    path: 'category', component: ElementsComponent
+
+  },
+  {
+    path: 'departments', component: DepartmentsComponent
+  },
+  {
+    path: 'elementlist', component: ElementlistComponent
 
   },
   {

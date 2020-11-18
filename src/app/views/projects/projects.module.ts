@@ -29,6 +29,8 @@ import { MatInputModule } from '@angular/material/input';
 import {NgbModule} from '@ng-bootstrap/ng-bootstrap';
 import { DocumentEditorAllModule } from '@syncfusion/ej2-angular-documenteditor';
 import { ShotDivisionsComponent } from './shot-divisions/shot-divisions.component';
+import { DepartmentsComponent } from './departments/departments.component';
+import { ElementlistComponent } from './elements/elementlist/elementlist.component';
 
 @NgModule({
   declarations: [ProjectsComponent,
@@ -37,7 +39,10 @@ import { ShotDivisionsComponent } from './shot-divisions/shot-divisions.componen
     ProjectdashboardComponent,
     DocumentsComponent,
     ShootingScheduleComponent,
-    ShotDivisionsComponent],
+    ShotDivisionsComponent,
+    ElementlistComponent,
+    DepartmentsComponent
+  ],
     
   entryComponents: [ProjectModalComponent],
   imports: [

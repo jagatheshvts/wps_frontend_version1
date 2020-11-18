@@ -79,8 +79,9 @@ export class NavigationService {
             icon: 'i-Windows-2',
             sub: [
                 { icon: 'i-Add-File', name: 'Project List', state: '/projects/', type: 'link' },
-                { icon: 'i-Bell', name: 'Elements', state: '/projects/elements', type: 'link' },
-                { icon: 'i-Folders', name: 'shooting-schedule', state: '/projects/shooting-schedule', type: 'link' }
+                { icon: 'i-Bell', name: 'Category', state: '/projects/category', type: 'link' },
+                { icon: 'i-Folders', name: 'shooting-schedule', state: '/projects/shooting-schedule', type: 'link' },
+                { icon: 'i-Gear', name: 'Departments', state: './projects/departments', type:'link'}
             ]
         },
         {
@@ -104,6 +105,15 @@ export class NavigationService {
                 { icon: 'i-File-Edit', name: 'Script Breakdown', state: '/Breakdown', type: 'link' },
             ]
         },
+        {
+            name: 'ShootLocations',
+            description: 'Add your locations here.',
+            type: 'dropDown',
+            icon: 'i-Map-Marker',
+            sub: [
+                { icon: 'i-Map-Marker', name: 'Shoot Locations', state: '/shootlocations', type: 'link' },
+            ]
+        }
         /*{
             name: 'Doc',
             type: 'extLink',
