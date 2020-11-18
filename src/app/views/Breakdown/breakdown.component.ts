@@ -44,7 +44,7 @@ export class BreakdownComponent implements OnInit {
   }
   content0: string = "";
   selectedText: string = '';
-
+  choosenSlugLine: any;
   project_id: string = "";
   document_id: string = "";
   screenplay_id: string = "";
@@ -178,6 +178,7 @@ export class BreakdownComponent implements OnInit {
   }
 
   public selectSlugLine(slugline_id: any) {
+    this.choosenSlugLine = slugline_id;
     var index = 0;
     for (let [key, slugline] of Object.entries(this.sluglinesList)) {
       if(slugline['slugline_id'] == slugline_id) {

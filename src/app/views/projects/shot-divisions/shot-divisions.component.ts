@@ -33,10 +33,11 @@ export class ShotDivisionsComponent implements OnInit {
   selectedText: string = '';
   Scenes: any = this.share.scenesList;
   scenesList: any;
-
+  choosenSlugLine: any;
   project_id: string = "";
   document_id: string = "";
   screenplay_id: string = "";
+  Highlightindex: any;
 
   allScenesList: any = [];
   selectedSceneId: any;
@@ -170,6 +171,7 @@ export class ShotDivisionsComponent implements OnInit {
   }
 
   public selectSlugLine(slugline_id: any) {
+    this.choosenSlugLine = slugline_id;
     var index = 0;
     console.log(index);
     for (let [key, slugline] of Object.entries(this.sluglinesList)) {
@@ -350,6 +352,8 @@ export class ShotDivisionsComponent implements OnInit {
   }
 
   HighlightSD(count) {
+
+    this.Highlightindex = count;
 
     $('.ql-editor>div').removeClass("highlight");
 
