@@ -22,9 +22,14 @@
                   <button type="button" class="butcss1"  ngbPopover="comments"
                   triggers="mouseenter:mouseleave"><i class="i-Speach-Bubbles"></i></button>
 
-                  <!-- <button type="button" ejs-class="btn btn-outline-secondary m-1 pop" ngbPopover="Share" tooltip='share'
-                  triggers="mouseenter:mouseleave" class="butcss1 with-marigin-right" (click)="open(sharewindow)"><i class="i-Left"></i>
-                  </button> -->
+                  <button type="button" class="butcss1" ngbPopover="New Camera Shot" [matMenuTriggerFor]="Sortmenu"
+                    triggers="mouseenter:mouseleave"><i class="i-Receipt-4 iconcss"></i></button>
+                   <!-- (click)="AddShotcamera()" -->
+                   <mat-menu #Sortmenu="matMenu">
+                    <button mat-menu-item style="outline: none;" (click)="groupBy($event, 'sceneno');">Scene No.</button>
+                    <button mat-menu-item style="outline: none;" (click)="groupBy($event, 'sluglineid');">Slugline No.</button>
+                    <button mat-menu-item style="outline: none;" (click)="groupBy($event, 'sequence');">sequence</button>
+                </mat-menu>
 
                   <button class="butcss1 cls" [matMenuTriggerFor]="menu">ooo</button>
                       <mat-menu #menu="matMenu">
@@ -48,7 +53,7 @@
 
 <br>
 
-<div class="row">
+<!-- <div class="row">
   <div class="row header">
       <div class="col-md-1">SC.No</div>
       <div class="col-md-1" style="padding: 0px;">SL.No</div>
@@ -63,8 +68,7 @@
   </div>
   <div class="card o-hidden" style="width:100%">
     <div id="id0" cdkDropList class="example-list hi" (cdkDropListDropped)="drop($event)" #div>
-      <div
-        class="example-box hello" *ngFor="let movie of arr" cdkDrag>
+      <div class="example-box hello" *ngFor="let movie of users" cdkDrag>
 
         <div class="col-md-12 row" style="width: 100%;">
           <div class="col-md-1">{{movie.sceneno}}</div>
@@ -72,14 +76,14 @@
           <div class="col-md-1" style="padding: 0px;">{{movie.context}}</div>
           <div class="col-md-2" style="padding: 0px;">{{movie.setting}}
               <div>
-                  <label class="desc">Description</label>
+                  <label class="desc">{{movie.Description}}</label>
               </div>
           </div>
           <div class="col-md-1" style="text-transform: uppercase;">{{movie.sequence}}</div>
           <div class="col-md-1">
-            <span class="badge badge-light bmar">{{movie.castid}}</span>
-            <!-- <span class="badge badge-light bmar">{{movie.CastId[1]}}</span>
-            <span class="badge badge-light bmar">{{movie.CastId[2]}}</span> -->
+            <span class="badge badge-light bmar">{{movie.castid[0]}}</span>
+            <span class="badge badge-light bmar">{{movie.castid[1]}}</span>
+            <span class="badge badge-light bmar">{{movie.castid[2]}}</span>
           </div>
           <div class="col-md-2" style="display: flex; padding-left: 20px;">
               <span class="material-icons loc">place</span>
@@ -87,9 +91,9 @@
               <div class="assloc" (click)="open(modalBasic)">Assign Location</div>
           </div>
           <div class="col-md-1">{{movie.pages}}</div>
-          <div class="col-md-1">
-            <input *ngIf='movie.esth != ""' type="text" style="width: 50%; border: none; outline: none;" placeholder="#">
-            <input type="text" style="width: 50%; border: none; outline: none;" placeholder="#">
+          <div class="col-md-1">-->
+            <!-- <input *ngIf='movie.esth != ""' type="text" style="width: 50%; border: none; outline: none;" placeholder="#"> -->
+            <!-- <input type="text" style="width: 50%; border: none; outline: none;" placeholder="#">
           </div>
           <div class="col-md-1" style="display: flex;">
               <span class="material-icons ext" matTooltip="Shot List">support</span>
@@ -99,11 +103,10 @@
         </div>
       </div>
     </div>
-    <!-- <div class="example-box" cdkDrag #div></div> -->
   </div>
-</div>
+</div> -->
 
-<div class="container-fluid" style="padding: 45px;">
+<!-- <div class="container-fluid" style="padding: 45px;">
 <div class="row">
   <div class="col-md-12">
     <div class="form-group">
@@ -120,7 +123,7 @@
   </agm-map>
 </div>
 </div>
-</div>
+</div> -->
 
 
 <ng-template #modalBasic let-modal>
@@ -147,6 +150,51 @@
   </div>
 </ng-template>
 
+<mat-table [dataSource]="dataSource" class="mat-elevation-z8" cdkDropList #table #list="cdkDropList"
+[cdkDropListData]="dataSource.data" (cdkDropListDropped)="drop($event)" id="table">
 
+<!-- <mat-table [dataSource]="dataSource" class="mat-elevation-z8" cdkDropList (cdkDropListDropped)="drop($event)"> -->
+
+
+	<ng-container *ngFor="let column of columns; let i = index" matColumnDef="{{ column.field }}">
+		<mat-header-cell *matHeaderCellDef>{{ column.field }}
+
+			<!-- <button class="grid-view-header-menu"
+        mat-icon-button [matMenuTriggerFor]="menu" >
+        <mat-icon >menu</mat-icon>
+      </button>
+
+			<mat-menu #menu>
+				<button mat-menu-item (click)="groupBy($event, column);">Group By This Field</button>
+				<button mat-menu-item (click)="unGroupBy($event, column);" >Ungroup</button>
+			</mat-menu> -->
+
+    </mat-header-cell>
+    
+      <!-- <mat-cell *matCellDef="let row" >{{ row[column.field] }}</mat-cell> -->
+      <mat-cell *matCellDef="let row" >{{ row[column.field] }}</mat-cell>
+    
+	</ng-container>
+
+  <mat-header-row mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+  
+	<mat-row *matRowDef="let row; columns: displayedColumns;"  cdkDrag></mat-row>
+
+	<!-- Group header -->
+
+
+	<!-- <mat-row *matRowDef="let row; columns: ['groupHeader']; when: isGroup" (click)="groupHeaderClick(row)" style="background: #80808029 !important;"> </mat-row> -->
+	<mat-footer-row mat-footer-row *matRowDef="let row; columns: ['groupHeader']; when: isGroup" style="background: #80808029 !important;" cdkDrag> </mat-footer-row>
+
+	<ng-container matColumnDef="groupHeader">
+		<mat-footer-cell colspan="999" *matCellDef="let group">
+			<!-- <mat-icon *ngIf="group.expanded">expand_less</mat-icon>
+			<mat-icon *ngIf="!group.expanded">expand_more</mat-icon>
+      <strong>{{groupByColumns[group.level-1]}} = {{group[groupByColumns[group.level-1]]}} ({{group.totalCounts}})</strong> -->
+      <div style="margin-left: 45%;">------Day Break-------</div>
+		</mat-footer-cell>
+	</ng-container>
+
+</mat-table>
 
 

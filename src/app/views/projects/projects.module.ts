@@ -30,6 +30,7 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { DocumentEditorAllModule } from '@syncfusion/ej2-angular-documenteditor';
 import { ShotpopupComponent } from './shot-divisions/shotpopup/shotpopup.component';
 import { ShotDivisionsComponent } from './shot-divisions/shot-divisions.component';
+import {MatTableModule} from '@angular/material/table';
 
 @NgModule({
   declarations: [ProjectsComponent,
@@ -64,7 +65,7 @@ import { ShotDivisionsComponent } from './shot-divisions/shot-divisions.componen
     MatTooltipModule,
     MatExpansionModule, DocumentEditorAllModule,
     MatCheckboxModule, MatSelectModule, DragDropModule,
-    MatTabsModule, MatInputModule, ScrollingModule, NgbModule,
+    MatTabsModule, MatInputModule, ScrollingModule, NgbModule,MatTableModule,
     QuillModule.forRoot(),
     AgmCoreModule.forRoot({
       //apiKey: 'AIzaSyBrq1je1sWFJluYR3IiK2EyAcH0_2hU7s4',
