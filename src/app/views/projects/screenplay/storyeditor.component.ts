@@ -652,7 +652,7 @@ export class StoryeditorComponent {
                     "class_name": domNodeObject.className,
                     "offset_height": parseInt(domNodeObject.offsetHeight) + parseInt(marginHeight),
                     "type": blockType,
-                    "numbering": isSceneTitle,
+                    "numbering": currentSceneTitleNumber,
                     "content": {
                         "en":  domNodeObject.innerHTML
                     }
@@ -688,7 +688,7 @@ export class StoryeditorComponent {
                         "div_id": divId,
                         "class_name": domNodeObject.className,
                         "offset_height": parseInt(domNodeObject.offsetHeight) + parseInt(marginHeight),
-                        "numbering": isSlugline,
+                        "numbering": currentSluglineNumber,
                         "content": {
                             "en":  domNodeObject.innerHTML
                         },
@@ -702,6 +702,7 @@ export class StoryeditorComponent {
                             "en": sluglineScript ? sluglineScript.exactTime : ""
                         }
                     };
+                    //domNodeObject.setAttribute("data-scenetitle", currentSceneTitleNumber);
                     //console.log(tempHeadingTempJson);
                     sluglineTempObject["slugline_id"] = divId;
                     sluglineId = divId;
