@@ -383,7 +383,7 @@ export class StoryeditorComponent {
           }
           static create(htmlElement) {
               let node = super.create();
-              console.log(htmlElement);
+              //console.log(htmlElement);
               if(htmlElement == true) {
                 node.setAttribute('id', uuid.v4());
               } else {
@@ -615,7 +615,7 @@ export class StoryeditorComponent {
     ch.forEach(function (node) {
         //console.log(node);
         var domNodeObject = node.domNode;
-        console.log(domNodeObject);
+        //console.log(domNodeObject);
         if (domNodeObject) {
             var divId = domNodeObject.id;
             var isSceneTitle = domNodeObject.dataset.scenetitle;
