@@ -8,6 +8,7 @@ import { AuthService } from '@app/shared/services/auth.service';
 import { BreakdownService } from '@app/shared/services/breakdown.service';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { DomSanitizer } from '@angular/platform-browser'
+import { ToastrService } from 'ngx-toastr';
 import * as uuid from 'uuid';
 import { ShotpopupComponent } from '../shot-divisions/shotpopup/shotpopup.component';
 // import * as $ from 'jquery';
@@ -82,6 +83,7 @@ export class ShotDivisionsComponent implements OnInit {
     private router: Router,
     private navigationService: NavigationService,
     private Activatedroute:ActivatedRoute,
+    private toastr: ToastrService,
   ) {
 
   }
@@ -103,6 +105,7 @@ export class ShotDivisionsComponent implements OnInit {
       this.router.navigate(['/projects/'])
     } else if (this.document_id == null) {
       this.router.navigate(['/projects/', this.project_id , 'documents'])
+      this.toastr.error("Please Select a Document", '', { timeOut: 3000, closeButton: true, progressBar: true });
     }
   }
 

@@ -8,8 +8,18 @@
 }
 
 .modal-content{
-  width: 650px;
-  height: 500px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 145%;
+  pointer-events: auto;
+  background-color: #fff;
+  background-clip: padding-box;
+  border: 1px solid rgba(0,0,0,.2);
+  border-radius: .3rem;
+  outline: 0;
+  height: 510px;
+  margin-left: -65px;
 }
 
 .padding {
@@ -141,7 +151,7 @@ h2{
 
 .documentBorder{
   border-bottom: 1px solid #e9e9e9 !important;
-  padding: 31px 0px 51px 0px !important;
+  padding: 20px 0px 45px 0px !important;
 }
 .line{
   border-bottom: gray;
@@ -170,13 +180,21 @@ h2{
 margin-top: 16px !important;
 }
 
+.lefhead{
+  
+  font-weight: 400 !important;
+  color: #949090 !important;
+  font-size: 18px !important;
+  padding: 0px 0px 0px 10px !important;
+
+}
+
 .i0{
-  font-size: 24px;
-  // border: 1px solid #d7d7d7;
+  font-size: 20px;
   border-radius: 4px;
-  padding: 9px;
-  color: #259dff;
-  margin-left: 48px !important;
+  padding: 12px;
+  color: #979da2;
+  margin-left: 20px !important;
 }
 .i1{
   font-size: 29px !important;
@@ -194,6 +212,13 @@ margin-top: 16px !important;
 
 .text-center{
   text-align: center;
+}
+
+.doctext{
+  font-size: 14px !important;
+    font-weight: 400 !important;
+    color: #777777 !important;
+
 }
 
 .modal-body.share-modal.title-row {
