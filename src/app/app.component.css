@@ -48,7 +48,7 @@
 }
 :host ::ng-deep .ql-editor .divblottype_0::before, :host ::ng-deep .ql-editor .divblottype_0::after {
   width: calc(16px*2.5);
-  content: attr(data-slugline);
+  content: attr(data-sceneslugnumber);
   position: absolute;
 }
 :host ::ng-deep .ql-editor .divblottype_0, :host ::ng-deep .ql-editor .divblottype_1, :host ::ng-deep .ql-editor .divblottype_2, :host ::ng-deep .ql-editor .divblottype_6, :host ::ng-deep .ql-editor .divblottype_7, :host ::ng-deep .ql-editor .divblottype_9, :host ::ng-deep .ql-editor .divblottype_10 {

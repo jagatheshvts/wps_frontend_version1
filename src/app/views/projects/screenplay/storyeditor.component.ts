@@ -75,6 +75,12 @@ var ScriptDataSceneTitle = new Parchment.Attributor.Attribute('data-scenetitle',
 Quill.register({'attributors/attribute/data-scenetitle': ScriptDataSceneTitle}, true);
 Quill.register({'formats/data-scenetitle': ScriptDataSceneTitle}, true);
 
+var ScriptDataSceneSluglineNumber = new Parchment.Attributor.Attribute('data-sceneslugnumber', 'data-sceneslugnumber', {
+    scope: Parchment.Scope.BLOCK_BLOT
+});
+Quill.register({'attributors/attribute/data-sceneslugnumber': ScriptDataSceneSluglineNumber}, true);
+Quill.register({'formats/data-sceneslugnumber': ScriptDataSceneSluglineNumber}, true);
+
 @Component({
   selector: 'app-storyeditor',
   templateUrl: './storyeditor.component.html',
@@ -511,6 +517,21 @@ export class StoryeditorComponent {
                     delete match.attributes['data-slugline'];
                 }
 
+                var isSluglineNumber = attrs.sceneslugnumber === true;
+                if (isSluglineNumber) {
+                    var sceneSluglineNumber = attrs['data-sceneslugnumber'];
+                    if (l > 0) {
+                        ch.forEach(function (node) {
+                            var s = node && node.dataset ? node.dataset.sceneslugnumber : null;
+                            if (s && s.toLowerCase() === sceneSluglineNumber) {
+                                delete match.attributes['data-sceneslugnumber'];
+                            }
+                        });
+                    }
+                } else {
+                    delete match.attributes['data-sceneslugnumber'];
+                }
+
                 delete match.attributes['style'];
 
             }
@@ -713,7 +734,7 @@ export class StoryeditorComponent {
                     sluglineTempObject["slugline_elements_data"] = elementsDataList;
 
                     if(sluglineScript.location && isSlugline) {
-                        let locationName = sluglineScript.location;
+                        let locationName = sluglineScript.location.toLowerCase;
                         if(sluglineLocationTempArray.indexOf(locationName) === -1) {
                             sluglineLocationTempArray.push(locationName);
                         }
@@ -723,8 +744,6 @@ export class StoryeditorComponent {
                     }
                     prevSluglineNumber = currentSluglineNumber;
                 } else {
-                    var selectedRevisionId = parentObject.checkDivSelectedRevisionIds(sceneId, sluglineId, divId);//to get previous revision id for the div
-
                     var tempBodyTypeJson = {
                         "div_id": divId,
                         "class_name": domNodeObject.className,
@@ -735,14 +754,20 @@ export class StoryeditorComponent {
                         "dir": "ltr",
                         "omitted": false,
                         "locked": false,
-                        "revision": selectedRevisionId,
+                        "revision": "",
                         "content": {
                             "en":  domNodeObject.innerHTML
                         }
                     };
+                    if(blockType == "action" || blockType == "dialogue") {
+                        var selectedRevisionId = parentObject.checkDivSelectedRevisionIds(sceneId, sluglineId, divId);//to get previous revision id for the div
+                        if(selectedRevisionId) {
+                            tempBodyTypeJson.revision = selectedRevisionId;
+                        }
+                    }
                     sluglineBodyTempArray.push(tempBodyTypeJson);
                     if(blockType == "character") {
-                        let characterName = domNodeObject.innerHTML;
+                        let characterName = domNodeObject.innerHTML.toLowerCase;
                         if(sluglineCharacterTempArray.indexOf(characterName) === -1) {
                             sluglineCharacterTempArray.push(characterName);
                         }
@@ -1426,6 +1451,7 @@ static processEmptySluglineNumber = function(_this, next) {
     var node, i = 0, j = 0, k = 0,
         ch = _this.editor.scroll.children,
         l = ch && ch.length > 0 ? ch.length : 0;
+    var parentSceneNumber;
     if (l > 0) {
         while ((node = (i === 0 ? ch.head : node.next)) && i < l) {
             if (!node) {
@@ -1435,6 +1461,9 @@ static processEmptySluglineNumber = function(_this, next) {
             if (StoryeditorComponent.getBlotType(node) === StoryeditorComponent.BlotTypes.slugline.value) {
                 var s = StoryeditorComponent.getSluglineNumber(node.domNode, node), sn;
                 sn = j + 1;
+                console.log("Parent Scene Numbering==>", parentSceneNumber, "Slugline Numbering==>", sn);
+                node.domNode.setAttribute("data-sceneslugnumber", parentSceneNumber + "." + sn);//scene slugline number - 1.1,2.2 - concat scene number and slugline number
+                node.domNode.dataset.sceneslugnumber = parentSceneNumber + "." + sn;
                 if (next(node, s, sn)) {
                     break;
                 }
@@ -1442,6 +1471,7 @@ static processEmptySluglineNumber = function(_this, next) {
             } else if (StoryeditorComponent.getBlotType(node) === StoryeditorComponent.BlotTypes.scenetitle.value) {
                 var s = StoryeditorComponent.getSluglineNumber(node.domNode, node), sn;
                 sn = k + 1;
+                parentSceneNumber = sn;
                 if (next(node, s, sn)) {
                     break;
                 }
