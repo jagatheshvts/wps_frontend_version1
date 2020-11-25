@@ -1,16 +1,21 @@
 import { ProjectdashboardComponent } from './projectdashboard/projectdashboard.component';
-import { Component, OnInit, } from '@angular/core';
+import { Component, OnInit, Injectable } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ProjectService } from '@app/shared/services/project.service';
 import { ProjectModalComponent } from './project-modal/project-modal.component';
-import { Router, NavigationExtras } from '@angular/router';
+import { Router, NavigationExtras, ActivatedRoute } from '@angular/router';
+import {SidebarLargeComponent} from '@app/shared/components/layouts/admin-layout-sidebar-large/sidebar-large/sidebar-large.component.ts';
+import {
+  NavigationService,
+  IMenuItem,
+  IChildItem
+} from '@app/shared/services/navigation.service';
 
 @Component({
   selector: 'app-projects',
   templateUrl: './projects.component.html',
   styleUrls: ['./projects.component.scss']
 })
-
 
 export class ProjectsComponent implements OnInit {
 
@@ -29,14 +34,29 @@ export class ProjectsComponent implements OnInit {
   fileToUpload: File = null;
   projects: any[] = [];
 
+  project_id: string = null;
+  document_id: string = null;
+
   constructor(
     private modalService: NgbModal,
     private projectService: ProjectService,
     private router: Router,
+    private SidebarLargeComponent: SidebarLargeComponent,
+    private navigationService: NavigationService,
+    private Activatedroute:ActivatedRoute,
   ) { }
 
   ngOnInit(): void {
+    localStorage.removeItem('projectId');
+    localStorage.removeItem('documentId');
+    this.Activatedroute.paramMap.subscribe(params => { 
+      this.project_id = params.get('project_id'); 
+      this.document_id = params.get('document_id');
+  })
     this.getAllProjects();
+    // debugger
+    //.SidebarLargeComponent.navfunction(this.projectId, this.documentId);
+    this.navigationService.publishNavigationChange(this.project_id, this.document_id);
   }
 
   getAllProjects() {
@@ -83,6 +103,7 @@ export class ProjectsComponent implements OnInit {
     
     // Navigate to the screenplay page with extras
     this.router.navigate(['/projects/', projectId, 'documents']);
+    localStorage.setItem('projectId', projectId);
   }
 
 

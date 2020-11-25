@@ -1,151 +1,151 @@
 <div class="container-fluid">
 
-    <div class="col-md-12 row">
-        <div class="col-md-7 breadcrumb">
-            <h2 class="pagehead">Shooting Schedule</h2>
-                <ul>
-                  <li><a href="../projects">Projects</a></li>
-                  <li><a href="#">Schedule</a></li>
-                  <li><a href="../Shooting-Schedule">Shooting Schedule</a></li>
-                  <!-- <li>Document</li> -->
-                </ul>
-        </div>
+  <div class="col-md-12 row">
+      <div class="col-md-7 breadcrumb">
+          <h2 class="pagehead">Shooting Schedule</h2>
+              <ul>
+                <li><a href="../projects">Projects</a></li>
+                <li><a href="#">Schedule</a></li>
+                <li><a href="../Shooting-Schedule">Shooting Schedule</a></li>
+                <!-- <li>Document</li> -->
+              </ul>
+      </div>
 
-        <div class="col-md-5 text-right">
+      <div class="col-md-5 text-right">
 
-                    <input id="open_sfdt" #open_sfdt class="btn btn-outline-secondary m-1"
-                    style="position:fixed; left:-100em" type="file" (change)="onFileChange($event)" accept=".sfdt"/>
+                  <input id="open_sfdt" #open_sfdt class="btn btn-outline-secondary m-1"
+                  style="position:fixed; left:-100em" type="file" (change)="onFileChange($event)" accept=".sfdt"/>
 
-                    <button  ejs-button (click)="onFileOpenClick()" ejs-class="btn btn-outline-secondary m-1"
-                    tooltip tooltip-placement="bottom" class="butcss1 with-marigin-left">Import script</button>
+                  <button  ejs-button (click)="onFileOpenClick()" ejs-class="btn btn-outline-secondary m-1"
+                  tooltip tooltip-placement="bottom" class="butcss1 with-marigin-left">Import script</button>
 
-                    <button type="button" class="butcss1"  ngbPopover="comments"
-                    triggers="mouseenter:mouseleave"><i class="i-Speach-Bubbles"></i></button>
+                  <button type="button" class="butcss1"  ngbPopover="comments"
+                  triggers="mouseenter:mouseleave"><i class="i-Speach-Bubbles"></i></button>
 
-                    <!-- <button type="button" ejs-class="btn btn-outline-secondary m-1 pop" ngbPopover="Share" tooltip='share'
-                    triggers="mouseenter:mouseleave" class="butcss1 with-marigin-right" (click)="open(sharewindow)"><i class="i-Left"></i>
-                    </button> -->
+                  <!-- <button type="button" ejs-class="btn btn-outline-secondary m-1 pop" ngbPopover="Share" tooltip='share'
+                  triggers="mouseenter:mouseleave" class="butcss1 with-marigin-right" (click)="open(sharewindow)"><i class="i-Left"></i>
+                  </button> -->
 
-                    <button class="butcss1 cls" [matMenuTriggerFor]="menu">ooo</button>
-                        <mat-menu #menu="matMenu">
-                            <button mat-menu-item style="outline: none;" onclick="window.print()">print</button>
-                            <button mat-menu-item style="outline: none;">Full preview</button>
-                            <button mat-menu-item style="outline: none;">Tutorial</button>
+                  <button class="butcss1 cls" [matMenuTriggerFor]="menu">ooo</button>
+                      <mat-menu #menu="matMenu">
+                          <button mat-menu-item style="outline: none;" onclick="window.print()">print</button>
+                          <button mat-menu-item style="outline: none;">Full preview</button>
+                          <button mat-menu-item style="outline: none;">Tutorial</button>
 
-                        </mat-menu> 
-        </div>
+                      </mat-menu>
+      </div>
 
-    </div>
+  </div>
 </div>
 
 <div class="separator-breadcrumb border-top">
 </div>
 
 <div class="row">
-    <div class="col-md-12">
+  <div class="col-md-12">
 </div>
 </div>
 
 <br>
 
 <div class="row">
-    <div class="row header">
-        <div class="col-md-1">SC.No</div>
-        <div class="col-md-1" style="padding: 0px;">SL.No</div>
-        <div class="col-md-1" style="padding: 0px;">I/E</div>
-        <div class="col-md-2" style="padding: 0px;">Slug Line Setting</div>
-        <div class="col-md-1">D/N</div>
-        <div class="col-md-1">Cast ID</div>
-        <div class="col-md-2" style="padding-left: 30px;">Shoot Location</div>
-        <div class="col-md-1">Pages</div>
-        <div class="col-md-1">EST.(H)</div>
-        <div class="col-md-1"></div>
-    </div>
-    <div class="card o-hidden" style="width:100%">
-      <div id="id0" cdkDropList class="example-list hi" (cdkDropListDropped)="drop($event)" #div>
-        <div
-          class="example-box hello" *ngFor="let movie of arr" cdkDrag>
-  
-          <div class="col-md-12 row" style="width: 100%;">
-            <div class="col-md-1">{{movie.sceneno}}</div>
-            <div class="col-md-1" style="padding: 0px;">SL{{movie.numbering}}</div>
-            <div class="col-md-1" style="padding: 0px;">{{movie.context}}</div>
-            <div class="col-md-2" style="padding: 0px;">{{movie.setting}}
-                <div>
-                    <label class="desc">Description</label>
-                </div>          
-            </div>
-            <div class="col-md-1" style="text-transform: uppercase;">{{movie.sequence}}</div>
-            <div class="col-md-1">
-              <span class="badge badge-light bmar">{{movie.castid}}</span>
-              <!-- <span class="badge badge-light bmar">{{movie.CastId[1]}}</span>
-              <span class="badge badge-light bmar">{{movie.CastId[2]}}</span> -->
-            </div>
-            <div class="col-md-2" style="display: flex; padding-left: 20px;">
-                <span class="material-icons loc">place</span>
-                <div *ngIf='movie.shootloctaion != ""' class="assloc" (click)="open(modalBasic)">{{movie.shootloctaion}}</div>
-                <div class="assloc" (click)="open(modalBasic)">Assign Location</div>
-            </div>
-            <div class="col-md-1">{{movie.pages}}</div>
-            <div class="col-md-1">
-              <input *ngIf='movie.esth != ""' type="text" style="width: 50%; border: none; outline: none;" placeholder="#">
-              <input type="text" style="width: 50%; border: none; outline: none;" placeholder="#">
-            </div>
-            <div class="col-md-1" style="display: flex;">
-                <span class="material-icons ext" matTooltip="Shot List">support</span>
-                <span class="material-icons ext" matTooltip="Breakdown">layers</span>
-                <span class="material-icons ext">more_vert</span>
-            </div>
+  <div class="row header">
+      <div class="col-md-1">SC.No</div>
+      <div class="col-md-1" style="padding: 0px;">SL.No</div>
+      <div class="col-md-1" style="padding: 0px;">I/E</div>
+      <div class="col-md-2" style="padding: 0px;">Slug Line Setting</div>
+      <div class="col-md-1">D/N</div>
+      <div class="col-md-1">Cast ID</div>
+      <div class="col-md-2" style="padding-left: 30px;">Shoot Location</div>
+      <div class="col-md-1">Pages</div>
+      <div class="col-md-1">EST.(H)</div>
+      <div class="col-md-1"></div>
+  </div>
+  <div class="card o-hidden" style="width:100%">
+    <div id="id0" cdkDropList class="example-list hi" (cdkDropListDropped)="drop($event)" #div>
+      <div
+        class="example-box hello" *ngFor="let movie of arr" cdkDrag>
+
+        <div class="col-md-12 row" style="width: 100%;">
+          <div class="col-md-1">{{movie.sceneno}}</div>
+          <div class="col-md-1" style="padding: 0px;">SL{{movie.numbering}}</div>
+          <div class="col-md-1" style="padding: 0px;">{{movie.context}}</div>
+          <div class="col-md-2" style="padding: 0px;">{{movie.setting}}
+              <div>
+                  <label class="desc">Description</label>
+              </div>
+          </div>
+          <div class="col-md-1" style="text-transform: uppercase;">{{movie.sequence}}</div>
+          <div class="col-md-1">
+            <span class="badge badge-light bmar">{{movie.castid}}</span>
+            <!-- <span class="badge badge-light bmar">{{movie.CastId[1]}}</span>
+            <span class="badge badge-light bmar">{{movie.CastId[2]}}</span> -->
+          </div>
+          <div class="col-md-2" style="display: flex; padding-left: 20px;">
+              <span class="material-icons loc">place</span>
+              <div *ngIf='movie.shootloctaion != ""' class="assloc" (click)="open(modalBasic)">{{movie.shootloctaion}}</div>
+              <div class="assloc" (click)="open(modalBasic)">Assign Location</div>
+          </div>
+          <div class="col-md-1">{{movie.pages}}</div>
+          <div class="col-md-1">
+            <input *ngIf='movie.esth != ""' type="text" style="width: 50%; border: none; outline: none;" placeholder="#">
+            <input type="text" style="width: 50%; border: none; outline: none;" placeholder="#">
+          </div>
+          <div class="col-md-1" style="display: flex;">
+              <span class="material-icons ext" matTooltip="Shot List">support</span>
+              <span class="material-icons ext" matTooltip="Breakdown">layers</span>
+              <span class="material-icons ext">more_vert</span>
           </div>
         </div>
       </div>
-      <!-- <div class="example-box" cdkDrag #div></div> -->
     </div>
-  </div>
-
-  <div class="container-fluid" style="padding: 45px;">
-  <div class="row">
-    <div class="col-md-12">
-      <div class="form-group">
-        <label for="place">Search Google Place</label>
-        <input type="text" class="form-control" id="places" #search [formControl]="searchControl" autocomplete="off" autocapitalize="off" spellcheck="off">
-      </div>
-    </div>
-  </div>
-
-  <div class="row">
-    <div class="col-md-12">
-    <agm-map [latitude]="latitude" [longitude]="longitude" [zoom]="zoom" [scrollwheel]="false">
-      <agm-marker *ngFor="let latlong of latlongs" [latitude]="latlong.latitude" [longitude]="latlong.longitude"></agm-marker>
-    </agm-map>
+    <!-- <div class="example-box" cdkDrag #div></div> -->
   </div>
 </div>
+
+<div class="container-fluid" style="padding: 45px;">
+<div class="row">
+  <div class="col-md-12">
+    <div class="form-group">
+      <label for="place">Search Google Place</label>
+      <input type="text" class="form-control" id="places" #search [formControl]="searchControl" autocomplete="off" autocapitalize="off" spellcheck="off">
+    </div>
+  </div>
 </div>
 
-<!-- 
-  <ng-template #modalBasic let-modal>
-    <div class="modal-header">
-      <h4 class="modal-title" id="modal-basic-title">Modal Basic</h4>
-      <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
-        <span aria-hidden="true">&times;</span>
-      </button>
-    </div>
-    <div class="modal-body">
+<div class="row">
+  <div class="col-md-12">
+  <agm-map [latitude]="latitude" [longitude]="longitude" [zoom]="zoom" [scrollwheel]="false">
+    <agm-marker *ngFor="let latlong of latlongs" [latitude]="latlong.latitude" [longitude]="latlong.longitude"></agm-marker>
+  </agm-map>
+</div>
+</div>
+</div>
 
-      <div class="row">
-        <div class="col-md-12">
-          <div class="form-group">
-            <label for="place">Search Google Place</label>
-            <input type="text" class="form-control" id="place" #search [formControl]="searchControl" autocomplete="off" autocapitalize="off" spellcheck="off">
-          </div>
+
+<ng-template #modalBasic let-modal>
+  <div class="modal-header">
+    <h4 class="modal-title" id="modal-basic-title">Modal Basic</h4>
+    <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+  <div class="modal-body">
+
+    <div class="row">
+      <div class="col-md-12">
+        <div class="form-group">
+          <label for="place">Search Google Place</label>
+          <input type="text" class="form-control" id="place" #search [formControl]="searchControl" autocomplete="off" autocapitalize="off" spellcheck="off">
         </div>
       </div>
+    </div>
 
-    </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-outline-dark btn-rounded" (click)="modal.close('Save click')">Save</button>
-    </div>
-  </ng-template> -->
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-outline-dark btn-rounded" (click)="modal.close('Save click')">Save</button>
+  </div>
+</ng-template>
 
 
 

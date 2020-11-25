@@ -9,9 +9,15 @@ import { CdkDragDrop, moveItemInArray } from '@angular/cdk/drag-drop';
 import { DomSanitizer } from '@angular/platform-browser';
 import { ElementPopupComponent } from './element-popup/element-popup.component';
 import { ToastrService } from 'ngx-toastr';
+import { Router, ActivatedRoute } from '@angular/router';
 import * as uuid from 'uuid';
 declare var angular: any;
 declare var $: any;
+import {
+  NavigationService,
+  IMenuItem,
+  IChildItem
+} from '@app/shared/services/navigation.service';
 
 @Component({
   selector: 'app-breakdown',
@@ -38,13 +44,16 @@ export class BreakdownComponent implements OnInit {
     private authService: AuthService,
     private BreakdownService:BreakdownService,
     private sanitized: DomSanitizer,
-    private toastr: ToastrService, 
+    private toastr: ToastrService,
+    private router: Router,
+    private navigationService: NavigationService,
+    private Activatedroute:ActivatedRoute,
     ) {
 
   }
   content0: string = "";
   selectedText: string = '';
-
+  choosenSlugLine: any;
   project_id: string = "";
   document_id: string = "";
   screenplay_id: string = "";
@@ -74,16 +83,39 @@ export class BreakdownComponent implements OnInit {
   // Scenes: any = [];
 
   ngOnInit() {
-    this.project_id = "5f70c1a22712e3252e8190be";
-    this.document_id = "5f90df22e208ec2826f14df0";
+    // this.project_id = "5f70c1a22712e3252e8190be";
+    // this.document_id = "5f90df22e208ec2826f14df0";
+    this.project_id = localStorage.getItem('projectId');
+    this.document_id = localStorage.getItem('documentId');
+  //   this.Activatedroute.paramMap.subscribe(params => { 
+  //     this.project_id = params.get('project_id'); 
+  //     this.document_id = params.get('document_id');
+  // })
+    //this.BreakdownService.FetchSceneNameList("5f70c1a22712e3252e8190be", "5f90df22e208ec2826f14df0", '5f65f1dbd07bec2f09f10ac3')
+    this.check();
     this.GetBreakdownData();
     this.enableClickForTaggedElements();
+    this.navigationService.publishNavigationChange(this.project_id, this.document_id);
+  }
+
+  check(){
+    if (this.project_id == null && this.document_id == null) {
+      this.router.navigate(['/projects/'])
+    } else if (this.document_id == null) {
+      this.router.navigate(['/projects/', this.project_id , 'documents'])
+    }
   }
 
   GetBreakdownData() {
     const user = this.authService.userValue;
     let businessId = user.id;
+    // let businessId ='5f65f1dbd07bec2f09f10ac3';
+    console.log(businessId);
+    //let businessId ='Test17Oct2020';
+    //"5f70c1a22712e3252e8190be", "5f7acfd016b3442212751351"
+    //this.BreakdownService.FetchSceneNameList("5f70c1a22712e3252e8190be", "5f90df22e208ec2826f14df0", businessId)
     this.BreakdownService.FetchSceneNameList(this.project_id, this.document_id, businessId)
+    // this.BreakdownService.FetchSceneNameList("5f72d12c758caa01ed17a35e", "5f87eaf8ae92932dd807e7e7", businessId)
       .subscribe(
         data => {
           console.log('GetBreakdownData',data);
@@ -118,6 +150,7 @@ export class BreakdownComponent implements OnInit {
     const user = this.authService.userValue;
     let scene_id = this.selectedSceneId;
     this.BreakdownService.FetchSceneInfobySceneId(this.project_id, this.document_id, scene_id)
+    //this.BreakdownService.FetchSceneInfobySceneId("5f70c1a22712e3252e8190be", "5f90df22e208ec2826f14df0", scene_id)
       .subscribe(
         data => {
           console.log('GetSceneInfo',data);
@@ -139,7 +172,7 @@ export class BreakdownComponent implements OnInit {
               this.selectedSluglineContent = this.sanitized.bypassSecurityTrustHtml(this.selectedSluglineContent);
               this.selectedSluglineCharacters = this.selectedSlugline['slugline_characters'];
               this.selectedSluglineElements = this.selectedSlugline['slugline_elements'];
-              this.moduleInnerLoading = false;              
+              this.moduleInnerLoading = false;
             }
           }
         }
@@ -168,6 +201,7 @@ export class BreakdownComponent implements OnInit {
   }
 
   public selectSlugLine(slugline_id: any) {
+    this.choosenSlugLine = slugline_id;
     var index = 0;
     for (let [key, slugline] of Object.entries(this.sluglinesList)) {
       if(slugline['slugline_id'] == slugline_id) {
@@ -239,7 +273,7 @@ export class BreakdownComponent implements OnInit {
       }
     }
 
-    var elementLength = selectedSluglineList["slugline_elements"].length;    
+    var elementLength = selectedSluglineList["slugline_elements"].length;
     if(elementLength == 0) {
       if(selectedActionType == "Create" || selectedActionType == "Edit") {
         selectedSluglineList["slugline_elements"].push(tempObject);
@@ -270,7 +304,7 @@ export class BreakdownComponent implements OnInit {
         }
       }
       //if user changes category in edit mode, selected text will be pushed to new categoryname, remove text from previous category
-      if(selectedActionType == "Edit") {        
+      if(selectedActionType == "Edit") {
         if(previousElementData.selectedCategory.id !== elements_data.selectedCategory.id) {
           console.log("User changed category==>", previousElementData.selectedCategory.id, elements_data.selectedCategory.id);
           var prevCategoryName = previousElementData.selectedCategory.name.split(" ").join("").toLowerCase();
@@ -282,15 +316,15 @@ export class BreakdownComponent implements OnInit {
                 selectedSluglineList["slugline_elements"][i][prevCategoryName].splice(index, 1);
               }
             }
-          }          
+          }
         }
       }
     }
-    
+
     /************To update Elements in selected slugline level *****************************/
 
     /************To update Elements in scene level *****************************/
-    var elementLength = selectedSceneList["elements"].length;    
+    var elementLength = selectedSceneList["elements"].length;
     if(elementLength == 0) {
       //console.log("selectedJson", selectedJson);
       //console.log("selectedTagCategory", this.selectedTagCategory);
@@ -321,8 +355,8 @@ export class BreakdownComponent implements OnInit {
     var sceneHTML = this.replaceSceneHtmlContent(this.selectedSceneList.htmlcontent, sluglineDivId, $("#" + sluglineDivId).html());
 
     this.selectedSceneList.htmlcontent = sceneHTML;
-    
-    console.log("updatedLocalSceneList", selectedSceneList);  
+
+    console.log("updatedLocalSceneList", selectedSceneList);
 
     this.selectedSceneList = selectedSceneList;
     //To-do: Update scene level json to DB - Call API

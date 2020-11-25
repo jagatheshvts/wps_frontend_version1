@@ -189,3 +189,15 @@ border-bottom: 4px solid #0095fc;
   color: #d4d4d4 !important;
   font-size: 30px !important;
 }
+
+ .screenplayContentDiv_1 {
+  padding-top: 48px !important;
+  padding-bottom: 96px !important;
+  width:823px !important;
+  background-color: #FFFFFF;
+  position: relative;
+}
+
+:host ::ng-deep .ql-container.ql-snow {
+  width: 596px !important;
+}

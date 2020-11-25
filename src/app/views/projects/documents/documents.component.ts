@@ -8,6 +8,12 @@ import { ToastrService } from 'ngx-toastr';
 import { DatePipe } from '@angular/common';
 import { ProjectService } from '@app/shared/services/project.service';
 import { AuthService } from '@app/shared//services/auth.service';
+import * as $ from 'jquery';
+import {
+  NavigationService,
+  IMenuItem,
+  IChildItem
+} from '@app/shared/services/navigation.service';
 
 @Component({      
   selector: 'app-documents',
@@ -18,7 +24,8 @@ export class DocumentsComponent implements OnInit {
   documentList : any[] = [];
   project_id: string = "";
   moduleInnerLoading: boolean = false;
-
+  projectId: string = null;
+  documentId: string = null;
   modalReference : any;
   categoryFormControl: FormGroup;
   documentNameControl = new FormControl('', [Validators.required]);
@@ -31,19 +38,24 @@ export class DocumentsComponent implements OnInit {
     private authService: AuthService, 
     private toastr: ToastrService, 
     private router: Router,
+    private navigationService: NavigationService,
     private Activatedroute:ActivatedRoute) {
 
      }
   
   ngOnInit() {
-
+    localStorage.removeItem('documentId');
     this.Activatedroute.paramMap.subscribe(params => { 
       this.project_id = params.get('project_id'); 
       this.fetchProjectDocuments();
     });
+    this.projectId = localStorage.getItem('projectId');
+    console.log(localStorage.getItem('projectId'));
+
     this.categoryFormControl = this.formBuilder.group({      
        documentNameControl:  ['',Validators.required,Validators.minLength(3),Validators.maxLength(10)], 
     }); 
+    this.navigationService.publishNavigationChange(this.project_id, this.documentId);
   }
 
   fetchProjectDocuments() {
@@ -52,12 +64,22 @@ export class DocumentsComponent implements OnInit {
     this.projectService.fetchDocuments(projectId)
     .subscribe(
       data => {
-        //console.log(data);
+        console.log(data);
         if(data.success == true) {
-          this.documentList = data.response;
+          if (data.response.length != 0) {
+            this.documentList = data.response;
+            $('.disp').show();
+            $('.imgdisp').hide();
+          }
+          else{
+            this.documentList = data.response;
+            $('.disp').hide();
+            $('.imgdisp').show();
+          }
+          
         }
         this.moduleInnerLoading = false;
-        //console.log(this.documentList);
+        console.log(this.documentList);
       }
     );
   }
@@ -126,6 +148,7 @@ export class DocumentsComponent implements OnInit {
 
   gotoscreenplay(projectId, documentId) {
     this.router.navigate(['/projects/', projectId, 'documents', documentId, 'screenplay']);
+    localStorage.setItem('documentId', documentId);
   }
 
 

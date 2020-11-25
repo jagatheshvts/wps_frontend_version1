@@ -1,4 +1,4 @@
-import { Component, ViewChild, Input, Output, EventEmitter ,ElementRef} from '@angular/core';
+import { Component, ViewChild, Input, Output, EventEmitter ,ElementRef, OnInit} from '@angular/core';
 
 import { QuillEditorComponent, EditorChangeContent, EditorChangeSelection } from 'ngx-quill';
 import { AuthService } from '@app/shared/services/auth.service';
@@ -12,6 +12,11 @@ import { FormGroup, FormControl, FormBuilder, FormsModule, ReactiveFormsModule }
 import { of } from 'rxjs';
 import { Content } from '@angular/compiler/src/render3/r3_ast';
 import { RevisionModalComponent } from './revision-modal/revision-modal.component';
+import {
+    NavigationService,
+    IMenuItem,
+    IChildItem
+  } from '@app/shared/services/navigation.service';
 
 
 var Keyboard = Quill.import('modules/keyboard');
@@ -27,18 +32,18 @@ const Inline = Quill.import('blots/inline');
 const TextBlock = Quill.import('blots/text');
 const Break = Quill.import('blots/break');
 
-//attempt to preserve id upon import
+//attempt to preserve data-attributes & attributes upon import
 var BlockId = new Parchment.Attributor.Attribute('id', 'id', {
     scope: Parchment.Scope.BLOCK_BLOT
 });
 Quill.register({'attributors/attribute/id': BlockId}, true);
 Quill.register({'formats/id': BlockId,}, true);
 
-var inlineId = new Parchment.Attributor.Attribute('id', 'id', {
+/*var inlineId = new Parchment.Attributor.Attribute('id', 'id', {
     scope: Parchment.Scope.INLINE
 });
 Quill.register({'attributors/attribute/id': inlineId}, true);
-Quill.register({'formats/id': inlineId,}, true);
+Quill.register({'formats/id': inlineId,}, true);*/
 
 var inlineClass = new Parchment.Attributor.Attribute('class', 'class', {
     scope: Parchment.Scope.INLINE
@@ -81,6 +86,8 @@ export class StoryeditorComponent {
 
   @Input() scenesObject: any;
 
+  generatedSceneJsonObject: any;
+
   @Input() editorContent: string;
 
   @Input() projectId: string;
@@ -107,6 +114,8 @@ export class StoryeditorComponent {
   confirmResut;
   editorForm: FormGroup;
   userChanged: boolean = false;
+  project_id: string = "";
+  document_id: string = "";
 
   static cursorPos = 0;
   static isProcessPopup = false;
@@ -174,6 +183,20 @@ export class StoryeditorComponent {
 
   }
 
+  ngOnInit() {
+    //this.project_id = localStorage.getItem('projectId');
+    //this.document_id = localStorage.getItem('documentId');
+
+    this.Activatedroute.paramMap.subscribe(params => { 
+        this.project_id = params.get('project_id'); 
+        this.document_id = params.get('document_id');
+        console.log("projectId =>", this.project_id , "documentId =>", this.document_id);
+    })
+      
+      this.navigationService.publishNavigationChange(this.project_id, this.document_id);
+    
+  }
+
   StoryeditorComponent = StoryeditorComponent;
 
   constructor(
@@ -183,7 +206,8 @@ export class StoryeditorComponent {
     private Activatedroute:ActivatedRoute,
     private modalService: NgbModal,
     //private renderer: Renderer2,
-    private formBuilder: FormBuilder
+    private formBuilder: FormBuilder,
+    private navigationService: NavigationService,
     ) {
 
     StoryeditorComponent.BlotTypes = {
@@ -357,11 +381,20 @@ export class StoryeditorComponent {
             super(domNode);
             this.domNode = domNode;
           }
-          static create(id) {
+          static create(htmlElement) {
               let node = super.create();
+              console.log(htmlElement);
+              if(htmlElement == true) {
+                node.setAttribute('id', uuid.v4());
+              } else {
+                node.id = htmlElement.id;
+              }
               node.setAttribute('data-block', blotName);
-              node.setAttribute('id', uuid.v4());
               return node;
+          }
+
+          static value(node) {
+            return node;
           }
 
           static formats(domNode) {
@@ -371,15 +404,6 @@ export class StoryeditorComponent {
           formats(domNode) {
               const formats = super.formats();
               formats[blotName] = CustomScriptBlot.formats(this.domNode);
-
-              //console.log("formats(domNode) function called==>blotName==>" + blotName);
-              //console.log(this.domNode);
-
-              /*var prop = this.domNode.getAttribute('data-slugline');
-              if (prop) {
-                formats['data-slugline'] = prop;
-              }*/
-              //console.log(formats);
               return StoryeditorComponent.hasBlockFormat(formats, blotName);
           }
 
@@ -566,6 +590,7 @@ export class StoryeditorComponent {
 
   generateJsonObject(quill) {
     var thisEditor = quill;
+    var parentObject = this;
     //console.log("generateJsonObject() function called===>");
     if(thisEditor.event == "text-change") {
         //console.log(thisEditor.content.ops);
@@ -585,11 +610,12 @@ export class StoryeditorComponent {
     var sluglineTempObject = {"slugline_id": "", "slugline_locations":[], "slugline_characters":[], "slugline_elements":[], "slugline_elements_data":[], "slugline_heading": {}, "slugline_body": [], "slugline_htmlcontent": ""};
     var sluglineBodyTempArray = [], sluglineLocationTempArray = [], sluglineCharacterTempArray = [];
     var sluglineHTMLTempString = "";
+    var sceneId, sluglineId;
 
     ch.forEach(function (node) {
         //console.log(node);
         var domNodeObject = node.domNode;
-        //console.log(domNodeObject);
+        console.log(domNodeObject);
         if (domNodeObject) {
             var divId = domNodeObject.id;
             var isSceneTitle = domNodeObject.dataset.scenetitle;
@@ -633,7 +659,10 @@ export class StoryeditorComponent {
                 };
                 //console.log(tempHeadingTempJson);
                 sceneTitleTempObject["scene_id"] = divId;
+                sceneId = divId;
                 sceneTitleTempObject["scene_heading"] = tempSceneHeadingTempJson;
+                var elementsData = parentObject.checkSceneElementsList(sceneId);//to get previous elements for the scene
+                sceneTitleTempObject["elements"] = elementsData;
                 prevSceneTitleNumber = currentSceneTitleNumber;
             } else {
                 var isSlugline = domNodeObject.dataset.slugline;
@@ -675,7 +704,13 @@ export class StoryeditorComponent {
                     };
                     //console.log(tempHeadingTempJson);
                     sluglineTempObject["slugline_id"] = divId;
+                    sluglineId = divId;
                     sluglineTempObject["slugline_heading"] = tempHeadingTempJson;
+                    var elementsData = parentObject.checkSluglineElementsList(sceneId, sluglineId);//to get previous elements for the slugline
+                    sluglineTempObject["slugline_elements"] = elementsData;
+                    var elementsDataList = parentObject.checkSluglineElementsDataList(sceneId, sluglineId);//to get previous elements data list for the slugline
+                    sluglineTempObject["slugline_elements_data"] = elementsDataList;
+
                     if(sluglineScript.location && isSlugline) {
                         let locationName = sluglineScript.location;
                         if(sluglineLocationTempArray.indexOf(locationName) === -1) {
@@ -687,6 +722,8 @@ export class StoryeditorComponent {
                     }
                     prevSluglineNumber = currentSluglineNumber;
                 } else {
+                    var selectedRevisionId = parentObject.checkDivSelectedRevisionIds(sceneId, sluglineId, divId);//to get previous revision id for the div
+
                     var tempBodyTypeJson = {
                         "div_id": divId,
                         "class_name": domNodeObject.className,
@@ -697,6 +734,7 @@ export class StoryeditorComponent {
                         "dir": "ltr",
                         "omitted": false,
                         "locked": false,
+                        "revision": selectedRevisionId,
                         "content": {
                             "en":  domNodeObject.innerHTML
                         }
@@ -730,7 +768,8 @@ export class StoryeditorComponent {
     tempArray.push(sceneTitleTempObject);//insert previous sceneTitle / first sceneTitle temp json top main json object
     //console.log(tempArray);
     finalJsonObject = tempArray;
-    this.scenesObject = finalJsonObject;
+    //this.scenesObject = finalJsonObject;
+    this.generatedSceneJsonObject = finalJsonObject;
     //var currentHTMLString = quill.editor.root.innerHTML;
     //console.log(currentHTMLString);
   }
@@ -738,9 +777,80 @@ export class StoryeditorComponent {
   saveScenes() {
     const quill = this.editorInstance.quillEditor;
     this.generateJsonObject(quill);
-    //console.log(this.scenesObject);
-    //console.log(JSON.stringify(this.scenesObject));
-    this.contentChanged.emit(this.scenesObject);
+    console.log("DB Scene Object", this.scenesObject);
+    console.log("Generated Scene Object", this.generatedSceneJsonObject);
+    //console.log(JSON.stringify(this.generatedSceneJsonObject));
+    this.contentChanged.emit(this.generatedSceneJsonObject);
+  }
+
+  checkSceneElementsList(sceneId) {
+    let elementsData = [];
+    for (let [key, sceneObject] of Object.entries(this.scenesObject)) {
+        if(sceneObject['scene_id'] == sceneId) {
+          //console.log("scene id matched");
+          elementsData = sceneObject['elements'];
+          break;
+        }
+      }
+      return elementsData;
+  }
+
+  checkSluglineElementsList(sceneId, sluglineId) {
+    let elementsData = [];
+    for (let [key, sceneObject] of Object.entries(this.scenesObject)) {
+        if(sceneObject['scene_id'] == sceneId) {
+          //console.log("scene id matched");
+          for (let [keySlugline, sluglineObject] of Object.entries(sceneObject['scene_body'])) {
+            if(sluglineObject['slugline_id'] == sluglineId) {
+                elementsData = sluglineObject['slugline_elements'];
+              break;
+            }
+          }
+          break;
+        }
+      }
+      return elementsData;
+  }
+
+  checkSluglineElementsDataList(sceneId, sluglineId) {
+    let elementsData = [];
+    for (let [key, sceneObject] of Object.entries(this.scenesObject)) {
+        if(sceneObject['scene_id'] == sceneId) {
+          //console.log("scene id matched");
+          for (let [keySlugline, sluglineObject] of Object.entries(sceneObject['scene_body'])) {
+            if(sluglineObject['slugline_id'] == sluglineId) {
+              elementsData = sluglineObject['slugline_elements_data'];
+              break;
+            }
+          }
+          break;
+        }
+      }
+      return elementsData;
+  }
+
+  checkDivSelectedRevisionIds(sceneId, sluglineId, divId) {
+    let selectedRevisionId = "";
+    for (let [key, sceneObject] of Object.entries(this.scenesObject)) {
+        if(sceneObject['scene_id'] == sceneId) {
+          //console.log("scene id matched");
+          for (let [keySlugline, sluglineObject] of Object.entries(sceneObject['scene_body'])) {
+            if(sluglineObject['slugline_id'] == sluglineId) {
+              //console.log("slugline id matched");
+              for (let [keyDiv, sluglineBodyObject] of Object.entries(sluglineObject['slugline_body'])) {
+                if(sluglineBodyObject['div_id'] == divId) {
+                  //console.log("div id matched");
+                  selectedRevisionId = (sluglineBodyObject['revision']!=undefined ? sluglineBodyObject['revision'] : "");
+                  break;
+                }
+              }
+              break;
+            }
+          }
+          break;
+        }
+      }
+      return selectedRevisionId;
   }
 
   static onBackspaceKey(range, context, quillEditor) {

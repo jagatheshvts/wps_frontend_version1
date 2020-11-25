@@ -15,6 +15,7 @@ import { Observable } from 'rxjs/Observable';
 
 import { RevisionModalComponent } from './revision-modal/revision-modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+declare var $: any;
 
 @Component({
   templateUrl: './editor.component.html',
@@ -23,7 +24,8 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 export class EditorComponent implements OnInit  {
 
   title = 'story-writing';
-  dbScenesObject = {};
+  dbScenesObject: any;
+  scenesList: any;
   project_id: string = "";
   document_id: string = "";
   screenplay_id: string = "";
@@ -31,6 +33,7 @@ export class EditorComponent implements OnInit  {
   userChanged: boolean = false;
   editorContent: string = "";
   moduleInnerLoading: boolean = false;
+  popupOpened: boolean = false;
 
   constructor(
     private datePipe: DatePipe,
@@ -88,7 +91,7 @@ export class EditorComponent implements OnInit  {
     this.projectService.fetchScenes(this.project_id, this.document_id, businessId)
     .subscribe(
       data => {
-        console.log(data);
+        //console.log(data);
         if(data.success == true) {
           let count = data.scenesList.length;
           if(count > 0) {
@@ -101,19 +104,24 @@ export class EditorComponent implements OnInit  {
               scenesList = dbScenesObject.scenesList;      
             }
             this.dbScenesObject = dbScenesObject;
-            //console.log(scenesList);
+            this.scenesList = scenesList;
+            console.log(scenesList);
             this.editorContent = "";
             for (let [key, sceneObject] of Object.entries(scenesList)) {
                 if(sceneObject['htmlcontent']!=undefined) {
                     this.editorContent += sceneObject['htmlcontent'];
                 }
             }
+
+            console.log(this.editorContent);
           }
         }
         //sample content to load and test
         //this.editorContent = '<div class="divblottype_6" data-block="scenetitle" id="1b35f666-aecc-41a0-aad6-e72ea4986547e" data-scenetitle="1">Bigg Boss Season 4 - Week 1</div><div class="divblottype_0" data-block="slugline" id="1b35f666-aecc-41a0-aad6-e72ea487614e" data-slugline="1">INT. VIJAY TV SET - DAY</div><div class="divblottype_1" data-block="action" data-revision="Y" id="4ba7d2fe-311b-415c-8b08-815f43209b52">Introduction of all celebrities participating in the show <span class="with-highlight" id="el5f85bab008c336472a7e88da" data-color="#007ACC" style="color: rgb(0, 122, 204); cursor: pointer;">empty chairs</span></div><div class="divblottype_2" data-block="character" id="6f430772-25a8-4b05-a947-f01022b88439">KAMAL HAASAN</div><div class="divblottype_4" data-block="dialogue" id="a7d88723-44c3-4ae5-94f2-616a2b6eef0a">Welcome back to Bigg Boss - Season 4</div><div class="divblottype_1" data-block="action" id="9189b4ea-9257-4d82-b5c7-c9f6b9df5a81"><br></div><div class="divblottype_0" data-block="slugline" id="4ef6e268-a919-4272-9326-d1c3b435bb63" data-slugline="2">INT. VIJAY TV SET - AFTERNOON</div><div class="divblottype_1" data-block="action" id="4ba7d2fe-311b-415c-8b08-8fdghjjh52">2nd SL Introduction of all celebrities participating in the show</div><div class="divblottype_6" data-block="scenetitle" id="1bdfgr66-aecc-41a0-aad6-e72ea4986547e" data-scenetitle="2">Bigg Boss Season 4 - Week 2</div><div class="divblottype_0" data-block="slugline" id="1b387996-aecc-41a0-aad6-e72ea487614e" data-slugline="3">INT. VIJAY TV SET - NIGHT</div><div class="divblottype_1" data-block="action" id="4ba7d2fe-311b-415c-8b08-815f423efr552">Dance program of all celebrities participating in the show</div>';
         this.loadEditor = true;
         this.moduleInnerLoading = false;
+
+        this.enableClickForRevisionDivs();
       }
     );
   }
@@ -125,6 +133,7 @@ export class EditorComponent implements OnInit  {
   saveScenes(scenesObject: any) {
     //console.log("saveScenes function in editor comp");
     console.log(scenesObject);
+    this.scenesList = scenesObject;
     const user = this.authService.userValue;
     //console.log(user);
     let projectId = this.project_id ;
@@ -143,6 +152,7 @@ export class EditorComponent implements OnInit  {
           console.log(data);
           if(data.success == true) {
             this.userChanged = false;
+            this.screenplay_id = data.scenesList;//Assign screenplay auto increment id
             this.toastr.success(data.message, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
           }
           this.moduleInnerLoading = false;
@@ -160,21 +170,124 @@ export class EditorComponent implements OnInit  {
           this.moduleInnerLoading = false;
         }
       );
-    }    
+    } 
   }
 
-  openrevision(contentId: any) {
+  openrevision(contentId: any, sluglineId: any, sceneId: any, currentElementHTML: string) {
+    //console.log("openrevision popup in editor component===>" + contentId);
+    
+    let projectId = this.project_id ;
+    let documentId = this.document_id ;
+    let screenplayId = this.screenplay_id ;
+    let selectedRevisionId;
+    if(this.popupOpened) {
+      return;
+    }
+    this.popupOpened = true;
 
+    for (let [key, sceneObject] of Object.entries(this.scenesList)) {
+      if(sceneObject['scene_id'] == sceneId) {
+        //console.log("rev scene id matched");
+        for (let [keySlugline, sluglineObject] of Object.entries(sceneObject['scene_body'])) {
+          if(sluglineObject['slugline_id'] == sluglineId) {
+            //console.log("rev slugline id matched");
+            for (let [keyDiv, sluglineBodyObject] of Object.entries(sluglineObject['slugline_body'])) {
+              if(sluglineBodyObject['div_id'] == contentId) {
+                //console.log("rev div id matched");
+                selectedRevisionId = sluglineBodyObject['revision'];
+                break;
+              }
+            }
+            break;
+          }
+        }
+        break;
+      }
+    }
+    console.log("divId==>", contentId, "<==parentSluglineId==>", sluglineId, "<==parentSceneId==>", sceneId, currentElementHTML, "<==selectedRevisionId==>", selectedRevisionId);
     const revmodal = this.modalService.open( RevisionModalComponent , {ariaLabelledBy: 'modal-basic-title', centered: true});
-    revmodal.componentInstance.dialogueid = contentId ; 
- //    result.then((result) => {
- //       console.log(result);
- //     //   if(result == "added") {
- //     //     //this.getAllProjects();
- //     //   }
- //     }, (reason) => {
- //       console.log('Err!', reason);
- //      });
-   }
+    revmodal.componentInstance.divId = contentId ; 
+    revmodal.componentInstance.sluglineId = sluglineId ; 
+    revmodal.componentInstance.projectId = projectId ; 
+    revmodal.componentInstance.documentId = documentId ; 
+    revmodal.componentInstance.screenplayId = screenplayId ; 
+    revmodal.componentInstance.currentElementHTML = currentElementHTML ; 
+    revmodal.componentInstance.selectedRevisionId = selectedRevisionId ;
+    revmodal.result.then((result) => {
+      console.log(result, result.divId, result.selectedContent);        
+      //result.selectedRevision
+      this.popupOpened = false;
+      console.log(this.scenesList, sceneId, sluglineId, contentId); 
+      for (let [key, sceneObject] of Object.entries(this.scenesList)) {
+        if(sceneObject['scene_id'] == sceneId) {
+          //console.log("scene id matched");
+          sceneObject['htmlcontent'] = this.replaceSceneHtmlContent(sceneObject['htmlcontent'], result.divId, result.selectedContent);
+          for (let [keySlugline, sluglineObject] of Object.entries(sceneObject['scene_body'])) {
+            if(sluglineObject['slugline_id'] == sluglineId) {
+              //console.log("slugline id matched");
+              sluglineObject['slugline_htmlcontent'] = this.replaceSceneHtmlContent(sluglineObject['slugline_htmlcontent'], result.divId, result.selectedContent);
+              for (let [keyDiv, sluglineBodyObject] of Object.entries(sluglineObject['slugline_body'])) {
+                if(sluglineBodyObject['div_id'] == contentId) {
+                  //console.log("div id matched");
+                  sluglineBodyObject['revision'] = result.selectedRevisionId;
+                  sluglineBodyObject['content']['en'] = result.selectedContent;
+                  break;
+                }
+              }
+              break;
+            }
+          }
+          break;
+        }
+      }
+
+      //console.log(this.scenesList);   
+
+      this.dbScenesObject.scenesList = this.scenesList;
+      console.log("Content", this.editorContent);
+
+      this.editorContent = "";
+      for (let [key, sceneObject] of Object.entries(this.scenesList)) {
+          if(sceneObject['htmlcontent']!=undefined) {
+              this.editorContent += sceneObject['htmlcontent'];
+          }
+      }      
+      //var sceneHTML = this.replaceSceneHtmlContent(this.editorContent, result.divId, result.selectedContent);
+      //this.editorContent = sceneHTML;
+      console.log("After replace revision content", this.editorContent);
+      //this.userChanged = true;
+      this.saveScenes(this.scenesList);//save changed content to DB
+
+    }, (reason) => {
+      this.popupOpened = false;
+      //console.log('Err!', reason);
+    });
+  }
+
+  replaceSceneHtmlContent(htmlcontent, replaceHtmlDivId, replaceHtml) {
+    var parentObject = this;
+    var el = document.createElement('div');
+    el.innerHTML = htmlcontent;
+    el.querySelectorAll('div').forEach(function(item, index){
+      if(item.id == replaceHtmlDivId) {
+        item.setAttribute("data-revision", "Y");//to insert data-attribute for new revision
+        item.innerHTML = replaceHtml;
+      }
+    });
+    return el.innerHTML;
+  }
+
+   enableClickForRevisionDivs() {
+    //console.log("enableClickForTaggedElements called");
+    var parentObject = this;
+    $(document).on("click", '#screenPlayEditorDiv div.divblottype_1, #screenPlayEditorDiv div.divblottype_4', function(){
+      var currentElementId = $(this).attr('id');
+      var currentElementHTML = $(this).html();
+      var parentSluglineId = $(this).prevAll(".divblottype_0").first().attr('id');
+      var parentSceneId = $(this).prevAll(".divblottype_6").first().attr('id');
+      //console.log("divId==>", currentElementId, "<==parentSluglineId==>", parentSluglineId, "<==parentSceneId==>", parentSceneId, currentElementHTML);
+      parentObject.openrevision(currentElementId, parentSluglineId, parentSceneId, currentElementHTML);
+    });
+  }
   
 }

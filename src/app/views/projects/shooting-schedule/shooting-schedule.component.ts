@@ -7,6 +7,12 @@ import { MapsAPILoader, AgmMap } from '@agm/core';
 import { } from "googlemaps";
 import { ProjectService } from '@app/shared/services/project.service';
 import { AuthService } from '@app/shared//services/auth.service';
+import {
+  NavigationService,
+  IMenuItem,
+  IChildItem
+} from '@app/shared/services/navigation.service';
+import { Router, ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-shooting-schedule',
@@ -32,9 +38,11 @@ export class ShootingScheduleComponent implements OnInit {
 
   moduleInnerLoading: boolean = false;
 
-  businessId: string = "5f685db7ef722d1e4cea86a0";
-  document_id: string = "5f840571abc8312eed2112f6";
-  project_id: string = "5f840530abc8312eed2112f5";
+  //businessId: string = "5f685db7ef722d1e4cea86a0";
+  // document_id: string = "5f840571abc8312eed2112f6";
+  // project_id: string = "5f840530abc8312eed2112f5";
+  document_id: string;
+  project_id: string;
   screenplay_id: string = "";
   dbScenesObject = {};
   loadEditor: boolean = false;
@@ -50,9 +58,16 @@ export class ShootingScheduleComponent implements OnInit {
     private ngZone: NgZone,
     private projectService: ProjectService,
     private authService: AuthService,
+    private navigationService: NavigationService,
+    private router: Router,
   ) { }
 
   ngOnInit() {
+    this.project_id = localStorage.getItem('projectId');
+    this.document_id = localStorage.getItem('documentId');
+    this.navigationService.publishNavigationChange(this.project_id, this.document_id);
+    this.check();
+
     this.zoom = 8;
     this.latitude = 39.8282;
     this.longitude = -98.5795;
@@ -81,6 +96,14 @@ export class ShootingScheduleComponent implements OnInit {
       });
     });
     this.fetchScenes();
+  }
+
+  check(){
+    if (this.project_id == null && this.document_id == null) {
+      this.router.navigate(['/projects/'])
+    } else if (this.document_id == null) {
+      this.router.navigate(['/projects/', this.project_id , 'documents'])
+    }
   }
 
   private setCurrentPosition() {
@@ -184,8 +207,8 @@ export class ShootingScheduleComponent implements OnInit {
                         sluglineid: this.sluglineid,
                         sceneno: "SC1",
                         numbering: this.numbering, //SL.No
-                        context: this.context, //I.E                       
-                        setting: this.setting, //slug line setting                        
+                        context: this.context, //I.E
+                        setting: this.setting, //slug line setting
                         sequence: this.sequence, //D.N
                         castid: "2",
                         shootloctaion: "",
