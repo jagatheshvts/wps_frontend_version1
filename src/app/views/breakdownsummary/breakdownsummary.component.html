@@ -188,7 +188,12 @@
                             </div> -->
                         </div>
                     </div>
-
+                    
+                        <div  *ngFor="let divbody of slugline.slugline_body;">
+                            <div *ngIf="divbody.type == 'note'">
+                                {{divbody.content.en}}
+                            </div>
+                        </div>
                 </div>
                 <div class="view-page-break hidden-xs with-long-margin" *ngIf="scenePageBreak">
                 </div>
