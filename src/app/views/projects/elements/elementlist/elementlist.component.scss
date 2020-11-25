@@ -720,3 +720,28 @@ element.style {
 // width: 100%;
 // padding: 0;
 // }
+
+//right side list hightlight color
+
+table {
+  font-family: arial, sans-serif;
+  border-collapse: collapse;
+  width: 100%;
+}
+
+td, th {
+  border: 1px solid #dddddd;
+  text-align: left;
+  padding: 8px;
+  // font-size: x-small !important;
+}
+
+.highlight{ background-color: rgb(208, 210, 211) }
+
+// tr:nth-child(even) {
+//   background-color: #dddddd;
+// }
+
+.sluglinelist-info{
+  font-size: 70% !important;
+}

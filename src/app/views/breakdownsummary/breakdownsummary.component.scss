@@ -1,0 +1,256 @@
+
+.dots{
+  color: gray;
+  font-size: 10px;
+  padding: 9px;
+  margin-left: 4px;
+  background: #dcdcdcbd;
+  outline: none;
+  box-shadow: none;
+}
+
+.dots1{
+  color: white;
+  font-size: 10px;
+  padding: 9px;
+  margin-left: 4px;
+  background-color: #0095fc !important;
+  outline: none;
+  box-shadow: none;
+  margin-right: 5px !important;
+
+}
+
+.butcss1 {
+  padding: 6px 20px 8px 20px !important;
+  background-color: #0095fc !important;
+  outline: none !important;
+  border: none !important;
+  border-radius: 4px !important;
+  width: -webkit-max-content !important;
+  width: max-content !important;
+  color: white !important;
+  margin-right: 5px !important;
+
+}
+
+
+//left side css
+
+
+
+.preview-callsheet{
+    padding: 30px 50px !important;
+    max-width: 816px !important;
+    background-color: white !important;
+}
+
+.centering{
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+//header
+
+.header-info {
+    position: relative;
+}
+.spacing-top {
+    padding-top: 40px;
+}
+
+.branded-logo {
+    // display: table;
+    position: absolute;
+    top: 20px;
+    color: #A8B5BF;
+    font-size: 11px;
+    line-height: 15px;
+    height: 15px;
+}
+
+.branded-logo>div:first-child {
+    padding-right: 5px;
+}
+
+.branded-logo>div {
+    display: table-cell;
+    vertical-align: middle;
+}
+
+.reports-table .header-info .table {
+    display: table;
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+.table {
+    // width: 100%;
+    max-width: 100%;
+    // margin-bottom: 22px;
+}
+
+.reports-table .header-info .table .report-info {
+    display: table-cell;
+    vertical-align: top;
+    padding-right: 20px;
+}
+
+.reports-table .header-info .table .report-info h2 {
+    font-size: 30px;
+    font-weight: 300;
+    color: #262c37;
+    margin-top: 0px;
+}
+
+.reports-table .header-info .table .report-info h2 {
+    font-size: 30px;
+    font-weight: 300;
+    color: #262c37;
+    margin-top: 0px;
+}
+
+
+.reports-table .header-info .table .script-info {
+    color: #383e42;
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+
+.semibold {
+    font-weight: 600;
+}
+
+.reports-table .header-info .table .company-info .name {
+    font-size: 13px;
+    color: #383e42;
+    margin-bottom: 4px;
+}
+
+.row.scene-info{
+    border-bottom: 2px solid black !important;
+}
+
+.row.slugline-info{
+    padding-top: 5px !important;
+}
+
+.slugline-title{
+    padding-top: 5px !important;
+    align-items: center !important;
+}
+
+.castmembers-info{
+    padding-top: 10px !important;
+}
+
+.castmember-heading{
+    border-bottom: 0.5px solid black !important;
+}
+
+//scene selection css
+
+.scene-selection{
+  height: 500px !important;
+  overflow-y: scroll !important;
+}
+//elementlist-sidebar
+
+.scene-selection::-webkit-scrollbar {
+  width: 5px;
+}
+
+/* Track */
+.scene-selection::-webkit-scrollbar-track {
+  box-shadow: inset 0 0 5px grey;
+    border-radius: 10px;
+}
+
+/* Handle */
+.scene-selection::-webkit-scrollbar-thumb {
+  background: rgb(131, 141, 148);
+    border-radius: 10px;
+}
+
+/* Handle on hover */
+.scene-selection::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+.container.content-right{
+  background-color: white;
+  align-items: center;
+  justify-self: center;
+  width: 100% !important;
+  height: auto !important;
+  padding-top: 22px !important;
+  padding-bottom: 22px !important;
+}
+
+.modal-body{
+  margin-right: 0px !important;
+}
+
+
+//right-side css
+
+
+table {
+  font-family: "Nunito", sans-serif !important;
+  border-collapse: collapse;
+  width: 100%;
+}
+
+td, th {
+  border: 1px solid #dddddd;
+  text-align: left;
+  padding: 10px;
+  font-size: x-small !important;
+  
+}
+
+.highlight{ background-color: rgb(208, 210, 211) }
+
+// tr:nth-child(even) {
+//   background-color: #dddddd;
+// }
+
+.sluglinelist-info{
+  font-size: 70% !important;
+}
+
+.sluglinelist-number{
+  font-size: 70% !important;
+}
+
+
+.view-page-break.with-long-margin {
+  margin-left: -50px !important;
+  margin-right: -50px !important;
+}
+
+.view-page-break {
+  background-color: #8ebbe7c4 !important;
+}
+
+.view-page-break {
+  height: 20px;
+  padding: 0!important;
+}
+
+
+//checkbox css
+
+.example-section {
+  margin: 12px 0;
+}
+
+.example-margin {
+  margin: 0 12px;
+}
+
+ul {
+  list-style-type: none;
+  margin-top: 4px;
+}

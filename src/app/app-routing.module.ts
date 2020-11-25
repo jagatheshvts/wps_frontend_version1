@@ -18,7 +18,7 @@ const BreakdownModule = () => import('./views/Breakdown/Breakdown.module').then(
 const projectsModule = () => import('./views/projects/projects.module').then(x => x.ProjectsModule);
 // const ShootlocationsModule = () => import('./views/shootlocations/shootlocations.module').then(x => x.ShootlocationsModule)
 const ShootlocationsModule = () => import('./views/shootlocations/shootlocations.module').then(x => x.ShootlocationsModule)
-
+const BreakdownsummaryModule =() => import('./views/breakdownsummary/breakdownsummary.module').then(x => x.BreakdownsummaryModule)
 
 const sessionRoutes: Routes = [
    // { path: 'users', loadChildren: usersModule },
@@ -27,6 +27,7 @@ const sessionRoutes: Routes = [
     { path: 'Breakdown', loadChildren: BreakdownModule },
     { path: 'projects', loadChildren: projectsModule },
     { path: 'shootlocations', loadChildren: ShootlocationsModule},
+    { path: 'breakdownsummary', loadChildren: BreakdownsummaryModule}
 
     // { path: 'shootlocations', loadChildren: ShootlocationsModule}
 

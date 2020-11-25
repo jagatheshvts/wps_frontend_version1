@@ -196,12 +196,22 @@
         </div> 
         <div class="container content"> 
             <div class="scene-selection">
-                <div class="elementsname-list" *ngFor = " let ell of elements " >
-                        <div class="element-icon" >
+                <div class="elementsname-list" >
+                        <!-- <div class="element-icon" >
                         <h4 style="align-items: center; padding-left: 100px; padding-top: 2px; margin-bottom: 0px;" >
                             <span><a>{{ell.name}}</a></span>
                         </h4><br>
-                        </div>
+                        </div> -->
+                        <table>
+                            <tr *ngFor = " let ell of elements let i = index" (click)="setRow(i)" [ngClass]="{'highlight': selectedIndex === i}">
+                                <td>
+                                    {{ell.id}}
+                                </td>
+                                <td>
+                                    {{ell.name}}
+                                </td>
+                            </tr>
+                        </table>
                 </div>       
             </div>                                    
         </div>

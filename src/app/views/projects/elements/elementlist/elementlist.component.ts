@@ -25,10 +25,11 @@ export class ElementlistComponent implements OnInit {
 
   elementsList: any =this.share.elementslist;
   modalReference: any;
+  selectedIndex: number;
   constructor(
     private modalService: NgbModal,
     private share: ShareService,
-    private projectService: ProjectService, 
+    private projectService: ProjectService
 
     ) { }
     newElementNameControl = new FormControl('', [Validators.required]);
@@ -52,7 +53,9 @@ export class ElementlistComponent implements OnInit {
 
   }
 
-
+  public setRow(_index: number) {
+    this.selectedIndex = _index;
+  }
 
   AddCategory: string="welcome";
 
