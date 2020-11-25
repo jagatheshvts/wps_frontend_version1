@@ -1,18 +1,30 @@
 import { Component, OnInit, ViewChild, ElementRef, ViewEncapsulation, NgZone } from '@angular/core';
 import { DocumentEditorComponent, PrintService } from '@syncfusion/ej2-angular-documenteditor';
 import { NgbModal, ModalDismissReasons } from '@ng-bootstrap/ng-bootstrap';
-import { CdkDragDrop, moveItemInArray } from '@angular/cdk/drag-drop';
+import { CdkDragDrop, moveItemInArray, transferArrayItem, CdkDropList } from '@angular/cdk/drag-drop';
 import { FormControl } from '@angular/forms';
 import { MapsAPILoader, AgmMap } from '@agm/core';
 import { } from "googlemaps";
 import { ProjectService } from '@app/shared/services/project.service';
 import { AuthService } from '@app/shared//services/auth.service';
-import {
-  NavigationService,
-  IMenuItem,
-  IChildItem
-} from '@app/shared/services/navigation.service';
+import { ToastrService } from 'ngx-toastr';
+import {NavigationService,IMenuItem,IChildItem} from '@app/shared/services/navigation.service';
 import { Router, ActivatedRoute } from '@angular/router';
+import { MatTableDataSource, MatTable } from '@angular/material/table';
+import { ShootingScheduleService } from '@app/shared/services/shooting-schedule.service';
+import { RowContext } from '@angular/cdk/table';
+import clonedeep from 'lodash.clonedeep';
+
+export class Group {
+  level = 0;
+  parent: Group;
+  expanded = true;
+  totalCounts = 0;
+  get visible(): boolean {
+    return !this.parent || (this.parent.visible && this.parent.expanded);
+  }
+}
+
 
 @Component({
   selector: 'app-shooting-schedule',
@@ -25,6 +37,8 @@ export class ShootingScheduleComponent implements OnInit {
   closeResult = '';
 
   //@ViewChild('div') hello: ElementRef;
+  @ViewChild('table') table1: MatTable<any>;
+  @ViewChild('list') list1: CdkDropList;
   @ViewChild('search')
   public searchElementRef: ElementRef;
 
@@ -35,6 +49,13 @@ export class ShootingScheduleComponent implements OnInit {
   public latlong: any = {};
   public searchControl: FormControl;
   public agmMap: AgmMap;
+
+  public dataSource = new MatTableDataSource<any | Group>([]);
+
+  _alldata: any[];
+  columns: any[];
+  displayedColumns: string[];
+  groupByColumns: string[] = [];
 
   moduleInnerLoading: boolean = false;
 
@@ -60,7 +81,38 @@ export class ShootingScheduleComponent implements OnInit {
     private authService: AuthService,
     private navigationService: NavigationService,
     private router: Router,
-  ) { }
+    private toastr: ToastrService,
+    protected dataSourceService: ShootingScheduleService,
+  ) {
+    this.columns = [
+    //   {
+    //   field: 'sluglineid'
+    // }, 
+    {
+      field: 'sceneno'
+    }, {
+      field: 'sluglineid'
+    }, {
+      field: 'context'
+    }, {
+      field: 'setting'
+    },{
+      field: 'Description'
+    }, {
+      field: 'sequence'
+    }, {
+      field: 'castid'
+    }, {
+      field: 'shootloctaion'
+    }, {
+      field: 'pages'
+    },{
+      field: 'esth'
+    },
+  ];
+    this.displayedColumns = this.columns.map(column => column.field);
+    // this.groupByColumns = ['sceneno'];
+   }
 
   ngOnInit() {
     this.project_id = localStorage.getItem('projectId');
@@ -95,7 +147,22 @@ export class ShootingScheduleComponent implements OnInit {
         });
       });
     });
-    this.fetchScenes();
+    //this.fetchScenes();
+
+    this.dataSourceService.getAllData()
+    .subscribe(
+      (data: any) => {
+          data.data.forEach((item, index) => {
+            item.id = index + 1;
+          });
+          this._alldata = data.data;
+          this.dataSource.data = this.addGroups(this._alldata, this.groupByColumns);
+          console.log(this.dataSource.data);
+          this.dataSource.filterPredicate = this.customFilterPredicate.bind(this);
+          this.dataSource.filter = performance.now().toString();
+        },
+      (err: any) => console.log(err)
+    );
   }
 
   check(){
@@ -103,7 +170,26 @@ export class ShootingScheduleComponent implements OnInit {
       this.router.navigate(['/projects/'])
     } else if (this.document_id == null) {
       this.router.navigate(['/projects/', this.project_id , 'documents'])
+      this.toastr.error("Please Select a Document", '', { timeOut: 3000, closeButton: true, progressBar: true });
     }
+  }
+
+  AddShotcamera() {
+
+    let AddTolist = {
+      sluglineid: '',
+      sceneno: "",
+      numbering: '', //SL.No
+      context: '', //I.E
+      setting: 'End of Setup 1 of 1 - long shot - Est. Time:  0.00h',
+      sequence: '', //D.N
+      castid: '',
+      shootloctaion: "",
+      pages: "",
+      esth: ""
+    }
+    this.arr.push(AddTolist);
+
   }
 
   private setCurrentPosition() {
@@ -116,54 +202,46 @@ export class ShootingScheduleComponent implements OnInit {
     }
   }
   arr = [];
-  movies = [
-    'Episode I - The Phantom Menace',
-    'Episode II - Attack of the Clones',
-    'Episode III - Revenge of the Sith',
-    'Episode IV - A New Hope',
-    'Episode V - The Empire Strikes Back',
-    'Episode VI - Return of the Jedi',
-    'Episode VII - The Force Awakens',
-    'Episode VIII - The Last Jedi',
-    'Episode IX – The Rise of dolly'
-  ];
 
   users: any[] = [
     {
-      id: 1,
-      Scene: '0A',
-      IE: 'EXT',
-      SceneSetting: 'STARBUCKS COFFEE SHOP',
+      sluglineid: 1,
+      sceneno: 'SC2',
+      numbering: '1',
+      context: 'EXT',
+      setting: 'STARBUCKS COFFEE SHOP',
       Description: 'SILENCE -- no sounds on the SoundTacks',
-      DN: 'DAY',
-      CastId: ['1', '4'],
-      ShootLoc: 'Assign Location',
-      Pages: '5/8',
-      esthr: '#'
+      sequence: 'DAY',
+      castid: ['1', '4'],
+      shootloctaion: '',
+      pages: '5/8',
+      esth: '#'
     },
     {
-      id: 2,
-      Scene: '2',
-      IE: 'INT',
-      SceneSetting: 'BANK-CLOSEUP-GABRIEL',
+      sluglineid: 2,
+      sceneno: 'SC4',
+      numbering: '2',
+      context: 'INT',
+      setting: 'BANK-CLOSEUP-GABRIEL',
       Description: 'He turns away from window',
-      DN: 'NIGHT',
-      CastId: ['3', '4', '5'],
-      ShootLoc: 'Assign Location',
-      Pages: '7/8',
-      esthr: '#'
+      sequence: 'NIGHT',
+      castid: ['3', '4', '5'],
+      shootloctaion: '',
+      pages: '7/8',
+      esth: '#'
     },
     {
-      id: 3,
-      Scene: '3',
-      IE: 'INT/EXT',
-      SceneSetting: 'BANK',
+      sluglineid: 3,
+      sceneno: 'SC3',
+      numbering: '3',
+      context: 'INT/EXT',
+      setting: 'BANK',
       Description: 'Gabriel grabs his cell and dials.',
-      DN: 'SUNRISE',
-      CastId: ['2'],
-      ShootLoc: 'Assign Location',
-      Pages: '1/8',
-      esthr: '#'
+      sequence: 'SUNRISE',
+      castid: ['2'],
+      shootloctaion: '',
+      pages: '1/8',
+      esth: '#'
     }
   ];
 
@@ -221,8 +299,6 @@ export class ShootingScheduleComponent implements OnInit {
               }
             }
           }
-          //sample content to load and test
-          //this.editorContent = '<div class="divblottype_6" data-block="scenetitle" id="1b35f666-aecc-41a0-aad6-e72ea4986547e" data-scenetitle="1">Bigg Boss Season 4 - Week 1</div><div class="divblottype_0" data-block="slugline" id="1b35f666-aecc-41a0-aad6-e72ea487614e" data-slugline="1">INT. VIJAY TV SET - DAY</div><div class="divblottype_1" data-block="action" data-revision="Y" id="4ba7d2fe-311b-415c-8b08-815f43209b52">Introduction of all celebrities participating in the show <span class="with-highlight" id="el5f85bab008c336472a7e88da" data-color="#007ACC" style="color: rgb(0, 122, 204); cursor: pointer;">empty chairs</span></div><div class="divblottype_2" data-block="character" id="6f430772-25a8-4b05-a947-f01022b88439">KAMAL HAASAN</div><div class="divblottype_4" data-block="dialogue" id="a7d88723-44c3-4ae5-94f2-616a2b6eef0a">Welcome back to Bigg Boss - Season 4</div><div class="divblottype_1" data-block="action" id="9189b4ea-9257-4d82-b5c7-c9f6b9df5a81"><br></div><div class="divblottype_0" data-block="slugline" id="4ef6e268-a919-4272-9326-d1c3b435bb63" data-slugline="2">INT. VIJAY TV SET - AFTERNOON</div><div class="divblottype_1" data-block="action" id="4ba7d2fe-311b-415c-8b08-8fdghjjh52">2nd SL Introduction of all celebrities participating in the show</div><div class="divblottype_6" data-block="scenetitle" id="1bdfgr66-aecc-41a0-aad6-e72ea4986547e" data-scenetitle="2">Bigg Boss Season 4 - Week 2</div><div class="divblottype_0" data-block="slugline" id="1b387996-aecc-41a0-aad6-e72ea487614e" data-slugline="3">INT. VIJAY TV SET - NIGHT</div><div class="divblottype_1" data-block="action" id="4ba7d2fe-311b-415c-8b08-815f423efr552">Dance program of all celebrities participating in the show</div>';
           this.loadEditor = true;
           this.moduleInnerLoading = false;
         }
@@ -290,7 +366,130 @@ export class ShootingScheduleComponent implements OnInit {
   drop(event: CdkDragDrop<string[]>) {
     // moveItemInArray(this.movies, event.previousIndex, event.currentIndex);
     // alert('');
-    moveItemInArray(this.users, event.previousIndex, event.currentIndex);
+    moveItemInArray(event.container.data, event.previousIndex, event.currentIndex);
+    console.log(event.container.data, event.previousIndex, event.currentIndex);
+
+    this.dataSource.data = clonedeep(this.dataSource.data);
   }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////
+
+  groupBy(event, column) {
+    if (localStorage.getItem('columnName') != null) {
+      this.unGroupBy(event, localStorage.getItem('columnName'));
+    }   
+    event.stopPropagation();
+    this.checkGroupByColumn(column, true);
+    this.dataSource.data = this.addGroups(this._alldata, this.groupByColumns);
+    this.dataSource.filter = performance.now().toString();
+    localStorage.setItem('columnName', column)
+  }
+
+  checkGroupByColumn(field, add ) {
+    let found = null;
+    for (const column of this.groupByColumns) {
+      if (column === field) {
+        found = this.groupByColumns.indexOf(column, 0);
+      }
+    }
+    if (found != null && found >= 0) {
+      if (!add) {
+        this.groupByColumns.splice(found, 1);
+      }
+    } else {
+      if ( add ) {
+        this.groupByColumns.push(field);
+      }
+    }
+  }
+
+  unGroupBy(event, column) {
+    event.stopPropagation();
+    this.checkGroupByColumn(column, false);
+    this.dataSource.data = this.addGroups(this._alldata, this.groupByColumns);
+    this.dataSource.filter = performance.now().toString();
+  }
+
+  // below is for grid row grouping
+  customFilterPredicate(data: any | Group, filter: string): boolean {
+    return (data instanceof Group) ? data.visible : this.getDataRowVisible(data);
+  }
+
+  getDataRowVisible(data: any): boolean {
+    const groupRows = this.dataSource.data.filter(
+      row => {
+        if (!(row instanceof Group)) {
+          return false;
+        }
+        let match = true;
+        this.groupByColumns.forEach(column => {
+          if (!row[column] || !data[column] || row[column] !== data[column]) {
+            match = false;
+          }
+        });
+        return match;
+      }
+    );
+
+    if (groupRows.length === 0) {
+      return true;
+    }
+    const parent = groupRows[0] as Group;
+    return parent.visible && parent.expanded;
+  }
+
+  groupHeaderClick(row) {
+    row.expanded = !row.expanded;
+    this.dataSource.filter = performance.now().toString();  // bug here need to fix
+  }
+
+  addGroups(data: any[], groupByColumns: string[]): any[] {
+    const rootGroup = new Group();
+    rootGroup.expanded = true;
+    return this.getSublevel(data, 0, groupByColumns, rootGroup);
+  }
+
+  getSublevel(data: any[], level: number, groupByColumns: string[], parent: Group): any[] {
+    if (level >= groupByColumns.length) {
+      return data;
+    }
+    const groups = this.uniqueBy(
+      data.map(
+        row => {
+          const result = new Group();
+          result.level = level + 1;
+          result.parent = parent;
+          for (let i = 0; i <= level; i++) {
+            result[groupByColumns[i]] = row[groupByColumns[i]];
+          }
+          return result;
+        }
+      ),
+      JSON.stringify);
+
+    const currentColumn = groupByColumns[level];
+    let subGroups = [];
+    groups.forEach(group => {
+      const rowsInGroup = data.filter(row => group[currentColumn] === row[currentColumn]);
+      group.totalCounts = rowsInGroup.length;
+      const subGroup = this.getSublevel(rowsInGroup, level + 1, groupByColumns, group);
+      subGroup.unshift(group);
+      subGroups = subGroups.concat(subGroup);
+    });
+    return subGroups;
+  }
+
+  uniqueBy(a, key) {
+    const seen = {};
+    return a.filter((item) => {
+      const k = key(item);
+      return seen.hasOwnProperty(k) ? false : (seen[k] = true);
+    });
+  }
+
+  isGroup(index, item): boolean {
+    return item.level;
+  }
+
 
 }

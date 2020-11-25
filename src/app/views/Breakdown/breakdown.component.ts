@@ -102,7 +102,8 @@ export class BreakdownComponent implements OnInit {
     if (this.project_id == null && this.document_id == null) {
       this.router.navigate(['/projects/'])
     } else if (this.document_id == null) {
-      this.router.navigate(['/projects/', this.project_id , 'documents'])
+      this.router.navigate(['/projects/', this.project_id , 'documents']);
+      this.toastr.error("Please Select a Document", '', { timeOut: 3000, closeButton: true, progressBar: true });
     }
   }
 

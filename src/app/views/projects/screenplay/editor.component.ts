@@ -113,15 +113,13 @@ export class EditorComponent implements OnInit  {
                 }
             }
 
-            console.log(this.editorContent);
+            //console.log(this.editorContent);
           }
         }
         //sample content to load and test
         //this.editorContent = '<div class="divblottype_6" data-block="scenetitle" id="1b35f666-aecc-41a0-aad6-e72ea4986547e" data-scenetitle="1">Bigg Boss Season 4 - Week 1</div><div class="divblottype_0" data-block="slugline" id="1b35f666-aecc-41a0-aad6-e72ea487614e" data-slugline="1">INT. VIJAY TV SET - DAY</div><div class="divblottype_1" data-block="action" data-revision="Y" id="4ba7d2fe-311b-415c-8b08-815f43209b52">Introduction of all celebrities participating in the show <span class="with-highlight" id="el5f85bab008c336472a7e88da" data-color="#007ACC" style="color: rgb(0, 122, 204); cursor: pointer;">empty chairs</span></div><div class="divblottype_2" data-block="character" id="6f430772-25a8-4b05-a947-f01022b88439">KAMAL HAASAN</div><div class="divblottype_4" data-block="dialogue" id="a7d88723-44c3-4ae5-94f2-616a2b6eef0a">Welcome back to Bigg Boss - Season 4</div><div class="divblottype_1" data-block="action" id="9189b4ea-9257-4d82-b5c7-c9f6b9df5a81"><br></div><div class="divblottype_0" data-block="slugline" id="4ef6e268-a919-4272-9326-d1c3b435bb63" data-slugline="2">INT. VIJAY TV SET - AFTERNOON</div><div class="divblottype_1" data-block="action" id="4ba7d2fe-311b-415c-8b08-8fdghjjh52">2nd SL Introduction of all celebrities participating in the show</div><div class="divblottype_6" data-block="scenetitle" id="1bdfgr66-aecc-41a0-aad6-e72ea4986547e" data-scenetitle="2">Bigg Boss Season 4 - Week 2</div><div class="divblottype_0" data-block="slugline" id="1b387996-aecc-41a0-aad6-e72ea487614e" data-slugline="3">INT. VIJAY TV SET - NIGHT</div><div class="divblottype_1" data-block="action" id="4ba7d2fe-311b-415c-8b08-815f423efr552">Dance program of all celebrities participating in the show</div>';
         this.loadEditor = true;
         this.moduleInnerLoading = false;
-
-        this.enableClickForRevisionDivs();
       }
     );
   }
@@ -244,7 +242,7 @@ export class EditorComponent implements OnInit  {
       //console.log(this.scenesList);   
 
       this.dbScenesObject.scenesList = this.scenesList;
-      console.log("Content", this.editorContent);
+      //console.log("Content", this.editorContent);
 
       this.editorContent = "";
       for (let [key, sceneObject] of Object.entries(this.scenesList)) {
@@ -254,7 +252,7 @@ export class EditorComponent implements OnInit  {
       }      
       //var sceneHTML = this.replaceSceneHtmlContent(this.editorContent, result.divId, result.selectedContent);
       //this.editorContent = sceneHTML;
-      console.log("After replace revision content", this.editorContent);
+      //console.log("After replace revision content", this.editorContent);
       //this.userChanged = true;
       this.saveScenes(this.scenesList);//save changed content to DB
 
@@ -277,10 +275,10 @@ export class EditorComponent implements OnInit  {
     return el.innerHTML;
   }
 
-   enableClickForRevisionDivs() {
-    //console.log("enableClickForTaggedElements called");
+  ngAfterViewInit() {
+    console.log("ngAfterViewInit called");
     var parentObject = this;
-    $(document).on("click", '#screenPlayEditorDiv div.divblottype_1, #screenPlayEditorDiv div.divblottype_4', function(){
+    $(document).on("click.revisionevent", '#screenPlayEditorDiv div.divblottype_1, #screenPlayEditorDiv div.divblottype_4', function(){
       var currentElementId = $(this).attr('id');
       var currentElementHTML = $(this).html();
       var parentSluglineId = $(this).prevAll(".divblottype_0").first().attr('id');
@@ -289,5 +287,8 @@ export class EditorComponent implements OnInit  {
       parentObject.openrevision(currentElementId, parentSluglineId, parentSceneId, currentElementHTML);
     });
   }
-  
+  ngOnDestroy() {
+    console.log("ngOnDestroy called");
+    $(document).off('click.revisionevent', '#screenPlayEditorDiv div.divblottype_1, #screenPlayEditorDiv div.divblottype_4');
+  }
 }
