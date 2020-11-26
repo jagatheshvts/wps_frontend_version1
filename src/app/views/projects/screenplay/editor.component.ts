@@ -107,12 +107,13 @@ export class EditorComponent implements OnInit  {
             this.scenesList = scenesList;
             console.log(scenesList);
             this.editorContent = "";
-            for (let [key, sceneObject] of Object.entries(scenesList)) {
-                if(sceneObject['htmlcontent']!=undefined) {
-                    this.editorContent += sceneObject['htmlcontent'];
-                }
+            if(this.scenesList != undefined) {
+              for (let [key, sceneObject] of Object.entries(scenesList)) {
+                  if(sceneObject['htmlcontent']!=undefined) {
+                      this.editorContent += sceneObject['htmlcontent'];
+                  }
+              }
             }
-
             //console.log(this.editorContent);
           }
         }
@@ -182,24 +183,25 @@ export class EditorComponent implements OnInit  {
       return;
     }
     this.popupOpened = true;
-
-    for (let [key, sceneObject] of Object.entries(this.scenesList)) {
-      if(sceneObject['scene_id'] == sceneId) {
-        //console.log("rev scene id matched");
-        for (let [keySlugline, sluglineObject] of Object.entries(sceneObject['scene_body'])) {
-          if(sluglineObject['slugline_id'] == sluglineId) {
-            //console.log("rev slugline id matched");
-            for (let [keyDiv, sluglineBodyObject] of Object.entries(sluglineObject['slugline_body'])) {
-              if(sluglineBodyObject['div_id'] == contentId) {
-                //console.log("rev div id matched");
-                selectedRevisionId = sluglineBodyObject['revision'];
-                break;
+    if(this.scenesList != undefined) {
+      for (let [key, sceneObject] of Object.entries(this.scenesList)) {
+        if(sceneObject['scene_id'] == sceneId) {
+          //console.log("rev scene id matched");
+          for (let [keySlugline, sluglineObject] of Object.entries(sceneObject['scene_body'])) {
+            if(sluglineObject['slugline_id'] == sluglineId) {
+              //console.log("rev slugline id matched");
+              for (let [keyDiv, sluglineBodyObject] of Object.entries(sluglineObject['slugline_body'])) {
+                if(sluglineBodyObject['div_id'] == contentId) {
+                  //console.log("rev div id matched");
+                  selectedRevisionId = sluglineBodyObject['revision'];
+                  break;
+                }
               }
+              break;
             }
-            break;
           }
+          break;
         }
-        break;
       }
     }
     console.log("divId==>", contentId, "<==parentSluglineId==>", sluglineId, "<==parentSceneId==>", sceneId, currentElementHTML, "<==selectedRevisionId==>", selectedRevisionId);
@@ -216,26 +218,29 @@ export class EditorComponent implements OnInit  {
       //result.selectedRevision
       this.popupOpened = false;
       console.log(this.scenesList, sceneId, sluglineId, contentId); 
-      for (let [key, sceneObject] of Object.entries(this.scenesList)) {
-        if(sceneObject['scene_id'] == sceneId) {
-          //console.log("scene id matched");
-          sceneObject['htmlcontent'] = this.replaceSceneHtmlContent(sceneObject['htmlcontent'], result.divId, result.selectedContent);
-          for (let [keySlugline, sluglineObject] of Object.entries(sceneObject['scene_body'])) {
-            if(sluglineObject['slugline_id'] == sluglineId) {
-              //console.log("slugline id matched");
-              sluglineObject['slugline_htmlcontent'] = this.replaceSceneHtmlContent(sluglineObject['slugline_htmlcontent'], result.divId, result.selectedContent);
-              for (let [keyDiv, sluglineBodyObject] of Object.entries(sluglineObject['slugline_body'])) {
-                if(sluglineBodyObject['div_id'] == contentId) {
-                  //console.log("div id matched");
-                  sluglineBodyObject['revision'] = result.selectedRevisionId;
-                  sluglineBodyObject['content']['en'] = result.selectedContent;
-                  break;
+      if(this.scenesList != undefined) {
+        for (let [key, sceneObject] of Object.entries(this.scenesList)) {
+          if(sceneObject['scene_id'] == sceneId) {
+            //console.log("scene id matched");
+            
+            sceneObject['htmlcontent'] = this.replaceSceneHtmlContent(sceneObject['htmlcontent'], result.divId, result.selectedContent, result.action);
+            for (let [keySlugline, sluglineObject] of Object.entries(sceneObject['scene_body'])) {
+              if(sluglineObject['slugline_id'] == sluglineId) {
+                //console.log("slugline id matched");
+                sluglineObject['slugline_htmlcontent'] = this.replaceSceneHtmlContent(sluglineObject['slugline_htmlcontent'], result.divId, result.selectedContent, result.action);
+                for (let [keyDiv, sluglineBodyObject] of Object.entries(sluglineObject['slugline_body'])) {
+                  if(sluglineBodyObject['div_id'] == contentId) {
+                    //console.log("div id matched");
+                    sluglineBodyObject['revision'] = result.selectedRevisionId;
+                    sluglineBodyObject['content']['en'] = result.selectedContent;
+                    break;
+                  }
                 }
+                break;
               }
-              break;
             }
+            break;
           }
-          break;
         }
       }
 
@@ -262,13 +267,15 @@ export class EditorComponent implements OnInit  {
     });
   }
 
-  replaceSceneHtmlContent(htmlcontent, replaceHtmlDivId, replaceHtml) {
+  replaceSceneHtmlContent(htmlcontent, replaceHtmlDivId, replaceHtml, addRevision) {
     var parentObject = this;
     var el = document.createElement('div');
     el.innerHTML = htmlcontent;
     el.querySelectorAll('div').forEach(function(item, index){
       if(item.id == replaceHtmlDivId) {
-        item.setAttribute("data-revision", "Y");//to insert data-attribute for new revision
+        if(addRevision == "updateRevision") {
+          item.setAttribute("data-revision", "Y");//to insert data-attribute for new revision
+        }        
         item.innerHTML = replaceHtml;
       }
     });

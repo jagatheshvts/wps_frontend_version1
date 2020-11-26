@@ -811,72 +811,80 @@ export class StoryeditorComponent {
 
   checkSceneElementsList(sceneId) {
     let elementsData = [];
-    for (let [key, sceneObject] of Object.entries(this.scenesObject)) {
-        if(sceneObject['scene_id'] == sceneId) {
-          //console.log("scene id matched");
-          elementsData = sceneObject['elements'];
-          break;
-        }
-      }
-      return elementsData;
+    if(this.scenesObject != undefined) {
+        for (let [key, sceneObject] of Object.entries(this.scenesObject)) {
+            if(sceneObject['scene_id'] == sceneId) {
+            //console.log("scene id matched");
+            elementsData = sceneObject['elements'];
+            break;
+            }
+        }        
+    }
+    return elementsData;
   }
 
   checkSluglineElementsList(sceneId, sluglineId) {
     let elementsData = [];
-    for (let [key, sceneObject] of Object.entries(this.scenesObject)) {
-        if(sceneObject['scene_id'] == sceneId) {
-          //console.log("scene id matched");
-          for (let [keySlugline, sluglineObject] of Object.entries(sceneObject['scene_body'])) {
-            if(sluglineObject['slugline_id'] == sluglineId) {
-                elementsData = sluglineObject['slugline_elements'];
-              break;
-            }
-          }
-          break;
-        }
-      }
-      return elementsData;
-  }
-
-  checkSluglineElementsDataList(sceneId, sluglineId) {
-    let elementsData = [];
-    for (let [key, sceneObject] of Object.entries(this.scenesObject)) {
-        if(sceneObject['scene_id'] == sceneId) {
-          //console.log("scene id matched");
-          for (let [keySlugline, sluglineObject] of Object.entries(sceneObject['scene_body'])) {
-            if(sluglineObject['slugline_id'] == sluglineId) {
-              elementsData = sluglineObject['slugline_elements_data'];
-              break;
-            }
-          }
-          break;
-        }
-      }
-      return elementsData;
-  }
-
-  checkDivSelectedRevisionIds(sceneId, sluglineId, divId) {
-    let selectedRevisionId = "";
-    for (let [key, sceneObject] of Object.entries(this.scenesObject)) {
-        if(sceneObject['scene_id'] == sceneId) {
-          //console.log("scene id matched");
-          for (let [keySlugline, sluglineObject] of Object.entries(sceneObject['scene_body'])) {
-            if(sluglineObject['slugline_id'] == sluglineId) {
-              //console.log("slugline id matched");
-              for (let [keyDiv, sluglineBodyObject] of Object.entries(sluglineObject['slugline_body'])) {
-                if(sluglineBodyObject['div_id'] == divId) {
-                  //console.log("div id matched");
-                  selectedRevisionId = (sluglineBodyObject['revision']!=undefined ? sluglineBodyObject['revision'] : "");
+    if(this.scenesObject != undefined) {
+        for (let [key, sceneObject] of Object.entries(this.scenesObject)) {
+            if(sceneObject['scene_id'] == sceneId) {
+              //console.log("scene id matched");
+              for (let [keySlugline, sluglineObject] of Object.entries(sceneObject['scene_body'])) {
+                if(sluglineObject['slugline_id'] == sluglineId) {
+                    elementsData = sluglineObject['slugline_elements'];
                   break;
                 }
               }
               break;
             }
-          }
-          break;
         }
-      }
-      return selectedRevisionId;
+    }    
+    return elementsData;
+  }
+
+  checkSluglineElementsDataList(sceneId, sluglineId) {
+    let elementsData = [];
+    if(this.scenesObject != undefined) {
+        for (let [key, sceneObject] of Object.entries(this.scenesObject)) {
+            if(sceneObject['scene_id'] == sceneId) {
+            //console.log("scene id matched");
+            for (let [keySlugline, sluglineObject] of Object.entries(sceneObject['scene_body'])) {
+                if(sluglineObject['slugline_id'] == sluglineId) {
+                elementsData = sluglineObject['slugline_elements_data'];
+                break;
+                }
+            }
+            break;
+            }
+        }        
+    }
+    return elementsData;
+  }
+
+  checkDivSelectedRevisionIds(sceneId, sluglineId, divId) {
+    let selectedRevisionId = "";
+    if(this.scenesObject != undefined) {
+        for (let [key, sceneObject] of Object.entries(this.scenesObject)) {
+            if(sceneObject['scene_id'] == sceneId) {
+            //console.log("scene id matched");
+            for (let [keySlugline, sluglineObject] of Object.entries(sceneObject['scene_body'])) {
+                if(sluglineObject['slugline_id'] == sluglineId) {
+                //console.log("slugline id matched");
+                for (let [keyDiv, sluglineBodyObject] of Object.entries(sluglineObject['slugline_body'])) {
+                    if(sluglineBodyObject['div_id'] == divId) {
+                    //console.log("div id matched");
+                    selectedRevisionId = (sluglineBodyObject['revision']!=undefined ? sluglineBodyObject['revision'] : "");
+                    break;
+                    }
+                }
+                break;
+                }
+            }
+            break;
+            }
+        }
+    }
+    return selectedRevisionId;
   }
 
   static onBackspaceKey(range, context, quillEditor) {

@@ -95,7 +95,7 @@ export class RevisionModalComponent implements OnInit {
 
     console.log("Updated Revision ID: ", this.selectedRevision_id);     
     this.toastr.success("Revision Updated", 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
-    var returnObject = {"selectedContent": this.selectedcontent, "selectedRevisionId": this.selectedRevision_id, "sluglineId": this.sluglineId, "divId": this.divId};
+    var returnObject = {"selectedContent": this.selectedcontent, "selectedRevisionId": this.selectedRevision_id, "sluglineId": this.sluglineId, "divId": this.divId, "action": "updateText"};
     this.activeModal.close(returnObject);
 
     //need to ask vimal sir, regarding to update content in revision collections
@@ -125,7 +125,7 @@ export class RevisionModalComponent implements OnInit {
         //If user selecting content from revision list, update revision id in screenplay collection and update content in editor
         console.log("Updated Revision ID: ", this.selectedRevision_id);     
         this.toastr.success("Revision Updated", 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
-        var returnObject = {"selectedContent": this.selectedcontent, "selectedRevisionId": this.selectedRevision_id, "sluglineId": this.sluglineId, "divId": this.divId};
+        var returnObject = {"selectedContent": this.selectedcontent, "selectedRevisionId": this.selectedRevision_id, "sluglineId": this.sluglineId, "divId": this.divId, "action": "updateRevision"};
         this.activeModal.close(returnObject);
         //this.sluglineDivList[0]["revision"] = this.selectedRevision_id;
         //console.log(this.sluglineDivList);
@@ -139,7 +139,7 @@ export class RevisionModalComponent implements OnInit {
                   console.log(data);
                   if(data.success == true) {
                       this.toastr.success("Revision Added", 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
-                      var returnObject = {"selectedContent": this.selectedcontent, "selectedRevisionId": data.revisionId, "sluglineId": this.sluglineId, "divId": this.divId};
+                      var returnObject = {"selectedContent": this.selectedcontent, "selectedRevisionId": data.revisionId, "sluglineId": this.sluglineId, "divId": this.divId, "action": "updateRevision"};
                       this.activeModal.close(returnObject);
                   }
                   this.loading = false;
@@ -157,7 +157,7 @@ export class RevisionModalComponent implements OnInit {
                   console.log(data);
                   if(data.success == true) {
                       this.toastr.success("Revision Added", 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
-                      var returnObject = {"selectedContent": this.selectedcontent, "selectedRevisionId": data.revisionId, "sluglineId": this.sluglineId, "divId": this.divId};
+                      var returnObject = {"selectedContent": this.selectedcontent, "selectedRevisionId": data.revisionId, "sluglineId": this.sluglineId, "divId": this.divId, "action": "updateRevision"};
                       this.activeModal.close(returnObject);
                   }
                   this.loading = false;
