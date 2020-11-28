@@ -734,7 +734,7 @@ export class StoryeditorComponent {
                     sluglineTempObject["slugline_elements_data"] = elementsDataList;
 
                     if(sluglineScript.location && isSlugline) {
-                        let locationName = sluglineScript.location.toLowerCase;
+                        let locationName = sluglineScript.location.toLowerCase();
                         if(sluglineLocationTempArray.indexOf(locationName) === -1) {
                             sluglineLocationTempArray.push(locationName);
                         }
@@ -767,7 +767,7 @@ export class StoryeditorComponent {
                     }
                     sluglineBodyTempArray.push(tempBodyTypeJson);
                     if(blockType == "character") {
-                        let characterName = domNodeObject.innerHTML.toLowerCase;
+                        let characterName = domNodeObject.innerHTML.toLowerCase();
                         if(sluglineCharacterTempArray.indexOf(characterName) === -1) {
                             sluglineCharacterTempArray.push(characterName);
                         }
