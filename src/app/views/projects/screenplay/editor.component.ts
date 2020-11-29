@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 
 import { ProjectService } from '@app/shared/services/project.service';
 
@@ -15,6 +15,8 @@ import { Observable } from 'rxjs/Observable';
 
 import { RevisionModalComponent } from './revision-modal/revision-modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { StoryeditorComponent } from './storyeditor.component';
+
 declare var $: any;
 
 @Component({
@@ -22,6 +24,8 @@ declare var $: any;
   styleUrls: ['./editor.component.css']
 })
 export class EditorComponent implements OnInit  {
+
+  @ViewChild(StoryeditorComponent, { static: false }) editorInstance: StoryeditorComponent;
 
   title = 'story-writing';
   dbScenesObject: any;
@@ -174,7 +178,13 @@ export class EditorComponent implements OnInit  {
 
   openrevision(contentId: any, sluglineId: any, sceneId: any, currentElementHTML: string) {
     //console.log("openrevision popup in editor component===>" + contentId);
-    
+    //To get latest content editor - when opening popup
+    this.editorInstance.generateJsonObject(this.editorInstance.editorInstance.quillEditor);
+    //console.log("before generating==>", this.scenesList);
+    //To get latest content editor - when opening popup
+    this.scenesList = this.editorInstance.generatedSceneJsonObject;
+    //console.log("after generating==>", this.scenesList);
+
     let projectId = this.project_id ;
     let documentId = this.document_id ;
     let screenplayId = this.screenplay_id ;
@@ -204,7 +214,7 @@ export class EditorComponent implements OnInit  {
         }
       }
     }
-    console.log("divId==>", contentId, "<==parentSluglineId==>", sluglineId, "<==parentSceneId==>", sceneId, currentElementHTML, "<==selectedRevisionId==>", selectedRevisionId);
+    //console.log("divId==>", contentId, "<==parentSluglineId==>", sluglineId, "<==parentSceneId==>", sceneId, currentElementHTML, "<==selectedRevisionId==>", selectedRevisionId);
     const revmodal = this.modalService.open( RevisionModalComponent , {ariaLabelledBy: 'modal-basic-title', centered: true});
     revmodal.componentInstance.divId = contentId ; 
     revmodal.componentInstance.sluglineId = sluglineId ; 
@@ -214,10 +224,10 @@ export class EditorComponent implements OnInit  {
     revmodal.componentInstance.currentElementHTML = currentElementHTML ; 
     revmodal.componentInstance.selectedRevisionId = selectedRevisionId ;
     revmodal.result.then((result) => {
-      console.log(result, result.divId, result.selectedContent);        
+      //console.log(result, result.divId, result.selectedContent);        
       //result.selectedRevision
       this.popupOpened = false;
-      console.log(this.scenesList, sceneId, sluglineId, contentId); 
+      //console.log(this.scenesList, sceneId, sluglineId, contentId); 
       if(this.scenesList != undefined) {
         for (let [key, sceneObject] of Object.entries(this.scenesList)) {
           if(sceneObject['scene_id'] == sceneId) {
@@ -283,7 +293,7 @@ export class EditorComponent implements OnInit  {
   }
 
   ngAfterViewInit() {
-    console.log("ngAfterViewInit called");
+    //console.log("ngAfterViewInit called");
     var parentObject = this;
     $(document).on("click.revisionevent", '#screenPlayEditorDiv div.divblottype_1, #screenPlayEditorDiv div.divblottype_4', function(){
       var currentElementId = $(this).attr('id');
@@ -295,7 +305,7 @@ export class EditorComponent implements OnInit  {
     });
   }
   ngOnDestroy() {
-    console.log("ngOnDestroy called");
+    //console.log("ngOnDestroy called");
     $(document).off('click.revisionevent', '#screenPlayEditorDiv div.divblottype_1, #screenPlayEditorDiv div.divblottype_4');
   }
 }

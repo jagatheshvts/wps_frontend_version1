@@ -1469,7 +1469,7 @@ static processEmptySluglineNumber = function(_this, next) {
             if (StoryeditorComponent.getBlotType(node) === StoryeditorComponent.BlotTypes.slugline.value) {
                 var s = StoryeditorComponent.getSluglineNumber(node.domNode, node), sn;
                 sn = j + 1;
-                console.log("Parent Scene Numbering==>", parentSceneNumber, "Slugline Numbering==>", sn);
+                //console.log("Parent Scene Numbering==>", parentSceneNumber, "Slugline Numbering==>", sn);
                 node.domNode.setAttribute("data-sceneslugnumber", parentSceneNumber + "." + sn);//scene slugline number - 1.1,2.2 - concat scene number and slugline number
                 node.domNode.dataset.sceneslugnumber = parentSceneNumber + "." + sn;
                 if (next(node, s, sn)) {
