@@ -106,9 +106,16 @@ export class ProjectService {
         }));
     }
 
-    updateRevision(productId, documentId, businessId, slugline_id, div_id, sluglineDivList){
-        return this.http.post<any>(`${environment.apiUrl}/scenes/updateRevision`, {productId: productId, documentId: documentId,
-            businessId: businessId, slugline_id: slugline_id, div_id: div_id, sluglineDivList: sluglineDivList})
+    updateRevision(slugline_id, sluglineDivList, revisionId){
+        return this.http.put<any>(`${environment.apiUrl}/scenes/updateRevision`, {slugline_id: slugline_id, sluglineList: sluglineDivList, update_SluglineId: revisionId})
+        .pipe(map(responseData => {
+            //console.log(responseData);
+            return responseData;
+        }));
+    }
+
+    updateRevisionByDiv(slugline_id, sluglineDivList, revisionId){
+        return this.http.put<any>(`${environment.apiUrl}/scenes/updateRevisionByDiv`, {slugline_id: slugline_id, sluglineDivList: sluglineDivList, update_SluglineId: revisionId})
         .pipe(map(responseData => {
             //console.log(responseData);
             return responseData;

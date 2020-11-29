@@ -93,10 +93,31 @@ export class RevisionModalComponent implements OnInit {
       }
     ];
 
-    console.log("Updated Revision ID: ", this.selectedRevision_id);     
-    this.toastr.success("Revision Updated", 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
-    var returnObject = {"selectedContent": this.selectedcontent, "selectedRevisionId": this.selectedRevision_id, "sluglineId": this.sluglineId, "divId": this.divId, "action": "updateText"};
-    this.activeModal.close(returnObject);
+    console.log("Updated Revision ID: ", this.selectedRevision_id);    
+    if(this.selectedRevision_id!=undefined)  {
+      //if revision id exists, update in DB & editor
+      console.log("update Revision text:", this.selectedcontent);        
+        this.projectService.updateRevisionByDiv(this.sluglineId, this.sluglineDivList, this.selectedRevision_id)
+        .subscribe(
+            data => {
+                console.log(data);
+                if(data.success == true) {
+                    this.toastr.success("Revision Updated", 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
+                    var returnObject = {"selectedContent": this.selectedcontent, "selectedRevisionId": this.selectedRevision_id, "sluglineId": this.sluglineId, "divId": this.divId, "action": "updateRevision"};
+                    this.activeModal.close(returnObject);
+                }
+                this.loading = false;
+            },
+            error => {
+                this.loading = false;
+            });
+    } else {
+      //update in editor only
+      this.toastr.success("Revision Updated", 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
+      var returnObject = {"selectedContent": this.selectedcontent, "selectedRevisionId": "", "sluglineId": this.sluglineId, "divId": this.divId, "action": "updateText"};
+      this.activeModal.close(returnObject);
+    }
+    
 
     //need to ask vimal sir, regarding to update content in revision collections
   }
