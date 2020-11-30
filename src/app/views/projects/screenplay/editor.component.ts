@@ -25,7 +25,7 @@ declare var $: any;
 })
 export class EditorComponent implements OnInit  {
 
-  @ViewChild(StoryeditorComponent, { static: false }) editorInstance: StoryeditorComponent;
+  @ViewChild(StoryeditorComponent, { static: false }) editorComponentInstance: StoryeditorComponent;
 
   title = 'story-writing';
   dbScenesObject: any;
@@ -118,6 +118,7 @@ export class EditorComponent implements OnInit  {
                   }
               }
             }
+            console.log("Fetch scenes Editor Content==>", this.editorContent);
             //console.log(this.editorContent);
           }
         }
@@ -178,13 +179,6 @@ export class EditorComponent implements OnInit  {
 
   openrevision(contentId: any, sluglineId: any, sceneId: any, currentElementHTML: string) {
     //console.log("openrevision popup in editor component===>" + contentId);
-    //To get latest content editor - when opening popup
-    this.editorInstance.generateJsonObject(this.editorInstance.editorInstance.quillEditor);
-    //console.log("before generating==>", this.scenesList);
-    //To get latest content editor - when opening popup
-    this.scenesList = this.editorInstance.generatedSceneJsonObject;
-    //console.log("after generating==>", this.scenesList);
-
     let projectId = this.project_id ;
     let documentId = this.document_id ;
     let screenplayId = this.screenplay_id ;
@@ -227,7 +221,14 @@ export class EditorComponent implements OnInit  {
       //console.log(result, result.divId, result.selectedContent);        
       //result.selectedRevision
       this.popupOpened = false;
-      //console.log(this.scenesList, sceneId, sluglineId, contentId); 
+      console.log("before updating revision content in json - while close popup", this.scenesList, sceneId, sluglineId, contentId); 
+      //To get latest content editor - when closing popup
+      this.editorComponentInstance.generateJsonObject(this.editorComponentInstance.editorInstance.quillEditor);
+      console.log("before generating==>", this.scenesList);
+      //To get latest content editor - when closing popup
+      this.scenesList = this.editorComponentInstance.generatedSceneJsonObject;
+      console.log("after generating==>", this.scenesList);
+      
       if(this.scenesList != undefined) {
         for (let [key, sceneObject] of Object.entries(this.scenesList)) {
           if(sceneObject['scene_id'] == sceneId) {
@@ -254,20 +255,23 @@ export class EditorComponent implements OnInit  {
         }
       }
 
-      //console.log(this.scenesList);   
+      console.log("After updating revision content in json", this.scenesList);   
 
-      this.dbScenesObject.scenesList = this.scenesList;
-      //console.log("Content", this.editorContent);
+      console.log("Content", this.editorContent);
 
-      this.editorContent = "";
+      var editorFullHTML = "";
       for (let [key, sceneObject] of Object.entries(this.scenesList)) {
           if(sceneObject['htmlcontent']!=undefined) {
-              this.editorContent += sceneObject['htmlcontent'];
+            editorFullHTML += sceneObject['htmlcontent'];
           }
       }      
-      //var sceneHTML = this.replaceSceneHtmlContent(this.editorContent, result.divId, result.selectedContent);
-      //this.editorContent = sceneHTML;
-      //console.log("After replace revision content", this.editorContent);
+
+      //this.editorContent = editorFullHTML;
+      //this.editorComponentInstance.editorInstance.quillEditor.setContents([]);
+      //this.editorComponentInstance.editorInstance.quillEditor.clipboard.dangerouslyPasteHTML(0, editorFullHTML);
+      this.editorComponentInstance.editorInstance.quillEditor.container.firstChild.innerHTML = editorFullHTML;//To update revised content in editor
+      //this.editorComponentInstance.editorContent = editorFullHTML;
+      console.log("After replace revision content", editorFullHTML);
       //this.userChanged = true;
       this.saveScenes(this.scenesList);//save changed content to DB
 

@@ -1,5 +1,4 @@
 import { Component, ViewChild, Input, Output, EventEmitter ,ElementRef, OnInit} from '@angular/core';
-
 import { QuillEditorComponent, EditorChangeContent, EditorChangeSelection } from 'ngx-quill';
 import { AuthService } from '@app/shared/services/auth.service';
 import { ProjectService } from '@app/shared/services/project.service';
@@ -8,9 +7,6 @@ import Quill from 'quill/dist/quill';
 import * as uuid from 'uuid';
 import 'quill-mention';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { FormGroup, FormControl, FormBuilder, FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { of } from 'rxjs';
-import { Content } from '@angular/compiler/src/render3/r3_ast';
 import { RevisionModalComponent } from './revision-modal/revision-modal.component';
 import {
     NavigationService,
@@ -117,8 +113,6 @@ export class StoryeditorComponent {
   static popupTypes: any;
   static KEYS: any;
   static popupListData: any;
-  confirmResut;
-  editorForm: FormGroup;
   userChanged: boolean = false;
   project_id: string = "";
   document_id: string = "";
@@ -211,8 +205,6 @@ export class StoryeditorComponent {
     private router: Router,
     private Activatedroute:ActivatedRoute,
     private modalService: NgbModal,
-    //private renderer: Renderer2,
-    private formBuilder: FormBuilder,
     private navigationService: NavigationService,
     ) {
 
@@ -284,10 +276,6 @@ export class StoryeditorComponent {
       delete: 46,
       comma: 188
     };
-
-    this.editorForm = new FormGroup({
-        editor: new FormControl(null)
-      })
 
     this.keyPressBindings = {
       // This will overwrite the default binding also named 'tab'
@@ -389,7 +377,6 @@ export class StoryeditorComponent {
           }
           static create(htmlElement) {
               let node = super.create();
-              //console.log(htmlElement);
               if(htmlElement == true) {
                 node.setAttribute('id', uuid.v4());
               } else {
