@@ -45,17 +45,17 @@ export class ProjectService {
         const user = this.userValue;
         return this.http.post<any>(`${environment.apiUrl}/document/getallprojectdocument`, {project: projectId})
         .pipe(map(responseData => {
-            //console.log(responseData);
+            // console.log(responseData);
             return responseData;
         }));
     }
 
-    createDocument(projectId, documentname) {
+    createDocument(projectId, documentname) {      
         return this.http.post<any>(`${environment.apiUrl}/document/create`, {documentname: documentname, project: projectId})
         .pipe(map(responseData => {
             //console.log(responseData);
             return responseData;
-        }));
+     }));
     }
 
     insertScripts(projectId, documentId, businessId, createdDate, scenesArray) {
@@ -77,6 +77,7 @@ export class ProjectService {
     }
 
     fetchScenes(projectId, documentId, businessId) {
+        debugger
         const user = this.userValue;
         return this.http.get<any>(`${environment.apiUrl}/scenes/fetchScenes?productId=` + projectId + `&documentId=` + documentId + `&businessId=` + businessId)
         .pipe(map(responseData => {

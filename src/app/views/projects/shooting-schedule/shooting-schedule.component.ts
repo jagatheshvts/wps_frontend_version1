@@ -84,33 +84,36 @@ export class ShootingScheduleComponent implements OnInit {
     private toastr: ToastrService,
     protected dataSourceService: ShootingScheduleService,
   ) {
-    this.columns = [
-    //   {
-    //   field: 'sluglineid'
-    // }, 
-    {
-      field: 'sceneno'
-    }, {
-      field: 'sluglineid'
-    }, {
-      field: 'context'
-    }, {
-      field: 'setting'
-    },{
-      field: 'Description'
-    }, {
-      field: 'sequence'
-    }, {
-      field: 'castid'
-    }, {
-      field: 'shootloctaion'
-    }, {
-      field: 'pages'
-    },{
-      field: 'esth'
-    },
-  ];
-    this.displayedColumns = this.columns.map(column => column.field);
+  //   this.columns = [
+  //   //   {
+  //   //   field: 'sluglineid'
+  //   // }, 
+  //   {
+  //     field: 'sceneno'
+  //   }, {
+  //     field: 'sluglineid'
+  //   }, {
+  //     field: 'context'
+  //   }, {
+  //     field: 'setting'
+  //   },
+  //   // {
+  //   //   field: 'Description'
+  //   // }, 
+  //   {
+  //     field: 'sequence'
+  //   }, {
+  //     field: 'castid'
+  //   }, {
+  //     field: 'shootloctaion'
+  //   }, {
+  //     field: 'pages'
+  //   },{
+  //     field: 'esth'
+  //   },
+  // ];
+    //this.displayedColumns = this.columns.map(column => column.field);
+    this.displayedColumns = ['sceneno', 'sluglineid', 'context', 'setting', 'sequence', 'castid', 'shootloctaion', 'pages', 'esth'];
     // this.groupByColumns = ['sceneno'];
    }
 
@@ -157,7 +160,6 @@ export class ShootingScheduleComponent implements OnInit {
           });
           this._alldata = data.data;
           this.dataSource.data = this.addGroups(this._alldata, this.groupByColumns);
-          console.log(this.dataSource.data);
           this.dataSource.filterPredicate = this.customFilterPredicate.bind(this);
           this.dataSource.filter = performance.now().toString();
         },
@@ -461,8 +463,10 @@ export class ShootingScheduleComponent implements OnInit {
           result.parent = parent;
           for (let i = 0; i <= level; i++) {
             result[groupByColumns[i]] = row[groupByColumns[i]];
+            console.log(result);
           }
           return result;
+          
         }
       ),
       JSON.stringify);
@@ -473,8 +477,9 @@ export class ShootingScheduleComponent implements OnInit {
       const rowsInGroup = data.filter(row => group[currentColumn] === row[currentColumn]);
       group.totalCounts = rowsInGroup.length;
       const subGroup = this.getSublevel(rowsInGroup, level + 1, groupByColumns, group);
-      subGroup.unshift(group);
+      subGroup.push(group);
       subGroups = subGroups.concat(subGroup);
+     // console.log(subGroup.unshift(group));
     });
     return subGroups;
   }
@@ -488,8 +493,8 @@ export class ShootingScheduleComponent implements OnInit {
   }
 
   isGroup(index, item): boolean {
+    // console.log(item);
     return item.level;
   }
-
 
 }

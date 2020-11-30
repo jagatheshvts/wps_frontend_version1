@@ -264,6 +264,8 @@
   margin: 5px 3px;
   font-size: 12px;
   border-radius: 1.25rem !important;
+  font-weight: 500 !important;
+  background-color: #d6d6d6 !important;
 }
 
 .assloc{
@@ -279,4 +281,44 @@
 agm-map{
   height: 300px !important;
   width: 100%;
+}
+
+.Tdesc{
+  text-decoration: underline !important;
+    font-size: 12px !important;
+}
+
+.mathead{
+  background-color: #e0e0e0 !important;
+}
+
+.matheadcell{
+  color: black !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+}
+
+.tablecls{
+  margin-bottom: 30px !important; 
+  cursor: move;
+}
+
+.Dbreak{
+  margin-left: 15%;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.clsbreak{
+  margin: 0px 40px 0px 40px;
+  color: brown;
+}
+
+.descinp{
+  max-width: 40%;
+    border: none;
+    outline: none;
+    background: #e0e0e0;
+    margin: 0px 40px 0px 0px;
+    padding: 10px;
 }
