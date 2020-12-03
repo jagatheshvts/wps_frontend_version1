@@ -46,36 +46,48 @@
         <div appsidebarcontainer="" class="card chat-sidebar-container sidebar-container Headercss">
           <div class="border-header">
             <div class="row header-selection" *ngIf="selectedSlugline">
-              <div class="col-md-1">
-                <!-- <i class="i-Arrow-Back-3"></i> -->
-                <span class="material-icons">navigate_before</span>
+              <div class="col-md-8">
+                <div>
+                  <div class="row">
+                    <div class="col-md-1">
+                      <span class="material-icons headermargin">navigate_before</span>
+                    </div>
+                    <div class="col-md-1">
+                      <h4 class="tophead headermargin">{{selectedSlugline.slugline_heading.numbering}}</h4>
+                    </div>
+                    <div class="col-md-1" style="padding: 0px;">
+                      <h4 class="tophead headermargin">{{selectedSlugline.slugline_heading.context.en}}</h4>
+                    </div>
+                    <div class="col-md-4">
+                      <h4 class="tophead headermargin">{{selectedSlugline.slugline_heading.setting.en}}</h4>
+                    </div>
+                    <div class="col-md-2">
+                      <h4 class="tophead headermargin">{{selectedSlugline.slugline_heading.sequence.en}}</h4>
+                    </div>
+                    <div class="col-md-3" style="display: flex;">
+                      <span class="material-icons headermargin"
+                        style="font-size: 18px;padding: 2px 4px 0px 0px;">location_on</span>
+                      <h4 class="tophead headermargin">{{selectedSlugline.slugline_locations}}</h4>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <div class="col-md-1"> 
-                <h4 class="tophead">{{selectedSlugline.slugline_heading.numbering}}</h4>
-              </div>
-              <div class="col-md-1" style="padding: 0px;">
-                <h4 class="tophead">{{selectedSlugline.slugline_heading.context.en}}</h4>
-              </div>
-              <div class="col-md-3">
-                <h4 class="tophead">{{selectedSlugline.slugline_heading.setting.en}}</h4>
-              </div>
-              <div class="col-md-2">
-                <h4 class="tophead">{{selectedSlugline.slugline_heading.sequence.en}}</h4>
-              </div>
-              <div class="col-md-3" style="display: flex;">
-                <span class="material-icons" style="font-size: 18px; padding: 2px 4px 0px 0px;">location_on</span>
-                  <h4 class="tophead">{{selectedSlugline.slugline_locations}}</h4>
-              </div>
-              <div class="col-md-1">
-                  <!-- <i class="i-Arrow-Forward-2"></i> -->
-                  <span class="material-icons">navigate_next</span>
+              <div class="col-md-4">
+                <div style="margin-top: -6px;margin-right: 17px; float: left;">
+                  <button type="button" class="butcss3 headermargin" style="margin-right: 7px;"
+                    (click)="ShowScriptView()">Script</button>
+                  <button type="button" class="butcss3 headermargin" style="margin-right: 7px;">+ New Shot</button>
+                  <button type="button" class="butcss3 headermargin" style="margin-right: 7px;"
+                    (click)="ShowListView()">List</button>
+                </div>
+                <span class="material-icons headermargin">navigate_next</span>
               </div>
             </div>
           </div>
         </div>
       </div>
     </div>
-    <div class="screenplayContentDiv">
+    <div class="screenplayContentDiv" *ngIf="ScriptView">
       <div class="SL_heads">
         <div *ngFor="let Title of this.Title; let i = index">
           <div class='cs_title' (click)='HighlightSD(i)' [ngClass]="{ 'Highlight': i == Highlightindex }">
@@ -87,111 +99,183 @@
         <quill-view-html [content]="selectedSluglineContent" theme="snow"></quill-view-html>
       </div>
     </div>
+    <div class="col-xs-6 col-md-offset-3" *ngIf="ListView">
+      <div class="row listheader">
+        <!-- <div class="col-md-1">SCENE</div> -->
+        <div class="col-md-1">SHOT</div>
+        <div class="col-md-4">DESCRIPTION</div>
+        <div class="col-md-2">SHOT SIZE</div>
+        <div class="col-md-2">SHOT TYPE</div>
+        <div class="col-md-1">MOVEMENT</div>
+        <div class="col-md-1">PREP(m)</div>
+        <div class="col-md-1">SHOT(m)</div>
+      </div>
+      <div class="card o-hidden" style="width:100%">
+        <div id="id0" cdkDropList class="example-list hi" (cdkDropListDropped)="drop($event)" #div>
+          <!-- <div [ngClass]="{ 'shotlist0': movie.Shot == 'Note', 'shotlist1': movie.Shot == 'Camera'}" -->
+          <div class="example-box hello" *ngFor="let list of this.listviewlines;  let i = index" cdkDrag>
+
+            <div class="row" style="width: 100%;margin: 0px;">
+              <!-- <div *ngIf="movie.Shot ==='Shot'" class="col-md-2">{{movie.Scene}}</div> -->
+
+              <div class="col-md-1">
+                <label class="listlbl">{{i+1}}</label>
+              </div>
+              <div class="col-md-4">
+                <label class="listlbl">{{list.shotList[0].shotType.ShotDescription}}</label>
+              </div>
+              <div class="col-md-2">
+                <label class="listlbl">
+                  {{list.shotList[0].shotType.shotsize.closeups.options[0]}}
+                  {{list.shotList[0].shotType.shotsize.longshots.options[0]}}
+                  {{list.shotList[0].shotType.shotsize.mediumshots.options[0]}}
+                </label>
+              </div>
+              <div class="col-md-2">
+                <label style="margin: 0px;" *ngFor="let camheg of list.shotList[0].shotType.shottype.cameraheight.options[0]; let i = index"
+                  class="listlbl">
+                  <span><span>- </span>{{camheg}}</span>
+                </label>
+                <label style="margin: 0px;"  *ngFor="let dutchangle of list.shotList[0].shotType.shottype.dutchangle.options[0]; let i = index"
+                  class="listlbl">
+                  <span><span>- </span>{{dutchangle}}</span>
+                </label>
+                <label style="margin: 0px;"  *ngFor="let focus_dof of list.shotList[0].shotType.shottype.focus_dof.options[0]; let i = index"
+                  class="listlbl">
+                  <span><span>- </span>{{focus_dof}}</span>
+                </label>
+                <label style="margin: 0px;"  *ngFor="let framing of list.shotList[0].shotType.shottype.framing.options[0]; let i = index" class="listlbl">
+                  <span><span>- </span>{{framing}}</span>
+                </label>
+                <label *ngIf="list.shotList[0].shotType.shottype.cameraheight.options[0] && list.shotList[0].shotType.shottype.dutchangle.options[0]
+                && list.shotList[0].shotType.shottype.focus_dof.options[0] && list.shotList[0].shotType.shottype.framing.options[0] === ''">-</label>
+              </div>
+              <div class="col-md-1">
+                <label class="listlbl"
+                  *ngIf="list.shotList[0].shotType.movement.cameramovement.options[0] === ''">-</label>
+                <label class="listlbl"
+                  *ngIf="list.shotList[0].shotType.movement.cameramovement.options[0] !== ''">{{list.shotList[0].shotType.movement.cameramovement.options[0]}}</label>
+              </div>
+              <div class="col-md-1">
+                <label class="listlbl"></label>
+              </div>
+              <div class="col-md-1">
+                <label class="listlbl"></label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
   </div>
   <div class="col-md-3" style="width: 20%; float: right;">
     <div class="row">
       <div appsidebarcontainer="" class="card chat-sidebar-container sidebar-container scene Headercss">
-          <div class="scene">
-            <div class="container scene-elements">
-              <div class="row sidebar-heading border-header">
-                  <!-- <div class="col-md-2" style="margin-top: 15px;">
-                       <i class="i-Arrow-Back-3" ></i> 
+        <div class="scene">
+          <div class="container scene-elements">
+            <div class="row sidebar-heading border-header">
+              <!-- <div class="col-md-2" style="margin-top: 15px;">
+                       <i class="i-Arrow-Back-3" ></i>
                   </div> -->
-                  <div class="col-md-11">
-                      <div class="scene-selection tophead" style="font-weight: 400 !important">
-                        <h5 class="scenebreak">Scene Shot-List</h5>
-                         <!--<mat-form-field appearance="fill">-->
-                              <mat-select class="matselect" [(value)]= "selectedSceneId" (selectionChange) = "sceneChange(selectedSceneId)">
-                                  <!-- <h4 class="sidebarhead">Jump To Scene BreakDown</h4> -->
-                                      <div class="fancy-scrollbar scenelist">
-                                          <mat-option [value]="scene.value" *ngFor="let scene of allScenesList"  style="border-bottom: 0.5px solid #bbbbbb82;">
-                                              <div class="scenename">
-                                                  <a class="sceneAtag">{{scene.viewValue}}</a>
-                                              </div>
-                                          </mat-option>
-                                      </div>
-                              </mat-select>
-                          <!--</mat-form-field>-->
-                      </div>
-                  </div>
-                  <!-- <div class="col-md-1" style="margin-top: 15px;">
-                       <i class="i-Arrow-Forward-2" ></i> 
-                 </div> -->
+              <div class="col-md-11">
+                <div class="scene-selection tophead" style="font-weight: 400 !important">
+                  <h5 class="scenebreak">Scene Shot-List</h5>
+                  <!--<mat-form-field appearance="fill">-->
+                  <mat-select class="matselect" [(value)]="selectedSceneId"
+                    (selectionChange)="sceneChange(selectedSceneId)">
+                    <!-- <h4 class="sidebarhead">Jump To Scene BreakDown</h4> -->
+                    <div class="fancy-scrollbar scenelist">
+                      <mat-option [value]="scene.value" *ngFor="let scene of allScenesList"
+                        style="border-bottom: 0.5px solid #bbbbbb82;">
+                        <div class="scenename">
+                          <a class="sceneAtag">{{scene.viewValue}}</a>
+                        </div>
+                      </mat-option>
+                    </div>
+                  </mat-select>
+                  <!--</mat-form-field>-->
+                </div>
               </div>
-              <div class="cont" [class.show]="show">
-                <ul class="fancy-scrollbar sluglist"  >
-                    <div *ngFor= "let slugline of sluglinesList">
-                    <li class = "slugline" (click) = "selectSlugLine(slugline.slugline_id)" [ngClass]="{ 'selectedslug': slugline.slugline_id == choosenSlugLine }">
-                        <a href="javascript:void(0)">
-                            {{slugline.slugline_heading.content.en}}
-                        </a>
-                    </li>
-                  </div>
-                </ul>
+              <!-- <div class="col-md-1" style="margin-top: 15px;">
+                       <i class="i-Arrow-Forward-2" ></i>
+                 </div> -->
             </div>
-              <div class="more-less">
-                <span (click)="show = !show" class="material-icons">{{ show ? 'expand_less': 'expand_more' }}</span>
-                  <!-- <a (click)="show = !show">
+            <div class="cont" [class.show]="show">
+              <ul class="fancy-scrollbar sluglist">
+                <div *ngFor="let slugline of sluglinesList">
+                  <li class="slugline" (click)="selectSlugLine(slugline.slugline_id)"
+                    [ngClass]="{ 'selectedslug': slugline.slugline_id == choosenSlugLine }">
+                    <a href="javascript:void(0)">
+                      {{slugline.slugline_heading.content.en}}
+                    </a>
+                  </li>
+                </div>
+              </ul>
+            </div>
+            <div class="more-less">
+              <span (click)="show = !show" class="material-icons">{{ show ? 'expand_less': 'expand_more' }}</span>
+              <!-- <a (click)="show = !show">
                       {{ show ? 'View less': 'View More' }}
                   </a> -->
-              </div>
+            </div>
           </div>
-          </div>
+        </div>
       </div>
-  </div>
-  <div class="row">
+    </div>
+    <div class="row">
       <div appsidebarcontainer="" class="card chat-sidebar-container sidebar-container content Headercss">
-          <div class="border-bottom_1">
-              <div class="container scene-elementlist">
-                  <mat-tab-group animationDuration="0ms">
-                      <mat-tab label="CAST">
-                          <ul class="fancy-scrollbar cast" >
-                              <li class="castelement" *ngFor = "let cast of selectedSluglineCharacters">
-                                  <!--<input type="text" [value]="30" style="width: 27px;
+        <div class="border-bottom_1">
+          <div class="container scene-elementlist">
+            <mat-tab-group animationDuration="0ms">
+              <mat-tab label="CAST">
+                <ul class="fancy-scrollbar cast">
+                  <li class="castelement" *ngFor="let cast of selectedSluglineCharacters">
+                    <!--<input type="text" [value]="30" style="width: 27px;
                                                   border-radius: 10px 10px 10px 10px;
                                                   height: 18px;  text-align: center;">-->
-                                  {{cast}}
-                                  <!--<input type="text" [value]="20" style="width: 28px;
+                    {{cast}}
+                    <!--<input type="text" [value]="20" style="width: 28px;
                                                    border-radius: 10px 10px 10px 10px;
                                                    height: 18px; margin-left: 62px; text-align: center;">-->
-                              </li>
-                          </ul>
-                      </mat-tab>
-                      <div>
-                          <mat-tab label="ELEMENTS">
-                              <div class="fancy-scrollbar elementlist">
-                              <mat-accordion *ngFor= "let elementsList of selectedSluglineElements"  >
-                                  <mat-expansion-panel *ngFor= "let taggedList of elementsList | keyvalue">
-                                          <mat-expansion-panel-header  >
-                                              <mat-panel-title >
-                                                  <ul >
-                                                      {{taggedList.key}}
-                                                  </ul>
-                                              </mat-panel-title>
-                                          </mat-expansion-panel-header>
-                                          <ul class="fancy-scrollbar element">
-                                              <li  *ngFor = "let taggedText of taggedList.value" class="elementlist-inside">
-                                                   <!--<input type="text" [value]="30" style="width: 28px;
+                  </li>
+                </ul>
+              </mat-tab>
+              <div>
+                <mat-tab label="ELEMENTS">
+                  <div class="fancy-scrollbar elementlist">
+                    <mat-accordion *ngFor="let elementsList of selectedSluglineElements">
+                      <mat-expansion-panel *ngFor="let taggedList of elementsList | keyvalue">
+                        <mat-expansion-panel-header>
+                          <mat-panel-title>
+                            <ul>
+                              {{taggedList.key}}
+                            </ul>
+                          </mat-panel-title>
+                        </mat-expansion-panel-header>
+                        <ul class="fancy-scrollbar element">
+                          <li *ngFor="let taggedText of taggedList.value" class="elementlist-inside">
+                            <!--<input type="text" [value]="30" style="width: 28px;
                                                   border-radius: 10px 10px 10px 10px;
                                                   height: 18px; margin-right: 10px; text-align: center;"> -->
-                                                  <span style="font-size: 20px; padding: 8px;">&bull;</span>
-                                                   {{taggedText}}
-                                                    <!--<input type="text" [value]="20" style="width: 27px;
+                            <span style="font-size: 20px; padding: 8px;">&bull;</span>
+                            {{taggedText}}
+                            <!--<input type="text" [value]="20" style="width: 27px;
                                                    border-radius: 10px 10px 10px 10px;
                                                    height: 18px; margin-left: 108px;text-align: center;"> -->
-                                              </li>
-                                          </ul>
-                                  </mat-expansion-panel>
-                              </mat-accordion>
-                              </div>
-                          </mat-tab>
-                      </div>
-                  </mat-tab-group>
+                          </li>
+                        </ul>
+                      </mat-expansion-panel>
+                    </mat-accordion>
+                  </div>
+                </mat-tab>
               </div>
+            </mat-tab-group>
           </div>
+        </div>
       </div>
+    </div>
   </div>
-</div>
 </div>
 
 
