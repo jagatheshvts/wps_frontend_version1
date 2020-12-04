@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit,ViewChild, ElementRef } from '@angular/core';
 import { NgbModal, ModalDismissReasons } from '@ng-bootstrap/ng-bootstrap';
 import {ShareService} from '../../share.service';
 import { ProjectService } from '@app/shared/services/project.service';
@@ -8,6 +8,9 @@ import { DomSanitizer } from '@angular/platform-browser';
 import { Router, ActivatedRoute } from '@angular/router';
 import { debug } from 'console';
 import {ThemePalette} from '@angular/material/core';
+import jspdf from 'jspdf';
+import html2canvas from 'html2canvas';
+
 
 @Component({
   selector: 'app-breakdownsummary',
@@ -15,6 +18,24 @@ import {ThemePalette} from '@angular/material/core';
   styleUrls: ['./breakdownsummary.component.scss']
 })
 export class BreakdownsummaryComponent implements OnInit {
+
+  @ViewChild('myCanvas')
+  myCanvas: ElementRef<HTMLCanvasElement>;
+
+  @ViewChild('rightCanvas')
+  rightCanvas: ElementRef<HTMLCanvasElement>;
+
+  public context: CanvasRenderingContext2D;
+  public context1: CanvasRenderingContext2D;
+
+
+  @ViewChild('subpage')
+  subpage: ElementRef;
+
+
+
+
+
 
 
 
@@ -37,6 +58,7 @@ export class BreakdownsummaryComponent implements OnInit {
   scenePageBreak: boolean=false
   elements: boolean=false
   sceneInfo: boolean=false
+  notes: boolean=false
 
   scenesList: any = [
     {
@@ -244,6 +266,10 @@ export class BreakdownsummaryComponent implements OnInit {
     {
       this.sceneInfo=!this.sceneInfo
     }
+    sceneNotes()
+    {
+      this.notes=!this.notes
+    }
 
     scrolltoslugline(el:HTMLElement){
       el.scrollIntoView()
@@ -254,47 +280,40 @@ export class BreakdownsummaryComponent implements OnInit {
       this.selectedIndex = _slugline;
     }
 
-    // sluglineList: any[]=[
-    //     {
-    //       id: 1,
-    //       sluglineName: 'EXT/INT.STARBUCKS COFFEE SHOP-NIGHT',
-    //       sequence: 'DAY' ,
-    //       location: 'chennai',
-    //       context: 'EXT'
-    //     },
-    //     {
-    //       id: 2,
-    //       sluglineName: 'INT.STARBUCKS COFFEE SHOP-MORNING',
-    //       sequence: 'MORNING' ,
-    //       location: 'delhi',
-    //       context: 'EXT'
-    //     },
-    //     {
-    //       id: 3,
-    //       sluglineName: 'INT.RESTRO PUB-MORNING',
-    //       sequence: 'EVENING' ,
-    //       location: 'mumbai',
-    //       context: 'EXT'
+    generatePDF() {
 
-    //     },
-    //     {
-    //       id: 4,
-    //       sluglineName: 'EXT.BANK-DAY',
-    //       sequence: 'DAY' ,
-    //       location: 'tirupati',
-    //       context: 'EXT'
-
-    //     },
-    //     {
-    //     id: 5,
-    //     sluglineName: 'INT.RAILWAY STATION-NIGHT',
-    //     sequence: 'NIGHT' ,
-    //     location: 'chicago',
-    //     context: 'EXT'
-
-    //     }
-
-    // ]
+      var data = document.getElementById('print_script');
+      html2canvas(data).then(canvas => {
+  
+        var margin = 2;
+        var imgWidth = 210 - 2 * margin;
+  
+        var pageHeight = 295;
+        var imgHeight = ((canvas.height * imgWidth / canvas.width));
+        //console.log(canvas.height, canvas.width, imgHeight);
+        var heightLeft = imgHeight;
+  
+        const contentDataURL = canvas.toDataURL('image/png')
+        let pdf = new jspdf('p', 'mm', 'letter');
+        var position = 0;
+  
+  
+        pdf.addImage(contentDataURL, 'PNG', margin, position, imgWidth, imgHeight);
+        heightLeft -= pageHeight;
+  
+        while (heightLeft >= 0) {
+          position = heightLeft - imgHeight;
+          pdf.addPage();
+  
+          pdf.addImage(contentDataURL, 'PNG', margin, position, imgWidth, imgHeight);
+  
+          heightLeft -= pageHeight;
+        }
+  
+        pdf.save('newPDF.pdf');
+      });
+  
+    }
         
     
 

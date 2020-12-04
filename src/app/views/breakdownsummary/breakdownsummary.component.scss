@@ -145,6 +145,23 @@
     padding-top: 10px !important;
 }
 
+.noteheading{
+  padding-top: 10px !important;
+}
+
+.scenenote{
+  padding-top: 10px !important;
+}
+
+.scenenote-heading{
+  border-bottom: 0.5px solid black !important;
+}
+
+.scenenoteinfo{
+  padding-left: 15px !important;
+  padding-top: 5px !important;
+}
+
 .castmember-heading{
     border-bottom: 0.5px solid black !important;
 }
@@ -216,11 +233,11 @@ td, th {
 //   background-color: #dddddd;
 // }
 
-.sluglinelist-info{
+#sluglinelist-info{
   font-size: 70% !important;
 }
 
-.sluglinelist-number{
+#sluglinelist-number{
   font-size: 70% !important;
 }
 
@@ -231,7 +248,7 @@ td, th {
 }
 
 .view-page-break {
-  background-color: #8ebbe7c4 !important;
+  background-color: #c8caccd5 !important;
 }
 
 .view-page-break {

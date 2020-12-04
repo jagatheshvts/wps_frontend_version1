@@ -22,6 +22,7 @@ export class ShotDivisonComponent implements OnInit, AfterViewInit {
 
   public context: CanvasRenderingContext2D;
   public context1: CanvasRenderingContext2D;
+  
   @ViewChild('subpage')
   subpage: ElementRef;
   Heading: any;
