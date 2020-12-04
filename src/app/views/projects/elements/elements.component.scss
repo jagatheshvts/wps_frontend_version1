@@ -175,9 +175,35 @@ display: contents !important;
   }
 
   .color-full-width{
+    box-shadow: none;
+    border: none;
+    border-bottom: 1px solid #9e9b9bd4;
     width: 100%;
+    /* padding: 9px; */
+    border-radius: 5px;
+    margin: 30px 0;
+    outline: none;
+  }
+
+  .coloinp{
+    width: 10% !important;
+    border: transparent;
+    border-radius: 20px;
+    padding: 0px;
+    margin-right: 10px;
+    outline: none;
   }
   
+  .catnam{
+    box-shadow: none;
+    border: none;
+    border-bottom: 1px solid #9e9b9bd4;
+    width: 100%;
+    padding: 9px;
+    border-radius: 5px;
+    outline: none;
+
+  }
   
 .colorpikr{
     width: 27% !important;

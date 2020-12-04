@@ -50,12 +50,30 @@ export class ProjectService {
         }));
     }
 
+    fetchDocumentsbyid(documentId) {
+        const user = this.userValue;
+        return this.http.get<any>(`${environment.apiUrl}/document/documentbyid/`+ documentId)
+        //return this.http.post<any>(`${environment.apiUrl}/document/getallprojectdocument`, {project: documentId})
+        .pipe(map(responseData => {
+            // console.log(responseData);
+            return responseData;
+        }));
+    }
+
     createDocument(projectId, documentname) {      
         return this.http.post<any>(`${environment.apiUrl}/document/create`, {documentname: documentname, project: projectId})
         .pipe(map(responseData => {
             //console.log(responseData);
             return responseData;
      }));
+    }
+
+    updateDocumentById(documentId, elementlist){
+        return this.http.put<any>(`${environment.apiUrl}/document/updateDocumentById`, {documentId: documentId, elementlist: elementlist})
+        .pipe(map(responseData => {
+            //console.log(responseData);
+            return responseData;
+        }));
     }
 
     insertScripts(projectId, documentId, businessId, createdDate, scenesArray) {

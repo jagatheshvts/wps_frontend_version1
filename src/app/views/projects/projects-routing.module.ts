@@ -51,6 +51,10 @@ const routes: Routes = [
 	  path: 'shot-divisions', component: ShotDivisionsComponent
 
   },
+  {
+	  path: 'elements', component: ElementsComponent
+
+  },
 ];
 
 @NgModule({

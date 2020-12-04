@@ -117,7 +117,7 @@ export class NavigationService {
         { icon: 'i-Blinklist', name: 'Shot List', state: '/projects/shot-divisions', type: 'link' },
         { icon: 'i-Letter-Open', name: 'Shot List Preview', state: '/projects/shot-divison', type: 'link' },
         { icon: 'i-File-Chart', name: 'Breakdown Summary', state: '/breakdownsummary', type: 'link' },
-        // { icon: 'i-Add-File', name: 'Shot List', state: '/Shotlist/shot-division', type: 'link' },
+        { icon: 'i-Add-File', name: 'Elements', state: '/projects/elements', type: 'link' },
       ]
     },
     {

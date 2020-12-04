@@ -49,31 +49,22 @@
                         <div class= "form-wrapper padding-field" >
 
                             <form class="category-form">
-                                <mat-form-field class="category-full-width">
+                                <div class="category-full-width">
                                   <!-- <mat-label>Ta</mat-label> -->
-                                  <input matInput [formControl]="categoryFormControl" placeholder="Category name">
+                                  <input class="catnam"  [formControl]="categoryFormControl" placeholder="Category name" required >
                                   
-                                  <mat-error *ngIf="categoryFormControl.hasError('category') && !categoryFormControl.hasError('required')">
-                                    Please enter a Category name
-                                  </mat-error>
-                                  <mat-error *ngIf="categoryFormControl.hasError('required')">
-                                    Category name <strong>required</strong>
-                                  </mat-error>
-                                </mat-form-field>
+                                </div>
                             </form>
                             
                             <form class="color-form">
-                                <mat-form-field class="color-full-width" >
-                                    <input matInput  [formcontrol]="categorycolorFormControl"  [value]="categorycolorFormControl.value"  [(colorPicker)]="categorycolorFormControl.value" [style.background]="categorycolorFormControl.value" 
-                                    class="colorpikr" placeholder="category color">
+                                    <!-- <input matInput  [formcontrol]="categorycolorFormControl"  [value]="categorycolorFormControl.value"  [(colorPicker)]="categorycolorFormControl.value" [style.background]="categorycolorFormControl.value" 
+                                    class="colorpikr" placeholder="category color"> -->
+                                    <div class="color-full-width">
+                                    <input  type="color" id="favcolor" name="favcolor" [formcontrol]="categorycolorFormControl" id="myColor"
+                                    class="coloinp" value="#FF8040" (change)="test();" required>
+                                    <label id="hex">#FF8040</label>
+                                    </div>
                                     <!-- <label [value]="color"></label> -->
-                                    <mat-error *ngIf="categorycolorFormControl.hasError('category') && !categorycolorFormControl.hasError('required')">
-                                        Please select color 
-                                      </mat-error>
-                                      <mat-error *ngIf="categorycolorFormControl.hasError('required')">
-                                        Color <strong>required</strong>
-                                      </mat-error>
-                                  </mat-form-field>
                             </form>
     
                         <!-- <button type="button" class="btn btn-primary size" (click)="createcategory()">
