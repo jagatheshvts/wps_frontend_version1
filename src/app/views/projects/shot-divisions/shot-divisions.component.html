@@ -76,7 +76,8 @@
                 <div style="margin-top: -6px;margin-right: 17px; float: left;">
                   <button type="button" class="butcss3 headermargin" style="margin-right: 7px;"
                     (click)="ShowScriptView()">Script</button>
-                  <button type="button" class="butcss3 headermargin" style="margin-right: 7px;">+ New Shot</button>
+                  <button type="button" class="butcss3 headermargin" style="margin-right: 7px;"
+                  (click)="AddNewShot()">+ New Shot</button>
                   <button type="button" class="butcss3 headermargin" style="margin-right: 7px;"
                     (click)="ShowListView()">List</button>
                 </div>
@@ -89,9 +90,9 @@
     </div>
     <div class="screenplayContentDiv" *ngIf="ScriptView">
       <div class="SL_heads">
-        <div *ngFor="let Title of this.Title; let i = index">
-          <div class='cs_title' (click)='HighlightSD(i)' [ngClass]="{ 'Highlight': i == Highlightindex }">
-            {{this.Title.SD_title}}
+        <div *ngFor="let Title of this.listviewlines; let i = index">
+          <div class='cs_title' *ngIf="Title.shotList[0].shotFrom == 'Script'" (click)='HighlightSD(Title.shotList[0].ShotHighlight,$event)' [ngClass]="{ 'Highlight': i == Highlightindex }">
+            {{Title.shotList[0].ShotHighlight.SD_title}}
           </div>
         </div>
       </div>
@@ -113,7 +114,8 @@
       <div class="card o-hidden" style="width:100%">
         <div id="id0" cdkDropList class="example-list hi" (cdkDropListDropped)="drop($event)" #div>
           <!-- <div [ngClass]="{ 'shotlist0': movie.Shot == 'Note', 'shotlist1': movie.Shot == 'Camera'}" -->
-          <div class="example-box hello" *ngFor="let list of this.listviewlines;  let i = index" cdkDrag>
+          <div class="example-box" [ngClass]="{ 'nonscript': list.shotList[0].shotFrom == 'Non-Script'}"
+           *ngFor="let list of this.listviewlines;  let i = index" cdkDrag (click)="EditShotDivision(list)">
 
             <div class="row" style="width: 100%;margin: 0px;">
               <!-- <div *ngIf="movie.Shot ==='Shot'" class="col-md-2">{{movie.Scene}}</div> -->
@@ -122,7 +124,7 @@
                 <label class="listlbl">{{i+1}}</label>
               </div>
               <div class="col-md-4">
-                <label class="listlbl">{{list.shotList[0].shotType.ShotDescription}}</label>
+                <label class="listlbl SDdesc">{{list.shotList[0].shotType.ShotDescription}}</label>
               </div>
               <div class="col-md-2">
                 <label class="listlbl">

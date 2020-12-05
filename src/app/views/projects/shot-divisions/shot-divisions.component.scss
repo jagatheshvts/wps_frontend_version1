@@ -850,25 +850,30 @@ padding: 0px 0px 0px 10px !important;
 
 .cs_title {
   margin-bottom: 14px;
-  float: right;
-  //color: #2ca3fe;
-  color: #a5a5a5;
-  // border: 2px solid #2ca3fe;
-  border: 2px solid #e9e9e9;
-  padding: 4px;
-  box-shadow: 2px 3px 5px -1px #d8d8d8;
-  border-radius: 3px;
-  font-size: 11px;
-  text-align: center;
-  font-weight: 700;
-  text-transform: uppercase;
-  cursor: pointer;
+    float: right;
+    width: 100%;
+    color: #a5a5a5;
+    border: 1px solid #dcdcdc;
+    padding: 4px;
+    border-radius: 2px;
+    font-size: 11px;
+    text-align: center;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+
+}
+
+.cs_title_Active{
+  background-color: #259eff;
+  color: white;
+  border: 1px solid #259eff;
 }
 
 .SL_heads {
   // background-color: green;
   height: 452px;
-  width: 11%;
+  width: 13%;
   float: left;
 }
 
@@ -912,7 +917,7 @@ padding: 0px 0px 0px 10px !important;
   box-shadow: none !important;
 }
 .border-header{
-background-color:#d8d7d1;
+background-color:#ffffff;
 }
 .css01{
   margin-top: 4px !important;
@@ -1071,6 +1076,16 @@ background-color:#d8d7d1;
   font-size: 14px;
 }
 
+.example-box:hover{
+
+  background-color: #f5f5ff;
+  color:rgba(0, 0, 0, 0.87);
+  cursor: pointer !important;
+}
+.SDdesc:hover{
+  text-decoration: underline;
+}
+
 .cdk-drag-preview {
   box-sizing: border-box;
   border-radius: 4px;
@@ -1115,3 +1130,12 @@ background-color:#d8d7d1;
 .listlbl{
   font-size: 12px;
 }
+
+.nonscript{
+  background-color: #696868;
+    color: white;
+}
+
+
+
+
