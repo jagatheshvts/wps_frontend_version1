@@ -87,8 +87,8 @@ export class BreakdownComponent implements OnInit {
     // this.document_id = "5f90df22e208ec2826f14df0";
     this.project_id = localStorage.getItem('projectId');
     this.document_id = localStorage.getItem('documentId');
-  //   this.Activatedroute.paramMap.subscribe(params => { 
-  //     this.project_id = params.get('project_id'); 
+  //   this.Activatedroute.paramMap.subscribe(params => {
+  //     this.project_id = params.get('project_id');
   //     this.document_id = params.get('document_id');
   // })
     //this.BreakdownService.FetchSceneNameList("5f70c1a22712e3252e8190be", "5f90df22e208ec2826f14df0", '5f65f1dbd07bec2f09f10ac3')
@@ -786,7 +786,7 @@ export class BreakdownComponent implements OnInit {
  }
 
   showSelectedText(event: MouseEvent) {
-
+debugger
     var text = "";
 
     //console.log(event);

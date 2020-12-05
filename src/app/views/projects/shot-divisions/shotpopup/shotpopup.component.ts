@@ -1,5 +1,5 @@
 import { logging } from 'protractor';
-import { Component, OnInit, Input, NgModule, ViewChild, ElementRef, Renderer2, ɵConsole } from '@angular/core';
+import { Component, OnInit, Input, NgModule, ViewChild, ElementRef, Renderer2, ɵConsole, AfterViewInit, Attribute } from '@angular/core';
 import { FormGroup, FormBuilder, FormArray, FormControl, Validators, ValidatorFn } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { DomSanitizer } from '@angular/platform-browser';
@@ -9,6 +9,15 @@ import { of } from 'rxjs';
 //import { MatRadioChange } from '@angular/material';//from '@angular/material/dialog';
 // let SDdata = [];
 var ShotType = ''; var vfx = ''; var camera = ''; var equipments = ''; var lens = ''; var specialequipments = '';
+let arr = [''];
+let SDdata = [''];
+let Ipvfx = [''];
+let Ipcamera = [''];
+let IpEquip = [''];
+let Iplens = [''];
+let IpSplequip = [''];
+let IpShotType = [''];
+let Ipmovement = [''];
 //import * as popup from './assets/popup.json';
 
 @Component({
@@ -18,8 +27,7 @@ var ShotType = ''; var vfx = ''; var camera = ''; var equipments = ''; var lens 
 })
 
 
-export class ShotpopupComponent implements OnInit {
-
+export class ShotpopupComponent implements OnInit, AfterViewInit {
 
   @ViewChild('Sound') Sound: ElementRef;
   @ViewChild('Lighting') Lighting: ElementRef;
@@ -35,32 +43,23 @@ export class ShotpopupComponent implements OnInit {
   @ViewChild('custframerate') custframerate: ElementRef;
   @ViewChild('custspecialequipments') custspecialequipments: ElementRef;
   @ViewChild('setShotsize') setShotsize: ElementRef;
-
   @ViewChild('inputshotsize') inputshotsize: ElementRef;
   @ViewChild('inputmovement') inputmovement: ElementRef;
   @ViewChild('inputframerate') inputframerate: ElementRef;
-
   @ViewChild('inputShotType') inputShotType: ElementRef;
   @ViewChild('inputvfx') inputvfx: ElementRef;
   @ViewChild('inputsplequip') inputsplequip: ElementRef;
   @ViewChild('inputLens') inputLens: ElementRef;
   @ViewChild('inputEquipment') inputEquipment: ElementRef;
   @ViewChild('inputcamera') inputcamera: ElementRef;
-
   @ViewChild('get_Focus_DOF') get_Focus_DOF: ElementRef;
 
 
-  SDdata = [];
-  Ipvfx = [];
-  Ipcamera = [];
-  IpEquip = [];
-  Iplens = [];
-  IpSplequip = [];
-  IpShotType = [];
 
 
 
   @Input() selectedText: any;
+  @Input() DataMode: string;
   popup: FormGroup;
   FormShotsize: FormGroup;
   FormShotType: FormGroup;
@@ -341,6 +340,54 @@ export class ShotpopupComponent implements OnInit {
   constructor(private activeModal: NgbActiveModal, private sanitized: DomSanitizer, private FormBuilder: FormBuilder,
     private ren: Renderer2) {
 
+
+  }
+
+  getvfx() { return this.shotdivision[0].vfx.options; }
+  getcamera() { return this.shotdivision[0].camera.options; }
+  getmechanism() { return this.shotdivision[0].equipments.mechanism.options; }
+  getdirection() { return this.shotdivision[0].equipments.direction.options; }
+  gettracks() { return this.shotdivision[0].equipments.tracks.options; }
+  getangleofview() { return this.shotdivision[0].lens.angleofview.options; }
+  getprimes() { return this.shotdivision[0].lens.primes.options; }
+  getspecialequipments() { return this.shotdivision[0].specialequipments.options; }
+  getShotType_cameraheight() { return this.shotdivision[0].shottype.cameraheight.options; }
+  getShotType_framing() { return this.shotdivision[0].shottype.framing.options; }
+  getShotType_dutchangle() { return this.shotdivision[0].shottype.dutchangle.options; }
+  getShotType_Focus_DOF() { return this.shotdivision[0].shottype.focus_dof.options; }
+
+  private addvfx() {
+    debugger
+    if(this.DataMode == 'Edit'){
+      this.vfx_vfx_vfx.map((o, i) => {
+        const control = new FormControl(this.vfx_vfx_vfx[i].name === 'Composite'); // if first item set to true, else false
+        // (this.form.controls.orders as FormArray).push(control);
+        // this.vfxFormArray.push(new FormControl(control));
+        // this.Formvfx.controls.orders.push(control);
+      (this.Formvfx.controls.vfx_vfx_vfx as FormArray).push(control);
+
+      });
+    }
+    else{
+      this.vfx_vfx_vfx.forEach(() => this.vfxFormArray.push(new FormControl(false)));
+    }
+  }
+  private addcamera() { this.camera_arr.forEach(() => this.cameraFormArray.push(new FormControl(false))); }
+  private addmechanism() { this.mechanism_arr.forEach(() => this.mechanismFormArray.push(new FormControl(false))); console.log(this.mechanism_arr) }
+  private adddirection() { this.direction_arr.forEach(() => this.directionFormArray.push(new FormControl(false))); }
+  private addtracks() { this.tracks_arr.forEach(() => this.tracksFormArray.push(new FormControl(false))); }
+  private addangleofview() { this.angleofview_arr.forEach(() => this.angleofviewFormArray.push(new FormControl(false))); }
+  private addprimes() { this.primes_arr.forEach(() => this.primesFormArray.push(new FormControl(false))); }
+  private addspecialequipments() { this.specialequipments_arr.forEach(() => this.FormspecialequipmentsFormArray.push(new FormControl(false))); }
+  private addShotType_cameraheight() { this.cameraheight_arr.forEach(() => this.cameraheightFormArray.push(new FormControl(false))); }
+  private addShotType_framing() { this.framing_arr.forEach(() => this.framingFormArray.push(new FormControl(false))); console.log(this.framing_arr) }
+  private addShotType_dutchangle() { this.dutchangle_arr.forEach(() => this.dutchangleFormArray.push(new FormControl(false))); }
+  private addShotType_Focus_DOF() { this.focus_dof_arr.forEach(() => this.focus_dofFormArray.push(new FormControl(false))); }
+
+  ngOnInit(): void {
+    console.log(this.shotdivision[0].shottype.cameraheight.options)
+    console.log(this.selectedText, this.DataMode);
+
     this.FormShotsize = this.FormBuilder.group({
       shotsize_closeups: [''],
       shotsize_mediumshots: [''],
@@ -441,37 +488,69 @@ export class ShotpopupComponent implements OnInit {
       this.focus_dof_arr = ShotType_Focus_DOF;
       this.addShotType_Focus_DOF();
     });
+    this.pushdata(this.selectedText);
+
   }
 
-  getvfx() { return this.shotdivision[0].vfx.options; }
-  getcamera() { return this.shotdivision[0].camera.options; }
-  getmechanism() { return this.shotdivision[0].equipments.mechanism.options; }
-  getdirection() { return this.shotdivision[0].equipments.direction.options; }
-  gettracks() { return this.shotdivision[0].equipments.tracks.options; }
-  getangleofview() { return this.shotdivision[0].lens.angleofview.options; }
-  getprimes() { return this.shotdivision[0].lens.primes.options; }
-  getspecialequipments() { return this.shotdivision[0].specialequipments.options; }
-  getShotType_cameraheight() { return this.shotdivision[0].shottype.cameraheight.options; }
-  getShotType_framing() { return this.shotdivision[0].shottype.framing.options; }
-  getShotType_dutchangle() { return this.shotdivision[0].shottype.dutchangle.options; }
-  getShotType_Focus_DOF() { return this.shotdivision[0].shottype.focus_dof.options; }
+  pushdata(selectedText) {
 
-  private addvfx() { this.vfx_vfx_vfx.forEach(() => this.vfxFormArray.push(new FormControl(false))); }
-  private addcamera() { this.camera_arr.forEach(() => this.cameraFormArray.push(new FormControl(false))); }
-  private addmechanism() { this.mechanism_arr.forEach(() => this.mechanismFormArray.push(new FormControl(false))); console.log(this.mechanism_arr) }
-  private adddirection() { this.direction_arr.forEach(() => this.directionFormArray.push(new FormControl(false))); }
-  private addtracks() { this.tracks_arr.forEach(() => this.tracksFormArray.push(new FormControl(false))); }
-  private addangleofview() { this.angleofview_arr.forEach(() => this.angleofviewFormArray.push(new FormControl(false))); }
-  private addprimes() { this.primes_arr.forEach(() => this.primesFormArray.push(new FormControl(false))); }
-  private addspecialequipments() { this.specialequipments_arr.forEach(() => this.FormspecialequipmentsFormArray.push(new FormControl(false))); }
-  private addShotType_cameraheight() { this.cameraheight_arr.forEach(() => this.cameraheightFormArray.push(new FormControl(false))); }
-  private addShotType_framing() { this.framing_arr.forEach(() => this.framingFormArray.push(new FormControl(false))); console.log(this.framing_arr) }
-  private addShotType_dutchangle() { this.dutchangle_arr.forEach(() => this.dutchangleFormArray.push(new FormControl(false))); }
-  private addShotType_Focus_DOF() { this.focus_dof_arr.forEach(() => this.focus_dofFormArray.push(new FormControl(false))); }
+    if (this.DataMode == "Edit") {
 
-  ngOnInit(): void {
-    console.log(this.shotdivision[0].shottype.cameraheight.options)
-    console.log(this.selectedText);
+
+    }
+  }
+  triggerClickEvent() {
+    let elem: HTMLElement;
+    elem = this.shotsizedesc.nativeElement as HTMLElement;
+    elem.click();
+    elem.blur();
+  }
+  ngAfterViewInit() {
+    if (this.DataMode == 'Edit') {
+      IpShotType = [''];
+      setTimeout(x => this.triggerClickEvent(), 50);
+      //shotsize
+      this.inputshotsize.nativeElement.value = this.selectedText.shotList[0].shotType.shotsize.closeups.options[0];
+      //shottype
+      this.selectedText.shotList[0].shotType.shottype.cameraheight.options[0].forEach(function (value, index) { IpShotType.push(value); });
+      this.selectedText.shotList[0].shotType.shottype.dutchangle.options[0].forEach(function (value, index) { IpShotType.push(value); });
+      this.selectedText.shotList[0].shotType.shottype.focus_dof.options[0].forEach(function (value, index) { IpShotType.push(value); });
+      this.selectedText.shotList[0].shotType.shottype.framing.options[0].forEach(function (value, index) { IpShotType.push(value); });
+      this.inputShotType.nativeElement.value = IpShotType.join(" / ")
+      //movement
+      this.inputmovement.nativeElement.value = this.selectedText.shotList[0].shotType.movement.cameramovement.options[0];
+      //framerate
+      this.inputframerate.nativeElement.value = this.selectedText.shotList[0].shotType.framerate.framerate.options[0];
+      //vfx
+      this.selectedText.shotList[0].shotType.vfx.vfx.options[0].forEach(function (value, index) { Ipvfx.push(value); });
+      this.inputvfx.nativeElement.value = Ipvfx.join(" / ");
+      //camera
+      this.selectedText.shotList[0].shotType.camera.camera.options[0].forEach(function (value, index) { Ipcamera.push(value); });
+      this.inputcamera.nativeElement.value = Ipcamera.join(" / ");
+      //Equipment
+      this.selectedText.shotList[0].shotType.equipments.direction.options[0].forEach(function (value, index) { IpEquip.push(value); });
+      this.selectedText.shotList[0].shotType.equipments.mechanism.options[0].forEach(function (value, index) { IpEquip.push(value); });
+      this.selectedText.shotList[0].shotType.equipments.tracks.options[0].forEach(function (value, index) { IpEquip.push(value); });
+      this.inputEquipment.nativeElement.value = IpEquip.join(" / ");
+      //Lens
+      this.selectedText.shotList[0].shotType.lens.angleofview.options[0].forEach(function (value, index) { Iplens.push(value); });
+      this.selectedText.shotList[0].shotType.lens.primes.options[0].forEach(function (value, index) { Iplens.push(value); });
+      this.inputLens.nativeElement.value = Iplens.join(" / ");
+      //splequip
+      this.selectedText.shotList[0].shotType.specialequipments.options[0].forEach(function (value, index) { IpSplequip.push(value); });
+      this.inputsplequip.nativeElement.value = IpSplequip.join(" / ");
+
+      this.Sound.nativeElement.value = this.selectedText.shotList[0].shotType.Sound;
+      this.Lighting.nativeElement.value = this.selectedText.shotList[0].shotType.Lighting;
+      this.Subject.nativeElement.value = this.selectedText.shotList[0].shotType.Subject;
+      this.shotsizedesc.nativeElement.value = this.selectedText.shotList[0].shotType.ShotDescription;
+
+    }
+  }
+
+  loadEditData(EditData) {
+    alert(EditData.shotList[0].shotType.shotsize.closeups.options[0]);
+    this.inputshotsize.nativeElement.value(EditData.shotList[0].shotType.shotsize.closeups.options[0]);
 
   }
   focusinput(event, content) {
@@ -516,14 +595,6 @@ export class ShotpopupComponent implements OnInit {
     else if (content == 'specialequipments') { $('.specialequipments').css({ 'display': 'none' }); }
   }
 
-  // submitclose() {
-  //   var element = <HTMLInputElement>document.getElementById("c_camera");
-  //   var isChecked = element.checked;
-  //   alert(isChecked);
-
-
-  // }
-
   changecamera(event, classnam) {
     console.log(event.checked);
     console.log((<HTMLInputElement>document.getElementById(classnam)).value);
@@ -532,41 +603,6 @@ export class ShotpopupComponent implements OnInit {
 
     }
   }
-  // changecustMovement(event, classnam){
-  //   console.log(event.checked);
-  //   console.log((<HTMLInputElement>document.getElementById(classnam)).value);
-  // }
-  // changecustShotsize(event, classnam){
-  //   console.log(event.checked);
-  //   console.log((<HTMLInputElement>document.getElementById(classnam)).value);
-  // }
-  // changecustShotType(event, classnam){
-
-  //   var name = (<HTMLInputElement>document.getElementById(classnam)).value;
-  //   if(event.checked == true && name != "undefined" && name != ""){
-  //     console.log(event.checked, (<HTMLInputElement>document.getElementById(classnam)).value);
-  //   }
-  // }
-  // changecustspecialequipments(event, classnam){
-  //   console.log(event.checked);
-  //   console.log((<HTMLInputElement>document.getElementById(classnam)).value);
-  // }
-  // changeequipments(event, classnam){
-  //   console.log(event.checked);
-  //   console.log((<HTMLInputElement>document.getElementById(classnam)).value);
-  // }
-  // changecustlens(event, classnam){
-  //   console.log(event.checked);
-  //   console.log((<HTMLInputElement>document.getElementById(classnam)).value);
-  // }
-  // changecustvfx(event, classnam){
-  //   console.log(event.checked);
-  //   console.log((<HTMLInputElement>document.getElementById(classnam)).value);
-  // }
-  // changecustframerate(event, classnam){
-  //   console.log(event.checked);
-  //   console.log((<HTMLInputElement>document.getElementById(classnam)).value);
-  // }
 
   changecust(event, classnam) {
 
@@ -837,67 +873,67 @@ export class ShotpopupComponent implements OnInit {
 
     if (type == 'ShotType') {
 
-      if (event.checked) { this.IpShotType.push(event.value); }
+      if (event.checked) { IpShotType.push(event.value); }
       if (!event.checked) {
-        let index = this.IpShotType.indexOf(event.value);
-        if (index > -1) { this.IpShotType.splice(index, 1); }
+        let index = IpShotType.indexOf(event.value);
+        if (index > -1) { IpShotType.splice(index, 1); }
       }
       // var uniqueNames = [];
       // $.each(this.IpShotType, function (i, el) {
       //   if ($.inArray(el, uniqueNames) === -1) uniqueNames.push(el);
       // });
 
-      this.inputShotType.nativeElement.value = this.IpShotType.join(" / ")
+      this.inputShotType.nativeElement.value = IpShotType.join(" / ")
       console.log(this.inputShotType.nativeElement.value)
     }
     if (type == 'vfx') {
-      if (event.checked) { this.Ipvfx.push(event.value); }
+      if (event.checked) { Ipvfx.push(event.value); }
       if (!event.checked) {
-        let index = this.Ipvfx.indexOf(event.value);
-        if (index > -1) { this.Ipvfx.splice(index, 1); }
+        let index = Ipvfx.indexOf(event.value);
+        if (index > -1) { Ipvfx.splice(index, 1); }
       }
-      this.inputvfx.nativeElement.value = this.Ipvfx.join(" / ")
+      this.inputvfx.nativeElement.value = Ipvfx.join(" / ")
     }
     if (type == 'camera') {
-      if (event.checked) { this.Ipcamera.push(event.value); }
+      if (event.checked) { Ipcamera.push(event.value); }
       if (!event.checked) {
-        let index = this.Ipcamera.indexOf(event.value);
-        if (index > -1) { this.Ipcamera.splice(index, 1); }
+        let index = Ipcamera.indexOf(event.value);
+        if (index > -1) { Ipcamera.splice(index, 1); }
       }
-      this.inputcamera.nativeElement.value = this.Ipcamera.join(" / ")
+      this.inputcamera.nativeElement.value = Ipcamera.join(" / ")
     }
     if (type == 'equipments') {
-      if (event.checked) { this.IpEquip.push(event.value); }
+      if (event.checked) { IpEquip.push(event.value); }
       if (!event.checked) {
-        let index = this.IpEquip.indexOf(event.value);
-        if (index > -1) { this.IpEquip.splice(index, 1); }
+        let index = IpEquip.indexOf(event.value);
+        if (index > -1) { IpEquip.splice(index, 1); }
       }
-      this.inputEquipment.nativeElement.value = this.IpEquip.join(" / ")
+      this.inputEquipment.nativeElement.value = IpEquip.join(" / ")
     }
     if (type == 'lens') {
-      if (event.checked) { this.Iplens.push(event.value); }
+      if (event.checked) { Iplens.push(event.value); }
       if (!event.checked) {
-        let index = this.Iplens.indexOf(event.value);
-        if (index > -1) { this.Iplens.splice(index, 1); }
+        let index = Iplens.indexOf(event.value);
+        if (index > -1) { Iplens.splice(index, 1); }
       }
-      this.inputLens.nativeElement.value = this.Iplens.join(" / ")
+      this.inputLens.nativeElement.value = Iplens.join(" / ")
     }
     if (type == 'specialequipments') {
-      if (event.checked) { this.IpSplequip.push(event.value); }
+      if (event.checked) { IpSplequip.push(event.value); }
       if (!event.checked) {
-        let index = this.IpSplequip.indexOf(event.value);
-        if (index > -1) { this.IpSplequip.splice(index, 1); }
+        let index = IpSplequip.indexOf(event.value);
+        if (index > -1) { IpSplequip.splice(index, 1); }
       }
-      this.inputsplequip.nativeElement.value = this.IpSplequip.join(" / ")
+      this.inputsplequip.nativeElement.value = IpSplequip.join(" / ")
     }
 
 
-    console.log(this.SDdata);
+    console.log(SDdata);
   }
 
   onKey(get, id) { get.value = $('#' + id).val(); get.disabled = false; }
   focus(get, id) {
-    if ($('#'+id).val() == '') {
+    if ($('#' + id).val() == '') {
       get.disabled = true;
       get.checked = false;
     }
