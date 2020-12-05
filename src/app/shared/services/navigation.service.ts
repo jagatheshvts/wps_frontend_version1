@@ -113,7 +113,7 @@ export class NavigationService {
       icon: 'i-Computer-Secure',
       sub: [
         // { icon: 'i-Add-File', name: 'Shot Lists & Storyboards', state: '/Shotlist', type: 'link' },
-        { icon: 'i-File-Edit', name: 'Script Breakdown', state: '/Breakdown', type: 'link' },
+        { icon: 'i-File-Edit', name: 'Script Breakdown', state: '/projects/breakdown', type: 'link' },
         { icon: 'i-Blinklist', name: 'Shot List', state: '/projects/shot-divisions', type: 'link' },
         { icon: 'i-Letter-Open', name: 'Shot List Preview', state: '/projects/shot-divison', type: 'link' },
         { icon: 'i-File-Chart', name: 'Breakdown Summary', state: '/breakdownsummary', type: 'link' },

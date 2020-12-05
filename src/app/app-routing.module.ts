@@ -14,7 +14,7 @@ const accountModule = () => import('./views/account/account.module').then(x => x
 const otherModule = () => import('./views/others/others.module').then(x => x.OthersModule);
 const homeModule = () => import('./views/home/home.module').then(x => x.HomeModule);
 const ShotlistRoutingModule = () => import('./views/shotlist/shotlist.module').then(x => x.ShotlistModule);
-const BreakdownModule = () => import('./views/Breakdown/Breakdown.module').then(x => x.BreakdownModule);
+//const BreakdownModule = () => import('./views/Breakdown/Breakdown.module').then(x => x.BreakdownModule);
 const projectsModule = () => import('./views/projects/projects.module').then(x => x.ProjectsModule);
 // const ShootlocationsModule = () => import('./views/shootlocations/shootlocations.module').then(x => x.ShootlocationsModule)
 const ShootlocationsModule = () => import('./views/shootlocations/shootlocations.module').then(x => x.ShootlocationsModule)
@@ -24,7 +24,7 @@ const sessionRoutes: Routes = [
    // { path: 'users', loadChildren: usersModule },
     //{ path: 'screenplay/:project_id', loadChildren: screenplayModule },//screenplay moved inside projects
     { path: 'Shotlist', loadChildren: ShotlistRoutingModule },
-    { path: 'Breakdown', loadChildren: BreakdownModule },
+    //{ path: 'Breakdown', loadChildren: BreakdownModule },
     { path: 'projects', loadChildren: projectsModule },
     { path: 'shootlocations', loadChildren: ShootlocationsModule},
     { path: 'breakdownsummary', loadChildren: BreakdownsummaryModule}

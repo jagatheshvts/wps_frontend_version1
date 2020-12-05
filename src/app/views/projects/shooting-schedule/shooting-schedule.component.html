@@ -237,8 +237,8 @@
         <input *ngIf='row.esth != "#"' type="text" style="max-width: 19%; border: none; outline: none;" placeholder="#"> 
         <input type="text" style="max-width: 19%; border: none; outline: none;" placeholder="#">
         <div style="display: flex; padding: 15px 0px 0px 50px !important;">
-          <span class="material-icons ext" matTooltip="Shot List">support</span>
-          <span class="material-icons ext" matTooltip="Breakdown">layers</span>
+          <span class="material-icons ext" matTooltip="Shot List" (click)="open(shotlist)">support</span>
+          <span class="material-icons ext" matTooltip="Breakdown" (click)="open(breakdown)">layers</span>
           <span class="material-icons ext">more_vert</span>
       </div>
       </mat-cell>
@@ -251,7 +251,6 @@
 	<mat-row *matRowDef="let row; columns: displayedColumns;" style="padding: 8px 0px 8px 0px !important;"  cdkDrag></mat-row>
 
 	<!-- Group header -->
-
 
 	<!-- <mat-row *matRowDef="let row; columns: ['groupHeader']; when: isGroup" (click)="groupHeaderClick(row)" style="background: #80808029 !important;"> </mat-row> -->
 	<mat-row  *matRowDef="let row; columns: ['groupFooter']; when: isGroup" style="background: #e0e0e0 !important;" cdkDrag> </mat-row>
@@ -272,4 +271,15 @@
 
 </mat-table>
 
+<ng-template #shotlist>
+  <div class="model">
+  <app-shot-divisions></app-shot-divisions>
+</div>
+</ng-template>
+
+<ng-template #breakdown>
+  <div class="model">
+  <app-breakdown></app-breakdown>
+</div>
+</ng-template>
 
