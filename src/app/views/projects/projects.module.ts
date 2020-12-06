@@ -35,6 +35,7 @@ import { ElementlistComponent } from './elements/elementlist/elementlist.compone
 import {MatTableModule} from '@angular/material/table';
 import { ElementPopupComponent } from './breakdown/element-popup/element-popup.component';
 import { BreakdownComponent } from './breakdown/breakdown.component';
+import { ShootingModalComponent } from './shootingModal/shooting-modal.component';
 
 @NgModule({
   declarations: [ProjectsComponent,
@@ -44,7 +45,7 @@ import { BreakdownComponent } from './breakdown/breakdown.component';
     DepartmentsComponent,  
      ElementsComponent, ProjectModalComponent,
       ProjectdashboardComponent, DocumentsComponent,
-      ShotDivisionsComponent, ShotpopupComponent, ElementPopupComponent,BreakdownComponent],
+      ShotDivisionsComponent, ShotpopupComponent, ElementPopupComponent,BreakdownComponent, ShootingModalComponent],
 
 
   // @NgModule({

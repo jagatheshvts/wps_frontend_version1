@@ -45,7 +45,7 @@
       <div class="main-content">
         <div appsidebarcontainer="" class="card chat-sidebar-container sidebar-container Headercss">
           <div class="border-header">
-            <div class="row header-selection" *ngIf="selectedSlugline">
+            <div class="row header-selection-shot" *ngIf="selectedSlugline">
               <div class="col-md-8">
                 <div>
                   <div class="row">
@@ -53,21 +53,21 @@
                       <span class="material-icons headermargin">navigate_before</span>
                     </div>
                     <div class="col-md-1">
-                      <h4 class="tophead headermargin">{{selectedSlugline.slugline_heading.numbering}}</h4>
+                      <h4 class="topheadshot headermargin">{{selectedSlugline.slugline_heading.numbering}}</h4>
                     </div>
                     <div class="col-md-1" style="padding: 0px;">
-                      <h4 class="tophead headermargin">{{selectedSlugline.slugline_heading.context.en}}</h4>
+                      <h4 class="topheadshot headermargin">{{selectedSlugline.slugline_heading.context.en}}</h4>
                     </div>
                     <div class="col-md-4">
-                      <h4 class="tophead headermargin">{{selectedSlugline.slugline_heading.setting.en}}</h4>
+                      <h4 class="topheadshot headermargin">{{selectedSlugline.slugline_heading.setting.en}}</h4>
                     </div>
                     <div class="col-md-2">
-                      <h4 class="tophead headermargin">{{selectedSlugline.slugline_heading.sequence.en}}</h4>
+                      <h4 class="topheadshot headermargin">{{selectedSlugline.slugline_heading.sequence.en}}</h4>
                     </div>
                     <div class="col-md-3" style="display: flex;">
                       <span class="material-icons headermargin"
                         style="font-size: 18px;padding: 2px 4px 0px 0px;">location_on</span>
-                      <h4 class="tophead headermargin">{{selectedSlugline.slugline_locations}}</h4>
+                      <h4 class="topheadshot headermargin">{{selectedSlugline.slugline_locations}}</h4>
                     </div>
                   </div>
                 </div>
@@ -181,7 +181,7 @@
                        <i class="i-Arrow-Back-3" ></i>
                   </div> -->
               <div class="col-md-11">
-                <div class="scene-selection tophead" style="font-weight: 400 !important">
+                <div class="scene-selection topheadshot" style="font-weight: 400 !important">
                   <h5 class="scenebreak">Scene Shot-List</h5>
                   <!--<mat-form-field appearance="fill">-->
                   <mat-select class="matselect" [(value)]="selectedSceneId"

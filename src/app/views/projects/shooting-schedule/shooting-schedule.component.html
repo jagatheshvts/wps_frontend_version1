@@ -126,7 +126,7 @@
 </div> -->
 
 
-<ng-template #modalBasic let-modal>
+<!-- <ng-template #modalBasic let-modal>
   <div class="modal-header">
     <h4 class="modal-title" id="modal-basic-title">Modal Basic</h4>
     <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
@@ -148,7 +148,7 @@
   <div class="modal-footer">
     <button type="button" class="btn btn-outline-dark btn-rounded" (click)="modal.close('Save click')">Save</button>
   </div>
-</ng-template>
+</ng-template> -->
 
 <mat-table [dataSource]="dataSource" cdkDropList #table #list="cdkDropList" class="tablecls"
 [cdkDropListData]="dataSource.data" (cdkDropListDropped)="drop($event)" id="table">
@@ -220,8 +220,8 @@
       <mat-cell *matCellDef="let row" style="max-width: 14% !important;"> 
         <div style="display: flex;">
           <span class="material-icons loc">place</span>
-          <div *ngIf='row.shootloctaion != ""' class="assloc" (click)="open(modalBasic)">{{row.shootloctaion}}</div>
-          <div class="assloc" (click)="open(modalBasic)">Assign Location</div>
+          <div *ngIf='row.shootloctaion != ""' class="assloc" (click)="openFormModal()">{{row.shootloctaion}}</div>
+          <div class="assloc" (click)="openFormModal()">Assign Location</div>
       </div>
       </mat-cell>
     </ng-container>

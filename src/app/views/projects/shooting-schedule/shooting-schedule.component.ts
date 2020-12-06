@@ -1,10 +1,10 @@
-import { Component, OnInit, ViewChild, ElementRef, ViewEncapsulation, NgZone } from '@angular/core';
+import { Component, OnInit, ViewChild, ElementRef, ViewEncapsulation} from '@angular/core';
 import { DocumentEditorComponent, PrintService } from '@syncfusion/ej2-angular-documenteditor';
 import { NgbModal, ModalDismissReasons } from '@ng-bootstrap/ng-bootstrap';
 import { CdkDragDrop, moveItemInArray, transferArrayItem, CdkDropList } from '@angular/cdk/drag-drop';
 import { FormControl } from '@angular/forms';
-import { MapsAPILoader, AgmMap } from '@agm/core';
-import { } from "googlemaps";
+// import { MapsAPILoader, AgmMap } from '@agm/core';
+// import { } from "googlemaps";
 import { ProjectService } from '@app/shared/services/project.service';
 import { AuthService } from '@app/shared//services/auth.service';
 import { ToastrService } from 'ngx-toastr';
@@ -14,6 +14,7 @@ import { MatTableDataSource, MatTable } from '@angular/material/table';
 import { ShootingScheduleService } from '@app/shared/services/shooting-schedule.service';
 import { RowContext } from '@angular/cdk/table';
 import clonedeep from 'lodash.clonedeep';
+import { ShootingModalComponent } from '../shootingModal/shooting-modal.component';
 
 export class Group {
   level = 0;
@@ -39,16 +40,16 @@ export class ShootingScheduleComponent implements OnInit {
   //@ViewChild('div') hello: ElementRef;
   @ViewChild('table') table1: MatTable<any>;
   @ViewChild('list') list1: CdkDropList;
-  @ViewChild('search')
-  public searchElementRef: ElementRef;
+  //@ViewChild('search')
+  //public searchElementRef: ElementRef;
 
-  public zoom: number;
-  public latitude: number;
-  public longitude: number;
-  public latlongs: any = [];
-  public latlong: any = {};
-  public searchControl: FormControl;
-  public agmMap: AgmMap;
+  //public zoom: number;
+  //public latitude: number;
+  // public longitude: number;
+  // public latlongs: any = [];
+  // public latlong: any = {};
+  //public searchControl: FormControl;
+  //public agmMap: AgmMap;
 
   public dataSource = new MatTableDataSource<any | Group>([]);
 
@@ -75,8 +76,8 @@ export class ShootingScheduleComponent implements OnInit {
 
   constructor(
     private modalService: NgbModal,
-    private mapsAPILoader: MapsAPILoader,
-    private ngZone: NgZone,
+    //private mapsAPILoader: MapsAPILoader,
+    //private ngZone: NgZone,
     private projectService: ProjectService,
     private authService: AuthService,
     private navigationService: NavigationService,
@@ -123,33 +124,6 @@ export class ShootingScheduleComponent implements OnInit {
     this.navigationService.publishNavigationChange(this.project_id, this.document_id);
     this.check();
 
-    this.zoom = 8;
-    this.latitude = 39.8282;
-    this.longitude = -98.5795;
-
-    this.searchControl = new FormControl();
-    this.setCurrentPosition;
-
-    this.mapsAPILoader.load().then(() => {
-      const autocomplete = new google.maps.places.Autocomplete(this.searchElementRef.nativeElement, {
-        types: [],
-        componentRestrictions: { country: 'IN' }
-      });
-      autocomplete.addListener('place_changed', () => {
-        this.ngZone.run(() => {
-          const place: google.maps.places.PlaceResult = autocomplete.getPlace();
-          if (place.geometry === undefined || place.geometry === null) {
-            return;
-          }
-          const latlong = {
-            latitude: place.geometry.location.lat(),
-            longitude: place.geometry.location.lng()
-          };
-          this.latlongs.push(latlong);
-          this.searchControl.reset();
-        });
-      });
-    });
     //this.fetchScenes();
 
     this.dataSourceService.getAllData()
@@ -194,15 +168,7 @@ export class ShootingScheduleComponent implements OnInit {
 
   }
 
-  private setCurrentPosition() {
-    if ('geolocation' in navigator) {
-      navigator.geolocation.getCurrentPosition((Position) => {
-        this.latitude = Position.coords.latitude;
-        this.longitude = Position.coords.longitude;
-        this.zoom = 8;
-      });
-    }
-  }
+
   arr = [];
 
   users: any[] = [
@@ -372,6 +338,18 @@ export class ShootingScheduleComponent implements OnInit {
     console.log(event.container.data, event.previousIndex, event.currentIndex);
 
     this.dataSource.data = clonedeep(this.dataSource.data);
+  }
+
+  openFormModal() {
+    this.modalService.open(ShootingModalComponent, { ariaLabelledBy: 'modal-basic-title' })
+    .result.then((result) => {
+      if(result == "added") {
+        //this.getAllProjects();
+        console.log(result);
+      }
+    }, (reason) => {
+      console.log('Err!', reason);
+    });
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////

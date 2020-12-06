@@ -453,9 +453,9 @@ a {
 .sidebar-container {
   // border: 1px solid gray;
   // border-radius: 10px 10px 10px 10px;
-  height: auto;
+  height: auto !important;
   // width: 984px;
-  margin-bottom: 10px;
+  margin-bottom: 10px !important;
 }
 .sidebar-heading {
   background-color: #dbe7e3;
@@ -545,7 +545,7 @@ padding: 0px;
   background-color: rgb(250, 250, 250);
 }
 
-.header-selection {
+.header-selection-shot {
 	// margin-top: 15px;
   // margin-left: 10px;
   padding-top: 10px;
@@ -917,12 +917,12 @@ padding: 0px 0px 0px 10px !important;
   box-shadow: none !important;
 }
 .border-header{
-background-color:#ffffff;
+background-color:#ffffff !important;
 }
 .css01{
   margin-top: 4px !important;
 }
-.tophead{
+.topheadshot{
   font-size: 12px !important;
   font-weight: 600 !important;
   text-transform: uppercase !important;
