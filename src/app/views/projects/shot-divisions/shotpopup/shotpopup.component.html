@@ -6,10 +6,10 @@
           <i class="i-Management" style="font-size: 50px; color: #949090;"></i>
         </div>
         <div>
-          <h3 class="text-center" style="margin-bottom: 6px">Edit Shot for Scene 1</h3>
+          <h3 class="text-center" style="margin-bottom: 6px">Edit Shot for Scene - {{this.selectedSceneCount}}</h3>
+          <h4 style="color: gray;">"{{this.selectedSceneName}}"</h4>
           <div class="text-center" style="font-size: 11px; font-weight: 600;margin-bottom: 24px;color: #0095fc;">1 ·
-            EXT. MAST FARM -
-            NIGHT</div>
+            {{this.SluglineHeading}}</div>
         </div>
       </div>
     </div>
@@ -532,6 +532,20 @@
               </mat-form-field>
             </div>
           </div>
+          <div class="row">
+            <!-- ########################  Sound  ######################## -->
+         <div class="col-md-6">
+           <mat-form-field class="example-full-width matinput">
+             <input type='number' matInput placeholder="Preparation Time(minutes)..." #pretime>
+           </mat-form-field>
+         </div>
+            <!-- ########################  Lighting  ######################## -->
+         <div class="col-md-6">
+           <mat-form-field class="example-full-width matinput">
+             <input type='number' matInput placeholder="Shot Time(minutes)..." #shottime>
+           </mat-form-field>
+         </div>
+       </div>
         </div>
         <div class="popmoreless">
           <a (click)="showoptions = !showoptions">

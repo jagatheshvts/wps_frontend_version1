@@ -12,12 +12,13 @@ import { ToastrService } from 'ngx-toastr';
 import * as uuid from 'uuid';
 import { ShotpopupComponent } from '../shot-divisions/shotpopup/shotpopup.component';
 import { ShotDivisonService } from '@app/shared/services/shotdivision.service';
-import { CdkDragDrop, moveItemInArray } from '@angular/cdk/drag-drop';
+import { CdkDragDrop, moveItemInArray, transferArrayItem } from '@angular/cdk/drag-drop';
 // import * as $ from 'jquery';
 declare var angular: any;
 declare var $: any;
 let labels = [];
-
+var allScenesList;
+let getlabelarr = {};
 import {
   NavigationService,
   IMenuItem,
@@ -38,9 +39,10 @@ var classname = [document.getElementsByClassName("cs_title")];
 
 
 export class ShotDivisionsComponent implements OnInit {
-
-  ListView=false;
-  ScriptView= true;
+  sortOrders: string[] = ["Year", "Title", "Author"];
+  selectedSortOrder: string = "Sort by...";
+  ListView = false;
+  ScriptView = true;
   loading = false;
   stringifiedData: any;
   content0: string = "";
@@ -83,6 +85,9 @@ export class ShotDivisionsComponent implements OnInit {
   SD_slugline_id: string;
 
   listviewlines: any;
+  sceneposition: string;
+  sluglineposition: string;
+  selectedSceneName: string;
 
   @ViewChild('document_editor')
   public documentEditor: DocumentEditorComponent;
@@ -114,10 +119,38 @@ export class ShotDivisionsComponent implements OnInit {
 
 
   }
+  // drop(event: CdkDragDrop<string[]>) {
+  //   moveItemInArray(this.listviewlines, event.previousIndex, event.currentIndex);
+  //   console.log(this.listviewlines, (event.previousIndex+1), (event.currentIndex+1), event)
 
+
+
+  // }
 
   drop(event: CdkDragDrop<string[]>) {
-    moveItemInArray(this.listviewlines, event.previousIndex, event.currentIndex);
+    if (event.previousContainer === event.container) {
+      moveItemInArray(event.container.data, event.previousIndex, event.currentIndex);
+      let updateposision = event.container.data;
+      console.log(updateposision, event.previousIndex, event.currentIndex);
+      updateposision.forEach(function (value, index) {
+        value.SLPosition = (index + 1);
+      });
+      console.log(updateposision);
+
+      if (updateposision) {
+        this.ShotDivisonService.UpdateSDPosition(updateposision)
+          .subscribe(
+            data => {
+              console.log(data);
+              if (data.success == true) {
+                this.toastr.success(data.message, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
+              }
+              this.moduleInnerLoading = false;
+            }
+          );
+      }
+
+    }
   }
 
   check() {
@@ -128,7 +161,6 @@ export class ShotDivisionsComponent implements OnInit {
       this.toastr.error("Please Select a Document", '', { timeOut: 3000, closeButton: true, progressBar: true });
     }
   }
-
   GetBreakdownData() {
     const user = this.authService.userValue;
     let businessId = user.id;
@@ -143,17 +175,22 @@ export class ShotDivisionsComponent implements OnInit {
             let count = data.scenesList.length;
             if (count > 0) {
               let dbScenesObject = data.scenesList[count - 1];
-              var allScenesList;
+
               try {
                 allScenesList = JSON.parse(dbScenesObject.scenesNameList);
               } catch (e) {
                 allScenesList = dbScenesObject.scenesNameList;
               }
 
+              console.log('allScenesList', allScenesList);
               for (let [key, sceneObject] of Object.entries(allScenesList)) {
                 this.allScenesList.push({ value: sceneObject['sceneId'], viewValue: sceneObject['sceneName'] });
                 if (!this.selectedSceneId) {
                   this.selectedSceneId = sceneObject['sceneId'];
+                  this.selectedSceneName = sceneObject['sceneName'];
+                  var index = allScenesList.findIndex(x => x.sceneId === this.selectedSceneId);
+                  this.sceneposition = index + 1;
+                  console.log(this.sceneposition);
                   //To-do: call API to get scene details
                   this.GetSceneInfo();
                 }
@@ -164,8 +201,8 @@ export class ShotDivisionsComponent implements OnInit {
           }
         }
       );
+    this.fetchShotdivision();
   }
-
   GetSceneInfo() {
     const user = this.authService.userValue;
     let scene_id = this.selectedSceneId;
@@ -195,13 +232,19 @@ export class ShotDivisionsComponent implements OnInit {
               this.moduleInnerLoading = false;
 
               this.SD_slugline_id = this.selectedSlugline['slugline_id'];
+              this.SluglineHeading = this.selectedSlugline['slugline_heading'].content.en;
               this.fetchShotdivision();
+
+              var index = this.sluglinesList.findIndex(x => x.slugline_id === this.SD_slugline_id);
+              this.sluglineposition = index + 1;
+              console.log(this.sluglineposition);
+
             }
           }
         }
       );
+    this.fetchShotdivision();
   }
-
   removeHeaderDiv(slugline_htmlcontent) {
     //Removing Header div from html content
     var el = document.createElement('div');
@@ -215,16 +258,14 @@ export class ShotDivisionsComponent implements OnInit {
     return el.innerHTML;
     //Removing Header div from html content
   }
-
   public onFileOpenClick(): void {
     document.getElementById('open_sfdt').click();
   }
-
   public selectSlugLine(slugline_id: any) {
     debugger
     this.choosenSlugLine = slugline_id;
     var index = 0;
-    console.log(index);
+    console.log(this.sluglinesList);
     for (let [key, slugline] of Object.entries(this.sluglinesList)) {
       if (slugline['slugline_id'] == slugline_id) {
         this.selectedSluglineIndex = index;
@@ -243,16 +284,24 @@ export class ShotDivisionsComponent implements OnInit {
       }
       index++;
     };
+    var slugindex = this.sluglinesList.findIndex(x => x.slugline_id === slugline_id);
+    this.sluglineposition = slugindex + 1;
+    console.log(this.sluglineposition);
+    this.fetchShotdivision();
   }
-
   public sceneChange(selectedSceneId: any) {
+
+    this.sceneposition;
     console.log("Scene changed==>", selectedSceneId);
     this.selectedSceneId = selectedSceneId;
     this.moduleInnerLoading = true;
+
+    var index = allScenesList.findIndex(x => x.sceneId === this.selectedSceneId);
+    this.sceneposition = index + 1;
+    console.log(this.sceneposition);
     //To-do: call API to get scene details
     this.GetSceneInfo();
   }
-
   public onFileChange(e: any): void {
     if (e.target.files[0]) {
       let file = e.target.files[0];
@@ -267,7 +316,6 @@ export class ShotDivisionsComponent implements OnInit {
       }
     }
   }
-
   open(content) {
     this.modalService.open(content, { ariaLabelledBy: 'modal-basic-title' })
       .result.then((result) => {
@@ -276,8 +324,10 @@ export class ShotDivisionsComponent implements OnInit {
         console.log('Err!', reason);
       });
   }
-
   showSelectedText(event: MouseEvent) {
+    getlabelarr = {}; labels = [];
+    this.Title = [];
+    this.fetchShotdivision();
 
     var text = "";
     var startid = "";
@@ -301,8 +351,16 @@ export class ShotDivisionsComponent implements OnInit {
       if (selection) {
         if (selection.rangeCount > 0) {
           range = selection.getRangeAt(0);
-          // console.log(this.getlines, range.startContainer.parentNode.id, range.endContainer.parentNode.id);
           startid = range.startContainer.parentNode.id; endid = range.endContainer.parentNode.id;
+          console.log(range);
+          var starting = startid.split('_');
+          var ending = endid.split('_');
+          if (starting[0] == 'tag') { startid = document.getElementById(startid).parentNode.id }
+          if (ending[0] == 'tag') { endid = document.getElementById(endid).parentNode.id }
+
+          if (startid == "") { startid = range.startContainer.parentNode.offsetParent.id }
+          if (endid == "") { endid = range.endContainer.parentNode.offsetParent.id }
+
           if (startid != "" && endid != "") {
             this.getlines.forEach(function (value, index) {
               // console.log(startid,endid,value.div_id, value.offset_height);
@@ -318,8 +376,10 @@ export class ShotDivisionsComponent implements OnInit {
               totalcount += this.getlines[i].offset_height;
 
             }
-            let getlabelarr = {
-              SD_title: "SD_title_" + totalcount,
+            var len = this.listviewlines.length + 1;
+            alert(len);
+            getlabelarr = {
+              SD_title: "SHOTDIV_" + this.sceneposition + '.' + this.sluglineposition + '.' + len,
               startid: startid,
               endid: endid,
               totalcount: totalcount
@@ -344,11 +404,10 @@ export class ShotDivisionsComponent implements OnInit {
       if (text && text !== '') {
         this.createTaggingSelector(text.trim(), range, null, "");
         //console.log("add tagging");
-    }
+      }
     }
   }
-
-  HighlightSD(count,event) {
+  HighlightSD(count, event) {
 
 
     this.Highlightindex = count;
@@ -365,6 +424,7 @@ export class ShotDivisionsComponent implements OnInit {
     var endcount = 0;
     var totalcount = 0;
 
+    console.log(this.getlines)
     this.getlines.forEach(function (value, index) {
       // console.log(startid,endid,value.div_id, value.offset_height);
       if (count.startid == value.div_id) {
@@ -391,12 +451,18 @@ export class ShotDivisionsComponent implements OnInit {
     sceneElement.id = id;
     const modalRef = this.modalService.open(ShotpopupComponent, { ariaLabelledBy: 'modal-basic-title', size: 'lg' });
     //modalRef.componentInstance.model = new Company();
-    //modalRef.componentInstance.selectedText = 'sceneElement.name';
+    modalRef.componentInstance.selectedSceneName = this.selectedSceneName;
+    modalRef.componentInstance.selectedSceneCount = this.sluglineposition;
+    modalRef.componentInstance.SluglineHeading = this.SluglineHeading;
+
+
+
     modalRef.componentInstance.selectedText = labels[0];
     modalRef.result.then((result) => {
       //console.log(result, 'this.Title', labels);
+
       this.Title = labels;
-      let shotdivision = { shotType: result[0], ShotHighlight: this.Title[0], shotFrom: 'Script' };
+      let shotdivision = { shotType: result[0], ShotHighlight: this.Title[0], shotFrom: 'Script'};
       this.stringifiedData = JSON.stringify({ shotType: result, ShotHighlight: this.Title });
       // console.log("With Stringify :", this.stringifiedData);
       // console.log(shotdivision);
@@ -407,6 +473,7 @@ export class ShotDivisionsComponent implements OnInit {
         businessId: businessId,
         scene_id: this.SD_scene_id,
         slugline_id: this.SD_slugline_id,
+        SLPosition: (this.listviewlines.length + 1)
       }
       //console.log(shotdivision);
       this.SaveShotDivision(shotdivision, MainData);
@@ -425,8 +492,12 @@ export class ShotDivisionsComponent implements OnInit {
           //console.log(data);
           if (data.success == true) {
             this.toastr.success(data.msg, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
+
+            this.fetchShotdivision();
           }
           this.loading = false;
+
+
         },
         error => {
           //this.toastr.error('Something went wrong. Try again later', 'Error!', { timeOut: 3000, closeButton: true, progressBar: true });
@@ -450,41 +521,35 @@ export class ShotDivisionsComponent implements OnInit {
       }
     }
   }
-  sortOrders: string[] = ["Year", "Title", "Author"];
-  selectedSortOrder: string = "Sort by...";
-
   ChangeSortOrder(newSortOrder: string) {
     this.selectedSortOrder = newSortOrder;
     alert(this.selectedSortOrder);
   }
-
-  fetchShotdivision(){
+  fetchShotdivision() {
     const user = this.authService.userValue;
     let businessId = user.id;
 
-    this.ShotDivisonService.findShotDivision(this.project_id,this.document_id,businessId,this.SD_slugline_id,this.SD_scene_id)
-    .subscribe(
-      data => {
-        console.log('Get_SD_Info', data.shotDivisionList);
-        this.listviewlines = data.shotDivisionList;
-        console.log(this.listviewlines)
-      }
-    );
+    this.ShotDivisonService.findShotDivision(this.project_id, this.document_id, businessId, this.SD_slugline_id, this.SD_scene_id)
+      .subscribe(
+        data => {
+          console.log('Get_SD_Info', data.shotDivisionList);
+          this.listviewlines = data.shotDivisionList;
+          console.log(this.listviewlines.length)
+        }
+      );
   }
-
-  ShowScriptView(){
-    this.ListView=false;
-    this.ScriptView= true;
+  ShowScriptView() {
+    this.ListView = false;
+    this.ScriptView = true;
   }
-  ShowListView(){
+  ShowListView() {
 
 
 
-    this.ListView=true;
-    this.ScriptView=false;
+    this.ListView = true;
+    this.ScriptView = false;
   }
-
-  AddNewShot(){
+  AddNewShot() {
     const user = this.authService.userValue;
     let businessId = user.id;
     const modalRef = this.modalService.open(ShotpopupComponent, { ariaLabelledBy: 'modal-basic-title', size: 'lg' });
@@ -492,7 +557,7 @@ export class ShotDivisionsComponent implements OnInit {
     modalRef.result.then((result) => {
 
       this.Title = labels;
-      let shotdivision = { shotType: result[0], ShotHighlight: this.Title[0], shotFrom: 'Non-Script' };
+      let shotdivision = { shotType: result[0], ShotHighlight: this.Title[0], shotFrom: 'Non-Script'};
       this.stringifiedData = JSON.stringify({ shotType: result, ShotHighlight: this.Title });
 
       $("#SL_heads").load(location.href + "#SL_heads");
@@ -502,6 +567,7 @@ export class ShotDivisionsComponent implements OnInit {
         businessId: businessId,
         scene_id: this.SD_scene_id,
         slugline_id: this.SD_slugline_id,
+        SLPosition: (this.listviewlines.length + 1)
       }
       //console.log(shotdivision);
       this.SaveShotDivision(shotdivision, MainData);
@@ -511,8 +577,7 @@ export class ShotDivisionsComponent implements OnInit {
 
     });
   }
-
-  EditShotDivision(list){
+  EditShotDivision(list) {
     const user = this.authService.userValue;
     let businessId = user.id;
     const modalRef = this.modalService.open(ShotpopupComponent, { ariaLabelledBy: 'modal-basic-title', size: 'lg' });
@@ -540,11 +605,7 @@ export class ShotDivisionsComponent implements OnInit {
 
     });
   }
-
-
 }
-
-
 export class NgbdModalBasic {
 
   closeResult = '';

@@ -53,13 +53,19 @@ export class ShotpopupComponent implements OnInit, AfterViewInit {
   @ViewChild('inputEquipment') inputEquipment: ElementRef;
   @ViewChild('inputcamera') inputcamera: ElementRef;
   @ViewChild('get_Focus_DOF') get_Focus_DOF: ElementRef;
-
+  @ViewChild('pretime') pretime: ElementRef;
+  @ViewChild('shottime') shottime: ElementRef;
 
 
 
 
   @Input() selectedText: any;
   @Input() DataMode: string;
+  @Input() selectedSceneName: string;
+  @Input() selectedSceneCount: string;
+  @Input() SluglineHeading: string;
+
+
   popup: FormGroup;
   FormShotsize: FormGroup;
   FormShotType: FormGroup;
@@ -70,7 +76,7 @@ export class ShotpopupComponent implements OnInit, AfterViewInit {
   Formlens: FormGroup;
   Formequipments: FormGroup;
   Formcamera: FormGroup;
-
+  Preptime: string;
 
   ShotType: any;
   Shotsize: any;
@@ -488,17 +494,32 @@ export class ShotpopupComponent implements OnInit, AfterViewInit {
       this.focus_dof_arr = ShotType_Focus_DOF;
       this.addShotType_Focus_DOF();
     });
-    this.pushdata(this.selectedText);
 
+   // this.populate(this.Preptime);
   }
 
-  pushdata(selectedText) {
+//   populate(selector) {
+//     var data = document.getElementById('Preptime');
+//     var select = data;
+//     var hours, minutes, ampm;
+//     for(var i = 0; i <= 1450; i += 15){
+//         hours = Math.floor(i / 60);
+//         minutes = i % 60;
+//         if (minutes < 10){
+//             minutes = '0' + minutes; // adding leading zero
+//         }
+//         ampm = hours % 24 < 12 ? 'AM' : 'PM';
+//         hours = hours % 12;
+//         if (hours === 0){
+//             hours = 12;
+//         }
+//         select.append($('<mat-option></mat-option>')
+//             .attr('value', i)
+//             .text(hours + ':' + minutes + ' ' + ampm));
+//     }
+// }
 
-    if (this.DataMode == "Edit") {
 
-
-    }
-  }
   triggerClickEvent() {
     let elem: HTMLElement;
     elem = this.shotsizedesc.nativeElement as HTMLElement;
@@ -718,7 +739,10 @@ export class ShotpopupComponent implements OnInit, AfterViewInit {
       { key: 'Shot Description', value: this.shotsizedesc.nativeElement.value },
       { key: 'Subject', value: this.Subject.nativeElement.value },
       { key: 'Sound', value: this.Sound.nativeElement.value },
-      { key: 'Lighting', value: this.Lighting.nativeElement.value }
+      { key: 'Lighting', value: this.Lighting.nativeElement.value },
+      { key: 'preptime', value: this.pretime.nativeElement.value },
+      { key: 'shottime', value: this.shottime.nativeElement.value },
+
     );
 
 
@@ -825,7 +849,10 @@ export class ShotpopupComponent implements OnInit, AfterViewInit {
       ShotDescription: this.shotsizedesc.nativeElement.value,
       Subject: this.Subject.nativeElement.value,
       Sound: this.Sound.nativeElement.value,
-      Lighting: this.Lighting.nativeElement.value
+      Lighting: this.Lighting.nativeElement.value,
+      preptime: this.pretime.nativeElement.value,
+      shottime: this.shottime.nativeElement.value
+
     }];
     let pushing = [];
     pushing.push(shotdivision);

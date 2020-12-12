@@ -39,3 +39,11 @@ npm i @types/googlemaps@3.39.12
 
 Pushed by
 Raghul.K
+
+
+============ 12th December 2020 ============
+
+- pushed shotdivision data with draganddrop formate and shotdivision title.
+
+Pushed by
+Dolly

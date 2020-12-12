@@ -53,7 +53,7 @@
                       <span class="material-icons headermargin">navigate_before</span>
                     </div>
                     <div class="col-md-1">
-                      <h4 class="tophead headermargin">{{selectedSlugline.slugline_heading.numbering}}</h4>
+                      <h4 class="tophead headermargin">{{this.sceneposition}}.{{this.sluglineposition}}</h4>
                     </div>
                     <div class="col-md-1" style="padding: 0px;">
                       <h4 class="tophead headermargin">{{selectedSlugline.slugline_heading.context.en}}</h4>
@@ -112,7 +112,7 @@
         <div class="col-md-1">SHOT(m)</div>
       </div>
       <div class="card o-hidden" style="width:100%">
-        <div id="id0" cdkDropList class="example-list hi" (cdkDropListDropped)="drop($event)" #div>
+        <div id="id0" cdkDropList [cdkDropListData]="this.listviewlines" class="example-list hi" (cdkDropListDropped)="drop($event)" #div>
           <!-- <div [ngClass]="{ 'shotlist0': movie.Shot == 'Note', 'shotlist1': movie.Shot == 'Camera'}" -->
           <div class="example-box" [ngClass]="{ 'nonscript': list.shotList[0].shotFrom == 'Non-Script'}"
            *ngFor="let list of this.listviewlines;  let i = index" cdkDrag (click)="EditShotDivision(list)">
@@ -121,7 +121,7 @@
               <!-- <div *ngIf="movie.Shot ==='Shot'" class="col-md-2">{{movie.Scene}}</div> -->
 
               <div class="col-md-1">
-                <label class="listlbl">{{i+1}}</label>
+                <label class="listlbl">{{i+1}}</label><span style="display:none">{{list.SLPosition}}</span>
               </div>
               <div class="col-md-4">
                 <label class="listlbl SDdesc">{{list.shotList[0].shotType.ShotDescription}}</label>
@@ -159,10 +159,16 @@
                   *ngIf="list.shotList[0].shotType.movement.cameramovement.options[0] !== ''">{{list.shotList[0].shotType.movement.cameramovement.options[0]}}</label>
               </div>
               <div class="col-md-1">
-                <label class="listlbl"></label>
+                <label class="listlbl"
+                *ngIf="list.shotList[0].shotType.preptime === ''">-</label>
+              <label class="listlbl"
+                *ngIf="list.shotList[0].shotType.preptime !== ''">{{list.shotList[0].shotType.preptime}}(m)</label>
               </div>
               <div class="col-md-1">
-                <label class="listlbl"></label>
+                <label class="listlbl"
+                *ngIf="list.shotList[0].shotType.shottime === ''">-</label>
+              <label class="listlbl"
+                *ngIf="list.shotList[0].shotType.shottime !== ''">{{list.shotList[0].shotType.shottime}}(m)</label>
               </div>
             </div>
           </div>
@@ -188,9 +194,10 @@
                     (selectionChange)="sceneChange(selectedSceneId)">
                     <!-- <h4 class="sidebarhead">Jump To Scene BreakDown</h4> -->
                     <div class="fancy-scrollbar scenelist">
-                      <mat-option [value]="scene.value" *ngFor="let scene of allScenesList"
+                      <mat-option [value]="scene.value" *ngFor="let scene of allScenesList; let i = index"
                         style="border-bottom: 0.5px solid #bbbbbb82;">
                         <div class="scenename">
+                          <span >{{i+1}}. </span>
                           <a class="sceneAtag">{{scene.viewValue}}</a>
                         </div>
                       </mat-option>
