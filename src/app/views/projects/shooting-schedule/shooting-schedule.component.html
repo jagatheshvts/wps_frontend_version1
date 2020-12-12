@@ -220,8 +220,8 @@
       <mat-cell *matCellDef="let row" style="max-width: 14% !important;"> 
         <div style="display: flex;">
           <span class="material-icons loc">place</span>
-          <div *ngIf='row.shootloctaion != ""' class="assloc" (click)="openFormModal()">{{row.shootloctaion}}</div>
-          <div class="assloc" (click)="openFormModal()">Assign Location</div>
+          <div *ngIf='row.shootloctaion != ""' class="assloc" (click)="openFormModal(row)">{{row.shootloctaion}}</div>
+          <div *ngIf='row.shootloctaion == ""' class="assloc" (click)="openFormModal(row)">Assign Location</div>
       </div>
       </mat-cell>
     </ng-container>
@@ -233,13 +233,16 @@
 
     <ng-container matColumnDef="esth">
       <mat-header-cell class="matheadcell" style="max-width: 8% !important;" *matHeaderCellDef>EST.(H)</mat-header-cell>
-      <mat-cell *matCellDef="let row" style="max-width: 17% !important;"> 
+      <mat-cell *matCellDef="let row ; let i = index" style="max-width: 17% !important;"> 
         <input *ngIf='row.esth != "#"' type="text" style="max-width: 19%; border: none; outline: none;" placeholder="#"> 
         <input type="text" style="max-width: 19%; border: none; outline: none;" placeholder="#">
         <div style="display: flex; padding: 15px 0px 0px 50px !important;">
           <span class="material-icons ext" matTooltip="Shot List" (click)="open(shotlist)">support</span>
           <span class="material-icons ext" matTooltip="Breakdown" (click)="open(breakdown)">layers</span>
-          <span class="material-icons ext">more_vert</span>
+          <span class="material-icons ext" [matMenuTriggerFor]="Extra">more_vert</span>
+          <mat-menu #Extra="matMenu">
+            <button mat-menu-item style="outline: none;" (click)="addFieldValue(i)">+ Add Day Break</button>
+        </mat-menu>
       </div>
       </mat-cell>
     </ng-container>
