@@ -1,0 +1,57 @@
+<div class="modal-content">
+  <div class="modal-header">
+      <!-- <button type="button" class="btn btn-outline-success"> -->
+      <div class="picking">
+          <h4 style="margin-bottom: 3px;">Element Name</h4>
+          <input [(ngModel)]="selectedText" placeholder="add element" class="elein">
+      </div>
+      <div class="quntity">
+          <h4 style="margin-bottom: 3px;">Qty</h4>
+          <input style="width: 45px;" class="elein">
+      </div>
+      <!-- </button> -->
+  </div>
+  <div class="modal-body">
+      <div class="with-side-padding header-small clearfix spacing-half-top">
+          <div class="picking">
+          <h4>Select Category</h4>
+              <input type="text" id="myInput"  (keyup)="mufunction()" placeholder="Search for names.." title="Type in a name"
+              autocomplete="off" autocapitalize="off" spellcheck="false" class="form-control with-underline">
+          </div>
+          <div class="list">
+              <ul id="myUL" class="fancy-scrollbar popup">
+                  <div *ngFor= "let category of masterElements">
+                      <li (click)="setCategory(category);" class="selecat"  [ngClass]="{ 'selected': category == selectedTagCategory }">
+                          <div [style.background-color]="category.color" style="width: 10px; height: 10px; margin-right: 6px; border: 0px; border-radius: 100%;"></div>
+                          <a class="catName">{{category.name}}</a>
+                      </li>
+                      <!-- <li><a href="../projects/elements/elementlist">+ add category</a></li>         -->
+                  </div>
+              </ul>
+          </div>
+      </div>
+  </div>
+
+      <div style="text-align: center; margin: 20px 0px 15px 0px;">
+          <form>
+              <!-- <label>
+              <input type="checkbox" >
+              Tag all mentions in script
+              </label> -->
+              <section class="example-section">
+                  <mat-checkbox class="example-margin" (click)="tagAllCheckboxClicked()">Tag all mentions in script!</mat-checkbox>
+              </section>
+          </form>
+      </div>
+
+  <div class="but" style="margin: 15px 15px 25px 15px; text-align: center" *ngIf='textType == "Create"'>
+      <button type="button" class="butcss1" [disabled]="!selectedTagCategory" (click)="addElement()">Add Element</button>
+  </div>
+  <div style="margin: 15px 15px 25px 15px; text-align: center" *ngIf='textType == "Edit"'>
+      <button type="button" class="butcss1" style="margin-right: 10px !important;" [disabled]="!selectedTagCategory" (click)="updateElement()">Update</button>
+      <button type="button" class="butcss1" [disabled]="!selectedTagCategory" (click)="removeElement()">Remove</button>
+  </div>
+  <!-- <div class="butcss1" style="margin: 10px" *ngIf='textType == "Edit"'>
+
+  </div> -->
+  </div>

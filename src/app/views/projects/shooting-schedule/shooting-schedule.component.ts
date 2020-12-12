@@ -1,10 +1,10 @@
-import { Component, OnInit, ViewChild, ElementRef, ViewEncapsulation, NgZone } from '@angular/core';
+import { Component, OnInit, ViewChild, ElementRef, ViewEncapsulation} from '@angular/core';
 import { DocumentEditorComponent, PrintService } from '@syncfusion/ej2-angular-documenteditor';
 import { NgbModal, ModalDismissReasons } from '@ng-bootstrap/ng-bootstrap';
 import { CdkDragDrop, moveItemInArray, transferArrayItem, CdkDropList } from '@angular/cdk/drag-drop';
 import { FormControl } from '@angular/forms';
-import { MapsAPILoader, AgmMap } from '@agm/core';
-import { } from "googlemaps";
+// import { MapsAPILoader, AgmMap } from '@agm/core';
+// import { } from "googlemaps";
 import { ProjectService } from '@app/shared/services/project.service';
 import { AuthService } from '@app/shared//services/auth.service';
 import { ToastrService } from 'ngx-toastr';
@@ -14,6 +14,13 @@ import { MatTableDataSource, MatTable } from '@angular/material/table';
 import { ShootingScheduleService } from '@app/shared/services/shooting-schedule.service';
 import { RowContext } from '@angular/cdk/table';
 import clonedeep from 'lodash.clonedeep';
+import { ShootingModalComponent } from '../shootingModal/shooting-modal.component';
+// import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+
+let arr1 = {
+  unassigned :[],
+  day : [{}]
+};
 
 export class Group {
   level = 0;
@@ -39,24 +46,27 @@ export class ShootingScheduleComponent implements OnInit {
   //@ViewChild('div') hello: ElementRef;
   @ViewChild('table') table1: MatTable<any>;
   @ViewChild('list') list1: CdkDropList;
-  @ViewChild('search')
-  public searchElementRef: ElementRef;
+  //@ViewChild('search')
+  //public searchElementRef: ElementRef;
 
-  public zoom: number;
-  public latitude: number;
-  public longitude: number;
-  public latlongs: any = [];
-  public latlong: any = {};
-  public searchControl: FormControl;
-  public agmMap: AgmMap;
+  //public zoom: number;
+  //public latitude: number;
+  // public longitude: number;
+  // public latlongs: any = [];
+  // public latlong: any = {};
+  //public searchControl: FormControl;
+  //public agmMap: AgmMap;
 
   public dataSource = new MatTableDataSource<any | Group>([]);
 
   _alldata: any[];
   columns: any[];
+  _serviceData: any[];
+  val: String[];
+
   displayedColumns: string[];
   groupByColumns: string[] = [];
-
+  private newAttribute: any = {};
   moduleInnerLoading: boolean = false;
 
   //businessId: string = "5f685db7ef722d1e4cea86a0";
@@ -72,17 +82,21 @@ export class ShootingScheduleComponent implements OnInit {
   setting: string = "";
   numbering: string = "";
   sluglineid: string = "";
+  datalen: string ="";
+  loading = false;
+  pusheditems = [];
 
   constructor(
     private modalService: NgbModal,
-    private mapsAPILoader: MapsAPILoader,
-    private ngZone: NgZone,
+    //private mapsAPILoader: MapsAPILoader,
+    //private ngZone: NgZone,
     private projectService: ProjectService,
     private authService: AuthService,
     private navigationService: NavigationService,
     private router: Router,
     private toastr: ToastrService,
-    protected dataSourceService: ShootingScheduleService,
+    // private activeModal: NgbActiveModal,
+    protected shootingScheduleService: ShootingScheduleService,
   ) {
   //   this.columns = [
   //   //   {
@@ -123,42 +137,22 @@ export class ShootingScheduleComponent implements OnInit {
     this.navigationService.publishNavigationChange(this.project_id, this.document_id);
     this.check();
 
-    this.zoom = 8;
-    this.latitude = 39.8282;
-    this.longitude = -98.5795;
-
-    this.searchControl = new FormControl();
-    this.setCurrentPosition;
-
-    this.mapsAPILoader.load().then(() => {
-      const autocomplete = new google.maps.places.Autocomplete(this.searchElementRef.nativeElement, {
-        types: [],
-        componentRestrictions: { country: 'IN' }
-      });
-      autocomplete.addListener('place_changed', () => {
-        this.ngZone.run(() => {
-          const place: google.maps.places.PlaceResult = autocomplete.getPlace();
-          if (place.geometry === undefined || place.geometry === null) {
-            return;
-          }
-          const latlong = {
-            latitude: place.geometry.location.lat(),
-            longitude: place.geometry.location.lng()
-          };
-          this.latlongs.push(latlong);
-          this.searchControl.reset();
-        });
-      });
-    });
     //this.fetchScenes();
+    this.loaddata();
+  }
 
-    this.dataSourceService.getAllData()
+  loaddata(){
+     
+    this.shootingScheduleService.fetchshootingschedulebyid('5fd319f45a6a5c12f9ed41c3')
     .subscribe(
       (data: any) => {
-          data.data.forEach((item, index) => {
+        console.log(data);
+          data.response.data[0].dayunassigned.forEach((item, index) => {
             item.id = index + 1;
           });
-          this._alldata = data.data;
+          
+          this._serviceData = data.response.data; 
+          this._alldata = data.response.data[0].dayunassigned;
           this.dataSource.data = this.addGroups(this._alldata, this.groupByColumns);
           this.dataSource.filterPredicate = this.customFilterPredicate.bind(this);
           this.dataSource.filter = performance.now().toString();
@@ -194,15 +188,7 @@ export class ShootingScheduleComponent implements OnInit {
 
   }
 
-  private setCurrentPosition() {
-    if ('geolocation' in navigator) {
-      navigator.geolocation.getCurrentPosition((Position) => {
-        this.latitude = Position.coords.latitude;
-        this.longitude = Position.coords.longitude;
-        this.zoom = 8;
-      });
-    }
-  }
+
   arr = [];
 
   users: any[] = [
@@ -273,6 +259,7 @@ export class ShootingScheduleComponent implements OnInit {
               this.setting = "";
               this.numbering = "";
               this.sluglineid = "";
+
               for (let [key, sceneObject] of Object.entries(scenesList)) {
                 for (let [key, scenebody] of Object.entries(sceneObject['scene_body'])) {
                   if (scenebody['slugline_heading'] != undefined) {
@@ -295,7 +282,7 @@ export class ShootingScheduleComponent implements OnInit {
                         pages: "5/8",
                         esth: ""
                       });
-                    console.log(this.arr)
+                    console.log(this.arr)                    
                   }
                 }
               }
@@ -373,6 +360,123 @@ export class ShootingScheduleComponent implements OnInit {
 
     this.dataSource.data = clonedeep(this.dataSource.data);
   }
+
+  openFormModal(sluglineid) {
+    this.modalService.open(ShootingModalComponent, { ariaLabelledBy: 'modal-basic-title' })
+    .result.then((result) => {
+      if(result != 'close') {
+        //this.getAllProjects();
+        console.log(result[0].loc_name , sluglineid); 
+        sluglineid.shootloctaion = result[0].loc_name;
+        // console.log(sluglineid);
+        // console.log(this._serviceData);
+        // var locData = this._serviceData[0].dayunassigned;
+        var locData = this._serviceData;
+        this.shootingScheduleService.updateshootingscheduleById('5fd319f45a6a5c12f9ed41c3', locData)
+        .subscribe(
+          data => {
+          //console.log(data);
+          if(data.success == true) {
+              this.toastr.success(data.msg, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
+              this.loaddata();
+          }
+          this.loading = false;
+      },
+      error => {
+          //this.toastr.error('Something went wrong. Try again later', 'Error!', { timeOut: 3000, closeButton: true, progressBar: true });
+          this.loading = false;
+      });
+      }
+    }, (reason) => {
+      console.log('Err!', reason);
+    });
+  }
+
+  addFieldValue(index) {
+
+    // var currentElement = this.dataSource.data[index];
+    // this.dataSource.data.splice(index, 0, currentElement);
+    
+    let _data = [];
+    let _data1 = [];
+    let resData = [];
+    let _unass = [];
+
+    let data_1 = [];
+
+       data_1= this._serviceData;
+       console.log(data_1);
+      _data = data_1[0].dayunassigned[index];
+      _data1 = data_1[0].dayunassigned.splice(index,1);
+      //console.log(data.data[0].dayunassigned);
+      _unass = data_1[0].dayunassigned;
+
+      var len = 0;
+      // for (let i = 0; i <= data_1.length; i++) {
+      //   len=i;
+      // }
+      var keys = Object.keys(data_1[0]);
+
+      //keys.push('dayunassigned');
+
+      for (let i = 0; i <= data_1.length; i++) {
+        len=i;     
+      }
+
+      this.datalen = 'day_' + len; 
+      
+      keys.push(this.datalen);
+
+      this._serviceData[0] =
+        {
+          [keys[0]] : _unass,
+          [keys[1]] : _data
+        };
+      //);
+      // [keys[0]] = data.data[0].dayunassigned;
+
+      
+      // data.data[0].dayunassigned = pusheditems.keys[0];
+      // data.data[0].key[1] = pusheditems.keys[1];
+
+      console.log(keys);
+      console.log(data_1);
+
+    //   this.shootingScheduleService.updateshootingscheduleById('5fd319f45a6a5c12f9ed41c3', locData)
+    //   .subscribe(
+    //     data => {
+    //     //console.log(data);
+    //     if(data.success == true) {
+    //         this.toastr.success(data.msg, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
+    //         this.loaddata();
+    //     }
+    //     this.loading = false;
+    // },
+    // error => {
+    //     //this.toastr.error('Something went wrong. Try again later', 'Error!', { timeOut: 3000, closeButton: true, progressBar: true });
+    //     this.loading = false;
+    // });
+
+       arr1 = {
+        unassigned :_unass,
+        day : []
+      };
+
+      // data_1[0].dayunassigned = _unass;
+      // // data_1[0].dayunassigned.push({[this.datalen] : _data});
+      // arr1.day.push({[this.datalen] : _data});
+
+    //  console.log(arr1);
+
+    //  })
+      
+    //console.log( this.dataSource);
+    // this._alldata = this.dataSource.data;
+    // this.dataSource.data = this.addGroups(this._alldata, this.groupByColumns);
+    // this.dataSource.filterPredicate = this.customFilterPredicate.bind(this);
+    // this.dataSource.filter = performance.now().toString();
+}
+
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -479,12 +583,13 @@ export class ShootingScheduleComponent implements OnInit {
       const subGroup = this.getSublevel(rowsInGroup, level + 1, groupByColumns, group);
       subGroup.push(group);
       subGroups = subGroups.concat(subGroup);
-     // console.log(subGroup.unshift(group));
+      //console.log(subGroup.unshift(group));
     });
     return subGroups;
   }
 
   uniqueBy(a, key) {
+     
     const seen = {};
     return a.filter((item) => {
       const k = key(item);
@@ -493,7 +598,7 @@ export class ShootingScheduleComponent implements OnInit {
   }
 
   isGroup(index, item): boolean {
-    // console.log(item);
+    //console.log(item);
     return item.level;
   }
 

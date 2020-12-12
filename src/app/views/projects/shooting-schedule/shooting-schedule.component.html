@@ -126,7 +126,7 @@
 </div> -->
 
 
-<ng-template #modalBasic let-modal>
+<!-- <ng-template #modalBasic let-modal>
   <div class="modal-header">
     <h4 class="modal-title" id="modal-basic-title">Modal Basic</h4>
     <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
@@ -148,7 +148,7 @@
   <div class="modal-footer">
     <button type="button" class="btn btn-outline-dark btn-rounded" (click)="modal.close('Save click')">Save</button>
   </div>
-</ng-template>
+</ng-template> -->
 
 <mat-table [dataSource]="dataSource" cdkDropList #table #list="cdkDropList" class="tablecls"
 [cdkDropListData]="dataSource.data" (cdkDropListDropped)="drop($event)" id="table">
@@ -220,8 +220,8 @@
       <mat-cell *matCellDef="let row" style="max-width: 14% !important;"> 
         <div style="display: flex;">
           <span class="material-icons loc">place</span>
-          <div *ngIf='row.shootloctaion != ""' class="assloc" (click)="open(modalBasic)">{{row.shootloctaion}}</div>
-          <div class="assloc" (click)="open(modalBasic)">Assign Location</div>
+          <div *ngIf='row.shootloctaion != ""' class="assloc" (click)="openFormModal(row)">{{row.shootloctaion}}</div>
+          <div *ngIf='row.shootloctaion == ""' class="assloc" (click)="openFormModal(row)">Assign Location</div>
       </div>
       </mat-cell>
     </ng-container>
@@ -233,13 +233,16 @@
 
     <ng-container matColumnDef="esth">
       <mat-header-cell class="matheadcell" style="max-width: 8% !important;" *matHeaderCellDef>EST.(H)</mat-header-cell>
-      <mat-cell *matCellDef="let row" style="max-width: 17% !important;"> 
+      <mat-cell *matCellDef="let row ; let i = index" style="max-width: 17% !important;"> 
         <input *ngIf='row.esth != "#"' type="text" style="max-width: 19%; border: none; outline: none;" placeholder="#"> 
         <input type="text" style="max-width: 19%; border: none; outline: none;" placeholder="#">
         <div style="display: flex; padding: 15px 0px 0px 50px !important;">
-          <span class="material-icons ext" matTooltip="Shot List">support</span>
-          <span class="material-icons ext" matTooltip="Breakdown">layers</span>
-          <span class="material-icons ext">more_vert</span>
+          <span class="material-icons ext" matTooltip="Shot List" (click)="open(shotlist)">support</span>
+          <span class="material-icons ext" matTooltip="Breakdown" (click)="open(breakdown)">layers</span>
+          <span class="material-icons ext" [matMenuTriggerFor]="Extra">more_vert</span>
+          <mat-menu #Extra="matMenu">
+            <button mat-menu-item style="outline: none;" (click)="addFieldValue(i)">+ Add Day Break</button>
+        </mat-menu>
       </div>
       </mat-cell>
     </ng-container>
@@ -251,7 +254,6 @@
 	<mat-row *matRowDef="let row; columns: displayedColumns;" style="padding: 8px 0px 8px 0px !important;"  cdkDrag></mat-row>
 
 	<!-- Group header -->
-
 
 	<!-- <mat-row *matRowDef="let row; columns: ['groupHeader']; when: isGroup" (click)="groupHeaderClick(row)" style="background: #80808029 !important;"> </mat-row> -->
 	<mat-row  *matRowDef="let row; columns: ['groupFooter']; when: isGroup" style="background: #e0e0e0 !important;" cdkDrag> </mat-row>
@@ -272,4 +274,15 @@
 
 </mat-table>
 
+<ng-template #shotlist>
+  <div class="model">
+  <app-shot-divisions></app-shot-divisions>
+</div>
+</ng-template>
+
+<ng-template #breakdown>
+  <div class="model">
+  <app-breakdown></app-breakdown>
+</div>
+</ng-template>
 

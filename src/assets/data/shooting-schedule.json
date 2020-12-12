@@ -1,6 +1,8 @@
 {
     "data":[
-        {
+      {
+      "dayunassigned" : [
+          {
             "sceneno": "SC2",
             "sluglineid": "SL1",
             "context": "EXT",
@@ -8,7 +10,7 @@
             "Description": "SILENCE -- no sounds on the SoundTacks",
             "sequence": "DAY",
             "castid": ["1", "4"],
-            "shootloctaion": "",
+            "shootloctaion": "Goa Beach",
             "pages": "5/8",
             "esth": "#"
           },
@@ -84,5 +86,8 @@
             "pages": "1/8",
             "esth": "#"
           }
+        ]
+      }
+      
     ]
 }

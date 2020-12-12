@@ -1,0 +1,75 @@
+.modal-content{
+  width: 150% !important;
+  margin-left: -50px !important;;
+}
+
+.picking{
+  // margin-left: 15px;
+  // margin-right: 5px;
+  display: flex;
+  padding: 5px;
+
+}
+
+.elein{
+  border: none;
+  border-bottom: 1px solid #ddd;
+  border-radius: 3px;
+  padding: 10px 5px 0px 10px;
+  margin: -15px 0px 0px 15px;
+  outline: none;
+  color: #47404fc9 !important;
+}
+
+.quntity {
+  padding-right: 10px;
+  display: flex;
+}
+
+.modal-header {
+  display: flex !important;
+  align-items: flex-start !important;
+  justify-content: space-between !important;
+  padding: 30px 15px 5px 15px !important;
+  border-bottom: none !important;
+}
+
+#myInput {
+  background-position: 10px 12px;
+  background-repeat: no-repeat;
+  width: 70%;
+  //font-size: 16px;
+  padding: 9px 8px 12px 9px;
+  border: 1px solid #ddd;
+  margin-bottom: 12px;
+  margin-left: 12px;
+  border-right-width: 0px;
+  border-left-width: 0px;
+  border-top-width: 0px;
+  background-color: transparent;
+  box-shadow: none;
+  color: #47404fc9 !important;
+}
+
+.catName{
+  margin: -5px 0px 0px 15px !important;
+  background-color: transparent !important;
+  padding: 0px !important;
+  text-decoration: none !important;
+  font-size: 15px !important;
+  color: black !important;
+  display: block !important;
+}
+
+.selecat{
+  display: flex;
+  padding: 15px;
+}
+
+.selecat:hover{
+  background-color:#dddddd57 ;
+}
+
+.selected {
+  background-color: #dddddda8;
+}

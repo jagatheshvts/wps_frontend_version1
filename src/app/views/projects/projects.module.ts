@@ -33,6 +33,9 @@ import { ShotDivisionsComponent } from './shot-divisions/shot-divisions.componen
 import { DepartmentsComponent } from './departments/departments.component';
 import { ElementlistComponent } from './elements/elementlist/elementlist.component';
 import {MatTableModule} from '@angular/material/table';
+import { ElementPopupComponent } from './breakdown/element-popup/element-popup.component';
+import { BreakdownComponent } from './breakdown/breakdown.component';
+import { ShootingModalComponent } from './shootingModal/shooting-modal.component';
 
 @NgModule({
   declarations: [ProjectsComponent,
@@ -42,7 +45,7 @@ import {MatTableModule} from '@angular/material/table';
     DepartmentsComponent,  
      ElementsComponent, ProjectModalComponent,
       ProjectdashboardComponent, DocumentsComponent,
-      ShotDivisionsComponent, ShotpopupComponent],
+      ShotDivisionsComponent, ShotpopupComponent, ElementPopupComponent,BreakdownComponent, ShootingModalComponent],
 
 
   // @NgModule({
@@ -74,6 +77,7 @@ import {MatTableModule} from '@angular/material/table';
     QuillModule.forRoot(),
     AgmCoreModule.forRoot({
       //apiKey: 'AIzaSyBrq1je1sWFJluYR3IiK2EyAcH0_2hU7s4',
+      apiKey :'AIzaSyBbiGd_HnuwOqiOeUNFQNR4DO8mxYf9Z7Q',
       libraries: ['places'],
       // apiVersion: 'quarterly'
     })
