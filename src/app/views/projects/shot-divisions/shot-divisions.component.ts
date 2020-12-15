@@ -88,6 +88,7 @@ export class ShotDivisionsComponent implements OnInit {
   sceneposition: string;
   sluglineposition: string;
   selectedSceneName: string;
+  updateposision:any[];
 
   @ViewChild('document_editor')
   public documentEditor: DocumentEditorComponent;
@@ -130,15 +131,23 @@ export class ShotDivisionsComponent implements OnInit {
   drop(event: CdkDragDrop<string[]>) {
     if (event.previousContainer === event.container) {
       moveItemInArray(event.container.data, event.previousIndex, event.currentIndex);
-      let updateposision = event.container.data;
-      console.log(updateposision, event.previousIndex, event.currentIndex);
-      updateposision.forEach(function (value, index) {
+       this.updateposision = event.container.data;
+      console.log(this.updateposision, event.previousIndex, event.currentIndex);
+      this.updateposision.forEach(function (value, index) {
         value.SLPosition = (index + 1);
       });
-      console.log(updateposision);
 
-      if (updateposision) {
-        this.ShotDivisonService.UpdateSDPosition(updateposision)
+      // for (var i = 0; i <= this.updateposision.length; i++) {
+
+      //   console.log(this.updateposision[i].SLPosition);
+      //  this.updateposision[i].SLPosition = (i + 1);
+      //  console.log(this.updateposision[i].SLPosition);
+
+      // }
+      // console.log(this.updateposision);
+
+      if (this.updateposision) {
+        this.ShotDivisonService.UpdateSDPosition(this.updateposision)
           .subscribe(
             data => {
               console.log(data);
@@ -355,8 +364,9 @@ export class ShotDivisionsComponent implements OnInit {
           console.log(range);
           var starting = startid.split('_');
           var ending = endid.split('_');
-          if (starting[0] == 'tag') { startid = document.getElementById(startid).parentNode.id}
-          if (ending[0] == 'tag') { endid = document.getElementById(endid).parentNode.id }
+
+          // if (starting[0] == 'tag') { startid = document.getElementById(startid).parentNode.id }
+          // if (ending[0] == 'tag') { endid = document.getElementById(endid).parentNode.id }
 
           if (startid == "") { startid = range.startContainer.parentNode.offsetParent.id }
           if (endid == "") { endid = range.endContainer.parentNode.offsetParent.id }

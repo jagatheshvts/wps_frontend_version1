@@ -56,6 +56,7 @@ export class BreakdownsummaryComponent implements OnInit {
   infarray :any = [];
   selectedIndex: number;
   scenePageBreak: boolean=false
+  sluglinePageBreak: boolean=false
   elements: boolean=false
   sceneInfo: boolean=false
   notes: boolean=false
@@ -256,6 +257,11 @@ export class BreakdownsummaryComponent implements OnInit {
     {
       this.scenePageBreak=!this.scenePageBreak
     }
+    
+    sluglineBreak()
+    {
+      this.sluglinePageBreak=!this.sluglinePageBreak
+    }
 
      castMembers()
     {
@@ -286,7 +292,7 @@ export class BreakdownsummaryComponent implements OnInit {
       html2canvas(data).then(canvas => {
   
         var margin = 2;
-        var imgWidth = 210 - 2 * margin;
+        var imgWidth = 220 - 2 * margin;
   
         var pageHeight = 295;
         var imgHeight = ((canvas.height * imgWidth / canvas.width));
@@ -314,7 +320,10 @@ export class BreakdownsummaryComponent implements OnInit {
       });
   
     }
-        
+    
+    // onPrint(){
+    //   window.print();
+    // }
     
 
   closeResult = '';
@@ -400,6 +409,16 @@ export class BreakdownsummaryComponent implements OnInit {
     );
   }
   
+  printToCart(printSectionId: string){
+    let popupWinindow
+    let innerContents = document.getElementById(printSectionId).innerHTML;
+    popupWinindow = window.open('', '_blank', 'width=600,height=700,scrollbars=no,menubar=no,toolbar=no,location=no,status=no,titlebar=no');
+    popupWinindow.document.open();
+    popupWinindow.document.write('<html><head><link rel="stylesheet" type="text/css" href="style.css" /></head><body onload="window.print()">' + innerContents + '</html>');
+    popupWinindow.document.close();
+}
+
+
 
   
 

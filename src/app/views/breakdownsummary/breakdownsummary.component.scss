@@ -160,6 +160,7 @@
 .scenenoteinfo{
   padding-left: 15px !important;
   padding-top: 5px !important;
+  padding-bottom: 30px !important;
 }
 
 .castmember-heading{
@@ -205,6 +206,11 @@
   padding-bottom: 22px !important;
 }
 
+.container, .container-fluid {
+  width: auto;
+  display: block!important;
+}
+
 .modal-body{
   margin-right: 0px !important;
 }
@@ -220,9 +226,9 @@ table {
 }
 
 td, th {
-  border: 1px solid #dddddd;
-  text-align: left;
-  padding: 10px;
+  border: 1px solid #dddddd !important;
+  text-align: left !important;
+  padding: 10px !important;
   font-size: x-small !important;
   
 }
@@ -241,18 +247,21 @@ td, th {
   font-size: 70% !important;
 }
 
+// @media print{
+//   .doNotPrint{display:none !important;}
+// }
 
 .view-page-break.with-long-margin {
-  margin-left: -50px !important;
-  margin-right: -50px !important;
+  margin-left: -76px !important;
+  margin-right: -76px !important;
 }
 
 .view-page-break {
-  background-color: #c8caccd5 !important;
+  background-color: #f7f7f7 !important;
 }
 
 .view-page-break {
-  height: 20px;
+  height: 20px !important;
   padding: 0!important;
 }
 
@@ -260,14 +269,14 @@ td, th {
 //checkbox css
 
 .example-section {
-  margin: 12px 0;
+  margin: 12px 0 !important;
 }
 
 .example-margin {
-  margin: 0 12px;
+  margin: 0 12px !important;
 }
 
 ul {
-  list-style-type: none;
-  margin-top: 4px;
+  list-style-type: none !important;
+  margin-top: 4px !important;
 }
