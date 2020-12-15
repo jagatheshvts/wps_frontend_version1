@@ -15,6 +15,7 @@ import { ShootingScheduleService } from '@app/shared/services/shooting-schedule.
 import { RowContext } from '@angular/cdk/table';
 import clonedeep from 'lodash.clonedeep';
 import { ShootingModalComponent } from '../shootingModal/shooting-modal.component';
+import { Key } from 'protractor';
 // import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 
 let arr1 = {
@@ -59,7 +60,6 @@ export class ShootingScheduleComponent implements OnInit {
 
   public dataSource = new MatTableDataSource<any | Group>([]);
 
-  _alldata: any[];
   columns: any[];
   _serviceData: any[];
   val: String[];
@@ -85,6 +85,8 @@ export class ShootingScheduleComponent implements OnInit {
   datalen: string ="";
   loading = false;
   pusheditems = [];
+  _alldata: [];
+  break;
 
   constructor(
     private modalService: NgbModal,
@@ -98,35 +100,7 @@ export class ShootingScheduleComponent implements OnInit {
     // private activeModal: NgbActiveModal,
     protected shootingScheduleService: ShootingScheduleService,
   ) {
-  //   this.columns = [
-  //   //   {
-  //   //   field: 'sluglineid'
-  //   // }, 
-  //   {
-  //     field: 'sceneno'
-  //   }, {
-  //     field: 'sluglineid'
-  //   }, {
-  //     field: 'context'
-  //   }, {
-  //     field: 'setting'
-  //   },
-  //   // {
-  //   //   field: 'Description'
-  //   // }, 
-  //   {
-  //     field: 'sequence'
-  //   }, {
-  //     field: 'castid'
-  //   }, {
-  //     field: 'shootloctaion'
-  //   }, {
-  //     field: 'pages'
-  //   },{
-  //     field: 'esth'
-  //   },
-  // ];
-    //this.displayedColumns = this.columns.map(column => column.field);
+ 
     this.displayedColumns = ['sceneno', 'sluglineid', 'context', 'setting', 'sequence', 'castid', 'shootloctaion', 'pages', 'esth'];
     // this.groupByColumns = ['sceneno'];
    }
@@ -150,10 +124,23 @@ export class ShootingScheduleComponent implements OnInit {
           data.response.data[0].dayunassigned.forEach((item, index) => {
             item.id = index + 1;
           });
-          
+          // debugger
           this._serviceData = data.response.data; 
-          this._alldata = data.response.data[0].dayunassigned;
-          this.dataSource.data = this.addGroups(this._alldata, this.groupByColumns);
+       
+        var keys = Object.keys(this._serviceData[0]);
+
+        for (var key in this._serviceData[0]) {
+          var arr = this._serviceData[0][key];
+          console.log(key);
+          this.break = key;
+           for( var i = 0; i < arr.length; i++ ) {
+               var obj = arr[i];
+              this.pusheditems.push(obj) ;
+          }
+       }
+       console.log(this.pusheditems);
+
+          this.dataSource.data = this.addGroups(this.pusheditems, this.groupByColumns);
           this.dataSource.filterPredicate = this.customFilterPredicate.bind(this);
           this.dataSource.filter = performance.now().toString();
         },
@@ -394,9 +381,12 @@ export class ShootingScheduleComponent implements OnInit {
 
   addFieldValue(index) {
 
-    // var currentElement = this.dataSource.data[index];
-    // this.dataSource.data.splice(index, 0, currentElement);
-    
+     var currentElement = this.dataSource.data[index];
+     console.log(this.dataSource.data)
+    this.dataSource.data.splice(index, 0, currentElement);
+
+    console.log(this.dataSource.data)
+
     let _data = [];
     let _data1 = [];
     let resData = [];
@@ -412,14 +402,10 @@ export class ShootingScheduleComponent implements OnInit {
       _unass = data_1[0].dayunassigned;
 
       var len = 0;
-      // for (let i = 0; i <= data_1.length; i++) {
-      //   len=i;
-      // }
+
       var keys = Object.keys(data_1[0]);
 
-      //keys.push('dayunassigned');
-
-      for (let i = 0; i <= data_1.length; i++) {
+      for (let i = 0; i <= keys.length; i++) {
         len=i;     
       }
 
@@ -427,22 +413,13 @@ export class ShootingScheduleComponent implements OnInit {
       
       keys.push(this.datalen);
 
-      this._serviceData[0] =
-        {
-          [keys[0]] : _unass,
-          [keys[1]] : _data
-        };
-      //);
-      // [keys[0]] = data.data[0].dayunassigned;
-
-      
-      // data.data[0].dayunassigned = pusheditems.keys[0];
-      // data.data[0].key[1] = pusheditems.keys[1];
+      this._serviceData[0][keys[0]] = _unass;
+      this._serviceData[0][keys[len]] = [_data];
 
       console.log(keys);
       console.log(data_1);
 
-    //   this.shootingScheduleService.updateshootingscheduleById('5fd319f45a6a5c12f9ed41c3', locData)
+    //   this.shootingScheduleService.updateshootingscheduleById('5fd319f45a6a5c12f9ed41c3', this._serviceData)
     //   .subscribe(
     //     data => {
     //     //console.log(data);
@@ -456,25 +433,6 @@ export class ShootingScheduleComponent implements OnInit {
     //     //this.toastr.error('Something went wrong. Try again later', 'Error!', { timeOut: 3000, closeButton: true, progressBar: true });
     //     this.loading = false;
     // });
-
-       arr1 = {
-        unassigned :_unass,
-        day : []
-      };
-
-      // data_1[0].dayunassigned = _unass;
-      // // data_1[0].dayunassigned.push({[this.datalen] : _data});
-      // arr1.day.push({[this.datalen] : _data});
-
-    //  console.log(arr1);
-
-    //  })
-      
-    //console.log( this.dataSource);
-    // this._alldata = this.dataSource.data;
-    // this.dataSource.data = this.addGroups(this._alldata, this.groupByColumns);
-    // this.dataSource.filterPredicate = this.customFilterPredicate.bind(this);
-    // this.dataSource.filter = performance.now().toString();
 }
 
 
@@ -486,7 +444,7 @@ export class ShootingScheduleComponent implements OnInit {
     }   
     event.stopPropagation();
     this.checkGroupByColumn(column, true);
-    this.dataSource.data = this.addGroups(this._alldata, this.groupByColumns);
+    this.dataSource.data = this.addGroups(this.pusheditems, this.groupByColumns);
     this.dataSource.filter = performance.now().toString();
     localStorage.setItem('columnName', column)
   }
@@ -512,7 +470,7 @@ export class ShootingScheduleComponent implements OnInit {
   unGroupBy(event, column) {
     event.stopPropagation();
     this.checkGroupByColumn(column, false);
-    this.dataSource.data = this.addGroups(this._alldata, this.groupByColumns);
+    this.dataSource.data = this.addGroups(this.pusheditems, this.groupByColumns);
     this.dataSource.filter = performance.now().toString();
   }
 
@@ -598,7 +556,7 @@ export class ShootingScheduleComponent implements OnInit {
   }
 
   isGroup(index, item): boolean {
-    //console.log(item);
+  console.log(item);
     return item.level;
   }
 

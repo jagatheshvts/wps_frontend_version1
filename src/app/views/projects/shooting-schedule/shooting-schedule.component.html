@@ -180,61 +180,61 @@
 
     <ng-container matColumnDef="sceneno">
       <mat-header-cell class="matheadcell" style="max-width: 8% !important;" *matHeaderCellDef>SC.No</mat-header-cell>
-      <mat-cell *matCellDef="let row" style="max-width: 8% !important;"> {{row.sceneno}} </mat-cell>
+      <mat-cell *matCellDef="let _alldata" style="max-width: 8% !important;"> {{_alldata.sceneno}} </mat-cell>
     </ng-container>
 
     <ng-container matColumnDef="sluglineid">
       <mat-header-cell class="matheadcell" style="max-width: 8% !important;" *matHeaderCellDef>SL.No</mat-header-cell>
-      <mat-cell *matCellDef="let row" style="max-width: 8% !important;"> {{row.sluglineid}} </mat-cell>
+      <mat-cell *matCellDef="let _alldata" style="max-width: 8% !important;"> {{_alldata.sluglineid}} </mat-cell>
     </ng-container>
 
     <ng-container matColumnDef="context">
       <mat-header-cell class="matheadcell" style="max-width: 8% !important;" *matHeaderCellDef>I/E</mat-header-cell>
-      <mat-cell *matCellDef="let row" style="max-width: 8% !important;"> {{row.context}} </mat-cell>
+      <mat-cell *matCellDef="let _alldata" style="max-width: 8% !important;"> {{_alldata.context}} </mat-cell>
     </ng-container>
 
     <ng-container matColumnDef="setting">
       <mat-header-cell class="matheadcell" style="max-width: 21% !important;" *matHeaderCellDef>Slug Line Setting</mat-header-cell>
-      <mat-cell *matCellDef="let row" style="display: block !important; max-width: 21% !important;"> {{row.setting}} 
-      <div class="Tdesc"> {{row.Description}} </div></mat-cell>
+      <mat-cell *matCellDef="let _alldata" style="display: block !important; max-width: 21% !important;"> {{_alldata.setting}} 
+      <div class="Tdesc"> {{_alldata.Description}} </div></mat-cell>
     </ng-container>
 
     <ng-container matColumnDef="sequence">
       <mat-header-cell class="matheadcell" style="max-width: 8% !important;" *matHeaderCellDef>D/N</mat-header-cell>
-      <mat-cell *matCellDef="let row" style="max-width: 8% !important;"> {{row.sequence}} </mat-cell>
+      <mat-cell *matCellDef="let _alldata" style="max-width: 8% !important;"> {{_alldata.sequence}} </mat-cell>
     </ng-container>
 
     <ng-container matColumnDef="castid">
       <mat-header-cell class="matheadcell" style="max-width: 8% !important;" *matHeaderCellDef>Cast ID</mat-header-cell>
-      <mat-cell *matCellDef="let row" style="max-width: 8% !important;"> 
+      <mat-cell *matCellDef="let  _alldata" style="max-width: 8% !important;"> 
         <div>
-          <span class="badge badge-light bmar">{{row.castid[0]}}</span>
-          <span class="badge badge-light bmar">{{row.castid[1]}}</span>
-          <span class="badge badge-light bmar">{{row.castid[2]}}</span>
+          <span class="badge badge-light bmar">{{_alldata.castid[0]}}</span>
+          <span class="badge badge-light bmar">{{_alldata.castid[1]}}</span>
+          <span class="badge badge-light bmar">{{_alldata.castid[2]}}</span>
         </div>
       </mat-cell>
     </ng-container>
 
     <ng-container matColumnDef="shootloctaion">
       <mat-header-cell class="matheadcell" style="max-width: 14% !important; padding: 15px;" *matHeaderCellDef>Shoot Location</mat-header-cell>
-      <mat-cell *matCellDef="let row" style="max-width: 14% !important;"> 
+      <mat-cell *matCellDef="let  _alldata" style="max-width: 14% !important;"> 
         <div style="display: flex;">
           <span class="material-icons loc">place</span>
-          <div *ngIf='row.shootloctaion != ""' class="assloc" (click)="openFormModal(row)">{{row.shootloctaion}}</div>
-          <div *ngIf='row.shootloctaion == ""' class="assloc" (click)="openFormModal(row)">Assign Location</div>
+          <div *ngIf='_alldata.shootloctaion != ""' class="assloc" (click)="openFormModal(row)">{{_alldata.shootloctaion}}</div>
+          <div *ngIf='_alldata.shootloctaion == ""' class="assloc" (click)="openFormModal(row)">Assign Location</div>
       </div>
       </mat-cell>
     </ng-container>
 
     <ng-container matColumnDef="pages">
       <mat-header-cell class="matheadcell" style="max-width: 8% !important;" *matHeaderCellDef>Pages</mat-header-cell>
-      <mat-cell *matCellDef="let row" style="max-width: 8% !important;"> {{row.pages}} </mat-cell>
+      <mat-cell *matCellDef="let  _alldata" style="max-width: 8% !important;"> {{_alldata.pages}} </mat-cell>
     </ng-container>
 
     <ng-container matColumnDef="esth">
       <mat-header-cell class="matheadcell" style="max-width: 8% !important;" *matHeaderCellDef>EST.(H)</mat-header-cell>
-      <mat-cell *matCellDef="let row ; let i = index" style="max-width: 17% !important;"> 
-        <input *ngIf='row.esth != "#"' type="text" style="max-width: 19%; border: none; outline: none;" placeholder="#"> 
+      <mat-cell *matCellDef="let  _alldata ; let i = index" style="max-width: 17% !important;"> 
+        <input *ngIf='_alldata.esth != "#"' type="text" style="max-width: 19%; border: none; outline: none;" placeholder="#"> 
         <input type="text" style="max-width: 19%; border: none; outline: none;" placeholder="#">
         <div style="display: flex; padding: 15px 0px 0px 50px !important;">
           <span class="material-icons ext" matTooltip="Shot List" (click)="open(shotlist)">support</span>
@@ -251,23 +251,28 @@
 
   <mat-header-row mat-header-row *matHeaderRowDef="displayedColumns" class="mathead"></mat-header-row>
   
-	<mat-row *matRowDef="let row; columns: displayedColumns;" style="padding: 8px 0px 8px 0px !important;"  cdkDrag></mat-row>
+  <mat-row *matRowDef="let  _alldata; columns: displayedColumns;" style="padding: 8px 0px 8px 0px !important;"  cdkDrag>
+
+  </mat-row>
+
+  <!-- <mat-row *matRowDef="let break" style="color: blueviolet;">Day Break of {{break}}</mat-row> -->
 
 	<!-- Group header -->
 
 	<!-- <mat-row *matRowDef="let row; columns: ['groupHeader']; when: isGroup" (click)="groupHeaderClick(row)" style="background: #80808029 !important;"> </mat-row> -->
-	<mat-row  *matRowDef="let row; columns: ['groupFooter']; when: isGroup" style="background: #e0e0e0 !important;" cdkDrag> </mat-row>
+	<mat-row  *matRowDef="let  _alldata; columns: ['groupFooter']; when: isGroup" style="background: #e0e0e0 !important;" cdkDrag> </mat-row>
 
 	<ng-container matColumnDef="groupFooter">
-		<mat-footer-cell colspan="999" *matCellDef="let group">
+		<mat-footer-cell colspan="999" *matCellDef="let break">
 			<!-- <mat-icon *ngIf="group.expanded">expand_less</mat-icon>
 			<mat-icon *ngIf="!group.expanded">expand_more</mat-icon>
       <strong>{{groupByColumns[group.level-1]}} = {{group[groupByColumns[group.level-1]]}} ({{group.totalCounts}})</strong> -->
       <div class="Dbreak">
-        <span style="margin: 0px 40px 0px 40px;">Total Scene : [{{group.totalCounts}}]</span>
+        Day Break of {{break}}
+        <!-- <span style="margin: 0px 40px 0px 40px;">Total Scene : [{{group.totalCounts}}]</span>
         <span class="clsbreak">Day Break</span>
         <span style="margin: 0px 0px 0px 40px;">Description :</span> <input type="text" class="descinp" placeholder=" ">
-        <span style="margin: 0px 40px 0px 40px;">Total Hours : #</span>
+        <span style="margin: 0px 40px 0px 40px;">Total Hours : #</span> -->
       </div>
 		</mat-footer-cell>
 	</ng-container>

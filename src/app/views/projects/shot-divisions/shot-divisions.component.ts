@@ -355,7 +355,7 @@ export class ShotDivisionsComponent implements OnInit {
           console.log(range);
           var starting = startid.split('_');
           var ending = endid.split('_');
-          if (starting[0] == 'tag') { startid = document.getElementById(startid).parentNode.id }
+          if (starting[0] == 'tag') { startid = document.getElementById(startid).parentNode.id}
           if (ending[0] == 'tag') { endid = document.getElementById(endid).parentNode.id }
 
           if (startid == "") { startid = range.startContainer.parentNode.offsetParent.id }
