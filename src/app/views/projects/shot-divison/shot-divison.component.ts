@@ -274,8 +274,8 @@ export class ShotDivisonComponent implements OnInit, AfterViewInit {
     this.moduleInnerLoading = true;
     const user = this.authService.userValue;
     let businessId = user.id;
-    //this.projectService.fetchScenes("5f72d12c758caa01ed17a35e", "5f87eaf8ae92932dd807e7e7", businessId)
-    this.projectService.fetchScenes("5f72d12c758caa01ed17a35e", "5f87eaf8ae92932dd807e7e7", "5f685db7ef722d1e4cea86a0")
+    //this.projectService.fetchScenes("5f72d12c758caa01ed17a35e", "5f87eaf8ae92932dd807e7e7")
+    this.projectService.fetchScenes("5f72d12c758caa01ed17a35e", "5f87eaf8ae92932dd807e7e7")
       .subscribe(
         data => {
           console.log(data);

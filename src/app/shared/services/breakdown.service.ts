@@ -21,8 +21,8 @@ export class BreakdownService {
         this.user = this.userSubject.asObservable();
    }
 
-   FetchSceneNameList(projectId, documentId, businessId) {    
-      return this.http.get<any>(`${environment.apiUrl}/scenes/findScenesList?productId=` + projectId + `&documentId=` + documentId + `&businessId=` + businessId)
+   FetchSceneNameList(projectId, documentId) {    
+      return this.http.get<any>(`${environment.apiUrl}/scenes/findScenesList?projectId=` + projectId + `&documentId=` + documentId)
       .pipe(map(responseData => {
           //console.log(responseData);
           return responseData;
@@ -31,16 +31,16 @@ export class BreakdownService {
 
   FetchSceneInfobySceneId(projectId, documentId, sceneId) {
       
-    return this.http.get<any>(`${environment.apiUrl}/scenes/findScenesInfoBySceneId?productId=` + projectId + `&documentId=` + documentId + `&scene_id=` + sceneId)
+    return this.http.get<any>(`${environment.apiUrl}/scenes/findScenesInfoBySceneId?projectId=` + projectId + `&documentId=` + documentId + `&scene_id=` + sceneId)
     .pipe(map(responseData => {
-        //console.log(responseData);
+        console.log(responseData);
         return responseData;
     }));
   }
 
 
-  updateBreakdownChanges(screenplayId, sceneId, sceneLevelJsonObject) {
-    return this.http.put<any>(`${environment.apiUrl}/scenes/updateScenes`, {docId: screenplayId, scene_id: sceneId, scene_Update: sceneLevelJsonObject})
+  updateBreakdownChanges(documentId, sceneId, sceneLevelJsonObject) {
+    return this.http.put<any>(`${environment.apiUrl}/scenes/updateScenes`, {documentId: documentId, scene_id: sceneId, scene_Update: sceneLevelJsonObject})
     .pipe(map(responseData => {
         //console.log(responseData);
         return responseData;

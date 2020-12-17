@@ -154,7 +154,7 @@ export class RevisionModalComponent implements OnInit {
       else if(this.revisionContent[this.selectedindex].revisionContent != this.selectedcontent) {
           //If user changed content after selecting from revision list, insert content as new and update new revision id in screenplay collection and update content in editor
           console.log("Insert Revision Content:", this.selectedcontent);        
-          this.projectService.saveRevision(this.projectId, this.documentId, this.businessId, this.sluglineId, this.divId, this.sluglineDivList)
+          this.projectService.saveRevision(this.projectId, this.documentId, this.sluglineId, this.divId, this.sluglineDivList)
           .subscribe(
               data => {
                   console.log(data);
@@ -172,7 +172,7 @@ export class RevisionModalComponent implements OnInit {
     } else {
       //No revision list, insert content as new and update new revision id in screenplay collection and update content in editor
       console.log("New Insert Revision Content:", this.selectedcontent);        
-          this.projectService.saveRevision(this.projectId, this.documentId, this.businessId, this.sluglineId, this.divId, this.sluglineDivList)
+          this.projectService.saveRevision(this.projectId, this.documentId, this.sluglineId, this.divId, this.sluglineDivList)
           .subscribe(
               data => {
                   console.log(data);
@@ -200,7 +200,7 @@ fetchRevision() {
     this.moduleInnerLoading = true;
     // const user = this.authService.userValue;
     // let businessId = user.id;
-    this.projectService.fetchRevision(this.projectId, this.documentId, this.businessId, this.sluglineId, this.divId)
+    this.projectService.fetchRevision(this.projectId, this.documentId, this.sluglineId, this.divId)
     .subscribe(
       data => {
         console.log(data);

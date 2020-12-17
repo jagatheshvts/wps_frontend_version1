@@ -175,8 +175,8 @@ export class ShotDivisionsComponent implements OnInit {
     let businessId = user.id;
     //let businessId = '5f65f1dbd07bec2f09f10ac3';
     //"5f70c1a22712e3252e8190be", "5f7acfd016b3442212751351"
-    // this.BreakdownService.FetchSceneNameList("5f71a222e1dfaa46e6e1aa56", "5f9d5f8c0271193888489dbd", businessId)
-    this.BreakdownService.FetchSceneNameList(this.project_id, this.document_id, businessId)
+    // this.BreakdownService.FetchSceneNameList("5f71a222e1dfaa46e6e1aa56", "5f9d5f8c0271193888489dbd")
+    this.BreakdownService.FetchSceneNameList(this.project_id, this.document_id)
       .subscribe(
         data => {
           console.log('GetBreakdownData', data);

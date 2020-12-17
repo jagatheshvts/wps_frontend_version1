@@ -43,7 +43,7 @@ export class ProjectService {
 
     fetchDocuments(projectId) {
         const user = this.userValue;
-        return this.http.post<any>(`${environment.apiUrl}/document/getallprojectdocument`, {project: projectId})
+        return this.http.post<any>(`${environment.apiUrl}/document/getallprojectdocument`, {projectId: projectId})
         .pipe(map(responseData => {
             // console.log(responseData);
             return responseData;
@@ -61,7 +61,7 @@ export class ProjectService {
     }
 
     createDocument(projectId, documentname) {      
-        return this.http.post<any>(`${environment.apiUrl}/document/create`, {documentname: documentname, project: projectId})
+        return this.http.post<any>(`${environment.apiUrl}/document/create`, {documentname: documentname, projectId: projectId})
         .pipe(map(responseData => {
             //console.log(responseData);
             return responseData;
@@ -76,28 +76,27 @@ export class ProjectService {
         }));
     }
 
-    insertScripts(projectId, documentId, businessId, createdDate, scenesArray) {
+    insertScripts(projectId, documentId, createdDate, scenesArray) {
         const user = this.userValue;
-        return this.http.post<any>(`${environment.apiUrl}/scenes/saveScenes`, {productId: projectId, documentId: documentId, businessId: businessId, createdBy: user.id, createdDate: createdDate, scenes: scenesArray})
+        return this.http.post<any>(`${environment.apiUrl}/scenes/saveScenes`, {projectId: projectId, documentId: documentId, createdBy: user.id, createdDate: createdDate, scenesList: scenesArray})
         .pipe(map(responseData => {
             //console.log(responseData);
             return responseData;
         }));
     }
 
-    updateScripts(projectId, documentId, businessId, screenplayId, scenesArray) {
+    updateScripts(projectId, documentId, scenesArray) {
         const user = this.userValue;
-        return this.http.put<any>(`${environment.apiUrl}/scenes/updateScripts`, {productId: projectId, documentId: documentId, docId: screenplayId, businessId: businessId, scenesList: scenesArray})
+        return this.http.put<any>(`${environment.apiUrl}/scenes/updateScripts`, {projectId: projectId, documentId: documentId, scenesList: scenesArray})
         .pipe(map(responseData => {
             //console.log(responseData);
             return responseData;
         }));
     }
 
-    fetchScenes(projectId, documentId, businessId) {
-        debugger
+    fetchScenes(projectId, documentId) {
         const user = this.userValue;
-        return this.http.get<any>(`${environment.apiUrl}/scenes/fetchScenes?productId=` + projectId + `&documentId=` + documentId + `&businessId=` + businessId)
+        return this.http.get<any>(`${environment.apiUrl}/scenes/fetchScenes?projectId=` + projectId + `&documentId=` + documentId)
         .pipe(map(responseData => {
             //console.log(responseData);
             return responseData;
@@ -108,7 +107,7 @@ export class ProjectService {
         const formData: FormData = new FormData();
         const user = this.userValue;
         formData.append('fileKey', fileToUpload, fileToUpload.name);
-        formData.append('project', projectId );
+        formData.append('projectId', projectId );
         return this.http.post<any>(`${environment.apiUrl}/uploads`, formData)
         .pipe(map(responseData => {
             console.log(responseData);
@@ -116,9 +115,8 @@ export class ProjectService {
         }));
     }
 
-    saveRevision(productId, documentId, businessId, slugline_id, div_id, sluglineDivList) {
-        return this.http.post<any>(`${environment.apiUrl}/scenes/saveRevisionByDiv`, {productId: productId, documentId: documentId,
-            businessId: businessId, slugline_id: slugline_id, div_id: div_id, sluglineDivList: sluglineDivList})
+    saveRevision(projectId, documentId, slugline_id, div_id, sluglineDivList) {
+        return this.http.post<any>(`${environment.apiUrl}/scenes/saveRevisionByDiv`, {projectId: projectId, documentId: documentId, slugline_id: slugline_id, div_id: div_id, sluglineDivList: sluglineDivList})
         .pipe(map(responseData => {
             console.log(responseData);
             return responseData;
@@ -141,8 +139,8 @@ export class ProjectService {
         }));
     }
 
-    fetchRevision(projectId, documentId, businessId, slugline_id, div_id) {
-        return this.http.get<any>(`${environment.apiUrl}/scenes/findRevisionListByDiv?productId=` + projectId + `&documentId=` + documentId + `&businessId=` + businessId +
+    fetchRevision(projectId, documentId, slugline_id, div_id) {
+        return this.http.get<any>(`${environment.apiUrl}/scenes/findRevisionListByDiv?projectId=` + projectId + `&documentId=` + documentId +
         `&slugline_id=` + slugline_id + `&div_id=` + div_id)
         .pipe(map(responseData => {
             //console.log(responseData);

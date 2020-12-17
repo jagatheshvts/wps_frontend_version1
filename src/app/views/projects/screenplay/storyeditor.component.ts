@@ -615,9 +615,10 @@ export class StoryeditorComponent {
     var sceneTempLocationArray = [], sceneTempCharacterArray = [];
 
     var currentSluglineNumber, prevSluglineNumber;
-    var sluglineTempObject = {"slugline_id": "", "slugline_locations":[], "slugline_characters":[], "slugline_elements":[], "slugline_elements_data":[], "slugline_heading": {}, "slugline_body": [], "slugline_htmlcontent": ""};
+    var sluglineTempObject = {"slugline_id": "", "slugline_locations":[], "slugline_characters":[], "slugline_elements":[], "slugline_elements_data":[], "slugline_heading": {}, "slugline_body": [], "slugline_htmlcontent": "", "slugline_breakdown_htmlcontent": "", "breakdown_reset": "N"};
     var sluglineBodyTempArray = [], sluglineLocationTempArray = [], sluglineCharacterTempArray = [];
     var sluglineHTMLTempString = "";
+    var initialSluglineObject = "";
     var sceneId, sluglineId;
 
     ch.forEach(function (node) {
@@ -635,6 +636,26 @@ export class StoryeditorComponent {
             if(prevSceneTitleNumber!=currentSceneTitleNumber) {
                 if(currentSceneTitleNumber > 1) {
                     sluglineTempObject["slugline_body"] = sluglineBodyTempArray;
+                    if(initialSluglineObject) {
+                        //console.log(initialSluglineObject['slugline_htmlcontent'].replace(/<[^>]*>/g, ''));
+                        //console.log(sluglineHTMLTempString.replace(/<[^>]*>/g, ''));
+                        //Strip html tags and check string
+                        if(initialSluglineObject['slugline_htmlcontent'].replace(/<[^>]*>/g, '') !== sluglineHTMLTempString.replace(/<[^>]*>/g, '')) {
+                            console.log("Not equal");
+                            //Some content changed - Empty/Replace Breakdown html with Editor Html, elements, elementsData
+                            sluglineTempObject["slugline_breakdown_htmlcontent"] = sluglineHTMLTempString;
+                            if(sluglineTempObject["slugline_elements"].length > 0 || sluglineTempObject["slugline_elements_data"].length > 0) {
+                                sluglineTempObject["breakdown_reset"] = "Y";
+                                sluglineTempObject["slugline_elements"] = [];
+                                sluglineTempObject["slugline_elements_data"] = [];
+                            }
+                        } else {
+                            sluglineTempObject["slugline_breakdown_htmlcontent"] = initialSluglineObject["slugline_breakdown_htmlcontent"];
+                        }
+                    } else {
+                        //new slugline inserted from editor.
+                        sluglineTempObject["slugline_breakdown_htmlcontent"] = sluglineHTMLTempString;
+                    }
                     sluglineTempObject["slugline_htmlcontent"] = sluglineHTMLTempString;
                     sluglineTempObject["slugline_locations"] = sluglineLocationTempArray;
                     sluglineTempObject["slugline_characters"] = sluglineCharacterTempArray;
@@ -642,7 +663,7 @@ export class StoryeditorComponent {
 
                     sluglineBodyTempArray = [], sluglineLocationTempArray = [], sluglineCharacterTempArray = [];
                     sluglineHTMLTempString = "";
-                    sluglineTempObject = {"slugline_id": "", "slugline_locations":[], "slugline_characters":[], "slugline_elements":[], "slugline_elements_data":[], "slugline_heading": {}, "slugline_body": [], "slugline_htmlcontent": ""};
+                    sluglineTempObject = {"slugline_id": "", "slugline_locations":[], "slugline_characters":[], "slugline_elements":[], "slugline_elements_data":[], "slugline_heading": {}, "slugline_body": [], "slugline_htmlcontent": "", "slugline_breakdown_htmlcontent": "", "breakdown_reset": "N"};
 
                     sceneTitleTempObject["scene_body"] = tempSluglineArray;
                     sceneTitleTempObject["htmlcontent"] = sceneTitleHTMLTempString;
@@ -681,6 +702,26 @@ export class StoryeditorComponent {
                 if(prevSluglineNumber!=currentSluglineNumber) {
                     if(currentSluglineNumber > 1 && prevSluglineNumber) {
                         sluglineTempObject["slugline_body"] = sluglineBodyTempArray;
+                        if(initialSluglineObject) {
+                            //console.log(initialSluglineObject['slugline_htmlcontent'].replace(/<[^>]*>/g, ''));
+                            //console.log(sluglineHTMLTempString.replace(/<[^>]*>/g, ''));
+                            //Strip html tags and check string
+                            if(initialSluglineObject['slugline_htmlcontent'].replace(/<[^>]*>/g, '') !== sluglineHTMLTempString.replace(/<[^>]*>/g, '')) {
+                                console.log("Not equal");
+                                //Some content changed - Empty/Replace Breakdown html with Editor Html, elements, elementsData
+                                sluglineTempObject["slugline_breakdown_htmlcontent"] = sluglineHTMLTempString;
+                                if(sluglineTempObject["slugline_elements"].length > 0 || sluglineTempObject["slugline_elements_data"].length > 0) {
+                                    sluglineTempObject["breakdown_reset"] = "Y";
+                                    sluglineTempObject["slugline_elements"] = [];
+                                    sluglineTempObject["slugline_elements_data"] = [];
+                                }
+                            } else {
+                                sluglineTempObject["slugline_breakdown_htmlcontent"] = initialSluglineObject["slugline_breakdown_htmlcontent"];
+                            }
+                        } else {
+                            //new slugline inserted from editor.
+                            sluglineTempObject["slugline_breakdown_htmlcontent"] = sluglineHTMLTempString;
+                        }
                         sluglineTempObject["slugline_htmlcontent"] = sluglineHTMLTempString;
                         sluglineTempObject["slugline_locations"] = sluglineLocationTempArray;
                         sluglineTempObject["slugline_characters"] = sluglineCharacterTempArray;
@@ -688,7 +729,7 @@ export class StoryeditorComponent {
 
                         sluglineBodyTempArray = [], sluglineLocationTempArray = [], sluglineCharacterTempArray = [];
                         sluglineHTMLTempString = "";
-                        sluglineTempObject = {"slugline_id": "", "slugline_locations":[], "slugline_characters":[], "slugline_elements":[], "slugline_elements_data":[], "slugline_heading": {}, "slugline_body": [], "slugline_htmlcontent": ""};
+                        sluglineTempObject = {"slugline_id": "", "slugline_locations":[], "slugline_characters":[], "slugline_elements":[], "slugline_elements_data":[], "slugline_heading": {}, "slugline_body": [], "slugline_htmlcontent": "", "slugline_breakdown_htmlcontent": "", "breakdown_reset": "N"};
                     }
                     var sluglineScript = StoryeditorComponent.getSluglineHeadingInfo(domNodeObject.innerHTML);
                     //console.log(sluglineScript);
@@ -715,10 +756,15 @@ export class StoryeditorComponent {
                     sluglineTempObject["slugline_id"] = divId;
                     sluglineId = divId;
                     sluglineTempObject["slugline_heading"] = tempHeadingTempJson;
-                    var elementsData = parentObject.checkSluglineElementsList(sceneId, sluglineId);//to get previous elements for the slugline
+                    initialSluglineObject = parentObject.getInitialSluglineObject(sceneId, sluglineId);//to get previous slugline data
+                    if(initialSluglineObject) {
+                        sluglineTempObject["slugline_elements"] = initialSluglineObject['slugline_elements'];
+                        sluglineTempObject["slugline_elements_data"] = initialSluglineObject["slugline_elements_data"];
+                    }
+                    /*var elementsData = parentObject.checkSluglineElementsList(sceneId, sluglineId);//to get previous elements for the slugline
                     sluglineTempObject["slugline_elements"] = elementsData;
                     var elementsDataList = parentObject.checkSluglineElementsDataList(sceneId, sluglineId);//to get previous elements data list for the slugline
-                    sluglineTempObject["slugline_elements_data"] = elementsDataList;
+                    sluglineTempObject["slugline_elements_data"] = elementsDataList;*/
 
                     if(sluglineScript.location && isSlugline) {
                         let locationName = sluglineScript.location.toLowerCase();
@@ -747,7 +793,17 @@ export class StoryeditorComponent {
                         }
                     };
                     if(blockType == "action" || blockType == "dialogue") {
-                        var selectedRevisionId = parentObject.checkDivSelectedRevisionIds(sceneId, sluglineId, divId);//to get previous revision id for the div
+                        var selectedRevisionId = "";
+                        if(initialSluglineObject) {
+                            for (let [keyDiv, sluglineBodyObject] of Object.entries(initialSluglineObject['slugline_body'])) {
+                                if(sluglineBodyObject['div_id'] == divId) {
+                                //console.log("div id matched");
+                                    selectedRevisionId = (sluglineBodyObject['revision']!=undefined ? sluglineBodyObject['revision'] : "");
+                                    break;
+                                }
+                            }
+                        }
+                        //var selectedRevisionId = parentObject.checkDivSelectedRevisionIds(sceneId, sluglineId, divId);//to get previous revision id for the div
                         if(selectedRevisionId) {
                             tempBodyTypeJson.revision = selectedRevisionId;
                         }
@@ -769,6 +825,26 @@ export class StoryeditorComponent {
         }
     });
     sluglineTempObject["slugline_body"] = sluglineBodyTempArray;
+    if(initialSluglineObject) {
+        //console.log(initialSluglineObject['slugline_htmlcontent'].replace(/<[^>]*>/g, ''));
+        //console.log(sluglineHTMLTempString.replace(/<[^>]*>/g, ''));
+        //Strip html tags and check string
+        if(initialSluglineObject['slugline_htmlcontent'].replace(/<[^>]*>/g, '') !== sluglineHTMLTempString.replace(/<[^>]*>/g, '')) {
+            console.log("Not equal");
+            //Some content changed - Empty/Replace Breakdown html with Editor Html, elements, elementsData
+            sluglineTempObject["slugline_breakdown_htmlcontent"] = sluglineHTMLTempString;
+            if(sluglineTempObject["slugline_elements"].length > 0 || sluglineTempObject["slugline_elements_data"].length > 0) {
+                sluglineTempObject["breakdown_reset"] = "Y";
+                sluglineTempObject["slugline_elements"] = [];
+                sluglineTempObject["slugline_elements_data"] = [];
+            }
+        } else {
+            sluglineTempObject["slugline_breakdown_htmlcontent"] = initialSluglineObject["slugline_breakdown_htmlcontent"];
+        }
+    } else {
+        //new slugline inserted from editor.
+        sluglineTempObject["slugline_breakdown_htmlcontent"] = sluglineHTMLTempString;
+    }
     sluglineTempObject["slugline_htmlcontent"] = sluglineHTMLTempString;
     sluglineTempObject["slugline_locations"] = sluglineLocationTempArray;
     sluglineTempObject["slugline_characters"] = sluglineCharacterTempArray;
@@ -802,12 +878,31 @@ export class StoryeditorComponent {
         for (let [key, sceneObject] of Object.entries(this.scenesObject)) {
             if(sceneObject['scene_id'] == sceneId) {
             //console.log("scene id matched");
-            elementsData = sceneObject['elements'];
-            break;
+                elementsData = sceneObject['elements'];
+                break;
             }
         }        
     }
     return elementsData;
+  }
+
+  getInitialSluglineObject(sceneId, sluglineId) {
+    let returnSluglineObject:any = "";
+    if(this.scenesObject != undefined) {
+        for (let [key, sceneObject] of Object.entries(this.scenesObject)) {
+            if(sceneObject['scene_id'] == sceneId) {
+              //console.log("scene id matched");
+              for (let [keySlugline, sluglineObject] of Object.entries(sceneObject['scene_body'])) {
+                if(sluglineObject['slugline_id'] == sluglineId) {
+                    returnSluglineObject = sluglineObject;
+                    break;
+                }
+              }
+              break;
+            }
+        }
+    }    
+    return returnSluglineObject;
   }
 
   checkSluglineElementsList(sceneId, sluglineId) {
@@ -819,7 +914,7 @@ export class StoryeditorComponent {
               for (let [keySlugline, sluglineObject] of Object.entries(sceneObject['scene_body'])) {
                 if(sluglineObject['slugline_id'] == sluglineId) {
                     elementsData = sluglineObject['slugline_elements'];
-                  break;
+                    break;
                 }
               }
               break;
@@ -837,8 +932,8 @@ export class StoryeditorComponent {
             //console.log("scene id matched");
             for (let [keySlugline, sluglineObject] of Object.entries(sceneObject['scene_body'])) {
                 if(sluglineObject['slugline_id'] == sluglineId) {
-                elementsData = sluglineObject['slugline_elements_data'];
-                break;
+                    elementsData = sluglineObject['slugline_elements_data'];
+                    break;
                 }
             }
             break;
@@ -860,8 +955,8 @@ export class StoryeditorComponent {
                 for (let [keyDiv, sluglineBodyObject] of Object.entries(sluglineObject['slugline_body'])) {
                     if(sluglineBodyObject['div_id'] == divId) {
                     //console.log("div id matched");
-                    selectedRevisionId = (sluglineBodyObject['revision']!=undefined ? sluglineBodyObject['revision'] : "");
-                    break;
+                        selectedRevisionId = (sluglineBodyObject['revision']!=undefined ? sluglineBodyObject['revision'] : "");
+                        break;
                     }
                 }
                 break;

@@ -371,7 +371,7 @@ export class BreakdownsummaryComponent implements OnInit {
     this.moduleInnerLoading = true;
     const user = this.authService.userValue;
     let businessId = user.id;
-   this.projectService.fetchScenes(this.project_id, this.document_id, businessId)
+   this.projectService.fetchScenes(this.project_id, this.document_id)
     .subscribe(
       data => {
         //console.log(data);

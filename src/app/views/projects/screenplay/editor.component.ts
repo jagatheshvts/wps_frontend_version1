@@ -32,7 +32,7 @@ export class EditorComponent implements OnInit  {
   scenesList: any;
   project_id: string = "";
   document_id: string = "";
-  screenplay_id: string = "";
+  script_created_at: string = "";
   loadEditor: boolean = false;
   userChanged: boolean = false;
   editorContent: string = "";
@@ -92,7 +92,7 @@ export class EditorComponent implements OnInit  {
     this.moduleInnerLoading = true;
     const user = this.authService.userValue;
     let businessId = user.id;
-    this.projectService.fetchScenes(this.project_id, this.document_id, businessId)
+    this.projectService.fetchScenes(this.project_id, this.document_id)
     .subscribe(
       data => {
         //console.log(data);
@@ -101,7 +101,7 @@ export class EditorComponent implements OnInit  {
           if(count > 0) {
             let dbScenesObject = data.scenesList[count-1];
             let scenesList;
-            this.screenplay_id = dbScenesObject._id;//screenplay - autoincrement id
+            this.script_created_at = dbScenesObject.script_created_at;//document table - script_created_at column
             try {
               scenesList = JSON.parse(dbScenesObject.scenesList);
             } catch (e) {
@@ -142,28 +142,29 @@ export class EditorComponent implements OnInit  {
     //console.log(user);
     let projectId = this.project_id ;
     let documentId = this.document_id ;
-    let screenplayId = this.screenplay_id ;
+    let script_created_at = this.script_created_at ;
     let businessId = user.id ;
     var date = new Date();
     let createdDate = this.datePipe.transform(date,"yyyy-MM-dd");
     //console.log(productId);
     //console.log(screenplayId);
     this.moduleInnerLoading = true;
-    if(screenplayId == "") {
-      this.projectService.insertScripts(projectId, documentId, businessId, createdDate, scenesObject)
+    //console.log("script_created_at", script_created_at);
+    if(script_created_at == "" || script_created_at == undefined) {
+      this.projectService.insertScripts(projectId, documentId, createdDate, scenesObject)
       .subscribe(
         data => {
           console.log(data);
           if(data.success == true) {
             this.userChanged = false;
-            this.screenplay_id = data.scenesList;//Assign screenplay auto increment id
+            this.script_created_at = data.createdDate;//Assign document script created date
             this.toastr.success(data.message, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
           }
           this.moduleInnerLoading = false;
         }
       );
     } else {
-      this.projectService.updateScripts(projectId, documentId, businessId, screenplayId, scenesObject)
+      this.projectService.updateScripts(projectId, documentId, scenesObject)
       .subscribe(
         data => {
           console.log(data);
@@ -181,7 +182,7 @@ export class EditorComponent implements OnInit  {
     //console.log("openrevision popup in editor component===>" + contentId);
     let projectId = this.project_id ;
     let documentId = this.document_id ;
-    let screenplayId = this.screenplay_id ;
+    let screenplayId = this.script_created_at ;
     let selectedRevisionId;
     if(this.popupOpened) {
       return;
@@ -239,6 +240,12 @@ export class EditorComponent implements OnInit  {
               if(sluglineObject['slugline_id'] == sluglineId) {
                 //console.log("slugline id matched");
                 sluglineObject['slugline_htmlcontent'] = this.replaceSceneHtmlContent(sluglineObject['slugline_htmlcontent'], result.divId, result.selectedContent, result.action);
+                sluglineObject["slugline_breakdown_htmlcontent"] = sluglineObject['slugline_htmlcontent'];
+                if(sluglineObject["slugline_elements"].length > 0 || sluglineObject["slugline_elements_data"].length > 0) {
+                  sluglineObject["breakdown_reset"] = "Y";
+                  sluglineObject["slugline_elements"] = [];
+                  sluglineObject["slugline_elements_data"] = [];
+                }
                 for (let [keyDiv, sluglineBodyObject] of Object.entries(sluglineObject['slugline_body'])) {
                   if(sluglineBodyObject['div_id'] == contentId) {
                     //console.log("div id matched");

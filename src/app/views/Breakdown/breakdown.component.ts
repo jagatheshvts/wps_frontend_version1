@@ -56,7 +56,6 @@ export class BreakdownComponent implements OnInit {
   choosenSlugLine: any;
   project_id: string = "";
   document_id: string = "";
-  screenplay_id: string = "";
 
   allScenesList: any = [];
   selectedSceneId: any;
@@ -65,6 +64,7 @@ export class BreakdownComponent implements OnInit {
   sluglinesList: any;
   selectedSlugline: any;
   selectedSluglineIndex: number;
+  selectedSluglineBreakdownReset: any = "N";
   selectedSluglineContent: any = "";
   selectedSluglineCharacters: any;
   selectedSluglineElements: any;
@@ -115,7 +115,7 @@ export class BreakdownComponent implements OnInit {
     //let businessId ='Test17Oct2020';
     //"5f70c1a22712e3252e8190be", "5f7acfd016b3442212751351"
     //this.BreakdownService.FetchSceneNameList("5f70c1a22712e3252e8190be", "5f90df22e208ec2826f14df0", businessId)
-    this.BreakdownService.FetchSceneNameList(this.project_id, this.document_id, businessId)
+    this.BreakdownService.FetchSceneNameList(this.project_id, this.document_id)
     // this.BreakdownService.FetchSceneNameList("5f72d12c758caa01ed17a35e", "5f87eaf8ae92932dd807e7e7", businessId)
       .subscribe(
         data => {
@@ -161,30 +161,30 @@ export class BreakdownComponent implements OnInit {
               let dbScenesObject = data.scenesList[count - 1];
               this.selectedSceneDetails = dbScenesObject;
               this.selectedSceneList = dbScenesObject.scenesList;
-              this.screenplay_id = dbScenesObject._id;
               //console.log(this.selectedSceneDetails);
               this.sluglinesList = dbScenesObject.scenesList.scene_body;
               this.selectedSluglineIndex = 0;
               this.selectedSlugline = this.sluglinesList[this.selectedSluglineIndex];//Assign first slugline
               //console.log(this.selectedSlugline);
               //Removing Header div from html content
-              this.selectedSluglineContent = this.removeHeaderDiv(this.selectedSlugline['slugline_htmlcontent']);
+              this.selectedSluglineContent = this.removeHeaderDiv(this.selectedSlugline['slugline_breakdown_htmlcontent']);
               //Removing Header div from html content
               this.selectedSluglineContent = this.sanitized.bypassSecurityTrustHtml(this.selectedSluglineContent);
+              this.selectedSluglineBreakdownReset = this.selectedSlugline['breakdown_reset'];
               this.selectedSluglineCharacters = this.selectedSlugline['slugline_characters'];
               this.selectedSluglineElements = this.selectedSlugline['slugline_elements'];
-              this.moduleInnerLoading = false;
             }
+            this.moduleInnerLoading = false;
           }
         }
       );
   }
 
-  removeHeaderDiv(slugline_htmlcontent) {
+  removeHeaderDiv(slugline_breakdown_htmlcontent) {
     var parentObject = this;
     //Removing Header div from html content
     var el = document.createElement('div');
-    el.innerHTML = this.selectedSlugline['slugline_htmlcontent'];
+    el.innerHTML = this.selectedSlugline['slugline_breakdown_htmlcontent'];
     el.querySelectorAll('div').forEach(function(item, index){
       if(item.className == "divblottype_0") {
         parentObject.removedHeaderHtml = item.outerHTML;
@@ -210,9 +210,10 @@ export class BreakdownComponent implements OnInit {
         this.selectedSlugline = slugline;
         console.log(this.selectedSlugline);
         //Removing Header div from html content
-        this.selectedSluglineContent = this.removeHeaderDiv(this.selectedSlugline['slugline_htmlcontent']);
+        this.selectedSluglineContent = this.removeHeaderDiv(this.selectedSlugline['slugline_breakdown_htmlcontent']);
         //Removing Header div from html content
         this.selectedSluglineContent = this.sanitized.bypassSecurityTrustHtml(this.selectedSluglineContent);
+        this.selectedSluglineBreakdownReset = this.selectedSlugline['breakdown_reset'];
         this.selectedSluglineCharacters = this.selectedSlugline['slugline_characters'];
         this.selectedSluglineElements = this.selectedSlugline['slugline_elements'];
         this.moduleInnerLoading = false;
@@ -304,6 +305,7 @@ export class BreakdownComponent implements OnInit {
           selectedSluglineList["slugline_elements"].push(tempObject);
         }
       }
+      selectedSluglineList["breakdown_reset"] = "N";
       //if user changes category in edit mode, selected text will be pushed to new categoryname, remove text from previous category
       if(selectedActionType == "Edit") {
         if(previousElementData.selectedCategory.id !== elements_data.selectedCategory.id) {
@@ -351,18 +353,19 @@ export class BreakdownComponent implements OnInit {
     }
     /************To update Elements in scene level *****************************/
 
-    selectedSluglineList["slugline_htmlcontent"] = this.removedHeaderHtml + $(".sceneTaggingSelector").html();
+    selectedSluglineList["slugline_breakdown_htmlcontent"] = this.removedHeaderHtml + $(".sceneTaggingSelector").html();
 
-    var sceneHTML = this.replaceSceneHtmlContent(this.selectedSceneList.htmlcontent, sluglineDivId, $("#" + sluglineDivId).html());
+    selectedSceneList["htmlcontent"] = this.selectedSceneList.htmlcontent;
+    /*var sceneHTML = this.replaceSceneHtmlContent(this.selectedSceneList.htmlcontent, sluglineDivId, $("#" + sluglineDivId).html());
 
-    this.selectedSceneList.htmlcontent = sceneHTML;
+    this.selectedSceneList.htmlcontent = sceneHTML;*/
 
     console.log("updatedLocalSceneList", selectedSceneList);
 
     this.selectedSceneList = selectedSceneList;
     //To-do: Update scene level json to DB - Call API
 
-    this.BreakdownService.updateBreakdownChanges(this.screenplay_id, selectedSceneList.scene_id, selectedSceneList)
+    this.BreakdownService.updateBreakdownChanges(this.document_id, selectedSceneList.scene_id, selectedSceneList)
     .subscribe(
       data => {
         console.log('UpdateBreakdownData', data);

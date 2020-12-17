@@ -79,7 +79,7 @@ export class RegisterComponent implements OnInit {
 
     ngOnInit() {
         this.form = this.formBuilder.group({
-            business_name: ['', [ Validators.maxLength(100)]],
+            business_name: ['', [Validators.required, Validators.maxLength(100)]],
             first_name: ['', [Validators.required, Validators.maxLength(50)]],
             last_name: ['', [Validators.required, Validators.maxLength(50)]],
             email: ['', [Validators.required, Validators.email]],
