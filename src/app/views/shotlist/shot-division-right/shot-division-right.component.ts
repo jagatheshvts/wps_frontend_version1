@@ -58,7 +58,7 @@ export class ShotDivisionRightComponent implements OnInit {
   }
 
   onFetchSceneNameList() {
-    this.BreakdownService.FetchSceneNameList("5f70c1a22712e3252e8190be", "5f90df22e208ec2826f14df0", '5f65f1dbd07bec2f09f10ac3')
+    this.BreakdownService.FetchSceneNameList("5f70c1a22712e3252e8190be", "5f90df22e208ec2826f14df0")
       .subscribe((response: any) => {
         if (response) {
           this.sceneNameList = response['scenesList'][0]['scenesNameList'];
@@ -102,8 +102,8 @@ export class ShotDivisionRightComponent implements OnInit {
   GetBreakdownData() {
     const user = this.authService.userValue;
     let businessId = user.id;
-    // this.BreakdownService.FetchSceneNameList(this.project_id, this.document_id, businessId)
-    this.BreakdownService.FetchSceneNameList("5f70c1a22712e3252e8190be", "5f90df22e208ec2826f14df0", '5f65f1dbd07bec2f09f10ac3')
+    // this.BreakdownService.FetchSceneNameList(this.project_id, this.document_id)
+    this.BreakdownService.FetchSceneNameList("5f70c1a22712e3252e8190be", "5f90df22e208ec2826f14df0")
       .subscribe(
         data => {
           console.log('GetBreakdownData',data);
