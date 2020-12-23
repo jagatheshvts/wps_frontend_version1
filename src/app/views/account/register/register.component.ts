@@ -97,6 +97,7 @@ export class RegisterComponent implements OnInit {
     get f() { return this.form.controls; }
 
     onSubmit() {
+      debugger
         this.submitted = true;
 
         // stop here if form is invalid
