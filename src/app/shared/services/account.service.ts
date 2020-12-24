@@ -27,6 +27,7 @@ export class AccountService {
     }
 
     register(user: User) {
+      console.log(user);
         return this.http.post<any>(`${environment.apiUrl}/auth/register`, user)
         .pipe(map(responseData => {
           //debugger

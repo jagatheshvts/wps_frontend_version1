@@ -26,7 +26,7 @@ export class ElementPopupComponent implements OnInit {
     },
     {
       id: 2,
-      name: 'Extras',
+      name: 'Extrasqw',
       color: '#32A155'
     },
     {
