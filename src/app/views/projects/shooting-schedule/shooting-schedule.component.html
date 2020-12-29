@@ -53,7 +53,7 @@
 
 <br>
 
-<!-- <div class="row">
+<div class="row">
   <div class="row header">
       <div class="col-md-1">SC.No</div>
       <div class="col-md-1" style="padding: 0px;">SL.No</div>
@@ -66,45 +66,53 @@
       <div class="col-md-1">EST.(H)</div>
       <div class="col-md-1"></div>
   </div>
-  <div class="card o-hidden" style="width:100%">
-    <div id="id0" cdkDropList class="example-list hi" (cdkDropListDropped)="drop($event)" #div>
-      <div class="example-box hello" *ngFor="let movie of users" cdkDrag>
-
-        <div class="col-md-12 row" style="width: 100%;">
-          <div class="col-md-1">{{movie.sceneno}}</div>
-          <div class="col-md-1" style="padding: 0px;">SL{{movie.numbering}}</div>
-          <div class="col-md-1" style="padding: 0px;">{{movie.context}}</div>
-          <div class="col-md-2" style="padding: 0px;">{{movie.setting}}
-              <div>
-                  <label class="desc">{{movie.Description}}</label>
-              </div>
-          </div>
-          <div class="col-md-1" style="text-transform: uppercase;">{{movie.sequence}}</div>
-          <div class="col-md-1">
-            <span class="badge badge-light bmar">{{movie.castid[0]}}</span>
-            <span class="badge badge-light bmar">{{movie.castid[1]}}</span>
-            <span class="badge badge-light bmar">{{movie.castid[2]}}</span>
-          </div>
-          <div class="col-md-2" style="display: flex; padding-left: 20px;">
-              <span class="material-icons loc">place</span>
-              <div *ngIf='movie.shootloctaion != ""' class="assloc" (click)="open(modalBasic)">{{movie.shootloctaion}}</div>
-              <div class="assloc" (click)="open(modalBasic)">Assign Location</div>
-          </div>
-          <div class="col-md-1">{{movie.pages}}</div>
-          <div class="col-md-1">-->
-            <!-- <input *ngIf='movie.esth != ""' type="text" style="width: 50%; border: none; outline: none;" placeholder="#"> -->
-            <!-- <input type="text" style="width: 50%; border: none; outline: none;" placeholder="#">
-          </div>
-          <div class="col-md-1" style="display: flex;">
-              <span class="material-icons ext" matTooltip="Shot List">support</span>
-              <span class="material-icons ext" matTooltip="Breakdown">layers</span>
-              <span class="material-icons ext">more_vert</span>
+  <div class="card o-hidden tablecls" style="width:100%">
+      <div *ngFor="let movies of _alldata | keyvalue" >
+        <div id="{{movies.key}}" cdkDropList class="example-list hi"
+        [cdkDropListData]="movies.value" [cdkDropListConnectedTo]="connectedTo"
+        (cdkDropListDropped)="drop($event)" #div >
+        <div class="example-box hello" *ngFor="let movie of movies.value; let i = index" cdkDrag>
+          <div class="col-md-12 row" style="width: 100%;" >
+            <div class="col-md-1">{{movie.sceneno}}</div>
+            <div class="col-md-1" style="padding: 0px;">{{movie.sluglineid}}</div>
+            <div class="col-md-1" style="padding: 0px;">{{movie.context}}</div>
+            <div class="col-md-2" style="padding: 0px;">{{movie.setting}}
+                <div>
+                    <label class="desc">{{movie.Description}}</label>
+                </div>
+            </div>
+            <div class="col-md-1" style="text-transform: uppercase;">{{movie.sequence}}</div>
+            <div class="col-md-1">
+              <span *ngFor="let castid of movie.castid" class="badge badge-light bmar">{{castid}}</span>
+            </div>
+            <div class="col-md-2" style="display: flex; padding-left: 20px;">
+                <span class="material-icons loc">place</span>
+                <div *ngIf='movie.shootloctaion != ""' class="assloc" (click)="openFormModal(movie)">{{movie.shootloctaion}}</div>
+                <div *ngIf='movie.shootloctaion == ""' class="assloc" (click)="openFormModal(movie)">Assign Location</div>
+            </div>
+            <div class="col-md-1">{{movie.pages}}</div>
+            <div class="col-md-1">
+              <input *ngIf='movie.esth != "#"' type="text" style="width: 50%; border: none; outline: none;" placeholder="#">
+              <input type="text" style="width: 50%; border: none; outline: none;" placeholder="#">
+            </div>
+            <div class="col-md-1" style="display: flex;" *ngIf='movie.sluglineid != ""'>
+              <span class="material-icons ext" matTooltip="Shot List" (click)="open(shotlist)">support</span>
+              <span class="material-icons ext" matTooltip="Breakdown" (click)="open(breakdown)">layers</span>
+                <span class="material-icons ext" [matMenuTriggerFor]="Extra">more_vert</span>
+                <mat-menu #Extra="matMenu">
+                  <button mat-menu-item style="outline: none;" (click)="addFieldValue(i, movies.key)">+ Add Day Break</button>
+              </mat-menu>
+            </div>
+            <!-- <div class="row" *ngFor="let keyname of pusheditems | keyvalue;">{{keyname.key}}</div> -->
           </div>
         </div>
+        <div *ngIf='movies.key != "dayunassigned"' class="example-box hello Dbreak" style="background: #8080807a;" cdkDrag>
+        <div class="col-md-12 row" style="width: 100%; margin: 0px 0px 0px 40%;">Day Break : {{movies.key}}</div>
+      </div>
       </div>
     </div>
   </div>
-</div> -->
+</div>
 
 <!-- <div class="container-fluid" style="padding: 45px;">
 <div class="row">
@@ -150,91 +158,66 @@
   </div>
 </ng-template> -->
 
-<mat-table [dataSource]="dataSource" cdkDropList #table #list="cdkDropList" class="tablecls"
+<!-- <mat-table [dataSource]="dataSource" cdkDropList #table #list="cdkDropList" class="tablecls"
 [cdkDropListData]="dataSource.data" (cdkDropListDropped)="drop($event)" id="table">
-
-<!-- <mat-table [dataSource]="dataSource" class="mat-elevation-z8" cdkDropList (cdkDropListDropped)="drop($event)"> -->
-
-
-	<!-- <ng-container *ngFor="let column of columns; let i = index" matColumnDef="{{ column.field }}"> -->
-    <!-- <ng-container *ngFor="let column of columns; let i = index"> -->
-
-		<!-- <mat-header-cell *matHeaderCellDef>{{ column.field }} -->
-
-			<!-- <button class="grid-view-header-menu"
-        mat-icon-button [matMenuTriggerFor]="menu" >
-        <mat-icon >menu</mat-icon>
-      </button>
-
-			<mat-menu #menu>
-				<button mat-menu-item (click)="groupBy($event, column);">Group By This Field</button>
-				<button mat-menu-item (click)="unGroupBy($event, column);" >Ungroup</button>
-			</mat-menu> -->
-
-    <!-- </mat-header-cell> -->
-
-          <!-- <mat-cell *matCellDef="let row" >{{ row[column.field] }}</mat-cell> -->
-      <!-- <mat-cell *matCellDef="let row" >{{ row[column.field] }}</mat-cell>
-
-	</ng-container> -->
 
     <ng-container matColumnDef="sceneno">
       <mat-header-cell class="matheadcell" style="max-width: 8% !important;" *matHeaderCellDef>SC.No</mat-header-cell>
-      <mat-cell *matCellDef="let _alldata" style="max-width: 8% !important;"> {{_alldata.sceneno}} </mat-cell>
+      <mat-cell *matCellDef="let pusheditems" style="max-width: 8% !important;"> {{pusheditems.sceneno}} </mat-cell>
     </ng-container>
 
     <ng-container matColumnDef="sluglineid">
       <mat-header-cell class="matheadcell" style="max-width: 8% !important;" *matHeaderCellDef>SL.No</mat-header-cell>
-      <mat-cell *matCellDef="let _alldata" style="max-width: 8% !important;"> {{_alldata.sluglineid}} </mat-cell>
+      <mat-cell *matCellDef="let pusheditems" style="max-width: 8% !important;"> {{pusheditems.sluglineid}} </mat-cell>
     </ng-container>
 
     <ng-container matColumnDef="context">
       <mat-header-cell class="matheadcell" style="max-width: 8% !important;" *matHeaderCellDef>I/E</mat-header-cell>
-      <mat-cell *matCellDef="let _alldata" style="max-width: 8% !important;"> {{_alldata.context}} </mat-cell>
+      <mat-cell *matCellDef="let pusheditems" style="max-width: 8% !important;"> {{pusheditems.context}} </mat-cell>
     </ng-container>
 
     <ng-container matColumnDef="setting">
       <mat-header-cell class="matheadcell" style="max-width: 21% !important;" *matHeaderCellDef>Slug Line Setting</mat-header-cell>
-      <mat-cell *matCellDef="let _alldata" style="display: block !important; max-width: 21% !important;"> {{_alldata.setting}} 
-      <div class="Tdesc"> {{_alldata.Description}} </div></mat-cell>
+      <mat-cell *matCellDef="let pusheditems" style="display: block !important; max-width: 21% !important;"> {{pusheditems.setting}} 
+      <div class="Tdesc"> {{pusheditems.Description}} </div></mat-cell>
     </ng-container>
 
     <ng-container matColumnDef="sequence">
       <mat-header-cell class="matheadcell" style="max-width: 8% !important;" *matHeaderCellDef>D/N</mat-header-cell>
-      <mat-cell *matCellDef="let _alldata" style="max-width: 8% !important;"> {{_alldata.sequence}} </mat-cell>
+      <mat-cell *matCellDef="let pusheditems" style="max-width: 8% !important;"> {{pusheditems.sequence}} </mat-cell>
     </ng-container>
 
     <ng-container matColumnDef="castid">
       <mat-header-cell class="matheadcell" style="max-width: 8% !important;" *matHeaderCellDef>Cast ID</mat-header-cell>
-      <mat-cell *matCellDef="let  _alldata" style="max-width: 8% !important;"> 
+      <mat-cell *matCellDef="let  pusheditems" style="max-width: 8% !important;"> 
         <div>
-          <span class="badge badge-light bmar">{{_alldata.castid[0]}}</span>
-          <span class="badge badge-light bmar">{{_alldata.castid[1]}}</span>
-          <span class="badge badge-light bmar">{{_alldata.castid[2]}}</span>
+          <span class="badge badge-light bmar">{{pusheditems.castid[0]}}</span>
+          <span class="badge badge-light bmar">{{pusheditems.castid[1]}}</span>
+          <span class="badge badge-light bmar">{{pusheditems.castid[2]}}</span>
         </div>
       </mat-cell>
     </ng-container>
 
     <ng-container matColumnDef="shootloctaion">
       <mat-header-cell class="matheadcell" style="max-width: 14% !important; padding: 15px;" *matHeaderCellDef>Shoot Location</mat-header-cell>
-      <mat-cell *matCellDef="let  _alldata" style="max-width: 14% !important;"> 
+      <mat-cell *matCellDef="let  pusheditems" style="max-width: 14% !important;"> 
         <div style="display: flex;">
           <span class="material-icons loc">place</span>
-          <div *ngIf='_alldata.shootloctaion != ""' class="assloc" (click)="openFormModal(row)">{{_alldata.shootloctaion}}</div>
-          <div *ngIf='_alldata.shootloctaion == ""' class="assloc" (click)="openFormModal(row)">Assign Location</div>
+          <div *ngIf='pusheditems.shootloctaion != ""' class="assloc" (click)="openFormModal(row)">{{pusheditems.shootloctaion}}</div>
+          <div *ngIf='pusheditems.shootloctaion == ""' class="assloc" (click)="openFormModal(row)">Assign Location</div>
       </div>
       </mat-cell>
     </ng-container>
 
     <ng-container matColumnDef="pages">
       <mat-header-cell class="matheadcell" style="max-width: 8% !important;" *matHeaderCellDef>Pages</mat-header-cell>
-      <mat-cell *matCellDef="let  _alldata" style="max-width: 8% !important;"> {{_alldata.pages}} </mat-cell>
+      <mat-cell *matCellDef="let  pusheditems" style="max-width: 8% !important;"> {{pusheditems.pages}} </mat-cell>
     </ng-container>
 
     <ng-container matColumnDef="esth">
       <mat-header-cell class="matheadcell" style="max-width: 8% !important;" *matHeaderCellDef>EST.(H)</mat-header-cell>
-      <mat-cell *matCellDef="let  _alldata ; let i = index" style="max-width: 17% !important;"> 
-        <input *ngIf='_alldata.esth != "#"' type="text" style="max-width: 19%; border: none; outline: none;" placeholder="#"> 
+      <mat-cell *matCellDef="let  pusheditems ; let i = index" style="max-width: 17% !important;"> 
+        <input *ngIf='pusheditems.esth != "#"' type="text" style="max-width: 19%; border: none; outline: none;" placeholder="#"> 
         <input type="text" style="max-width: 19%; border: none; outline: none;" placeholder="#">
         <div style="display: flex; padding: 15px 0px 0px 50px !important;">
           <span class="material-icons ext" matTooltip="Shot List" (click)="open(shotlist)">support</span>
@@ -251,33 +234,22 @@
 
   <mat-header-row mat-header-row *matHeaderRowDef="displayedColumns" class="mathead"></mat-header-row>
   
-  <mat-row *matRowDef="let  _alldata; columns: displayedColumns;" style="padding: 8px 0px 8px 0px !important;"  cdkDrag>
+  <mat-row *matRowDef="let  pusheditems; columns: displayedColumns;" style="padding: 8px 0px 8px 0px !important;"  cdkDrag>
 
   </mat-row>
 
-  <!-- <mat-row *matRowDef="let break" style="color: blueviolet;">Day Break of {{break}}</mat-row> -->
-
-	<!-- Group header -->
-
-	<!-- <mat-row *matRowDef="let row; columns: ['groupHeader']; when: isGroup" (click)="groupHeaderClick(row)" style="background: #80808029 !important;"> </mat-row> -->
-	<mat-row  *matRowDef="let  _alldata; columns: ['groupFooter']; when: isGroup" style="background: #e0e0e0 !important;" cdkDrag> </mat-row>
+	<mat-row  *matRowDef="let  pusheditems; columns: ['groupFooter']; when: isGroup" style="background: #e0e0e0 !important;" cdkDrag> </mat-row>
 
 	<ng-container matColumnDef="groupFooter">
-		<mat-footer-cell colspan="999" *matCellDef="let break">
-			<!-- <mat-icon *ngIf="group.expanded">expand_less</mat-icon>
-			<mat-icon *ngIf="!group.expanded">expand_more</mat-icon>
-      <strong>{{groupByColumns[group.level-1]}} = {{group[groupByColumns[group.level-1]]}} ({{group.totalCounts}})</strong> -->
+		<mat-footer-cell colspan="999" *matCellDef="let group">
+		
       <div class="Dbreak">
-        Day Break of {{break}}
-        <!-- <span style="margin: 0px 40px 0px 40px;">Total Scene : [{{group.totalCounts}}]</span>
-        <span class="clsbreak">Day Break</span>
-        <span style="margin: 0px 0px 0px 40px;">Description :</span> <input type="text" class="descinp" placeholder=" ">
-        <span style="margin: 0px 40px 0px 40px;">Total Hours : #</span> -->
+        Day Break of {{group.days}}
       </div>
 		</mat-footer-cell>
 	</ng-container>
 
-</mat-table>
+</mat-table> -->
 
 <ng-template #shotlist>
   <div class="model">
