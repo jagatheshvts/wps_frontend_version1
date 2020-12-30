@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import {Category } from 'src/app/shared/models/category';
 
 @Component({
   selector: 'app-element-popup',
@@ -13,8 +14,8 @@ export class ElementPopupComponent implements OnInit {
   ) { }
 
   textType: string = '';
-  selectedText: string = '';
-  selectedTagCategory: any;
+  selectedText: string = '';  
+  selectedTagCategory= new Category(); 
   sceneElement: any;
   tagAllCheckbox: boolean = false;
   popupSubmitDisableButton: boolean = true;
@@ -105,6 +106,7 @@ export class ElementPopupComponent implements OnInit {
   setCategory(category) {
     this.selectedTagCategory = category;
     this.popupSubmitDisableButton = false;
+    console.log(this.selectedTagCategory);
   }
 
   tagAllCheckboxClicked() {

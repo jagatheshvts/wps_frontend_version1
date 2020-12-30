@@ -35,20 +35,41 @@
 }
 
 #myInput {
-  background-position: 10px 12px;
-  background-repeat: no-repeat;
-  width: 70%;
+  background-position: 10px 12px !important;
+  background-repeat: no-repeat !important;
+  width: 67% !important;
   //font-size: 16px;
-  padding: 9px 8px 12px 9px;
-  border: 1px solid #ddd;
-  margin-bottom: 12px;
-  margin-left: 12px;
-  border-right-width: 0px;
-  border-left-width: 0px;
-  border-top-width: 0px;
-  background-color: transparent;
-  box-shadow: none;
+  padding: 4px 4px 4px 4px !important;
+  border: 1px solid #ddd !important; 
+  margin-bottom: 12px !important;
+  margin-left: 12px !important;
+  border-right-width: 0px !important; 
+  border-left-width: 0px !important;
+  border-top-width: 0px !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
   color: #47404fc9 !important;
+  text-transform: uppercase !important;
+
+}
+
+#myInput2{
+  background-position: 10px 12px !important;
+  background-repeat: no-repeat !important;
+  width: 67% !important;
+  //font-size: 16px;
+  padding: 4px 4px 4px 4px !important;
+  border: 1px solid #ddd !important;
+  margin-bottom: 12px !important;
+  margin-left: 12px !important;
+  border-right-width: 0px !important;
+  border-left-width: 0px !important;
+  border-top-width: 0px !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  color: #47404fc9 !important;
+  text-transform: uppercase !important;
+  
 }
 
 .catName{
@@ -73,3 +94,7 @@
 .selected {
   background-color: #dddddda8;
 }
+
+// .selectedName{
+//   width: 10px !important;
+// }

@@ -98,7 +98,7 @@ export class ProjectService {
         const user = this.userValue;
         return this.http.get<any>(`${environment.apiUrl}/scenes/fetchScenes?projectId=` + projectId + `&documentId=` + documentId)
         .pipe(map(responseData => {
-            //console.log(responseData);
+            console.log(responseData);
             return responseData;
         }));
     }

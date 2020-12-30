@@ -10,6 +10,7 @@ import { ShotDivisionsComponent} from './shot-divisions/shot-divisions.component
 import { DepartmentsComponent } from './departments/departments.component';
 import { ElementlistComponent} from './elements/elementlist/elementlist.component';
 import { BreakdownComponent } from './breakdown/breakdown.component';
+import { BreakdownsummaryComponent} from './breakdownsummary/breakdownsummary.component'
 
 
 const screenplayModule = () => import('./screenplay/screenplay.module').then(x => x.ScreenplayModule);
@@ -24,6 +25,9 @@ const routes: Routes = [
   },
   {
     path: 'departments', component: DepartmentsComponent
+  },
+  {
+    path: 'breakdownsummary', component: BreakdownsummaryComponent
   },
   {
     path: 'elementlist', component: ElementlistComponent

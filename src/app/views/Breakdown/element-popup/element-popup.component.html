@@ -13,11 +13,6 @@
   </div>
   <div class="modal-body">
       <div class="with-side-padding header-small clearfix spacing-half-top">
-          <div class="picking">
-          <h4>Select Category</h4>
-              <input type="text" id="myInput"  (keyup)="mufunction()" placeholder="Search for names.." title="Type in a name"
-              autocomplete="off" autocapitalize="off" spellcheck="false" class="form-control with-underline">
-          </div>
           <div class="list">
               <ul id="myUL" class="fancy-scrollbar popup">
                   <div *ngFor= "let category of masterElements">
