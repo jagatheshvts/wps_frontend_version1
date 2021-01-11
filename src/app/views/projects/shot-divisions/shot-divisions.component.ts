@@ -557,6 +557,31 @@ export class ShotDivisionsComponent implements OnInit {
               console.log("update scene---------" ,SD_Data)
               this.UpdateShotDivision(SD_Data, "scene");
             }
+            else if (data.script == 3) {
+              let SD = [{
+                slugline_id: this.SD_slugline_id,
+                SDlistofslugline: [{
+                  shotFrom: 'Script',
+                  SLPosition: (this.listviewlines.length + 1),
+                  shotType: result[0],
+                  ShotHighlight: this.Title[0],
+                }]
+              }];
+
+              let shotdivision = {
+                ShotDivision: SD,
+                scene_id: this.SD_scene_id,
+              };
+
+              let SD_Data = {
+                shotdivision:shotdivision,
+                projectId:this.project_id,
+                documentId:this.document_id,
+                userId: user.id,
+              }
+              console.log("update new slugline---------" ,SD_Data)
+              this.UpdateShotDivision(SD_Data, "NewSlugline");
+            }
           }
         );
 

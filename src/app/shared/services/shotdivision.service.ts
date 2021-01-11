@@ -39,9 +39,13 @@ export class ShotDivisonService {
   }
 
 
-  findShotDivision(project_id, document_id, businessId, SD_slugline_id, SD_scene_id) {
+  // findShotDivision(project_id, document_id, businessId, SD_slugline_id, SD_scene_id) {
+  //   debugger
+  //   return this.http.get<any>(`${environment.apiUrl}/scenes/findShotDivision?project_id=` + project_id + `&documentId=` + document_id + `&userId=` + businessId +
+  
+  findShotDivision(project_id, document_id, userId, SD_slugline_id, SD_scene_id) {
     debugger
-    return this.http.get<any>(`${environment.apiUrl}/scenes/findShotDivision?project_id=` + project_id + `&documentId=` + document_id + `&userId=` + businessId +
+    return this.http.get<any>(`${environment.apiUrl}/scenes/findShotDivision?projectId=` + project_id + `&documentId=` + document_id + `&userId=` + userId +
       `&slugline_id=` + SD_slugline_id + `&scene_id=` + SD_scene_id)
       .pipe(map(responseData => {
         console.log(responseData);

@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import {Category } from 'src/app/shared/models/category';
 
 @Component({
   selector: 'app-element-popup',
@@ -13,8 +14,9 @@ export class ElementPopupComponent implements OnInit {
   ) { }
 
   textType: string = '';
-  selectedText: string = '';
-  selectedTagCategory: any;
+  selectedElementText: string = '';  
+  selectedText: string = '';  
+  selectedTagCategory= new Category(); 
   sceneElement: any;
   tagAllCheckbox: boolean = false;
   popupSubmitDisableButton: boolean = true;
@@ -105,6 +107,7 @@ export class ElementPopupComponent implements OnInit {
   setCategory(category) {
     this.selectedTagCategory = category;
     this.popupSubmitDisableButton = false;
+    console.log(this.selectedTagCategory);
   }
 
   tagAllCheckboxClicked() {
@@ -114,21 +117,21 @@ export class ElementPopupComponent implements OnInit {
   addElement() {
     console.log(this.sceneElement);
     console.log(this.selectedText, this.selectedTagCategory, this.tagAllCheckbox);
-    var passData = {"selectedText": this.selectedText, "popupSceneElement": this.sceneElement, "selectedTagCategory": this.selectedTagCategory, "tagAllCheckbox": this.tagAllCheckbox, "action": "add", "count": "1"}
+    var passData = {"selectedText": this.selectedText, "selectedElementText": this.selectedElementText, "popupSceneElement": this.sceneElement, "selectedTagCategory": this.selectedTagCategory, "tagAllCheckbox": this.tagAllCheckbox, "action": "add", "count": "1"}
     this.activeModal.close(passData);
   }
 
   updateElement() {
     console.log(this.sceneElement);
     console.log(this.selectedText, this.selectedTagCategory, this.tagAllCheckbox);
-    var passData = {"selectedText": this.selectedText, "popupSceneElement": this.sceneElement, "selectedTagCategory": this.selectedTagCategory, "tagAllCheckbox": this.tagAllCheckbox, "action": "update", "count": "1"}
+    var passData = {"selectedText": this.selectedText, "selectedElementText": this.selectedElementText, "popupSceneElement": this.sceneElement, "selectedTagCategory": this.selectedTagCategory, "tagAllCheckbox": this.tagAllCheckbox, "action": "update", "count": "1"}
     this.activeModal.close(passData);
   }
 
   removeElement() {
     console.log(this.sceneElement);
     console.log(this.selectedText, this.selectedTagCategory, this.tagAllCheckbox);
-    var passData = {"selectedText": this.selectedText, "popupSceneElement": this.sceneElement, "selectedTagCategory": this.selectedTagCategory, "tagAllCheckbox": this.tagAllCheckbox, "action": "remove", "count": "1"}
+    var passData = {"selectedText": this.selectedText, "selectedElementText": this.selectedElementText, "popupSceneElement": this.sceneElement, "selectedTagCategory": this.selectedTagCategory, "tagAllCheckbox": this.tagAllCheckbox, "action": "remove", "count": "1"}
     this.activeModal.close(passData);
   }
 }

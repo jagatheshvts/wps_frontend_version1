@@ -18,6 +18,7 @@ import {
   IMenuItem,
   IChildItem
 } from '@app/shared/services/navigation.service';
+import { MatLineSetter } from '@angular/material/core';
 
 @Component({
   selector: 'app-breakdown',
@@ -63,6 +64,10 @@ export class BreakdownComponent implements OnInit {
   selectedSceneList: any;
   sluglinesList: any;
   selectedSlugline: any;
+  slugline: any;
+  selectedSluglineBody: any =[];
+
+
   selectedSluglineIndex: number;
   selectedSluglineBreakdownReset: any = "N";
   selectedSluglineContent: any = "";
@@ -70,6 +75,7 @@ export class BreakdownComponent implements OnInit {
   selectedSluglineElements: any;
   moduleInnerLoading: boolean = false;
   selectedTagCategory: any;
+  selectedSceneBody:any =[];
   tagAllCheckbox: boolean = false;
   popupSubmitDisableButton: boolean = true;
   removedHeaderHtml: string = "";
@@ -77,6 +83,15 @@ export class BreakdownComponent implements OnInit {
   withTagging = true;
   canEdit = true;
   sceneWrapper: any;
+  linelength: number;
+  // lines: any =[];
+  lineno: any[] = []
+  lines:number;
+  height:any;
+  rounding_value : number;
+  roundval : number;
+  linescountroundvalue : number;
+  linessum : number;
 
   popupOpened: boolean = false;
 
@@ -89,13 +104,16 @@ export class BreakdownComponent implements OnInit {
     this.document_id = localStorage.getItem('documentId');
   //   this.Activatedroute.paramMap.subscribe(params => { 
   //     this.project_id = params.get('project_id'); 
-  //     this.document_id = params.get('document_id');
+  //     this.document_id = params.get('document_id'); 
   // })
     //this.BreakdownService.FetchSceneNameList("5f70c1a22712e3252e8190be", "5f90df22e208ec2826f14df0", '5f65f1dbd07bec2f09f10ac3')
     this.check();
     this.GetBreakdownData();
     this.enableClickForTaggedElements();
     this.navigationService.publishNavigationChange(this.project_id, this.document_id);
+   // console.log(document.getElementById("0272abdb-463c-4600-80d0-4626a69d3fae"));
+     
+
   }
 
   check(){
@@ -105,12 +123,115 @@ export class BreakdownComponent implements OnInit {
       this.router.navigate(['/projects/', this.project_id , 'documents']);
       this.toastr.error("Please Select a Document", '', { timeOut: 3000, closeButton: true, progressBar: true });
     }
+
+ 
+
   }
+
+  // getLinesCount() {
+  //   this.lines = $("#htmlcontent").val(); 
+  //   alert(this.lines.length);
+  //   console.log("content coming"+this.selectedSluglineContent);
+  //   console.log("liness"+this.lines); 
+  // }
+
+  calculateNumberOfLines() {
+    var count=0;
+     this.linelength = this.lineno.length;   
+     this.lines = 0; 
+     
+      for(var j=0; j< this.linelength; j++) {
+      //  console.log(document.getElementById(this.lineno[j].id).offsetHeight);
+        var c = document.getElementById(this.lineno[j].id).offsetHeight;
+      
+        this.lineno[j].lengths = c; 
+        this.lines = this.lines + c;
+
+        if(document.getElementById(this.lineno[j].id).className === "divblottype_2")
+          {
+            this.lines = this.lines + 16;  
+          }
+
+        if(document.getElementById(this.lineno[j].id).className === "divblottype_7")
+          {
+            this.lines = this.lines + 16;  
+          }
+    }
+
+    this.lines= this.lines/16; 
+    console.log(this.lines);    
+    var value=0;
+    value = this.lines/7;
+    console.log("rounding"+ Math.ceil(value));
+    this.rounding_value = Math.ceil(value);
+    this.roundval = 0;
+
+    this.roundval = this.rounding_value/8;
+    console.log("roundval:- "+ Math.round(this.roundval));
+    this.linescountroundvalue = Math.round(this.roundval);
+    this.linessum = 0;
+    const sum = this.linescountroundvalue * 8 ;
+    this.linessum =this.rounding_value - sum;
+    
+    // if((this.rounding_value /8) >= 1 ){
+
+    //   this.roundval ++;
+    //   this.rounding_value = this.roundval;
+
+    // }
+
+    console.log(this.roundval);
+    console.log(value);
+    console.log(this.rounding_value);
+
+    // console.log(value);
+    // this.lines=value;
+    // console.log(this.lineno);
+    // console.log(this.lines);
+    // console.log(count);
+    // console.log(this.lineno.length);
+
+   
+
+  //  for(var k=1; k<=this.lines; k++){
+
+  //   // var dividentval =k%7      
+  //   // console.log(dividentval);
+
+  //   //  if(k%7==0)
+  //   //  {
+  //   //   console.log(count);
+
+  //   //     var value = value+1;
+  //   //     console.log(value);
+  //   //     console.log("part "+value+"completed");
+  //   //  }
+
+
+  //   //  else(k/7>1 && k/7<2)
+  //   //  {
+  //   //       var value = value+1;
+  //   //       console.log(value);
+  //   //       console.log("part "+value+"completed");
+
+  //   //  }
+  //  }
+
+   
+    
+  }
+
+
+  onload() {
+
+    var h = document.getElementById('div_content').offsetHeight;
+  }
+
 
   GetBreakdownData() {
     const user = this.authService.userValue;
     let businessId = user.id;
-    // let businessId ='5f65f1dbd07bec2f09f10ac3';
+    // let businessId ='5f65f1dbd07bec2f09f10ac3';  
     console.log(businessId);
     //let businessId ='Test17Oct2020';
     //"5f70c1a22712e3252e8190be", "5f7acfd016b3442212751351"
@@ -145,13 +266,14 @@ export class BreakdownComponent implements OnInit {
           }
         }
       );
+      
   }
 
   GetSceneInfo() {
     const user = this.authService.userValue;
     let scene_id = this.selectedSceneId;
     this.BreakdownService.FetchSceneInfobySceneId(this.project_id, this.document_id, scene_id)
-    //this.BreakdownService.FetchSceneInfobySceneId("5f70c1a22712e3252e8190be", "5f90df22e208ec2826f14df0", scene_id)
+    //this.BreakdownService.FetchSceletneInfobySceneId("5f70c1a22712e3252e8190be", "5f90df22e208ec2826f14df0", scene_id)
       .subscribe(
         data => {
           console.log('GetSceneInfo',data);
@@ -166,14 +288,31 @@ export class BreakdownComponent implements OnInit {
               this.selectedSluglineIndex = 0;
               this.selectedSlugline = this.sluglinesList[this.selectedSluglineIndex];//Assign first slugline
               //console.log(this.selectedSlugline);
-              //Removing Header div from html content
+              //Removing Header div from html content   
               this.selectedSluglineContent = this.removeHeaderDiv(this.selectedSlugline['slugline_breakdown_htmlcontent']);
               //Removing Header div from html content
               this.selectedSluglineContent = this.sanitized.bypassSecurityTrustHtml(this.selectedSluglineContent);
               this.selectedSluglineBreakdownReset = this.selectedSlugline['breakdown_reset'];
               this.selectedSluglineCharacters = this.selectedSlugline['slugline_characters'];
               this.selectedSluglineElements = this.selectedSlugline['slugline_elements'];
+              // this.selectedSceneBody = this.selectedSceneBody['slugline_body']
+
+              this.selectedSluglineBody = this.selectedSlugline['slugline_body']
+              this.lineno = [];  // emptying ines array
+              for (var k = 0; k < this.selectedSluglineBody.length; k++) {
+
+                let Divid = this.selectedSluglineBody[k].div_id;
+                this.lineno.push({ id: Divid, content:  this.selectedSluglineBody[k].content.en});
+                console.log(this.lineno[k])
+              }
+              //  console.log(this.lineno)
+              // this.getLinesCount();
+              
+                setTimeout(() => {
+                   this.calculateNumberOfLines();
+                 }, 100);
             }
+
             this.moduleInnerLoading = false;
           }
         }
@@ -221,7 +360,19 @@ export class BreakdownComponent implements OnInit {
       }
       index++;
     };
+    this.selectedSluglineBody = this.selectedSlugline['slugline_body'];  // to selectsluglinebody newly seleced sluglinebody
+    this.lineno=[];             // emptying ines array 
+    for (var k = 0; k < this.selectedSluglineBody.length; k++) {  // addng selected slugline lines into lines array 
+      let Divid = this.selectedSluglineBody[k].div_id;
+      this.lineno.push({ id: Divid, content:  this.selectedSluglineBody[k].content.en});
+      console.log(this.lineno[k])
+    }
+    setTimeout(() => {
+      this.calculateNumberOfLines();   // calling fnction to calculate height 
+    }, 100);
+
   }
+
 
   public sceneChange(selectedSceneId: any) {
     console.log("Scene changed==>", selectedSceneId);
@@ -236,6 +387,7 @@ export class BreakdownComponent implements OnInit {
     var selectedSceneList = this.selectedSceneList;
     var selectedCategoryName = this.selectedTagCategory.name.split(" ").join("").toLowerCase();
     var selectedText = selectedJson.item.name;
+    var selectedElementText = selectedJson.item.elementName;
     var selectedItem = selectedJson.item;
     var selectedActionType = selectedJson.type;
     var sluglineDivId = selectedItem.position.divId;
@@ -244,9 +396,9 @@ export class BreakdownComponent implements OnInit {
 
     /************To update Elements in selected slugline level *****************************/
     var selectedSluglineList = this.selectedSlugline;
-    var elements_data = {"count": selectedItem.count, "name": selectedItem.name, "position": selectedItem.position, "id": selectedItem.id, "selectedCategory": this.selectedTagCategory };
-    var tempObject = {[selectedCategoryName]: [selectedText]};
-    var previousElementData = {"count": "", "name": "", "position": {}, "id": "", "selectedCategory": {id: "", color: "", name: ""}};
+    var elements_data = {"count": selectedItem.count, "name": selectedItem.name, "elementName": selectedItem.elementName, "position": selectedItem.position, "id": selectedItem.id, "selectedCategory": this.selectedTagCategory };
+    var tempObject = {[selectedCategoryName]: [selectedElementText]};
+    var previousElementData = {"count": "", "name": "", "elementName": "", "position": {}, "id": "", "selectedCategory": {id: "", color: "", name: ""}};
 
     if (!selectedSluglineList.hasOwnProperty("slugline_elements_data")) {
       if(selectedActionType == "Create" || selectedActionType == "Edit") {
@@ -285,14 +437,14 @@ export class BreakdownComponent implements OnInit {
       for(var i = 0; i < elementLength; i++){
         if (selectedSluglineList["slugline_elements"][i].hasOwnProperty(selectedCategoryName)) {
           checkElementExist = true;
-          var checkElementTextExist = selectedSluglineList["slugline_elements"][i][selectedCategoryName].includes(selectedText);
+          var checkElementTextExist = selectedSluglineList["slugline_elements"][i][selectedCategoryName].includes(selectedElementText);
           if(!checkElementTextExist) {
             if(selectedActionType == "Create" || selectedActionType == "Edit") {
-              selectedSluglineList["slugline_elements"][i][selectedCategoryName].push(selectedText);
+              selectedSluglineList["slugline_elements"][i][selectedCategoryName].push(selectedElementText);
             }
           } else {
             if(selectedActionType == "Remove") {
-              const index = selectedSluglineList["slugline_elements"][i][selectedCategoryName].indexOf(selectedText);
+              const index = selectedSluglineList["slugline_elements"][i][selectedCategoryName].indexOf(selectedElementText);
               if (index > -1) {
                 selectedSluglineList["slugline_elements"][i][selectedCategoryName].splice(index, 1);
               }
@@ -314,7 +466,7 @@ export class BreakdownComponent implements OnInit {
           var elementNewLength = selectedSluglineList["slugline_elements"].length;
           for(var i = 0; i < elementNewLength; i++){
             if (selectedSluglineList["slugline_elements"][i].hasOwnProperty(prevCategoryName)) {
-              const index = selectedSluglineList["slugline_elements"][i][prevCategoryName].indexOf(selectedText);
+              const index = selectedSluglineList["slugline_elements"][i][prevCategoryName].indexOf(selectedElementText);
               if (index > -1) {
                 selectedSluglineList["slugline_elements"][i][prevCategoryName].splice(index, 1);
               }
@@ -331,7 +483,7 @@ export class BreakdownComponent implements OnInit {
     if(elementLength == 0) {
       //console.log("selectedJson", selectedJson);
       //console.log("selectedTagCategory", this.selectedTagCategory);
-      var tempObject = {[selectedCategoryName]: [selectedText]};
+      var tempObject = {[selectedCategoryName]: [selectedElementText]};
       selectedSceneList["elements"].push(tempObject);
     } else {
       //console.log(selectedCategoryName);
@@ -340,14 +492,14 @@ export class BreakdownComponent implements OnInit {
         if (selectedSceneList["elements"][i].hasOwnProperty(selectedCategoryName)) {
           checkElementExist = true;
           //console.log("same element");
-          var checkElementTextExist = selectedSceneList["elements"][i][selectedCategoryName].includes(selectedText);
+          var checkElementTextExist = selectedSceneList["elements"][i][selectedCategoryName].includes(selectedElementText);
           if(!checkElementTextExist) {
-            selectedSceneList["elements"][i][selectedCategoryName].push(selectedText);
+            selectedSceneList["elements"][i][selectedCategoryName].push(selectedElementText);
           }
         }
       }
       if(!checkElementExist) {
-        var tempObject = {[selectedCategoryName]: [selectedText]};
+        var tempObject = {[selectedCategoryName]: [selectedElementText]};
         selectedSceneList["elements"].push(tempObject);
       }
     }
@@ -361,7 +513,7 @@ export class BreakdownComponent implements OnInit {
     this.selectedSceneList.htmlcontent = sceneHTML;*/
 
     console.log("updatedLocalSceneList", selectedSceneList);
-
+    console.log("html"+selectedSceneList["htmlcontent"]);
     this.selectedSceneList = selectedSceneList;
     //To-do: Update scene level json to DB - Call API
 
@@ -527,6 +679,7 @@ export class BreakdownComponent implements OnInit {
                         if(elementDataIndex >= 0) {
                           elementSelectedCategory = selectedSluglineList["slugline_elements_data"][elementDataIndex].selectedCategory;
                           data.sceneElement.selectedCategory = elementSelectedCategory;
+                          data.sceneElement.elementName = selectedSluglineList["slugline_elements_data"][elementDataIndex].elementName;
                         }
                     }
                     //console.log(data);
@@ -550,7 +703,8 @@ export class BreakdownComponent implements OnInit {
                 count: 1,
                 allScenes: this.tagAllCheckbox,
                 position: position,
-                name: text
+                name: text,
+                elementName: text
             }, id, 'Create');
         }
     }
@@ -566,7 +720,11 @@ export class BreakdownComponent implements OnInit {
     this.popupOpened = true;
     const modalRef = this.modalService.open(ElementPopupComponent, { ariaLabelledBy: 'modal-basic-title', size: 'sm' });
     modalRef.componentInstance.selectedText = sceneElement.name;
+    modalRef.componentInstance.selectedElementText = sceneElement.elementName.trim();
     modalRef.componentInstance.textType = type;
+    if(type == "Edit") {
+      modalRef.componentInstance.popupSubmitDisableButton = false;
+    }
     modalRef.componentInstance.sceneElement = sceneElement;
     if(sceneElement.selectedCategory) {
       modalRef.componentInstance.selectedTagCategory = sceneElement.selectedCategory;
@@ -577,6 +735,7 @@ export class BreakdownComponent implements OnInit {
         this.selectedTagCategory = result.selectedTagCategory;
         this.tagAllCheckbox = result.tagAllCheckbox;
         sceneElement.count = result.count;
+        sceneElement.elementName = result.selectedElementText;
 
         if(result.action == "add") {
           this.onReloadTagElement(null, {range: range, item: sceneElement, type:'Create', cancel:false, popupAnchor: id});
@@ -682,6 +841,7 @@ export class BreakdownComponent implements OnInit {
       return myArray[elementDataIndex];
     }
   }
+
   enableClickForTaggedElements() {
     //console.log("enableClickForTaggedElements called");
     var parentObject = this;
@@ -698,6 +858,9 @@ export class BreakdownComponent implements OnInit {
           if (position && position.length > 0) {
               if(getCurrentElementData.name == undefined) {
                 getCurrentElementData.name = position.variant;
+              }
+              if(getCurrentElementData.elementName == undefined) {
+                getCurrentElementData.elementName = getCurrentElementData.name;
               }
               var range = parentObject.getRangeFromPosition(position);
               //console.log(getCurrentElementData.name, range, getCurrentElementData);
@@ -791,6 +954,12 @@ export class BreakdownComponent implements OnInit {
   showSelectedText(event: MouseEvent) {
 
     var text = "";
+    if (event.detail > 1) {
+      event.preventDefault();
+      // of course, you still do not know what you prevent here...
+      // You could also check event.ctrlKey/event.shiftKey/event.altKey
+      // to not prevent something useful.
+    }
 
     //console.log(event);
 
@@ -803,10 +972,11 @@ export class BreakdownComponent implements OnInit {
       var text = "", selection, range;
       selection = window.getSelection();
       if (selection) {
-        //console.log(selection);
+        console.log("Window Selection==>", selection);
           if (selection.rangeCount > 0) {
-              //console.log("Range Count exist", selection.rangeCount);
+              console.log("Range Count exist", selection.rangeCount);
               range = selection.getRangeAt(0);
+              console.log("Window Selection Before==>", range);
               var regex = /\b/g, changedLeft, changedRight;
               if (range && !range.collapsed) {
                   while (range.startOffset > 0 && range.toString && range.toString().length > 0 && range.toString()[0].match(regex)) {
@@ -826,22 +996,23 @@ export class BreakdownComponent implements OnInit {
               }
               text = range.toString();
           }
-          //console.log(range);
+          console.log("Window Selection After==>", range);
       } else {
           selection = document.getSelection();
-          //console.log(selection);
+          console.log("Document Selection==>", selection);
           if (selection && selection.type === "Text") {
               range = selection.createRange();
+              console.log("Document Selection Before==>", range);
               // expand range to enclose any word partially enclosed in it
               range.expand("word");
               text = range.text;
 
-              //console.log(range);
+              console.log("Document Selection After==>", range);
           }
       }
-      //console.log('text:' + text);
+      console.log('text:' + text);
       if (text && text !== '') {
-          this.addTaggingSelector(text.trim(), range, null, "");
+          this.addTaggingSelector(text, range, null, "");
           //console.log("add tagging");
       }
       //console.log(range);

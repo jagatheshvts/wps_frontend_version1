@@ -79,8 +79,13 @@
       </div>
       <div class="screenplayContentDiv">
           <div class="editorDiv" (mouseup)="showSelectedText($event)">
+              <div class="linenumbering">
+                  <!-- <div [(innerHTML)] = "lines"></div>  -->
+                  <h4>{{linescountroundvalue}} - {{linessum}}/8</h4>
+                  <!-- <h4>{{ rounding_value | number }}/8</h4> -->
+              </div >
               <!--<quill-view-html [content]="selectedSluglineContent" theme="snow"></quill-view-html>-->
-              <div class="ql-editor sceneTaggingSelector scene-wrapper" [(innerHTML)]="selectedSluglineContent">
+              <div id = "html-content" class="ql-editor sceneTaggingSelector scene-wrapper" [(innerHTML)]="selectedSluglineContent">
               </div>
           </div>
       </div>
@@ -118,7 +123,7 @@
                       <div class="cont" [class.show]="show">
                           <ul class="fancy-scrollbar sluglist"  >
                               <div *ngFor= "let slugline of sluglinesList">
-                              <li class = "slugline" (click) = "selectSlugLine(slugline.slugline_id)" [ngClass]="{ 'selectedslug': slugline.slugline_id == choosenSlugLine }">
+                              <li class = "slugline" (click) = "selectSlugLine(slugline.slugline_id)"  [ngClass]="{ 'selectedslug': slugline.slugline_id == choosenSlugLine }">
                                   <a href="javascript:void(0)">
                                       {{slugline.slugline_heading.content.en}}
                                   </a>

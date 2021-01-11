@@ -4,8 +4,8 @@
           <h1>Breakdown summary</h1>
           <ul>
             <li><a href="../projects">Projects</a></li>
-            <li><a href="../projects/documents">documents</a></li>
-            <li><a href="./breakdown">breakdown</a></li>
+            <li><a href="../../projects/documents">documents</a></li>
+            <li><a href="../../projects/breakdown">breakdown</a></li>
             <li><a>breakdown summary</a></li>
           </ul>
         </div>
@@ -31,10 +31,6 @@
 
                    <button class="btn dots" [matMenuTriggerFor]="menu">ooo</button>
                    <mat-menu #menu="matMenu">
-                        <!-- <button mat-menu-item style="outline: none;" (click)="printToCart('printSectionId')">
-                            <mat-icon>print</mat-icon>
-                            <span>PRINT</span>
-                        </button> -->
                         <button mat-menu-item style="outline: none;" (click)="printToCart('printSectionId')">
                             <mat-icon>print</mat-icon>
                             <span>PRINT</span>
@@ -69,7 +65,7 @@
                     <div class="table">
                     <div class="report-info" style="width: 70%; float: left;">
                         <h2 class="text-left with-t-padding" style="position: relative">
-                            <span class="fontello breakdown" ng-class="info.icon?info.icon:selectedReport.icon" ng-style="info.color &amp;&amp; {color: info.color}" >   
+                            <span class="fontello breakdown">   
                             </span> 
                             <span ng-bind="info.name" class="ng-binding">
                                 Breakdown Summary
@@ -79,38 +75,38 @@
                         <div class="script-info">
                             <div  class="ng-scope">
                                 <span class="semibold">
-                                    SCRIPT
+                                    SCRIPT :- {{documentName}}
                                 </span> 
                                 <span  class="ng-binding">
-                                    DHANGAL
+                                    <!-- xyz -->
                                 </span>
                             </div>
                             <div>
                                 <span class="semibold">
-                                    Created
+                                    Created :- {{createdDate}}
                                 </span>
                                 <span class="ng-binding">
-                                     Wed, Nov 18, 2020 @ 11:54am
+                                     <!-- {{xyz}} -->
                                 </span>
                             </div>
                             <div>
                                 <span class="ng-binding">
-                                    90
+                                    <!-- 90 -->
                                 </span> 
                                 <span class="semibold">
-                                    Scenes
+                                    Scenes :- {{sceneCount}}
                                 </span>
                                 <span  class="selected ng-scope">
                                     <span class="dot-separator smaller">
                                     </span>
                                     <span class="page ng-binding ng-scope">
-                                        69
+                                        <!-- 69 -->
                                     </span>
                                     <span class="fr ng-binding">
-                                        2/8
+                                        <!-- 2/8 -->
                                     </span> 
                                     <span class="semibold">
-                                        Pages
+                                        <!-- Pages -->
                                     </span>
                                 </span>
                             </div>
@@ -118,7 +114,7 @@
                     </div>
                     <div class="company-info ng-scope" style="width: 30%; float: right;">
                         <div class="name ng-binding ng-scope">
-                            verison technologies staffing services
+                            <!-- verison technologies staffing services -->
                         </div>
                     </div>
                     </div>
@@ -136,7 +132,7 @@
                             </div>
                             <div class="col-md-2 page-info">
                             <h4>
-                                5/7 pgs
+                                
                             </h4>
                             </div>
                         </div>
@@ -158,18 +154,19 @@
                             </div>
                             <div class="row project-name">
                                 <span>
-                                    DHANGAL
+                                    DOCUMENTNAME:{{documentName}}
                                 </span>
                             </div>
                             <div class="row location-info">
                                 <span>
-                                    LOCATION :{{slugline.slugline_locations}}
+                                    <!-- LOCATION :{{slugline.slugline_locations}} -->
+                                    LOCATION :
                                 </span>
                             </div>
                         </div>
                         <div class="col-md-2 slugline-pageinfo">
                             <h4>
-                                3/58 pgs
+                                <!-- 2/8 -->
                             </h4>
                         </div>
                         </div>
@@ -215,8 +212,8 @@
                         <div *ngIf="sluglinePageBreak" class="view-page-break hidden-xs with-long-margin">
                             <p style="page-break-after: always;"></p>
                         </div>
-                    <!-- </div>   -->
-                    </div>
+                    </div>  
+                    <!-- </div> -->
                     <div class="view-page-break hidden-xs with-long-margin" *ngIf="scenePageBreak">
                         <p style="page-break-after: always;"></p>
                     </div>

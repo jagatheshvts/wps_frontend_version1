@@ -37,6 +37,12 @@ import { ElementPopupComponent } from './breakdown/element-popup/element-popup.c
 import { BreakdownComponent } from './breakdown/breakdown.component';
 import { ShootingModalComponent } from './shootingModal/shooting-modal.component';
 import { SortPipe } from './shooting-schedule/sort.pipe';
+import { BreakdownsummaryComponent } from './breakdownsummary/breakdownsummary.component';
+// import { BreakdownsummaryComponent } from './breakdownsummary/breakdownsummary.component';
+// import { CeilPipe } from '../../../app/ceil.pipe';
+
+
+
 
 @NgModule({
   declarations: [ProjectsComponent,
@@ -47,7 +53,7 @@ import { SortPipe } from './shooting-schedule/sort.pipe';
      ElementsComponent, ProjectModalComponent,
       ProjectdashboardComponent, DocumentsComponent,
       ShotDivisionsComponent, ShotpopupComponent, ElementPopupComponent,
-      BreakdownComponent, ShootingModalComponent, SortPipe],
+      BreakdownComponent, ShootingModalComponent, SortPipe, BreakdownsummaryComponent],
 
 
   // @NgModule({
