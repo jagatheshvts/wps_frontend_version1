@@ -37,6 +37,8 @@ import { ElementPopupComponent } from './breakdown/element-popup/element-popup.c
 import { BreakdownComponent } from './breakdown/breakdown.component';
 import { ShootingModalComponent } from './shootingModal/shooting-modal.component';
 import { BreakdownsummaryComponent } from './breakdownsummary/breakdownsummary.component';
+import {EncrDecrService} from '../../shared/services/encrypt.service';  
+
 // import { BreakdownsummaryComponent } from './breakdownsummary/breakdownsummary.component';
 // import { CeilPipe } from '../../../app/ceil.pipe';
 
@@ -68,6 +70,7 @@ import { BreakdownsummaryComponent } from './breakdownsummary/breakdownsummary.c
   //     ShotDivisionsComponent],
 
   entryComponents: [ProjectModalComponent],
+  providers: [EncrDecrService],
   imports: [
     ReactiveFormsModule,
     CommonModule,

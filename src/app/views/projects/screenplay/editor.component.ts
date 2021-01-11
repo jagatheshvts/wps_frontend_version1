@@ -6,7 +6,9 @@ import { AuthService } from '@app/shared//services/auth.service';
 
 import { ToastrService } from 'ngx-toastr';
 
+import { EncrDecrService } from '@app/shared/services/encrypt.service';
 import { Router, ActivatedRoute } from '@angular/router';
+import { environment } from '../../../../environments/environment';
 import { DatePipe } from '@angular/common';
 
 import { ComponentCanDeactivate } from '@app/shared/helpers/pending-changes.guard';
@@ -46,7 +48,9 @@ export class EditorComponent implements OnInit  {
     private toastr: ToastrService, 
     private router: Router,
     private modalService: NgbModal,
-    private Activatedroute:ActivatedRoute) {
+    private Activatedroute:ActivatedRoute,
+    private EncryptService: EncrDecrService
+    ) {
     
   }
 
@@ -114,7 +118,12 @@ export class EditorComponent implements OnInit  {
             if(this.scenesList != undefined) {
               for (let [key, sceneObject] of Object.entries(scenesList)) {
                   if(sceneObject['htmlcontent']!=undefined) {
+                    console.log("encrypted==>", sceneObject['encrypted']);
+                    if(sceneObject['encrypted']!=undefined) {
+                      this.editorContent += this.EncryptService.get(environment.wpsEncryptKey, sceneObject['htmlcontent']);
+                    } else {
                       this.editorContent += sceneObject['htmlcontent'];
+                    }
                   }
               }
             }
@@ -224,7 +233,7 @@ export class EditorComponent implements OnInit  {
       this.popupOpened = false;
       console.log("before updating revision content in json - while close popup", this.scenesList, sceneId, sluglineId, contentId); 
       //To get latest content editor - when closing popup
-      this.editorComponentInstance.generateJsonObject(this.editorComponentInstance.editorInstance.quillEditor);
+      this.editorComponentInstance.generateJsonObject(this.editorComponentInstance.editorInstance.quillEditor, this.EncryptService);
       console.log("before generating==>", this.scenesList);
       //To get latest content editor - when closing popup
       this.scenesList = this.editorComponentInstance.generatedSceneJsonObject;
@@ -234,12 +243,21 @@ export class EditorComponent implements OnInit  {
         for (let [key, sceneObject] of Object.entries(this.scenesList)) {
           if(sceneObject['scene_id'] == sceneId) {
             //console.log("scene id matched");
-            
-            sceneObject['htmlcontent'] = this.replaceSceneHtmlContent(sceneObject['htmlcontent'], result.divId, result.selectedContent, result.action);
+            if(sceneObject['encrypted']!=undefined) {
+              sceneObject['encrypted'] = "Y";
+              sceneObject['htmlcontent'] = this.EncryptService.set(environment.wpsEncryptKey, this.replaceSceneHtmlContent(this.EncryptService.get(environment.wpsEncryptKey, sceneObject['htmlcontent']), result.divId, result.selectedContent, result.action));
+            } else {
+              sceneObject['htmlcontent'] = this.replaceSceneHtmlContent(sceneObject['htmlcontent'], result.divId, result.selectedContent, result.action);
+            }
             for (let [keySlugline, sluglineObject] of Object.entries(sceneObject['scene_body'])) {
               if(sluglineObject['slugline_id'] == sluglineId) {
                 //console.log("slugline id matched");
-                sluglineObject['slugline_htmlcontent'] = this.replaceSceneHtmlContent(sluglineObject['slugline_htmlcontent'], result.divId, result.selectedContent, result.action);
+                if(sceneObject['encrypted']!=undefined) {
+                  sceneObject['encrypted'] = "Y";
+                  sluglineObject['slugline_htmlcontent'] = this.EncryptService.set(environment.wpsEncryptKey, this.replaceSceneHtmlContent(this.EncryptService.get(environment.wpsEncryptKey, sluglineObject['slugline_htmlcontent']), result.divId, result.selectedContent, result.action));
+                } else {
+                  sluglineObject['slugline_htmlcontent'] = this.replaceSceneHtmlContent(sluglineObject['slugline_htmlcontent'], result.divId, result.selectedContent, result.action);
+                }
                 sluglineObject["slugline_breakdown_htmlcontent"] = sluglineObject['slugline_htmlcontent'];
                 if(sluglineObject["slugline_elements"].length > 0 || sluglineObject["slugline_elements_data"].length > 0) {
                   sluglineObject["breakdown_reset"] = "Y";
@@ -268,9 +286,14 @@ export class EditorComponent implements OnInit  {
 
       var editorFullHTML = "";
       for (let [key, sceneObject] of Object.entries(this.scenesList)) {
-          if(sceneObject['htmlcontent']!=undefined) {
+        if(sceneObject['htmlcontent']!=undefined) {
+          console.log("encrypted==>", sceneObject['encrypted']);
+          if(sceneObject['encrypted']!=undefined) {
+            editorFullHTML += this.EncryptService.get(environment.wpsEncryptKey, sceneObject['htmlcontent']);
+          } else {
             editorFullHTML += sceneObject['htmlcontent'];
           }
+        }
       }      
 
       //this.editorContent = editorFullHTML;

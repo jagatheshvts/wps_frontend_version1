@@ -9,7 +9,9 @@ import { CdkDragDrop, moveItemInArray } from '@angular/cdk/drag-drop';
 import { DomSanitizer } from '@angular/platform-browser';
 import { ElementPopupComponent } from './element-popup/element-popup.component';
 import { ToastrService } from 'ngx-toastr';
+import { EncrDecrService } from '@app/shared/services/encrypt.service';
 import { Router, ActivatedRoute } from '@angular/router';
+import { environment } from '../../../../environments/environment';
 import * as uuid from 'uuid';
 declare var angular: any;
 declare var $: any;
@@ -49,6 +51,7 @@ export class BreakdownComponent implements OnInit {
     private router: Router,
     private navigationService: NavigationService,
     private Activatedroute:ActivatedRoute,
+    private EncryptService: EncrDecrService
     ) {
 
   }
@@ -323,7 +326,7 @@ export class BreakdownComponent implements OnInit {
     var parentObject = this;
     //Removing Header div from html content
     var el = document.createElement('div');
-    el.innerHTML = this.selectedSlugline['slugline_breakdown_htmlcontent'];
+    el.innerHTML = this.EncryptService.get(environment.wpsEncryptKey, slugline_breakdown_htmlcontent);
     el.querySelectorAll('div').forEach(function(item, index){
       if(item.className == "divblottype_0") {
         parentObject.removedHeaderHtml = item.outerHTML;
@@ -351,6 +354,7 @@ export class BreakdownComponent implements OnInit {
         //Removing Header div from html content
         this.selectedSluglineContent = this.removeHeaderDiv(this.selectedSlugline['slugline_breakdown_htmlcontent']);
         //Removing Header div from html content
+        console.log(this.selectedSluglineContent);
         this.selectedSluglineContent = this.sanitized.bypassSecurityTrustHtml(this.selectedSluglineContent);
         this.selectedSluglineBreakdownReset = this.selectedSlugline['breakdown_reset'];
         this.selectedSluglineCharacters = this.selectedSlugline['slugline_characters'];
@@ -505,7 +509,7 @@ export class BreakdownComponent implements OnInit {
     }
     /************To update Elements in scene level *****************************/
 
-    selectedSluglineList["slugline_breakdown_htmlcontent"] = this.removedHeaderHtml + $(".sceneTaggingSelector").html();
+    selectedSluglineList["slugline_breakdown_htmlcontent"] = this.EncryptService.set(environment.wpsEncryptKey, this.removedHeaderHtml + $(".sceneTaggingSelector").html());
 
     selectedSceneList["htmlcontent"] = this.selectedSceneList.htmlcontent;
     /*var sceneHTML = this.replaceSceneHtmlContent(this.selectedSceneList.htmlcontent, sluglineDivId, $("#" + sluglineDivId).html());

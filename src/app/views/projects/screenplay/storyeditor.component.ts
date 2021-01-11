@@ -2,7 +2,9 @@ import { Component, ViewChild, Input, Output, EventEmitter ,ElementRef, OnInit} 
 import { QuillEditorComponent, EditorChangeContent, EditorChangeSelection } from 'ngx-quill';
 import { AuthService } from '@app/shared/services/auth.service';
 import { ProjectService } from '@app/shared/services/project.service';
+import { EncrDecrService } from '@app/shared/services/encrypt.service';
 import { Router, ActivatedRoute } from '@angular/router';
+import { environment } from '../../../../environments/environment';
 import Quill from 'quill/dist/quill';
 import * as uuid from 'uuid';
 import 'quill-mention';
@@ -195,6 +197,11 @@ export class StoryeditorComponent {
       
       this.navigationService.publishNavigationChange(this.project_id, this.document_id);
     
+      /*var encrypted = this.EncryptService.set(environment.wpsEncryptKey, 'password@123456');
+      var decrypted = this.EncryptService.get(environment.wpsEncryptKey, encrypted);
+    
+      console.log('Encrypted :' + encrypted);
+      console.log('Encrypted :' + decrypted);*/
   }
 
   StoryeditorComponent = StoryeditorComponent;
@@ -206,6 +213,7 @@ export class StoryeditorComponent {
     private Activatedroute:ActivatedRoute,
     private modalService: NgbModal,
     private navigationService: NavigationService,
+    private EncryptService: EncrDecrService
     ) {
 
     StoryeditorComponent.BlotTypes = {
@@ -596,7 +604,7 @@ export class StoryeditorComponent {
     //this.generateJsonObject(quill);
   }
 
-  generateJsonObject(quill) {
+  generateJsonObject(quill, encryptServiceObject) {
     var thisEditor = quill;
     var parentObject = this;
     //console.log("generateJsonObject() function called===>");
@@ -610,7 +618,7 @@ export class StoryeditorComponent {
     var tempSluglineArray = [];
 
     var currentSceneTitleNumber, prevSceneTitleNumber;
-    var sceneTitleTempObject = {"scene_id": "", "locations":[], "characters":[], "elements":[], "scene_heading": {}, "scene_body": [], "htmlcontent": ""};
+    var sceneTitleTempObject = {"scene_id": "", "locations":[], "characters":[], "elements":[], "scene_heading": {}, "scene_body": [], "htmlcontent": "", "encrypted": "Y"};
     var sceneTitleHTMLTempString = "";
     var sceneTempLocationArray = [], sceneTempCharacterArray = [];
 
@@ -640,23 +648,24 @@ export class StoryeditorComponent {
                         //console.log(initialSluglineObject['slugline_htmlcontent'].replace(/<[^>]*>/g, ''));
                         //console.log(sluglineHTMLTempString.replace(/<[^>]*>/g, ''));
                         //Strip html tags and check string
+                        initialSluglineObject['slugline_htmlcontent'] = encryptServiceObject.get(environment.wpsEncryptKey, initialSluglineObject['slugline_htmlcontent']);
                         if(initialSluglineObject['slugline_htmlcontent'].replace(/<[^>]*>/g, '') !== sluglineHTMLTempString.replace(/<[^>]*>/g, '')) {
                             console.log("Not equal");
                             //Some content changed - Empty/Replace Breakdown html with Editor Html, elements, elementsData
-                            sluglineTempObject["slugline_breakdown_htmlcontent"] = sluglineHTMLTempString;
+                            sluglineTempObject["slugline_breakdown_htmlcontent"] = encryptServiceObject.set(environment.wpsEncryptKey, sluglineHTMLTempString);
                             if(sluglineTempObject["slugline_elements"].length > 0 || sluglineTempObject["slugline_elements_data"].length > 0) {
                                 sluglineTempObject["breakdown_reset"] = "Y";
                                 sluglineTempObject["slugline_elements"] = [];
                                 sluglineTempObject["slugline_elements_data"] = [];
                             }
                         } else {
-                            sluglineTempObject["slugline_breakdown_htmlcontent"] = initialSluglineObject["slugline_breakdown_htmlcontent"];
+                            sluglineTempObject["slugline_breakdown_htmlcontent"] = initialSluglineObject["slugline_breakdown_htmlcontent"];//no encrypt for previous values
                         }
                     } else {
                         //new slugline inserted from editor.
-                        sluglineTempObject["slugline_breakdown_htmlcontent"] = sluglineHTMLTempString;
+                        sluglineTempObject["slugline_breakdown_htmlcontent"] = encryptServiceObject.set(environment.wpsEncryptKey, sluglineHTMLTempString);
                     }
-                    sluglineTempObject["slugline_htmlcontent"] = sluglineHTMLTempString;
+                    sluglineTempObject["slugline_htmlcontent"] = encryptServiceObject.set(environment.wpsEncryptKey, sluglineHTMLTempString);
                     sluglineTempObject["slugline_locations"] = sluglineLocationTempArray;
                     sluglineTempObject["slugline_characters"] = sluglineCharacterTempArray;
                     tempSluglineArray.push(sluglineTempObject);//insert previous slugline temp json top main json object
@@ -666,7 +675,7 @@ export class StoryeditorComponent {
                     sluglineTempObject = {"slugline_id": "", "slugline_locations":[], "slugline_characters":[], "slugline_elements":[], "slugline_elements_data":[], "slugline_heading": {}, "slugline_body": [], "slugline_htmlcontent": "", "slugline_breakdown_htmlcontent": "", "breakdown_reset": "N"};
 
                     sceneTitleTempObject["scene_body"] = tempSluglineArray;
-                    sceneTitleTempObject["htmlcontent"] = sceneTitleHTMLTempString;
+                    sceneTitleTempObject["htmlcontent"] = encryptServiceObject.set(environment.wpsEncryptKey, sceneTitleHTMLTempString);
                     sceneTitleTempObject["locations"] = sceneTempLocationArray;
                     sceneTitleTempObject["characters"] = sceneTempCharacterArray;
                     tempArray.push(sceneTitleTempObject);//insert previous scene title temp json top main json object
@@ -674,7 +683,7 @@ export class StoryeditorComponent {
                     prevSluglineNumber = "";
                     sceneTitleHTMLTempString = "";
                     sceneTempLocationArray = [], sceneTempCharacterArray = []
-                    sceneTitleTempObject = {"scene_id": "", "locations":[], "characters":[], "elements":[], "scene_heading": {}, "scene_body": [], "htmlcontent": ""};
+                    sceneTitleTempObject = {"scene_id": "", "locations":[], "characters":[], "elements":[], "scene_heading": {}, "scene_body": [], "htmlcontent": "", "encrypted": "Y"};
                 }
                 var tempSceneHeadingTempJson = {
                     "div_id": divId,
@@ -706,23 +715,24 @@ export class StoryeditorComponent {
                             //console.log(initialSluglineObject['slugline_htmlcontent'].replace(/<[^>]*>/g, ''));
                             //console.log(sluglineHTMLTempString.replace(/<[^>]*>/g, ''));
                             //Strip html tags and check string
+                            initialSluglineObject['slugline_htmlcontent'] = encryptServiceObject.get(environment.wpsEncryptKey, initialSluglineObject['slugline_htmlcontent']);
                             if(initialSluglineObject['slugline_htmlcontent'].replace(/<[^>]*>/g, '') !== sluglineHTMLTempString.replace(/<[^>]*>/g, '')) {
                                 console.log("Not equal");
                                 //Some content changed - Empty/Replace Breakdown html with Editor Html, elements, elementsData
-                                sluglineTempObject["slugline_breakdown_htmlcontent"] = sluglineHTMLTempString;
+                                sluglineTempObject["slugline_breakdown_htmlcontent"] = encryptServiceObject.set(environment.wpsEncryptKey, sluglineHTMLTempString);
                                 if(sluglineTempObject["slugline_elements"].length > 0 || sluglineTempObject["slugline_elements_data"].length > 0) {
                                     sluglineTempObject["breakdown_reset"] = "Y";
                                     sluglineTempObject["slugline_elements"] = [];
                                     sluglineTempObject["slugline_elements_data"] = [];
                                 }
                             } else {
-                                sluglineTempObject["slugline_breakdown_htmlcontent"] = initialSluglineObject["slugline_breakdown_htmlcontent"];
+                                sluglineTempObject["slugline_breakdown_htmlcontent"] = initialSluglineObject["slugline_breakdown_htmlcontent"];//no encrypt for previous values
                             }
                         } else {
                             //new slugline inserted from editor.
-                            sluglineTempObject["slugline_breakdown_htmlcontent"] = sluglineHTMLTempString;
+                            sluglineTempObject["slugline_breakdown_htmlcontent"] = encryptServiceObject.set(environment.wpsEncryptKey, sluglineHTMLTempString);
                         }
-                        sluglineTempObject["slugline_htmlcontent"] = sluglineHTMLTempString;
+                        sluglineTempObject["slugline_htmlcontent"] = encryptServiceObject.set(environment.wpsEncryptKey, sluglineHTMLTempString);
                         sluglineTempObject["slugline_locations"] = sluglineLocationTempArray;
                         sluglineTempObject["slugline_characters"] = sluglineCharacterTempArray;
                         tempSluglineArray.push(sluglineTempObject);//insert previous slugline temp json top main json object
@@ -789,7 +799,7 @@ export class StoryeditorComponent {
                         "locked": false,
                         "revision": "",
                         "content": {
-                            "en":  domNodeObject.innerHTML
+                            "en":  encryptServiceObject.set(environment.wpsEncryptKey, domNodeObject.innerHTML)
                         }
                     };
                     if(blockType == "action" || blockType == "dialogue") {
@@ -829,29 +839,30 @@ export class StoryeditorComponent {
         //console.log(initialSluglineObject['slugline_htmlcontent'].replace(/<[^>]*>/g, ''));
         //console.log(sluglineHTMLTempString.replace(/<[^>]*>/g, ''));
         //Strip html tags and check string
+        initialSluglineObject['slugline_htmlcontent'] = encryptServiceObject.get(environment.wpsEncryptKey, initialSluglineObject['slugline_htmlcontent']);
         if(initialSluglineObject['slugline_htmlcontent'].replace(/<[^>]*>/g, '') !== sluglineHTMLTempString.replace(/<[^>]*>/g, '')) {
             console.log("Not equal");
             //Some content changed - Empty/Replace Breakdown html with Editor Html, elements, elementsData
-            sluglineTempObject["slugline_breakdown_htmlcontent"] = sluglineHTMLTempString;
+            sluglineTempObject["slugline_breakdown_htmlcontent"] = encryptServiceObject.set(environment.wpsEncryptKey, sluglineHTMLTempString);
             if(sluglineTempObject["slugline_elements"].length > 0 || sluglineTempObject["slugline_elements_data"].length > 0) {
                 sluglineTempObject["breakdown_reset"] = "Y";
                 sluglineTempObject["slugline_elements"] = [];
                 sluglineTempObject["slugline_elements_data"] = [];
             }
         } else {
-            sluglineTempObject["slugline_breakdown_htmlcontent"] = initialSluglineObject["slugline_breakdown_htmlcontent"];
+            sluglineTempObject["slugline_breakdown_htmlcontent"] = initialSluglineObject["slugline_breakdown_htmlcontent"];//no encrypt for previous values
         }
     } else {
         //new slugline inserted from editor.
-        sluglineTempObject["slugline_breakdown_htmlcontent"] = sluglineHTMLTempString;
+        sluglineTempObject["slugline_breakdown_htmlcontent"] = encryptServiceObject.set(environment.wpsEncryptKey, sluglineHTMLTempString);
     }
-    sluglineTempObject["slugline_htmlcontent"] = sluglineHTMLTempString;
+    sluglineTempObject["slugline_htmlcontent"] = encryptServiceObject.set(environment.wpsEncryptKey, sluglineHTMLTempString);
     sluglineTempObject["slugline_locations"] = sluglineLocationTempArray;
     sluglineTempObject["slugline_characters"] = sluglineCharacterTempArray;
     tempSluglineArray.push(sluglineTempObject);//insert previous slugline temp json top main json object
 
     sceneTitleTempObject["scene_body"] = tempSluglineArray;
-    sceneTitleTempObject["htmlcontent"] = sceneTitleHTMLTempString;
+    sceneTitleTempObject["htmlcontent"] = encryptServiceObject.set(environment.wpsEncryptKey, sceneTitleHTMLTempString);
     sceneTitleTempObject["locations"] = sceneTempLocationArray;
     sceneTitleTempObject["characters"] = sceneTempCharacterArray;
     tempArray.push(sceneTitleTempObject);//insert previous sceneTitle / first sceneTitle temp json top main json object
@@ -865,7 +876,7 @@ export class StoryeditorComponent {
 
   saveScenes() {
     const quill = this.editorInstance.quillEditor;
-    this.generateJsonObject(quill);
+    this.generateJsonObject(quill, this.EncryptService);
     console.log("DB Scene Object", this.scenesObject);
     console.log("Generated Scene Object", this.generatedSceneJsonObject);
     //console.log(JSON.stringify(this.generatedSceneJsonObject));
