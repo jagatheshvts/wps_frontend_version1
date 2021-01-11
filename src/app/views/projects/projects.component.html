@@ -52,6 +52,27 @@
       <p class="m-0 text-small text-muted ">by {{project.userId.first_name}}</p>
     </div>
   </div>
+  
+  <div (click)="pro_dashboard()" class="card1 card-ecommerce-3 o-hidden mb-10 col-md-2 pro_dashboard" style="margin-left: 10px; margin-top: 15px; margin-bottom: 15px;">
+    <div style="display: block !important; padding-left: 15px; height: 180px;">
+
+      <div style="text-align: center; padding: 5px 20px 0px 0px;">
+        <h2>Write</h2>
+      </div>
+
+      <div class="col-md-12">
+        <div class="card0 color09" style="width: inherit;" (click)="ProjectWritedocument(project._id)">
+          <div class="circle">
+            <i class="i-Pen-5"></i>
+          </div>
+          <div class="titldiv">
+            <h4 class="">Write Script</h4>
+          </div>
+        </div>
+        </div>
+
+    </div>
+  </div>
 
   <div class="card1 card-ecommerce-3 o-hidden mb-10 col-md-6" 
   style="margin-left: 10px; margin-top: 15px; margin-bottom: 15px; max-width: 46%; height: 180px;">
@@ -60,48 +81,48 @@
       <div class="col-md-12" style="padding: 5px 5px 0px 5px;">
 
         <div style="text-align: center;">
-          <h2>Write</h2>
+          <h2>Plan</h2>
         </div>
 
         <div class="row" style="text-align: center;">
 
-          <div class="col-md-3" (click)="Projectdocuments(project._id)">
-            <div  class="card0 color02" style="width: inherit;">
-              <div class="circle">
-                <i class="i-Pen-5"></i>
-              </div>
-              <div class="titldiv">
-                <h4 class="">Write Script</h4>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-3" (click)="Projectdocuments(project._id)">
+          <div class="col-md-3" (click)="Breakdowndocument(project._id)">
             <div class="card0 color02" style="width: inherit;">
               <div class="circle">
                 <i class="i-File-CSV"></i>
               </div>
-              <div class="titldiv">
-                <h4 class="">Breakdowns</h4>
+              <div class="titldiv" >
+                <h4 class="" >Breakdowns</h4>
               </div>
             </div>
           </div>
-          <div class="col-md-3">
-            <div class="card0 color03" style="width: inherit;">
-              <div class="circle">
-                <i class="i-Receipt-3"></i>
-              </div>
-              <div class="titldiv">
-                <h4 class="">shooting Script</h4>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-3" (click)="Projectdocuments(project._id)">
-            <div class="card0 color04" style="width: inherit;">
+          <div class="col-md-3" (click)="Shotlisting(project._id)">
+            <div  class="card0 color02" style="width: inherit;" (click)="onclick()">
               <div class="circle">
                 <i class="i-Folders"></i>
               </div>
               <div class="titldiv">
-                <h4 class="">Documents</h4>
+                <h4 class="">Shot listing</h4>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3" (click)="Shootschedule(project._id)">
+            <div class="card0 color03" style="width: inherit;" (click)="onclick()">
+              <div class="circle">
+                <i class="i-Receipt-3"></i>
+              </div>
+              <div class="titldiv">
+                <h4 class="">Shoot schedule</h4>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3" (click)="Breakdownsummary(project._id)">
+            <div class="card0 color04" style="width: inherit;" (click)="onclick()">
+              <div class="circle">
+                <i class="i-Folders"></i>
+              </div>
+              <div class="titldiv">
+                <h4 class="">Breakdown summary</h4>
               </div>
             </div>
           </div>
@@ -110,27 +131,6 @@
         </div>
       </div>
 
-    </div>
-
-  <div (click)="pro_dashboard()" class="card1 card-ecommerce-3 o-hidden mb-10 col-md-2 pro_dashboard" style="margin-left: 10px; margin-top: 15px; margin-bottom: 15px;">
-    <div style="display: block !important; padding-left: 15px; height: 180px;">
-
-      <div style="text-align: center; padding: 5px 20px 0px 0px;">
-        <h2>Plan</h2>
-      </div>
-
-      <div class="col-md-12">
-        <div class="card0 color09" style="width: inherit;">
-          <div class="circle">
-            <i class="i-Folders"></i>
-          </div>
-          <div class="titldiv">
-            <h4 class="">Plan</h4>
-          </div>
-        </div>
-        </div>
-
-    </div>
   </div>
 
   <div  class="card1 card-ecommerce-3 o-hidden mb-10 col-md-2 pro_dashboard"
@@ -158,3 +158,5 @@
 </div>
 
 <app-projectdashboard *ngIf="ProjectDashboard"></app-projectdashboard>
+
+

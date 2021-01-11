@@ -42,8 +42,7 @@ const routes: Routes = [
 
   },
   {
-	  path: ':project_id/documents', component: DocumentsComponent
-
+    path: ':project_id/documents', component: DocumentsComponent,
   },
   {
     path: ':project_id/documents/:document_id/screenplay', loadChildren: screenplayModule
