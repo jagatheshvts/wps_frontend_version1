@@ -66,33 +66,33 @@ export class NavigationService {
         state:'/projects/'
     },
 
-    {
-      name: 'Sessions',
-      description: 'Lorem ipsum dolor sit amet, consectetur adipisicing elit.',
-      type: 'dropDown',
-      icon: 'i-Administrator',
-      sub: [
-          { icon: 'i-Add-User', name: 'Sign up', state: '/account/register', type: 'link' },
-          { icon: 'i-Checked-User', name: 'Sign in', state: '/account/login', type: 'link' },
-          { icon: 'i-Find-User', name: 'Forgot', state: '/account/forgotpassword', type: 'link' }
-      ]
-  },
-  {
-    name: 'Users',
-    description: 'Lorem ipsum dolor sit amet, consectetur adipisicing elit.',
-    type: 'dropDown',
-    icon: 'i-Windows-2',
-    sub: [
-        { icon: 'i-Male', name: 'User Profile', state: '/pages/profile', type: 'link' }
-    ]
-  },
-  {
-    name: 'Contacts',
-    type: 'link',
-    tooltip: 'Documentation',
-    icon: 'i-Support',
-    state: '/projects/'
-    },
+  //   {
+  //     name: 'Sessions',
+  //     description: 'Lorem ipsum dolor sit amet, consectetur adipisicing elit.',
+  //     type: 'dropDown',
+  //     icon: 'i-Administrator',
+  //     sub: [
+  //         { icon: 'i-Add-User', name: 'Sign up', state: '/account/register', type: 'link' },
+  //         { icon: 'i-Checked-User', name: 'Sign in', state: '/account/login', type: 'link' },
+  //         { icon: 'i-Find-User', name: 'Forgot', state: '/account/forgotpassword', type: 'link' }
+  //     ]
+  // },
+  // {
+  //   name: 'Users',
+  //   description: 'Lorem ipsum dolor sit amet, consectetur adipisicing elit.',
+  //   type: 'dropDown',
+  //   icon: 'i-Windows-2',
+  //   sub: [
+  //       { icon: 'i-Male', name: 'User Profile', state: '/pages/profile', type: 'link' }
+  //   ]
+  // },
+  // {
+  //   name: 'Contacts',
+  //   type: 'link',
+  //   tooltip: 'Documentation',
+  //   icon: 'i-Support',
+  //   state: '/projects/'
+  //   },
 
   ];
 

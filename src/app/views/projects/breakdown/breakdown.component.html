@@ -17,18 +17,18 @@
 
 
 
-          <input id="open_sfdt" #open_sfdt class="btn btn-outline-secondary m-1"
+          <!-- <input id="open_sfdt" #open_sfdt class="btn btn-outline-secondary m-1"
           style="position:fixed; left:-100em" type="file" (change)="onFileChange($event)" accept=".sfdt"/>
 
           <button  ejs-button (click)="onFileOpenClick()" ejs-class="btn btn-outline-secondary m-1"
-          tooltip tooltip-placement="bottom" class="butcss1 with-marigin-left">Import script</button>
+          tooltip tooltip-placement="bottom" class="butcss1 with-marigin-left">Import script</button> -->
 
-          <button type="button" class="butcss1"  ngbPopover="comments"
-          triggers="mouseenter:mouseleave"><i class="i-Speach-Bubbles"></i></button>
+          <!-- <button type="button" class="butcss1"  ngbPopover="comments"
+          triggers="mouseenter:mouseleave"><i class="i-Speach-Bubbles"></i></button> -->
 
-          <button type="button" ejs-class="btn btn-outline-secondary m-1 pop" ngbPopover="Share" tooltip='share'
+          <!-- <button type="button" ejs-class="btn btn-outline-secondary m-1 pop" ngbPopover="Share" tooltip='share'
           triggers="mouseenter:mouseleave" class="butcss1 with-marigin-right" (click)="open(sharewindow)"><i class="i-Share"></i>
-          </button>
+          </button> -->
 
           <button class="butcss1 cls" [matMenuTriggerFor]="menu">ooo</button>
           <mat-menu #menu="matMenu">
@@ -61,12 +61,15 @@
                           <div class="col-md-3">
                               <h4 class="tophead">{{selectedSlugline.slugline_heading.setting.en}}</h4>
                           </div>
-                          <div class="col-md-2">
+                          <div class="col-md-1">
                               <h4 class="tophead">{{selectedSlugline.slugline_heading.sequence.en}}</h4>
                           </div>
                           <div class="col-md-3" style="display: flex;">
                             <span class="material-icons" style="font-size: 18px; padding: 2px 4px 0px 0px;">location_on</span>
                               <h4 class="tophead">{{selectedSlugline.slugline_locations}}</h4>
+                          </div>
+                          <div class="col-md-1">
+                              <h4 class="tophead">{{linescountroundvalue}} - {{linessum}}/{{linedena}}</h4>
                           </div>
                           <div class="col-md-1">
                               <!-- <i class="i-Arrow-Forward-2"></i> -->
@@ -79,11 +82,11 @@
       </div>
       <div class="screenplayContentDiv">
           <div class="editorDiv" (mouseup)="showSelectedText($event)">
-              <div class="linenumbering">
-                  <!-- <div [(innerHTML)] = "lines"></div>  -->
-                  <h4>{{linescountroundvalue}} - {{linessum}}/8</h4>
-                  <!-- <h4>{{ rounding_value | number }}/8</h4> -->
-              </div >
+              <!-- <div class="linenumbering">
+                    <div [(innerHTML)] = "lines"></div>
+                    <h4>{{linescountroundvalue}} - {{linessum}}/8</h4>
+                    <h4>{{ rounding_value | number }}/8</h4>
+              </div > -->
               <!--<quill-view-html [content]="selectedSluglineContent" theme="snow"></quill-view-html>-->
               <div id = "html-content" class="ql-editor sceneTaggingSelector scene-wrapper" [(innerHTML)]="selectedSluglineContent">
               </div>

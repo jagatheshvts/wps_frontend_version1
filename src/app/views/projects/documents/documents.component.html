@@ -4,15 +4,23 @@
 <!-- <div class="row"> -->
         <div class="col-md-12 row" >
             <div class="col-md-7 breadcrumb">
-              <h1>Projects</h1>
+              <h1>Documents</h1>
               <ul>
                 <li><a href="../projects">Projects</a></li>
                 <li>Document</li>
               </ul>
             </div>
-                <div class="col-md-5 text-right">    
-                    <button ejs-class="btnclass btn btn-outline-secondary"
-                    tooltip tooltip-placement="bottom" class="butcss1" (click)="open(newcategory)"> + New Document</button>
+                <div class="col-md-5 text-right" >
+                    
+                    <button  ejs-class="btnclass btn btn-outline-secondary" tooltip tooltip-placement="bottom" class="butcss1"
+                    (click)="open(newcategory)">
+                        + New Document
+                    </button>
+                    <input id="open_FDX" #open_FDX class="btn btn-outline-secondary m-1"
+                    style="position:fixed; left:-100em" type="file" (change)="onFileChange($event)" accept=".FDX"/>
+
+                    <button  ejs-button (click)="onFileOpenClick()" ejs-class="btn btn-outline-secondary m-1"
+                    tooltip tooltip-placement="bottom" class="butcss1 with-marigin-left">Import script</button>
                     
                        <button class="btn dots" [matMenuTriggerFor]="menu">ooo</button>
                        <mat-menu #menu="matMenu">
@@ -36,15 +44,15 @@
 
 <ng-template #newcategory >
 
-    <div class="modal-content">
-        <div class="container-fluid" >
+    <!-- <div class="modal-content"> -->
+        <div class="container-fluid">
             <div class="row padding" >
                 <div class="col-sm-5 card-style" >
     
                     <div class="card-content left" >
-                        <div class="card-body-content-image" style="padding: 110px 0px 30px 10px !important;">
+                        <div class="card-body-content-image" >
     
-                            <i class="i-File-Word" style="font-size: 50px; color: #949090;"></i>
+                            <i class="i-File-Word"></i>
     
                         </div>
     
@@ -63,22 +71,27 @@
     
                                 <form [formGroup]="categoryFormControl"  class="category-form" >
 
+                                    <div style="padding: 0px 0px 0px 0px;">
+                                        <h3 style="font-weight: 400 !important; color: #737272 !important;font-size: 16px !important; padding-left: 24px !important;">
+                                          Enter Document Name</h3>
+                                    </div>
+
                                     <mat-form-field class=" form-group category-full-width">
-                                      <input matInput [formControl]="documentNameControl" placeholder="Enter document name">
+                                      <input matInput [formControl]="documentNameControl" aria-autocomplete="none">
                                       
-                                      <mat-error *ngIf="documentNameControl.hasError('category') && documentNameControl.hasError('required')">
+                                      <!-- <mat-error *ngIf="documentNameControl.hasError('category') && documentNameControl.hasError('required')">
                                         Enter document name
-                                      </mat-error>
-                                      <mat-error *ngIf="documentNameControl.hasError('required')">
-                                        Name is <strong>required</strong> 
-                                      </mat-error>
+                                      </mat-error> -->
+                                      <!-- <mat-error *ngIf="documentNameControl.hasError('required')">
+                                         <strong>Document Name required</strong> 
+                                      </mat-error> -->
                                       
                                     </mat-form-field>
                                     <div class="btnalign" >
-
-                                    <div class="card-footer">
-                                    <button type="button" [disabled] = "documentNameControl.hasError('required')" class="butcss1" (click)="createDocument(documentNameControl)">Create Document</button>
-                                    </div>
+                                        <div class="card-footer">
+                                            <button type="button" [disabled] = "documentNameControl.hasError('required')" class="butcss1" 
+                                            (click)="createDocument(documentNameControl)">Create Document</button>
+                                        </div>
                                     </div>
 
                     
@@ -91,10 +104,9 @@
                 </div>
             </div>
         </div>
-    </div>
+    <!-- </div> -->
 
 </ng-template>
-
 
 <div _ngcontent-qyr-c18="" class="separator-breadcrumb border-top">
 
@@ -133,9 +145,9 @@
                     <div class="row" style="cursor: pointer;">
                         <div class="col-md-4">
                             <div class="row">
-                                <div class="col-md-2"> <i class="i-Folder i0"></i></div>
+                                <div class="col-md-2"> <i class="i-Folder i0"></i></div> 
                                 <div class="col-md-10">
-                                    <p class="m-1 text-title text-16 flex-grow-1 doctext"(click)="gotoscreenplay(project_id, document._id)">{{document.documentname}}</p> 
+                                    <p class="m-1 text-title text-16 flex-grow-1 doctext" (click)="onCheck(project_id, document._id)">{{document.documentname}}</p> 
                                 </div>
                             </div>
                         </div>

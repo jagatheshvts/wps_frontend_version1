@@ -92,6 +92,7 @@ export class BreakdownComponent implements OnInit {
   roundval : number;
   linescountroundvalue : number;
   linessum : number;
+  linedena : number;
 
   popupOpened: boolean = false;
 
@@ -128,12 +129,7 @@ export class BreakdownComponent implements OnInit {
 
   }
 
-  // getLinesCount() {
-  //   this.lines = $("#htmlcontent").val(); 
-  //   alert(this.lines.length);
-  //   console.log("content coming"+this.selectedSluglineContent);
-  //   console.log("liness"+this.lines); 
-  // }
+
 
   calculateNumberOfLines() {
     var count=0;
@@ -159,19 +155,20 @@ export class BreakdownComponent implements OnInit {
     }
 
     this.lines= this.lines/16; 
-    console.log(this.lines);    
+    // console.log(this.lines);    
     var value=0;
     value = this.lines/7;
-    console.log("rounding"+ Math.ceil(value));
+    // console.log("rounding"+ Math.ceil(value));
     this.rounding_value = Math.ceil(value);
     this.roundval = 0;
 
     this.roundval = this.rounding_value/8;
-    console.log("roundval:- "+ Math.round(this.roundval));
+    // console.log("roundval:- "+ Math.round(this.roundval));
     this.linescountroundvalue = Math.round(this.roundval);
     this.linessum = 0;
     const sum = this.linescountroundvalue * 8 ;
     this.linessum =this.rounding_value - sum;
+    this.linedena = 8;
     
     // if((this.rounding_value /8) >= 1 ){
 
@@ -180,42 +177,9 @@ export class BreakdownComponent implements OnInit {
 
     // }
 
-    console.log(this.roundval);
-    console.log(value);
-    console.log(this.rounding_value);
-
+    // console.log(this.roundval);
     // console.log(value);
-    // this.lines=value;
-    // console.log(this.lineno);
-    // console.log(this.lines);
-    // console.log(count);
-    // console.log(this.lineno.length);
-
-   
-
-  //  for(var k=1; k<=this.lines; k++){
-
-  //   // var dividentval =k%7      
-  //   // console.log(dividentval);
-
-  //   //  if(k%7==0)
-  //   //  {
-  //   //   console.log(count);
-
-  //   //     var value = value+1;
-  //   //     console.log(value);
-  //   //     console.log("part "+value+"completed");
-  //   //  }
-
-
-  //   //  else(k/7>1 && k/7<2)
-  //   //  {
-  //   //       var value = value+1;
-  //   //       console.log(value);
-  //   //       console.log("part "+value+"completed");
-
-  //   //  }
-  //  }
+    // console.log(this.rounding_value);
 
    
     

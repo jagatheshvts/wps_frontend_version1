@@ -8,7 +8,9 @@ import { environment } from '../../../environments/environment';
 import { User } from '../models/user';
 
 @Injectable({ providedIn: 'root' })
+
 export class ProjectService {
+    
     public userSubject: BehaviorSubject<User>;
     public user: Observable<User>;
 

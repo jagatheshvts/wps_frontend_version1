@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Input } from '@angular/core';
 import { NgbModal,ModalDismissReasons } from '@ng-bootstrap/ng-bootstrap';
 import { Form, FormBuilder,FormControl,FormGroup,Validators } from '@angular/forms';
 import { CdkDragDrop, moveItemInArray } from '@angular/cdk/drag-drop';
@@ -9,6 +9,7 @@ import { DatePipe } from '@angular/common';
 import { ProjectService } from '@app/shared/services/project.service';
 import { AuthService } from '@app/shared//services/auth.service';
 import * as $ from 'jquery';
+import { DocumentEditorComponent, PrintService } from '@syncfusion/ej2-angular-documenteditor';
 import {
   NavigationService,
   IMenuItem,
@@ -21,6 +22,7 @@ import {
   styleUrls:  ['./documents.component.scss']
 })
 export class DocumentsComponent implements OnInit {
+  public documentEditor: DocumentEditorComponent;
   documentList : any[] = [];
   project_id: string = "";
   moduleInnerLoading: boolean = false;
@@ -29,6 +31,8 @@ export class DocumentsComponent implements OnInit {
   modalReference : any;
   categoryFormControl: FormGroup;
   documentNameControl = new FormControl('', [Validators.required]);
+  button: boolean=false
+  page : any;
 
  constructor( 
    private formBuilder: FormBuilder, 
@@ -39,16 +43,22 @@ export class DocumentsComponent implements OnInit {
     private toastr: ToastrService, 
     private router: Router,
     private navigationService: NavigationService,
-    private Activatedroute:ActivatedRoute) {
+    private Activatedroute:ActivatedRoute,
+    ) {
 
      }
+
+
   
   ngOnInit() {
     localStorage.removeItem('documentId');
     this.Activatedroute.paramMap.subscribe(params => { 
       this.project_id = params.get('project_id'); 
+      this.page = params.get('data');
+      console.log(this.page);
       this.fetchProjectDocuments();
     });
+
     this.projectId = localStorage.getItem('projectId');
     console.log(localStorage.getItem('projectId'));
 
@@ -100,11 +110,15 @@ export class DocumentsComponent implements OnInit {
                   this.toastr.success(data.msg, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
                   this.fetchProjectDocuments();
                   this.modalReference.close();
+                  this.gotoscreenplay(this.projectId, data.response._id);
               }
           },
           error => {
           });
+
   }
+
+
 
   // delete(event,index) {
   //   if(event.checked){
@@ -141,15 +155,104 @@ export class DocumentsComponent implements OnInit {
     }
   }
 
+  public onFileOpenClick(): void {
+
+    document.getElementById('open_FDX').click();
+  }
+
+  public onFileChange(e: any): void {
+
+    if (e.target.files[0]) {
+      let file = e.target.files[0];
+      if (file.name.substr(file.name.lastIndexOf('.')) === '.fdx') {
+
+        let fileReader: FileReader = new FileReader();
+
+        fileReader.onload = (e: any) => {
+
+          let contents: string = e.target.result;
+          this.documentEditor.open(contents);
+
+        };
+
+        fileReader.readAsText(file);
+        this.documentEditor.documentName = file.name.substr(0, file.name.lastIndexOf('.'));
+
+      }
+      else
+      {
+        alert("please select .fdx format only");
+      }
+    }
+  }
+
   // onSubmit() {
   //   this.selectionDiv=false;
   //   this.textDiv=true;
   // }
 
+  //navigate to related page by selecting button
+
+  breakdown(projectId, documentId) { 
+    /*let navigationExtras: NavigationExtras = {   
+
+      queryParams: { 'project_id': projectId }
+    };*/
+    
+    // Navigate to the screenplay page with extras
+    this.hidebutton();
+
+    this.router.navigate(['/projects/breakdown'])
+    localStorage.setItem('documentId', documentId);
+
+  }
+
+  hidebutton(){
+    this.button=!this.button
+  }
+
+  breakdownsummary(projectId, documentId){
+    this.router.navigate(['/projects/breakdownsummary'])
+    localStorage.setItem('documentId', documentId);
+  }
+
+  shotlisting(projectId, documentId){
+    this.router.navigate(['/projects/shot-divisions'])
+    localStorage.setItem('documentId', documentId);
+  }
+
+  shootschedule(projectId, documentId){
+    this.router.navigate(['/projects/shooting-schedule'])
+    localStorage.setItem('documentId', documentId);
+  }
+
+onCheck(projectId, documentId)
+{
+  if(this.page === "WritePlan")
+  {
+    this.gotoscreenplay(projectId, documentId);
+  }
+  else if(this.page === "Breakdown")
+  {
+    this.breakdown(projectId, documentId);
+  }
+  if (this.page === "Breakdownsummary") {
+    this.breakdownsummary(projectId, documentId);
+  }
+  if (this.page === "Shootschedule") {
+    this.shootschedule(projectId, documentId)
+  }
+  if (this.page === "Shotlisting") {
+    this.shotlisting(projectId, documentId)
+  }
+
+}
+  
   gotoscreenplay(projectId, documentId) {
     this.router.navigate(['/projects/', projectId, 'documents', documentId, 'screenplay']);
     localStorage.setItem('documentId', documentId);
   }
+
 
 
 }

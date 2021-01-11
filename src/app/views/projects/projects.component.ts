@@ -1,5 +1,5 @@
 import { ProjectdashboardComponent } from './projectdashboard/projectdashboard.component';
-import { Component, OnInit, Injectable } from '@angular/core';
+import { Component, OnInit,Input, Output, EventEmitter, Injectable } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ProjectService } from '@app/shared/services/project.service';
 import { ProjectModalComponent } from './project-modal/project-modal.component';
@@ -10,14 +10,25 @@ import {
   IMenuItem,
   IChildItem
 } from '@app/shared/services/navigation.service';
+import { toUnicode } from 'punycode';
 
 @Component({
   selector: 'app-projects',
   templateUrl: './projects.component.html',
   styleUrls: ['./projects.component.scss']
+
+
 })
 
+
 export class ProjectsComponent implements OnInit {
+
+  @Input()
+  @Output() notify:EventEmitter<boolean> = new EventEmitter<boolean>();
+
+   onClick(): void{
+     this.notify.emit(this.hideButtons = true);
+   }
 
   allSelected: boolean;
 
@@ -28,6 +39,7 @@ export class ProjectsComponent implements OnInit {
   returnUrl: string;
   projectDIV = true;
   ProjectDashboard = false;
+  hideButtons = false;
   moduleInnerLoading: boolean = false;
   toggle:boolean = true;
   url = "../../../assets/images/project_logo/joker.png";
@@ -96,7 +108,47 @@ export class ProjectsComponent implements OnInit {
     }
     console.log(this.allSelected);
   }
-  Projectdocuments (projectId) {
+
+  ProjectWritedocument (projectId) {
+    /*let navigationExtras: NavigationExtras = {
+      queryParams: { 'project_id': projectId }
+    };*/
+    
+    // Navigate to the screenplay page with extras
+    this.router.navigate(['/projects/', projectId, 'documents', { data: 'WritePlan' }]);
+    localStorage.setItem('projectId', projectId);
+  }
+  Breakdowndocument (projectId) {
+    /*let navigationExtras: NavigationExtras = {
+      queryParams: { 'project_id': projectId }
+    };*/
+    
+    // Navigate to the screenplay page with extras
+    this.router.navigate(['/projects/', projectId, 'documents',  { data: 'Breakdown' }]);
+    localStorage.setItem('projectId', projectId);
+  }
+
+  Breakdownsummary (projectId) {
+
+    // Navigate to the screenplay page with extras
+    this.router.navigate(['/projects/', projectId, 'documents',  { data: 'Breakdownsummary' }]);
+    localStorage.setItem('projectId', projectId);
+  }
+  Shootschedule (projectId) {
+
+    // Navigate to the screenplay page with extras
+    this.router.navigate(['/projects/', projectId, 'documents',  { data: 'Shootschedule' }]);
+    localStorage.setItem('projectId', projectId);
+  }
+  Shotlisting (projectId) {
+
+    // Navigate to the screenplay page with extras
+    this.router.navigate(['/projects/', projectId, 'documents',  { data: 'Shotlisting' }]);
+    localStorage.setItem('projectId', projectId);
+  }
+
+
+  document (projectId) {
     /*let navigationExtras: NavigationExtras = {
       queryParams: { 'project_id': projectId }
     };*/
@@ -107,6 +159,8 @@ export class ProjectsComponent implements OnInit {
   }
 
 
+
+
   pro_dashboard(){
     this.projectDIV = false;
 
@@ -114,6 +168,20 @@ export class ProjectsComponent implements OnInit {
 
   }
 
+  // pro_documents(){
+  //   this.projectDIV = false;
+
+  //   this.documentOpen = true;
+  // }
+
+  // hideButtons(){
+  //   if () {
+  //     this.menuItems.next(this.userMenu);
+  //         }
+  //    else if (projectId == null && documentId == null) {
+  //     this.menuItems.next(this.defaultMenu);
+  //       }
+  // }
 
   onSelectFile( files: FileList, project_index) {
 

@@ -597,6 +597,7 @@ export class StoryeditorComponent {
   }
 
   generateJsonObject(quill) {
+      debugger
     var thisEditor = quill;
     var parentObject = this;
     //console.log("generateJsonObject() function called===>");
@@ -615,8 +616,8 @@ export class StoryeditorComponent {
     var sceneTempLocationArray = [], sceneTempCharacterArray = [];
 
     var currentSluglineNumber, prevSluglineNumber;
-    var sluglineTempObject = {"slugline_id": "", "slugline_locations":[], "slugline_characters":[], "slugline_elements":[], "slugline_elements_data":[], "slugline_heading": {}, "slugline_body": [], "slugline_htmlcontent": "", "slugline_breakdown_htmlcontent": "", "breakdown_reset": "N"};
-    var sluglineBodyTempArray = [], sluglineLocationTempArray = [], sluglineCharacterTempArray = [];
+    var sluglineTempObject = {"slugline_id": "", "slugline_locations":[], "slugline_count":[], "slugline_characters":[], "slugline_elements":[], "slugline_elements_data":[], "slugline_heading": {}, "slugline_body": [], "slugline_htmlcontent": "", "slugline_breakdown_htmlcontent": "", "breakdown_reset": "N"};
+    var sluglineBodyTempArray = [], sluglineLocationTempArray = [],sluglineCountTempArray = [], sluglineCharacterTempArray = [];
     var sluglineHTMLTempString = "";
     var initialSluglineObject = "";
     var sceneId, sluglineId;
@@ -658,12 +659,13 @@ export class StoryeditorComponent {
                     }
                     sluglineTempObject["slugline_htmlcontent"] = sluglineHTMLTempString;
                     sluglineTempObject["slugline_locations"] = sluglineLocationTempArray;
+                    sluglineTempObject["slugline_count"] = sluglineCountTempArray;
                     sluglineTempObject["slugline_characters"] = sluglineCharacterTempArray;
                     tempSluglineArray.push(sluglineTempObject);//insert previous slugline temp json top main json object
 
-                    sluglineBodyTempArray = [], sluglineLocationTempArray = [], sluglineCharacterTempArray = [];
+                    sluglineBodyTempArray = [], sluglineLocationTempArray = [], sluglineCountTempArray = [] ,sluglineCharacterTempArray = [];
                     sluglineHTMLTempString = "";
-                    sluglineTempObject = {"slugline_id": "", "slugline_locations":[], "slugline_characters":[], "slugline_elements":[], "slugline_elements_data":[], "slugline_heading": {}, "slugline_body": [], "slugline_htmlcontent": "", "slugline_breakdown_htmlcontent": "", "breakdown_reset": "N"};
+                    sluglineTempObject = {"slugline_id": "", "slugline_locations":[], "slugline_count":[], "slugline_characters":[], "slugline_elements":[], "slugline_elements_data":[], "slugline_heading": {}, "slugline_body": [], "slugline_htmlcontent": "", "slugline_breakdown_htmlcontent": "", "breakdown_reset": "N"};
 
                     sceneTitleTempObject["scene_body"] = tempSluglineArray;
                     sceneTitleTempObject["htmlcontent"] = sceneTitleHTMLTempString;
@@ -724,12 +726,13 @@ export class StoryeditorComponent {
                         }
                         sluglineTempObject["slugline_htmlcontent"] = sluglineHTMLTempString;
                         sluglineTempObject["slugline_locations"] = sluglineLocationTempArray;
+                        sluglineTempObject["slugline_count"] = sluglineCountTempArray;
                         sluglineTempObject["slugline_characters"] = sluglineCharacterTempArray;
                         tempSluglineArray.push(sluglineTempObject);//insert previous slugline temp json top main json object
 
-                        sluglineBodyTempArray = [], sluglineLocationTempArray = [], sluglineCharacterTempArray = [];
+                        sluglineBodyTempArray = [], sluglineLocationTempArray = [], sluglineCountTempArray = [] , sluglineCharacterTempArray = [];
                         sluglineHTMLTempString = "";
-                        sluglineTempObject = {"slugline_id": "", "slugline_locations":[], "slugline_characters":[], "slugline_elements":[], "slugline_elements_data":[], "slugline_heading": {}, "slugline_body": [], "slugline_htmlcontent": "", "slugline_breakdown_htmlcontent": "", "breakdown_reset": "N"};
+                        sluglineTempObject = {"slugline_id": "", "slugline_locations":[], "slugline_count":[], "slugline_characters":[], "slugline_elements":[], "slugline_elements_data":[], "slugline_heading": {}, "slugline_body": [], "slugline_htmlcontent": "", "slugline_breakdown_htmlcontent": "", "breakdown_reset": "N"};
                     }
                     var sluglineScript = StoryeditorComponent.getSluglineHeadingInfo(domNodeObject.innerHTML);
                     //console.log(sluglineScript);
@@ -808,7 +811,7 @@ export class StoryeditorComponent {
                             tempBodyTypeJson.revision = selectedRevisionId;
                         }
                     }
-                    sluglineBodyTempArray.push(tempBodyTypeJson);
+                    sluglineBodyTempArray.push(tempBodyTypeJson); //start
                     if(blockType == "character") {
                         let characterName = domNodeObject.innerHTML.toLowerCase();
                         if(sluglineCharacterTempArray.indexOf(characterName) === -1) {
@@ -847,6 +850,7 @@ export class StoryeditorComponent {
     }
     sluglineTempObject["slugline_htmlcontent"] = sluglineHTMLTempString;
     sluglineTempObject["slugline_locations"] = sluglineLocationTempArray;
+    sluglineTempObject["slugline_count"] = sluglineCountTempArray;
     sluglineTempObject["slugline_characters"] = sluglineCharacterTempArray;
     tempSluglineArray.push(sluglineTempObject);//insert previous slugline temp json top main json object
 
