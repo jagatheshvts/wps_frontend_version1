@@ -3,7 +3,7 @@
       <!-- <button type="button" class="btn btn-outline-success"> -->
       <div class="picking">
           <h4 style="margin-bottom: 3px;">Element Name</h4>
-          <input [(ngModel)]="selectedText" placeholder="add element" class="elein">
+          <input [(ngModel)]="selectedElementText" placeholder="add element" class="elein">
       </div>
       <div class="quntity">
           <h4 style="margin-bottom: 3px;">Qty</h4>
@@ -50,11 +50,11 @@
       </div>
 
   <div class="but" style="margin: 15px 15px 25px 15px; text-align: center" *ngIf='textType == "Create"'>
-      <button type="button" class="butcss1" [disabled]="!selectedTagCategory" (click)="addElement()">Add Element</button>
+      <button type="button" class="butcss1" [disabled]="popupSubmitDisableButton" (click)="addElement()">Add Element</button>
   </div>
   <div style="margin: 15px 15px 25px 15px; text-align: center" *ngIf='textType == "Edit"'>
-      <button type="button" class="butcss1" style="margin-right: 10px !important;" [disabled]="!selectedTagCategory" (click)="updateElement()">Update</button>
-      <button type="button" class="butcss1" [disabled]="!selectedTagCategory" (click)="removeElement()">Remove</button>
+      <button type="button" class="butcss1" style="margin-right: 10px !important;" [disabled]="popupSubmitDisableButton" (click)="updateElement()">Update</button>
+      <button type="button" class="butcss1" [disabled]="popupSubmitDisableButton" (click)="removeElement()">Remove</button>
   </div>
   <!-- <div class="butcss1" style="margin: 10px" *ngIf='textType == "Edit"'>
 
