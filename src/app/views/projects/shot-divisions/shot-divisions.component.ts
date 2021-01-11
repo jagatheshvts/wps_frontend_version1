@@ -476,48 +476,156 @@ export class ShotDivisionsComponent implements OnInit {
     modalRef.componentInstance.selectedText = labels[0];
     modalRef.result.then((result) => {
       //console.log(result, 'this.Title', labels);
-
       this.Title = labels;
+      console.log(this.project_id, this.document_id, user.id, this.SD_scene_id)
+      this.ShotDivisonService.findscript(this.project_id, this.document_id, user.id, this.SD_scene_id)
+        .subscribe(
+          data => {
+            console.log('findscript', data.script);
 
-      if(this.listviewlines.length<=0){
-        let SD = [{
-          slugline_id: this.SD_slugline_id,
-          shotFrom: 'Script',
-          SLPosition: (this.listviewlines.length + 1),
-          shotType: result[0],
-          ShotHighlight: this.Title[0],
-        }];
-        let shotdivision = [{
-          ShotDivision: SD,
-          scene_id: this.SD_scene_id,
-        }];
-        //this.stringifiedData = JSON.stringify({ shotType: result, ShotHighlight: this.Title });
-        // console.log("With Stringify :", this.stringifiedData);
-        // console.log(shotdivision);
-        $("#SL_heads").load(location.href + "#SL_heads");
-        let MainData = {
-          shotdivision: shotdivision,
-          project_id: this.project_id,
-          document_id: this.document_id,
-          userId: user.id,
-          // scene_id: this.SD_scene_id,
-          // slugline_id: this.SD_slugline_id,
-        }
-        this.SaveShotDivision(MainData);
-      }
-      else{
-        let SD = {
-          slugline_id: this.SD_slugline_id,
-          shotFrom: 'Script',
-          SLPosition: (this.listviewlines.length + 1),
-          shotType: result[0],
-          ShotHighlight: this.Title[0],
-        };
-        this.listviewlines[0].shotList[0].ShotDivision.push(SD)
-        let updateMainData = this.listviewlines[0].shotList[0].ShotDivision;
-        this.UpdateShotDivision(this.listviewlines);
+            if (data.script == 0) {  // if script not exist it will save as new document
+              let SD = [{
+                slugline_id: this.SD_slugline_id,
+                SDlistofslugline: [{
+                  shotFrom: 'Script',
+                  SLPosition: (this.listviewlines.length + 1),
+                  shotType: result[0],
+                  ShotHighlight: this.Title[0],
+                }]
+              }];
 
-      }
+              let shotdivision = [{
+                ShotDivision: SD,
+                scene_id: this.SD_scene_id,
+              }];
+
+              $("#SL_heads").load(location.href + "#SL_heads");
+              let MainData = {
+                shotdivision: shotdivision,
+                project_id: this.project_id,
+                document_id: this.document_id,
+                userId: user.id,
+              }
+              this.SaveShotDivision(MainData);
+            }
+            else if (data.script == 1) {
+              let SD = {
+                slugline_id: this.SD_slugline_id,
+                SDlistofslugline: {
+                  shotFrom: 'Script',
+                  SLPosition: (this.listviewlines.length + 1),
+                  shotType: result[0],
+                  ShotHighlight: this.Title[0],
+                }
+              };
+
+              let SD_Data = {
+                shotdivision:SD,
+                projectId:this.project_id,
+                documentId:this.document_id,
+                userId: user.id,
+                scene_id:this.SD_scene_id,
+              }
+
+              this.listviewlines[0].shotList.ShotDivision.SDlistofslugline.push(SD.SDlistofslugline)
+              // this.listviewlines[0].shotList.ShotDivision.push(SD)
+              console.log("slugline-------",this.listviewlines)
+              this.UpdateShotDivision(this.listviewlines, "slugline");
+            }
+            else if (data.script == 2) {
+              let SD = [{
+                slugline_id: this.SD_slugline_id,
+                SDlistofslugline: [{
+                  shotFrom: 'Script',
+                  SLPosition: (this.listviewlines.length + 1),
+                  shotType: result[0],
+                  ShotHighlight: this.Title[0],
+                }]
+              }];
+
+              let shotdivision = {
+                ShotDivision: SD,
+                scene_id: this.SD_scene_id,
+              };
+
+              let SD_Data = {
+                shotdivision:shotdivision,
+                projectId:this.project_id,
+                documentId:this.document_id,
+                userId: user.id,
+              }
+              console.log("update scene---------" ,SD_Data)
+              this.UpdateShotDivision(SD_Data, "scene");
+            }
+          }
+        );
+
+      // this.Title = labels;
+
+      // if (this.listviewlines.length <= 0) {
+      //   // let SDlistofslugline=[{
+      //   //   shotFrom: 'Script',
+      //   //   SLPosition: (this.listviewlines.length + 1),
+      //   //   shotType: result[0],
+      //   //   ShotHighlight: this.Title[0],
+      //   // }];
+
+      //   // let sluglinelist = [{
+      //   //   slugline_id: this.SD_slugline_id,
+      //   //   SDlistofslugline:SDlistofslugline,
+      //   // }];
+
+      //   let SD = [{
+      //     slugline_id: this.SD_slugline_id,
+      //     SDlistofslugline: [{
+      //       shotFrom: 'Script',
+      //       SLPosition: (this.listviewlines.length + 1),
+      //       shotType: result[0],
+      //       ShotHighlight: this.Title[0],
+      //     }]
+      //   }];
+
+      //   let shotdivision = [{
+      //     ShotDivision: SD,
+      //     scene_id: this.SD_scene_id,
+      //   }];
+      //   //this.stringifiedData = JSON.stringify({ shotType: result, ShotHighlight: this.Title });
+      //   // console.log("With Stringify :", this.stringifiedData);
+      //   // console.log(shotdivision);
+      //   $("#SL_heads").load(location.href + "#SL_heads");
+      //   let MainData = {
+      //     shotdivision: shotdivision,
+      //     project_id: this.project_id,
+      //     document_id: this.document_id,
+      //     userId: user.id,
+      //     // scene_id: this.SD_scene_id,
+      //     // slugline_id: this.SD_slugline_id,
+      //   }
+      //   this.SaveShotDivision(MainData);
+      // }
+      // else {
+      //   // let SD = {
+      //   //   shotFrom: 'Script',
+      //   //   SLPosition: (this.listviewlines.length + 1),
+      //   //   shotType: result[0],
+      //   //   ShotHighlight: this.Title[0],
+      //   // };
+      //   let SD = {
+      //     slugline_id: this.SD_slugline_id,
+      //     SDlistofslugline: [{
+      //       shotFrom: 'Script',
+      //       SLPosition: (this.listviewlines.length + 1),
+      //       shotType: result[0],
+      //       ShotHighlight: this.Title[0],
+      //     }]
+      //   };
+      //   // this.listviewlines[0].shotList[0].ShotDivision[0].SDlistofslugline.push(SD)
+      //   this.listviewlines[0].shotList[0].ShotDivision.push(SD)
+
+      //   let updateMainData = this.listviewlines[0].shotList[0].ShotDivision;
+      //   this.UpdateShotDivision(this.listviewlines);
+
+      // }
       console.log(this.listviewlines);
 
     }, (reason) => {
@@ -547,9 +655,9 @@ export class ShotDivisionsComponent implements OnInit {
         });
   }
 
-  UpdateShotDivision(updateMainData) {
+  UpdateShotDivision(updateMainData, mode) {
     this.loading = true;
-    this.ShotDivisonService.UpdateShotDivision(updateMainData)
+    this.ShotDivisonService.UpdateShotDivision(updateMainData, mode)
       .subscribe(
         data => {
           //console.log(data);

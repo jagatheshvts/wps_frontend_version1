@@ -16,6 +16,7 @@ import { RowContext } from '@angular/cdk/table';
 import clonedeep from 'lodash.clonedeep';
 import { ShootingModalComponent } from '../shootingModal/shooting-modal.component';
 import { Key } from 'protractor';
+import { SortCriteria } from './sort.pipe';
 // import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 
 let arr1 = {
@@ -46,6 +47,7 @@ export class ShootingScheduleComponent implements OnInit {
 
   public documentEditor: DocumentEditorComponent;
   closeResult = '';
+  public criteria: SortCriteria;
 
   //@ViewChild('div') hello: ElementRef;
   @ViewChild('table') table1: MatTable<any>;
@@ -91,6 +93,8 @@ export class ShootingScheduleComponent implements OnInit {
   _alldata: any[];
   break;
 
+  showMyContainer: boolean = false;
+
   connectedTo = [];
 
   constructor(
@@ -108,7 +112,16 @@ export class ShootingScheduleComponent implements OnInit {
  
     this.displayedColumns = ['sceneno', 'sluglineid', 'context', 'setting', 'sequence', 'castid', 'shootloctaion', 'pages', 'esth'];
     // this.groupByColumns = ['sceneno'];
+    this.testsort('sceneno', false);
    }
+
+   testsort(sortby, value){
+     debugger
+   this.criteria = {
+    property: sortby,
+    descending: value
+  };
+}
 
   ngOnInit() {
     this.project_id = localStorage.getItem('projectId');

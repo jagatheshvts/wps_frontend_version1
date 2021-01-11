@@ -26,9 +26,16 @@
                     triggers="mouseenter:mouseleave"><i class="i-Receipt-4 iconcss"></i></button>
                    <!-- (click)="AddShotcamera()" -->
                    <mat-menu #Sortmenu="matMenu">
-                    <button mat-menu-item style="outline: none;" (click)="groupBy($event, 'sceneno');">Scene No.</button>
-                    <button mat-menu-item style="outline: none;" (click)="groupBy($event, 'sluglineid');">Slugline No.</button>
-                    <button mat-menu-item style="outline: none;" (click)="groupBy($event, 'sequence');">sequence</button>
+                    <button mat-menu-item style="outline: none;" 
+                    (click)="testsort('sceneno', criteria.descending = !criteria.descending);">Scene No.</button>
+                    <button mat-menu-item style="outline: none;" 
+                    (click)="testsort('sluglineid', criteria.descending = !criteria.descending);">Slugline No.</button>
+                    <button mat-menu-item style="outline: none;" 
+                    (click)="testsort('sequence', criteria.descending = !criteria.descending);">sequence</button>
+                    <button mat-menu-item style="outline: none;" 
+                    (click)="testsort('setting', criteria.descending = !criteria.descending);">SL Setting</button>
+                    <button mat-menu-item style="outline: none;" 
+                    (click)="testsort('shootloctaion', criteria.descending = !criteria.descending);">Location</button>
                 </mat-menu>
 
                   <button class="butcss1 cls" [matMenuTriggerFor]="menu">ooo</button>
@@ -71,7 +78,7 @@
         <div id="{{movies.key}}" cdkDropList class="example-list hi"
         [cdkDropListData]="movies.value" [cdkDropListConnectedTo]="connectedTo"
         (cdkDropListDropped)="drop($event)" #div >
-        <div class="example-box hello" *ngFor="let movie of movies.value; let i = index" cdkDrag>
+        <div class="example-box hello" *ngFor="let movie of movies.value | sort: criteria; let i = index " cdkDrag>
           <div class="col-md-12 row" style="width: 100%;" >
             <div class="col-md-1">{{movie.sceneno}}</div>
             <div class="col-md-1" style="padding: 0px;">{{movie.sluglineid}}</div>

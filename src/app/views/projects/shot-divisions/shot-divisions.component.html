@@ -91,8 +91,8 @@
     <div class="screenplayContentDiv" *ngIf="ScriptView">
       <div class="SL_heads">
         <div *ngFor="let Title of this.listviewlines; let i = index">
-          <div class='cs_title' *ngIf="Title.shotList[0].shotFrom == 'Script'" (click)='HighlightSD(Title.shotList[0].ShotHighlight,$event)' [ngClass]="{ 'Highlight': i == Highlightindex }">
-            {{Title.shotList[0].ShotHighlight.SD_title}}
+          <div class='cs_title' *ngIf="Title.shotList.ShotDivision.SDlistofslugline[i].shotFrom == 'Script'" (click)='HighlightSD(Title.shotList.ShotDivision.SDlistofslugline[i].ShotHighlight,$event)' [ngClass]="{ 'Highlight': i == Highlightindex }">
+            {{Title.shotList.ShotDivision.SDlistofslugline[i].ShotHighlight.SD_title}}
           </div>
         </div>
       </div>
