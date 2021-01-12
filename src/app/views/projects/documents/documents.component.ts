@@ -31,8 +31,8 @@ export class DocumentsComponent implements OnInit {
   modalReference : any;
   categoryFormControl: FormGroup;
   documentNameControl = new FormControl('', [Validators.required]);
-  button: boolean=false
   page : any;
+  isButtonVisible = false;
 
  constructor( 
    private formBuilder: FormBuilder, 
@@ -54,10 +54,14 @@ export class DocumentsComponent implements OnInit {
     localStorage.removeItem('documentId');
     this.Activatedroute.paramMap.subscribe(params => { 
       this.project_id = params.get('project_id'); 
-      this.page = params.get('data');
-      console.log(this.page);
+      this.page = params.get('data'); 
       this.fetchProjectDocuments();
     });
+
+    if(this.page === "WritePlan")
+    {
+      this.isButtonVisible = true
+    }
 
     this.projectId = localStorage.getItem('projectId');
     console.log(localStorage.getItem('projectId'));
@@ -199,42 +203,45 @@ export class DocumentsComponent implements OnInit {
       queryParams: { 'project_id': projectId }
     };*/
     
-    // Navigate to the screenplay page with extras
-    this.hidebutton();
-
+    // Navigate to the screenplay page with extra
     this.router.navigate(['/projects/breakdown'])
     localStorage.setItem('documentId', documentId);
-
-  }
-
-  hidebutton(){
-    this.button=!this.button
+    this.isButtonVisible = false
   }
 
   breakdownsummary(projectId, documentId){
     this.router.navigate(['/projects/breakdownsummary'])
     localStorage.setItem('documentId', documentId);
+    this.isButtonVisible = false
+
   }
 
   shotlisting(projectId, documentId){
     this.router.navigate(['/projects/shot-divisions'])
     localStorage.setItem('documentId', documentId);
+    this.isButtonVisible = false
+
   }
 
   shootschedule(projectId, documentId){
     this.router.navigate(['/projects/shooting-schedule'])
     localStorage.setItem('documentId', documentId);
+    this.isButtonVisible = false
+
   }
+
 
 onCheck(projectId, documentId)
 {
   if(this.page === "WritePlan")
   {
     this.gotoscreenplay(projectId, documentId);
+    
   }
   else if(this.page === "Breakdown")
   {
     this.breakdown(projectId, documentId);
+
   }
   if (this.page === "Breakdownsummary") {
     this.breakdownsummary(projectId, documentId);
