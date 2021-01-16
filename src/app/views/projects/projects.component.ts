@@ -23,12 +23,6 @@ import { toUnicode } from 'punycode';
 
 export class ProjectsComponent implements OnInit {
 
-  @Input()
-  @Output() notify:EventEmitter<boolean> = new EventEmitter<boolean>();
-
-   onClick(): void{
-     this.notify.emit(this.hideButtons = true);
-   }
 
   allSelected: boolean;
 
@@ -39,13 +33,11 @@ export class ProjectsComponent implements OnInit {
   returnUrl: string;
   projectDIV = true;
   ProjectDashboard = false;
-  hideButtons = false;
   moduleInnerLoading: boolean = false;
   toggle:boolean = true;
   url = "../../../assets/images/project_logo/joker.png";
   fileToUpload: File = null;
   projects: any[] = [];
-
   project_id: string = null;
   document_id: string = null;
 
