@@ -693,7 +693,7 @@ export class StoryeditorComponent {
                     "type": blockType,
                     "numbering": currentSceneTitleNumber,
                     "content": {
-                        "en":  domNodeObject.innerHTML
+                        "en":  domNodeObject.innerHTML.replace(/(<([^>]+)>)/gi, "")
                     }
                 };
                 //console.log(tempHeadingTempJson);
@@ -743,7 +743,7 @@ export class StoryeditorComponent {
                         sluglineHTMLTempString = "";
                         sluglineTempObject = {"slugline_id": "", "slugline_locations":[], "slugline_count":[], "slugline_characters":[], "slugline_elements":[], "slugline_elements_data":[], "slugline_heading": {}, "slugline_body": [], "slugline_htmlcontent": "", "slugline_breakdown_htmlcontent": "", "breakdown_reset": "N"};
                     }
-                    var sluglineScript = StoryeditorComponent.getSluglineHeadingInfo(domNodeObject.innerHTML);
+                    var sluglineScript = StoryeditorComponent.getSluglineHeadingInfo(domNodeObject.innerHTML.replace(/(<([^>]+)>)/gi, ""));
                     //console.log(sluglineScript);
                     var tempHeadingTempJson = {
                         "div_id": divId,
@@ -751,7 +751,7 @@ export class StoryeditorComponent {
                         "offset_height": parseInt(domNodeObject.offsetHeight) + parseInt(marginHeight),
                         "numbering": currentSluglineNumber,
                         "content": {
-                            "en":  domNodeObject.innerHTML
+                            "en":  domNodeObject.innerHTML.replace(/(<([^>]+)>)/gi, "")
                         },
                         "context": {
                             "en": sluglineScript ? sluglineScript.sluglineType : ""
@@ -822,7 +822,7 @@ export class StoryeditorComponent {
                     }
                     sluglineBodyTempArray.push(tempBodyTypeJson); //start
                     if(blockType == "character") {
-                        let characterName = domNodeObject.innerHTML.toLowerCase();
+                        let characterName = domNodeObject.innerHTML.replace(/(<([^>]+)>)/gi, "").toLowerCase();
                         if(sluglineCharacterTempArray.indexOf(characterName) === -1) {
                             sluglineCharacterTempArray.push(characterName);
                         }
