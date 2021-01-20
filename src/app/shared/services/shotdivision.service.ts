@@ -19,6 +19,15 @@ export class ShotDivisonService {
     this.userSubject = new BehaviorSubject<User>(JSON.parse(localStorage.getItem('user')));
     this.user = this.userSubject.asObservable();
   }
+  
+  findAndUpdateShotDivision(MainData) {
+    console.log(MainData);
+    return this.http.post<any>(`${environment.apiUrl}/scenes/findAndUpdateShotDivision`, {MainData: MainData })
+      .pipe(map(responseData => {
+        console.log(responseData);
+        return responseData;
+      }));
+  }
 
   SaveShotDivision(MainData) {
     debugger

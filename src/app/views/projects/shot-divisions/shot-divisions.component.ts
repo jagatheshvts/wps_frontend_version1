@@ -13,6 +13,8 @@ import * as uuid from 'uuid';
 import { ShotpopupComponent } from '../shot-divisions/shotpopup/shotpopup.component';
 import { ShotDivisonService } from '@app/shared/services/shotdivision.service';
 import { CdkDragDrop, moveItemInArray, transferArrayItem } from '@angular/cdk/drag-drop';
+import { EncrDecrService } from '@app/shared/services/encrypt.service';
+import { environment } from '../../../../environments/environment';
 // import * as $ from 'jquery';
 declare var angular: any;
 declare var $: any;
@@ -103,6 +105,7 @@ export class ShotDivisionsComponent implements OnInit {
     private Activatedroute: ActivatedRoute,
     private toastr: ToastrService,
     private ShotDivisonService: ShotDivisonService,
+    private EncryptService: EncrDecrService
   ) {
 
   }
@@ -259,7 +262,7 @@ export class ShotDivisionsComponent implements OnInit {
   removeHeaderDiv(slugline_htmlcontent) {
     //Removing Header div from html content
     var el = document.createElement('div');
-    el.innerHTML = this.selectedSlugline['slugline_htmlcontent'];
+    el.innerHTML = this.EncryptService.get(environment.wpsEncryptKey, this.selectedSlugline['slugline_htmlcontent']);
     el.querySelectorAll('div').forEach(function (item, index) {
       if (item.className == "divblottype_0") {
         item.parentNode.removeChild(item);
@@ -475,10 +478,35 @@ export class ShotDivisionsComponent implements OnInit {
 
     modalRef.componentInstance.selectedText = labels[0];
     modalRef.result.then((result) => {
-      //console.log(result, 'this.Title', labels);
+      console.log(result[0], this.Title[0], labels, this.listviewlines);
       this.Title = labels;
-      console.log(this.project_id, this.document_id, user.id, this.SD_scene_id)
-      this.ShotDivisonService.findscript(this.project_id, this.document_id, user.id, this.SD_scene_id)
+      console.log(this.project_id, this.document_id, user.id, this.SD_scene_id, this.SD_slugline_id);
+      let SD_data = [{
+        slugline_id: this.SD_slugline_id,
+        SDlistofslugline: [{
+          shotFrom: 'Script',
+          //SLPosition: (this.listviewlines.length + 1),
+          shotType: result[0],
+          ShotHighlight: this.Title[0],
+        }]
+      }];
+      let MainData = {
+        project_id: this.project_id,
+        document_id: this.document_id,
+        userId: user.id,
+        scene_id: this.SD_scene_id,
+        slugline_id: this.SD_slugline_id,
+        shot_division_data: SD_data
+      }
+      console.log(MainData);
+
+      this.ShotDivisonService.findAndUpdateShotDivision(MainData)
+        .subscribe(
+          data => {
+            console.log('resultData', data);
+          }
+        );
+      /*this.ShotDivisonService.findscript(this.project_id, this.document_id, user.id, this.SD_scene_id)
         .subscribe(
           data => {
             console.log('findscript', data.script);
@@ -583,7 +611,7 @@ export class ShotDivisionsComponent implements OnInit {
               this.UpdateShotDivision(SD_Data, "NewSlugline");
             }
           }
-        );
+        );*/
 
       // this.Title = labels;
 
