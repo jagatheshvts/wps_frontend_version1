@@ -13,8 +13,11 @@ import * as uuid from 'uuid';
 import { ShotpopupComponent } from '../shot-divisions/shotpopup/shotpopup.component';
 import { ShotDivisonService } from '@app/shared/services/shotdivision.service';
 import { CdkDragDrop, moveItemInArray, transferArrayItem } from '@angular/cdk/drag-drop';
+import { ShootingModalComponent } from '../shootingModal/shooting-modal.component';
 import { EncrDecrService } from '@app/shared/services/encrypt.service';
 import { environment } from '../../../../environments/environment';
+
+
 // import * as $ from 'jquery';
 declare var angular: any;
 declare var $: any;
@@ -26,6 +29,7 @@ import {
   IMenuItem,
   IChildItem
 } from '@app/shared/services/navigation.service';
+import { ShootingScheduleService } from '@app/shared/services/shooting-schedule.service';
 
 var classname = [document.getElementsByClassName("cs_title")];
 
@@ -91,9 +95,12 @@ export class ShotDivisionsComponent implements OnInit {
   sluglineposition: string;
   selectedSceneName: string;
   updateposision: any[];
+  _serviceData: any[];
+
 
   @ViewChild('document_editor')
   public documentEditor: DocumentEditorComponent;
+  SluglineShootlocations: any;
   constructor(
     private modalService: NgbModal,
     private share: ShareService,
@@ -105,13 +112,15 @@ export class ShotDivisionsComponent implements OnInit {
     private Activatedroute: ActivatedRoute,
     private toastr: ToastrService,
     private ShotDivisonService: ShotDivisonService,
+    protected shootingScheduleService: ShootingScheduleService,
     private EncryptService: EncrDecrService
+
   ) {
 
   }
 
   ngOnInit(): void {
-    debugger
+    // debugger
     this.project_id = localStorage.getItem('projectId');
     this.document_id = localStorage.getItem('documentId');
     this.check();
@@ -247,6 +256,7 @@ export class ShotDivisionsComponent implements OnInit {
 
               this.SD_slugline_id = this.selectedSlugline['slugline_id'];
               this.SluglineHeading = this.selectedSlugline['slugline_heading'].content.en;
+              this.SluglineShootlocations = this.selectedSlugline['slugline_locations'];
 
               this.fetchShotdivision();
 
@@ -823,6 +833,37 @@ export class ShotDivisionsComponent implements OnInit {
     }, (reason) => {
       console.log('Err!', reason);
 
+    });
+  }
+
+  openFormModal(sluglineid) {
+    this.modalService.open(ShootingModalComponent, { ariaLabelledBy: 'modal-basic-title' })
+    .result.then((result) => {
+      if(result != 'close') {
+        //this.getAllProjects();
+        console.log(result[0].loc_name , sluglineid); 
+        sluglineid.shootloctaion = result[0].loc_name;
+        //this.selectedSlugline = sluglineid;
+        // console.log(sluglineid);
+        // console.log(this._serviceData);
+        // var locData = this._serviceData[0].dayunassigned;
+        var locData = this._serviceData;
+        this.shootingScheduleService.updateshootingscheduleById('5fd319f45a6a5c12f9ed41c3', locData)
+        .subscribe(
+          data => {
+          if(data.success == true) {
+              this.toastr.success(data.msg, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
+              this.GetSceneInfo();
+          }
+          this.loading = false;
+      },
+      error => {
+          this.toastr.error('Something went wrong. Try again later', 'Error!', { timeOut: 3000, closeButton: true, progressBar: true });
+          this.loading = false;
+      });
+      }
+    }, (reason) => {
+      console.log('Err!', reason);
     });
   }
 }

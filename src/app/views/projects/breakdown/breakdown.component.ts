@@ -12,6 +12,8 @@ import { ToastrService } from 'ngx-toastr';
 import { EncrDecrService } from '@app/shared/services/encrypt.service';
 import { Router, ActivatedRoute } from '@angular/router';
 import { environment } from '../../../../environments/environment';
+import { ShootingModalComponent } from '../shootingModal/shooting-modal.component';
+
 import * as uuid from 'uuid';
 declare var angular: any;
 declare var $: any;
@@ -21,6 +23,7 @@ import {
   IChildItem
 } from '@app/shared/services/navigation.service';
 import { MatLineSetter } from '@angular/material/core';
+import { ShootingScheduleService } from '@app/shared/services/shooting-schedule.service';
 
 @Component({
   selector: 'app-breakdown',
@@ -31,6 +34,7 @@ import { MatLineSetter } from '@angular/material/core';
 
 })
 
+//ok
 
 @Injectable({
   providedIn: 'root'
@@ -51,7 +55,9 @@ export class BreakdownComponent implements OnInit {
     private router: Router,
     private navigationService: NavigationService,
     private Activatedroute:ActivatedRoute,
-    private EncryptService: EncrDecrService
+    private EncryptService: EncrDecrService,
+    protected shootingScheduleService: ShootingScheduleService,
+
     ) {
 
   }
@@ -96,6 +102,9 @@ export class BreakdownComponent implements OnInit {
   linescountroundvalue : number;
   linessum : number;
   linedena : number;
+  _serviceData: any[];
+  loading = false;
+
 
   popupOpened: boolean = false;
 
@@ -277,7 +286,7 @@ export class BreakdownComponent implements OnInit {
               
                 setTimeout(() => {
                    this.calculateNumberOfLines();
-                 }, 100);
+                 }, 500);
             }
 
             this.moduleInnerLoading = false;
@@ -306,6 +315,37 @@ export class BreakdownComponent implements OnInit {
 
     document.getElementById('open_sfdt').click();
   }
+
+  // openFormModal(sluglineid) {
+  //   this.modalService.open(BreakdownComponent, { ariaLabelledBy: 'modal-basic-title' })
+  //   .result.then((result) => {
+  //     if(result != 'close') {
+  //       //this.getAllProjects();
+  //       console.log(result[0].loc_name , sluglineid); 
+  //       sluglineid.shootloctaion = result[0].loc_name;
+  //       // console.log(sluglineid);
+  //       // console.log(this._serviceData);
+  //       // var locData = this._serviceData[0].dayunassigned;
+  //       var locData = this._serviceData;
+  //       this.shootingScheduleService.updateshootingscheduleById('5fd319f45a6a5c12f9ed41c3', locData)
+  //       .subscribe(
+  //         data => {
+  //         //console.log(data);
+  //         if(data.success == true) {
+  //             this.toastr.success(data.msg, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
+  //             // this.loaddata();
+  //         }
+  //         this.loading = false;
+  //     },
+  //     error => {
+  //         //this.toastr.error('Something went wrong. Try again later', 'Error!', { timeOut: 3000, closeButton: true, progressBar: true });
+  //         this.loading = false;
+  //     });
+  //     }
+  //   }, (reason) => {
+  //     console.log('Err!', reason);
+  //   });
+  // }
 
   public selectSlugLine(slugline_id: any) {
     this.choosenSlugLine = slugline_id;
@@ -337,7 +377,7 @@ export class BreakdownComponent implements OnInit {
     }
     setTimeout(() => {
       this.calculateNumberOfLines();   // calling fnction to calculate height 
-    }, 100);
+    }, 500);
 
   }
 
@@ -1041,6 +1081,38 @@ export class BreakdownComponent implements OnInit {
     this.selectedSortOrder = newSortOrder;
     alert(this.selectedSortOrder);
   }
+
+  openFormModal(sluglineid) {
+    this.modalService.open(ShootingModalComponent, { ariaLabelledBy: 'modal-basic-title' })
+    .result.then((result) => {
+      if(result != 'close') {
+        //this.getAllProjects();
+        console.log(result[0].loc_name , sluglineid); 
+        sluglineid.shootloctaion = result[0].loc_name;
+        //this.selectedSlugline = sluglineid;
+        // console.log(sluglineid);
+        // console.log(this._serviceData);
+        // var locData = this._serviceData[0].dayunassigned;
+        var locData = this._serviceData;
+        this.shootingScheduleService.updateshootingscheduleById('5fd319f45a6a5c12f9ed41c3', locData)
+        .subscribe(
+          data => {
+          if(data.success == true) {
+              this.toastr.success(data.msg, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
+              this.GetSceneInfo();
+          }
+          this.loading = false;
+      },
+      error => {
+          this.toastr.error('Something went wrong. Try again later', 'Error!', { timeOut: 3000, closeButton: true, progressBar: true });
+          this.loading = false;
+      });
+      }
+    }, (reason) => {
+      console.log('Err!', reason);
+    });
+  }
+  
 }
 
 export class NgbdModalBasic {

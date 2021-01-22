@@ -14,7 +14,7 @@
       </ul>
     </div>
     <div class="col-md-5 text-right">
-      <input id="open_sfdt" #open_sfdt class="btn btn-outline-secondary m-1" style="position:fixed; left:-100em"
+      <!-- <input id="open_sfdt" #open_sfdt class="btn btn-outline-secondary m-1" style="position:fixed; left:-100em"
         type="file" (change)="onFileChange($event)" accept=".sfdt" />
 
       <button ejs-button (click)="onFileOpenClick()" ejs-class="btn btn-outline-secondary m-1" tooltip
@@ -26,7 +26,7 @@
       <button type="button" ejs-class="btn btn-outline-secondary m-1 pop" ngbPopover="Share" tooltip='share'
         triggers="mouseenter:mouseleave" class="butcss1 with-marigin-right" (click)="open(sharewindow)"><i
           class="i-Share"></i>
-      </button>
+      </button> -->
 
       <button class="butcss1 cls" [matMenuTriggerFor]="menu">ooo</button>
       <mat-menu #menu="matMenu">
@@ -61,19 +61,20 @@
                     <div class="col-md-4">
                       <h4 class="topheadshot headermargin">{{selectedSlugline.slugline_heading.setting.en}}</h4>
                     </div>
-                    <div class="col-md-2">
+                    <div class="col-md-1" style="padding-left: 0px;">
                       <h4 class="topheadshot headermargin">{{selectedSlugline.slugline_heading.sequence.en}}</h4>
                     </div>
-                    <div class="col-md-3" style="display: flex;">
-                      <span class="material-icons headermargin"
+                    <div class="col-md-3" style="display: contents;">
+                      <span class="material-icons loc headermargin"
                         style="font-size: 18px;padding: 2px 4px 0px 0px;">location_on</span>
-                      <h4 class="topheadshot headermargin">{{selectedSlugline.slugline_locations}}</h4>
+                        <div *ngIf='selectedSlugline.shootloctaion != ""' class=" topheadshott headermargin"(click)="openFormModal(selectedSlugline)">{{selectedSlugline.shootloctaion}}</div>
+                      <h4 *ngIf='!selectedSlugline.shootloctaion' class="asslocation topheadshott headermargin" (click)="openFormModal(selectedSlugline)">Assign Location</h4>
                     </div>
                   </div>
                 </div>
               </div>
               <div class="col-md-4">
-                <div style="margin-top: -6px;margin-right: 17px; float: left;">
+                <div style="margin-top: -6px; float: left;">
                   <button type="button" class="butcss3 headermargin" style="margin-right: 7px;"
                     (click)="ShowScriptView()">Script</button>
                   <button type="button" class="butcss3 headermargin" style="margin-right: 7px;"
@@ -386,5 +387,31 @@
     <div class="grow-column">
       <p>INVITE NEW MEMBERS</p>
     </div>
+  </div>
+</ng-template>
+
+
+<ng-template #assignlocation let-modal>
+  <div class="modal-header">
+    <h4 class="modal-title" id="modal-basic-title">Modal Basic</h4>
+    <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+  <div class="modal-body">
+
+    <div class="row">
+      <div class="col-md-12">
+        <div class="form-group">
+          <label for="place">Search Google Place</label>
+          <input type="text" class="form-control" id="place" #search [formControl]="searchControl" autocomplete="off" autocapitalize="off" spellcheck="off">
+        </div>
+      </div>
+    </div>
+    
+
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-outline-dark btn-rounded" (click)="modal.close('Save click')">Save</button>
   </div>
 </ng-template>

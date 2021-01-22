@@ -525,7 +525,15 @@ a {
 cursor: pointer;
 padding: 0px;
 }
+.asslocation{
+  // padding: 5px;
+  cursor: pointer;
+}
 
+.asslocation:hover{
+  // text-decoration: underline;
+  color: #599cca;
+}
 .container.scene-elementlist {
   height: auto;
   //width: 350px;
@@ -548,9 +556,14 @@ padding: 0px;
 .header-selection-shot {
 	// margin-top: 15px;
   // margin-left: 10px;
-  padding-top: 10px;
-  cursor: pointer;
   // height: 50px !important;
+  margin-top: 10px !important;
+  margin-left: 0px !important;
+  // padding-top: 14px !important;
+  cursor: pointer !important;
+  height: 50px !important;
+  // margin-right: 15px !important;
+  margin-bottom: 10px !important;
 }
 
 .scene-selection {
@@ -928,6 +941,15 @@ background-color:#ffffff !important;
   text-transform: uppercase !important;
   text-overflow: ellipsis;
     white-space: nowrap;
+    overflow: hidden !important;
+}
+
+.topheadshott{
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  // text-overflow: ellipsis;
+    // white-space: nowrap;
     overflow: hidden !important;
 }
 .mat-tab-header-pagination-controls-enabled .mat-tab-header-pagination{

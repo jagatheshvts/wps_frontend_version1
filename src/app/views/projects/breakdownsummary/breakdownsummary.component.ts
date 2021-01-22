@@ -55,400 +55,400 @@ export class BreakdownsummaryComponent implements OnInit {
   createdDate : any;
   documentName: any;
   sceneCount: any;
-
-  scenesList:[
-      {
-        scenesList: [
-            {
-                scene_id: "2924e13f-330d-438a-98f3-24f260f6bd02",
-                locations: [
-                    "six people united and try to take revenge",
-                    "on the way find the president"
-                ],
-                characters: [
-                    "mat",
-                    "john",
-                    "frank",
-                    "kim"
-                ],
-                elements: [
-                    {
-                        castmembers: [
-                            "mat",
-                            "john"
-                        ]
-                    },
-                    {
-                        "props": [
-                            "take",
-                            "building",
-                            "acid"
-                        ]
-                    },
-                    {
-                        "extras": [
-                            "injuries"
-                        ]
-                    },
-                    {
-                        "stunts": [
-                            "bomb"
-                        ]
-                    }
-                ],
-                scene_heading: {
-                    div_id: "2924e13f-330d-438a-98f3-24f260f6bd02",
-                    class_name: "divblottype_6",
-                    offset_height: 48,
-                    type: "scenetitle",
-                    numbering: "1",
-                    "content": {
-                        "en": "six extreme and dangerous and talented people united"
-                    }
-                },
-                "scene_body": [
-                    {
-                        "slugline_id": "97f0c4fd-20de-4530-a40e-eab250694ff0",
-                        "slugline_locations": [
-                            "six people united and try to take revenge"
-                        ],
-                        "slugline_characters": [
-                            "mat",
-                            "john",
-                            "frank"
-                        ],
-                        "slugline_elements": [
-                            {
-                                "props": [
-                                    "building",
-                                    "acid"
-                                ]
-                            },
-                            {
-                                "stunts": [
-                                    "bomb"
-                                ]
-                            }
-                        ],
-                        "slugline_elements_data": [
-                            {
-                                "count": "1",
-                                "name": "building",
-                                "position": {
-                                    "length": 8,
-                                    "divId": "d4949984-3c41-4c38-ba0d-0d1b8eb7990e",
-                                    "offset": 33,
-                                    "variant": "building"
-                                },
-                                "id": "tag_c44f6800-0487-4938-9919-c3b8943aa837",
-                                "selectedCategory": {
-                                    "id": 3,
-                                    "name": "Props",
-                                    "color": "#CE5E43"
-                                }
-                            },
-                            {
-                                "count": "1",
-                                "name": "acid",
-                                "position": {
-                                    "length": 4,
-                                    "divId": "0272abdb-463c-4600-80d0-4626a69d3fae",
-                                    "offset": 136,
-                                    "variant": "acid"
-                                },
-                                "id": "tag_00fe681a-31ae-4565-8b45-ffd433869456",
-                                "selectedCategory": {
-                                    "id": 3,
-                                    "name": "Props",
-                                    "color": "#CE5E43"
-                                }
-                            },
-                            {
-                                "count": "1",
-                                "name": "bomb",
-                                "position": {
-                                    "length": 4,
-                                    "divId": "0272abdb-463c-4600-80d0-4626a69d3fae",
-                                    "offset": 153,
-                                    "variant": "bomb"
-                                },
-                                "id": "tag_1ed08de7-f03d-4614-807e-8a545663c2fe",
-                                "selectedCategory": {
-                                    "id": 8,
-                                    "name": "Stunts",
-                                    "color": "#F22348"
-                                }
-                            }
-                        ],
-                        "slugline_heading": {
-                            "div_id": "97f0c4fd-20de-4530-a40e-eab250694ff0",
-                            "class_name": "divblottype_0",
-                            "offset_height": 48,
-                            "numbering": "1",
-                            "content": {
-                                "en": "EXT. SIX PEOPLE UNITED AND TRY TO TAKE REVENGE - day"
-                            },
-                            "context": {
-                                "en": "EXT."
-                            },
-                            "setting": {
-                                "en": "SIX PEOPLE UNITED AND TRY TO TAKE REVENGE"
-                            },
-                            "sequence": {
-                                "en": "day"
-                            }
-                        },
-                        "slugline_body": [
-                            {
-                                "div_id": "0272abdb-463c-4600-80d0-4626a69d3fae",
-                                "class_name": "divblottype_1",
-                                "offset_height": 64,
-                                "type": "action",
-                                "lang": "en",
-                                "charset": "utf8",
-                                "dir": "ltr",
-                                "omitted": false,
-                                "locked": false,
-                                "revision": "",
-                                "content": {
-                                    "en": "six highly skilled people got united and trying to take revenge on president of small african country and the people got killed bcoz of acid attacck and bomb attack"
-                                }
-                            },
-                            {
-                                "div_id": "060df44d-7d68-4963-84dc-a2932edbc3e5",
-                                "class_name": "divblottype_2",
-                                "offset_height": 32,
-                                "type": "character",
-                                "lang": "en",
-                                "charset": "utf8",
-                                "dir": "ltr",
-                                "omitted": false,
-                                "locked": false,
-                                "revision": "",
-                                "content": {
-                                    "en": "mat"
-                                }
-                            },
-                            {
-                                "div_id": "f9e2c9ed-1b39-4de3-8776-1289f82b1954",
-                                "class_name": "divblottype_4",
-                                "offset_height": 16,
-                                "type": "dialogue",
-                                "lang": "en",
-                                "charset": "utf8",
-                                "dir": "ltr",
-                                "omitted": false,
-                                "locked": false,
-                                "revision": "",
-                                "content": {
-                                    "en": "the leader he is trying to take"
-                                }
-                            },
-                            {
-                                "div_id": "02ace677-8f27-4948-bc40-eff28da1377b",
-                                "class_name": "divblottype_2",
-                                "offset_height": 32,
-                                "type": "character",
-                                "lang": "en",
-                                "charset": "utf8",
-                                "dir": "ltr",
-                                "omitted": false,
-                                "locked": false,
-                                "revision": "",
-                                "content": {
-                                    "en": "john"
-                                }
-                            },
-                            {
-                                "div_id": "70fbfc2e-9f18-4c67-a1d6-421c2bec19f4",
-                                "class_name": "divblottype_4",
-                                "offset_height": 48,
-                                "type": "dialogue",
-                                "lang": "en",
-                                "charset": "utf8",
-                                "dir": "ltr",
-                                "omitted": false,
-                                "locked": false,
-                                "revision": "",
-                                "content": {
-                                    "en": "he is right hand to leader and very genuine to his leader he say what ever leader order him"
-                                }
-                            },
-                            {
-                                "div_id": "dd181878-bd9e-4564-8dc0-35158496b6f3",
-                                "class_name": "divblottype_2",
-                                "offset_height": 32,
-                                "type": "character",
-                                "lang": "en",
-                                "charset": "utf8",
-                                "dir": "ltr",
-                                "omitted": false,
-                                "locked": false,
-                                "revision": "",
-                                "content": {
-                                    "en": "frank"
-                                }
-                            },
-                            {
-                                "div_id": "fa5bb8af-c123-4513-95ed-7205f61bc54d",
-                                "class_name": "divblottype_4",
-                                "offset_height": 48,
-                                "type": "dialogue",
-                                "lang": "en",
-                                "charset": "utf8",
-                                "dir": "ltr",
-                                "omitted": false,
-                                "locked": false,
-                                "revision": "",
-                                "content": {
-                                    "en": "he is the best shooter in whole america and to replace lost member alpha brought to team"
-                                }
-                            },
-                            {
-                                "div_id": "d4949984-3c41-4c38-ba0d-0d1b8eb7990e",
-                                "class_name": "divblottype_7",
-                                "offset_height": 64,
-                                "type": "note",
-                                "lang": "en",
-                                "charset": "utf8",
-                                "dir": "ltr",
-                                "omitted": false,
-                                "locked": false,
-                                "revision": "",
-                                "content": {
-                                    "en": "this scene should shoot at empty building and need to shoot in top angle"
-                                }
-                            }
-                        ],
-                        "slugline_htmlcontent": "<div class=\"divblottype_0\" id=\"97f0c4fd-20de-4530-a40e-eab250694ff0\" data-block=\"slugline\" data-slugline=\"1\" data-sceneslugnumber=\"1.1\">EXT. SIX PEOPLE UNITED AND TRY TO TAKE REVENGE - day</div><div class=\"divblottype_1\" id=\"0272abdb-463c-4600-80d0-4626a69d3fae\" data-block=\"action\">six highly skilled people got united and trying to take revenge on president of small african country and the people got killed bcoz of acid attacck and bomb attack</div><div class=\"divblottype_2\" id=\"060df44d-7d68-4963-84dc-a2932edbc3e5\" data-block=\"character\">mat</div><div class=\"divblottype_4\" id=\"f9e2c9ed-1b39-4de3-8776-1289f82b1954\" data-block=\"dialogue\">the leader he is trying to take</div><div class=\"divblottype_2\" id=\"02ace677-8f27-4948-bc40-eff28da1377b\" data-block=\"character\">john</div><div class=\"divblottype_4\" id=\"70fbfc2e-9f18-4c67-a1d6-421c2bec19f4\" data-block=\"dialogue\">he is right hand to leader and very genuine to his leader he say what ever leader order him</div><div class=\"divblottype_2\" id=\"dd181878-bd9e-4564-8dc0-35158496b6f3\" data-block=\"character\">frank</div><div class=\"divblottype_4\" id=\"fa5bb8af-c123-4513-95ed-7205f61bc54d\" data-block=\"dialogue\">he is the best shooter in whole america and to replace lost member alpha brought to team</div><div class=\"divblottype_7\" id=\"d4949984-3c41-4c38-ba0d-0d1b8eb7990e\" data-block=\"note\">this scene should shoot at empty building and need to shoot in top angle</div>",
-                        "slugline_breakdown_htmlcontent": "<div class=\"divblottype_0\" id=\"97f0c4fd-20de-4530-a40e-eab250694ff0\" data-block=\"slugline\" data-slugline=\"1\" data-sceneslugnumber=\"1.1\">EXT. SIX PEOPLE UNITED AND TRY TO TAKE REVENGE - day</div><div class=\"divblottype_1\" id=\"0272abdb-463c-4600-80d0-4626a69d3fae\" data-block=\"action\">six highly skilled people got united and trying to take revenge on president of small african country and the people got killed bcoz of <span class=\"with-highlight\" id=\"tag_00fe681a-31ae-4565-8b45-ffd433869456\" data-color=\"#CE5E43\" style=\"color: rgb(206, 94, 67); cursor: pointer;\">acid</span> attacck and <span class=\"with-highlight\" id=\"tag_1ed08de7-f03d-4614-807e-8a545663c2fe\" data-color=\"#F22348\" style=\"color: rgb(242, 35, 72); cursor: pointer;\">bomb</span> attack</div><div class=\"divblottype_2\" id=\"060df44d-7d68-4963-84dc-a2932edbc3e5\" data-block=\"character\">mat</div><div class=\"divblottype_4\" id=\"f9e2c9ed-1b39-4de3-8776-1289f82b1954\" data-block=\"dialogue\">the leader he is trying to take</div><div class=\"divblottype_2\" id=\"02ace677-8f27-4948-bc40-eff28da1377b\" data-block=\"character\">john</div><div class=\"divblottype_4\" id=\"70fbfc2e-9f18-4c67-a1d6-421c2bec19f4\" data-block=\"dialogue\">he is right hand to leader and very genuine to his leader he say what ever leader order him</div><div class=\"divblottype_2\" id=\"dd181878-bd9e-4564-8dc0-35158496b6f3\" data-block=\"character\">frank</div><div class=\"divblottype_4\" id=\"fa5bb8af-c123-4513-95ed-7205f61bc54d\" data-block=\"dialogue\">he is the best shooter in whole america and to replace lost member alpha brought to team</div><div class=\"divblottype_7\" id=\"d4949984-3c41-4c38-ba0d-0d1b8eb7990e\" data-block=\"note\">this scene should shoot at empty <span class=\"with-highlight\" id=\"tag_c44f6800-0487-4938-9919-c3b8943aa837\" data-color=\"#CE5E43\" style=\"color: rgb(206, 94, 67); cursor: pointer;\">building</span> and need to shoot in top angle</div>",
-                        "breakdown_reset": "N"
-                    },
-                    {
-                        "slugline_id": "8c4dc959-03be-44a8-a6c7-20ef1fe7614b",
-                        "slugline_locations": [
-                            "on the way find the president"
-                        ],
-                        "slugline_characters": [
-                            "john",
-                            "kim"
-                        ],
-                        "slugline_elements": [],
-                        "slugline_elements_data": [],
-                        "slugline_heading": {
-                            "div_id": "8c4dc959-03be-44a8-a6c7-20ef1fe7614b",
-                            "class_name": "divblottype_0",
-                            "offset_height": 48,
-                            "numbering": "2",
-                            "content": {
-                                "en": "INT. ON THE WAY FIND THE PRESIDENT - night"
-                            },
-                            "context": {
-                                "en": "INT."
-                            },
-                            "setting": {
-                                "en": "ON THE WAY FIND THE PRESIDENT"
-                            },
-                            "sequence": {
-                                "en": "night"
-                            }
-                        },
-                        "slugline_body": [
-                            {
-                                "div_id": "33a83a11-16e6-47ab-acac-1ae9e9f0fe67",
-                                "class_name": "divblottype_1",
-                                "offset_height": 80,
-                                "type": "action",
-                                "lang": "en",
-                                "charset": "utf8",
-                                "dir": "ltr",
-                                "omitted": false,
-                                "locked": false,
-                                "revision": "",
-                                "content": {
-                                    "en": "one the team member got killed in car crash and in back his wife were is there got saved from the crash and team dumped his body in ocean because there or on high alert in the country"
-                                }
-                            },
-                            {
-                                "div_id": "30a4e404-9c32-40cd-9129-4f138db89341",
-                                "class_name": "divblottype_2",
-                                "offset_height": 32,
-                                "type": "character",
-                                "lang": "en",
-                                "charset": "utf8",
-                                "dir": "ltr",
-                                "omitted": false,
-                                "locked": false,
-                                "revision": "",
-                                "content": {
-                                    "en": "JOHN"
-                                }
-                            },
-                            {
-                                "div_id": "c74a3a00-483c-4fe9-b5f5-7d9e2e0dc395",
-                                "class_name": "divblottype_4",
-                                "offset_height": 32,
-                                "type": "dialogue",
-                                "lang": "en",
-                                "charset": "utf8",
-                                "dir": "ltr",
-                                "omitted": false,
-                                "locked": false,
-                                "revision": "",
-                                "content": {
-                                    "en": "the was driving the car suddenly a van came he hit the van"
-                                }
-                            },
-                            {
-                                "div_id": "6a798a89-9734-469c-9fc8-b5e445ca7788",
-                                "class_name": "divblottype_2",
-                                "offset_height": 32,
-                                "type": "character",
-                                "lang": "en",
-                                "charset": "utf8",
-                                "dir": "ltr",
-                                "omitted": false,
-                                "locked": false,
-                                "revision": "",
-                                "content": {
-                                    "en": "kim"
-                                }
-                            },
-                            {
-                                "div_id": "e3c09d52-054f-46c7-bea6-e91322187d33",
-                                "class_name": "divblottype_4",
-                                "offset_height": 32,
-                                "type": "dialogue",
-                                "lang": "en",
-                                "charset": "utf8",
-                                "dir": "ltr",
-                                "omitted": false,
-                                "locked": false,
-                                "revision": "",
-                                "content": {
-                                    "en": "who is sitting beside jim got saved with minor injuries"
-                                }
-                            }
-                        ],
-                        "slugline_htmlcontent": "<div class=\"divblottype_0\" id=\"8c4dc959-03be-44a8-a6c7-20ef1fe7614b\" data-block=\"slugline\" data-slugline=\"2\" data-sceneslugnumber=\"1.2\">INT. ON THE WAY FIND THE PRESIDENT - night</div><div class=\"divblottype_1\" id=\"33a83a11-16e6-47ab-acac-1ae9e9f0fe67\" data-block=\"action\">one the team member got killed in car crash and in back his wife were is there got saved from the crash and team dumped his body in ocean because there or on high alert in the country</div><div class=\"divblottype_2\" id=\"30a4e404-9c32-40cd-9129-4f138db89341\" data-block=\"character\">JOHN</div><div class=\"divblottype_4\" id=\"c74a3a00-483c-4fe9-b5f5-7d9e2e0dc395\" data-block=\"dialogue\">the was driving the car suddenly a van came he hit the van</div><div class=\"divblottype_2\" id=\"6a798a89-9734-469c-9fc8-b5e445ca7788\" data-block=\"character\">kim</div><div class=\"divblottype_4\" id=\"e3c09d52-054f-46c7-bea6-e91322187d33\" data-block=\"dialogue\">who is sitting beside jim got saved with minor injuries</div>",
-                        "slugline_breakdown_htmlcontent": "<div class=\"divblottype_0\" id=\"8c4dc959-03be-44a8-a6c7-20ef1fe7614b\" data-block=\"slugline\" data-sceneslugnumber=\"1.2\" data-slugline=\"2\">INT. ON THE WAY FIND THE PRESIDENT - night</div><div class=\"divblottype_1\" id=\"33a83a11-16e6-47ab-acac-1ae9e9f0fe67\" data-block=\"action\">one the team member got killed in car crash and in back his wife were is there got saved from the crash and team dumped his body in ocean because there or on high alert in the country</div><div class=\"divblottype_2\" id=\"30a4e404-9c32-40cd-9129-4f138db89341\" data-block=\"character\">JOHN</div><div class=\"divblottype_4\" id=\"c74a3a00-483c-4fe9-b5f5-7d9e2e0dc395\" data-block=\"dialogue\">the was driving the car suddenly a van came he hit the van</div><div class=\"divblottype_2\" id=\"6a798a89-9734-469c-9fc8-b5e445ca7788\" data-block=\"character\">kim</div><div class=\"divblottype_4\" id=\"e3c09d52-054f-46c7-bea6-e91322187d33\" data-block=\"dialogue\">who is sitting beside jim got saved with minor injuries</div>",
-                        "breakdown_reset": "N"
-                    }
-                ],
-                "htmlcontent": "<div class=\"divblottype_6\" id=\"2924e13f-330d-438a-98f3-24f260f6bd02\" data-block=\"scenetitle\" data-scenetitle=\"1\">six extreme and dangerous and talented people united</div><div class=\"divblottype_0\" id=\"97f0c4fd-20de-4530-a40e-eab250694ff0\" data-block=\"slugline\" data-slugline=\"1\" data-sceneslugnumber=\"1.1\">EXT. SIX PEOPLE UNITED AND TRY TO TAKE REVENGE - day</div><div class=\"divblottype_1\" id=\"0272abdb-463c-4600-80d0-4626a69d3fae\" data-block=\"action\">six highly skilled people got united and trying to take revenge on president of small african country and the people got killed bcoz of acid attacck and bomb attack</div><div class=\"divblottype_2\" id=\"060df44d-7d68-4963-84dc-a2932edbc3e5\" data-block=\"character\">mat</div><div class=\"divblottype_4\" id=\"f9e2c9ed-1b39-4de3-8776-1289f82b1954\" data-block=\"dialogue\">the leader he is trying to take</div><div class=\"divblottype_2\" id=\"02ace677-8f27-4948-bc40-eff28da1377b\" data-block=\"character\">john</div><div class=\"divblottype_4\" id=\"70fbfc2e-9f18-4c67-a1d6-421c2bec19f4\" data-block=\"dialogue\">he is right hand to leader and very genuine to his leader he say what ever leader order him</div><div class=\"divblottype_2\" id=\"dd181878-bd9e-4564-8dc0-35158496b6f3\" data-block=\"character\">frank</div><div class=\"divblottype_4\" id=\"fa5bb8af-c123-4513-95ed-7205f61bc54d\" data-block=\"dialogue\">he is the best shooter in whole america and to replace lost member alpha brought to team</div><div class=\"divblottype_7\" id=\"d4949984-3c41-4c38-ba0d-0d1b8eb7990e\" data-block=\"note\">this scene should shoot at empty building and need to shoot in top angle</div><div class=\"divblottype_0\" id=\"8c4dc959-03be-44a8-a6c7-20ef1fe7614b\" data-block=\"slugline\" data-slugline=\"2\" data-sceneslugnumber=\"1.2\">INT. ON THE WAY FIND THE PRESIDENT - night</div><div class=\"divblottype_1\" id=\"33a83a11-16e6-47ab-acac-1ae9e9f0fe67\" data-block=\"action\">one the team member got killed in car crash and in back his wife were is there got saved from the crash and team dumped his body in ocean because there or on high alert in the country</div><div class=\"divblottype_2\" id=\"30a4e404-9c32-40cd-9129-4f138db89341\" data-block=\"character\">JOHN</div><div class=\"divblottype_4\" id=\"c74a3a00-483c-4fe9-b5f5-7d9e2e0dc395\" data-block=\"dialogue\">the was driving the car suddenly a van came he hit the van</div><div class=\"divblottype_2\" id=\"6a798a89-9734-469c-9fc8-b5e445ca7788\" data-block=\"character\">kim</div><div class=\"divblottype_4\" id=\"e3c09d52-054f-46c7-bea6-e91322187d33\" data-block=\"dialogue\">who is sitting beside jim got saved with minor injuries</div>"
-            }
-        ],
-        _id: "5fdd9bebd248125bd8caea3f",
-        userId: "5fdd95e4d248125bd8caea3d",
-        projectId: "5fdd9bdcd248125bd8caea3e",
-        documentname: "6 underground",
-        created_at: "2020-12-19T06:21:31.315Z",
-        updated_at: "2020-12-19T06:21:31.315Z",
-        __v: 0,
-        script_created_at: "2020-12-19",
-        script_created_by: "5fdd95e4d248125bd8caea3d"
-      }
-  ]
+  scenesList: any;
+//   scenesList:[
+//       {
+//         scenesList: [
+//             {
+//                 scene_id: "2924e13f-330d-438a-98f3-24f260f6bd02",
+//                 locations: [
+//                     "six people united and try to take revenge",
+//                     "on the way find the president"
+//                 ],
+//                 characters: [
+//                     "mat",
+//                     "john",
+//                     "frank",
+//                     "kim"
+//                 ],
+//                 elements: [
+//                     {
+//                         castmembers: [
+//                             "mat",
+//                             "john"
+//                         ]
+//                     },
+//                     {
+//                         "props": [
+//                             "take",
+//                             "building",
+//                             "acid"
+//                         ]
+//                     },
+//                     {
+//                         "extras": [
+//                             "injuries"
+//                         ]
+//                     },
+//                     {
+//                         "stunts": [
+//                             "bomb"
+//                         ]
+//                     }
+//                 ],
+//                 scene_heading: {
+//                     div_id: "2924e13f-330d-438a-98f3-24f260f6bd02",
+//                     class_name: "divblottype_6",
+//                     offset_height: 48,
+//                     type: "scenetitle",
+//                     numbering: "1",
+//                     "content": {
+//                         "en": "six extreme and dangerous and talented people united"
+//                     }
+//                 },
+//                 "scene_body": [
+//                     {
+//                         "slugline_id": "97f0c4fd-20de-4530-a40e-eab250694ff0",
+//                         "slugline_locations": [
+//                             "six people united and try to take revenge"
+//                         ],
+//                         "slugline_characters": [
+//                             "mat",
+//                             "john",
+//                             "frank"
+//                         ],
+//                         "slugline_elements": [
+//                             {
+//                                 "props": [
+//                                     "building",
+//                                     "acid"
+//                                 ]
+//                             },
+//                             {
+//                                 "stunts": [
+//                                     "bomb"
+//                                 ]
+//                             }
+//                         ],
+//                         "slugline_elements_data": [
+//                             {
+//                                 "count": "1",
+//                                 "name": "building",
+//                                 "position": {
+//                                     "length": 8,
+//                                     "divId": "d4949984-3c41-4c38-ba0d-0d1b8eb7990e",
+//                                     "offset": 33,
+//                                     "variant": "building"
+//                                 },
+//                                 "id": "tag_c44f6800-0487-4938-9919-c3b8943aa837",
+//                                 "selectedCategory": {
+//                                     "id": 3,
+//                                     "name": "Props",
+//                                     "color": "#CE5E43"
+//                                 }
+//                             },
+//                             {
+//                                 "count": "1",
+//                                 "name": "acid",
+//                                 "position": {
+//                                     "length": 4,
+//                                     "divId": "0272abdb-463c-4600-80d0-4626a69d3fae",
+//                                     "offset": 136,
+//                                     "variant": "acid"
+//                                 },
+//                                 "id": "tag_00fe681a-31ae-4565-8b45-ffd433869456",
+//                                 "selectedCategory": {
+//                                     "id": 3,
+//                                     "name": "Props",
+//                                     "color": "#CE5E43"
+//                                 }
+//                             },
+//                             {
+//                                 "count": "1",
+//                                 "name": "bomb",
+//                                 "position": {
+//                                     "length": 4,
+//                                     "divId": "0272abdb-463c-4600-80d0-4626a69d3fae",
+//                                     "offset": 153,
+//                                     "variant": "bomb"
+//                                 },
+//                                 "id": "tag_1ed08de7-f03d-4614-807e-8a545663c2fe",
+//                                 "selectedCategory": {
+//                                     "id": 8,
+//                                     "name": "Stunts",
+//                                     "color": "#F22348"
+//                                 }
+//                             }
+//                         ],
+//                         "slugline_heading": {
+//                             "div_id": "97f0c4fd-20de-4530-a40e-eab250694ff0",
+//                             "class_name": "divblottype_0",
+//                             "offset_height": 48,
+//                             "numbering": "1",
+//                             "content": {
+//                                 "en": "EXT. SIX PEOPLE UNITED AND TRY TO TAKE REVENGE - day"
+//                             },
+//                             "context": {
+//                                 "en": "EXT."
+//                             },
+//                             "setting": {
+//                                 "en": "SIX PEOPLE UNITED AND TRY TO TAKE REVENGE"
+//                             },
+//                             "sequence": {
+//                                 "en": "day"
+//                             }
+//                         },
+//                         "slugline_body": [
+//                             {
+//                                 "div_id": "0272abdb-463c-4600-80d0-4626a69d3fae",
+//                                 "class_name": "divblottype_1",
+//                                 "offset_height": 64,
+//                                 "type": "action",
+//                                 "lang": "en",
+//                                 "charset": "utf8",
+//                                 "dir": "ltr",
+//                                 "omitted": false,
+//                                 "locked": false,
+//                                 "revision": "",
+//                                 "content": {
+//                                     "en": "six highly skilled people got united and trying to take revenge on president of small african country and the people got killed bcoz of acid attacck and bomb attack"
+//                                 }
+//                             },
+//                             {
+//                                 "div_id": "060df44d-7d68-4963-84dc-a2932edbc3e5",
+//                                 "class_name": "divblottype_2",
+//                                 "offset_height": 32,
+//                                 "type": "character",
+//                                 "lang": "en",
+//                                 "charset": "utf8",
+//                                 "dir": "ltr",
+//                                 "omitted": false,
+//                                 "locked": false,
+//                                 "revision": "",
+//                                 "content": {
+//                                     "en": "mat"
+//                                 }
+//                             },
+//                             {
+//                                 "div_id": "f9e2c9ed-1b39-4de3-8776-1289f82b1954",
+//                                 "class_name": "divblottype_4",
+//                                 "offset_height": 16,
+//                                 "type": "dialogue",
+//                                 "lang": "en",
+//                                 "charset": "utf8",
+//                                 "dir": "ltr",
+//                                 "omitted": false,
+//                                 "locked": false,
+//                                 "revision": "",
+//                                 "content": {
+//                                     "en": "the leader he is trying to take"
+//                                 }
+//                             },
+//                             {
+//                                 "div_id": "02ace677-8f27-4948-bc40-eff28da1377b",
+//                                 "class_name": "divblottype_2",
+//                                 "offset_height": 32,
+//                                 "type": "character",
+//                                 "lang": "en",
+//                                 "charset": "utf8",
+//                                 "dir": "ltr",
+//                                 "omitted": false,
+//                                 "locked": false,
+//                                 "revision": "",
+//                                 "content": {
+//                                     "en": "john"
+//                                 }
+//                             },
+//                             {
+//                                 "div_id": "70fbfc2e-9f18-4c67-a1d6-421c2bec19f4",
+//                                 "class_name": "divblottype_4",
+//                                 "offset_height": 48,
+//                                 "type": "dialogue",
+//                                 "lang": "en",
+//                                 "charset": "utf8",
+//                                 "dir": "ltr",
+//                                 "omitted": false,
+//                                 "locked": false,
+//                                 "revision": "",
+//                                 "content": {
+//                                     "en": "he is right hand to leader and very genuine to his leader he say what ever leader order him"
+//                                 }
+//                             },
+//                             {
+//                                 "div_id": "dd181878-bd9e-4564-8dc0-35158496b6f3",
+//                                 "class_name": "divblottype_2",
+//                                 "offset_height": 32,
+//                                 "type": "character",
+//                                 "lang": "en",
+//                                 "charset": "utf8",
+//                                 "dir": "ltr",
+//                                 "omitted": false,
+//                                 "locked": false,
+//                                 "revision": "",
+//                                 "content": {
+//                                     "en": "frank"
+//                                 }
+//                             },
+//                             {
+//                                 "div_id": "fa5bb8af-c123-4513-95ed-7205f61bc54d",
+//                                 "class_name": "divblottype_4",
+//                                 "offset_height": 48,
+//                                 "type": "dialogue",
+//                                 "lang": "en",
+//                                 "charset": "utf8",
+//                                 "dir": "ltr",
+//                                 "omitted": false,
+//                                 "locked": false,
+//                                 "revision": "",
+//                                 "content": {
+//                                     "en": "he is the best shooter in whole america and to replace lost member alpha brought to team"
+//                                 }
+//                             },
+//                             {
+//                                 "div_id": "d4949984-3c41-4c38-ba0d-0d1b8eb7990e",
+//                                 "class_name": "divblottype_7",
+//                                 "offset_height": 64,
+//                                 "type": "note",
+//                                 "lang": "en",
+//                                 "charset": "utf8",
+//                                 "dir": "ltr",
+//                                 "omitted": false,
+//                                 "locked": false,
+//                                 "revision": "",
+//                                 "content": {
+//                                     "en": "this scene should shoot at empty building and need to shoot in top angle"
+//                                 }
+//                             }
+//                         ],
+//                         "slugline_htmlcontent": "<div class=\"divblottype_0\" id=\"97f0c4fd-20de-4530-a40e-eab250694ff0\" data-block=\"slugline\" data-slugline=\"1\" data-sceneslugnumber=\"1.1\">EXT. SIX PEOPLE UNITED AND TRY TO TAKE REVENGE - day</div><div class=\"divblottype_1\" id=\"0272abdb-463c-4600-80d0-4626a69d3fae\" data-block=\"action\">six highly skilled people got united and trying to take revenge on president of small african country and the people got killed bcoz of acid attacck and bomb attack</div><div class=\"divblottype_2\" id=\"060df44d-7d68-4963-84dc-a2932edbc3e5\" data-block=\"character\">mat</div><div class=\"divblottype_4\" id=\"f9e2c9ed-1b39-4de3-8776-1289f82b1954\" data-block=\"dialogue\">the leader he is trying to take</div><div class=\"divblottype_2\" id=\"02ace677-8f27-4948-bc40-eff28da1377b\" data-block=\"character\">john</div><div class=\"divblottype_4\" id=\"70fbfc2e-9f18-4c67-a1d6-421c2bec19f4\" data-block=\"dialogue\">he is right hand to leader and very genuine to his leader he say what ever leader order him</div><div class=\"divblottype_2\" id=\"dd181878-bd9e-4564-8dc0-35158496b6f3\" data-block=\"character\">frank</div><div class=\"divblottype_4\" id=\"fa5bb8af-c123-4513-95ed-7205f61bc54d\" data-block=\"dialogue\">he is the best shooter in whole america and to replace lost member alpha brought to team</div><div class=\"divblottype_7\" id=\"d4949984-3c41-4c38-ba0d-0d1b8eb7990e\" data-block=\"note\">this scene should shoot at empty building and need to shoot in top angle</div>",
+//                         "slugline_breakdown_htmlcontent": "<div class=\"divblottype_0\" id=\"97f0c4fd-20de-4530-a40e-eab250694ff0\" data-block=\"slugline\" data-slugline=\"1\" data-sceneslugnumber=\"1.1\">EXT. SIX PEOPLE UNITED AND TRY TO TAKE REVENGE - day</div><div class=\"divblottype_1\" id=\"0272abdb-463c-4600-80d0-4626a69d3fae\" data-block=\"action\">six highly skilled people got united and trying to take revenge on president of small african country and the people got killed bcoz of <span class=\"with-highlight\" id=\"tag_00fe681a-31ae-4565-8b45-ffd433869456\" data-color=\"#CE5E43\" style=\"color: rgb(206, 94, 67); cursor: pointer;\">acid</span> attacck and <span class=\"with-highlight\" id=\"tag_1ed08de7-f03d-4614-807e-8a545663c2fe\" data-color=\"#F22348\" style=\"color: rgb(242, 35, 72); cursor: pointer;\">bomb</span> attack</div><div class=\"divblottype_2\" id=\"060df44d-7d68-4963-84dc-a2932edbc3e5\" data-block=\"character\">mat</div><div class=\"divblottype_4\" id=\"f9e2c9ed-1b39-4de3-8776-1289f82b1954\" data-block=\"dialogue\">the leader he is trying to take</div><div class=\"divblottype_2\" id=\"02ace677-8f27-4948-bc40-eff28da1377b\" data-block=\"character\">john</div><div class=\"divblottype_4\" id=\"70fbfc2e-9f18-4c67-a1d6-421c2bec19f4\" data-block=\"dialogue\">he is right hand to leader and very genuine to his leader he say what ever leader order him</div><div class=\"divblottype_2\" id=\"dd181878-bd9e-4564-8dc0-35158496b6f3\" data-block=\"character\">frank</div><div class=\"divblottype_4\" id=\"fa5bb8af-c123-4513-95ed-7205f61bc54d\" data-block=\"dialogue\">he is the best shooter in whole america and to replace lost member alpha brought to team</div><div class=\"divblottype_7\" id=\"d4949984-3c41-4c38-ba0d-0d1b8eb7990e\" data-block=\"note\">this scene should shoot at empty <span class=\"with-highlight\" id=\"tag_c44f6800-0487-4938-9919-c3b8943aa837\" data-color=\"#CE5E43\" style=\"color: rgb(206, 94, 67); cursor: pointer;\">building</span> and need to shoot in top angle</div>",
+//                         "breakdown_reset": "N"
+//                     },
+//                     {
+//                         "slugline_id": "8c4dc959-03be-44a8-a6c7-20ef1fe7614b",
+//                         "slugline_locations": [
+//                             "on the way find the president"
+//                         ],
+//                         "slugline_characters": [
+//                             "john",
+//                             "kim"
+//                         ],
+//                         "slugline_elements": [],
+//                         "slugline_elements_data": [],
+//                         "slugline_heading": {
+//                             "div_id": "8c4dc959-03be-44a8-a6c7-20ef1fe7614b",
+//                             "class_name": "divblottype_0",
+//                             "offset_height": 48,
+//                             "numbering": "2",
+//                             "content": {
+//                                 "en": "INT. ON THE WAY FIND THE PRESIDENT - night"
+//                             },
+//                             "context": {
+//                                 "en": "INT."
+//                             },
+//                             "setting": {
+//                                 "en": "ON THE WAY FIND THE PRESIDENT"
+//                             },
+//                             "sequence": {
+//                                 "en": "night"
+//                             }
+//                         },
+//                         "slugline_body": [
+//                             {
+//                                 "div_id": "33a83a11-16e6-47ab-acac-1ae9e9f0fe67",
+//                                 "class_name": "divblottype_1",
+//                                 "offset_height": 80,
+//                                 "type": "action",
+//                                 "lang": "en",
+//                                 "charset": "utf8",
+//                                 "dir": "ltr",
+//                                 "omitted": false,
+//                                 "locked": false,
+//                                 "revision": "",
+//                                 "content": {
+//                                     "en": "one the team member got killed in car crash and in back his wife were is there got saved from the crash and team dumped his body in ocean because there or on high alert in the country"
+//                                 }
+//                             },
+//                             {
+//                                 "div_id": "30a4e404-9c32-40cd-9129-4f138db89341",
+//                                 "class_name": "divblottype_2",
+//                                 "offset_height": 32,
+//                                 "type": "character",
+//                                 "lang": "en",
+//                                 "charset": "utf8",
+//                                 "dir": "ltr",
+//                                 "omitted": false,
+//                                 "locked": false,
+//                                 "revision": "",
+//                                 "content": {
+//                                     "en": "JOHN"
+//                                 }
+//                             },
+//                             {
+//                                 "div_id": "c74a3a00-483c-4fe9-b5f5-7d9e2e0dc395",
+//                                 "class_name": "divblottype_4",
+//                                 "offset_height": 32,
+//                                 "type": "dialogue",
+//                                 "lang": "en",
+//                                 "charset": "utf8",
+//                                 "dir": "ltr",
+//                                 "omitted": false,
+//                                 "locked": false,
+//                                 "revision": "",
+//                                 "content": {
+//                                     "en": "the was driving the car suddenly a van came he hit the van"
+//                                 }
+//                             },
+//                             {
+//                                 "div_id": "6a798a89-9734-469c-9fc8-b5e445ca7788",
+//                                 "class_name": "divblottype_2",
+//                                 "offset_height": 32,
+//                                 "type": "character",
+//                                 "lang": "en",
+//                                 "charset": "utf8",
+//                                 "dir": "ltr",
+//                                 "omitted": false,
+//                                 "locked": false,
+//                                 "revision": "",
+//                                 "content": {
+//                                     "en": "kim"
+//                                 }
+//                             },
+//                             {
+//                                 "div_id": "e3c09d52-054f-46c7-bea6-e91322187d33",
+//                                 "class_name": "divblottype_4",
+//                                 "offset_height": 32,
+//                                 "type": "dialogue",
+//                                 "lang": "en",
+//                                 "charset": "utf8",
+//                                 "dir": "ltr",
+//                                 "omitted": false,
+//                                 "locked": false,
+//                                 "revision": "",
+//                                 "content": {
+//                                     "en": "who is sitting beside jim got saved with minor injuries"
+//                                 }
+//                             }
+//                         ],
+//                         "slugline_htmlcontent": "<div class=\"divblottype_0\" id=\"8c4dc959-03be-44a8-a6c7-20ef1fe7614b\" data-block=\"slugline\" data-slugline=\"2\" data-sceneslugnumber=\"1.2\">INT. ON THE WAY FIND THE PRESIDENT - night</div><div class=\"divblottype_1\" id=\"33a83a11-16e6-47ab-acac-1ae9e9f0fe67\" data-block=\"action\">one the team member got killed in car crash and in back his wife were is there got saved from the crash and team dumped his body in ocean because there or on high alert in the country</div><div class=\"divblottype_2\" id=\"30a4e404-9c32-40cd-9129-4f138db89341\" data-block=\"character\">JOHN</div><div class=\"divblottype_4\" id=\"c74a3a00-483c-4fe9-b5f5-7d9e2e0dc395\" data-block=\"dialogue\">the was driving the car suddenly a van came he hit the van</div><div class=\"divblottype_2\" id=\"6a798a89-9734-469c-9fc8-b5e445ca7788\" data-block=\"character\">kim</div><div class=\"divblottype_4\" id=\"e3c09d52-054f-46c7-bea6-e91322187d33\" data-block=\"dialogue\">who is sitting beside jim got saved with minor injuries</div>",
+//                         "slugline_breakdown_htmlcontent": "<div class=\"divblottype_0\" id=\"8c4dc959-03be-44a8-a6c7-20ef1fe7614b\" data-block=\"slugline\" data-sceneslugnumber=\"1.2\" data-slugline=\"2\">INT. ON THE WAY FIND THE PRESIDENT - night</div><div class=\"divblottype_1\" id=\"33a83a11-16e6-47ab-acac-1ae9e9f0fe67\" data-block=\"action\">one the team member got killed in car crash and in back his wife were is there got saved from the crash and team dumped his body in ocean because there or on high alert in the country</div><div class=\"divblottype_2\" id=\"30a4e404-9c32-40cd-9129-4f138db89341\" data-block=\"character\">JOHN</div><div class=\"divblottype_4\" id=\"c74a3a00-483c-4fe9-b5f5-7d9e2e0dc395\" data-block=\"dialogue\">the was driving the car suddenly a van came he hit the van</div><div class=\"divblottype_2\" id=\"6a798a89-9734-469c-9fc8-b5e445ca7788\" data-block=\"character\">kim</div><div class=\"divblottype_4\" id=\"e3c09d52-054f-46c7-bea6-e91322187d33\" data-block=\"dialogue\">who is sitting beside jim got saved with minor injuries</div>",
+//                         "breakdown_reset": "N"
+//                     }
+//                 ],
+//                 "htmlcontent": "<div class=\"divblottype_6\" id=\"2924e13f-330d-438a-98f3-24f260f6bd02\" data-block=\"scenetitle\" data-scenetitle=\"1\">six extreme and dangerous and talented people united</div><div class=\"divblottype_0\" id=\"97f0c4fd-20de-4530-a40e-eab250694ff0\" data-block=\"slugline\" data-slugline=\"1\" data-sceneslugnumber=\"1.1\">EXT. SIX PEOPLE UNITED AND TRY TO TAKE REVENGE - day</div><div class=\"divblottype_1\" id=\"0272abdb-463c-4600-80d0-4626a69d3fae\" data-block=\"action\">six highly skilled people got united and trying to take revenge on president of small african country and the people got killed bcoz of acid attacck and bomb attack</div><div class=\"divblottype_2\" id=\"060df44d-7d68-4963-84dc-a2932edbc3e5\" data-block=\"character\">mat</div><div class=\"divblottype_4\" id=\"f9e2c9ed-1b39-4de3-8776-1289f82b1954\" data-block=\"dialogue\">the leader he is trying to take</div><div class=\"divblottype_2\" id=\"02ace677-8f27-4948-bc40-eff28da1377b\" data-block=\"character\">john</div><div class=\"divblottype_4\" id=\"70fbfc2e-9f18-4c67-a1d6-421c2bec19f4\" data-block=\"dialogue\">he is right hand to leader and very genuine to his leader he say what ever leader order him</div><div class=\"divblottype_2\" id=\"dd181878-bd9e-4564-8dc0-35158496b6f3\" data-block=\"character\">frank</div><div class=\"divblottype_4\" id=\"fa5bb8af-c123-4513-95ed-7205f61bc54d\" data-block=\"dialogue\">he is the best shooter in whole america and to replace lost member alpha brought to team</div><div class=\"divblottype_7\" id=\"d4949984-3c41-4c38-ba0d-0d1b8eb7990e\" data-block=\"note\">this scene should shoot at empty building and need to shoot in top angle</div><div class=\"divblottype_0\" id=\"8c4dc959-03be-44a8-a6c7-20ef1fe7614b\" data-block=\"slugline\" data-slugline=\"2\" data-sceneslugnumber=\"1.2\">INT. ON THE WAY FIND THE PRESIDENT - night</div><div class=\"divblottype_1\" id=\"33a83a11-16e6-47ab-acac-1ae9e9f0fe67\" data-block=\"action\">one the team member got killed in car crash and in back his wife were is there got saved from the crash and team dumped his body in ocean because there or on high alert in the country</div><div class=\"divblottype_2\" id=\"30a4e404-9c32-40cd-9129-4f138db89341\" data-block=\"character\">JOHN</div><div class=\"divblottype_4\" id=\"c74a3a00-483c-4fe9-b5f5-7d9e2e0dc395\" data-block=\"dialogue\">the was driving the car suddenly a van came he hit the van</div><div class=\"divblottype_2\" id=\"6a798a89-9734-469c-9fc8-b5e445ca7788\" data-block=\"character\">kim</div><div class=\"divblottype_4\" id=\"e3c09d52-054f-46c7-bea6-e91322187d33\" data-block=\"dialogue\">who is sitting beside jim got saved with minor injuries</div>"
+//             }
+//         ],
+//         _id: "5fdd9bebd248125bd8caea3f",
+//         userId: "5fdd95e4d248125bd8caea3d",
+//         projectId: "5fdd9bdcd248125bd8caea3e",
+//         documentname: "6 underground",
+//         created_at: "2020-12-19T06:21:31.315Z",
+//         updated_at: "2020-12-19T06:21:31.315Z",
+//         __v: 0,
+//         script_created_at: "2020-12-19",
+//         script_created_by: "5fdd95e4d248125bd8caea3d"
+//       }
+//   ]
 
         // scenesList: [
         //     {
