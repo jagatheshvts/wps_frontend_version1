@@ -603,7 +603,30 @@ export class StoryeditorComponent {
     }
     //this.generateJsonObject(quill);
   }
+  calculatePageLines(totalOffsetHeight) {
+    var totalOffsetHeight; 
 
+    var totalLines = totalOffsetHeight / 16;
+    
+    // console.log(this.lines);    
+    var value = 0;
+    value = totalLines/7;
+    // console.log("rounding"+ Math.ceil(value));
+    var rounding_value = Math.ceil(value);
+    var linedena = 8;
+    
+    var roundval = rounding_value/linedena;
+        // console.log("roundval:- "+ Math.round(roundval));
+    var linescountroundvalue = Math.round(roundval);
+    var linessum = 0;
+    
+    const sum = linescountroundvalue * linedena ;
+    linessum = rounding_value - sum;
+
+    var returnString = linescountroundvalue + "-" + linessum + "/" + linedena;
+    
+    return returnString;
+  }
   generateJsonObject(quill, encryptServiceObject) {
     var thisEditor = quill;
     var parentObject = this;
@@ -623,7 +646,8 @@ export class StoryeditorComponent {
     var sceneTempLocationArray = [], sceneTempCharacterArray = [];
 
     var currentSluglineNumber, prevSluglineNumber;
-    var sluglineTempObject = {"slugline_id": "", "slugline_locations":[], "slugline_count":[], "slugline_characters":[], "slugline_elements":[], "slugline_elements_data":[], "slugline_heading": {}, "slugline_body": [], "slugline_htmlcontent": "", "slugline_breakdown_htmlcontent": "", "breakdown_reset": "N"};
+    var sluglineOffsetHeight = 0;
+    var sluglineTempObject = {"slugline_id": "", "slugline_pages": "", "sl_offset_height": 0, "slugline_locations":[], "slugline_count":[], "slugline_characters":[], "slugline_elements":[], "slugline_elements_data":[], "slugline_heading": {}, "slugline_body": [], "slugline_htmlcontent": "", "slugline_breakdown_htmlcontent": "", "breakdown_reset": "N"};
     var sluglineBodyTempArray = [], sluglineLocationTempArray = [],sluglineCountTempArray = [], sluglineCharacterTempArray = [];
     var sluglineHTMLTempString = "";
     var initialSluglineObject = "";
@@ -665,6 +689,10 @@ export class StoryeditorComponent {
                         //new slugline inserted from editor.
                         sluglineTempObject["slugline_breakdown_htmlcontent"] = encryptServiceObject.set(environment.wpsEncryptKey, sluglineHTMLTempString);
                     }
+                    if(sluglineOffsetHeight > 0) {
+                        sluglineTempObject["slugline_pages"] = parentObject.calculatePageLines(sluglineOffsetHeight);
+                        sluglineTempObject["sl_offset_height"] = sluglineOffsetHeight;
+                    }
                     sluglineTempObject["slugline_htmlcontent"] = encryptServiceObject.set(environment.wpsEncryptKey, sluglineHTMLTempString);
                     sluglineTempObject["slugline_locations"] = sluglineLocationTempArray;
                     sluglineTempObject["slugline_count"] = sluglineCountTempArray;
@@ -673,7 +701,7 @@ export class StoryeditorComponent {
 
                     sluglineBodyTempArray = [], sluglineLocationTempArray = [], sluglineCountTempArray = [] ,sluglineCharacterTempArray = [];
                     sluglineHTMLTempString = "";
-                    sluglineTempObject = {"slugline_id": "", "slugline_locations":[], "slugline_count":[], "slugline_characters":[], "slugline_elements":[], "slugline_elements_data":[], "slugline_heading": {}, "slugline_body": [], "slugline_htmlcontent": "", "slugline_breakdown_htmlcontent": "", "breakdown_reset": "N"};
+                    sluglineTempObject = {"slugline_id": "", "slugline_pages": "", "sl_offset_height": 0, "slugline_locations":[], "slugline_count":[], "slugline_characters":[], "slugline_elements":[], "slugline_elements_data":[], "slugline_heading": {}, "slugline_body": [], "slugline_htmlcontent": "", "slugline_breakdown_htmlcontent": "", "breakdown_reset": "N"};
 
                     sceneTitleTempObject["scene_body"] = tempSluglineArray;
                     sceneTitleTempObject["htmlcontent"] = encryptServiceObject.set(environment.wpsEncryptKey, sceneTitleHTMLTempString);
@@ -682,6 +710,7 @@ export class StoryeditorComponent {
                     tempArray.push(sceneTitleTempObject);//insert previous scene title temp json top main json object
                     tempSluglineArray = [];
                     prevSluglineNumber = "";
+                    sluglineOffsetHeight = 0;
                     sceneTitleHTMLTempString = "";
                     sceneTempLocationArray = [], sceneTempCharacterArray = []
                     sceneTitleTempObject = {"scene_id": "", "locations":[], "characters":[], "elements":[], "scene_heading": {}, "scene_body": [], "htmlcontent": "", "encrypted": "Y"};
@@ -733,6 +762,10 @@ export class StoryeditorComponent {
                             //new slugline inserted from editor.
                             sluglineTempObject["slugline_breakdown_htmlcontent"] = encryptServiceObject.set(environment.wpsEncryptKey, sluglineHTMLTempString);
                         }
+                        if(sluglineOffsetHeight > 0) {
+                            sluglineTempObject["slugline_pages"] = parentObject.calculatePageLines(sluglineOffsetHeight);
+                            sluglineTempObject["sl_offset_height"] = sluglineOffsetHeight;
+                        }
                         sluglineTempObject["slugline_htmlcontent"] = encryptServiceObject.set(environment.wpsEncryptKey, sluglineHTMLTempString);
                         sluglineTempObject["slugline_locations"] = sluglineLocationTempArray;
                         sluglineTempObject["slugline_count"] = sluglineCountTempArray;
@@ -741,7 +774,7 @@ export class StoryeditorComponent {
 
                         sluglineBodyTempArray = [], sluglineLocationTempArray = [], sluglineCountTempArray = [] , sluglineCharacterTempArray = [];
                         sluglineHTMLTempString = "";
-                        sluglineTempObject = {"slugline_id": "", "slugline_locations":[], "slugline_count":[], "slugline_characters":[], "slugline_elements":[], "slugline_elements_data":[], "slugline_heading": {}, "slugline_body": [], "slugline_htmlcontent": "", "slugline_breakdown_htmlcontent": "", "breakdown_reset": "N"};
+                        sluglineTempObject = {"slugline_id": "", "slugline_pages": "", "sl_offset_height": 0, "slugline_locations":[], "slugline_count":[], "slugline_characters":[], "slugline_elements":[], "slugline_elements_data":[], "slugline_heading": {}, "slugline_body": [], "slugline_htmlcontent": "", "slugline_breakdown_htmlcontent": "", "breakdown_reset": "N"};
                     }
                     var sluglineScript = StoryeditorComponent.getSluglineHeadingInfo(domNodeObject.innerHTML.replace(/(<([^>]+)>)/gi, ""));
                     //console.log(sluglineScript);
@@ -763,6 +796,7 @@ export class StoryeditorComponent {
                             "en": sluglineScript ? sluglineScript.exactTime : ""
                         }
                     };
+                    sluglineOffsetHeight += parseInt(domNodeObject.offsetHeight) + parseInt(marginHeight);
                     //domNodeObject.setAttribute("data-scenetitle", currentSceneTitleNumber);
                     //console.log(tempHeadingTempJson);
                     sluglineTempObject["slugline_id"] = divId;
@@ -804,6 +838,7 @@ export class StoryeditorComponent {
                             "en":  encryptServiceObject.set(environment.wpsEncryptKey, domNodeObject.innerHTML)
                         }
                     };
+                    sluglineOffsetHeight += parseInt(domNodeObject.offsetHeight) + parseInt(marginHeight);
                     if(blockType == "action" || blockType == "dialogue") {
                         var selectedRevisionId = "";
                         if(initialSluglineObject) {
@@ -857,6 +892,10 @@ export class StoryeditorComponent {
     } else {
         //new slugline inserted from editor.
         sluglineTempObject["slugline_breakdown_htmlcontent"] = encryptServiceObject.set(environment.wpsEncryptKey, sluglineHTMLTempString);
+    }
+    if(sluglineOffsetHeight > 0) {
+        sluglineTempObject["slugline_pages"] = parentObject.calculatePageLines(sluglineOffsetHeight);
+        sluglineTempObject["sl_offset_height"] = sluglineOffsetHeight;
     }
     sluglineTempObject["slugline_htmlcontent"] = encryptServiceObject.set(environment.wpsEncryptKey, sluglineHTMLTempString);
     sluglineTempObject["slugline_locations"] = sluglineLocationTempArray;
