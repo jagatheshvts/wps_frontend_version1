@@ -596,11 +596,11 @@ background-color: rgb(250, 250, 250);
 
 .header-selection{
 margin-top: 10px !important;
-margin-left: 30px !important;
+margin-left: 0px !important;
 padding-top: 14px !important;
 cursor: pointer !important;
 height: 50px !important;
-margin-right: 15px !important;
+margin-right: -44px !important;
 margin-bottom: 10px !important;
 }
 
@@ -934,13 +934,23 @@ background-color:#ffffff;
   font-size: 12px !important;
   font-weight: 600 !important;
   text-transform: uppercase !important;
-  text-overflow: ellipsis;
-    white-space: nowrap;
+  text-overflow: ellipsis !important;
+    white-space: nowrap !important;
     overflow: hidden !important;
 }
 
-.headermargin{
+// .topheadshott{
+  
+// }
+
+.headermarginn{
   margin-top: 0px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
 }
 .css01{
   margin-top: 4px !important;

@@ -2,8 +2,8 @@
   <div class="modal-header">
       <!-- <button type="button" class="btn btn-outline-success"> -->
       <div class="picking">
-          <h4 style="margin-bottom: 3px;">Element Name</h4>
-          <input [(ngModel)]="selectedElementText" placeholder="add element" class="elein">
+          <h4 style="margin-bottom: 3px;">Element</h4>
+          <input [(ngModel)]="selectedElementText" class="elein">
       </div>
       <div class="quntity">
           <h4 style="margin-bottom: 3px;">Qty</h4>
@@ -14,20 +14,20 @@
   <div class="modal-body">
       <div class="with-side-padding header-small clearfix spacing-half-top">
           <div class="picking">
-          <h4>Search Category</h4>
-              <input type="text" id="myInput"  (keyup)="mufunction()" placeholder="Search for names.." title="Type in a name"
+          <h4>Category</h4>
+              <input type="text" id="myInput" [ngModel] = "selectedTagCategory.name" (keyup)="mufunction()" placeholder="Search for names.." title="Type in a name"
               autocomplete="off" autocapitalize="off" spellcheck="false" class="form-control with-underline">
           </div>
-          <div class="picking">
-              <h4 class="selectedName">Selected category</h4>
-              <input [(ngModel)] ="selectedTagCategory.name" id="myInput2" type="text" placeholder="Selected Category" 
+          <!-- <div class="picking">
+              <h4 class="selectedName">category</h4>
+              <input [(ngModel)] = "selectedTagCategory.name" id="myInput2" type="text" placeholder="Selected Category" 
               autocomplete="off" autocapitalize="off" spellcheck="false" class="form-control with-underline"> 
-          </div>                 
+          </div>                  -->
           <div class="list">
               <ul id="myUL" class="fancy-scrollbar popup">
                   <div *ngFor= "let category of masterElements">
                       <li (click)="setCategory(category);" class="selecat"  [ngClass]="{ 'selected': category== selectedTagCategory }">
-                          <div [style.background-color]="category.color" style="width: 10px; height: 10px; margin-right: 6px; border: 0px; border-radius: 100%;"></div>
+                          <div [style.background-color]="category.color"  style="width: 10px; height: 10px; margin-right: 6px; border: 0px; border-radius: 100%;"></div>
                           <a class="catName">{{category.name}}</a>
                       </li>
                       <!-- <li><a href="../projects/elements/elementlist">+ add category</a></li>         -->
@@ -48,8 +48,8 @@
               </section>
           </form>
       </div>
-
-  <div class="but" style="margin: 15px 15px 25px 15px; text-align: center" *ngIf='textType == "Create"'>
+      <!-- *ngIf='textType == "Create"' -->
+  <div class="but" style="margin: 15px 15px 25px 15px; text-align: center">
       <button type="button" class="butcss1" [disabled]="popupSubmitDisableButton" (click)="addElement()">Add Element</button>
   </div>
   <div style="margin: 15px 15px 25px 15px; text-align: center" *ngIf='textType == "Edit"'>

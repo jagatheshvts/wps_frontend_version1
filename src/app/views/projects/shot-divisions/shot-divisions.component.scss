@@ -949,7 +949,7 @@ background-color:#ffffff !important;
   font-weight: 600 !important;
   text-transform: uppercase !important;
   // text-overflow: ellipsis;
-    // white-space: nowrap;
+    white-space:pre-wrap;
     overflow: hidden !important;
 }
 .mat-tab-header-pagination-controls-enabled .mat-tab-header-pagination{

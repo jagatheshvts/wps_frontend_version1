@@ -5,7 +5,7 @@
 export const environment = {
   production: false,
   apiUrl: 'http://localhost:4000/api',
-  wpsEncryptKey: 'wpsang$#@$^@1wps'
+  wpsEncryptKey: 'wpsang$#@$^@1wps',
   // apiUrl: 'https://fishs.in/api'
 };
 

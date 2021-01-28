@@ -959,6 +959,12 @@ export class BreakdownComponent implements OnInit {
     return null;
  }
 
+ showBreakdown(event: MouseEvent) {
+
+  const modalRef = this.modalService.open(ElementPopupComponent, { ariaLabelledBy: 'modal-basic-title', size: 'sm' });
+  
+}
+
   showSelectedText(event: MouseEvent) {
 
     var text = "";

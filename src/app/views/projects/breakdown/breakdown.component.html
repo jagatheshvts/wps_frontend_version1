@@ -52,27 +52,32 @@
                                 <!-- <i class="i-Arrow-Back-3" ></i> -->
                                 <span class="material-icons">navigate_before</span>
                             </div>
-                            <div class="col-md-1">
+                            <div class="col-md-1" style="margin-left:-24px;">
                                 <h4 class="topheadshot headermargin">{{selectedSlugline.slugline_heading.numbering}}</h4>
                             </div>
-                            <div class="col-md-1" style="padding: 0px;">
+                            <div class="col-md-1" style="margin-left: -30px;">
                                 <h4 class="topheadshot headermargin">{{selectedSlugline.slugline_heading.context.en}}</h4>
                             </div>
-                            <div class="col-md-3">
+                            <div class="col-md-2" style="margin-right: -32px; padding-left: 0px;">
                                 <h4 class="topheadshot headermargin">{{selectedSlugline.slugline_heading.setting.en}}</h4>
                             </div>
                             <div class="col-md-1">
                                 <h4 class="topheadshott headermargin">{{selectedSlugline.slugline_heading.sequence.en}}</h4>
                             </div>
-                            <div class="col-md-3" style="display: flex; padding-left: 44px;">
+                            <div class="col-md-1" style="display: contents;">
                               <span class="material-icons" style="font-size: 18px; padding: 2px 4px 0px 0px;">location_on</span>
-                              <div *ngIf='selectedSlugline.shootloctaion != ""' class="topheadshott headermargin"(click)="openFormModal(selectedSlugline)">{{selectedSlugline.shootloctaion}}</div>
+                              <h4 *ngIf='selectedSlugline.shootloctaion != ""' (click)="openFormModal(selectedSlugline)">{{selectedSlugline.shootloctaion}}</h4>
                               <h4 *ngIf='!selectedSlugline.shootloctaion' class="asslocation topheadshott headermargin" (click)="openFormModal(selectedSlugline)">Assign Location</h4>
                             </div>
-                            <div class="col-md-1">
+                            <div class="col-md-1" style="margin-left: 14px;">
                                 <h4 class="topheadshot headermargin">{{linescountroundvalue}} - {{linessum}}/{{linedena}}</h4>
                             </div>
-                            <div class="col-md-1">
+                            <div class="col-md-2" style="margin-left: -6px;">
+                                <!-- <div style="margin-top: -6px; float: left;"> -->
+                                  <button type="button" (click)="showBreakdown($event)" class="butcss3 headermargin" style="margin-right: 7px;"
+                                    >Breakdown</button>
+                            </div>
+                            <div class="col-md-1" style="margin-left: -26px;">
                                 <!-- <i class="i-Arrow-Forward-2"></i> -->
                                 <span class="material-icons">navigate_next</span>
                             </div>
@@ -176,7 +181,7 @@
                                                     </mat-panel-title>
                                                 </mat-expansion-panel-header>
                                                 <ul class="fancy-scrollbar element">
-                                                    <li  *ngFor = "let taggedText of taggedList.value" class="elementlist-inside">
+                                                    <li  *ngFor = "let taggedText of taggedList.value" class="elementlist-inside" style="text-overflow: ellipsis; overflow: hidden; white-space: nowrap;">
                                                          <!--<input type="text" [value]="30" style="width: 28px;
                                                         border-radius: 10px 10px 10px 10px;
                                                         height: 18px; margin-right: 10px; text-align: center;"> -->

@@ -8,6 +8,7 @@ import {Category } from 'src/app/shared/models/category';
   styleUrls: ['./element-popup.component.scss']
 })
 export class ElementPopupComponent implements OnInit {
+  textselected: String;
 
   constructor(
     private activeModal: NgbActiveModal,
@@ -104,6 +105,8 @@ export class ElementPopupComponent implements OnInit {
     }
   }
 
+  
+ 
   setCategory(category) {
     this.selectedTagCategory = category;
     this.popupSubmitDisableButton = false;
