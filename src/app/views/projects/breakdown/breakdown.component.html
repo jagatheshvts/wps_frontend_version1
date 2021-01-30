@@ -61,20 +61,21 @@
                             <div class="col-md-2" style="margin-right: -32px; padding-left: 0px;">
                                 <h4 class="topheadshot headermargin">{{selectedSlugline.slugline_heading.setting.en}}</h4>
                             </div>
-                            <div class="col-md-1">
+                            <div class="col-md-1" style="margin-right: 21px">
                                 <h4 class="topheadshott headermargin">{{selectedSlugline.slugline_heading.sequence.en}}</h4>
                             </div>
                             <div class="col-md-1" style="display: contents;">
                               <span class="material-icons" style="font-size: 18px; padding: 2px 4px 0px 0px;">location_on</span>
-                              <h4 *ngIf='selectedSlugline.shootloctaion != ""' (click)="openFormModal(selectedSlugline)">{{selectedSlugline.shootloctaion}}</h4>
+                              <h4 *ngIf='selectedSlugline.shootloctaion != ""' class = "hidden-style" (click)="openFormModal(selectedSlugline)">{{selectedSlugline.shootloctaion}}</h4>
                               <h4 *ngIf='!selectedSlugline.shootloctaion' class="asslocation topheadshott headermargin" (click)="openFormModal(selectedSlugline)">Assign Location</h4>
                             </div>
-                            <div class="col-md-1" style="margin-left: 14px;">
+                            <div class="col-md-1" style="margin-left: 42px;">
                                 <h4 class="topheadshot headermargin">{{linescountroundvalue}} - {{linessum}}/{{linedena}}</h4>
                             </div>
-                            <div class="col-md-2" style="margin-left: -6px;">
+                            <div class="col-md-2" style="margin-left: 26px;">
                                 <!-- <div style="margin-top: -6px; float: left;"> -->
-                                  <button type="button" (click)="showBreakdown($event)" class="butcss3 headermargin" style="margin-right: 7px;"
+                                  <button type="button" id = "html-content" (mouseup)="showBreakdown($event)" class="butcss3 headermargin" 
+                                  style="margin-right: 7px;"
                                     >Breakdown</button>
                             </div>
                             <div class="col-md-1" style="margin-left: -26px;">
@@ -88,11 +89,6 @@
         </div>
         <div class="screenplayContentDiv">
             <div class="editorDiv" (mouseup)="showSelectedText($event)">
-                <!-- <div class="linenumbering">
-                      <div [(innerHTML)] = "lines"></div>
-                      <h4>{{linescountroundvalue}} - {{linessum}}/8</h4>
-                      <h4>{{ rounding_value | number }}/8</h4>
-                </div > -->
                 <!--<quill-view-html [content]="selectedSluglineContent" theme="snow"></quill-view-html>-->
                 <div id = "html-content" class="ql-editor sceneTaggingSelector scene-wrapper" [(innerHTML)]="selectedSluglineContent">
                 </div>
