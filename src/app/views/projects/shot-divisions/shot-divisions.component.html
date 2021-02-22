@@ -64,12 +64,15 @@
                     <div class="col-md-1" style="padding-left: 0px;">
                       <h4 class="topheadshot headermargin">{{selectedSlugline.slugline_heading.sequence.en}}</h4>
                     </div>
-                    <div class="col-md-3" style="display: contents;">
+                    <!-- <div class="col-md-3" style="display: contents;">
                       <span class="material-icons loc headermargin"
                         style="font-size: 18px;padding: 2px 4px 0px 0px;">location_on</span>
                         <div *ngIf='selectedSlugline.shootloctaion != ""' class=" topheadshott headermargin"(click)="openFormModal(selectedSlugline)">{{selectedSlugline.shootloctaion}}</div>
                       <h4 *ngIf='!selectedSlugline.shootloctaion' class="asslocation topheadshott headermargin" (click)="openFormModal(selectedSlugline)">Assign Location</h4>
-                    </div>
+                    </div> -->
+                    <div class="col-md-1">
+                      <h4 class="topheadshot headermargin" style="width: 95px; padding-left: 28px;">{{assignedlocation}}</h4>
+                  </div>
                   </div>
                 </div>
               </div>
@@ -92,8 +95,8 @@
     <div class="screenplayContentDiv" *ngIf="ScriptView">
       <div class="SL_heads">
         <div *ngFor="let Title of this.listviewlines; let i = index">
-          <div class='cs_title' *ngIf="Title.shotList.ShotDivision.SDlistofslugline[i].shotFrom == 'Script'" (click)='HighlightSD(Title.shotList.ShotDivision.SDlistofslugline[i].ShotHighlight,$event)' [ngClass]="{ 'Highlight': i == Highlightindex }">
-            {{Title.shotList.ShotDivision.SDlistofslugline[i].ShotHighlight.SD_title}}
+          <div class='cs_title' *ngIf="Title.shotList[i].shotFrom == 'Script'" (click)='HighlightSD(Title.shotList[i].ShotHighlight,$event)' [ngClass]="{ 'Highlight': i == Highlightindex }">
+            {{Title.shotList[i].ShotHighlight.SD_title}}
           </div>
         </div>
       </div>

@@ -29,8 +29,8 @@ export class ShotDivisonService {
       }));
   }
 
-  SaveShotDivision(MainData) {
-    debugger
+  saveShotDivision(MainData) {
+    // debugger
     return this.http.post<any>(`${environment.apiUrl}/scenes/saveShotDivision`, {MainData: MainData })
       .pipe(map(responseData => {
         console.log(responseData);
@@ -39,7 +39,7 @@ export class ShotDivisonService {
   }
 
   UpdateShotDivision(updateMainData,mode) {
-    debugger
+    // debugger
     return this.http.put<any>(`${environment.apiUrl}/scenes/UpdateShotDivision`, {updateMainData: updateMainData, mode })
       .pipe(map(responseData => {
         console.log(responseData);
@@ -52,19 +52,19 @@ export class ShotDivisonService {
   //   debugger
   //   return this.http.get<any>(`${environment.apiUrl}/scenes/findShotDivision?project_id=` + project_id + `&documentId=` + document_id + `&userId=` + businessId +
   
-  findShotDivision(project_id, document_id, userId, SD_slugline_id, SD_scene_id) {
-    debugger
+  findShotDivision(project_id, document_id, userId, sluglineId, sceneId) {
+    // debugger
     return this.http.get<any>(`${environment.apiUrl}/scenes/findShotDivision?projectId=` + project_id + `&documentId=` + document_id + `&userId=` + userId +
-      `&slugline_id=` + SD_slugline_id + `&scene_id=` + SD_scene_id)
+      `&sluglineId=` + sluglineId + `&sceneId=` + sceneId)
       .pipe(map(responseData => {
         console.log(responseData);
         return responseData;
       }));
   }
 
-  findscript(project_id, document_id, businessId, SD_scene_id) {
-    debugger
-    return this.http.get<any>(`${environment.apiUrl}/scenes/findscript?project_id=` + project_id + `&documentId=` + document_id + `&userId=` + businessId + `&scene_id=` +SD_scene_id)
+  findscript(project_id, document_id, businessId, sceneId) {
+    // debugger
+    return this.http.get<any>(`${environment.apiUrl}/scenes/findscript?project_id=` + project_id + `&documentId=` + document_id + `&userId=` + businessId + `&scene_id=` +sceneId)
       .pipe(map(responseData => {
         console.log(responseData);
         return responseData;
