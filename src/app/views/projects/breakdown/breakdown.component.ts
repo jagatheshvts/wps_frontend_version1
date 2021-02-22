@@ -13,6 +13,8 @@ import { EncrDecrService } from '@app/shared/services/encrypt.service';
 import { Router, ActivatedRoute } from '@angular/router';
 import { environment } from '../../../../environments/environment';
 import { ShootingModalComponent } from '../shootingModal/shooting-modal.component';
+import { AssignlocationService } from '@app/shared/services/assignlocation.service';
+
 
 import * as uuid from 'uuid';
 declare var angular: any;
@@ -24,6 +26,7 @@ import {
 } from '@app/shared/services/navigation.service';
 import { MatLineSetter } from '@angular/material/core';
 import { ShootingScheduleService } from '@app/shared/services/shooting-schedule.service';
+import { textAlign } from 'html2canvas/dist/types/css/property-descriptors/text-align';
 
 @Component({
   selector: 'app-breakdown',
@@ -50,6 +53,7 @@ export class BreakdownComponent implements OnInit {
     private share: ShareService,
     private authService: AuthService,
     private BreakdownService:BreakdownService,
+    private AssignlocationService:AssignlocationService,
     private sanitized: DomSanitizer,
     private toastr: ToastrService,
     private router: Router,
@@ -61,12 +65,14 @@ export class BreakdownComponent implements OnInit {
     ) {
 
   }
+
+  location: string = "";
+  assignedlocation: string = "";
   content0: string = "";
   selectedText: string = '';
   choosenSlugLine: any;
   project_id: string = "";
   document_id: string = "";
-
   allScenesList: any = [];
   selectedSceneId: any;
   selectedSceneDetails: any;
@@ -126,7 +132,7 @@ export class BreakdownComponent implements OnInit {
     this.navigationService.publishNavigationChange(this.project_id, this.document_id);
    // console.log(document.getElementById("0272abdb-463c-4600-80d0-4626a69d3fae"));
      
-
+    
   }
 
   check(){
@@ -193,13 +199,13 @@ export class BreakdownComponent implements OnInit {
     // console.log(value);
     // console.log(this.rounding_value);
 
-   
+
     
   }
 
 
   onload() {
-
+    
     var h = document.getElementById('div_content').offsetHeight;
   }
 
@@ -272,7 +278,6 @@ export class BreakdownComponent implements OnInit {
               this.selectedSluglineCharacters = this.selectedSlugline['slugline_characters'];
               this.selectedSluglineElements = this.selectedSlugline['slugline_elements'];
               // this.selectedSceneBody = this.selectedSceneBody['slugline_body']
-
               this.selectedSluglineBody = this.selectedSlugline['slugline_body']
               this.lineno = [];  // emptying ines array
               for (var k = 0; k < this.selectedSluglineBody.length; k++) {
@@ -287,6 +292,7 @@ export class BreakdownComponent implements OnInit {
                 setTimeout(() => {
                    this.calculateNumberOfLines();
                  }, 500);
+                 this.findAssignLocation();   
             }
 
             this.moduleInnerLoading = false;
@@ -378,7 +384,7 @@ export class BreakdownComponent implements OnInit {
     setTimeout(() => {
       this.calculateNumberOfLines();   // calling fnction to calculate height 
     }, 500);
-
+    this.findAssignLocation();
   }
 
 
@@ -721,7 +727,7 @@ export class BreakdownComponent implements OnInit {
 
   createTaggingSelector(range, sceneElement, id, type) {
     console.log(range, sceneElement, id, type);
-    sceneElement.id = id;
+    sceneElement.id = id;        
     if(this.popupOpened) {
       return;
     }
@@ -960,9 +966,45 @@ export class BreakdownComponent implements OnInit {
  }
 
  showBreakdown(event: MouseEvent) {
-
-  const modalRef = this.modalService.open(ElementPopupComponent, { ariaLabelledBy: 'modal-basic-title', size: 'sm' });
+   const modalRef = this.modalService.open(ElementPopupComponent, { ariaLabelledBy: 'modal-basic-title', size: 'sm' });
   
+   modalRef.result.then((result) => {
+    //console.log(result);
+    this.popupOpened = false;
+    this.selectedTagCategory = result.selectedTagCategory;
+    this.tagAllCheckbox = result.tagAllCheckbox;
+    // sceneElement.count = result.count;
+    // sceneElement.elementName = result.selectedElementText;//id and name 
+
+    if(result.action == "add") {
+
+
+
+      console.log()
+      
+    }
+
+  }, (reason) => {
+    this.popupOpened = false;
+
+    // var selectedText = selectedJson.item.name;
+
+    
+  });
+
+}
+
+
+Text(_header){
+  $('#header .mytext').text('New text here')
+
+
+  $(document).ready(function() {
+    $("#divtochange").contents().filter(function() {
+            return this.nodeType == 3;
+        })
+        .replaceWith("changed text");
+  });
 }
 
   showSelectedText(event: MouseEvent) {
@@ -970,9 +1012,6 @@ export class BreakdownComponent implements OnInit {
     var text = "";
     if (event.detail > 1) {
       event.preventDefault();
-      // of course, you still do not know what you prevent here...
-      // You could also check event.ctrlKey/event.shiftKey/event.altKey
-      // to not prevent something useful.
     }
 
     //console.log(event);
@@ -1117,6 +1156,22 @@ export class BreakdownComponent implements OnInit {
     }, (reason) => {
       console.log('Err!', reason);
     });
+  }
+
+  findAssignLocation() {
+    const user = this.authService.userValue;
+    let businessId = user.id;
+    
+    this.AssignlocationService.findAssignLocation(this.project_id, this.document_id, this.selectedSceneId, this.selectedSlugline['slugline_id'])
+    .subscribe(
+      data => {
+        console.log(data);
+                  this.assignedlocation = data.location[0].location;
+        this.loading = false;
+      },
+      error => {
+        // this.loading = false;
+      });
   }
   
 }
