@@ -94,9 +94,9 @@
     </div>
     <div class="screenplayContentDiv" *ngIf="ScriptView">
       <div class="SL_heads">
-        <div *ngFor="let Title of this.listviewlines; let i = index">
-          <div class='cs_title' *ngIf="Title.shotList[i].shotFrom == 'Script'" (click)='HighlightSD(Title.shotList[i].ShotHighlight,$event)' [ngClass]="{ 'Highlight': i == Highlightindex }">
-            {{Title.shotList[i].ShotHighlight.SD_title}}
+        <div *ngFor="let Title of listviewlines; let i = index">
+          <div class='cs_title' *ngIf="Title.shotFrom == 'Script'" (click)='HighlightSD(Title.ShotHighlight,$event)' [ngClass]="{ 'Highlight': i == Highlightindex }">
+            {{Title.ShotHighlight.SD_title}}
           </div>
         </div>
       </div>
@@ -116,10 +116,10 @@
         <div class="col-md-1">SHOT(m)</div>
       </div>
       <div class="card o-hidden" style="width:100%">
-        <div id="id0" cdkDropList [cdkDropListData]="this.listviewlines" class="example-list hi" (cdkDropListDropped)="drop($event)" #div>
+        <div id="id0" cdkDropList [cdkDropListData]="listviewlines" class="example-list hi" (cdkDropListDropped)="drop($event)" #div>
           <!-- <div [ngClass]="{ 'shotlist0': movie.Shot == 'Note', 'shotlist1': movie.Shot == 'Camera'}" -->
-          <div class="example-box" [ngClass]="{ 'nonscript': list.shotList[0].shotFrom == 'Non-Script'}"
-           *ngFor="let list of this.listviewlines;  let i = index" cdkDrag (click)="EditShotDivision(list)">
+          <div class="example-box" [ngClass]="{ 'nonscript': list.shotFrom == 'Non-Script'}"
+           *ngFor="let list of listviewlines;  let i = index" cdkDrag (click)="EditShotDivision(list)">
 
             <div class="row" style="width: 100%;margin: 0px;">
               <!-- <div *ngIf="movie.Shot ==='Shot'" class="col-md-2">{{movie.Scene}}</div> -->
@@ -128,51 +128,51 @@
                 <label class="listlbl">{{i+1}}</label><span style="display:none">{{list.SLPosition}}</span>
               </div>
               <div class="col-md-4">
-                <label class="listlbl SDdesc">{{list.shotList[0].shotType.ShotDescription}}</label>
+                <label class="listlbl SDdesc">{{list.shotType.ShotDescription}}</label>
               </div>
               <div class="col-md-2">
                 <label class="listlbl">
-                  {{list.shotList[0].shotType.shotsize.closeups.options[0]}}
-                  {{list.shotList[0].shotType.shotsize.longshots.options[0]}}
-                  {{list.shotList[0].shotType.shotsize.mediumshots.options[0]}}
+                  {{list.shotType.shotsize.closeups.options[0]}}
+                  {{list.shotType.shotsize.longshots.options[0]}}
+                  {{list.shotType.shotsize.mediumshots.options[0]}}
                 </label>
               </div>
               <div class="col-md-2">
-                <label style="margin: 0px;" *ngFor="let camheg of list.shotList[0].shotType.shottype.cameraheight.options[0]; let i = index"
+                <label style="margin: 0px;" *ngFor="let camheg of list.shotType.shottype.cameraheight.options[0]; let i = index"
                   class="listlbl">
                   <span><span>- </span>{{camheg}}</span>
                 </label>
-                <label style="margin: 0px;"  *ngFor="let dutchangle of list.shotList[0].shotType.shottype.dutchangle.options[0]; let i = index"
+                <label style="margin: 0px;"  *ngFor="let dutchangle of list.shotType.shottype.dutchangle.options[0]; let i = index"
                   class="listlbl">
                   <span><span>- </span>{{dutchangle}}</span>
                 </label>
-                <label style="margin: 0px;"  *ngFor="let focus_dof of list.shotList[0].shotType.shottype.focus_dof.options[0]; let i = index"
+                <label style="margin: 0px;"  *ngFor="let focus_dof of list.shotType.shottype.focus_dof.options[0]; let i = index"
                   class="listlbl">
                   <span><span>- </span>{{focus_dof}}</span>
                 </label>
-                <label style="margin: 0px;"  *ngFor="let framing of list.shotList[0].shotType.shottype.framing.options[0]; let i = index" class="listlbl">
+                <label style="margin: 0px;"  *ngFor="let framing of list.shotType.shottype.framing.options[0]; let i = index" class="listlbl">
                   <span><span>- </span>{{framing}}</span>
                 </label>
-                <label *ngIf="list.shotList[0].shotType.shottype.cameraheight.options[0] && list.shotList[0].shotType.shottype.dutchangle.options[0]
-                && list.shotList[0].shotType.shottype.focus_dof.options[0] && list.shotList[0].shotType.shottype.framing.options[0] === ''">-</label>
+                <label *ngIf="list.shotType.shottype.cameraheight.options[0] && list.shotType.shottype.dutchangle.options[0]
+                && list.shotType.shottype.focus_dof.options[0] && list.shotType.shottype.framing.options[0] === ''">-</label>
               </div>
               <div class="col-md-1">
                 <label class="listlbl"
-                  *ngIf="list.shotList[0].shotType.movement.cameramovement.options[0] === ''">-</label>
+                  *ngIf="list.shotType.movement.cameramovement.options[0] === ''">-</label>
                 <label class="listlbl"
-                  *ngIf="list.shotList[0].shotType.movement.cameramovement.options[0] !== ''">{{list.shotList[0].shotType.movement.cameramovement.options[0]}}</label>
+                  *ngIf="list.shotType.movement.cameramovement.options[0] !== ''">{{list.shotType.movement.cameramovement.options[0]}}</label>
               </div>
               <div class="col-md-1">
                 <label class="listlbl"
-                *ngIf="list.shotList[0].shotType.preptime === ''">-</label>
+                *ngIf="list.shotType.preptime === ''">-</label>
               <label class="listlbl"
-                *ngIf="list.shotList[0].shotType.preptime !== ''">{{list.shotList[0].shotType.preptime}}(m)</label>
+                *ngIf="list.shotType.preptime !== ''">{{list.shotType.preptime}}(m)</label>
               </div>
               <div class="col-md-1">
                 <label class="listlbl"
-                *ngIf="list.shotList[0].shotType.shottime === ''">-</label>
+                *ngIf="list.shotType.shottime === ''">-</label>
               <label class="listlbl"
-                *ngIf="list.shotList[0].shotType.shottime !== ''">{{list.shotList[0].shotType.shottime}}(m)</label>
+                *ngIf="list.shotType.shottime !== ''">{{list.shotType.shottime}}(m)</label>
               </div>
             </div>
           </div>
