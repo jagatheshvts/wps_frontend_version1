@@ -6,6 +6,7 @@ import { FormControl } from '@angular/forms';
 // import { MapsAPILoader, AgmMap } from '@agm/core';
 // import { } from "googlemaps";
 import { ProjectService } from '@app/shared/services/project.service';
+import { AssignlocationService } from '@app/shared/services/assignlocation.service';
 import { AuthService } from '@app/shared//services/auth.service';
 import { ToastrService } from 'ngx-toastr';
 import {NavigationService,IMenuItem,IChildItem} from '@app/shared/services/navigation.service';
@@ -17,6 +18,8 @@ import clonedeep from 'lodash.clonedeep';
 import { ShootingModalComponent } from '../shootingModal/shooting-modal.component';
 import { Key } from 'protractor';
 import { SortCriteria } from './sort.pipe';
+import {Assignlocation} from '../../../shared/models/assignlocation'
+import { from } from 'rxjs';
 // import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 
 let arr1 = {
@@ -73,7 +76,9 @@ export class ShootingScheduleComponent implements OnInit {
   groupByColumns: string[] = [];
   private newAttribute: any = {};
   moduleInnerLoading: boolean = false;
-
+  sluglineLocation : string = "";
+  location: string;
+  modelReference : any;
   //businessId: string = "5f685db7ef722d1e4cea86a0";
   // document_id: string = "5f840571abc8312eed2112f6";
   // project_id: string = "5f840530abc8312eed2112f5";
@@ -87,13 +92,19 @@ export class ShootingScheduleComponent implements OnInit {
   setting: string = "";
   numbering: string = "";
   sluglineid: string = "";
+  sceneId: string = "";
   datalen: string ="";
   loading = false;
+  scenesList: any;
   pusheditems = [];
   _alldata: any[];
   break;
+  // locationName: string;
+  location_name: any;
+  nameLocation: string;
 
   showMyContainer: boolean = false;
+  locationName = new Assignlocation();
 
   connectedTo = [];
 
@@ -102,6 +113,7 @@ export class ShootingScheduleComponent implements OnInit {
     //private mapsAPILoader: MapsAPILoader,
     //private ngZone: NgZone,
     private projectService: ProjectService,
+    private AssignlocationService: AssignlocationService,
     private authService: AuthService,
     private navigationService: NavigationService,
     private router: Router,
@@ -116,7 +128,7 @@ export class ShootingScheduleComponent implements OnInit {
    }
 
    testsort(sortby, value){
-     debugger
+    //  debugger
    this.criteria = {
     property: sortby,
     descending: value
@@ -129,17 +141,17 @@ export class ShootingScheduleComponent implements OnInit {
     this.navigationService.publishNavigationChange(this.project_id, this.document_id);
     this.check();
 
-    //this.fetchScenes();
+    this.fetchScenes();
     this.loaddata();
   }
 
   loaddata(){
      
-    this.shootingScheduleService.fetchshootingschedulebyid('5fd319f45a6a5c12f9ed41c3')
+    this.shootingScheduleService.fetchshootingschedulebyid('603a3db64a46de11481df8b7')
     .subscribe(
       (data: any) => {
         console.log(data);
-          data.response.data[0].dayunassigned.forEach((item, index) => {
+          data.response.unassigned.forEach((item, index) => {
             item.id = index + 1;
           });
           // debugger
@@ -147,7 +159,7 @@ export class ShootingScheduleComponent implements OnInit {
           this._alldata = data.response.data[0]; 
 
           // for (let week of this._alldata) {
-          //   this.connectedTo.push(week.key);
+          //   this.connectedTo.push(week.key); 
           // };
 
          console.log(this._alldata);
@@ -268,11 +280,19 @@ export class ShootingScheduleComponent implements OnInit {
               }
               this.dbScenesObject = dbScenesObject;
               console.log(scenesList);
-              this.context = "";
-              this.sequence = "";
-              this.setting = "";
-              this.numbering = "";
-              this.sluglineid = "";
+              this.scenesList = scenesList;
+              // this.sceneId = scenesList['scene_id'];
+              this.sceneId = scenesList[0].scene_id;
+              this.processSceneWithLocation(this.scenesList);
+
+              console.log(this.sceneId);
+
+             // this._alldata = scenesList;
+              // this.context = "";
+              // this.sequence = "";
+              // this.setting = "";
+              // this.numbering = "";
+              // this.sluglineid = "";
 
               for (let [key, sceneObject] of Object.entries(scenesList)) {
                 for (let [key, scenebody] of Object.entries(sceneObject['scene_body'])) {
@@ -307,6 +327,8 @@ export class ShootingScheduleComponent implements OnInit {
         }
       );
   }
+
+  
 
   public onFileChange(e: any): void {
 
@@ -385,25 +407,88 @@ export class ShootingScheduleComponent implements OnInit {
         event.currentIndex);
     }
   }
-
-  openFormModal(sluglineid) {
+  processSceneWithLocation(scene)
+  {
+      this.scenesList[0].scene_body.forEach(slugline => { 
+        this.findAssignLocation(slugline);    
+        console.log(slugline);
+      });
+  }   
+  openFormModal(slugline) {     
     this.modalService.open(ShootingModalComponent, { ariaLabelledBy: 'modal-basic-title' })
     .result.then((result) => {
       if(result != 'close') {
         //this.getAllProjects();
-        console.log(result[0].loc_name , sluglineid); 
-        sluglineid.shootloctaion = result[0].loc_name;
+        console.log(result[0].loc_name , slugline); 
+        slugline.shootloctaion = result[0].loc_name;
+        this.location = slugline.shootloctaion;
         // console.log(sluglineid);
         // console.log(this._serviceData);
         // var locData = this._serviceData[0].dayunassigned;
         var locData = this._serviceData;
-        this.shootingScheduleService.updateshootingscheduleById('5fd319f45a6a5c12f9ed41c3', locData)
+        this.shootingScheduleService.updateshootingscheduleById('603a3db64a46de11481df8b7', locData)
         .subscribe(
           data => {
           //console.log(data);
           if(data.success == true) {
               this.toastr.success(data.msg, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
               this.loaddata();
+              this.SaveAssignLocation(slugline);
+              // this.findAssignLocation(this.sluglineid);
+             // this.findAssignLocation(this.sluglineid);
+             this.processSceneWithLocation(this.scenesList);
+              console.log(this.project_id);
+              console.log(this.document_id);
+              console.log(this.sceneId);
+              console.log(this.sluglineid);
+              console.log(this.location);
+
+          }
+          this.loading = false;
+      },
+      error => {
+          //this.toastr.error('Something went wrong. Try again later', 'Error!', { timeOut: 3000, closeButton: true, progressBar: true });
+          this.loading = false;
+      });
+      }
+    }, (reason) => {
+      console.log('Err!', reason);
+    });
+  }
+
+  updateFomModal(locationId, location, slugline) {     
+    const modalRef = this.modalService.open(ShootingModalComponent, { ariaLabelledBy: 'modal-basic-title' });
+    // (<ShootingModalComponent>modalReference.componentInstance).location_name = this.location;
+    modalRef.componentInstance.locationName =  location;
+    console.log(this.location);
+    modalRef.result.then((result) => {
+      this.location_name = result.locationName;
+      console.log(this.location_name);
+
+      if(result != 'close') {
+        //this.getAllProjects();
+        this.location = result[0].loc_name;
+        // console.log(sluglineid);
+        // console.log(this._serviceData);
+        // var locData = this._serviceData[0].dayunassigned;
+        var locData = this._serviceData;
+        this.shootingScheduleService.updateshootingscheduleById('603a3db64a46de11481df8b7', locData)
+        .subscribe(
+          data => {
+          //console.log(data);
+          if(data.success == true) {
+              this.toastr.success(data.msg, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
+              this.loaddata();
+              this.updateAssignLocation(locationId, slugline);
+              // this.findAssignLocation(this.sluglineid);
+             // this.findAssignLocation(this.sluglineid);
+             this.processSceneWithLocation(this.scenesList);
+              console.log(this.project_id);
+              console.log(this.document_id);
+              console.log(this.sceneId);
+              console.log(this.sluglineid);
+              console.log(this.location);
+
           }
           this.loading = false;
       },
@@ -624,5 +709,78 @@ export class ShootingScheduleComponent implements OnInit {
   //console.log(item);
     return item.level;
   }
+
+  
+
+  SaveAssignLocation(slugline) {    
+    const user = this.authService.userValue;
+    let businessId = user.id;
+    this.loading = true;
+    let data;
+    data= {
+      projectId: this.project_id,
+      documentId: this.document_id,
+      sceneId:this.sceneId,
+      location: this.location,
+      sluglineId: slugline['slugline_id']
+    }  
+    this.AssignlocationService.SaveAssignLocation(data)
+      .subscribe(
+        data => {
+          //console.log(data);
+          if (data.success == true) {
+            this.toastr.success(data.msg, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
+            console.log("hello");
+          }
+          this.loading = false;
+        },
+        error => {
+          // this.loading = false;
+        });
+  }
+
+   findAssignLocation(slugline) {
+    const user = this.authService.userValue;
+    let businessId = user.id;
+    let sluglineid = slugline['slugline_id'];
+    this.loading = true;
+    let data;
+ 
+       this.AssignlocationService.findAssignLocation(this.project_id, this.document_id, this.sceneId, sluglineid )
+      .subscribe(
+        data => {
+          if(data.location[0]){
+          slugline.location = data.location[0].location; 
+          slugline.locationId = data.location[0]._id;
+          }
+          this.loading = false;
+          this.locationName = slugline.location
+          console.log(this.locationName)
+        },
+        error => {
+          // this.loading = false;
+        });
+  }
+    updateAssignLocation(locationId, slugline){
+      const user = this.authService.userValue;
+    let businessId = user.id;
+    this.loading = true;
+    let data;
+    data= {
+      projectId: this.project_id,
+      documentId: this.document_id,
+      sceneId:this.sceneId,
+      location: this.location,
+      sluglineId: slugline['slugline_id']
+    }  
+      this.AssignlocationService.updateAssignLocation(data, locationId )
+      .subscribe(
+        data => {
+          this.loading = false;
+        },
+        error => {
+          // this.loading = false;
+        });
+    }
 
 }

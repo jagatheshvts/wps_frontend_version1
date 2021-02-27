@@ -74,28 +74,28 @@
       <div class="col-md-1"></div>
   </div>
   <div class="card o-hidden tablecls" style="width:100%">
-      <div *ngFor="let movies of _alldata | keyvalue" >
-        <div id="{{movies.key}}" cdkDropList class="example-list hi"
-        [cdkDropListData]="movies.value" [cdkDropListConnectedTo]="connectedTo"
+      <div *ngFor="let movies of scenesList">
+        <div id="{{movies.scene_heading.numbering}}" cdkDropList class="example-list hi"
+        [cdkDropListData]="movies.scene_body" [cdkDropListConnectedTo]="connectedTo"
         (cdkDropListDropped)="drop($event)" #div >
-        <div class="example-box hello" *ngFor="let movie of movies.value | sort: criteria; let i = index " cdkDrag>
+        <div class="example-box hello" *ngFor="let movie of movies.scene_body | sort: criteria; let i = index " cdkDrag>
           <div class="col-md-12 row" style="width: 100%;" >
-            <div class="col-md-1">{{movie.sceneno}}</div>
-            <div class="col-md-1" style="padding: 0px;">{{movie.sluglineid}}</div>
-            <div class="col-md-1" style="padding: 0px;">{{movie.context}}</div>
-            <div class="col-md-2" style="padding: 0px;">{{movie.setting}}
+            <div class="col-md-1">SC{{movies.scene_heading.numbering}}</div>
+            <div class="col-md-1" style="padding: 0px;">SL{{movie.slugline_heading.numbering}}</div>
+            <div class="col-md-1" style="padding: 0px;">{{movie.slugline_heading.context.en}}</div>
+            <div class="col-md-2" style="padding: 0px;">{{movie.slugline_heading.setting.en}}
                 <div>
-                    <label class="desc">{{movie.Description}}</label>
+                    <!-- <label class="desc">{{movie.Description}}</label> -->
                 </div>
             </div>
-            <div class="col-md-1" style="text-transform: uppercase;">{{movie.sequence}}</div>
+            <div class="col-md-1" style="text-transform: uppercase;">{{movie.slugline_heading.sequence.en}}</div>
             <div class="col-md-1">
               <span *ngFor="let castid of movie.castid" class="badge badge-light bmar">{{castid}}</span>
             </div>
-            <div class="col-md-2" style="display: flex; padding-left: 20px;">
+            <div class="col-md-2" style="display: flex; padding-left: 20px;" >
                 <span class="material-icons loc">place</span>
-                <div *ngIf='movie.shootloctaion != ""' class="assloc" (click)="openFormModal(movie)">{{movie.shootloctaion}}</div>
-                <div *ngIf='movie.shootloctaion == ""' class="assloc" (click)="openFormModal(movie)">Assign Location</div>
+                <div *ngIf='movie.location' id= "location" class="assloc" (click)="updateFomModal(movie.locationId, movie.location, movie)">{{movie.location}}</div>
+                <div *ngIf='!movie.location' class="assloc" (click)="openFormModal(movie)">Assign Location</div>
             </div>
             <div class="col-md-1">{{movie.pages}}</div>
             <div class="col-md-1">
@@ -107,14 +107,14 @@
               <span class="material-icons ext" matTooltip="Breakdown" (click)="open(breakdown)">layers</span>
                 <span class="material-icons ext" [matMenuTriggerFor]="Extra">more_vert</span>
                 <mat-menu #Extra="matMenu">
-                  <button mat-menu-item style="outline: none;" (click)="addFieldValue(i, movies.key)">+ Add Day Break</button>
+                  <button mat-menu-item style="outline: none;" (click)="addFieldValue(i, movies.scene_heading.numbering)">+ Add Day Break</button>
               </mat-menu>
             </div>
             <!-- <div class="row" *ngFor="let keyname of pusheditems | keyvalue;">{{keyname.key}}</div> -->
           </div>
         </div>
-        <div *ngIf='movies.key != "dayunassigned"' class="example-box hello Dbreak" style="background: #8080807a;" cdkDrag>
-        <div class="col-md-12 row" style="width: 100%; margin: 0px 0px 0px 40%;">Day Break : {{movies.key}}</div>
+        <div *ngIf='movies.scene_heading.numbering == "dayunassigned"' class="example-box hello Dbreak" style="background: #8080807a;" cdkDrag>
+        <div class="col-md-12 row" style="width: 100%; margin: 0px 0px 0px 40%;">Day Break : {{movies.scene_heading.numbering}}</div>
       </div>
       </div>
     </div>
@@ -141,7 +141,7 @@
 </div> -->
 
 
-<!-- <ng-template #modalBasic let-modal>
+<ng-template #modalBasic let-modal>
   <div class="modal-header">
     <h4 class="modal-title" id="modal-basic-title">Modal Basic</h4>
     <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
@@ -163,7 +163,7 @@
   <div class="modal-footer">
     <button type="button" class="btn btn-outline-dark btn-rounded" (click)="modal.close('Save click')">Save</button>
   </div>
-</ng-template> -->
+</ng-template>
 
 <!-- <mat-table [dataSource]="dataSource" cdkDropList #table #list="cdkDropList" class="tablecls"
 [cdkDropListData]="dataSource.data" (cdkDropListDropped)="drop($event)" id="table">

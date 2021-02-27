@@ -61,6 +61,7 @@ export class ShotDivisionsComponent implements OnInit {
   document_id: string = "";
   screenplay_id: string = "";
   Highlightindex: any;
+  listviewlines_test: any;
 
   allScenesList: any = [];
   selectedSceneId: any;
@@ -265,7 +266,7 @@ export class ShotDivisionsComponent implements OnInit {
               this.sluglineId = this.selectedSlugline['slugline_id'];
               this.SluglineHeading = this.selectedSlugline['slugline_heading'].content.en;
               this.SluglineShootlocations = this.selectedSlugline['slugline_locations'];
-              debugger
+              // debugger
               this.findShotDivision();
               this.findAssignLocation();
 
@@ -359,7 +360,8 @@ export class ShotDivisionsComponent implements OnInit {
       });
   }
   showSelectedText(event: MouseEvent) {
-    getlabelarr = {}; labels = [];
+    getlabelarr = {}; 
+    labels = [];
     this.Title = [];
 
     this.findShotDivision();
@@ -394,8 +396,10 @@ export class ShotDivisionsComponent implements OnInit {
           // if (starting[0] == 'tag') { startid = document.getElementById(startid).parentNode.id }
           // if (ending[0] == 'tag') { endid = document.getElementById(endid).parentNode.id }
 
-          if (startid == "") { startid = range.startContainer.parentNode.offsetParent.id }
-          if (endid == "") { endid = range.endContainer.parentNode.offsetParent.id }
+          if (startid == "")
+           { startid = range.startContainer.parentNode.offsetParent.id }
+          if (endid == "") 
+          { endid = range.endContainer.parentNode.offsetParent.id }
 
           if (startid != "" && endid != "") {
             this.getlines.forEach(function (value, index) {
@@ -446,7 +450,7 @@ export class ShotDivisionsComponent implements OnInit {
     }
   }
   HighlightSD(count, event) {
-
+    // debugger
 
     this.Highlightindex = count;
 
@@ -455,25 +459,37 @@ export class ShotDivisionsComponent implements OnInit {
 
     var element = $(event.target)
     element.addClass('cs_title_Active');
-    var startid = "";
-    var endid = "";
-    var i = 0;
+    var startid = count.startid;
+    var endid = count.endid;
+    //var i = 0;
     var startcount = 0;
     var endcount = 0;
     var totalcount = 0;
+    var title = "";
+
 
     console.log(this.getlines)
-    this.getlines.forEach(function (value, index) {
-      // console.log(startid,endid,value.div_id, value.offset_height);
-      if (count.startid == value.div_id) {
-        startcount = index;
-      }
-      if (count.endid == value.div_id) {
-        endcount = index;
-      }
-    });
 
-    for (i = startcount; i <= endcount; i++) {
+      this.getlines.forEach(function (value, index) {
+        // console.log(startid,endid,value.div_id, value.offset_height);
+        if (startid == value.div_id) {
+          startcount = index;
+        }
+        if (endid == value.div_id) {
+          endcount = index;
+        }
+        // if(title == value.class_name){
+        //   startcount = index;
+        // }
+        // if (endid == value.div_id) {
+        //     endcount = index;
+        //   }
+
+      });
+
+   
+
+    for (var i = startcount; i <= endcount; i++) {
       // $('#'+this.getlines[i].div_id).css('background','#c3f4ff');
       // $('#'+this.getlines[i].div_id).addclass('hello');
       let SelectedID = document.getElementById(this.getlines[i].div_id);
@@ -521,7 +537,7 @@ export class ShotDivisionsComponent implements OnInit {
         .subscribe(
           data => {
             console.log('resultData', data);
-            debugger
+            // debugger
             this.findShotDivision();
           }
         );
@@ -541,7 +557,7 @@ export class ShotDivisionsComponent implements OnInit {
           //console.log(data);
           if (data.success == true) {
             this.toastr.success(data.msg, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
-            debugger
+            // debugger
             this.findShotDivision();
           }
           this.loading = false;
@@ -562,7 +578,7 @@ export class ShotDivisionsComponent implements OnInit {
           //console.log(data);
           if (data.success == true) {
             this.toastr.success(data.msg, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
-            debugger
+            // debugger
             this.findShotDivision();
           }
           this.loading = false;
@@ -599,10 +615,10 @@ export class ShotDivisionsComponent implements OnInit {
     this.ShotDivisonService.findShotDivision(this.project_id, this.document_id, user.id, this.sluglineId, this.sceneId)
       .subscribe(
         data => {
-          console.log('Get_SD_Info', data.shotDivisionList);
+          console.log('Get_SD_Info', data.shotDivisionList[0].shotList);
           console.log(this.sluglineId,this.sceneId)
-          this.listviewlines = data.shotDivisionList;
-          console.log(this.listviewlines.length)
+          this.listviewlines = data.shotDivisionList[0].shotList;
+          console.log(this.listviewlines.length);
         }
       );
   }
@@ -640,7 +656,7 @@ export class ShotDivisionsComponent implements OnInit {
       }
       //console.log(shotdivision);
       this.SaveShotDivision(MainData);
-      debugger
+      // debugger
       this.findShotDivision();
 
     }, (reason) => {

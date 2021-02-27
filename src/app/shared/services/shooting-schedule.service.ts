@@ -11,11 +11,19 @@ import { User } from '../models/user';
   providedIn: 'root'
 })
 export class ShootingScheduleService {
+
+  public userSubject: BehaviorSubject<User>;
+  public user: Observable<User>;
+
   constructor(
     private router: Router,
     private http: HttpClient,
   ) {
   }
+
+  public get userValue(): User {
+    return this.userSubject.value;
+}
 
   // getAllData(): Observable<any[]> {
   //   return this.http.get<any[]>('./assets/data/shooting-schedule.json');
@@ -39,4 +47,15 @@ updateshootingscheduleById(shootingscheduleId, data){
       return responseData;
   }));
 }
+
+fetchScenes(projectId, documentId) {
+  const user = this.userValue;
+  return this.http.get<any>(`${environment.apiUrl}/scenes/fetchScenes?projectId=` + projectId + `&documentId=` + documentId)
+  .pipe(map(responseData => {
+      console.log(responseData);
+      return responseData;
+  }));
+}
+
+
 }
