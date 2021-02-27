@@ -323,6 +323,7 @@ export class ShotDivisionsComponent implements OnInit {
     console.log(this.sluglineposition);
 
     this.findShotDivision();
+    this.findAssignLocation();
   }
   public sceneChange(selectedSceneId: any) {
 
@@ -731,7 +732,7 @@ export class ShotDivisionsComponent implements OnInit {
     .subscribe(
       data => {
         console.log(data);
-                  this.assignedlocation = data.location.location;
+                  this.assignedlocation = data.location[0].location;
         this.loading = false;
       },
       error => {
