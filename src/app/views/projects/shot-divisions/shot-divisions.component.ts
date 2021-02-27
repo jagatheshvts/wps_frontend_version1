@@ -459,29 +459,37 @@ export class ShotDivisionsComponent implements OnInit {
 
     var element = $(event.target)
     element.addClass('cs_title_Active');
-    var startid ="";
-    var endid = "";
-    var i = 0;
+    var startid = count.startid;
+    var endid = count.endid;
+    //var i = 0;
     var startcount = 0;
     var endcount = 0;
     var totalcount = 0;
+    var title = "";
 
 
     console.log(this.getlines)
 
       this.getlines.forEach(function (value, index) {
-        console.log(startid,endid,value.div_id, value.offset_height);
+        // console.log(startid,endid,value.div_id, value.offset_height);
         if (startid == value.div_id) {
           startcount = index;
         }
         if (endid == value.div_id) {
           endcount = index;
         }
+        // if(title == value.class_name){
+        //   startcount = index;
+        // }
+        // if (endid == value.div_id) {
+        //     endcount = index;
+        //   }
+
       });
 
    
 
-    for (i = startcount; i <= endcount; i++) {
+    for (var i = startcount; i <= endcount; i++) {
       // $('#'+this.getlines[i].div_id).css('background','#c3f4ff');
       // $('#'+this.getlines[i].div_id).addclass('hello');
       let SelectedID = document.getElementById(this.getlines[i].div_id);
