@@ -731,7 +731,7 @@ export class ShotDivisionsComponent implements OnInit {
     .subscribe(
       data => {
         console.log(data);
-                  this.assignedlocation = data.location[0].location;
+                  this.assignedlocation = data.location.location;
         this.loading = false;
       },
       error => {
