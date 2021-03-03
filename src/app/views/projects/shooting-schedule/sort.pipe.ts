@@ -1,34 +1,34 @@
-import { Pipe, PipeTransform } from '@angular/core';
+import { Injectable, Pipe, PipeTransform } from '@angular/core';
 
+export type SortOrder = 'asc' | 'desc';
+
+@Injectable()
 @Pipe({
   name: 'sort',
-  pure: false
 })
 export class SortPipe implements PipeTransform {
+  transform(value: any[], sortOrder: SortOrder | string = 'asc', sortKey?: string): any {
+    sortOrder = sortOrder && (sortOrder.toLowerCase() as any);
 
-  transform(value: any[], criteria: SortCriteria): any[] {
+    if (!value || (sortOrder !== 'asc' && sortOrder !== 'desc')) return value;
 
-   // console.log('Sort piping');
-    if (!value || !criteria)
-      return value;
-    
-    let p: string = criteria.property;
+    let numberArray = [];
+    let stringArray = [];
 
-    let sortFn:(a: any, b: any) => any = (a, b) => {
-      let value: number = 0;
-      if (a[p] === undefined) value = -1;
-      else if (b[p] === undefined) value = 1;
-      else value = a[p] > b[p] ? 1 : (b[p] > a[p] ? -1 : 0);
-      return criteria.descending ? (value * -1) : value;
-    };
-
-    value.sort(sortFn);
-    return value;
+    if (!sortKey) {
+      numberArray = value.filter(item => typeof item === 'number').sort();
+      stringArray = value.filter(item => typeof item === 'string').sort();
+    } else {
+      numberArray = value.filter(item => typeof item[sortKey] === 'number').sort((a, b) => a[sortKey] - b[sortKey]);
+      stringArray = value
+        .filter(item => typeof item[sortKey] === 'string')
+        .sort((a, b) => {
+          if (a[sortKey] < b[sortKey]) return -1;
+          else if (a[sortKey] > b[sortKey]) return 1;
+          else return 0;
+        });
+    }
+    const sorted = numberArray.concat(stringArray);
+    return sortOrder === 'asc' ? sorted : sorted.reverse();
   }
-
-}
-
-export interface SortCriteria {
-  property: string;
-  descending?: boolean;
 }

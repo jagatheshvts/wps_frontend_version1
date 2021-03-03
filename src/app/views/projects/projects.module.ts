@@ -39,7 +39,9 @@ import { ShootingModalComponent } from './shootingModal/shooting-modal.component
 import { SortPipe } from './shooting-schedule/sort.pipe';
 import { BreakdownsummaryComponent } from './breakdownsummary/breakdownsummary.component';
 import {EncrDecrService} from '../../shared/services/encrypt.service';  
-
+import {MatDatepickerModule} from '@angular/material/datepicker';
+import {MatNativeDateModule} from '@angular/material/core';
+//import { MatMomentDateModule } from "@angular/material-moment-adapter";
 // import { BreakdownsummaryComponent } from './breakdownsummary/breakdownsummary.component';
 // import { CeilPipe } from '../../../app/ceil.pipe';
 
@@ -68,7 +70,7 @@ import {EncrDecrService} from '../../shared/services/encrypt.service';
   //     ShotDivisionsComponent],
 
   entryComponents: [ProjectModalComponent],
-  providers: [EncrDecrService],
+  providers: [EncrDecrService, SortPipe],
   imports: [
     ReactiveFormsModule,
     CommonModule,
@@ -85,6 +87,7 @@ import {EncrDecrService} from '../../shared/services/encrypt.service';
     MatExpansionModule, DocumentEditorAllModule,
     MatCheckboxModule, MatSelectModule, DragDropModule,
     MatTabsModule, MatInputModule, ScrollingModule, NgbModule,MatTableModule,
+    MatDatepickerModule,MatNativeDateModule,
     QuillModule.forRoot(),
     AgmCoreModule.forRoot({
       //apiKey: 'AIzaSyBrq1je1sWFJluYR3IiK2EyAcH0_2hU7s4',

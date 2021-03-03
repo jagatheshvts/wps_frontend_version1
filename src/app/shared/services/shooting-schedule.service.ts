@@ -21,9 +21,18 @@ export class ShootingScheduleService {
   //   return this.http.get<any[]>('./assets/data/shooting-schedule.json');
   // }
 
-  fetchshootingschedulebyid(shootingscheduleId) {
+  saveShootingschedule(ScheduleData) {
     //const user = this.userValue;
-    return this.http.get<any>(`${environment.apiUrl}/shootingschedule/shootingschedulebyid/`+ shootingscheduleId)
+    return this.http.post<any>(`${environment.apiUrl}/shootingschedule/saveShootingSchedule/`, {ScheduleData: ScheduleData})
+    .pipe(map(responseData => {
+        // console.log(responseData);
+        return responseData;
+    }));
+}
+
+  fetchshootingschedulebyid(DocumentId) {
+    //const user = this.userValue;
+    return this.http.get<any>(`${environment.apiUrl}/shootingschedule/shootingschedulebyid/`+ DocumentId)
     //return this.http.post<any>(`${environment.apiUrl}/document/getallprojectdocument`, {project: documentId})
     .pipe(map(responseData => {
         // console.log(responseData);
@@ -31,9 +40,9 @@ export class ShootingScheduleService {
     }));
 }
 
-updateshootingscheduleById(shootingscheduleId, data){
-  console.log(data);
-  return this.http.put<any>(`${environment.apiUrl}/shootingschedule/updateshootingscheduleById`, {shootingscheduleId: shootingscheduleId, data: data})
+updateshootingscheduleById(document_id, UpdateScheduleData){
+  //console.log(data);
+  return this.http.put<any>(`${environment.apiUrl}/shootingschedule/updateshootingscheduleById`, {document_id: document_id, UpdateScheduleData: UpdateScheduleData})
   .pipe(map(responseData => {
       console.log(responseData);
       return responseData;

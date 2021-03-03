@@ -531,47 +531,47 @@ export class ShotpopupComponent implements OnInit, AfterViewInit {
       IpShotType = [''];
       setTimeout(x => this.triggerClickEvent(), 50);
       //shotsize
-      this.inputshotsize.nativeElement.value = this.selectedText.shotList[0].shotType.shotsize.closeups.options[0];
+      this.inputshotsize.nativeElement.value = this.selectedText.shotType.shotsize.closeups.options[0];
       //shottype
-      this.selectedText.shotList[0].shotType.shottype.cameraheight.options[0].forEach(function (value, index) { IpShotType.push(value); });
-      this.selectedText.shotList[0].shotType.shottype.dutchangle.options[0].forEach(function (value, index) { IpShotType.push(value); });
-      this.selectedText.shotList[0].shotType.shottype.focus_dof.options[0].forEach(function (value, index) { IpShotType.push(value); });
-      this.selectedText.shotList[0].shotType.shottype.framing.options[0].forEach(function (value, index) { IpShotType.push(value); });
+      this.selectedText.shotType.shottype.cameraheight.options[0].forEach(function (value, index) { IpShotType.push(value); });
+      this.selectedText.shotType.shottype.dutchangle.options[0].forEach(function (value, index) { IpShotType.push(value); });
+      this.selectedText.shotType.shottype.focus_dof.options[0].forEach(function (value, index) { IpShotType.push(value); });
+      this.selectedText.shotType.shottype.framing.options[0].forEach(function (value, index) { IpShotType.push(value); });
       this.inputShotType.nativeElement.value = IpShotType.join(" / ")
       //movement
-      this.inputmovement.nativeElement.value = this.selectedText.shotList[0].shotType.movement.cameramovement.options[0];
+      this.inputmovement.nativeElement.value = this.selectedText.shotType.movement.cameramovement.options[0];
       //framerate
-      this.inputframerate.nativeElement.value = this.selectedText.shotList[0].shotType.framerate.framerate.options[0];
+      this.inputframerate.nativeElement.value = this.selectedText.shotType.framerate.framerate.options[0];
       //vfx
-      this.selectedText.shotList[0].shotType.vfx.vfx.options[0].forEach(function (value, index) { Ipvfx.push(value); });
+      this.selectedText.shotType.vfx.vfx.options[0].forEach(function (value, index) { Ipvfx.push(value); });
       this.inputvfx.nativeElement.value = Ipvfx.join(" / ");
       //camera
-      this.selectedText.shotList[0].shotType.camera.camera.options[0].forEach(function (value, index) { Ipcamera.push(value); });
+      this.selectedText.shotType.camera.camera.options[0].forEach(function (value, index) { Ipcamera.push(value); });
       this.inputcamera.nativeElement.value = Ipcamera.join(" / ");
       //Equipment
-      this.selectedText.shotList[0].shotType.equipments.direction.options[0].forEach(function (value, index) { IpEquip.push(value); });
-      this.selectedText.shotList[0].shotType.equipments.mechanism.options[0].forEach(function (value, index) { IpEquip.push(value); });
-      this.selectedText.shotList[0].shotType.equipments.tracks.options[0].forEach(function (value, index) { IpEquip.push(value); });
+      this.selectedText.shotType.equipments.direction.options[0].forEach(function (value, index) { IpEquip.push(value); });
+      this.selectedText.shotType.equipments.mechanism.options[0].forEach(function (value, index) { IpEquip.push(value); });
+      this.selectedText.shotType.equipments.tracks.options[0].forEach(function (value, index) { IpEquip.push(value); });
       this.inputEquipment.nativeElement.value = IpEquip.join(" / ");
       //Lens
-      this.selectedText.shotList[0].shotType.lens.angleofview.options[0].forEach(function (value, index) { Iplens.push(value); });
-      this.selectedText.shotList[0].shotType.lens.primes.options[0].forEach(function (value, index) { Iplens.push(value); });
+      this.selectedText.shotType.lens.angleofview.options[0].forEach(function (value, index) { Iplens.push(value); });
+      this.selectedText.shotType.lens.primes.options[0].forEach(function (value, index) { Iplens.push(value); });
       this.inputLens.nativeElement.value = Iplens.join(" / ");
       //splequip
-      this.selectedText.shotList[0].shotType.specialequipments.options[0].forEach(function (value, index) { IpSplequip.push(value); });
+      this.selectedText.shotType.specialequipments.options[0].forEach(function (value, index) { IpSplequip.push(value); });
       this.inputsplequip.nativeElement.value = IpSplequip.join(" / ");
 
-      this.Sound.nativeElement.value = this.selectedText.shotList[0].shotType.Sound;
-      this.Lighting.nativeElement.value = this.selectedText.shotList[0].shotType.Lighting;
-      this.Subject.nativeElement.value = this.selectedText.shotList[0].shotType.Subject;
-      this.shotsizedesc.nativeElement.value = this.selectedText.shotList[0].shotType.ShotDescription;
+      this.Sound.nativeElement.value = this.selectedText.shotType.Sound;
+      this.Lighting.nativeElement.value = this.selectedText.shotType.Lighting;
+      this.Subject.nativeElement.value = this.selectedText.shotType.Subject;
+      this.shotsizedesc.nativeElement.value = this.selectedText.shotType.ShotDescription;
 
     }
   }
 
   loadEditData(EditData) {
-    alert(EditData.shotList[0].shotType.shotsize.closeups.options[0]);
-    this.inputshotsize.nativeElement.value(EditData.shotList[0].shotType.shotsize.closeups.options[0]);
+    alert(EditData.shotType.shotsize.closeups.options[0]);
+    this.inputshotsize.nativeElement.value(EditData.shotType.shotsize.closeups.options[0]);
 
   }
   focusinput(event, content) {

@@ -14,6 +14,7 @@ import { AppComponent } from './app.component';
 import { SharedModule } from './shared/shared.module';
 import {DragDropModule} from '@angular/cdk/drag-drop';
 import {AgmCoreModule} from '@agm/core';
+import {MatDatepickerModule} from '@angular/material/datepicker';
 import {SidebarLargeComponent} from '@app/shared/components/layouts/admin-layout-sidebar-large/sidebar-large/sidebar-large.component.ts';
 
 @NgModule({
@@ -29,6 +30,7 @@ import {SidebarLargeComponent} from '@app/shared/components/layouts/admin-layout
     DragDropModule,
     FormsModule,
     MatButtonModule,
+    MatDatepickerModule,
     AgmCoreModule.forRoot({
       //apiKey: 'AIzaSyBrq1je1sWFJluYR3IiK2EyAcH0_2hU7s4',
       libraries: ['places'],
