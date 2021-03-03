@@ -13,6 +13,8 @@ import { EncrDecrService } from '@app/shared/services/encrypt.service';
 import { Router, ActivatedRoute } from '@angular/router';
 import { environment } from '../../../../environments/environment';
 import { ShootingModalComponent } from '../shootingModal/shooting-modal.component';
+// import { AssignlocationService } from '@app/shared/services/assignlocation.service';
+
 
 import * as uuid from 'uuid';
 declare var angular: any;
@@ -24,6 +26,7 @@ import {
 } from '@app/shared/services/navigation.service';
 import { MatLineSetter } from '@angular/material/core';
 import { ShootingScheduleService } from '@app/shared/services/shooting-schedule.service';
+import { textAlign } from 'html2canvas/dist/types/css/property-descriptors/text-align';
 
 @Component({
   selector: 'app-breakdown',
@@ -61,12 +64,14 @@ export class BreakdownComponent implements OnInit {
   ) {
 
   }
+
+  location: string = "";
+  assignedlocation: string = "";
   content0: string = "";
   selectedText: string = '';
   choosenSlugLine: any;
   project_id: string = "";
   document_id: string = "";
-
   allScenesList: any = [];
   selectedSceneId: any;
   selectedSceneDetails: any;
@@ -192,12 +197,11 @@ export class BreakdownComponent implements OnInit {
     // console.log(this.rounding_value);
 
 
-
   }
 
 
   onload() {
-
+    
     var h = document.getElementById('div_content').offsetHeight;
   }
 
@@ -270,7 +274,6 @@ export class BreakdownComponent implements OnInit {
               this.selectedSluglineCharacters = this.selectedSlugline['slugline_characters'];
               this.selectedSluglineElements = this.selectedSlugline['slugline_elements'];
               // this.selectedSceneBody = this.selectedSceneBody['slugline_body']
-
               this.selectedSluglineBody = this.selectedSlugline['slugline_body']
               this.lineno = [];  // emptying ines array
               for (var k = 0; k < this.selectedSluglineBody.length; k++) {
@@ -376,7 +379,7 @@ export class BreakdownComponent implements OnInit {
     setTimeout(() => {
       this.calculateNumberOfLines();   // calling fnction to calculate height 
     }, 500);
-
+    // this.findAssignLocation();
   }
 
 
@@ -1048,9 +1051,6 @@ export class BreakdownComponent implements OnInit {
     var text = "";
     if (event.detail > 1) {
       event.preventDefault();
-      // of course, you still do not know what you prevent here...
-      // You could also check event.ctrlKey/event.shiftKey/event.altKey
-      // to not prevent something useful.
     }
 
     //console.log(event);

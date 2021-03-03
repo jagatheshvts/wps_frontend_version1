@@ -15,7 +15,9 @@
         </div>
         <div class="col-md-5 text-right">
   
-  
+            <div>
+                <h4>write</h4>    
+            </div>
   
             <!-- <input id="open_sfdt" #open_sfdt class="btn btn-outline-secondary m-1"
             style="position:fixed; left:-100em" type="file" (change)="onFileChange($event)" accept=".sfdt"/>
@@ -64,21 +66,21 @@
                             <div class="col-md-1" style="margin-right: 21px">
                                 <h4 class="topheadshot headermargin">{{selectedSlugline.slugline_heading.sequence.en}}</h4>
                             </div>
-                            <div class="col-md-1" style="display: contents;">
+                             <div class="col-md-1" style="display: contents;">
                               <span class="material-icons" style="font-size: 18px; padding: 2px 4px 0px 0px;">location_on</span>
-                              <!-- <h4 *ngIf='selectedSlugline.shootloctaion != ""' class = "hidden-style" (click)="openFormModal(selectedSlugline)">{{selectedSlugline.shootloctaion}}</h4> -->
+                              <h4 *ngIf='selectedSlugline.shootloctaion != ""' class = "hidden-style" (click)="openFormModal(selectedSlugline)">{{selectedSlugline.shootloctaion}}</h4>
                               <h4  class="asslocation topheadshot headermargin" (click)="openFormModal(selectedSlugline)">Assign Location</h4>
                             </div>
-                            <div class="col-md-1" style="margin-left: 42px;">
+                            <div class="col-md-1" style="margin-left: 44px;">
                                 <h4 class="topheadshot headermargin">{{linescountroundvalue}} - {{linessum}}/{{linedena}}</h4>
                             </div>
-                            <div class="col-md-2" style="margin-left: 26px;">
+                            <div class="col-md-2" style="margin-left: 37px;">
                                 <!-- <div style="margin-top: -6px; float: left;"> -->
                                   <button type="button" id = "html-content" (mouseup)="showBreakdown($event)" class="butcss3 headermargin" 
                                   style="margin-right: 7px;"
                                     >Breakdown</button>
                             </div>
-                            <div class="col-md-1" style="margin-left: -26px;">
+                            <div class="col-md-1" style="margin-left: 0px;">
                                 <!-- <i class="i-Arrow-Forward-2"></i> -->
                                 <span class="material-icons">navigate_next</span>
                             </div>
@@ -299,7 +301,7 @@
         </div>
     </ng-template>
   
-    <ng-template #assignlocation let-modal>
+    <!-- <ng-template #assignlocation let-modal>
       <div class="modal-header">
         <h4 class="modal-title" id="modal-basic-title">Modal Basic</h4>
         <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
@@ -322,5 +324,5 @@
       <div class="modal-footer">
         <button type="button" class="btn btn-outline-dark btn-rounded" (click)="modal.close('Save click')">Save</button>
       </div>
-    </ng-template>
+    </ng-template> -->
   

@@ -1,4 +1,4 @@
-import { Component, OnInit,ElementRef, ViewEncapsulation, ViewChild, NgZone } from '@angular/core';
+import { Component, OnInit,ElementRef, ViewEncapsulation, ViewChild, NgZone, Input } from '@angular/core';
 import { FormGroup,FormControl,FormBuilder,Validators } from '@angular/forms';
 import { MapsAPILoader, AgmMap } from '@agm/core';
 import { NgbModal, ModalDismissReasons } from '@ng-bootstrap/ng-bootstrap';
@@ -6,6 +6,8 @@ import { } from "googlemaps";
 import * as $ from 'jquery';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
+import { Category } from '@app/shared/models/category';
+import { Assignlocation } from '@app/shared/models/assignlocation'
 
 declare var $: any;
 
@@ -33,7 +35,9 @@ export class ShootingModalComponent implements OnInit {
   loc_url: any;
   address: string;
   private geoCoder;
-  searchControl: FormGroup;
+  locationName = "";
+  //searchControl: FormGroup;
+  // @Input() location_name: any;
   public agmMap: AgmMap;
 
   constructor(
@@ -50,15 +54,16 @@ export class ShootingModalComponent implements OnInit {
     this.zoom = 8;
     this.latitude = 39.8282;
     this.longitude = -98.5795;
-    this.searchControl = this.formBuilder.group({
-      location_name: ['', Validators.required]
-    });
+    // this.searchControl = this.formBuilder.group({
+    //   location_name: ['', Validators.required]
+    // });
     // this.searchControl = new FormControl();
+     console.log(this.locationName);
     this.mapsAPILoader.load().then(() => {
     this.setCurrentLocation;
 
     this.geoCoder = new google.maps.Geocoder;
-
+  
     let autocomplete = new google.maps.places.Autocomplete(this.searchElementRef.nativeElement);
     autocomplete.addListener("place_changed", () => {
       this.ngZone.run(() => {
@@ -154,7 +159,14 @@ export class ShootingModalComponent implements OnInit {
   }
 
   submitForm() {
-    console.log(this.searchControl.value);
+    //console.log(this.searchControl.value);
+
+  }
+
+  loca(Assignlocation){
+    this.locationName = Assignlocation.locationName;
+    console.log(this.locationName);
+
   }
 
   open(sharewindow) {
@@ -199,5 +211,7 @@ export class ShootingModalComponent implements OnInit {
   }
   return;
 }
+
+
 
 }
