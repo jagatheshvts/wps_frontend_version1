@@ -45,10 +45,10 @@
       <div class="main-content">
         <div appsidebarcontainer="" class="card chat-sidebar-container sidebar-container Headercss">
           <div class="border-header">
-            <div class="row header-selection-shot" *ngIf="selectedSlugline">
-              <div class="col-md-8">
+            <div class="row header-selection-shot" *ngIf="selectedSlugline" >
+              <div class="col-md-8" >
                 <div>
-                  <div class="row">
+                  <div class="row" >
                     <div class="col-md-1">
                       <span class="material-icons headermargin">navigate_before</span>
                     </div>
@@ -64,11 +64,11 @@
                     <div class="col-md-2" style="padding-left: 0px;">
                       <h4 class="topheadshot headermargin">{{selectedSlugline.slugline_heading.sequence.en}}</h4>
                     </div>
-                    <div class="col-md-2" style="display: contents;">
+                    <div class="col-md-2" style="display: flex; padding: 0px;">
                       <span class="material-icons loc headermargin"
                         style="font-size: 18px;padding: 2px 4px 0px 0px;">location_on</span>
-                        <div *ngIf='selectedSlugline.shootloctaion != ""' class=" topheadshott headermargin"(click)="openFormModal(selectedSlugline)">{{selectedSlugline.shootloctaion}}</div>
-                      <h4 *ngIf='!selectedSlugline.shootloctaion' class="asslocation topheadshott headermargin" (click)="openFormModal(selectedSlugline)">Assign Location</h4>
+                        <div *ngIf='selectedSlugline.slugline_locations.loc_name' class=" topheadshott headermargin"(click)="openFormModal(selectedSlugline, j)">{{selectedSlugline.slugline_locations.loc_name}}</div>
+                      <h4 *ngIf='!selectedSlugline.slugline_locations.loc_name' class="asslocation topheadshott headermargin" (click)="openFormModal(selectedSlugline, j)">Assign Location</h4>
                     </div>
                     <!-- <div class="col-md-1">
                       <h4 class="topheadshot headermargin" style="width: 95px; padding-left: 28px;">{{assignedlocation}}</h4>
@@ -108,36 +108,37 @@
       <div class="row listheader">
         <!-- <div class="col-md-1">SCENE</div> -->
         <div class="col-md-1">SHOT</div>
-        <div class="col-md-4">DESCRIPTION</div>
+        <div class="col-md-3">DESCRIPTION</div>
         <div class="col-md-2">SHOT SIZE</div>
         <div class="col-md-2">SHOT TYPE</div>
         <div class="col-md-1">MOVEMENT</div>
         <div class="col-md-1">PREP(m)</div>
         <div class="col-md-1">SHOT(m)</div>
+        <div class="col-md-1"></div>
       </div>
       <div class="card o-hidden" style="width:100%">
         <div id="id0" cdkDropList [cdkDropListData]="listviewlines" class="example-list hi" (cdkDropListDropped)="drop($event)" #div>
           <!-- <div [ngClass]="{ 'shotlist0': movie.Shot == 'Note', 'shotlist1': movie.Shot == 'Camera'}" -->
           <div class="example-box" [ngClass]="{ 'nonscript': list.shotFrom == 'Non-Script'}"
-           *ngFor="let list of listviewlines;  let i = index" cdkDrag (click)="EditShotDivision(list)">
+           *ngFor="let list of listviewlines;  let i = index" cdkDrag >
 
             <div class="row" style="width: 100%;margin: 0px;">
               <!-- <div *ngIf="movie.Shot ==='Shot'" class="col-md-2">{{movie.Scene}}</div> -->
 
-              <div class="col-md-1">
+              <div class="col-md-1" (click)="EditShotDivision(list)">
                 <label class="listlbl">{{i+1}}</label><span style="display:none">{{list.SLPosition}}</span>
               </div>
-              <div class="col-md-4">
+              <div class="col-md-3" (click)="EditShotDivision(list)">
                 <label class="listlbl SDdesc">{{list.shotType.ShotDescription}}</label>
               </div>
-              <div class="col-md-2">
+              <div class="col-md-2" (click)="EditShotDivision(list)">
                 <label class="listlbl">
                   {{list.shotType.shotsize.closeups.options[0]}}
                   {{list.shotType.shotsize.longshots.options[0]}}
                   {{list.shotType.shotsize.mediumshots.options[0]}}
                 </label>
               </div>
-              <div class="col-md-2">
+              <div class="col-md-2" (click)="EditShotDivision(list)">
                 <label style="margin: 0px;" *ngFor="let camheg of list.shotType.shottype.cameraheight.options[0]; let i = index"
                   class="listlbl">
                   <span><span>- </span>{{camheg}}</span>
@@ -156,23 +157,29 @@
                 <label *ngIf="list.shotType.shottype.cameraheight.options[0] && list.shotType.shottype.dutchangle.options[0]
                 && list.shotType.shottype.focus_dof.options[0] && list.shotType.shottype.framing.options[0] === ''">-</label>
               </div>
-              <div class="col-md-1">
+              <div class="col-md-1" (click)="EditShotDivision(list)">
                 <label class="listlbl"
                   *ngIf="list.shotType.movement.cameramovement.options[0] === ''">-</label>
                 <label class="listlbl"
                   *ngIf="list.shotType.movement.cameramovement.options[0] !== ''">{{list.shotType.movement.cameramovement.options[0]}}</label>
               </div>
-              <div class="col-md-1">
+              <div class="col-md-1" (click)="EditShotDivision(list)">
                 <label class="listlbl"
                 *ngIf="list.shotType.preptime === ''">-</label>
               <label class="listlbl"
                 *ngIf="list.shotType.preptime !== ''">{{list.shotType.preptime}}(m)</label>
               </div>
-              <div class="col-md-1">
+              <div class="col-md-1" (click)="EditShotDivision(list)">
                 <label class="listlbl"
                 *ngIf="list.shotType.shottime === ''">-</label>
               <label class="listlbl"
                 *ngIf="list.shotType.shottime !== ''">{{list.shotType.shottime}}(m)</label>
+              </div>
+              <div class="col-md-1" style="text-align: end;">
+                <span class="material-icons" ngbPopover="Delete" triggers="mouseenter:mouseleave" 
+                style="color: #808080 !important;" (click)="openshotModal(i)">
+                  delete_forever
+                  </span>
               </div>
             </div>
           </div>

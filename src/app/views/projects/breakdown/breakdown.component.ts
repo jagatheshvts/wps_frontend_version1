@@ -13,6 +13,7 @@ import { EncrDecrService } from '@app/shared/services/encrypt.service';
 import { Router, ActivatedRoute } from '@angular/router';
 import { environment } from '../../../../environments/environment';
 import { ShootingModalComponent } from '../shootingModal/shooting-modal.component';
+import { ProjectService } from '@app/shared/services/project.service';
 // import { AssignlocationService } from '@app/shared/services/assignlocation.service';
 
 
@@ -60,7 +61,7 @@ export class BreakdownComponent implements OnInit {
     private Activatedroute: ActivatedRoute,
     private EncryptService: EncrDecrService,
     protected shootingScheduleService: ShootingScheduleService,
-
+    private projectService: ProjectService,
   ) {
 
   }
@@ -80,7 +81,7 @@ export class BreakdownComponent implements OnInit {
   selectedSlugline: any;
   slugline: any;
   selectedSluglineBody: any = [];
-
+  testindex: 0;
 
   selectedSluglineIndex: number;
   selectedSluglineBreakdownReset: any = "N";
@@ -109,7 +110,7 @@ export class BreakdownComponent implements OnInit {
   linedena: number;
   _serviceData: any[];
   loading = false;
-
+  scenelistarr: any;
 
   popupOpened: boolean = false;
 
@@ -127,6 +128,7 @@ export class BreakdownComponent implements OnInit {
     //this.BreakdownService.FetchSceneNameList("5f70c1a22712e3252e8190be", "5f90df22e208ec2826f14df0", '5f65f1dbd07bec2f09f10ac3')
     this.check();
     this.GetBreakdownData();
+    this.fetchscene();
     this.enableClickForTaggedElements();
     this.navigationService.publishNavigationChange(this.project_id, this.document_id);
     // console.log(document.getElementById("0272abdb-463c-4600-80d0-4626a69d3fae"));
@@ -235,7 +237,7 @@ export class BreakdownComponent implements OnInit {
                 if (!this.selectedSceneId) {
                   this.selectedSceneId = sceneObject['sceneId'];
                   //To-do: call API to get scene details
-                  this.GetSceneInfo();
+                  this.GetSceneInfo(0);
                 }
                 //console.log(sceneObject['sceneName'], sceneObject['sceneId']);
               }
@@ -247,9 +249,12 @@ export class BreakdownComponent implements OnInit {
 
   }
 
-  GetSceneInfo() {
+  GetSceneInfo(index) {
     const user = this.authService.userValue;
     let scene_id = this.selectedSceneId;
+    if (index != 0) {
+      this.testindex = index;
+    }
     this.BreakdownService.FetchSceneInfobySceneId(this.project_id, this.document_id, scene_id)
       //this.BreakdownService.FetchSceletneInfobySceneId("5f70c1a22712e3252e8190be", "5f90df22e208ec2826f14df0", scene_id)
       .subscribe(
@@ -263,7 +268,12 @@ export class BreakdownComponent implements OnInit {
               this.selectedSceneList = dbScenesObject.scenesList;
               //console.log(this.selectedSceneDetails);
               this.sluglinesList = dbScenesObject.scenesList.scene_body;
-              this.selectedSluglineIndex = 0;
+              if (this.testindex) {
+                this.selectedSluglineIndex = this.testindex;
+              }
+              else{
+                this.selectedSluglineIndex = 0;
+              } 
               this.selectedSlugline = this.sluglinesList[this.selectedSluglineIndex];//Assign first slugline
               //console.log(this.selectedSlugline);
               //Removing Header div from html content   
@@ -388,7 +398,7 @@ export class BreakdownComponent implements OnInit {
     this.selectedSceneId = selectedSceneId;
     this.moduleInnerLoading = true;
     //To-do: call API to get scene details
-    this.GetSceneInfo();
+    this.GetSceneInfo(0);
   }
 
   public updateSceneLevelElementJson(selectedJson: any) {
@@ -1166,38 +1176,67 @@ export class BreakdownComponent implements OnInit {
     alert(this.selectedSortOrder);
   }
 
-  openFormModal(sluglineid) {
-    this.modalService.open(ShootingModalComponent, { ariaLabelledBy: 'modal-basic-title' })
-      .result.then((result) => {
-        if (result != 'close') {
-          //this.getAllProjects();
-          console.log(result[0].loc_name, sluglineid);
-          sluglineid.shootloctaion = result[0].loc_name;
-          //this.selectedSlugline = sluglineid;
-          // console.log(sluglineid);
-          // console.log(this._serviceData);
-          // var locData = this._serviceData[0].dayunassigned;
-          var locData = this._serviceData;
-          this.shootingScheduleService.updateshootingscheduleById('5fd319f45a6a5c12f9ed41c3', locData)
-            .subscribe(
-              data => {
-                if (data.success == true) {
-                  this.toastr.success(data.msg, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
-                  this.GetSceneInfo();
-                }
-                this.loading = false;
-              },
-              error => {
-                this.toastr.error('Something went wrong. Try again later', 'Error!', { timeOut: 3000, closeButton: true, progressBar: true });
-                this.loading = false;
-              });
+  fetchscene(){
+    this.projectService.fetchScenes(this.project_id, this.document_id)
+    .subscribe(
+      data => {
+        console.log(data);
+        if (data.success == true) {
+          this.scenelistarr = data.scenesList[0].scenesList;
         }
-      }, (reason) => {
-        console.log('Err!', reason);
-      });
+      }
+    );
   }
 
-}
+  openFormModal(sluglineid) {
+    // console.log(this.scenelistarr);
+     var index = [];
+     var preLoc =  this.selectedSlugline.slugline_locations;
+     const modalRef = this.modalService.open(ShootingModalComponent, { ariaLabelledBy: 'modal-basic-title' })
+     modalRef.componentInstance.ShootLocation = preLoc;
+     modalRef.result.then((result) => {
+       if(result != 'close') {
+ 
+         this.scenelistarr.forEach(element => {
+           element.scene_body.forEach(element_1 => {
+             //element_1.filter(obj => {
+               const diffresults = element_1.slugline_id === sluglineid.slugline_id;
+               if (diffresults == true) {
+                 Object.assign(element_1, {slugline_locations: result[0]});
+               }     
+           //});
+           });
+         });
+ 
+         //console.log(this.scenelistarr);
+         index.push(this.selectedSluglineIndex);
+ 
+         this.projectService.updateScripts(this.project_id, this.document_id, this.scenelistarr)
+         .subscribe(
+           data => {
+                 if(data.success == true) {
+                     this.toastr.success(data.msg, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
+                     var testtime = this; 
+                     setTimeout(function () {
+                       testtime.GetSceneInfo(index[0]);
+                     //  this.loadscene(sluglineid.slugline_id, index[0]);
+                     }, 500);
+                     this.selectSlugLine(sluglineid.slugline_id);
+                 }
+                 this.loading = false;
+             },
+             error => {
+                 this.toastr.error('Something went wrong. Try again later', 'Error!', { timeOut: 3000, closeButton: true, progressBar: true });
+                 this.loading = false;
+             });
+             
+       }
+       
+     }, (reason) => {
+       //console.log('Err!', reason);
+     });
+    }
+  }
 
 export class NgbdModalBasic {
 

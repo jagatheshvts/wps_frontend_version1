@@ -596,7 +596,7 @@ background-color: rgb(250, 250, 250);
 
 .header-selection{
 margin-top: 10px !important;
-margin-left: 0px !important;
+margin-left: 10px !important;
 padding-top: 14px !important;
 cursor: pointer !important;
 height: 50px !important;
@@ -934,7 +934,7 @@ background-color:#ffffff;
   font-size: 12px !important;
   font-weight: 600 !important;
   text-transform: uppercase !important;
-  text-overflow: ellipsis !important;
+  // text-overflow: ellipsis !important;
     white-space: nowrap !important;
     overflow: hidden !important;
 }
@@ -947,10 +947,15 @@ background-color:#ffffff;
 }
 
 // .topheadshott{
-  
+//   font-size: 12px !important;
+//   font-weight: 600 !important;
+//   text-transform: uppercase !important;
+//   // text-overflow: ellipsis;
+//     white-space:pre-wrap;
+//     overflow: hidden !important;
 // }
 
-.headermarginn{
+.headermargin{
   margin-top: 0px !important;
   font-size: 12px !important;
   font-weight: 600 !important;

@@ -1,4 +1,4 @@
-import { Component, OnInit,ElementRef, ViewEncapsulation, ViewChild, NgZone, Input } from '@angular/core';
+import { Component, OnInit,ElementRef, ViewEncapsulation, ViewChild, NgZone, Input, HostListener } from '@angular/core';
 import { FormGroup,FormControl,FormBuilder,Validators } from '@angular/forms';
 import { MapsAPILoader, AgmMap } from '@agm/core';
 import { NgbModal, ModalDismissReasons } from '@ng-bootstrap/ng-bootstrap';
@@ -8,6 +8,7 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
 import { Category } from '@app/shared/models/category';
 import { Assignlocation } from '@app/shared/models/assignlocation'
+import { trigger } from '@angular/animations';
 
 declare var $: any;
 
@@ -20,9 +21,14 @@ export class ShootingModalComponent implements OnInit {
 
   closeResult = '';
   submitted = false;
+  autocomplete;
 
   @ViewChild('search')
   public searchElementRef: ElementRef;
+
+//   test() {
+//     setTimeout(() => this.searchElementRef.nativeElement.focus());
+//  }
 
   public zoom: number;
   public latitude: number;
@@ -40,6 +46,8 @@ export class ShootingModalComponent implements OnInit {
   // @Input() location_name: any;
   public agmMap: AgmMap;
 
+  @Input() ShootLocation: any;
+
   constructor(
     private mapsAPILoader: MapsAPILoader,
     private ngZone: NgZone,
@@ -50,77 +58,50 @@ export class ShootingModalComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    // console.log('test');
+   console.log(this.ShootLocation);
+   this.locationName = this.ShootLocation.loc_Address;
+    if (this.ShootLocation.latitude) {
+      this.zoom = 14;
+      this.latitude = this.ShootLocation.latitude;
+      this.longitude = this.ShootLocation.longitude;
+    }
+    else{
     this.zoom = 8;
     this.latitude = 39.8282;
     this.longitude = -98.5795;
-    // this.searchControl = this.formBuilder.group({
-    //   location_name: ['', Validators.required]
-    // });
-    // this.searchControl = new FormControl();
+  }
      console.log(this.locationName);
     this.mapsAPILoader.load().then(() => {
     this.setCurrentLocation;
 
     this.geoCoder = new google.maps.Geocoder;
   
-    let autocomplete = new google.maps.places.Autocomplete(this.searchElementRef.nativeElement);
-    autocomplete.addListener("place_changed", () => {
+    this.autocomplete = new google.maps.places.Autocomplete(this.searchElementRef.nativeElement);
+    this.autocomplete.addListener("place_changed", () => {
       this.ngZone.run(() => {
-        let place: google.maps.places.PlaceResult = autocomplete.getPlace();
+        let place: google.maps.places.PlaceResult = this.autocomplete.getPlace();
         this.loc_name = place.name;
         this.loc_add = place.formatted_address;
         this.loc_url = place.url;
-        this.loc_arr.push({
-          loc_name: this.loc_name,
-          loc_Address: this.loc_add,
-          loc_url: this.loc_url
-        });
-        console.log(this.loc_arr); 
+        console.log(place); 
         if (place.geometry === undefined || place.geometry === null) {
           return;
         }
-
         this.latitude = place.geometry.location.lat();
         this.longitude = place.geometry.location.lng();
+        this.loc_arr.push({
+          loc_name: this.loc_name,
+          loc_Address: this.loc_add,
+          loc_url: this.loc_url,
+          latitude: this.latitude,
+          longitude: this.longitude
+        });
+        console.log(this.loc_arr);
         this.zoom = 12;
       });
     });
   });
   }
-
-  //   this.mapsAPILoader.load().then(() => {
-  //     const autocomplete = new google.maps.places.Autocomplete(this.searchElementRef.nativeElement, {
-  //       types: [],
-  //      // componentRestrictions: { country: 'IN' }
-  //     });
-  //     autocomplete.addListener('place_changed', () => {
-  //       this.ngZone.run(() => {
-  //         const place: google.maps.places.PlaceResult = autocomplete.getPlace();
-  //         if (place.geometry === undefined || place.geometry === null) {
-  //           return;
-  //         }
-  //         const latlong = {
-  //           latitude: place.geometry.location.lat(),
-  //           longitude: place.geometry.location.lng()
-  //         };
-  //         this.latlongs.push(latlong);
-  //         this.searchControl.reset();
-  //       });
-  //     });
-  //   });
-  // }
-
-  // private setCurrentPosition() {
-  //   if ('geolocation' in navigator) {
-  //     navigator.geolocation.getCurrentPosition((Position) => {
-  //       this.latitude = Position.coords.latitude;
-  //       this.longitude = Position.coords.longitude;
-  //       this.zoom = 8;
-  //       this.getAddress(this.latitude, this.longitude);
-  //     });
-  //   }
-  // }
 
   private setCurrentLocation() {
 

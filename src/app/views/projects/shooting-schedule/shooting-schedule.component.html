@@ -161,7 +161,7 @@
 </div> -->
 
 
-<ng-template #modalBasic let-modal>
+<!-- <ng-template #modalBasic let-modal>
   <div class="modal-header">
     <h4 class="modal-title" id="modal-basic-title">Modal Basic</h4>
     <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
@@ -183,7 +183,7 @@
   <div class="modal-footer">
     <button type="button" class="btn btn-outline-dark btn-rounded" (click)="modal.close('Save click')">Save</button>
   </div>
-</ng-template>
+</ng-template> -->
 
 <!-- <mat-table [dataSource]="dataSource" cdkDropList #table #list="cdkDropList" class="tablecls"
 [cdkDropListData]="dataSource.data" (cdkDropListDropped)="drop($event)" id="table">
@@ -363,8 +363,8 @@
       </div>
       <div class="col-md-5" style="display: flex; padding-left: 8px;">
         <span class="material-icons">place</span>
-        <div *ngIf='customer.shootloctaion != ""' class="assloc" (click)="openFormModal(movie)">{{customer.shootloctaion}}</div>
-        <div *ngIf='customer.shootloctaion == ""' class="assloc" (click)="openFormModal(movie)">Assign Location</div>
+        <div *ngIf='customer.shootloctaion' class="assloc" (click)="openFormModal(customer.sluglineid, weeks, 'unass')">{{customer.shootloctaion}}</div>
+        <div *ngIf='!customer.shootloctaion' class="assloc" (click)="openFormModal(customer.sluglineid, weeks, 'unass')">Assign Location</div>
     </div>
     <div class="col-md-1" style="display: flex; padding: 0px;" *ngIf='customer.sluglineid != ""'>
       <!-- <span class="material-icons ext" matTooltip="Shot List" (click)="open(shotlist)">support</span>
@@ -451,8 +451,8 @@
       </div>
       <div class="col-md-5" style="display: flex; padding-left: 8px;">
         <span class="material-icons">place</span>
-        <div *ngIf='customer.shootloctaion != ""' class="assloc" (click)="openFormModal(movie)">{{customer.shootloctaion}}</div>
-        <div *ngIf='customer.shootloctaion == ""' class="assloc" (click)="openFormModal(movie)">Assign Location</div>
+        <div *ngIf='customer.shootloctaion' class="assloc" (click)="openFormModal(customer.sluglineid,assignedDays, 'assig')">{{customer.shootloctaion}}</div>
+        <div *ngIf='!customer.shootloctaion' class="assloc" (click)="openFormModal(customer.sluglineid,assignedDays, 'assig')">Assign Location</div>
     </div>
     <div class="col-md-1" style="display: flex; padding: 0px;" *ngIf='customer.sluglineid != ""'>
       <!-- <span class="material-icons ext" matTooltip="Shot List" (click)="open(shotlist)">support</span>

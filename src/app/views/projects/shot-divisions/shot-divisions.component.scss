@@ -1067,11 +1067,10 @@ background-color:#ffffff !important;
 }
 
 .headermargin{
-  margin-top: 16px !important
+  margin-top: 16px !important;
+  text-overflow: ellipsis !important;
+    white-space: nowrap !important;
 }
-
-
-
 
 .example-list {
   width: 100%;
@@ -1100,8 +1099,8 @@ background-color:#ffffff !important;
 
 .example-box:hover{
 
-  background-color: #f5f5ff;
-  color:rgba(0, 0, 0, 0.87);
+  // background-color: #f5f5ff;
+  // color:rgba(0, 0, 0, 0.87);
   cursor: pointer !important;
 }
 .SDdesc:hover{
@@ -1154,8 +1153,8 @@ background-color:#ffffff !important;
 }
 
 .nonscript{
-  background-color: #696868;
-    color: white;
+  background-color: #c3c3bb;
+  color: black;
 }
 
 

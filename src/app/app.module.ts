@@ -8,6 +8,7 @@ import {MatButtonModule} from '@angular/material/button';
 // used to create fake backend
 //import { fakeBackendProvider } from './shared/helpers';
 
+import {LocationStrategy, HashLocationStrategy} from '@angular/common';
 import { AppRoutingModule } from './app-routing.module';
 import { JwtInterceptor, ErrorInterceptor } from './shared/helpers';
 import { AppComponent } from './app.component';
@@ -42,6 +43,7 @@ import {SidebarLargeComponent} from '@app/shared/components/layouts/admin-layout
     SidebarLargeComponent,
     { provide: HTTP_INTERCEPTORS, useClass: JwtInterceptor, multi: true },
     { provide: HTTP_INTERCEPTORS, useClass: ErrorInterceptor, multi: true },
+    { provide: LocationStrategy,  useClass: HashLocationStrategy}
 
     // provider used to create fake backend
    // fakeBackendProvider

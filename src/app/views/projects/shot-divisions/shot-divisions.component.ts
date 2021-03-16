@@ -14,8 +14,10 @@ import { ShotpopupComponent } from '../shot-divisions/shotpopup/shotpopup.compon
 import { ShotDivisonService } from '@app/shared/services/shotdivision.service';
 import { CdkDragDrop, moveItemInArray, transferArrayItem } from '@angular/cdk/drag-drop';
 import { ShootingModalComponent } from '../shootingModal/shooting-modal.component';
+import { ShotConfirmationModalComponent } from '../shot-divisions/shot-confirmation-modal/shot-confirmation-modal.component';
 import { EncrDecrService } from '@app/shared/services/encrypt.service';
 import { environment } from '../../../../environments/environment';
+import { ProjectService } from '@app/shared/services/project.service';
 // import { AssignlocationService } from '@app/shared/services/assignlocation.service';
 
 
@@ -63,8 +65,10 @@ export class ShotDivisionsComponent implements OnInit {
   Highlightindex: any;
   listviewlines_test: any;
   newShotCount: any;
+  testindex: 0;
 
   allScenesList: any = [];
+  scenelistarr: any;
   selectedSceneId: any;
   selectedSceneDetails: any;
   sluglinesList: any;
@@ -122,6 +126,7 @@ export class ShotDivisionsComponent implements OnInit {
     private ShotDivisonService: ShotDivisonService,
     protected shootingScheduleService: ShootingScheduleService,
     private EncryptService: EncrDecrService,
+    private projectService: ProjectService,
     // private AssignlocationService:AssignlocationService,
 
 
@@ -135,6 +140,7 @@ export class ShotDivisionsComponent implements OnInit {
     this.document_id = localStorage.getItem('documentId');
     this.check();
     this.GetBreakdownData();
+    this.fetchscene();
     //   this.Activatedroute.paramMap.subscribe(params => {
     //     this.project_id = params.get('project_id');
     //     this.document_id = params.get('document_id');
@@ -147,6 +153,43 @@ export class ShotDivisionsComponent implements OnInit {
   //   moveItemInArray(this.listviewlines, event.previousIndex, event.currentIndex);
   //   console.log(this.listviewlines, (event.previousIndex+1), (event.currentIndex+1), event)
   // }
+
+  openshotModal(index) {
+    const user = this.authService.userValue;
+    let userId = user.id;
+    this.modalService.open(ShotConfirmationModalComponent, { ariaLabelledBy: 'modal-basic-title' })
+    .result.then((result) => {
+      if(result != 'close') {
+           console.log(index, result, this.listviewlines)    
+           this.listviewlines.splice(index, 1);   
+           console.log(this.listviewlines);
+
+           let MainData_drag = {
+            project_id: this.project_id,
+            document_id: this.document_id,
+            userId: user.id,
+            scene_id: this.sceneId,
+            slugline_id: this.sluglineId,
+            shot_division_data: this.listviewlines
+          }
+          console.log(MainData_drag);
+    
+            this.ShotDivisonService.UpdateSDPosition(MainData_drag)
+              .subscribe(
+                data => {
+                  console.log(data);
+                  if (data.success == true) {
+                    this.toastr.success(data.message, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
+                  }
+                  this.moduleInnerLoading = false;
+                }
+              );
+              //this.findShotDivision();
+              
+
+        }
+      });
+    }
 
   drop(event: CdkDragDrop<string[]>) {
     const user = this.authService.userValue;
@@ -234,7 +277,7 @@ export class ShotDivisionsComponent implements OnInit {
                   this.sceneposition = index + 1;
                   console.log(this.sceneposition);
                   //To-do: call API to get scene details
-                  this.GetSceneInfo();
+                  this.GetSceneInfo(0);
                 }
                 //console.log(sceneObject['sceneName'], sceneObject['sceneId']);
               }
@@ -243,26 +286,47 @@ export class ShotDivisionsComponent implements OnInit {
         }
       );
   }
+
+  fetchscene(){
+  this.projectService.fetchScenes(this.project_id, this.document_id)
+  .subscribe(
+    data => {
+      console.log(data);
+      if (data.success == true) {
+        this.scenelistarr = data.scenesList[0].scenesList;
+      }
+    }
+  );
+}
   
-  GetSceneInfo() {
+  GetSceneInfo(index) {
 
     const user = this.authService.userValue;
     let scene_id = this.selectedSceneId;
     this.sceneId = scene_id;
+    if (index != 0) {
+      this.testindex = index;
+    }
     //"5f70c1a22712e3252e8190be", "5f7acfd016b3442212751351"
     // this.BreakdownService.FetchSceneInfobySceneId("5f71a222e1dfaa46e6e1aa56", "5f9d5f8c0271193888489dbd", scene_id)
     this.BreakdownService.FetchSceneInfobySceneId(this.project_id, this.document_id, scene_id)
       .subscribe(
         data => {
-          console.log('GetSceneInfo', data);
+          //console.log('GetSceneInfo', data);
           if (data.success == true) {
             let count = data.scenesList.length;
             if (count > 0) {
               let dbScenesObject = data.scenesList[count - 1];
               this.selectedSceneDetails = dbScenesObject;
               this.sluglinesList = dbScenesObject.scenesList.scene_body;
-              this.selectedSluglineIndex = 0;
+              if (this.testindex) {
+                this.selectedSluglineIndex = this.testindex;
+              }
+              else{
+                this.selectedSluglineIndex = 0;
+              }              
               this.selectedSlugline = this.sluglinesList[this.selectedSluglineIndex];//Assign first slugline
+              //console.log(this.selectedSlugline);
               this.getlines = this.selectedSlugline['slugline_body'];
 
               //Removing Header div from html content
@@ -282,8 +346,7 @@ export class ShotDivisionsComponent implements OnInit {
 
               var index = this.sluglinesList.findIndex(x => x.slugline_id === this.sluglineId);
               this.sluglineposition = index + 1;
-              console.log(this.sluglineposition);
-
+             // console.log(this.sluglineposition);
             }
           }
         }
@@ -306,10 +369,11 @@ export class ShotDivisionsComponent implements OnInit {
     document.getElementById('open_sfdt').click();
   }
   public selectSlugLine(slugline_id: any) {
+    
     this.listviewlines = [];
     this.choosenSlugLine = slugline_id;
     var index = 0;
-    console.log(this.sluglinesList);
+    //console.log(this.sluglinesList);
     for (let [key, slugline] of Object.entries(this.sluglinesList)) {
       if (slugline['slugline_id'] == slugline_id) {
         this.selectedSluglineIndex = index;
@@ -317,20 +381,22 @@ export class ShotDivisionsComponent implements OnInit {
         //this.selectedSluglineContent = this.sanitized.bypassSecurityTrustHtml(this.selectedSlugline['slugline_htmlcontent']);
         //Removing Header div from html content
         this.SluglineHeading = this.selectedSlugline['slugline_heading'];
-        console.log(this.SluglineHeading)
+        //console.log(slugline);
         this.selectedSluglineContent = this.removeHeaderDiv(this.selectedSlugline['slugline_htmlcontent']);
         // this.selectedSluglineContent = this.sanitized.bypassSecurityTrustHtml(this.selectedSluglineContent);
         //Removing Header div from html content
         this.selectedSluglineCharacters = this.selectedSlugline['slugline_characters'];
         this.selectedSluglineElements = this.selectedSlugline['slugline_elements'];
+        
         this.moduleInnerLoading = false;
         this.sluglineId = this.selectedSlugline['slugline_id'];
+        this.SluglineShootlocations = this.selectedSlugline['slugline_locations'];
       }
       index++;
     };
     var slugindex = this.sluglinesList.findIndex(x => x.slugline_id === slugline_id);
     this.sluglineposition = slugindex + 1;
-    console.log(this.sluglineposition);
+    //console.log(this.sluglineposition);
 
     this.findShotDivision();
     //this.findAssignLocation();
@@ -346,7 +412,7 @@ export class ShotDivisionsComponent implements OnInit {
     this.sceneposition = index + 1;
     console.log(this.sceneposition);
     //To-do: call API to get scene details
-    this.GetSceneInfo();
+    this.GetSceneInfo(0);
   }
   public onFileChange(e: any): void {
     if (e.target.files[0]) {
@@ -764,34 +830,54 @@ export class ShotDivisionsComponent implements OnInit {
   }
 
   openFormModal(sluglineid) {
-    this.modalService.open(ShootingModalComponent, { ariaLabelledBy: 'modal-basic-title' })
-    .result.then((result) => {
+   // console.log(this.scenelistarr);
+    var index = [];
+    var preLoc =  this.selectedSlugline.slugline_locations;
+    const modalRef = this.modalService.open(ShootingModalComponent, { ariaLabelledBy: 'modal-basic-title' })
+    modalRef.componentInstance.ShootLocation = preLoc;
+    modalRef.result.then((result) => {
       if(result != 'close') {
-        //this.getAllProjects();
-        console.log(result[0].loc_name , sluglineid); 
-        sluglineid.shootloctaion = result[0].loc_name;
-        //this.selectedSlugline = sluglineid;
-        // console.log(sluglineid);
-        // console.log(this._serviceData);
-        // var locData = this._serviceData[0].dayunassigned;
-        var locData = this._serviceData;
-        this.shootingScheduleService.updateshootingscheduleById('5fd319f45a6a5c12f9ed41c3', locData)
+
+        this.scenelistarr.forEach(element => {
+          element.scene_body.forEach(element_1 => {
+            //element_1.filter(obj => {
+              const diffresults = element_1.slugline_id === sluglineid.slugline_id;
+              if (diffresults == true) {
+                Object.assign(element_1, {slugline_locations: result[0]});
+              }     
+          //});
+          });
+        });
+
+        //console.log(this.scenelistarr);
+        index.push(this.selectedSluglineIndex);
+
+        this.projectService.updateScripts(this.project_id, this.document_id, this.scenelistarr)
         .subscribe(
           data => {
-          if(data.success == true) {
-              this.toastr.success(data.msg, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
-              this.GetSceneInfo();
-          }
-          this.loading = false;
-      },
-      error => {
-          this.toastr.error('Something went wrong. Try again later', 'Error!', { timeOut: 3000, closeButton: true, progressBar: true });
-          this.loading = false;
-      });
+                if(data.success == true) {
+                    this.toastr.success(data.msg, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
+                    var testtime = this; 
+                    setTimeout(function () {
+                      testtime.GetSceneInfo(index[0]);
+                    //  this.loadscene(sluglineid.slugline_id, index[0]);
+                    }, 500);
+                    
+                    this.selectSlugLine(sluglineid.slugline_id);
+                }
+                this.loading = false;
+            },
+            error => {
+                this.toastr.error('Something went wrong. Try again later', 'Error!', { timeOut: 3000, closeButton: true, progressBar: true });
+                this.loading = false;
+            });
+            
       }
+      
     }, (reason) => {
-      console.log('Err!', reason);
+      //console.log('Err!', reason);
     });
+
   }
   // findAssignLocation() {
   //   const user = this.authService.userValue;
@@ -808,20 +894,23 @@ export class ShotDivisionsComponent implements OnInit {
   //       // this.loading = false;
   //     });
   // }
+
+
 }
+
 export class NgbdModalBasic {
 
   closeResult = '';
   constructor(private modalService: NgbModal) { }
 
-  open(sharewindow) {
-    this.modalService.open(sharewindow, { ariaLabelledBy: 'modal-basic-title' }).result.then((result) => {
-      this.closeResult = `Closed with: ${result}`;
-    },
-      (reason) => {
-        this.closeResult = `Dismissed ${this.getDismissReason(reason)}`;
-      });
-  }
+  // open(sharewindow) {
+  //   this.modalService.open(sharewindow, { ariaLabelledBy: 'modal-basic-title' }).result.then((result) => {
+  //     this.closeResult = `Closed with: ${result}`;
+  //   },
+  //     (reason) => {
+  //       this.closeResult = `Dismissed ${this.getDismissReason(reason)}`;
+  //     });
+  // }
 
 
 

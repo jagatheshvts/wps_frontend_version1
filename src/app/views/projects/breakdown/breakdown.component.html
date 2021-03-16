@@ -48,37 +48,39 @@
                 <div appsidebarcontainer="" class="card chat-sidebar-container sidebar-container Headercss">
                     <div class="border-header">
                         <div class="row header-selection" *ngIf="selectedSlugline">
-                            <div class="col-md-1">
+                            <div class="col-md-1" style="padding-left: 0px;">
                                 <!-- <i class="i-Arrow-Back-3" ></i> -->
                                 <span class="material-icons">navigate_before</span>
                             </div>
-                            <div class="col-md-1" style="margin-left:-24px;">
+                            <div class="col-md-1" style="padding: 0px;padding-left: 0px;">
                                 <h4 class="topheadshot headermargin">{{selectedSlugline.slugline_heading.numbering}}</h4>
                             </div>
-                            <div class="col-md-1" style="margin-left: -30px;">
+                            <div class="col-md-1" style="padding: 0px;">
                                 <h4 class="topheadshot headermargin">{{selectedSlugline.slugline_heading.context.en}}</h4>
                             </div>
-                            <div class="col-md-2" style="padding-left: 0px;">
+                            <div class="col-md-2" style="padding: 0px;">
                                 <h4 class="topheadshot headermargin">{{selectedSlugline.slugline_heading.setting.en}}</h4>
                             </div>
-                            <div class="col-md-1" style="margin-right: 21px">
+                            <div class="col-md-1" style="padding: 0px;">
                                 <h4 class="topheadshot headermargin">{{selectedSlugline.slugline_heading.sequence.en}}</h4>
                             </div>
-                            <div class="col-md-1" style="display: contents;">
+                            <div class="col-md-2" style="display: flex;">
                               <span class="material-icons" style="font-size: 18px; padding: 2px 4px 0px 0px;">location_on</span>
                               <!-- <h4 *ngIf='selectedSlugline.shootloctaion != ""' class = "hidden-style" (click)="openFormModal(selectedSlugline)">{{selectedSlugline.shootloctaion}}</h4> -->
-                              <h4  class="asslocation topheadshot headermargin" (click)="openFormModal(selectedSlugline)">Assign Location</h4>
+                              <!-- <h4  class="asslocation topheadshot headermargin" (click)="openFormModal(selectedSlugline)">Assign Location</h4> -->
+                              <div *ngIf='selectedSlugline.slugline_locations.loc_name' class=" topheadshot headermargin"(click)="openFormModal(selectedSlugline, j)">{{selectedSlugline.slugline_locations.loc_name}}</div>
+                              <h4 *ngIf='!selectedSlugline.slugline_locations.loc_name' class="asslocation topheadshot headermargin" (click)="openFormModal(selectedSlugline, j)">Assign Location</h4>
                             </div>
-                            <div class="col-md-1" style="margin-left: 42px;">
+                            <div class="col-md-1">
                                 <h4 class="topheadshot headermargin">{{linescountroundvalue}} - {{linessum}}/{{linedena}}</h4>
                             </div>
-                            <div class="col-md-2" style="margin-left: 26px;">
+                            <div class="col-md-2" style="margin-top: -4px;">
                                 <!-- <div style="margin-top: -6px; float: left;"> -->
                                   <button type="button" id = "html-content" (mouseup)="showBreakdown($event)" class="butcss3 headermargin" 
                                   style="margin-right: 7px;"
                                     >Breakdown</button>
                             </div>
-                            <div class="col-md-1" style="margin-left: -26px;">
+                            <div class="col-md-1">
                                 <!-- <i class="i-Arrow-Forward-2"></i> -->
                                 <span class="material-icons">navigate_next</span>
                             </div>

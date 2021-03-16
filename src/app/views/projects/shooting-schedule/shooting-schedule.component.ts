@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, ElementRef, ViewEncapsulation} from '@angular/core';
+import { Component, OnInit, ViewChild, ElementRef, ViewEncapsulation } from '@angular/core';
 import { DocumentEditorComponent, PrintService } from '@syncfusion/ej2-angular-documenteditor';
 import { NgbModal, ModalDismissReasons } from '@ng-bootstrap/ng-bootstrap';
 import { CdkDragDrop, moveItemInArray, transferArrayItem, CdkDropList } from '@angular/cdk/drag-drop';
@@ -6,10 +6,9 @@ import { FormControl } from '@angular/forms';
 // import { MapsAPILoader, AgmMap } from '@agm/core';
 // import { } from "googlemaps";
 import { ProjectService } from '@app/shared/services/project.service';
-import { AssignlocationService } from '@app/shared/services/assignlocation.service';
 import { AuthService } from '@app/shared//services/auth.service';
 import { ToastrService } from 'ngx-toastr';
-import {NavigationService,IMenuItem,IChildItem} from '@app/shared/services/navigation.service';
+import { NavigationService, IMenuItem, IChildItem } from '@app/shared/services/navigation.service';
 import { Router, ActivatedRoute } from '@angular/router';
 import { MatTableDataSource, MatTable } from '@angular/material/table';
 import { ShootingScheduleService } from '@app/shared/services/shooting-schedule.service';
@@ -22,8 +21,8 @@ import * as $ from 'jquery';
 // import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 
 let arr1 = {
-  unassigned :[],
-  day : [{}]
+  unassigned: [],
+  day: [{}]
 };
 
 let breakadd = [];
@@ -33,7 +32,7 @@ export class Group {
   parent: Group;
   expanded = true;
   totalCounts = 0;
-  days : string;
+  days: string;
   get visible(): boolean {
     return !this.parent || (this.parent.visible && this.parent.expanded);
   }
@@ -49,9 +48,10 @@ export class ShootingScheduleComponent implements OnInit {
 
   public documentEditor: DocumentEditorComponent;
   closeResult = '';
- // public criteria: SortCriteria;
+  // public criteria: SortCriteria;
 
-  getColor(sequence) { (2)
+  getColor(sequence) {
+    (2)
     switch (sequence) {
       case 'morning':
         return '#ffffffe0';
@@ -79,6 +79,7 @@ export class ShootingScheduleComponent implements OnInit {
   groupByColumns: string[] = [];
   private newAttribute: any = {};
   moduleInnerLoading: boolean = false;
+
   document_id: string;
   project_id: string;
   businessId: string;
@@ -88,22 +89,18 @@ export class ShootingScheduleComponent implements OnInit {
   context: any = [];
   sequence: string = "";
   setting: string = "";
+  location: string = "";
   numbering: string = "";
   sluglineid: string = "";
   pages: string = "";
   Divcolor: string = "";
-  datalen: string ="";
+  datalen: string = "";
   loading = false;
-  scenesList: any;
   pusheditems = [];
   _alldata: any[];
   break;
-  // locationName: string;
-  location_name: any;
-  nameLocation: string;
 
   showMyContainer: boolean = false;
-  // locationName = new Assignlocation();
 
   connectedTo = [];
 
@@ -111,15 +108,15 @@ export class ShootingScheduleComponent implements OnInit {
   UnassignedDays = [];
 
   oldSLCount = [];
-  
+  scenesList;
 
   weeks = [{
-    assigned : [],
-    unassigned : []
+    assigned: [],
+    unassigned: []
   }];
-  
+
   activeCustomers = [];
-  connectedToo = [];
+  connectedToo = ['Unassigned'];
   Newunassigned = [];
 
   inactiveCustomers = [
@@ -151,20 +148,20 @@ export class ShootingScheduleComponent implements OnInit {
   //   }
   //   }
 
-//     this.pre = `
-// activeCustomers:
-// ${JSON.stringify(this.activeCustomers, null, ' ')}
+  //     this.pre = `
+  // activeCustomers:
+  // ${JSON.stringify(this.activeCustomers, null, ' ')}
 
-// inactiveCustomers:
-// ${JSON.stringify(this.inactiveCustomers, null, ' ')}`;
-//   }
+  // inactiveCustomers:
+  // ${JSON.stringify(this.inactiveCustomers, null, ' ')}`;
+  //   }
 
-//   pre = `
-// activeCustomers:
-// ${JSON.stringify(this.activeCustomers, null, ' ')}
+  //   pre = `
+  // activeCustomers:
+  // ${JSON.stringify(this.activeCustomers, null, ' ')}
 
-// inactiveCustomers:
-// ${JSON.stringify(this.inactiveCustomers, null, ' ')}`;
+  // inactiveCustomers:
+  // ${JSON.stringify(this.inactiveCustomers, null, ' ')}`;
 
 
   constructor(
@@ -172,7 +169,6 @@ export class ShootingScheduleComponent implements OnInit {
     //private mapsAPILoader: MapsAPILoader,
     //private ngZone: NgZone,
     private projectService: ProjectService,
-    private AssignlocationService: AssignlocationService,
     private authService: AuthService,
     private navigationService: NavigationService,
     private router: Router,
@@ -181,160 +177,160 @@ export class ShootingScheduleComponent implements OnInit {
     protected shootingScheduleService: ShootingScheduleService,
     private sortPipe: SortPipe,
   ) {
- 
+
     this.displayedColumns = ['sceneno', 'sluglineid', 'context', 'setting', 'sequence', 'castid', 'shootloctaion', 'pages', 'esth'];
     // this.groupByColumns = ['sceneno'];
     //this.testsort('sceneno', false);
 
     this.weeks[0].assigned = [
       {
-        id:'Day-1',
+        id: 'Day-1',
         // date: this.date.value,
         date: "",
-        shotlist:[]
+        shotlist: []
       },
     ];
     // for (let week of this.assignedDays) {
     //   this.connectedToo.push(week.id);
     // };
     this.activeCustomers = [{
-      id:'Unassigned',
-      shotlist:[
-      {
-        sceneno: "SC1",
-        sluglineid: "SL6",
-        context: "INT/EXT",
-        setting: "BANK",
-        Description: "Gabriel grabs his cell and dials.",
-        sequence: "SUNRISE",
-        castid: ["2"],
-        shootloctaion: "Chicago",
-        pages: "1/8",
-        esth: "#",
-        id: 1
-    },
-    {
-      sceneno: "SC2",
-      sluglineid: "SL6",
-      context: "INT/EXT",
-      setting: "BANK",
-      Description: "Gabriel grabs his cell and dials.",
-      sequence: "SUNRISE",
-      castid: ["2"],
-      shootloctaion: "Chicago",
-      pages: "1/8",
-      esth: "#",
-      id: 1
-    },
-    {
-      sceneno: "SC3",
-      sluglineid: "SL6",
-      context: "INT/EXT",
-      setting: "BANK",
-      Description: "Gabriel grabs his cell and dials.",
-      sequence: "SUNRISE",
-      castid: ["2"],
-      shootloctaion: "Chicago",
-      pages: "1/8",
-      esth: "#",
-      id: 1
-    },
-    {
-      sceneno: "SC4",
-      sluglineid: "SL6",
-      context: "INT/EXT",
-      setting: "BANK",
-      Description: "Gabriel grabs his cell and dials.",
-      sequence: "SUNRISE",
-      castid: ["2"],
-      shootloctaion: "Chicago",
-      pages: "1/8",
-      esth: "#",
-      id: 1
-  },
-  {
-    sceneno: "SC5",
-    sluglineid: "SL6",
-    context: "INT/EXT",
-    setting: "BANK",
-    Description: "Gabriel grabs his cell and dials.",
-    sequence: "SUNRISE",
-    castid: ["2"],
-    shootloctaion: "Chicago",
-    pages: "1/8",
-    esth: "#",
-    id: 1
-},
-{
-  sceneno: "SC6",
-  sluglineid: "SL6",
-  context: "INT/EXT",
-  setting: "BANK",
-  Description: "Gabriel grabs his cell and dials.",
-  sequence: "SUNRISE",
-  castid: ["2"],
-  shootloctaion: "Chicago",
-  pages: "1/8",
-  esth: "#",
-  id: 1
-},
-{
-  sceneno: "SC7",
-  sluglineid: "SL6",
-  context: "INT/EXT",
-  setting: "BANK",
-  Description: "Gabriel grabs his cell and dials.",
-  sequence: "SUNRISE",
-  castid: ["2"],
-  shootloctaion: "Chicago",
-  pages: "1/8",
-  esth: "#",
-  id: 1
-},
-{
-  sceneno: "SC8",
-  sluglineid: "SL6",
-  context: "INT/EXT",
-  setting: "BANK",
-  Description: "Gabriel grabs his cell and dials.",
-  sequence: "SUNRISE",
-  castid: ["2"],
-  shootloctaion: "Chicago",
-  pages: "1/8",
-  esth: "#",
-  id: 1
-}
-   ]
-  }
+      id: 'Unassigned',
+      shotlist: [
+        {
+          sceneno: "SC1",
+          sluglineid: "SL6",
+          context: "INT/EXT",
+          setting: "BANK",
+          Description: "Gabriel grabs his cell and dials.",
+          sequence: "SUNRISE",
+          castid: ["2"],
+          shootloctaion: "Chicago",
+          pages: "1/8",
+          esth: "#",
+          id: 1
+        },
+        {
+          sceneno: "SC2",
+          sluglineid: "SL6",
+          context: "INT/EXT",
+          setting: "BANK",
+          Description: "Gabriel grabs his cell and dials.",
+          sequence: "SUNRISE",
+          castid: ["2"],
+          shootloctaion: "Chicago",
+          pages: "1/8",
+          esth: "#",
+          id: 1
+        },
+        {
+          sceneno: "SC3",
+          sluglineid: "SL6",
+          context: "INT/EXT",
+          setting: "BANK",
+          Description: "Gabriel grabs his cell and dials.",
+          sequence: "SUNRISE",
+          castid: ["2"],
+          shootloctaion: "Chicago",
+          pages: "1/8",
+          esth: "#",
+          id: 1
+        },
+        {
+          sceneno: "SC4",
+          sluglineid: "SL6",
+          context: "INT/EXT",
+          setting: "BANK",
+          Description: "Gabriel grabs his cell and dials.",
+          sequence: "SUNRISE",
+          castid: ["2"],
+          shootloctaion: "Chicago",
+          pages: "1/8",
+          esth: "#",
+          id: 1
+        },
+        {
+          sceneno: "SC5",
+          sluglineid: "SL6",
+          context: "INT/EXT",
+          setting: "BANK",
+          Description: "Gabriel grabs his cell and dials.",
+          sequence: "SUNRISE",
+          castid: ["2"],
+          shootloctaion: "Chicago",
+          pages: "1/8",
+          esth: "#",
+          id: 1
+        },
+        {
+          sceneno: "SC6",
+          sluglineid: "SL6",
+          context: "INT/EXT",
+          setting: "BANK",
+          Description: "Gabriel grabs his cell and dials.",
+          sequence: "SUNRISE",
+          castid: ["2"],
+          shootloctaion: "Chicago",
+          pages: "1/8",
+          esth: "#",
+          id: 1
+        },
+        {
+          sceneno: "SC7",
+          sluglineid: "SL6",
+          context: "INT/EXT",
+          setting: "BANK",
+          Description: "Gabriel grabs his cell and dials.",
+          sequence: "SUNRISE",
+          castid: ["2"],
+          shootloctaion: "Chicago",
+          pages: "1/8",
+          esth: "#",
+          id: 1
+        },
+        {
+          sceneno: "SC8",
+          sluglineid: "SL6",
+          context: "INT/EXT",
+          setting: "BANK",
+          Description: "Gabriel grabs his cell and dials.",
+          sequence: "SUNRISE",
+          castid: ["2"],
+          shootloctaion: "Chicago",
+          pages: "1/8",
+          esth: "#",
+          id: 1
+        }
+      ]
+    }
     ];
 
     // for (let week of this.activeCustomers) {
     //   this.connectedToo.push(week.id);
     // };
-   }
-
-   add() {
- 
-      var leng_1 = {
-        id: 'Day-'+ (this.assignedDays.length + 1),
-        // date: this.date.value,
-        date: "this.date.value",
-        shotlist:[]
-      }
-      // this.assignedDays[0].assigned.unshift(leng_1);
-      this.assignedDays.unshift(leng_1);
-      this.connectedToo.push(leng_1.id);
   }
 
-   drop(event: CdkDragDrop<string[]>) {
+  add() {
+
+    var leng_1 = {
+      id: 'Day-' + (this.assignedDays.length + 1),
+      // date: this.date.value,
+      date: "this.date.value",
+      shotlist: []
+    }
+    // this.assignedDays[0].assigned.unshift(leng_1);
+    this.assignedDays.unshift(leng_1);
+    this.connectedToo.push(leng_1.id);
+  }
+
+  drop(event: CdkDragDrop<string[]>) {
     console.log(event);
     if (event.previousContainer === event.container) {
       moveItemInArray(event.container.data, event.previousIndex, event.currentIndex);
     } else {
       transferArrayItem(event.previousContainer.data,
-                        event.container.data,
-                        event.previousIndex,
-                        event.currentIndex);
+        event.container.data,
+        event.previousIndex,
+        event.currentIndex);
     }
     console.log(this.weeks);
 
@@ -343,20 +339,20 @@ export class ShootingScheduleComponent implements OnInit {
       unassigned: this.UnassignedDays,
     }];
 
-    this.shootingScheduleService.updateshootingscheduleById(this.document_id , dragSchedule)
-    .subscribe(
-      data => {
-      //console.log(data);
-      if(data.success == true) {
-          this.toastr.success(data.msg, 'Update Success!', { timeOut: 3000, closeButton: true, progressBar: true });
-          //this.loaddata();
-      }
-      this.loading = false;
-  },
-  error => {
-      //this.toastr.error('Something went wrong. Try again later', 'Error!', { timeOut: 3000, closeButton: true, progressBar: true });
-      this.loading = false;
-  });
+    this.shootingScheduleService.updateshootingscheduleById(this.document_id, dragSchedule)
+      .subscribe(
+        data => {
+          //console.log(data);
+          if (data.success == true) {
+            this.toastr.success(data.msg, 'Update Success!', { timeOut: 3000, closeButton: true, progressBar: true });
+            //this.loaddata();
+          }
+          this.loading = false;
+        },
+        error => {
+          //this.toastr.error('Something went wrong. Try again later', 'Error!', { timeOut: 3000, closeButton: true, progressBar: true });
+          this.loading = false;
+        });
   }
 
   public onDate(event, id): void {
@@ -367,20 +363,20 @@ export class ShootingScheduleComponent implements OnInit {
         console.log(element);
       }
     });
-    console.log(event , id, this.date);
+    console.log(event, id, this.date);
     this.UpdateshootingSchedule();
   }
 
-   testsort(sortby){
+  testsort(sortby) {
     debugger
     //   this.criteria = {
     //   property: sortby,
     //   descending: value
     // };
-    this.UnassignedDays[0].shotlist = this.sortPipe.transform(this.UnassignedDays[0].shotlist , "desc", sortby);
+    this.UnassignedDays[0].shotlist = this.sortPipe.transform(this.UnassignedDays[0].shotlist, "desc", sortby);
 
     console.log(this.UnassignedDays[0].shotlist);
-}
+  }
 
   ngOnInit() {
     this.project_id = localStorage.getItem('projectId');
@@ -393,68 +389,68 @@ export class ShootingScheduleComponent implements OnInit {
     // this.sortPipe.transform(this.UnassignedDays, "desc", "numbering");
   }
 
-  ngAfterViewInit(){
-   // this.saveShot(this.businessId);
+  ngAfterViewInit() {
+    // this.saveShot(this.businessId);
   }
 
-  loaddata(){
-     
-    this.shootingScheduleService.fetchshootingschedulebyid('603a3db64a46de11481df8b7')
-    .subscribe(
-      (data: any) => {
-        console.log(data);
-          data.response.unassigned.forEach((item, index) => {
+  loaddata() {
+
+    this.shootingScheduleService.fetchshootingschedulebyid('5fd319f45a6a5c12f9ed41c3')
+      .subscribe(
+        (data: any) => {
+          console.log(data);
+          data.response.data[0].dayunassigned.forEach((item, index) => {
             item.id = index + 1;
           });
           // debugger
-          this._serviceData = data.response.data; 
-          this._alldata = data.response.data[0]; 
+          this._serviceData = data.response.data;
+          this._alldata = data.response.data[0];
 
           // for (let week of this._alldata) {
-          //   this.connectedTo.push(week.key); 
+          //   this.connectedTo.push(week.key);
           // };
 
-         console.log(this._alldata);
-       
-        var keys = Object.keys(this._serviceData[0]);
+          console.log(this._alldata);
 
-        for (var key in this._serviceData[0]) {
-          var arr = this._serviceData[0][key];
-          this.connectedTo.push(key);
-          console.log(this.connectedTo);
-          this.break = key;
-           for( var i = 0; i < arr.length; i++ ) {
-               var obj = arr[i];
-              this.pusheditems.push(obj) ;
+          var keys = Object.keys(this._serviceData[0]);
+
+          for (var key in this._serviceData[0]) {
+            var arr = this._serviceData[0][key];
+            this.connectedTo.push(key);
+            console.log(this.connectedTo);
+            this.break = key;
+            for (var i = 0; i < arr.length; i++) {
+              var obj = arr[i];
+              this.pusheditems.push(obj);
+            }
+            // this.pusheditems.push({'key': key}) ;
           }
-         // this.pusheditems.push({'key': key}) ;
-       }
-       //console.log(this.pusheditems);
+          //console.log(this.pusheditems);
 
           // this.dataSource.data = this.addGroups(this.pusheditems, this.groupByColumns);
           // this.dataSource.filterPredicate = this.customFilterPredicate.bind(this);
           // this.dataSource.filter = performance.now().toString();
         },
-      (err: any) => console.log(err)
-    );
+        (err: any) => console.log(err)
+      );
   }
 
-  check(){
+  check() {
     if (this.project_id == null && this.document_id == null) {
       this.router.navigate(['/projects/'])
     } else if (this.document_id == null) {
-      this.router.navigate(['/projects/', this.project_id , 'documents'])
+      this.router.navigate(['/projects/', this.project_id, 'documents'])
       this.toastr.error("Please Select a Document", '', { timeOut: 3000, closeButton: true, progressBar: true });
     }
   }
 
   arr = [
     {
-    id:'Unassigned',
-    date: this.date,
-    shotlist:[]
-  },
-];
+      id: 'Unassigned',
+      date: this.date,
+      shotlist: []
+    },
+  ];
 
   fetchScenes() {
     this.moduleInnerLoading = true;
@@ -471,20 +467,21 @@ export class ShootingScheduleComponent implements OnInit {
               let scenesList;
               this.screenplay_id = dbScenesObject._id;//screenplay - autoincrement id
               try {
-                scenesList = JSON.parse(dbScenesObject.scenesList);
+                this.scenesList = JSON.parse(dbScenesObject.scenesList);
               } catch (e) {
-                scenesList = dbScenesObject.scenesList;
+                this.scenesList = dbScenesObject.scenesList;
               }
               this.dbScenesObject = dbScenesObject;
-              console.log(scenesList);
+              console.log(this.scenesList);
               this.context = "";
               this.sequence = "";
               this.setting = "";
               this.numbering = "";
               this.sluglineid = "";
               this.pages = "";
+              this.location = "";
 
-              for (let [key, sceneObject] of Object.entries(scenesList)) {
+              for (let [key, sceneObject] of Object.entries(this.scenesList)) {
                 for (let [key, scenebody] of Object.entries(sceneObject['scene_body'])) {
                   if (scenebody['slugline_heading'] != undefined) {
                     this.context = scenebody['slugline_heading']['context']['en'];
@@ -493,8 +490,9 @@ export class ShootingScheduleComponent implements OnInit {
                     this.numbering = scenebody['slugline_heading']['numbering'];
                     this.sluglineid = scenebody['slugline_id'];
                     this.pages = scenebody['slugline_pages'];
-                    
-                    console.log(this.context, this.sequence, this.setting, this.numbering);
+                    this.location = scenebody['slugline_locations']['loc_name'];
+
+                    console.log(this.context, this.sequence, this.setting, this.numbering, this.location);
                     this.arr[0].shotlist.push(
                       {
                         sluglineid: this.sluglineid,
@@ -503,13 +501,13 @@ export class ShootingScheduleComponent implements OnInit {
                         context: this.context, //I.E
                         setting: this.setting, //slug line setting
                         sequence: this.sequence, //D.N
-                        castid: ["2","3"],
-                        shootloctaion: "",
+                        castid: ["2", "3"],
+                        shootloctaion: this.location,
                         pages: this.pages,
                         esth: "",
                         flag: "",
                       });
-                   // console.log(this.arr);                                      
+                    // console.log(this.arr);                                      
                   }
                 }
               }
@@ -517,13 +515,13 @@ export class ShootingScheduleComponent implements OnInit {
           }
           this.loadEditor = true;
           this.moduleInnerLoading = false;
-          this.weeks[0].unassigned.push(this.arr[0]) ;
+          this.weeks[0].unassigned.push(this.arr[0]);
           // this.saveShot(this.businessId,this.arr);
           this.findShootingSchedule();
         });
   }
 
-  saveShot(businessId, arr){
+  saveShot(businessId, arr) {
 
     // this.weeks[0].unassigned.push(arr[0]) ;
     // console.log(this.weeks);
@@ -535,101 +533,105 @@ export class ShootingScheduleComponent implements OnInit {
       assigned: this.weeks[0].assigned,
       unassigned: this.weeks[0].unassigned,
     }]
-        
-  this.shootingScheduleService.saveShootingschedule(ScheduleData)
-  .subscribe(
-    data => {
-      console.log(data);
-      if (data.success == true) {
-        this.toastr.success(data.msg, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
-      }
-      this.loading = false;
-    },
-    error => {
-      //this.toastr.error('Something went wrong. Try again later', 'Error!', { timeOut: 3000, closeButton: true, progressBar: true });
-      this.loading = false;
+
+    this.shootingScheduleService.saveShootingschedule(ScheduleData)
+      .subscribe(
+        data => {
+          console.log(data);
+          if (data.success == true) {
+            this.toastr.success(data.msg, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
+          }
+          this.loading = false;
+        },
+        error => {
+          //this.toastr.error('Something went wrong. Try again later', 'Error!', { timeOut: 3000, closeButton: true, progressBar: true });
+          this.loading = false;
+        });
+  }
+
+  findShootingSchedule() {
+    this.shootingScheduleService.fetchshootingschedulebyid(this.document_id)
+      .subscribe(
+        (data: any) => {
+          if (data.response.length == 0) {
+            this.saveShot(this.businessId, this.arr);
+            this.fetchScenes();
+          }
+          else {
+            console.log("Found Data :", data);
+
+            data.response.assigned.forEach(element => {
+              this.assignedDays.push(element);
+            });
+
+            this.UnassignedDays.push(data.response.unassigned[0]);
+
+            for (let week of this.assignedDays) {
+              this.connectedToo.push(week.id);
+            };
+
+            data.response.unassigned[0].shotlist.forEach(unelement => {
+              this.oldSLCount.push(unelement);
+            });
+            data.response.assigned.forEach(element => {
+              element.shotlist.forEach(element1 => {
+                this.oldSLCount.push(element1);
+              });
+            });
+
+            console.log(this.oldSLCount);
+
+            this.updateloc(this.assignedDays, this.UnassignedDays);
+
+            var a1 = this.arr[0].shotlist;
+            var a2 = this.oldSLCount;
+
+            this.UnassignedDays[0].shotlist.forEach(item => item["flag"] = "");
+
+            const diffresults = a1.filter(({ sluglineid: id1 }) => !a2.some(({ sluglineid: id2 }) => id2 === id1));
+
+            if (diffresults.length != 0) {
+              diffresults.forEach(difflag => {
+                Object.assign(difflag, { flag: "1" });
+                this.UnassignedDays[0].shotlist.push(difflag);
+              });
+              this.UpdateshootingSchedule();
+              console.log(diffresults);
+            }
+
+            else {
+              console.log("no data to update")
+            }
+
+          }
+        });
+
+    console.log("ass:", this.assignedDays);
+    console.log("unass:", this.UnassignedDays);
+  }
+
+  updateloc(assigned, unassigned) {
+    assigned.forEach(element => {
+      const assdiffresults = element.shotlist.filter(({ sluglineid: id1 }) => this.arr[0].shotlist.some(({ sluglineid: id2 }) =>
+        id1 === id2));
+      const assdiffresults_1 = this.arr[0].shotlist.filter(({ sluglineid: id1 }) => element.shotlist.some(({ sluglineid: id2 }) =>
+        id1 === id2));
+      assdiffresults.forEach(assdiff => {
+        Object.assign(assdiff, { shootloctaion: assdiffresults_1[0].shootloctaion });
+      });
+    });
+    unassigned.forEach(element_1 => {
+      const unassdiffresults = element_1.shotlist.filter(({ sluglineid: id1 }) => this.arr[0].shotlist.some(({ sluglineid: id2 }) =>
+        id1 === id2));
+      const unassdiffresults_1 = this.arr[0].shotlist.filter(({ sluglineid: id1 }) => element_1.shotlist.some(({ sluglineid: id2 }) =>
+        id1 === id2));
+      unassdiffresults.forEach((unassdiff, index) => {
+        Object.assign(unassdiff, { shootloctaion: unassdiffresults_1[index].shootloctaion });
+      });
     });
   }
 
-  findShootingSchedule(){
-    this.shootingScheduleService.fetchshootingschedulebyid(this.document_id)
-    .subscribe(
-      (data: any) => {
-        if (data.response.length == 0) {
-          this.saveShot(this.businessId,this.arr);
-          this.fetchScenes();
-        }
-        else{
-          console.log("Found Data :", data);
-
-          // var a1 = this.arr[0].shotlist;
-          // var a2 = data.response.unassigned[0].shotlist;
-
-          data.response.assigned.forEach(element => {
-            this.assignedDays.push(element);
-          });
-
-          
-          this.UnassignedDays.push(data.response.unassigned[0]);
-
-          for (let week of this.assignedDays) {
-            this.connectedToo.push(week.id);
-          };
-
-          data.response.unassigned[0].shotlist.forEach(unelement => {
-            this.oldSLCount.push(unelement);
-          });     
-          data.response.assigned.forEach(element => {
-            element.shotlist.forEach(element1 => {
-              this.oldSLCount.push(element1);
-            });         
-          });
-
-          console.log(this.oldSLCount);
-
-          var a1 = this.arr[0].shotlist;
-          var a2 = this.oldSLCount;
-
-         this.UnassignedDays[0].shotlist.forEach(item => item["flag"]= "");
-
-          //let missing = a1.filter(item => a2.indexOf(item) < 0);
-          const diffresults = a1.filter(({ sluglineid: id1 }) => !a2.some(({ sluglineid: id2 }) => id2 === id1));
-
-          if (diffresults.length != 0) {
-            diffresults.forEach(difflag => {
-              Object.assign(difflag, {flag: "1"});
-              this.UnassignedDays[0].shotlist.push(difflag);
-            }); 
-            this.UpdateshootingSchedule();
-            console.log(diffresults); 
-          }
-                  
-        else {
-          console.log("no data to update")
-        }
-
-        //   var diff = a1.length - a2.length;
-        //   console.log(diff);
-        //   if (diff > 0) {
-        //     for (let index = a2.length ; index < a1.length; index++) {
-        //       const element = a1[index];
-        //       Object.assign(element, {flag: "1"});
-        //       console.log(element);
-        //     }
-        //     this.Newunassigned.push(this.arr[0]);
-        //     this.UpdateshootingSchedule();
-        //   }
-        //  else{
-        //    console.log("no data to update")
-        //  }
-        }
-      });
-
-      console.log("ass:", this.assignedDays);
-      console.log("unass:", this.UnassignedDays);
-  }
-
-  UpdateshootingSchedule(){
+  UpdateshootingSchedule() {
     console.log(this.UnassignedDays[0]);
 
     let UpdateScheduleData = [{
@@ -637,33 +639,32 @@ export class ShootingScheduleComponent implements OnInit {
       unassigned: this.UnassignedDays[0],
     }]
 
-    this.shootingScheduleService.updateshootingscheduleById(this.document_id , UpdateScheduleData)
-    .subscribe(
-      data => {
-      //console.log(data);
-      if(data.success == true) {
-          this.toastr.success(data.msg, 'Update Success!', { timeOut: 3000, closeButton: true, progressBar: true });
-          //this.loaddata();
-      }
-      this.loading = false;
-  },
-  error => {
-      //this.toastr.error('Something went wrong. Try again later', 'Error!', { timeOut: 3000, closeButton: true, progressBar: true });
-      this.loading = false;
-  });
-    
+    this.shootingScheduleService.updateshootingscheduleById(this.document_id, UpdateScheduleData)
+      .subscribe(
+        data => {
+          //console.log(data);
+          if (data.success == true) {
+            this.toastr.success(data.msg, 'Update Success!', { timeOut: 3000, closeButton: true, progressBar: true });
+            //this.loaddata();
+          }
+          this.loading = false;
+        },
+        error => {
+          //this.toastr.error('Something went wrong. Try again later', 'Error!', { timeOut: 3000, closeButton: true, progressBar: true });
+          this.loading = false;
+        });
+
   }
 
-  public clonesl(i){
-    var mapshot= this.arr[0].shotlist.map(x => x);
-    var cloneshot = mapshot.splice(i,1);
-    this.arr[0].shotlist.splice(i+1, 0, cloneshot[0]);
-    this.weeks[0].unassigned.push(this.arr[0]) ;
+  public clonesl(i) {
+    var mapshot = this.UnassignedDays[0].shotlist.map(x => x);
+    var cloneshot = mapshot.splice(i, 1);
+    this.UnassignedDays[0].shotlist.splice(i + 1, 0, cloneshot[0]);
+    this.weeks[0].unassigned.push(this.UnassignedDays[0]);
     console.log(this.weeks);
-    console.log(this.arr[0].shotlist);
+    console.log(this.UnassignedDays[0].shotlist);
+    this.UpdateshootingSchedule();
   }
-
-  
 
   public onFileChange(e: any): void {
 
@@ -723,93 +724,74 @@ export class ShootingScheduleComponent implements OnInit {
     }
   }
 
-  // openFormModal(sluglineid) {
-  //   this.modalService.open(ShootingModalComponent, { ariaLabelledBy: 'modal-basic-title' })
-  //   .result.then((result) => {
-  //     if(result != 'close') {
-  //       //this.getAllProjects();
-  //       console.log(result[0].loc_name , slugline); 
-  //       slugline.shootloctaion = result[0].loc_name;
-  //       this.location = slugline.shootloctaion;
-  //       // console.log(sluglineid);
-  //       // console.log(this._serviceData);
-  //       // var locData = this._serviceData[0].dayunassigned;
-  //       var locData = this._serviceData;
-  //       this.shootingScheduleService.updateshootingscheduleById('603a3db64a46de11481df8b7', locData)
-  //       .subscribe(
-  //         data => {
-  //         //console.log(data);
-  //         if(data.success == true) {
-  //             this.toastr.success(data.msg, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
-  //             this.loaddata();
-  //             this.SaveAssignLocation(slugline);
-  //             // this.findAssignLocation(this.sluglineid);
-  //            // this.findAssignLocation(this.sluglineid);
-  //            this.processSceneWithLocation(this.scenesList);
-  //             console.log(this.project_id);
-  //             console.log(this.document_id);
-  //             console.log(this.sceneId);
-  //             console.log(this.sluglineid);
-  //             console.log(this.location);
+  openFormModal(sluglineid, schedata, type) {
 
-  //         }
-  //         this.loading = false;
-  //     },
-  //     error => {
-  //         //this.toastr.error('Something went wrong. Try again later', 'Error!', { timeOut: 3000, closeButton: true, progressBar: true });
-  //         this.loading = false;
-  //     });
-  //     }
-  //   }, (reason) => {
-  //     console.log('Err!', reason);
-  //   });
-  // }
+    var preLoc = "";
+    this.moduleInnerLoading = true;
+    const user = this.authService.userValue;
+    this.businessId = user.id;
 
-  // updateFomModal(locationId, location, slugline) {     
-  //   const modalRef = this.modalService.open(ShootingModalComponent, { ariaLabelledBy: 'modal-basic-title' });
-  //   // (<ShootingModalComponent>modalReference.componentInstance).location_name = this.location;
-  //   modalRef.componentInstance.locationName =  location;
-  //   console.log(this.location);
-  //   modalRef.result.then((result) => {
-  //     this.location_name = result.locationName;
-  //     console.log(this.location_name);
+    this.scenesList.forEach(element => {
+      element.scene_body.filter(obj => {
+        const diffresults = obj.slugline_id === sluglineid;
+        if (diffresults == true) {
+          preLoc = obj.slugline_locations;
+        }
+      });
+    });
 
-  //     if(result != 'close') {
-  //       //this.getAllProjects();
-  //       this.location = result[0].loc_name;
-  //       // console.log(sluglineid);
-  //       // console.log(this._serviceData);
-  //       // var locData = this._serviceData[0].dayunassigned;
-  //       var locData = this._serviceData;
-  //       this.shootingScheduleService.updateshootingscheduleById('603a3db64a46de11481df8b7', locData)
-  //       .subscribe(
-  //         data => {
-  //         //console.log(data);
-  //         if(data.success == true) {
-  //             this.toastr.success(data.msg, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
-  //             this.loaddata();
-  //             this.updateAssignLocation(locationId, slugline);
-  //             // this.findAssignLocation(this.sluglineid);
-  //            // this.findAssignLocation(this.sluglineid);
-  //            this.processSceneWithLocation(this.scenesList);
-  //             console.log(this.project_id);
-  //             console.log(this.document_id);
-  //             console.log(this.sceneId);
-  //             console.log(this.sluglineid);
-  //             console.log(this.location);
+    const modalRef = this.modalService.open(ShootingModalComponent, { ariaLabelledBy: 'modal-basic-title' })
+    modalRef.componentInstance.ShootLocation = preLoc;
+    modalRef.result.then((result) => {
+      if (result != 'close') {
+        //this.getAllProjects();
+        console.log(result);
+        console.log(this.scenesList);
 
-  //         }
-  //         this.loading = false;
-  //     },
-  //     error => {
-  //         //this.toastr.error('Something went wrong. Try again later', 'Error!', { timeOut: 3000, closeButton: true, progressBar: true });
-  //         this.loading = false;
-  //     });
-  //     }
-  //   }, (reason) => {
-  //     console.log('Err!', reason);
-  //   });
-  // }
+        this.scenesList.forEach(element => {
+          element.scene_body.filter(obj => {
+            const diffresults = obj.slugline_id === sluglineid;
+            if (diffresults == true) {
+              Object.assign(obj, { slugline_locations: result[0] });
+            }
+          });
+        });
+
+        console.log(this.scenesList);
+
+        if (type == 'unass') {
+          var U_result = schedata.shotlist.filter(obj => {
+            const diffresults = obj.sluglineid === sluglineid;
+            if (diffresults == true) {
+              Object.assign(obj, { shootloctaion: result[0].loc_name });
+            }
+          });
+        }
+        else if (type == 'assig') {
+          schedata.forEach(element => {
+            var A_result = element.shotlist.filter(obj => {
+              const diffresults = obj.sluglineid === sluglineid;
+              if (diffresults == true) {
+                Object.assign(obj, { shootloctaion: result[0].loc_name });
+              }
+            });
+          });
+        }
+
+        console.log(schedata);
+        this.UpdateshootingSchedule();
+
+        this.projectService.updateScripts(this.project_id, this.document_id, this.scenesList)
+          .subscribe(
+            scheddata => {
+              console.log(scheddata);
+            });
+
+      }
+    }, (reason) => {
+      console.log('Err!', reason);
+    });
+  }
 
   addFieldValue(index, keyname) {
 
@@ -818,18 +800,18 @@ export class ShootingScheduleComponent implements OnInit {
 
     let test = [];
 
-     var currentElement = this.dataSource.data[index];
-     resData = this._alldata[keyname];
+    var currentElement = this.dataSource.data[index];
+    resData = this._alldata[keyname];
 
-     for (let i = 0; i <= index; i++) {
+    for (let i = 0; i <= index; i++) {
       element.push(resData[i]);
-     // console.log(element);
-     }
+      // console.log(element);
+    }
 
-     for (let j = index +1 ; j < resData.length; j++) {
-      test.push(resData[j]) ;
+    for (let j = index + 1; j < resData.length; j++) {
+      test.push(resData[j]);
       //console.log(test);
-     }
+    }
 
     let _data = [];
     let _data1 = [];
@@ -838,44 +820,44 @@ export class ShootingScheduleComponent implements OnInit {
 
     let data_1 = [];
 
-       data_1= this._alldata;
-       console.log(data_1);
-      _data = this._alldata[keyname][index];
-      //_data1 = data_1[0].dayunassigned.splice(index,1);
-      //console.log(data.data[0].dayunassigned);
-     // _unass = data_1[0].dayunassigned;
+    data_1 = this._alldata;
+    console.log(data_1);
+    _data = this._alldata[keyname][index];
+    //_data1 = data_1[0].dayunassigned.splice(index,1);
+    //console.log(data.data[0].dayunassigned);
+    // _unass = data_1[0].dayunassigned;
 
-      var len = 0;
+    var len = 0;
 
-      var keys = Object.keys(data_1);
+    var keys = Object.keys(data_1);
 
-      for (let i = 0; i <= keys.length; i++) {
-        len=i;     
-      }
+    for (let i = 0; i <= keys.length; i++) {
+      len = i;
+    }
 
-      this.datalen = 'day_' + len; 
+    this.datalen = 'day_' + len;
 
-      const groups = this.uniqueBy(
-        this.dataSource.data.map(
-          row => {
-            const result = new Group();
-            result.days = this.datalen;
-            result.level = index + 1;
-            return result;
-            
-          }
-        ),
-        JSON.stringify);
-  
-      
-      keys.push(this.datalen);
+    const groups = this.uniqueBy(
+      this.dataSource.data.map(
+        row => {
+          const result = new Group();
+          result.days = this.datalen;
+          result.level = index + 1;
+          return result;
 
-      // resData = groups[0];
+        }
+      ),
+      JSON.stringify);
 
-      this._alldata[keyname]  = test ;
-      this._alldata[keys[len]] = element;
 
-     console.log(this._alldata);
+    keys.push(this.datalen);
+
+    // resData = groups[0];
+
+    this._alldata[keyname] = test;
+    this._alldata[keys[len]] = element;
+
+    console.log(this._alldata);
 
     //   this.shootingScheduleService.updateshootingscheduleById('5fd319f45a6a5c12f9ed41c3', this._alldata)
     //   .subscribe(
@@ -891,7 +873,7 @@ export class ShootingScheduleComponent implements OnInit {
     //     //this.toastr.error('Something went wrong. Try again later', 'Error!', { timeOut: 3000, closeButton: true, progressBar: true });
     //     this.loading = false;
     // });
-}
+  }
 
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -899,7 +881,7 @@ export class ShootingScheduleComponent implements OnInit {
   groupBy(event, column) {
     if (localStorage.getItem('columnName') != null) {
       this.unGroupBy(event, localStorage.getItem('columnName'));
-    }   
+    }
     event.stopPropagation();
     this.checkGroupByColumn(column, true);
     this.dataSource.data = this.addGroups(this.pusheditems, this.groupByColumns);
@@ -907,7 +889,7 @@ export class ShootingScheduleComponent implements OnInit {
     localStorage.setItem('columnName', column)
   }
 
-  checkGroupByColumn(field, add ) {
+  checkGroupByColumn(field, add) {
     let found = null;
     for (const column of this.groupByColumns) {
       if (column === field) {
@@ -919,7 +901,7 @@ export class ShootingScheduleComponent implements OnInit {
         this.groupByColumns.splice(found, 1);
       }
     } else {
-      if ( add ) {
+      if (add) {
         this.groupByColumns.push(field);
       }
     }
@@ -986,7 +968,7 @@ export class ShootingScheduleComponent implements OnInit {
             console.log(result);
           }
           return result;
-          
+
         }
       ),
       JSON.stringify);
@@ -1006,7 +988,7 @@ export class ShootingScheduleComponent implements OnInit {
   }
 
   uniqueBy(a, key) {
-     
+
     const seen = {};
     return a.filter((item) => {
       const k = key(item);
@@ -1015,83 +997,10 @@ export class ShootingScheduleComponent implements OnInit {
   }
 
   isGroup(index, item): boolean {
-  //console.log(item);
+    //console.log(item);
     return item.level;
   }
-  
 
-  
-
-  // SaveAssignLocation(slugline) {    
-  //   const user = this.authService.userValue;
-  //   let businessId = user.id;
-  //   this.loading = true;
-  //   let data;
-  //   data= {
-  //     projectId: this.project_id,
-  //     documentId: this.document_id,
-  //     sceneId:this.sceneId,
-  //     location: this.location,
-  //     sluglineId: slugline['slugline_id']
-  //   }  
-  //   this.AssignlocationService.SaveAssignLocation(data)
-  //     .subscribe(
-  //       data => {
-  //         //console.log(data);
-  //         if (data.success == true) {
-  //           this.toastr.success(data.msg, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
-  //           console.log("hello");
-  //         }
-  //         this.loading = false;
-  //       },
-  //       error => {
-  //         // this.loading = false;
-  //       });
-  // }
-
-  //  findAssignLocation(slugline) {
-  //   const user = this.authService.userValue;
-  //   let businessId = user.id;
-  //   let sluglineid = slugline['slugline_id'];
-  //   this.loading = true;
-  //   let data;
- 
-  //      this.AssignlocationService.findAssignLocation(this.project_id, this.document_id, this.sceneId, sluglineid )
-  //     .subscribe(
-  //       data => {
-  //         if(data.location[0]){
-  //         slugline.location = data.location[0].location; 
-  //         slugline.locationId = data.location[0]._id;
-  //         }
-  //         this.loading = false;
-  //         this.locationName = slugline.location
-  //         console.log(this.locationName)
-  //       },
-  //       error => {
-  //         // this.loading = false;
-  //       });
-  // }
-  //   updateAssignLocation(locationId, slugline){
-  //     const user = this.authService.userValue;
-  //   let businessId = user.id;
-  //   this.loading = true;
-  //   let data;
-  //   data= {
-  //     projectId: this.project_id,
-  //     documentId: this.document_id,
-  //     sceneId:this.sceneId,
-  //     location: this.location,
-  //     sluglineId: slugline['slugline_id']
-  //   }  
-  //     this.AssignlocationService.updateAssignLocation(data, locationId )
-  //     .subscribe(
-  //       data => {
-  //         this.loading = false;
-  //       },
-  //       error => {
-  //         // this.loading = false;
-  //       });
-  //   }
 
 }
 

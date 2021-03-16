@@ -18,6 +18,8 @@ import { Observable } from 'rxjs/Observable';
 import { RevisionModalComponent } from './revision-modal/revision-modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { StoryeditorComponent } from './storyeditor.component';
+import { exit } from 'process';
+import * as $ from 'jquery';
 
 declare var $: any;
 
@@ -40,6 +42,7 @@ export class EditorComponent implements OnInit  {
   editorContent: string = "";
   moduleInnerLoading: boolean = false;
   popupOpened: boolean = false;
+  compscenes: any;
 
   constructor(
     private datePipe: DatePipe,
@@ -99,9 +102,10 @@ export class EditorComponent implements OnInit  {
     this.projectService.fetchScenes(this.project_id, this.document_id)
     .subscribe(
       data => {
-        //console.log(data);
+        console.log("test:", data);
         if(data.success == true) {
           let count = data.scenesList.length;
+          this.compscenes = data.scenesList;
           if(count > 0) {
             let dbScenesObject = data.scenesList[count-1];
             let scenesList;
@@ -113,6 +117,7 @@ export class EditorComponent implements OnInit  {
             }
             this.dbScenesObject = dbScenesObject;
             this.scenesList = scenesList;
+            this.compscenes = scenesList;
             console.log(scenesList);
             this.editorContent = "";
             if(this.scenesList != undefined) {
@@ -145,20 +150,35 @@ export class EditorComponent implements OnInit  {
 
   saveScenes(scenesObject: any) {
     //console.log("saveScenes function in editor comp");
-    console.log(scenesObject);
-    this.scenesList = scenesObject;
+    console.log(this.compscenes, scenesObject);
+      debugger
+      this.compscenes.forEach((element, index) => {
+        console.log("scenesList :" , element.scene_body);
+        console.log("scenesObject :" , scenesObject[index].scene_body);
+
+        element.scene_body.forEach((element_1, index_1) => {
+          if (element_1.slugline_id == scenesObject[index].scene_body[index_1].slugline_id) {
+            Object.assign(scenesObject[index].scene_body[index_1], {slugline_locations: element_1.slugline_locations});
+          }
+          else{
+            console.log("SLid doesnt match");
+          }
+        });
+
+        console.log(scenesObject);
+        
+      });
+
+  //   this.scenesList = scenesObject;
     const user = this.authService.userValue;
-    //console.log(user);
     let projectId = this.project_id ;
     let documentId = this.document_id ;
     let script_created_at = this.script_created_at ;
     let businessId = user.id ;
     var date = new Date();
     let createdDate = this.datePipe.transform(date,"yyyy-MM-dd");
-    //console.log(productId);
-    //console.log(screenplayId);
-    this.moduleInnerLoading = true;
-    //console.log("script_created_at", script_created_at);
+   this.moduleInnerLoading = true;
+
     if(script_created_at == "" || script_created_at == undefined) {
       this.projectService.insertScripts(projectId, documentId, createdDate, scenesObject)
       .subscribe(
