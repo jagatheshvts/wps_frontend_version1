@@ -1500,6 +1500,7 @@ static closePopupList = function() {
         const slide = slides[i] as HTMLElement;
         slide.style.visibility = "hidden";
     }*/
+    StoryeditorComponent.isProcessPopup = false;
     $(".ql-mention-list-container").css("visibility", "hidden");
     $(".ql-mention-list-container").hide();
     $(".ql-mention-list-item").removeClass("selected");
