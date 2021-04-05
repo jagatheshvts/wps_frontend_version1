@@ -7,6 +7,7 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { environment } from '../../../../environments/environment';
 import Quill from 'quill/dist/quill';
 import * as uuid from 'uuid';
+import * as $ from 'jquery';
 import 'quill-mention';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { RevisionModalComponent } from './revision-modal/revision-modal.component';
@@ -193,7 +194,7 @@ export class StoryeditorComponent {
     this.Activatedroute.paramMap.subscribe(params => { 
         this.project_id = params.get('project_id'); 
         this.document_id = params.get('document_id');
-        console.log("projectId =>", this.project_id , "documentId =>", this.document_id);
+       //console.log("projectId =>", this.project_id , "documentId =>", this.document_id);
     })
       
       this.navigationService.publishNavigationChange(this.project_id, this.document_id);
@@ -201,8 +202,8 @@ export class StoryeditorComponent {
       /*var encrypted = this.EncryptService.set(environment.wpsEncryptKey, 'password@123456');
       var decrypted = this.EncryptService.get(environment.wpsEncryptKey, encrypted);
     
-      console.log('Encrypted :' + encrypted);
-      console.log('Encrypted :' + decrypted);*/
+     //console.log('Encrypted :' + encrypted);
+     //console.log('Encrypted :' + decrypted);*/
   }
 
   StoryeditorComponent = StoryeditorComponent;
@@ -224,8 +225,8 @@ export class StoryeditorComponent {
       character: {value: 2, name: 'character', shortkey: 'C', description: 'Character'},
       paranthetical: {value: 3, name: 'paranthetical', shortkey: 'P', description: 'Parenthetical'},
       dialogue: {value: 4, name: 'dialogue', shortkey: 'D', description: 'Dialogue'},
-      transition: {value: 5, name: 'transition', shortkey: 'T', description: 'Transition'},
-      note: {value: 7, name: 'note', shortkey: 'T', description: 'Notes'}
+      transition: {value: 5, name: 'transition', shortkey: 'R', description: 'Transition'},
+      note: {value: 7, name: 'note', shortkey: 'N', description: 'Notes'}
     };
 
     StoryeditorComponent.BlotTypesMarginHeight = {
@@ -335,17 +336,36 @@ export class StoryeditorComponent {
         //mentionDenotationChars: ["@", "#"],
         mentionDenotationChars: [""],
         showDenotationChar: false,
+        defaultMenuOrientation: "top",
         onSelect: (item, insertItem) => {
           const editor = this.editorInstance.quillEditor;
           StoryeditorComponent.selectItem(editor, item.value);
           StoryeditorComponent.isProcessPopup = false;
           StoryeditorComponent.checkScriptFormat(editor, 'onSelectionChange', true);
+          //editor.setSelection(StoryeditorComponent.cursorPos);
+          //const range = editor.getSelection();
+          //editor.insertText(range.index + 1, ' ');
+          //editor.setSelection(range.index + 2, Quill.sources.SILENT);
+          //editor.focus();
+          //editor.update();
         },
         source: (searchTerm, renderList) => {
           StoryeditorComponent.popupHandler = renderList;
         }
       },
-      toolbar: "#toolbar",
+      toolbar: {
+        container: '#toolbar',
+        /*handlers: {
+          'scenetitle': StoryeditorComponent.handlerSceneBlot,
+          'slugline': StoryeditorComponent.handlerSluglineBlot,
+          'action': StoryeditorComponent.handlerActionBlot,
+          'character': StoryeditorComponent.handlerCharacterBlot,
+          'paranthetical': StoryeditorComponent.handlerParenthicalBlot,
+          'dialogue': StoryeditorComponent.handlerDialogueBlot,
+          'transition': StoryeditorComponent.handlerTransitionBlot,
+          'note': StoryeditorComponent.handlerNoteBlot,
+        }*/
+      },
       clipboard: {
         matchVisual: false
       },
@@ -356,6 +376,50 @@ export class StoryeditorComponent {
     this.createCustomEditorBlots();
   }
 
+  static handlerSceneBlot = function() {
+   //console.log("handlerSceneBlot called");
+    var selection = this.quill.getSelection();
+    var node = StoryeditorComponent.getCurrentBlot(this.quill, selection.index);
+   //console.log("node==>");
+   //console.log(node);
+    StoryeditorComponent.insertEmbed(this.quill, '', 'scenetitle', true);
+  }
+  static handlerSluglineBlot = function() {
+   //console.log("handlerSluglineBlot called");
+    var selection = this.quill.getSelection();
+    var node = StoryeditorComponent.getCurrentBlot(this.quill, selection.index);
+   //console.log("node==>");
+   //console.log(node);
+    StoryeditorComponent.insertEmbed(this.quill, '', 'slugline', true);
+  }
+  static handlerActionBlot = function() {
+   //console.log("handlerActionBlot called");
+    var selection = this.quill.getSelection();
+    var node = StoryeditorComponent.getCurrentBlot(this.quill, selection.index);
+   //console.log("node==>");
+   //console.log(node);
+    StoryeditorComponent.insertEmbed(this.quill, '', 'action', true);
+  }
+  static handlerCharacterBlot = function() {
+   //console.log("handlerCharacterBlot called");
+    StoryeditorComponent.insertEmbed(this.quill, '', 'character', true);
+  }
+  static handlerParenthicalBlot = function() {
+   //console.log("handlerParenthicalBlot called");
+    StoryeditorComponent.insertEmbed(this.quill, '', 'paranthetical', true);
+  }
+  static handlerDialogueBlot = function() {
+   //console.log("handlerDialogueBlot called");
+    StoryeditorComponent.insertEmbed(this.quill, '', 'dialogue', true);
+  }
+  static handlerTransitionBlot = function() {
+   //console.log("handlerTransitionBlot called");
+    StoryeditorComponent.insertEmbed(this.quill, '', 'transition', true);
+  }
+  static handlerNoteBlot = function() {
+   //console.log("handlerNoteBlot called");
+    StoryeditorComponent.insertEmbed(this.quill, '', 'note', true);
+  }
 
 
   createCustomEditorBlots() {
@@ -453,6 +517,9 @@ export class StoryeditorComponent {
     // tslint:disable-next-line:no-console
     //console.log('editor-created', quill);
     //console.log(this.scenesObject);
+    
+    //quill.setSelection(999999);
+    quill.focus();
     quill.clipboard.addMatcher(Node.ELEMENT_NODE, function (node, delta) {//paste content event
         //console.log(node);
         //console.log('pasted content');
@@ -538,7 +605,7 @@ export class StoryeditorComponent {
   }
   changedEditor(quill: EditorChangeContent | EditorChangeSelection) {
     // tslint:disable-next-line:no-console
-    //console.log('editor-change', quill);
+   //console.log('editor-change', quill);
     var thisEditor = quill;
     if (thisEditor.source === Quill.sources.USER) {
 
@@ -575,10 +642,11 @@ export class StoryeditorComponent {
             this.userChanged = true;
             this.userChangedContent.emit(this.userChanged);
         } else if(thisEditor.event == "selection-change") {
-            //console.log(thisEditor);
+           //console.log(thisEditor);
             //console.log(thisEditor.editor.root.innerHTML);
             if (thisEditor.source === Quill.sources.USER && thisEditor.range) {
                 StoryeditorComponent.checkScriptFormat(quill.editor, 'onSelectionChange', true);
+                StoryeditorComponent.autosetSluglineNumbers(quill.editor);
             }
         }
     } else if (thisEditor.source === Quill.sources.API) {
@@ -609,15 +677,15 @@ export class StoryeditorComponent {
 
     var totalLines = totalOffsetHeight / 16;
     
-    // console.log(this.lines);    
+    ////console.log(this.lines);    
     var value = 0;
     value = totalLines/7;
-    // console.log("rounding"+ Math.ceil(value));
+    ////console.log("rounding"+ Math.ceil(value));
     var rounding_value = Math.ceil(value);
     var linedena = 8;
     
     var roundval = rounding_value/linedena;
-        // console.log("roundval:- "+ Math.round(roundval));
+        ////console.log("roundval:- "+ Math.round(roundval));
     var linescountroundvalue = Math.round(roundval);
     var linessum = 0;
     
@@ -675,7 +743,7 @@ export class StoryeditorComponent {
                         //Strip html tags and check string
                         initialSluglineObject['slugline_htmlcontent'] = encryptServiceObject.get(environment.wpsEncryptKey, initialSluglineObject['slugline_htmlcontent']);
                         if(initialSluglineObject['slugline_htmlcontent'].replace(/<[^>]*>/g, '') !== sluglineHTMLTempString.replace(/<[^>]*>/g, '')) {
-                            console.log("Not equal");
+                           //console.log("Not equal");
                             //Some content changed - Empty/Replace Breakdown html with Editor Html, elements, elementsData
                             sluglineTempObject["slugline_breakdown_htmlcontent"] = encryptServiceObject.set(environment.wpsEncryptKey, sluglineHTMLTempString);
                             if(sluglineTempObject["slugline_elements"].length > 0 || sluglineTempObject["slugline_elements_data"].length > 0) {
@@ -748,7 +816,7 @@ export class StoryeditorComponent {
                             //Strip html tags and check string
                             initialSluglineObject['slugline_htmlcontent'] = encryptServiceObject.get(environment.wpsEncryptKey, initialSluglineObject['slugline_htmlcontent']);
                             if(initialSluglineObject['slugline_htmlcontent'].replace(/<[^>]*>/g, '') !== sluglineHTMLTempString.replace(/<[^>]*>/g, '')) {
-                                console.log("Not equal");
+                               //console.log("Not equal");
                                 //Some content changed - Empty/Replace Breakdown html with Editor Html, elements, elementsData
                                 sluglineTempObject["slugline_breakdown_htmlcontent"] = encryptServiceObject.set(environment.wpsEncryptKey, sluglineHTMLTempString);
                                 if(sluglineTempObject["slugline_elements"].length > 0 || sluglineTempObject["slugline_elements_data"].length > 0) {
@@ -879,7 +947,7 @@ export class StoryeditorComponent {
         //Strip html tags and check string
         initialSluglineObject['slugline_htmlcontent'] = encryptServiceObject.get(environment.wpsEncryptKey, initialSluglineObject['slugline_htmlcontent']);
         if(initialSluglineObject['slugline_htmlcontent'].replace(/<[^>]*>/g, '') !== sluglineHTMLTempString.replace(/<[^>]*>/g, '')) {
-            console.log("Not equal");
+           //console.log("Not equal");
             //Some content changed - Empty/Replace Breakdown html with Editor Html, elements, elementsData
             sluglineTempObject["slugline_breakdown_htmlcontent"] = encryptServiceObject.set(environment.wpsEncryptKey, sluglineHTMLTempString);
             if(sluglineTempObject["slugline_elements"].length > 0 || sluglineTempObject["slugline_elements_data"].length > 0) {
@@ -920,8 +988,8 @@ export class StoryeditorComponent {
   saveScenes() {
     const quill = this.editorInstance.quillEditor;
     this.generateJsonObject(quill, this.EncryptService);
-    console.log("DB Scene Object", this.scenesObject);
-    console.log("Generated Scene Object", this.generatedSceneJsonObject);
+   //console.log("DB Scene Object", this.scenesObject);
+   //console.log("Generated Scene Object", this.generatedSceneJsonObject);
     //console.log(JSON.stringify(this.generatedSceneJsonObject));
     this.contentChanged.emit(this.generatedSceneJsonObject);
   }
@@ -1027,14 +1095,14 @@ export class StoryeditorComponent {
     //if at the begining of the line dont alllow to backspace into previous block
     var node = StoryeditorComponent.getCurrentBlot(quillEditor, range.index);
     /*console.log(node);
-    console.log(context);
-    console.log(range);*/
+   //console.log(context);
+   //console.log(range);*/
     //if (node && !context.empty && !context.prefix && range && range.length === 0) {
     if (node && !context.prefix && range && range.length === 0) {
         var prev = node ? node.prev : null;
         /*console.log(prev);
-        console.log(StoryeditorComponent.getBlotType(node));
-        console.log(StoryeditorComponent.getBlotType(prev));*/
+       //console.log(StoryeditorComponent.getBlotType(node));
+       //console.log(StoryeditorComponent.getBlotType(prev));*/
         if (prev && StoryeditorComponent.getBlotType(node.domNode) !== StoryeditorComponent.getBlotType(prev.domNode)) {
             return false;
         }
@@ -1121,15 +1189,15 @@ export class StoryeditorComponent {
             removeExtraPar = !suffix || suffix && suffix.trim() === '',
             popupType;
 
-        //console.log(range);
-        //console.log(context);
+       //console.log(range);
+       //console.log(context);
         if(isEmpty) {
             //nextBlot = StoryeditorComponent.BlotTypes.slugline.name;
             StoryeditorComponent.showPopup(quillEditor, StoryeditorComponent.popupTypes.BlotTypes);
         } else {
             var node = StoryeditorComponent.getCurrentBlot(quillEditor, range.index);
-            //console.log("node==>");
-            //console.log(node);
+           //console.log("node==>");
+           //console.log(node);
             if (currentBlot === StoryeditorComponent.BlotTypes.slugline.name) {
                 var nextPopup = StoryeditorComponent.getNextPopup(quillEditor, node);
                 if (nextPopup) {
@@ -1190,8 +1258,8 @@ export class StoryeditorComponent {
                     break;
                 }
 
-                //console.log("Next==>" + nextBlot);
-                //console.log("popupType==>" + popupType);
+               //console.log("Next==>" + nextBlot);
+               //console.log("popupType==>" + popupType);
                 StoryeditorComponent.currentBlot = nextBlot;
                 StoryeditorComponent.insertEmbed(quillEditor, node, nextBlot, true);
                 if(popupType) {
@@ -1227,9 +1295,11 @@ export class StoryeditorComponent {
     if (!node) {
         return null;
     }
-    //console.log("getBlotType==>" + StoryeditorComponent.getBlotType(node));
+   //console.log("getBlotType==>" + StoryeditorComponent.getBlotType(node));
     var val = StoryeditorComponent.processNodeValue(quillEditor, node),
         hasVal = val && val.trim().length > 1;
+   //console.log(val);
+   //console.log(hasVal);
     switch (StoryeditorComponent.getBlotType(node)) {
         case StoryeditorComponent.BlotTypes.slugline.value:
             if (!StoryeditorComponent.hasSluglineType(node)) {
@@ -1258,7 +1328,7 @@ export class StoryeditorComponent {
   };
 
   static checkScriptFormat(quillEditor, type, withSelect = false) {
-    //console.log('checkScriptFormat==>' + type);
+   //console.log('checkScriptFormat==>' + type);
     if (StoryeditorComponent.isProcessPopup) {
         //console.log('isProcessPopup==>' + type);
         return;
@@ -1266,17 +1336,38 @@ export class StoryeditorComponent {
     StoryeditorComponent.isProcessPopup = true;
     var textAfter, offset, nextPopup,
         node = StoryeditorComponent.setCursorPosition(quillEditor, withSelect);
-    //console.log(node);
+   //console.log(node);
     if (node) {
       var blotType = StoryeditorComponent.getBlotType(node);
-      //console.log(blotType);
-      //console.log(StoryeditorComponent.isFirstTime);
+     //console.log(blotType);
+     //console.log("isFirstTime==>", StoryeditorComponent.isFirstTime);
+      if(blotType === StoryeditorComponent.BlotTypes.slugline.value && quillEditor.scroll.children.length === 1) 
+      {
+        $(".ql-scenetitle").click();      
+      }
+      else if(blotType !== StoryeditorComponent.BlotTypes.slugline.value && blotType !== StoryeditorComponent.BlotTypes.scenetitle.value && quillEditor.scroll.children.length === 1) 
+      {
+        $(".ql-scenetitle").click();      
+      }
+      else if(blotType !== StoryeditorComponent.BlotTypes.slugline.value && blotType !== StoryeditorComponent.BlotTypes.scenetitle.value && quillEditor.scroll.children.length === 2) 
+      {
+        var prevNode = node.prev;
+       //console.log("prevNode", prevNode);
+        if(prevNode != null) {
+            var prevBlot = StoryeditorComponent.getBlotType(prevNode);
+            if (prevBlot != StoryeditorComponent.BlotTypes.slugline.value) {
+               //console.log("Prev no slugline blot, delete current blot and insert scene title blot");
+                $(".ql-slugline").click();
+            }
+        }     
+      }
+      StoryeditorComponent.hidePopupList();
       //if is first slugline
       if (StoryeditorComponent.isFirstTime && quillEditor.scroll.children.length === 1 && StoryeditorComponent.getNodeValue(quillEditor, node).trim() === '' && blotType !== StoryeditorComponent.BlotTypes.slugline.value) {
           StoryeditorComponent.isFirstTime = false;
           if (StoryeditorComponent.isPopupOpen) {
             StoryeditorComponent.hidePopupList();
-            //console.log('close popup');
+           //console.log('close popup');
           }
           node = StoryeditorComponent.changeScriptFormat(quillEditor, StoryeditorComponent.BlotTypes.scenetitle.name);
           offset = node.offset();
@@ -1286,7 +1377,7 @@ export class StoryeditorComponent {
       var cursorParId = node?node.domNode.id:0;
       //console.log(cursorParId);
       if (StoryeditorComponent.isPopupOpen) {
-        //console.log("inside loop");
+         //console.log("inside loop");
           var startPos = StoryeditorComponent.popupInfo.startPos;
           node = StoryeditorComponent.getCurrentBlot(quillEditor, startPos);
           var startParId = node ? node.domNode.id : null,
@@ -1300,17 +1391,23 @@ export class StoryeditorComponent {
           }
       }
       else {
-        //console.log("outside loop");
+          //console.log("outside loop");
           nextPopup = StoryeditorComponent.getNextPopup(quillEditor, node);
           var offset1 = node.offset();
-          //console.log("outside loop==>" + blotType + "<===>" + offset1);
-          if (type === 'onTextChange') {
+         //console.log("outside loop==>" + blotType + "<===>" + offset1 + "<==>" + type);
+          if (type === 'onTextChange' && quillEditor.scroll.children.length > 1) {
               if (blotType === StoryeditorComponent.BlotTypes.transition.value || blotType === StoryeditorComponent.BlotTypes.slugline.value && nextPopup === StoryeditorComponent.popupTypes.SluglineType.name || blotType === StoryeditorComponent.BlotTypes.character.value && nextPopup === StoryeditorComponent.popupTypes.Character.name) {
                   offset = offset1;
-              } else {
+              } 
+              else if (blotType === StoryeditorComponent.BlotTypes.scenetitle.value || blotType === StoryeditorComponent.BlotTypes.action.value || blotType === StoryeditorComponent.BlotTypes.dialogue.value || blotType === StoryeditorComponent.BlotTypes.paranthetical.value || blotType === StoryeditorComponent.BlotTypes.note.value) {
+                StoryeditorComponent.closePopupList();
+              }
+              else {
                   var hasSpaceBefore,
                       val = StoryeditorComponent.getNodeValue(quillEditor, node),
                       prevText = quillEditor.editor.getText(offset1, StoryeditorComponent.cursorPos - offset1);
+
+                 //console.log(val);
                   if (blotType === StoryeditorComponent.BlotTypes.slugline.value && nextPopup) {
                       //onSpaceLineAdded
                       var hasLineBefore = prevText.match(/ -(\s)*$/);
@@ -1328,7 +1425,7 @@ export class StoryeditorComponent {
                               if (isEmpty) {
                                   var index = StoryeditorComponent.cursorPos, l = node.length();
                                   if (l === 0) {// remove the space
-                                    console.log("deleteText called==>");
+                                   //console.log("deleteText called==>");
                                     quillEditor.editor.deleteText(StoryeditorComponent.cursorPos - 1, 1, Quill.sources.API);
                                   } else { //range is selected so remove all the selected  text
                                       StoryeditorComponent.setNodeValue(quillEditor, node, '');
@@ -1360,6 +1457,9 @@ export class StoryeditorComponent {
                   }
               }
           }
+          else if(quillEditor.scroll.children.length <= 1) {
+            StoryeditorComponent.closePopupList();
+          }
           else if (type === 'onCustomKey') {
               if (StoryeditorComponent.getNodeValue(quillEditor, node) === '' && nextPopup) {
                   offset = StoryeditorComponent.cursorPos;
@@ -1377,6 +1477,7 @@ export class StoryeditorComponent {
     }
     StoryeditorComponent.isProcessPopup = false;
     StoryeditorComponent.hidePopupList();
+    StoryeditorComponent.autosetSluglineNumbers(quillEditor);
   }
 
   static showPopupList = function () {
@@ -1385,24 +1486,52 @@ export class StoryeditorComponent {
     //this.popupContainer.style.display = '';
     //this.setpopupContainerPosition();
     //this.setIsOpen(true);
-  };
+    const slides = document.getElementsByClassName('ql-mention-list-container');
 
+        for (let i = 0; i < slides.length; i++) {
+            const slide = slides[i] as HTMLElement;
+            //slide.style.visibility = "visible";
+        }
+  };
+static closePopupList = function() {
+    /*const slides = document.getElementsByClassName('ql-mention-list-container');
+
+    for (let i = 0; i < slides.length; i++) {
+        const slide = slides[i] as HTMLElement;
+        slide.style.visibility = "hidden";
+    }*/
+    $(".ql-mention-list-container").css("visibility", "hidden");
+    $(".ql-mention-list-container").hide();
+    $(".ql-mention-list-item").removeClass("selected");
+};
   static hidePopupList = function () {
       //console.log("hidePopupList called");
       //StoryeditorComponent.popupInfo.popupType = null;
       //StoryeditorComponent.popupInfo.startPos = null;
       //StoryeditorComponent.popupInfo.itemIndex = null;
+      const slides = document.getElementsByClassName('ql-mention-list-container');
 
+        for (let i = 0; i < slides.length; i++) {
+            const slide = slides[i] as HTMLElement;
+            //slide.style.visibility = "hidden";
+        }
+      //document.getElementsByClassName("ql-mention-list-container")[0].style.visibility = "hidden";
       //this.popupContainer.style.display = 'none';
       //this.setIsOpen(false);
   };
   static insertEmbed = function (quillEditor, node, format, removeExtraPar) {
         var _this = StoryeditorComponent;
-        //console.log("Insert Embed function()==>" + _this.cursorPos);
+       //console.log("Insert Embed function()==>" + format);
         var index = _this.getSelection(quillEditor, _this.cursorPos);
 
         if (_this.isPopupOpen) {
             _this.hidePopupList();
+        }
+
+        if(quillEditor.scroll.children.length === 1 && StoryeditorComponent.getNodeValue(quillEditor, node) === '') {
+           //console.log("hide popup condition");
+           StoryeditorComponent.closePopupList();
+            return false;
         }
 
         var value = true;
@@ -1430,7 +1559,7 @@ export class StoryeditorComponent {
         _this.setCursorPosition(quillEditor, true);
   }
   static autosetSluglineNumbers = function (quillEditor, renumber = '') {
-    //console.log('ScriptingModule.prototype.autosetSluglineNumbers');
+   //console.log('ScriptingModule.prototype.autosetSluglineNumbers');
     var _this = StoryeditorComponent;
     var isLocked, isLockedFirst;
     if (renumber) {//sort based on numbers
@@ -1478,7 +1607,7 @@ export class StoryeditorComponent {
     if (l > 0) {
         var unnumbered = [], numbered = [], el;
         while ((node = (i === 0 ? ch.head : node.next)) && i < l) {
-            // console.log('i: '+i);
+            ////console.log('i: '+i);
             if (!node) {
                 break;
             }
@@ -1602,11 +1731,12 @@ static processEmptySluglineNumber = function(_this, next) {
                 break;
             }
             //console.log(node);
-            if (StoryeditorComponent.getBlotType(node) === StoryeditorComponent.BlotTypes.slugline.value) {
+            if (StoryeditorComponent.getBlotType(node) === StoryeditorComponent.BlotTypes.slugline.value && parentSceneNumber != "" && parentSceneNumber != undefined) {
                 var s = StoryeditorComponent.getSluglineNumber(node.domNode, node), sn;
                 sn = j + 1;
                 //console.log("Parent Scene Numbering==>", parentSceneNumber, "Slugline Numbering==>", sn);
                 node.domNode.setAttribute("data-sceneslugnumber", parentSceneNumber + "." + sn);//scene slugline number - 1.1,2.2 - concat scene number and slugline number
+                node.domNode.removeAttribute("data-scenetitle");
                 node.domNode.dataset.sceneslugnumber = parentSceneNumber + "." + sn;
                 if (next(node, s, sn)) {
                     break;
@@ -1616,10 +1746,17 @@ static processEmptySluglineNumber = function(_this, next) {
                 var s = StoryeditorComponent.getSluglineNumber(node.domNode, node), sn;
                 sn = k + 1;
                 parentSceneNumber = sn;
+                //console.log("Parent Scene Numbering==>", parentSceneNumber, "Slugline Numbering==>", sn);
+                node.domNode.removeAttribute("data-sceneslugnumber");
+                node.domNode.removeAttribute("data-slugline");
                 if (next(node, s, sn)) {
                     break;
                 }
                 k++;
+            } else {
+                node.domNode.removeAttribute("data-scenetitle");
+                node.domNode.removeAttribute("data-sceneslugnumber");
+                node.domNode.removeAttribute("data-slugline");
             }
             i++;
         }
@@ -1760,8 +1897,8 @@ static setSlugline = function(node, value) {
                     _this.hidePopupList();
                     if (!item) {
                         /*console.log(_this.popupInfo.popupType);
-                        console.log(_this.popupTypes);
-                        console.log(value);*/
+                       //console.log(_this.popupTypes);
+                       //console.log(value);*/
                         var blotTypeArray = _this.popupTypes[_this.popupInfo.popupType].values;
                         Object.keys(blotTypeArray).forEach(key => {
                             if (blotTypeArray[key].value === value) {
@@ -2208,10 +2345,14 @@ static setSlugline = function(node, value) {
   }
 
   static getBlotType(node) {
-    //console.log("getBlotType==>" + StoryeditorComponent.getCurrentFormat(node.formats()));
-    var blotType = StoryeditorComponent.BlotTypes[StoryeditorComponent.getCurrentFormat(node.formats())];
-    //var blotType = StoryeditorComponent.BlotTypes['slugline'];
-    return blotType ? blotType.value : null;
+   //console.log("getBlotType==>", node);
+    if(node != null) {
+        var blotType = StoryeditorComponent.BlotTypes[StoryeditorComponent.getCurrentFormat(node.formats())];
+        return blotType ? blotType.value : null;
+    }
+    else {
+        return null;
+    }
   }
   static setNodeValue = function (quillEditor, node, value) {
     var index = node.offset();
@@ -2365,12 +2506,12 @@ static setSlugline = function(node, value) {
     const revmodal = this.modalService.open( RevisionModalComponent , {ariaLabelledBy: 'modal-basic-title', centered: true});
     revmodal.componentInstance.dialogueid = contentId ; 
  //    result.then((result) => {
- //       console.log(result);
+ //      //console.log(result);
  //     //   if(result == "added") {
  //     //     //this.getAllProjects();
  //     //   }
  //     }, (reason) => {
- //       console.log('Err!', reason);
+ //      //console.log('Err!', reason);
  //      });
    }
   

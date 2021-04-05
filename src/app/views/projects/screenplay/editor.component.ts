@@ -20,6 +20,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { StoryeditorComponent } from './storyeditor.component';
 import { exit } from 'process';
 import * as $ from 'jquery';
+import * as uuid from 'uuid';
 
 declare var $: any;
 
@@ -121,19 +122,31 @@ export class EditorComponent implements OnInit  {
             console.log(scenesList);
             this.editorContent = "";
             if(this.scenesList != undefined) {
-              for (let [key, sceneObject] of Object.entries(scenesList)) {
-                  if(sceneObject['htmlcontent']!=undefined) {
-                    console.log("encrypted==>", sceneObject['encrypted']);
-                    if(sceneObject['encrypted']!=undefined) {
-                      this.editorContent += this.EncryptService.get(environment.wpsEncryptKey, sceneObject['htmlcontent']);
-                    } else {
-                      this.editorContent += sceneObject['htmlcontent'];
+              if(this.scenesList.length > 0) {
+                for (let [key, sceneObject] of Object.entries(scenesList)) {
+                    if(sceneObject['htmlcontent']!=undefined) {
+                      console.log("encrypted==>", sceneObject['encrypted']);
+                      if(sceneObject['encrypted']!=undefined) {
+                        this.editorContent += this.EncryptService.get(environment.wpsEncryptKey, sceneObject['htmlcontent']);
+                      } else {
+                        this.editorContent += sceneObject['htmlcontent'];
+                      }
                     }
-                  }
+                }
+              } else {
+                var divID = uuid.v4();
+                this.editorContent = '<div class="divblottype_6" id="' + divID + '" data-block="scenetitle" data-scenetitle="1"><br></div>';
               }
+              
+            } else {
+              var divID = uuid.v4();
+              this.editorContent = '<div class="divblottype_6" id="' + divID + '" data-block="scenetitle" data-scenetitle="1"><br></div>';
             }
             console.log("Fetch scenes Editor Content==>", this.editorContent);
             //console.log(this.editorContent);
+          } else {
+            var divID = uuid.v4();
+            this.editorContent = '<div class="divblottype_6" id="' + divID + '" data-block="scenetitle" data-scenetitle="1"><br></div>';
           }
         }
         //sample content to load and test
