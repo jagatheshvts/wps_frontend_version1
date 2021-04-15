@@ -11,17 +11,17 @@
               </ul>
             </div>
                 <div class="col-md-5 text-right" >
-                    
+
                     <button  ejs-class="btnclass btn btn-outline-secondary" tooltip tooltip-placement="bottom" class="butcss1"
                     (click)="open(newcategory)" *ngIf="isButtonVisible">
                         + New Document
                     </button>
-                    <input id="open_FDX" #open_FDX class="btn btn-outline-secondary m-1"
-                    style="position:fixed; left:-100em" type="file" (change)="onFileChange($event)" accept=".FDX"/>
+                    <!-- <input id="open_FDX" #open_FDX class="btn btn-outline-secondary m-1"
+                    style="position:fixed; left:-100em" type="file" (change)="onFileChange($event)" accept=".FDX"/> -->
 
-                    <button  ejs-button (click)="onFileOpenClick()" ejs-class="btn btn-outline-secondary m-1"
+                    <!-- <button  ejs-button (click)="onFileOpenClick()" ejs-class="btn btn-outline-secondary m-1"
                     tooltip tooltip-placement="bottom" class="butcss1 with-marigin-left">Import script</button>
-                    
+                     -->
                        <button class="btn dots" [matMenuTriggerFor]="menu">ooo</button>
                        <mat-menu #menu="matMenu">
                             <button mat-menu-item style="outline: none;" onclick="window.print()">
@@ -48,27 +48,27 @@
         <div class="container-fluid">
             <div class="row padding" >
                 <div class="col-sm-5 card-style" >
-    
+
                     <div class="card-content left" >
                         <div class="card-body-content-image" >
-    
+
                             <i class="i-File-Word"></i>
-    
+
                         </div>
-    
+
                         <div class="card-body-content-text">
-    
+
                             <h3 class="text heading lefhead">Name Your Document</h3>
-    
+
                         </div>
                     </div>
                 </div>
-    
+
                 <div class="col-sm-7 card-layout-style">
                     <div class="card-content right" >
                         <div class="card-body input-fileds">
                             <div class= "form-wrapper padding-field" >
-    
+
                                 <form [formGroup]="categoryFormControl"  class="category-form" >
 
                                     <div style="padding: 0px 0px 0px 0px;">
@@ -78,29 +78,29 @@
 
                                     <mat-form-field class=" form-group category-full-width">
                                       <input matInput [formControl]="documentNameControl" aria-autocomplete="none">
-                                      
+
                                       <!-- <mat-error *ngIf="documentNameControl.hasError('category') && documentNameControl.hasError('required')">
                                         Enter document name
                                       </mat-error> -->
                                       <!-- <mat-error *ngIf="documentNameControl.hasError('required')">
-                                         <strong>Document Name required</strong> 
+                                         <strong>Document Name required</strong>
                                       </mat-error> -->
-                                      
+
                                     </mat-form-field>
                                     <div class="btnalign" >
                                         <div class="card-footer">
-                                            <button type="button" [disabled] = "documentNameControl.hasError('required')" class="butcss1" 
+                                            <button type="button" [disabled] = "documentNameControl.hasError('required')" class="butcss1"
                                             (click)="createDocument(documentNameControl)">Create Document</button>
                                         </div>
                                     </div>
 
-                    
+
                                 </form>
                             </div>
                         </div>
-    
+
                      </div>
-                
+
                 </div>
             </div>
         </div>
@@ -114,7 +114,7 @@
 
 
 <div class="main-content disp">
-    <div appsidebarcontainer="" class="card chat-sidebar-container sidebar-container">        
+    <div appsidebarcontainer="" class="card chat-sidebar-container sidebar-container">
         <div class="border-bottom">
             <div class="row header">
                 <!-- <div class="col-md-1">
@@ -139,15 +139,15 @@
 
         </div> -->
         <div class="ng-tns-c23-1">
-            <div cdkDropList   (cdkDropListDropped)="drop($event)" > 
+            <div cdkDropList   (cdkDropListDropped)="drop($event)" >
                 <div class="pr-3 pt-2 pb-2 o-hidden box-shadow-1 chat-topbar documentBorder"
                     *ngFor="let document of documentList " cdkDrag>
                     <div class="row" style="cursor: pointer;">
                         <div class="col-md-4">
                             <div class="row">
-                                <div class="col-md-2"> <i class="i-Folder i0"></i></div> 
+                                <div class="col-md-2"> <i class="i-Folder i0"></i></div>
                                 <div class="col-md-10">
-                                    <p class="m-1 text-title text-16 flex-grow-1 doctext" (click)="onCheck(project_id, document._id)">{{document.documentname}}</p> 
+                                    <p class="m-1 text-title text-16 flex-grow-1 doctext" (click)="onCheck(project_id, document._id)">{{document.documentname}}</p>
                                 </div>
                             </div>
                         </div>
@@ -163,8 +163,8 @@
                                 <div class="col-md-3">
                                     <button mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu" class="menu">
                                         <mat-icon>more_vert</mat-icon>
-                                    </button>                                        
-                                            
+                                    </button>
+
                                         <mat-menu #menu="matMenu" >
                                                 <button mat-menu-item class="buttons-1" (click)="open(sharewindow)">
                                                     <mat-icon>share</mat-icon>
@@ -181,7 +181,7 @@
                     </div>
                 </div>
             </div>
-        </div>  
+        </div>
     </div>
 </div>
 
