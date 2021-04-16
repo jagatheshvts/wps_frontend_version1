@@ -28,7 +28,7 @@
             <!-- ######################## Shot Size ######################## -->
             <div class="col-md-6">
               <mat-form-field class="example-full-width matinput">
-                <input #inputshotsize readonly matInput placeholder="Shot Size..." (focus)="focusinput($event, 'Shotsize')">
+                <input #inputshotsize readonly matInput placeholder="Shot Size..." (blur)="onBlurMethod($event, 'Shotsize')" (focus)="focusinput($event, 'Shotsize')">
                 <span class="material-icons ico">expand_more</span>
               </mat-form-field>
               <div class="Shotsize" [formGroup]="FormShotsize">
@@ -82,7 +82,7 @@
             <!-- ######################## Shot Type ######################## -->
             <div class="col-md-6">
               <mat-form-field class="example-full-width matinput">
-                <input #inputShotType  readonly matInput placeholder="Shot Type..." (focus)="focusinput($event, 'ShotType')">
+                <input #inputShotType  readonly matInput placeholder="Shot Type..." (blur)="onBlurMethod($event, 'ShotType')"  (focus)="focusinput($event, 'ShotType')">
                 <span class="material-icons ico">expand_more</span>
               </mat-form-field>
               <div class="ShotType" [formGroup]="FormShotType">
@@ -176,7 +176,7 @@
                <!-- ########################  movement  ######################## -->
             <div class="col-md-6">
               <mat-form-field class="example-full-width matinput">
-                <input #inputmovement readonly matInput placeholder="movement..." (focus)="focusinput($event, 'Movement')">
+                <input #inputmovement readonly matInput placeholder="movement..." (blur)="onBlurMethod($event, 'Movement')" (focus)="focusinput($event, 'Movement')">
                 <span class="material-icons ico">expand_more</span>
               </mat-form-field>
 
@@ -224,7 +224,7 @@
                <!-- ########################  VFX  ######################## -->
             <div class="col-md-6">
               <mat-form-field class="example-full-width matinput">
-                <input #inputvfx readonly matInput placeholder="VFX..." (focus)="focusinput($event, 'vfx')">
+                <input #inputvfx readonly matInput placeholder="VFX..." (blur)="onBlurMethod($event, 'vfx')" (focus)="focusinput($event, 'vfx')">
                 <span class="material-icons ico">expand_more</span>
               </mat-form-field>
 
@@ -264,7 +264,7 @@
              <!-- ########################  Camera  ######################## -->
             <div class="col-md-6">
               <mat-form-field class="example-full-width matinput">
-                <input #inputcamera readonly matInput placeholder="Camera..." (focus)="focusinput($event, 'camera')">
+                <input #inputcamera readonly matInput placeholder="Camera..." (blur)="onBlurMethod($event, 'camera')"  (focus)="focusinput($event, 'camera')">
                 <span class="material-icons ico">expand_more</span>
               </mat-form-field>
 
@@ -311,7 +311,7 @@
             <div class="col-md-6">
               <mat-form-field class="example-full-width matinput">
                 <!-- <input readonly matInput placeholder="Equipment..." (focus)="focusinput($event, 'equipments')"> -->
-                <input #inputEquipment readonly matInput placeholder="Equipment..." (focus)="focusinput($event, 'equipments')">
+                <input #inputEquipment readonly matInput placeholder="Equipment..." (blur)="onBlurMethod($event, 'equipments')"  (focus)="focusinput($event, 'equipments')">
                 <span class="material-icons ico">expand_more</span>
               </mat-form-field>
 
@@ -381,7 +381,7 @@
             <div class="col-md-6">
               <mat-form-field class="example-full-width matinput">
                 <!-- <input readonly matInput placeholder="Lens..."  (focus)="focusinput($event, 'lens')" > -->
-                <input #inputLens readonly matInput placeholder="Lens..." (focus)="focusinput($event, 'lens')">
+                <input #inputLens readonly matInput placeholder="Lens..." (blur)="onBlurMethod($event, 'lens')" (focus)="focusinput($event, 'lens')">
                 <span class="material-icons ico">expand_more</span>
               </mat-form-field>
 
@@ -438,7 +438,7 @@
                <!-- ########################  Frame Rate  ######################## -->
             <div class="col-md-6">
               <mat-form-field class="example-full-width matinput">
-                <input #inputframerate readonly matInput placeholder="Frame Rate..." (focus)="focusinput($event, 'framerate')">
+                <input #inputframerate readonly matInput placeholder="Frame Rate..." (blur)="onBlurMethod($event, 'framerate')" (focus)="focusinput($event, 'framerate')">
                 <span class="material-icons ico">expand_more</span>
               </mat-form-field>
 
@@ -479,7 +479,7 @@
                <!-- ########################  special Equipment  ######################## -->
             <div class="col-md-6">
               <mat-form-field class="example-full-width matinput">
-                <input #inputsplequip readonly matInput placeholder="special Equipment..."
+                <input #inputsplequip readonly matInput placeholder="special Equipment..." (blur)="onBlurMethod($event, 'specialequipments')"
                   (focus)="focusinput($event, 'specialequipments')">
                 <span class="material-icons ico">expand_more</span>
               </mat-form-field>

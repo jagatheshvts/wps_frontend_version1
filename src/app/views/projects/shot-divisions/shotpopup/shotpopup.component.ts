@@ -565,6 +565,8 @@ export class ShotpopupComponent implements OnInit, AfterViewInit {
       this.Lighting.nativeElement.value = this.selectedText.shotType.Lighting;
       this.Subject.nativeElement.value = this.selectedText.shotType.Subject;
       this.shotsizedesc.nativeElement.value = this.selectedText.shotType.ShotDescription;
+      this.pretime.nativeElement.value = this.selectedText.shotType.preptime;
+      this.shottime.nativeElement.value = this.selectedText.shotType.shottime;
 
     }
   }
@@ -576,6 +578,9 @@ export class ShotpopupComponent implements OnInit, AfterViewInit {
   }
   focusinput(event, content) {
 
+
+    var arrlist = ['Shotsize','ShotType','Movement','vfx','camera','equipments','lens','framerate','specialequipments'];
+    var values = "";
     // var i = 0;
     // let shotTitle = [];
     // var el = document.createElement('div');
@@ -589,6 +594,14 @@ export class ShotpopupComponent implements OnInit, AfterViewInit {
     else if (content == 'framerate') { $('.framerate').css({ 'display': 'block', 'width': '54%' }); }
     else if (content == 'specialequipments') { $('.specialequipments').css({ 'display': 'block', 'width': '39%' }); }
 
+    for (var i = 0; i < arrlist.length; i++) {
+      values = arrlist[i];
+
+      if(content != values){
+        console.log(values,'-',content);
+        $('.'+values).css('display', 'none');
+      }
+    }
     // for (i = 0; i < this.shots.length; i++) {
     //   var div = "<div class='cs_title' id='" + i + "' (click)='HighlightSD(" + i + ")'>" + this.shots[i].shot + "</div>";
 
@@ -600,6 +613,23 @@ export class ShotpopupComponent implements OnInit, AfterViewInit {
 
 
   }
+
+
+  // onBlurMethod(event, content){
+
+  //   if (content == 'Shotsize') { $('.Shotsize').css('display', 'none'); }
+  //   else if (content == 'ShotType') { $('.ShotType').css({ 'display': 'none', 'width': '60%' }); }
+  //   else if (content == 'Movement') { $('.Movement').css({ 'display': 'none' }); }
+  //   else if (content == 'vfx') { $('.vfx').css({ 'display': 'none' }); }
+  //   else if (content == 'camera') { $('.camera').css({ 'display': 'none' }); }
+  //   else if (content == 'equipments') { $('.equipments').css({ 'display': 'none' }); }
+  //   else if (content == 'lens') { $('.lens').css({ 'display': 'none', 'width': '63%' }); }
+  //   else if (content == 'framerate') { $('.framerate').css({ 'display': 'none', 'width': '54%' }); }
+  //   else if (content == 'specialequipments') { $('.specialequipments').css({ 'display': 'none', 'width': '39%' }); }
+
+  // }
+
+
   closepop(content) {
     if (content == 'Shotsize') {
 
