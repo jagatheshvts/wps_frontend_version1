@@ -106,6 +106,8 @@ export class StoryeditorComponent {
 
   @Output() userChangedContent: EventEmitter<any> = new EventEmitter();
 
+  @Output() fileImportSelected: EventEmitter<any> = new EventEmitter();
+
   arrayBuffer: any;
   filelist: any;
   file: File;
@@ -2523,8 +2525,9 @@ export class StoryeditorComponent {
   }
 
   public onFileChange(e: any): void {
-    debugger
-
+    //debugger
+    //this.EditorComponent.fileImportSelected(ImportJson);
+    this.fileImportSelected.emit(e);
     var ImportJson = "";
     if (e.target.files[0]) {
       this.file = e.target.files[0];

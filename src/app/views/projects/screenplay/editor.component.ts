@@ -388,16 +388,18 @@ export class EditorComponent implements OnInit {
     $(document).off('click.revisionevent', '#screenPlayEditorDiv div.divblottype_1, #screenPlayEditorDiv div.divblottype_4');
   }
 
-
+  fileImportSelected(anyObject: any) {
+    this.moduleInnerLoading = true;
+  }
   BindImportData(GetImportData) {
 
 
-
+    this.moduleInnerLoading = true;
     var Datas = GetImportData.FinalDraft.Content[0].Paragraph;
     // console.log("GetImportData", Datas)
 
     var divID0 = uuid.v4();
-    this.BindImport += '<div class="divblottype_6" data-block="scenetitle" id="'+divID0+'" data-scenetitle="1">Scene Heading 1</div>'
+    this.BindImport = '<div class="divblottype_6" data-block="scenetitle" id="'+divID0+'" data-scenetitle="1">Scene Heading 1</div>'
 
     Datas.forEach((element, index) => {
 
@@ -446,9 +448,9 @@ export class EditorComponent implements OnInit {
       // }
     });
 
-    console.log("Imported HTML -----------> ", this.BindImport);
+    //console.log("Imported HTML -----------> ", this.BindImport);
     this.editorContent =this.BindImport;
-
+    this.moduleInnerLoading = false;
 
   }
 
