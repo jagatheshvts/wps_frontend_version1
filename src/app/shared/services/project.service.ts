@@ -78,6 +78,14 @@ export class ProjectService {
         }));
     }
 
+    updateDocumentCrewlistById(documentId, crewlist){
+        return this.http.put<any>(`${environment.apiUrl}/document/updateDocumentCrewlistById`, {documentId: documentId, crewlist: crewlist})
+        .pipe(map(responseData => {
+            //console.log(responseData);
+            return responseData;
+        }));
+    }
+
     insertScripts(projectId, documentId, createdDate, scenesArray) {
         const user = this.userValue;
         return this.http.post<any>(`${environment.apiUrl}/scenes/saveScenes`, {projectId: projectId, documentId: documentId, createdBy: user.id, createdDate: createdDate, scenesList: scenesArray})
@@ -149,4 +157,41 @@ export class ProjectService {
             return responseData;
         }));
     }
+
+    /* Budget Planning Screen */
+    fetchDaywisePlanning(projectId, documentId, userId, dayId){
+        return this.http.get<any>(`${environment.apiUrl}/scenes/fetchDaywisePlanning?projectId=` + projectId + `&documentId=` + documentId + `&userId=` + userId + `&dayId=` + dayId)
+        .pipe(map(responseData => {
+            console.log(responseData);
+            return responseData;
+        }));
+    }
+
+    updateDaywisePlanning(projectId, documentId, userId, dayId, totalPrice){
+        return this.http.put<any>(`${environment.apiUrl}/scenes/updateDaywisePlanning`, {projectId: projectId, documentId: documentId, userId: userId, dayId: dayId, totalPrice: totalPrice})
+        .pipe(map(responseData => {
+            console.log(responseData);
+            return responseData;
+        }));
+    }
+    
+    saveDaywisePlanning(projectId, documentId, userId, dayId){
+        return this.http.post<any>(`${environment.apiUrl}/scenes/saveDaywisePlanning`, {projectId: projectId, documentId: documentId, userId: userId, dayId: dayId})
+        .pipe(map(responseData => {
+            console.log(responseData);
+            return responseData;
+        }));
+    }
+    
+    // Updating All Selected Categories in Department based on the Day Choosed
+    updatePlanningData(projectId, documentId, userId, dayId, planningData, totalPrice){
+        return this.http.put<any>(`${environment.apiUrl}/scenes/updatePlanningData`, {projectId: projectId, documentId: documentId, userId: userId, dayId: dayId, planningData: planningData, totalPrice: totalPrice})
+        .pipe(map(responseData => {
+            console.log(responseData);
+            return responseData;
+        }));
+    }
+
+    /* Budget Planning Screen -- Ends here */
+    
 }

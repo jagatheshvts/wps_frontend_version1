@@ -1,0 +1,177 @@
+<div class="col-md-12 row" >
+    <div class="col-md-7 breadcrumb">
+      <h1>Crew list</h1>
+      <ul>
+        <li><a href="../projects">Projects</a></li>
+        <li>Crew list</li>
+      </ul>
+    </div>
+        <div class="col-md-5 text-right">    
+            <button ejs-class="btnclass btn btn-outline-secondary"
+            tooltip tooltip-placement="bottom" class="butcss1" (click)="open(newcrew)">+ New Crew</button>
+            
+               <button class="btn dots" [matMenuTriggerFor]="menu">ooo</button>
+               <mat-menu #menu="matMenu">
+                    <button mat-menu-item style="outline: none;" onclick="window.print()">
+                        <mat-icon>print</mat-icon>
+                        <span>PRINT</span>
+                    </button>
+                    <button mat-menu-item style="outline: none;">
+                        <mat-icon>fullscreen</mat-icon>
+                        <span>Full preview</span>
+                    </button>
+                    <button mat-menu-item style="outline: none;">
+                        <mat-icon>help_outline</mat-icon>
+                        <span>Tutorial</span>
+                    </button>
+                </mat-menu>
+        </div>
+</div>
+
+
+<ng-template #newcrew>
+    <div class="container-fluid" >
+        <div class="row" >
+            <div class="col-sm-4 card-style" >
+
+                <div class="modal-header-content" >
+                    <div class="card-body-content">
+                        <!-- <img src="./assets/images/checklist.png" class="image-style"> -->
+                        <mat-icon> category</mat-icon>
+                        <h4 class="text">Create New Crew</h4>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-sm-8 card-layout-style">
+                <div class="card-content" >
+                    <div class="modal-body">
+                        <div class= "form-wrapper padding-field" >
+
+                            <form class="crew-name">
+                                <div class="category-full-width">
+                                  <!-- <mat-label>Ta</mat-label> -->
+                                  <input class="catnam"  [formControl]="crewFormControl" placeholder="Crew Name" required >
+                                  
+                                </div>
+                            </form>
+
+                            <form class="crew-cost">
+                                <div class="category-full-width">
+                                  <!-- <mat-label>Ta</mat-label> -->
+                                  <input class="catnam" id="crewCost" name="crewCost" id="crewCost" [formControl]="crewCostFormControl" placeholder="Crew Cost"  >
+                                  
+                                </div>
+                            </form>
+<!--                             
+                            <form class="color-form">
+                                    <div class="color-full-width">
+                                    <input  type="color" id="favcolor" name="favcolor" [formcontrol]="categorycolorFormControl" id="myColor"
+                                    class="coloinp" value="#FF8040" (change)="test();" required>
+                                    <label id="hex">#FF8040</label>
+                                    </div>
+                            </form> -->
+    
+                        <!-- <button type="button" class="btn btn-primary size" (click)="createcategory()">
+                                    Create
+                        </button> -->
+                    </div>
+                <div class="modal-footer">
+
+                    <button type="button"  class="butcss1-1" (click)="createcrew(crewFormControl)" >
+                        Create
+                    </button>
+
+                </div>
+
+                 </div>
+            
+                </div>
+            </div>
+        </div>
+    </div>
+</ng-template>
+
+
+<!-- line separator -->
+
+<div _ngcontent-qyr-c18="" class="separator-breadcrumb border-top">
+
+</div>
+
+
+<div style=" min-height:210px;" class="flex-wrap">
+
+    <div _ngcontent-qyr-c18="" class="row col-md-12">
+        <div class="fancy-scrollbar elementlist">
+            <mat-accordion>
+                <mat-expansion-panel *ngFor= "let ell of FinalCrewlist | keyvalue" >
+                        <mat-expansion-panel-header >
+                            <mat-panel-title >
+                                <ul >
+                                    {{ell.key}}
+                                </ul>
+                            </mat-panel-title>
+                        </mat-expansion-panel-header>
+                        <!-- <ul class="fancy-scrollbar element" style="padding: 0px !important;">
+                            <li *ngFor = "let crewCat of ell.value" class="elementlist-inside" style="text-overflow: ellipsis; overflow: hidden; white-space: nowrap; display: flex;">
+                                <span style="font-size: 25px; padding: 0px 10px 0px 10px; font-weight: bolder;">&bull;</span>
+                                {{crewCat.Category}} - {{crewCat.Tier}} - {{crewCat.Price}} 
+                            </li>
+                        </ul> -->
+                        <table>
+                            <thead>
+                                <tr style="border-bottom: 1px solid #ddd;">
+                                    <th style="padding:10px;min-width: 260px;">Category</th>
+                                    <th style="padding:10px;min-width: 100px;">Tier</th>
+                                    <th style="padding:10px;">Price</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let crewCat of ell.value">
+                                    <td style="padding:10px;">{{crewCat.Category}}</td>
+                                    <td style="padding:10px;">{{crewCat.Tier}}</td>
+                                    <td style="padding:10px; text-align:right">{{crewCat.Price}}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                </mat-expansion-panel>
+            </mat-accordion>
+        </div>
+    </div>
+
+    <!-- Just for Reference -->
+    <!-- <a routerLink="../elements/elementlist">{{ell.category}}</a> -->
+<!--     
+    <div _ngcontent-qyr-c18="" class="row col-md-12">
+        <div _ngcontent-qyr-c18="" class="col-lg-3 col-md-6 col-sm-6" *ngFor="let ell of crewlist;  let i = index" >
+            <div _ngcontent-qyr-c18="" class="card card-icon-bg card-icon-bg-primary o-hidden mb-4" (click)="elementlist()">
+                <div _ngcontent-qyr-c18="" class="card-body text-center">
+                    <div class="img-col" [style.background-color]="ell.color">
+                        <div class="stretchy-wrapper  imageRatio-0" >
+                            <mat-icon> category</mat-icon>
+                        </div>
+                    </div>
+                    <div _ngcontent-qyr-c18="" class="content">
+                        <p _ngcontent-qyr-c18="" class="text-muted mt-2 mb-0">
+                            <strong>
+                                
+                                <a >{{ell.Category}}</a>
+                            </strong>
+                        </p><br>
+                        <h5>${{ell.Price}}</h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div> -->
+</div>
+   
+
+
+
+
+
+
+

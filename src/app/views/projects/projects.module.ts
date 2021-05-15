@@ -41,6 +41,10 @@ import { BreakdownsummaryComponent } from './breakdownsummary/breakdownsummary.c
 import {EncrDecrService} from '../../shared/services/encrypt.service';  
 import {MatDatepickerModule} from '@angular/material/datepicker';
 import {MatNativeDateModule} from '@angular/material/core';
+//import { ShootingPopupComponent } from './shooting-schedule/shooting-popup/shooting-popup.component';
+import { CrewlistComponent } from './crewlist/crewlist.component';
+import { BudgetPlanningComponent } from './budget-planning/budget-planning.component';
+import { PlanningPopupComponent } from './budget-planning/planning-popup/planning-popup.component'; 
 //import { MatMomentDateModule } from "@angular/material-moment-adapter";
 // import { BreakdownsummaryComponent } from './breakdownsummary/breakdownsummary.component';
 // import { CeilPipe } from '../../../app/ceil.pipe';
@@ -57,7 +61,7 @@ import {MatNativeDateModule} from '@angular/material/core';
      ElementsComponent, ProjectModalComponent,
       ProjectdashboardComponent, DocumentsComponent,
       ShotDivisionsComponent, ShotpopupComponent, ElementPopupComponent,
-      BreakdownComponent, ShootingModalComponent, SortPipe, BreakdownsummaryComponent],
+      BreakdownComponent, ShootingModalComponent, SortPipe, BreakdownsummaryComponent, CrewlistComponent, BudgetPlanningComponent, PlanningPopupComponent],
 
 
   // @NgModule({

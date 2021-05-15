@@ -118,6 +118,7 @@ export class NavigationService {
         // { icon: 'i-Letter-Open', name: 'Shot List Preview', state: '/projects/shot-divison', type: 'link' },
         { icon: 'i-File-Chart', name: 'Breakdown Summary', state: '/projects/breakdownsummary', type: 'link' },
         { icon: 'i-Add-File', name: 'Elements', state: '/projects/elements', type: 'link' },
+        { icon: 'i-Add-File', name: 'Crewlist', state: '/projects/crewlists', type: 'link' },
       ]
     },
     {
@@ -127,7 +128,7 @@ export class NavigationService {
       icon: 'i-Calendar-4',
       sub: [
         { icon: 'i-Shuffle-2', name: 'shooting-schedule', state: '/projects/shooting-schedule', type: 'link' },
-        { icon: 'i-Dollar', name: 'Budget', state: '', type: 'link' },
+        { icon: 'i-Dollar', name: 'Budget Planning', state: '/projects/budget-planning', type: 'link' },
         { icon: 'i-Calendar', name: 'Call Sheet', state: '', type: 'link' },
       ]
     },

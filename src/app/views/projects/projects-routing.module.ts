@@ -2,6 +2,7 @@ import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { ProjectsComponent } from './projects.component';
 import { ElementsComponent } from './elements/elements.component';
+import { CrewlistComponent } from './crewlist/crewlist.component';
 import { ShootingScheduleComponent } from './shooting-schedule/shooting-schedule.component';
 import { ProjectdashboardComponent } from './projectdashboard/projectdashboard.component';
 import { DocumentsComponent } from './documents/documents.component';
@@ -10,7 +11,8 @@ import { ShotDivisionsComponent} from './shot-divisions/shot-divisions.component
 import { DepartmentsComponent } from './departments/departments.component';
 import { ElementlistComponent} from './elements/elementlist/elementlist.component';
 import { BreakdownComponent } from './breakdown/breakdown.component';
-import { BreakdownsummaryComponent} from './breakdownsummary/breakdownsummary.component'
+import { BreakdownsummaryComponent} from './breakdownsummary/breakdownsummary.component';
+import { BudgetPlanningComponent } from './budget-planning/budget-planning.component';
 
 
 const screenplayModule = () => import('./screenplay/screenplay.module').then(x => x.ScreenplayModule);
@@ -62,7 +64,14 @@ const routes: Routes = [
   {
     path: 'breakdown', component: BreakdownComponent,
       
-    },
+  },
+  {
+	  path: 'crewlists', component: CrewlistComponent
+
+  },
+  {
+    path: 'budget-planning', component: BudgetPlanningComponent
+  }
 ];
 
 @NgModule({
