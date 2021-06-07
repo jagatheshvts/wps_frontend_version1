@@ -5,11 +5,12 @@
   <div class="container-fluid">
     <div class="col-md-12 row">
         <div class="col-md-7 breadcrumb">
-            <h1>Breakdown</h1>
+            <h1><a href="{{'../../#/projects/' + project_id + '/documents/' + document_id + '/screenplay'}}" title="">{{document_name}}</a></h1>
             <ul>
-                <li><a href="../projects">Projects</a></li>
-                <li><a href="../projects/documents">Document</a></li>
-                <li><a href="../Breakdown">Breakdown</a></li>
+                <li><a href="../#/projects">Project</a></li>
+                <!-- <li><a href="{{'../../#/projects/' + project_id + '/documents/' + document_id + '/screenplay'}}" title="">Document</a></li> -->
+                <li><a href="{{'../../#/projects/' + project_id + '/documents;data=WritePlan'}}" title="">Document</a></li>
+                <li><a class="activepage">Breakdown</a></li>
                 <!-- <li>Document</li> -->
             </ul>
         </div>
@@ -50,19 +51,11 @@
                         <div class="row header-selection" *ngIf="selectedSlugline">
                             <div class="col-md-1" style="padding-left: 0px;">
                                 <!-- <i class="i-Arrow-Back-3" ></i> -->
-                                <span class="material-icons">navigate_before</span>
+                                <span class="material-icons" *ngIf="slCurrIndex > 0" (click)="prevSlugline()">navigate_before</span>
+                                <span class="material-icons disabled" *ngIf="slCurrIndex == 0">navigate_before</span>
                             </div>
-                            <div class="col-md-1" style="padding: 0px;padding-left: 0px;">
-                                <h4 class="topheadshot headermargin">{{selectedSlugline.slugline_heading.numbering}}</h4>
-                            </div>
-                            <div class="col-md-1" style="padding: 0px;">
-                                <h4 class="topheadshot headermargin">{{selectedSlugline.slugline_heading.context.en}}</h4>
-                            </div>
-                            <div class="col-md-2" style="padding: 0px;">
-                                <h4 class="topheadshot headermargin">{{selectedSlugline.slugline_heading.setting.en}}</h4>
-                            </div>
-                            <div class="col-md-1" style="padding: 0px;">
-                                <h4 class="topheadshot headermargin">{{selectedSlugline.slugline_heading.sequence.en}}</h4>
+                            <div class="col-md-5" style="padding: 0px;">
+                                <h4 class="topheadshot headermargin">{{selectedSceneList.scene_heading.numbering}}.{{selectedSlugline.slugline_heading.numbering}} &nbsp; {{selectedSlugline.slugline_heading.context.en}} &nbsp; {{selectedSlugline.slugline_heading.setting.en}} &nbsp; {{selectedSlugline.slugline_heading.sequence.en}}</h4>
                             </div>
                             <div class="col-md-2" style="display: flex;">
                               <span class="material-icons" style="font-size: 18px; padding: 2px 4px 0px 0px;">location_on</span>
@@ -82,7 +75,8 @@
                             </div>
                             <div class="col-md-1">
                                 <!-- <i class="i-Arrow-Forward-2"></i> -->
-                                <span class="material-icons">navigate_next</span>
+                                <span class="material-icons" *ngIf="totalSluglines > (slCurrIndex+1)" (click)="nextSlugline()">navigate_next</span>
+                                <span class="material-icons disabled" *ngIf="(slCurrIndex+1) >= totalSluglines" >navigate_next</span>
                             </div>
                         </div>
                     </div>
@@ -102,20 +96,20 @@
             <div appsidebarcontainer="" class="card chat-sidebar-container sidebar-container scene Headercss">
                 <div class="scene">
                     <div class="container scene-elements">
-                        <div class="row sidebar-heading border-header">
+                        <div class="row sidebar-heading border-header m-t-10 p-t-10">
                             <!-- <div class="col-md-2" style="margin-top: 15px;">
                                  <i class="i-Arrow-Back-3" ></i>
                             </div> -->
-                            <div class="col-md-11">
+                            <div class="col-md-12 border-bottom-grey-lt">
                                 <div class="scene-selection tophead" style="font-weight: 400 !important">
-                                  <h5 class="scenebreak">Scene Breakdown</h5>
+                                  <!-- <h5 class="scenebreak">Scene List</h5> -->
                                    <!--<mat-form-field appearance="fill">-->
-                                        <mat-select class="matselect" [(value)]= "selectedSceneId" (selectionChange) = "sceneChange(selectedSceneId)">
+                                        <mat-select class="matselect text-uppercase" [(value)]= "selectedSceneId" (selectionChange) = "sceneChange(selectedSceneId)">
                                             <!-- <h4 class="sidebarhead">Jump To Scene BreakDown</h4> -->
                                                 <div class="fancy-scrollbar scenelist">
-                                                    <mat-option [value]="scene.value" *ngFor="let scene of allScenesList"  style="border-bottom: 0.5px solid #bbbbbb82;">
+                                                    <mat-option [value]="scene.value" *ngFor="let scene of allScenesList; let i = index"  style="border-bottom: 0.5px solid #bbbbbb82;">
                                                         <div class="scenename">
-                                                            <a class="sceneAtag">{{scene.viewValue}}</a>
+                                                            <a class="sceneAtag text-uppercase">SC {{i+1}} &nbsp; {{scene.viewValue}}</a>
                                                         </div>
                                                     </mat-option>
                                                 </div>
@@ -169,7 +163,7 @@
                             <div>
                                 <mat-tab label="ELEMENTS">
                                     <div class="fancy-scrollbar elementlist">
-                                    <mat-accordion *ngFor= "let elementsList of selectedSluglineElements"  >
+                                    <mat-accordion *ngFor= "let elementsList of selectedSluglineElements" (click)="slideup(show)"  >
                                         <mat-expansion-panel *ngFor= "let taggedList of elementsList | keyvalue">
                                                 <mat-expansion-panel-header  >
                                                     <mat-panel-title >
@@ -188,6 +182,7 @@
                                                           <!--<input type="text" [value]="20" style="width: 27px;
                                                          border-radius: 10px 10px 10px 10px;
                                                          height: 18px; margin-left: 108px;text-align: center;"> -->
+                                                         <span class="material-icons" style="font-size: 18px; padding: 2px 10px 0px 0px; float:right;" (click)="deleteElements(taggedText)">delete</span>
                                                     </li>
                                                 </ul>
                                         </mat-expansion-panel>

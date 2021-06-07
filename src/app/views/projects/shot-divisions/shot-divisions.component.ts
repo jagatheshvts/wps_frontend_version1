@@ -61,6 +61,7 @@ export class ShotDivisionsComponent implements OnInit {
   choosenSlugLine: any;
   project_id: string = "";
   document_id: string = "";
+  document_name: string = "";
   screenplay_id: string = "";
   Highlightindex: any;
   listviewlines_test: any;
@@ -107,6 +108,8 @@ export class ShotDivisionsComponent implements OnInit {
   location: string = "";
   SDlistofslugline: any[];
   len:number;
+  slCurrIndex: number;
+  totalSluglines: number;
 
 
 
@@ -138,6 +141,7 @@ export class ShotDivisionsComponent implements OnInit {
     // debugger
     this.project_id = localStorage.getItem('projectId');
     this.document_id = localStorage.getItem('documentId');
+    this.document_name = localStorage.getItem('documentName');
     this.check();
     this.GetBreakdownData();
     this.fetchscene();
@@ -160,7 +164,7 @@ export class ShotDivisionsComponent implements OnInit {
     this.modalService.open(ShotConfirmationModalComponent, { ariaLabelledBy: 'modal-basic-title' })
     .result.then((result) => {
       if(result != 'close') {
-           console.log(index, result, this.listviewlines)    
+          //  console.log('Printing Listview lines: ',index, result, this.listviewlines)    
            this.listviewlines.splice(index, 1);   
            console.log(this.listviewlines);
 
@@ -287,6 +291,7 @@ export class ShotDivisionsComponent implements OnInit {
       );
   }
 
+
   fetchscene(){
   this.projectService.fetchScenes(this.project_id, this.document_id)
   .subscribe(
@@ -304,9 +309,10 @@ export class ShotDivisionsComponent implements OnInit {
     const user = this.authService.userValue;
     let scene_id = this.selectedSceneId;
     this.sceneId = scene_id;
-    if (index != 0) {
-      this.testindex = index;
-    }
+    // if (index != 0) {
+    //   this.testindex = index;
+    // }
+    this.testindex = index;
     //"5f70c1a22712e3252e8190be", "5f7acfd016b3442212751351"
     // this.BreakdownService.FetchSceneInfobySceneId("5f71a222e1dfaa46e6e1aa56", "5f9d5f8c0271193888489dbd", scene_id)
     this.BreakdownService.FetchSceneInfobySceneId(this.project_id, this.document_id, scene_id)
@@ -319,18 +325,24 @@ export class ShotDivisionsComponent implements OnInit {
               let dbScenesObject = data.scenesList[count - 1];
               this.selectedSceneDetails = dbScenesObject;
               this.sluglinesList = dbScenesObject.scenesList.scene_body;
+              if(this.sluglinesList.length > 5)
+                this.show = true; 
+                
               if (this.testindex) {
                 this.selectedSluglineIndex = this.testindex;
               }
               else{
                 this.selectedSluglineIndex = 0;
               }              
+              
               this.selectedSlugline = this.sluglinesList[this.selectedSluglineIndex];//Assign first slugline
-              //console.log(this.selectedSlugline);
+              this.slCurrIndex = this.selectedSluglineIndex;
+              this.totalSluglines = this.sluglinesList.length;
               this.getlines = this.selectedSlugline['slugline_body'];
-
+              
               //Removing Header div from html content
               this.selectedSluglineContent = this.removeHeaderDiv(this.selectedSlugline['slugline_htmlcontent']);
+              console.log('Printing Slugline Contents: ', this.selectedSluglineContent);
               // this.selectedSluglineContent = this.sanitized.bypassSecurityTrustHtml(this.selectedSluglineContent);
               //Removing Header div from html content
               this.selectedSluglineCharacters = this.selectedSlugline['slugline_characters'];
@@ -352,6 +364,18 @@ export class ShotDivisionsComponent implements OnInit {
         }
       );
   }
+  
+  prevSlugline() {
+    this.slCurrIndex--;
+    this.GetSceneInfo(this.slCurrIndex);
+  }
+
+  nextSlugline() {
+    this.slCurrIndex++;
+    this.GetSceneInfo(this.slCurrIndex);
+  }
+
+
   removeHeaderDiv(slugline_htmlcontent) {
     //Removing Header div from html content
     var el = document.createElement('div');
@@ -364,6 +388,11 @@ export class ShotDivisionsComponent implements OnInit {
 
     return el.innerHTML;
     //Removing Header div from html content
+  }
+  slideup(show) {
+    if(show == true){
+      this.show = false;
+    }
   }
   public onFileOpenClick(): void {
     document.getElementById('open_sfdt').click();
@@ -378,15 +407,16 @@ export class ShotDivisionsComponent implements OnInit {
       if (slugline['slugline_id'] == slugline_id) {
         this.selectedSluglineIndex = index;
         this.selectedSlugline = slugline;
-        //this.selectedSluglineContent = this.sanitized.bypassSecurityTrustHtml(this.selectedSlugline['slugline_htmlcontent']);
-        //Removing Header div from html content
         this.SluglineHeading = this.selectedSlugline['slugline_heading'];
-        //console.log(slugline);
         this.selectedSluglineContent = this.removeHeaderDiv(this.selectedSlugline['slugline_htmlcontent']);
-        // this.selectedSluglineContent = this.sanitized.bypassSecurityTrustHtml(this.selectedSluglineContent);
-        //Removing Header div from html content
         this.selectedSluglineCharacters = this.selectedSlugline['slugline_characters'];
         this.selectedSluglineElements = this.selectedSlugline['slugline_elements'];
+        
+        //this.selectedSluglineContent = this.sanitized.bypassSecurityTrustHtml(this.selectedSlugline['slugline_htmlcontent']);
+        //Removing Header div from html content
+        //console.log(slugline);
+        // this.selectedSluglineContent = this.sanitized.bypassSecurityTrustHtml(this.selectedSluglineContent);
+        //Removing Header div from html content
         
         this.moduleInnerLoading = false;
         this.sluglineId = this.selectedSlugline['slugline_id'];
@@ -396,6 +426,7 @@ export class ShotDivisionsComponent implements OnInit {
     };
     var slugindex = this.sluglinesList.findIndex(x => x.slugline_id === slugline_id);
     this.sluglineposition = slugindex + 1;
+    this.slCurrIndex = slugindex;
     //console.log(this.sluglineposition);
 
     this.findShotDivision();
@@ -533,7 +564,7 @@ export class ShotDivisionsComponent implements OnInit {
     }
   }
   HighlightSD(count, event) {
-     debugger
+    // debugger
 
     this.Highlightindex = count;
 
@@ -551,7 +582,7 @@ export class ShotDivisionsComponent implements OnInit {
     var title = "";
 
     this.getlines = this.selectedSlugline['slugline_body'];
-    console.log(this.getlines)
+    // console.log('Printing Each Sluglines: ',this.getlines)
 
       this.getlines.forEach(function (value, index) {
         // console.log(startid,endid,value.div_id, value.offset_height);
@@ -593,9 +624,9 @@ export class ShotDivisionsComponent implements OnInit {
     modalRef.componentInstance.SluglineHeading = this.SluglineHeading;
     modalRef.componentInstance.selectedText = labels[0];
     modalRef.result.then((result) => {
-      console.log(result[0], this.Title[0], labels, this.listviewlines);
+      // console.log(result[0], this.Title[0], labels, this.listviewlines);
       this.Title = labels;
-      console.log(this.project_id, this.document_id, user.id, this.sceneId, this.sluglineId);
+      // console.log(this.project_id, this.document_id, user.id, this.sceneId, this.sluglineId);
       let SDlistofslugline;
       let SD_data = [{
         slugline_id: this.sluglineId,
@@ -606,6 +637,8 @@ export class ShotDivisionsComponent implements OnInit {
           ShotHighlight: this.Title[0],
         }]
       }];
+      console.log('Printing SD_data: ',SD_data);
+      // return false;
       let MainData = {
         project_id: this.project_id,
         document_id: this.document_id,
@@ -698,7 +731,7 @@ export class ShotDivisionsComponent implements OnInit {
     this.ShotDivisonService.findShotDivision(this.project_id, this.document_id, user.id, this.sluglineId, this.sceneId)
       .subscribe(
         data => {
-          //console.log('Get_SD_Info', data.shotDivisionList[0].shotList);
+          console.log('Get_SD_Info', data.shotDivisionList[0].shotList);
           console.log(this.sluglineId,this.sceneId)
           // if (data.shotDivisionList[0].shotList) {
             this.listviewlines = data.shotDivisionList[0].shotList;

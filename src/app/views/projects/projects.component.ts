@@ -4,7 +4,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ProjectService } from '@app/shared/services/project.service';
 import { ProjectModalComponent } from './project-modal/project-modal.component';
 import { Router, NavigationExtras, ActivatedRoute } from '@angular/router';
-import {SidebarLargeComponent} from '@app/shared/components/layouts/admin-layout-sidebar-large/sidebar-large/sidebar-large.component.ts';
+// import {SidebarLargeComponent} from '@app/shared/components/layouts/admin-layout-sidebar-large/sidebar-large/sidebar-large.component.ts';
 import {
   NavigationService,
   IMenuItem,
@@ -45,7 +45,7 @@ export class ProjectsComponent implements OnInit {
     private modalService: NgbModal,
     private projectService: ProjectService,
     private router: Router,
-    private SidebarLargeComponent: SidebarLargeComponent,
+    // private SidebarLargeComponent: SidebarLargeComponent,
     private navigationService: NavigationService,
     private Activatedroute:ActivatedRoute,
   ) { }

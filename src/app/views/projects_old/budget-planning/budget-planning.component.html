@@ -1,0 +1,34 @@
+
+<div class="col-md-12 row" >
+    <div class="col-md-7 breadcrumb">
+      <h1>Budget Planning</h1>
+      <ul>
+        <li><a href="../projects">Projects</a></li>
+        <li>Budget Planning</li>
+      </ul>
+    </div>
+    <div class="col-md-5 text-right">
+    </div>
+</div>
+
+<div _ngcontent-qyr-c18="" class="row col-md-12">
+  <div _ngcontent-qyr-c18="" *ngFor="let week of assignedDays" class="col-lg-3 col-md-6 col-sm-6"  >
+      <div _ngcontent-qyr-c18="" class="card card-icon-bg card-icon-bg-primary o-hidden mb-4" (click)="openpopup(week)">
+          <div _ngcontent-qyr-c18="" class="card-body text-center">
+              <div class="img-col" >
+                  <div class="stretchy-wrapper  imageRatio-0" >
+                      <mat-icon> category</mat-icon>
+                  </div>
+              </div>
+              <div _ngcontent-qyr-c18="" class="content">
+                  <p _ngcontent-qyr-c18="" class="text-muted mt-2 mb-0 font-16 text-bold-500 letter-spacing">
+                      <strong>
+                          <a >{{week.id}}</a>
+                      </strong>
+                  </p>
+              </div>
+          </div>
+      </div>
+  </div>
+
+</div>

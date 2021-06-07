@@ -1,0 +1,560 @@
+<div class="modal-body" style="border-bottom: 1px solid grey;">
+  <div class="row">
+    <div class="col-md-4" style="position: relative;border-right: 0.5px solid #dadada;">
+      <div class="sidetxt">
+        <div>
+          <i class="i-Management" style="font-size: 50px; color: #949090;"></i>
+        </div>
+        <div>
+          <h3 class="text-center" style="margin-bottom: 6px">Edit Shot for Scene - {{this.selectedSceneCount}}</h3>
+          <h4 style="color: gray;">"{{this.selectedSceneName}}"</h4>
+          <div class="text-center" style="font-size: 11px; font-weight: 600;margin-bottom: 24px;color: #0095fc;">1 ·
+            {{this.SluglineHeading}}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-8" style="padding: 50px;">
+      <form class="example-form">
+        <div class="showup" [class.showoptions]="showoptions">
+          <div class="row">
+            <div class="col-md-2"><span class="material-icons brush">brush</span></div>
+            <div class="col-md-10">
+              <mat-form-field class="example-full-width matinput">
+                <input class="description" matInput placeholder="Shot Description..." #shotsizedesc>
+              </mat-form-field>
+            </div>
+          </div>
+          <div class="row">
+            <!-- ######################## Shot Size ######################## -->
+            <div class="col-md-6">
+              <mat-form-field class="example-full-width matinput">
+                <input #inputshotsize readonly matInput placeholder="Shot Size..." (focus)="focusinput($event, 'Shotsize')">
+                <span class="material-icons ico">expand_more</span>
+              </mat-form-field>
+              <div class="Shotsize" [formGroup]="FormShotsize">
+                <div style="text-align: right;"><span class="material-icons closeShotsize"
+                    (click)="closepop('Shotsize')">close</span></div>
+                <mat-radio-group formControlName="shotsize_closeups" aria-labelledby="example-radio-group-label"
+                  class="example-radio-group">
+                  <div>
+                    <div class="col-md-6" style="float: left;">
+                      <div class="css1">
+                        <div class="css2"><label class="css0">{{shotdivision[0].shotsize.closeups.title}}</label></div>
+                        <div>
+                          <mat-radio-button #get_closeup
+                            *ngFor="let closeups of shotdivision[0].shotsize.closeups.options" [value]="closeups.name"
+                            (click)="checkState(get_closeup, 'Shotsize')">{{closeups.name}}</mat-radio-button>
+                        </div>
+                      </div>
+                      <div class="css1">
+                        <div class="css2"><label class="css0">{{shotdivision[0].shotsize.mediumshots.title}}</label>
+                        </div>
+                        <div>
+                          <mat-radio-button #get_mediumshot
+                            *ngFor="let mediumshots of shotdivision[0].shotsize.mediumshots.options"
+                            value={{mediumshots.name}} (click)="checkState(get_mediumshot, 'Shotsize')">{{mediumshots.name}}
+                          </mat-radio-button>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-6" style="float: left;">
+                      <div class="css1">
+                        <div class="css2"><label class="css0">{{shotdivision[0].shotsize.longshots.title}}</label></div>
+                        <div>
+                          <mat-radio-button #get_longshot
+                            *ngFor="let longshots of shotdivision[0].shotsize.longshots.options"
+                            value={{longshots.name}} (click)="checkState(get_longshot, 'Shotsize')">{{longshots.name}}
+                          </mat-radio-button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="customdiv">
+                    <mat-radio-button #setShotsize #customshotsize (click)="checkState(customshotsize, 'Shotsize')" style="padding-left: 23px;" (change)="radioChange($event)" >
+                      <mat-form-field class="example-full-width matinput">
+                        <input id="custShotsize" matInput placeholder="Custom Shotsize...">
+                      </mat-form-field>
+                    </mat-radio-button>
+                  </div>
+                </mat-radio-group>
+              </div>
+            </div>
+            <!-- ######################## Shot Type ######################## -->
+            <div class="col-md-6">
+              <mat-form-field class="example-full-width matinput">
+                <input #inputShotType  readonly matInput placeholder="Shot Type..." (focus)="focusinput($event, 'ShotType')">
+                <span class="material-icons ico">expand_more</span>
+              </mat-form-field>
+              <div class="ShotType" [formGroup]="FormShotType">
+
+                <div>
+                  <div style="text-align: right;"><span class="material-icons closeShotType"
+                      (click)="closepop('ShotType')">close</span></div>
+                  <div class="col-md-4" style="float: left;">
+                    <div class="css1">
+                      <div class="css2"><label class="css0">{{shotdivision[0].shottype.cameraheight.title}}</label>
+                      </div>
+                      <div>
+                        <section class="example-section">
+                          <span class="example-list-section" formArrayName="ShotType_cameraheight"
+                            *ngFor="let cameraheight of cameraheightFormArray.controls; let i = index">
+                            <mat-checkbox class="example-margin" value={{cameraheight_arr[i].name}}
+                              [formControlName]="i" #get_cameraheight (change)="onCheckboxChagen(get_cameraheight, 'ShotType')">
+                              {{cameraheight_arr[i].name}}
+                            </mat-checkbox>
+                          </span>
+                        </section>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-md-4" style="float: left;">
+                    <div class="css1">
+                      <div class="css2"><label class="css0">{{shotdivision[0].shottype.framing.title}}</label></div>
+                      <div>
+                        <section class="example-section">
+                          <span class="example-list-section" formArrayName="ShotType_framing"
+                            *ngFor="let framing of framingFormArray.controls; let i = index">
+                            <mat-checkbox class="example-margin" value={{framing_arr[i].name}} [formControlName]="i" #get_shottypeframing (change)="onCheckboxChagen(get_shottypeframing, 'ShotType')">
+                              {{framing_arr[i].name}}
+                            </mat-checkbox>
+                          </span>
+                        </section>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-md-4" style="float: left;">
+                    <div class="css1">
+                      <div class="css2"><label class="css0">{{shotdivision[0].shottype.dutchangle.title}}</label></div>
+                      <div>
+                        <section class="example-section">
+                          <span class="example-list-section" formArrayName="ShotType_dutchangle"
+                            *ngFor="let dutchangle of dutchangleFormArray.controls; let i = index">
+                            <mat-checkbox class="example-margin" value={{dutchangle_arr[i].name}} [formControlName]="i"  #get_shottypedutchangle (change)="onCheckboxChagen(get_shottypedutchangle, 'ShotType')">
+                              {{dutchangle_arr[i].name}}
+                            </mat-checkbox>
+                          </span>
+                        </section>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-md-4" style="float: left;">
+                    <div class="css1">
+                      <div class="css2"><label class="css0">{{shotdivision[0].shottype.focus_dof.title}}</label></div>
+                      <div>
+                        <section class="example-section">
+                          <span class="example-list-section" formArrayName="ShotType_Focus_DOF"
+                            *ngFor="let focus_dof of focus_dofFormArray.controls; let i = index">
+                            <mat-checkbox class="example-margin" value={{focus_dof_arr[i].name}} [formControlName]="i" #get_shottypeFocus_DOF (change)="onCheckboxChagen(get_shottypeFocus_DOF, 'ShotType')">
+                              {{focus_dof_arr[i].name}}
+                            </mat-checkbox>
+                          </span>
+                        </section>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+                <div class="customdiv">
+                  <mat-checkbox disabled class="example-margin" style="padding-left: 23px;" #get_Focus_DOF
+                  (change)="onCheckboxChagen(get_Focus_DOF, 'ShotType')">
+                    <mat-form-field class="example-full-width matinput">
+                      <input id="custShotType" matInput placeholder="Custom ShotType..." #custShotType (keyup)="onKey(get_Focus_DOF, 'custShotType')"
+                        formArrayName="ShotType_custom"  (focusout)="focus(get_Focus_DOF,'custShotType')">
+                    </mat-form-field>
+                  </mat-checkbox>
+                </div>
+              </div>
+
+
+            </div>
+          </div>
+
+          <div class="row">
+               <!-- ########################  movement  ######################## -->
+            <div class="col-md-6">
+              <mat-form-field class="example-full-width matinput">
+                <input #inputmovement readonly matInput placeholder="movement..." (focus)="focusinput($event, 'Movement')">
+                <span class="material-icons ico">expand_more</span>
+              </mat-form-field>
+
+              <div class="Movement" [formGroup]="FormMovement">
+                <mat-radio-group formControlName="Movement_cameramovement" aria-labelledby="example-radio-group-label"
+                  class="example-radio-group">
+                  <div>
+                    <div style="text-align: right;"><span class="material-icons closeMovement"
+                        (click)="closepop('Movement')">close</span></div>
+                    <div class="col-md-12" style="float: left;">
+                      <div class="css1">
+                        <div class="css2"><label class="css0">{{shotdivision[0].movement.cameramovement.title}}</label>
+                        </div>
+                        <div>
+                          <mat-radio-button #get_cameramovement
+                            *ngFor="let cameramovement of shotdivision[0].movement.cameramovement.options"
+                            value={{cameramovement.name}} (click)="checkState(get_cameramovement,'movement')">
+                            {{cameramovement.name}}</mat-radio-button>
+                          <!-- </mat-radio-group> -->
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="customdiv">
+                    <!-- <mat-radio-group aria-label="Select an option"> -->
+                    <mat-radio-button #Custmomentz (click)="checkState(Custmomentz,'movement')"
+                      (change)="changecust($event,'custMovement')" style="padding-left: 23px;">
+                      <mat-form-field class="example-full-width matinput">
+                        <input id="custMovement" matInput placeholder="Custom Movement..." #custMovement>
+                      </mat-form-field>
+                    </mat-radio-button>
+                  </div>
+                </mat-radio-group>
+              </div>
+            </div>
+               <!-- ########################  Subject  ######################## -->
+            <div class="col-md-6">
+              <mat-form-field class="example-full-width matinput">
+                <input matInput placeholder="Subject..." #Subject>
+              </mat-form-field>
+            </div>
+          </div>
+
+          <div class="row">
+               <!-- ########################  VFX  ######################## -->
+            <div class="col-md-6">
+              <mat-form-field class="example-full-width matinput">
+                <input #inputvfx readonly matInput placeholder="VFX..." (focus)="focusinput($event, 'vfx')">
+                <span class="material-icons ico">expand_more</span>
+              </mat-form-field>
+
+              <div class="vfx" [formGroup]="Formvfx">
+                <div>
+                  <div style="text-align: right;"><span class="material-icons closevfx"
+                      (click)="closepop('vfx')">close</span></div>
+                  <div class="col-md-12" style="float: left;">
+                    <div class="css1">
+                      <div class="css2"><label class="css0">{{shotdivision[0].vfx.title}}</label></div>
+                      <div>
+                        <section class="example-section">
+                          <span class="example-list-section" formArrayName="vfx_vfx"
+                            *ngFor="let vfx of vfxFormArray.controls; let i = index">
+                            <mat-checkbox class="example-margin" [formControlName]="i" value={{vfx_vfx_vfx[i].name}}
+                            #get_vfx (change)="onCheckboxChagen(get_vfx, 'vfx')">
+                              {{vfx_vfx_vfx[i].name}}
+                            </mat-checkbox>
+                          </span>
+                        </section>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="customdiv">
+                  <mat-checkbox #custvfx (change)="onCheckboxChagen(custvfx, 'vfx')" class="example-margin"
+                    style="padding-left: 23px;">
+                    <mat-form-field class="example-full-width matinput">
+                      <input id="custvfx" matInput placeholder="Custom vfx..." #custvfx
+                      (keyup)="onKey(custvfx,'custvfx')" (focusout)="focus(custvfx,'custvfx')">
+                    </mat-form-field>
+                  </mat-checkbox>
+                </div>
+              </div>
+
+            </div>
+             <!-- ########################  Camera  ######################## -->
+            <div class="col-md-6">
+              <mat-form-field class="example-full-width matinput">
+                <input #inputcamera readonly matInput placeholder="Camera..." (focus)="focusinput($event, 'camera')">
+                <span class="material-icons ico">expand_more</span>
+              </mat-form-field>
+
+              <div class="camera" [formGroup]="Formcamera">
+                <div>
+                  <div style="text-align: right;"><span class="material-icons closecamera"
+                      (click)="closepop('camera')">close</span></div>
+                  <div class="col-md-12" style="float: left;">
+                    <div class="css1">
+                      <div class="css2"><label class="css0">{{shotdivision[0].camera.title}}</label></div>
+                      <div>
+                        <section class="example-section">
+                          <span class="example-list-section" formArrayName="camera_camera"
+                            *ngFor="let camera of cameraFormArray.controls; let i = index">
+                            <mat-checkbox class="example-margin" [formControlName]="i" #getamera value={{camera_arr[i].name}}
+                             (change)="onCheckboxChagen(getamera, 'camera')" >
+                              {{camera_arr[i].name}}
+                            </mat-checkbox>
+                          </span>
+                        </section>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="customdiv">
+                  <mat-checkbox #custcamera class="example-margin" style="padding-left: 23px;"
+                  (change)="onCheckboxChagen(custcamera, 'camera')" >
+                    <mat-form-field class="example-full-width matinput">
+                      <input id="custcamera" matInput placeholder="Custom camera...">
+                    </mat-form-field>
+                  </mat-checkbox>
+                  <!-- <mat-radio-group aria-label="Select an option">
+                    <mat-radio-button value="1" style="padding-left: 23px;">
+
+                    </mat-radio-button>
+                  </mat-radio-group> -->
+                </div>
+              </div>
+
+            </div>
+          </div>
+          <div class="row">
+            <!-- ########################  equipments  ######################## -->
+            <div class="col-md-6">
+              <mat-form-field class="example-full-width matinput">
+                <!-- <input readonly matInput placeholder="Equipment..." (focus)="focusinput($event, 'equipments')"> -->
+                <input #inputEquipment readonly matInput placeholder="Equipment..." (focus)="focusinput($event, 'equipments')">
+                <span class="material-icons ico">expand_more</span>
+              </mat-form-field>
+
+              <div class="equipments" [formGroup]="Formequipments">
+                <div>
+                  <div style="text-align: right;"><span class="material-icons closeequipments"
+                      (click)="closepop('equipments')">close</span></div>
+                  <div class="col-md-4" style="float: left;">
+                    <div class="css1">
+                      <div class="css2"><label class="css0">{{shotdivision[0].equipments.mechanism.title}}</label></div>
+                      <div>
+                        <section class="example-section">
+                          <span class="example-list-section" formArrayName="equipments_mechanism"
+                            *ngFor="let mechanism of mechanismFormArray.controls; let i = index">
+                            <mat-checkbox class="example-margin" [formControlName]="i" #equipmentsmechanism value={{mechanism_arr[i].name}}
+                            (change)="onCheckboxChagen(equipmentsmechanism, 'equipments')">{{mechanism_arr[i].name}}
+                            </mat-checkbox>
+                          </span>
+                        </section>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-4" style="float: left;">
+                    <div class="css1">
+                      <div class="css2"><label class="css0">{{shotdivision[0].equipments.direction.title}}</label></div>
+                      <div>
+                        <section class="example-section">
+                          <span class="example-list-section" formArrayName="equipments_direction"
+                            *ngFor="let direction of directionFormArray.controls; let i = index">
+                            <mat-checkbox class="example-margin" [formControlName]="i" #equipmentdirection value={{direction_arr[i].name}}
+                            (change)="onCheckboxChagen(equipmentdirection, 'equipments')">{{direction_arr[i].name}}
+                            </mat-checkbox>
+                          </span>
+                        </section>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-4" style="float: left;">
+                    <div class="css1">
+                      <div class="css2"><label class="css0">{{shotdivision[0].equipments.tracks.title}}</label></div>
+                      <div>
+                        <section class="example-section">
+                          <span class="example-list-section" formArrayName="equipments_tracks"
+                            *ngFor="let tracks of tracksFormArray.controls; let i = index">
+                            <mat-checkbox class="example-margin" [formControlName]="i" #equipmenttracks value={{tracks_arr[i].name}}
+                            (change)="onCheckboxChagen(equipmenttracks, 'equipments')">{{tracks_arr[i].name}}
+                            </mat-checkbox>
+                          </span>
+                        </section>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="customdiv">
+                  <mat-checkbox #getcustomequpi (change)="onCheckboxChagen(getcustomequpi, 'equipments')" class="example-margin"
+                    style="padding-left: 23px;">
+                    <mat-form-field class="example-full-width matinput">
+                      <input id="custequipments" matInput placeholder="Custom equipments..." #custequipments
+                      (keyup)="onKey(getcustomequpi,'custequipments')"  (focusout)="focus(getcustomequpi,'custequipments')">
+                    </mat-form-field>
+                  </mat-checkbox>
+                </div>
+              </div>
+
+            </div>
+            <!-- ########################  lens  ######################## -->
+            <div class="col-md-6">
+              <mat-form-field class="example-full-width matinput">
+                <!-- <input readonly matInput placeholder="Lens..."  (focus)="focusinput($event, 'lens')" > -->
+                <input #inputLens readonly matInput placeholder="Lens..." (focus)="focusinput($event, 'lens')">
+                <span class="material-icons ico">expand_more</span>
+              </mat-form-field>
+
+              <div class="lens" [formGroup]="Formlens">
+                <div>
+                  <div style="text-align: right;"><span class="material-icons closelens"
+                      (click)="closepop('lens')">close</span></div>
+                  <div class="col-md-4" style="float: left;">
+                    <div class="css1">
+                      <div class="css2"><label class="css0">{{shotdivision[0].lens.angleofview.title}}</label></div>
+                      <div>
+                        <section class="example-section">
+                          <span class="example-list-section" formArrayName="lens_angleofview"
+                            *ngFor="let angleofview of angleofviewFormArray.controls; let i = index">
+                            <mat-checkbox class="example-margin" [formControlName]="i" #getangleofview value={{angleofview_arr[i].name}}
+                            (change)="onCheckboxChagen(getangleofview, 'lens')" >{{angleofview_arr[i].name}}
+                            </mat-checkbox>
+                          </span>
+                        </section>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-8" style="float: left;">
+                    <div class="css1">
+                      <div class="css2"><label class="css0">{{shotdivision[0].lens.primes.title}}</label></div>
+                      <div>
+                        <section class="example-section">
+                          <span class="example-list-section" formArrayName="lens_primes"
+                            *ngFor="let primes of primesFormArray.controls; let i = index">
+                            <mat-checkbox style="margin-right: 15px;display: initial !important;" class="example-margin" value={{primes_arr[i].name}}
+                              [formControlName]="i" #lensprimes (change)="onCheckboxChagen(lensprimes, 'lens')" >
+                              {{primes_arr[i].name}}
+                            </mat-checkbox>
+                          </span>
+                        </section>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="customdiv">
+                  <mat-checkbox  #lencustom (change)="onCheckboxChagen(lencustom, 'lens')"  class="example-margin"
+                    style="padding-left: 23px;" >
+                    <mat-form-field class="example-full-width matinput">
+                      <input id="custlens" matInput placeholder="Custom equipments..." #custlens
+                      (keyup)="onKey(lencustom,'custlens')"  (focusout)="focus(lencustom,'custlens')">
+                    </mat-form-field>
+                  </mat-checkbox>
+                </div>
+              </div>
+
+            </div>
+          </div>
+          <div class="row">
+               <!-- ########################  Frame Rate  ######################## -->
+            <div class="col-md-6">
+              <mat-form-field class="example-full-width matinput">
+                <input #inputframerate readonly matInput placeholder="Frame Rate..." (focus)="focusinput($event, 'framerate')">
+                <span class="material-icons ico">expand_more</span>
+              </mat-form-field>
+
+              <div class="framerate" [formGroup]="Formframerate">
+                <mat-radio-group formControlName="framerate_framerate" aria-labelledby="example-radio-group-label"
+                  class="example-radio-group">
+                  <div>
+                    <div style="text-align: right;"><span class="material-icons closeframerate"
+                        (click)="closepop('framerate')">close</span>
+                    </div>
+                    <div class="col-md-12" style="float: left;">
+                      <div class="css1">
+                        <div class="css2"><label class="css0">{{shotdivision[0].framerate.title}}</label>
+                        </div>
+                        <div>
+                          <mat-radio-button style="width: 118px;" #get_framerate
+                            *ngFor="let framerate of shotdivision[0].framerate.options" value={{framerate.name}}
+                            (click)="checkState(get_framerate, 'framerate')">
+                            {{framerate.name}}
+                          </mat-radio-button>
+                          <!-- </mat-radio-group> -->
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="customdiv">
+                    <!-- <mat-radio-group aria-label="Select an option"> -->
+                    <mat-radio-button #custfram (click)="checkState(custfram, 'framerate')" style="padding-left: 23px;">
+                      <mat-form-field class="example-full-width matinput">
+                        <input id="custframerate" matInput placeholder="Custom framerate..." #custframerate>
+                      </mat-form-field>
+                    </mat-radio-button>
+                  </div>
+                </mat-radio-group>
+              </div>
+
+            </div>
+               <!-- ########################  special Equipment  ######################## -->
+            <div class="col-md-6">
+              <mat-form-field class="example-full-width matinput">
+                <input #inputsplequip readonly matInput placeholder="special Equipment..." (focus)="focusinput($event, 'specialequipments')">
+                <span class="material-icons ico">expand_more</span>
+              </mat-form-field>
+
+              <div class="specialequipments" [formGroup]="Formspecialequipments">
+                <div>
+                  <div style="text-align: right;"><span class="material-icons closespecialequipments"
+                      (click)="closepop('specialequipments')">close</span></div>
+                  <div class="col-md-12" style="float: left;">
+                    <div class="css1">
+                      <div class="css2"><label class="css0">{{shotdivision[0].specialequipments.title}}</label></div>
+                      <div>
+                        <section class="example-section">
+                          <span class="example-list-section" formArrayName="specialequipments_specialequipments"
+                            *ngFor="let specialequipments of FormspecialequipmentsFormArray.controls; let i = index">
+                            <mat-checkbox class="example-margin" [formControlName]="i" #specialequip  value={{specialequipments_arr[i].name}}
+                            (change)="onCheckboxChagen(specialequip, 'specialequipments')">{{specialequipments_arr[i].name}}
+                            </mat-checkbox>
+                          </span>
+                        </section>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="customdiv">
+                  <mat-checkbox #custmsplequip (change)="onCheckboxChagen(custmsplequip, 'specialequipments')" class="example-margin"
+                    style="padding-left: 23px;">
+                    <mat-form-field class="example-full-width matinput">
+                      <input id='custspecialequipments' matInput placeholder="Custom specialequipments..."
+                        #custspecialequipments (keyup)="onKey(custmsplequip,'custspecialequipments')"
+                        (focusout)="focus(custmsplequip,'custspecialequipments')">
+                    </mat-form-field>
+                  </mat-checkbox>
+                </div>
+              </div>
+
+            </div>
+          </div>
+          <div class="row">
+               <!-- ########################  Sound  ######################## -->
+            <div class="col-md-6">
+              <mat-form-field class="example-full-width matinput">
+                <input matInput placeholder="Sound..." #Sound>
+              </mat-form-field>
+            </div>
+               <!-- ########################  Lighting  ######################## -->
+            <div class="col-md-6">
+              <mat-form-field class="example-full-width matinput">
+                <input matInput placeholder="Lighting..." #Lighting>
+              </mat-form-field>
+            </div>
+          </div>
+          <div class="row">
+            <!-- ########################  Sound  ######################## -->
+         <div class="col-md-6">
+           <mat-form-field class="example-full-width matinput">
+             <input type='number' matInput placeholder="Preparation Time(minutes)..." #pretime>
+           </mat-form-field>
+         </div>
+            <!-- ########################  Lighting  ######################## -->
+         <div class="col-md-6">
+           <mat-form-field class="example-full-width matinput">
+             <input type='number' matInput placeholder="Shot Time(minutes)..." #shottime>
+           </mat-form-field>
+         </div>
+       </div>
+        </div>
+        <div class="popmoreless">
+          <a (click)="showoptions = !showoptions">
+            {{ showoptions ? 'View less': 'View More' }}
+          </a>
+        </div>
+      </form>
+      <div class="text-center">
+        <button ngbAutofocus type="button" class="butcss1" (click)="submitclose()">Save</button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -149,6 +149,9 @@ td {
 .text-center {
   text-align: center;
 }
+.text-right {
+  text-align: right;
+}
 
 .modal-body.share-modal.title-row {
   color: #383e42;
@@ -418,6 +421,11 @@ a {
   margin-right: 5px;
 }
 
+.mat-select-panel {
+  min-width: 112px !important;
+  max-width: 100% !important;
+}
+
 .butcss1.but {
   // padding: 6px 13px 6px 13px;
   background-color: #0095fc !important;
@@ -504,6 +512,7 @@ a {
   border-bottom: 1px solid gainsboro;
   font-size: 12px !important;
   max-width: 96% !important;
+  text-transform: uppercase;
   //margin-left: 10px !important;
 }
 .mat-tab-group {
@@ -559,7 +568,7 @@ padding: 0px;
   // height: 50px !important;
   margin-top: 10px !important;
   margin-left: 0px !important;
-  // padding-top: 14px !important;
+  padding-top: 14px !important;
   cursor: pointer !important;
   height: 50px !important;
   // margin-right: 15px !important;
@@ -616,7 +625,7 @@ padding: 0px 0px 0px 10px !important;
 }
 .scenelist {
   height: 180px !important;
-  width: 270px !important;
+  // width: 270px !important;
 }
 
 .elementlist {
@@ -1157,6 +1166,14 @@ background-color:#ffffff !important;
   color: black;
 }
 
+.m-t-10 { margin-top: 10px; } 
+.m-t-20 { margin-top: 20px; } 
+.p-t-10 { padding-top: 10px; } 
+.p-t-20 { padding-top: 20px; } 
+.border-bottom-grey-lt { border-bottom: 0.5px solid #eeeeeec2; }
+.disabled {
+  color:#DDD;
+}
 
 
 

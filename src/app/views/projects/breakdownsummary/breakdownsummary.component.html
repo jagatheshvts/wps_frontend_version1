@@ -1,33 +1,34 @@
 
     <div class="col-md-12 row" >
         <div class="col-md-7 breadcrumb">
-          <h1>Breakdown summary</h1>
-          <ul>
-            <li><a href="../projects">Projects</a></li>
-            <li><a href="../../projects/documents">documents</a></li>
-            <li><a href="../../projects/breakdown">breakdown</a></li>
-            <li><a>breakdown summary</a></li>
-          </ul>
+            <h1><a href="{{'../../#/projects/' + project_id + '/documents/' + document_id + '/screenplay'}}" title="">{{document_name}}</a></h1>
+            <ul>
+                <li><a href="../#/projects">Project</a></li>
+                <!-- <li><a href="{{'../../#/projects/' + project_id + '/documents/' + document_id + '/screenplay'}}" title="">Document</a></li> -->
+                <li><a href="{{'../../#/projects/' + project_id + '/documents;data=WritePlan'}}" title="">Document</a></li>
+                <li><a href="../../#/projects/breakdown">breakdown</a></li>
+                <li><a class="activepage">Breakdown summary</a></li>
+            </ul>
         </div>
             <div class="col-md-5 text-right">  
                 
-                <button class="btn dots1" [matMenuTriggerFor]="filter">FLITERS</button>
+                <button class="butcss1" [matMenuTriggerFor]="filter">Filters</button>
                 <mat-menu #filter="matMenu">
                     <section class="example-section">
-                        <mat-checkbox class="example-margin" (change)="sceneDetails()">Scene Details</mat-checkbox><br>
-                        <mat-checkbox class="example-margin" (change)="castMembers()">Cast Members</mat-checkbox><br>
-                        <mat-checkbox class="example-margin" (change)="sceneNotes()">Notes</mat-checkbox><br>
-                        <mat-checkbox class="example-margin" (change)="sceneBreak()">Scene Break</mat-checkbox><br>
-                        <mat-checkbox class="example-margin" (change)="sluglineBreak()">Slugline Break</mat-checkbox><br>
+                        <mat-checkbox class="example-margin" [(ngModel)]="ChkScDtl" (change)="sceneDetails()">Scene Details</mat-checkbox><br>
+                        <mat-checkbox class="example-margin" [(ngModel)]="ChkCstMem" (change)="sceneElements()">Elements</mat-checkbox><br>
+                        <mat-checkbox class="example-margin" [(ngModel)]="ChkScNts" (change)="sceneNotes()">Notes</mat-checkbox><br>
+                        <!-- <mat-checkbox class="example-margin" [(ngModel)]="ChkScBrk" (change)="sceneBreak()">Scene Break</mat-checkbox><br> -->
+                        <mat-checkbox class="example-margin" [(ngModel)]="ChkSlBrk" (change)="sluglineBreak()">Slugline Break</mat-checkbox><br>
 
                     </section>
                 </mat-menu>
 
                 <button ejs-class="btnclass btn btn-outline-secondary"
-                tooltip tooltip-placement="bottom" class="butcss1" (click)="open(sharewindow)">share</button>
+                tooltip tooltip-placement="bottom" class="butcss1" (click)="open(sharewindow)">Share</button>
 
                 <button ejs-class="btnclass btn btn-outline-secondary" tooltip tooltip-placement="bottom"
-                class="butcss1" (click)="generatePDF()">save pdf</button>
+                class="butcss1" (click)="generatePDF()">Save pdf</button>
 
                    <button class="btn dots" [matMenuTriggerFor]="menu">ooo</button>
                    <mat-menu #menu="matMenu">
@@ -51,10 +52,10 @@
   </div>
 
   <div class ="col-md-12 row" >   
-    <!-- <div id="printSectionId"> -->
+        
         <div class="col-md-9"  style="width: 90%; float:left;" id="printSectionId">
             <div class="preview-callsheet centering" id="print_script">
-                <div class="header-info spacing-top clearfix">
+                <div class="header-info clearfix">
                     <div class="branded-logo" style="display: none">
                         <div>
                         Report created in
@@ -63,71 +64,52 @@
                         </div>
                     </div>
                     <div class="table">
-                    <div class="report-info" style="width: 70%; float: left;">
-                        <h2 class="text-left with-t-padding" style="position: relative">
+                        <div class="indent-both report-info" style="width: 100%; float: left;">
+                            <h4 class="semi-letter-spacing text-center full-border">BREAKDOWN SHEET</h4>
+                        </div>
+                    <div class="report-info" style="width: 100%; float: left;">
+                        <h2 class="indent-both text-left with-t-padding" style="position: relative">
                             <span class="fontello breakdown">   
                             </span> 
-                            <span ng-bind="info.name" class="ng-binding">
-                                Breakdown Summary
+                            <span class="ng-binding text-capitalize">
+                                {{documentName}}
                             </span> 
-
+                            <span class="pull-right font-12 text-grey semi-bold semi-letter-spacing">
+                                Total no. of Scenes - {{sceneCount}}
+                            </span>
+                            <!--
+                            <span class="pull-right font-12 text-grey semi-bold semi-letter-spacing clear-both">
+                                Page count - 0 2/8
+                            </span> -->
                         </h2>
-                        <div class="script-info">
-                            <div  class="ng-scope">
-                                <span class="semibold">
-                                    SCRIPT :- {{documentName}}
-                                </span> 
-                                <span  class="ng-binding">
-                                    <!-- xyz -->
-                                </span>
-                            </div>
-                            <div>
-                                <span class="semibold">
-                                    Created :- {{createdDate}}
-                                </span>
-                                <span class="ng-binding">
-                                     <!-- {{xyz}} -->
-                                </span>
-                            </div>
-                            <div>
-                                <span class="ng-binding">
-                                    <!-- 90 -->
-                                </span> 
-                                <span class="semibold">
-                                    Scenes :- {{sceneCount}}
-                                </span>
-                                <span  class="selected ng-scope">
-                                    <span class="dot-separator smaller">
-                                    </span>
-                                    <span class="page ng-binding ng-scope">
-                                        <!-- 69 -->
-                                    </span>
-                                    <span class="fr ng-binding">
-                                        <!-- 2/8 -->
-                                    </span> 
-                                    <span class="semibold">
-                                        <!-- Pages -->
-                                    </span>
-                                </span>
-                            </div>
-                        </div>
+                        
+                        <h5 class="indent-both text-grey semi-bold pull-margin-top-10">Script created on {{createdDate | date:'MMM d, y'}} </h5>
+                        
                     </div>
+
                     <div class="company-info ng-scope" style="width: 30%; float: right;">
                         <div class="name ng-binding ng-scope">
-                            <!-- verison technologies staffing services -->
+                            
                         </div>
                     </div>
                     </div>
                 </div>
             
                 <div class="modal-body"  *ngFor="let scene of scenesList; let i = index">
-                    <div *ngFor="let slugline of scene.scene_body" id="slugline_{{slugline.slugline_heading.numbering}}" style="padding-bottom: 34px;">
-                    <!-- <div *ngIf="sluglinePageBreak" class="view-page-break hidden-xs with-long-margin"> -->
+                    <div *ngFor="let slugline of scene.scene_body; let sl_key = index" id="slugline_{{slugline.slugline_heading.numbering}}" style="padding-bottom: 34px;">
+                        <div class="row slugline-info">
+                            <div class="col-md-12 no-padding indent-both">
+                                <!-- {{slugline.slugline_heading.content.en}} -->
+                                <!-- SC {{scene.scene_heading.numbering}} &nbsp; {{slugline.slugline_heading.setting.en}}  -->
+                                <h4 class="font-14 text-bold m-b-5 custom-padding no-margin-bottom  semi-letter-spacing border-bottom-black text-uppercase">{{slugline.slugline_heading.context.en}} {{slugline.slugline_heading.setting.en}} - {{slugline.slugline_heading.sequence.en}} </h4>  
+                            </div>
+                        </div> 
+<!--                         
                         <div class=" row scene-info" >
-                            <div class="col-md-10 scene-name">
-                            <h4>
-                                <!-- Slugline OA -->
-                                {{slugline.slugline_heading.content.en}}
+                            <div class="col-md-10 row scene-name">
+                            <h4 class="font-14 text-bold semi-letter-spacing no-margin-bottom text-uppercase">
+                                
+                                {{slugline.slugline_heading.context.en}} {{slugline.slugline_heading.setting.en}} - {{slugline.slugline_heading.sequence.en}} 
                             </h4>
                             </div>
                             <div class="col-md-2 page-info">
@@ -135,41 +117,175 @@
                                 
                             </h4>
                             </div>
+                        </div> -->
+                        
+                        <div class="row slugline-info indent-both" *ngIf="sceneInfo">
+                            <div class="col-md-1 col-print-1 padding-10 text-center" style="background-color: aquamarine; "> 
+                                <h1 class="no-margin-bottom">{{scene.scene_heading.numbering}}.{{slugline.slugline_heading.numbering}}</h1>
+                            </div>
+                            <div class="col-md-10 col-print-10">
+                                <div class="row m-t-10">
+                                    <div class="row col-md-5 col-print-5">
+                                        <span class="material-icons" style="font-size: 18px; padding: 2px 4px 0px 0px;">location_on</span>
+                                        <h5 class="semi-bold text-uppercase">{{slugline.slugline_locations[0]}}</h5>
+                                    </div>
+                                </div>
+                                
+                            </div>
+                        </div>
+                        <div class="row slugline-info" *ngIf="notes">
+                            <div class="col-md-12 custom-margin no-padding indent-both">
+                                <h4 class="font-14 semibold m-b-5 custom-padding semi-letter-spacing border-bottom-grey text-uppercase">Scene Notes</h4>
+                                <div  *ngFor="let divbody of slugline.slugline_body;">
+                                    <div *ngIf="divbody.type == 'note'">
+                                        <!-- <span class="font-14 semi-letter-spacing custom-padding full-width pull-left">{{divbody.content.en}}</span> -->
+                                        <span class="font-14 semi-letter-spacing custom-padding full-width pull-left">{{slugline_notes[sl_key]}}</span>
+                                    </div>    
+                                </div>    
+                            </div>
+                        </div> 
+                        <!--
+                        <div class="row slugline-info" *ngIf="notes">
+                            <div class="col-md-12 full-border-grey min-height-50">
+                                <h5 class="no-margin-bottom semi-bold">SCENE NOTES</h5>
+                                <div  *ngFor="let divbody of slugline.slugline_body;">
+                                    <div *ngIf="divbody.type == 'note'">
+                                        <h5 class="no-margin-bottom">{{divbody.content.en}}</h5>
+                                    </div>
+                                </div>
+                            </div>
+                        </div> -->
+
+                        
+                        <div class=" row slugline-info" *ngIf="elements">
+                            <div class="col-md-4 custom-margin min-height-50" *ngFor="let sl_elements of slugline.slugline_elements | keyvalue">
+
+                                <div *ngFor="let sl_elm of sl_elements.value | keyvalue">
+                                    <h4 class="font-14 semibold m-b-5 custom-padding semi-letter-spacing border-bottom-grey text-uppercase">{{sl_elm.key}} <span *ngIf="sl_elm.value.length > 0">({{sl_elm.value.length}})</span></h4>
+                                    <span class="font-14 semi-letter-spacing custom-padding full-width pull-left text-capitalize" *ngFor="let elementsList of sl_elm.value">{{elementsList}}</span>
+                                </div>
+                                
+                            </div>
+                            <!-- 
+                            <div class="col-md-4 custom-margin min-height-50">
+                                <h4 class="font-14 semibold m-b-5 custom-padding semi-letter-spacing border-bottom-grey text-uppercase">Props (1)</h4>
+                                <span class="font-14 semi-letter-spacing custom-padding full-width pull-left">Krithik Roshan</span>
+                                <span class="font-14 semi-letter-spacing custom-padding full-width pull-left">Jotha Bhai</span>
+                            </div>
+                            <div class="col-md-4 custom-margin min-height-50">
+                                <h4 class="font-14 semibold m-b-5 custom-padding semi-letter-spacing border-bottom-grey text-uppercase">Set Dressing (2)</h4>
+                                <span class="font-14 semi-letter-spacing custom-padding full-width pull-left">Krithik Roshan</span>
+                                <span class="font-14 semi-letter-spacing custom-padding full-width pull-left">Jotha Bhai</span>
+                            </div> -->
                         </div>
 
-                        <div class="row slugline-info" *ngIf="sceneInfo">
-                            <div class="col-md-2 slugline-title" style="background-color: aquamarine; position: relative;;">
-                                <h1 style="padding-top: 16px; padding-left: 24px;">
-                                    {{scene.scene_heading.numbering}}.{{slugline.slugline_heading.numbering}}     
-  
-                                <!-- slugline OA -->
-                                </h1>
+                        <!--                         
+                        <div class="row slugline-info" >
+                            <div *ngIf="elements" class="col-md-3 full-border-grey min-height-260">
+                                <h5 class="no-margin-bottom semi-bold text-uppercase">Cast Members</h5>
+                                <div *ngFor= "let chars of slugline.slugline_characters; let M = index" style="text-transform: capitalize;">
+                                    <h5 class="no-margin-bottom">{{chars}}</h5>                                    
+                                </div>
                             </div>
-                        <div class="col-md-8 slugline-name">
-                            <div class="row slugline-heading">
+                            <div class="col-md-9">
+                                <div class="row">
+                                    <div *ngIf="elm_extras" class="col-md-4 full-border-grey min-height-130">
+                                        <h5 class="no-margin-bottom semi-bold text-uppercase">Extras</h5>
+                                        <div *ngFor= "let chars of slugline.slugline_characters; let M = index" style="text-transform: capitalize;">
+                                            <h5 class="no-margin-bottom">{{chars}}</h5>                                    
+                                        </div>
+                                    </div>
+                                    <div *ngIf="elm_stunts" class="col-md-4 full-border-grey min-height-130">
+                                        <h5 class="no-margin-bottom semi-bold text-uppercase">Stunts</h5>
+                                        <div *ngFor= "let chars of slugline.slugline_characters; let M = index" style="text-transform: capitalize;">
+                                            <h5 class="no-margin-bottom">{{chars}}</h5>                                    
+                                        </div>
+                                    </div>
+                                    <div *ngIf="elm_costumes" class="col-md-4 full-border-grey min-height-130">
+                                        <h5 class="no-margin-bottom semi-bold text-uppercase">Costumes</h5>
+                                        <div *ngFor= "let chars of slugline.slugline_characters; let M = index" style="text-transform: capitalize;">
+                                            <h5 class="no-margin-bottom">{{chars}}</h5>                                    
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div *ngIf="elm_vechicles" class="col-md-4 full-border-grey min-height-130">
+                                        <h5 class="no-margin-bottom semi-bold text-uppercase">Vechicles</h5>
+                                        <div *ngFor= "let chars of slugline.slugline_characters; let M = index" style="text-transform: capitalize;">
+                                            <h5 class="no-margin-bottom">{{chars}}</h5>                                    
+                                        </div>
+                                    </div>
+                                    <div *ngIf="elm_props" class="col-md-4 full-border-grey min-height-130">
+                                        <h5 class="no-margin-bottom semi-bold text-uppercase">Props</h5>
+                                        <div *ngFor= "let chars of slugline.slugline_characters; let M = index" style="text-transform: capitalize;">
+                                            <h5 class="no-margin-bottom">{{chars}}</h5>                                    
+                                        </div>
+                                    </div>
+                                    <div *ngIf="elm_makeup" class="col-md-4 full-border-grey min-height-130">
+                                        <h5 class="no-margin-bottom semi-bold text-uppercase">Makeup</h5>
+                                        <div *ngFor= "let chars of slugline.slugline_characters; let M = index" style="text-transform: capitalize;">
+                                            <h5 class="no-margin-bottom">{{chars}}</h5>                                    
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row slugline-info" >
+                            <div *ngIf="elm_sound" class="col-md-3 full-border-grey min-height-100">
+                                <h5 class="no-margin-bottom semi-bold text-uppercase">Sound</h5>
+                                <div *ngFor= "let chars of slugline.slugline_characters; let M = index" style="text-transform: capitalize;">
+                                    <h5 class="no-margin-bottom">{{chars}}</h5>                                    
+                                </div>
+                            </div>
+                            <div *ngIf="elm_effects" class="col-md-3 full-border-grey min-height-100">
+                                <h5 class="no-margin-bottom semi-bold text-uppercase">Special Effects</h5>
+                                <div *ngFor= "let chars of slugline.slugline_characters; let M = index" style="text-transform: capitalize;">
+                                    <h5 class="no-margin-bottom">{{chars}}</h5>                                    
+                                </div>
+                            </div>
+                            <div *ngIf="elm_equipment" class="col-md-3 full-border-grey min-height-100">
+                                <h5 class="no-margin-bottom semi-bold text-uppercase">Special Equipment</h5>
+                                <div *ngFor= "let chars of slugline.slugline_characters; let M = index" style="text-transform: capitalize;">
+                                    <h5 class="no-margin-bottom">{{chars}}</h5>                                    
+                                </div>
+                            </div>
+                            <div *ngIf="elm_dressing" class="col-md-3 full-border-grey min-height-100">
+                                <h5 class="no-margin-bottom semi-bold text-uppercase">Set Dressing</h5>
+                                <div *ngFor= "let setdressing of el_setdressing; let M = index" style="text-transform: capitalize;">
+                                    <h5 class="no-margin-bottom">{{setdressing}}</h5>                                    
+                                </div>
+                            </div>
+                        </div>
+                        -->
+                        
+                        <!--
+                            <div class="row slugline-info" *ngIf="sceneInfo">
+                                <div class="col-md-2 slugline-title" style="background-color: aquamarine; position: relative;;">
+                                    <h1 style="padding-top: 16px; padding-left: 24px;">
+                                        {{scene.scene_heading.numbering}}.{{slugline.slugline_heading.numbering}}     
+                                        
+                                    </h1>
+                                </div>
+                                <div class="col-md-8 slugline-name">
+                                    <div class="row slugline-heading">
+                                        <span class="material-icons" style="font-size: 18px; padding: 2px 4px 0px 0px;">multiple_stop</span>
+                                        <h5 class="semi-bold">EXT.</h5>
+                                    </div>
+                                    <div class="row slugline-heading">
+                                    <span class="material-icons" style="font-size: 18px; padding: 2px 4px 0px 0px;">wb_twilight</span>
+                                    <h5 class="semi-bold">EVENING</h5>
+                                </div>
+                                <div class="row slugline-heading">
+                                    <span class="material-icons" style="font-size: 18px; padding: 2px 4px 0px 0px;">location_on</span>
+                                    <h5 class="semi-bold">ROOPANGART FORT</h5>
+                                </div>
+                            </div>
+                            <div class="col-md-2 slugline-pageinfo">
                                 <h4>
-                                    <!-- EXT/INT.STARBUCKS COFFEE SHOP-NIGHT -->
-                                    {{slugline.slugline_heading.content.en}}
                                 </h4>
                             </div>
-                            <div class="row project-name">
-                                <span>
-                                    DOCUMENTNAME :- {{documentName}}
-                                </span>
-                            </div>
-                            <div class="row location-info">
-                                <span>
-                                    <!-- LOCATION :{{slugline.slugline_locations}} -->
-                                    LOCATION :- 
-                                </span>
-                            </div>
-                        </div>
-                        <div class="col-md-2 slugline-pageinfo">
-                            <h4>
-                                <!-- 2/8 -->
-                            </h4>
-                        </div>
-                        </div>
+                        </div> -->
+                        <!-- 
                         <div class="row caste-info" *ngIf="elements">
                             <div class="col-md-4 castmembers-info">
                             <div>
@@ -178,49 +294,45 @@
                                 </h4>
                             </div>
                             <div>
-                                <!-- <div *ngFor= "let chars of scene.characters; let M = index"> -->
+                                
                                 <div *ngFor= "let chars of slugline.slugline_characters; let M = index" style="text-transform: uppercase;">
                                     {{chars}}
-                                    <!-- shruti hassan -->
+                                    
                                 </div>
                             </div>
-                            <!-- <div>
-                                <span>
-                                sekhar jabbala
-                                </span>
-                            </div> -->
                             </div>
-                        </div>
+                        </div> -->
+                        <!--
                         <div *ngIf="notes">
                             <div class="row scenenote" >
-                            <div class="col-md-4 noteheading">
-                                <div>
-                                    <h4 class="row scenenote-heading">
-                                        SCENE NOTES
-                                    </h4>
+                                <div class="col-md-4 noteheading">
+                                    <div>
+                                        <h4 class="row scenenote-heading">
+                                            SCENE NOTES
+                                        </h4>
+                                    </div>
                                 </div>
-                            </div>
                             </div>     
-                        <div class="row scenenoteinfo">
+                            <div class="row scenenoteinfo">
                                 <div  *ngFor="let divbody of slugline.slugline_body;">
                                     <div *ngIf="divbody.type == 'note'">
                                         {{divbody.content.en}}
                                     </div>
                                 </div>
-                        </div>
-                        </div>
+                            </div>
+                        </div> -->
                         <div *ngIf="sluglinePageBreak" class="view-page-break hidden-xs with-long-margin">
                             <p style="page-break-after: always;"></p>
                         </div>
                     </div>  
-                    <!-- </div> -->
+                    
                     <div class="view-page-break hidden-xs with-long-margin" *ngIf="scenePageBreak">
                         <p style="page-break-after: always;"></p>
                     </div>
                 </div>
             </div>
         </div>
-    <!-- </div> -->
+    
     <div class="col-md-3" style="width: 10%; float: right;">
         <div class="container content-right"> 
             <div class="scene-selection">

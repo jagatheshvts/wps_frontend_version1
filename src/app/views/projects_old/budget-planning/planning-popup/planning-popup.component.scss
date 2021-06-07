@@ -1,0 +1,221 @@
+.mat-form-field-infix {
+    font-size: 13px !important;
+  }
+  .popmoreless {
+    color: #5ca50c;
+    font-size: 12px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    text-align: right;
+  }
+  
+  .sidetxt {
+    position: absolute;
+    top: 35%;
+    left: 25%;
+    text-align: center;
+  }
+  
+  .CS_shotsize:focus {
+    .image {
+      display: block !important;
+    }
+  }
+  
+  
+  
+  
+  
+  .modal-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    pointer-events: auto;
+    background-color: #fff;
+    background-clip: padding-box;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 0.3rem;
+    outline: 0;
+    // height: 510px;
+    //margin-left: -65px;
+  }
+  .brush {
+    border: 1px solid gainsboro;
+    padding: 5px;
+    border-radius: 3px;
+    color: #8a8a89;
+  }
+  
+  .ico {
+    position: absolute;
+    margin-top: -5px;
+    font-size: 15px;
+    margin-left: -23px;
+    color: darkgrey;
+  }
+  
+  .mat-form-field {
+    width: 100%;
+  }
+  
+  .showoptions {
+    overflow: visible;
+    // height: 220px !important;
+    height: auto !important;
+  }
+  
+  .showup {
+    font-size: 16px;
+    line-height: 23px;
+    height: 150px;
+    overflow: hidden;
+    margin-top: 10px;
+  }
+  
+  .matinput {
+    font-size: 12px;
+  }
+  
+  .Movement,
+  .ShotType,
+  .Shotsize,.vfx ,.camera,.equipments,.lens,.framerate,.specialequipments{
+    // width: 50%;
+    // height: 155px;
+    padding: 15px;
+    position: fixed;
+    top: 20;
+    border: 1px solid #e0e0e0;
+    left: 20;
+    z-index: 1;
+    background-color: #ffffff;
+    display: none;
+  }
+  
+  .css0 {
+    font-size: 11px;
+    font-weight: 700;
+    width: 100%;
+    border-bottom: 1px solid #d2d2d2;
+  }
+  .css1 {
+    padding: 8px;
+  }
+  .css2 {
+    width: 100%;
+    float: left;
+  }
+  
+  .mat-radio-button {
+    font-size: 12px !important;
+    color: #828282 !important;
+    display: block !important;
+  }
+  .example-radio-group {
+    // display: flex;
+    flex-direction: column;
+    margin: 15px 0;
+  }
+  
+  .example-radio-button {
+    margin: 5px;
+  }
+  .mat-checkbox{
+    display: block !important;
+    font-size: 12px !important;
+    color: #828282 !important;
+  }
+  
+  mat-checkbox .mat-checkbox-inner-container{
+    width: 14px !important;
+    height: 14px !important;
+  }
+  
+  .mat-checkbox-layout .mat-checkbox-label{
+    width: 90px !important;
+  }
+  
+  .closeShotsize, .closeShotType, .closespecialequipments, .closeframerate, .closelens, .closeequipments
+  ,.closecamera, .closevfx, .closeMovement{
+    font-size: 16px;
+    background: #ff5050;
+    padding: 2px;
+    border-radius: 19px;
+    color: white;
+    cursor: pointer;
+  }
+  
+  .floatbtn{
+    background-color: #ffe600;
+    color: #5a5a5a;
+  }
+  
+  
+  .customdiv{
+    float: left;
+      width: 100%;
+      margin-top: 30px;
+      background-color: #efefef;
+      display: none;
+  }
+
+  /* CUSTOM -- SCROLL BAR */
+  /* width */
+  ::-webkit-scrollbar {
+    width: 5px;
+  }
+
+  /* Track */
+  ::-webkit-scrollbar-track {
+    // background: #f1f1f1; 
+    background: #f1f1f18f; 
+  }
+  
+  /* Handle */
+  ::-webkit-scrollbar-thumb {
+    // background: #888; 
+    background: #888888ad; 
+  }
+
+  /* Handle on hover */
+  ::-webkit-scrollbar-thumb:hover {
+    // background: #555; 
+    background: #888; 
+  }
+
+  .planning-header { 
+    background: #f7faff;
+    max-height: 100px;
+    overflow-y: auto;
+  }
+  .font-12 { font-size: 12px;}
+  .font-lg { font-size: 16px;}
+  .text-bold { font-weight: bold;}
+  .text-bold-md { font-weight: 700;}
+  .border-bottom { border-bottom: 1px solid #DDD; }
+  .full-width { width: 100%;}
+  .letter-spacing{ letter-spacing: 1px;}
+  .letter-spacing-md{ letter-spacing: 0.7px;}
+  .customQtyInp { margin-top: -11px; margin-left: 5px; width: 75% !important; }
+  .float-left {float: left;}
+  .m-t-3 {margin-top: 3px;}
+  .p-t-10 {padding-top: 10px;}
+  .text-right { text-align: right; }
+  .text-center { text-align: center; }
+  .no-padding { padding: 0px; }
+  .box-pannel {
+    border: 1px solid #DDD;
+    border-radius: 5px;
+  }
+  .deptlist {
+    padding: 10px 0px 2px 10px;
+    margin-left: -12px;
+  }
+  .scroll-content {
+    max-height:300px;
+    overflow-y: auto;
+  }
+  .panel-overflow {
+    max-height: 400px;
+    overflow-y: auto;
+  }

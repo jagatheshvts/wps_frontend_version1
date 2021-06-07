@@ -1,0 +1,265 @@
+import { Component, OnInit, Input } from '@angular/core';
+import { NgbModal,ModalDismissReasons } from '@ng-bootstrap/ng-bootstrap';
+import { Form, FormBuilder,FormControl,FormGroup,Validators } from '@angular/forms';
+import { CdkDragDrop, moveItemInArray } from '@angular/cdk/drag-drop';
+import { StoryDocument } from '../../../shared/models/document'
+import { Router, ActivatedRoute } from '@angular/router';
+import { ToastrService } from 'ngx-toastr';
+import { DatePipe } from '@angular/common';
+import { ProjectService } from '@app/shared/services/project.service';
+import { AuthService } from '@app/shared//services/auth.service';
+import * as $ from 'jquery';
+import { DocumentEditorComponent, PrintService } from '@syncfusion/ej2-angular-documenteditor';
+import {
+  NavigationService,
+  IMenuItem,
+  IChildItem
+} from '@app/shared/services/navigation.service';
+
+@Component({      
+  selector: 'app-documents',
+  templateUrl: './documents.component.html',
+  styleUrls:  ['./documents.component.scss']
+})
+export class DocumentsComponent implements OnInit {
+  public documentEditor: DocumentEditorComponent;
+  documentList : any[] = [];
+  project_id: string = "";
+  moduleInnerLoading: boolean = false;
+  projectId: string = null;
+  documentId: string = null;
+  modalReference : any;
+  categoryFormControl: FormGroup;
+  documentNameControl = new FormControl('', [Validators.required]);
+  page : any;
+  isButtonVisible = false;
+
+ constructor( 
+   private formBuilder: FormBuilder, 
+   private modalService: NgbModal, 
+   private datePipe: DatePipe,
+    private projectService: ProjectService, 
+    private authService: AuthService, 
+    private toastr: ToastrService, 
+    private router: Router,
+    private navigationService: NavigationService,
+    private Activatedroute:ActivatedRoute,
+    ) {
+
+     }
+
+
+  
+  ngOnInit() {
+    localStorage.removeItem('documentId');
+    this.Activatedroute.paramMap.subscribe(params => { 
+      this.project_id = params.get('project_id'); 
+      this.page = params.get('data'); 
+      this.fetchProjectDocuments();
+    });
+
+    if(this.page === "WritePlan")
+    {
+      this.isButtonVisible = true
+    }
+
+    this.projectId = localStorage.getItem('projectId');
+    console.log(localStorage.getItem('projectId'));
+
+    this.categoryFormControl = this.formBuilder.group({      
+       documentNameControl:  ['',Validators.required,Validators.minLength(3),Validators.maxLength(10)], 
+    }); 
+    this.navigationService.publishNavigationChange(this.project_id, this.documentId);
+  }
+
+  fetchProjectDocuments() {
+    this.moduleInnerLoading = true;
+    let projectId = this.project_id ;
+    this.projectService.fetchDocuments(projectId)
+    .subscribe(
+      data => {
+        console.log(data);
+        if(data.success == true) {
+          if (data.response.length != 0) {
+            this.documentList = data.response;
+            $('.disp').show();
+            $('.imgdisp').hide();
+          }
+          else{
+            this.documentList = data.response;
+            $('.disp').hide();
+            $('.imgdisp').show();
+          }
+          
+        }
+        this.moduleInnerLoading = false;
+        console.log(this.documentList);
+      }
+    );
+  }
+
+  drop(event: CdkDragDrop<string[]>) {
+    // moveItemInArray(this.movies, event.previousIndex, event.currentIndex);
+    moveItemInArray(this.documentList, event.previousIndex, event.currentIndex);
+  }
+
+ // documentName = new FormControl('', [Validators.required]); 
+
+  createDocument(documentName: FormControl) {
+    this.projectService.createDocument(this.project_id, documentName.value)
+      .subscribe(
+          data => {
+              //console.log(data);
+              if(data.success == true) {
+                  this.toastr.success(data.msg, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
+                  this.fetchProjectDocuments();
+                  this.modalReference.close();
+                  this.gotoscreenplay(this.projectId, data.response._id);
+              }
+          },
+          error => {
+          });
+
+  }
+
+
+
+  // delete(event,index) {
+  //   if(event.checked){
+  //     this.removeItems.push(this.documentList[index]);
+  //     console.log(index,this.documentList[index],this.removeItems);
+  //   }
+  //   else{
+  //     var ind = this.removeItems.indexOf(this.documentList[index]);
+  //       if(ind >= 0){
+  //         this.removeItems.splice(ind,1);
+  //       }
+  //   }
+  //   console.log(index,this.documentList[index],this.removeItems);
+  // }
+
+  closeResult = '';
+
+  open(newcategory) {
+    this.modalReference = this.modalService.open(newcategory, {ariaLabelledBy: 'modal-basic-title'});
+    this.modalReference.result.then((result) => {
+      this.closeResult = `Closed with: ${result}`;
+    }, (reason) => {
+      this.closeResult = `Dismissed ${this.getDismissReason(reason)}`;
+    });
+  }
+
+  private getDismissReason(reason: any): string {
+    if (reason === ModalDismissReasons.ESC) {
+      return 'by pressing ESC';
+    } else if (reason === ModalDismissReasons.BACKDROP_CLICK) {
+      return 'by clicking on a backdrop';
+    } else {
+      return `with: ${reason}`;
+    }
+  }
+
+  public onFileOpenClick(): void {
+
+    document.getElementById('open_FDX').click();
+  }
+
+  public onFileChange(e: any): void {
+
+    if (e.target.files[0]) {
+      let file = e.target.files[0];
+      if (file.name.substr(file.name.lastIndexOf('.')) === '.fdx') {
+
+        let fileReader: FileReader = new FileReader();
+
+        fileReader.onload = (e: any) => {
+
+          let contents: string = e.target.result;
+          this.documentEditor.open(contents);
+
+        };
+
+        fileReader.readAsText(file);
+        this.documentEditor.documentName = file.name.substr(0, file.name.lastIndexOf('.'));
+
+      }
+      else
+      {
+        alert("please select .fdx format only");
+      }
+    }
+  }
+
+  // onSubmit() {
+  //   this.selectionDiv=false;
+  //   this.textDiv=true;
+  // }
+
+  //navigate to related page by selecting button
+
+  breakdown(projectId, documentId) { 
+    /*let navigationExtras: NavigationExtras = {   
+
+      queryParams: { 'project_id': projectId }
+    };*/
+    
+    // Navigate to the screenplay page with extra
+    this.router.navigate(['/projects/breakdown'])
+    localStorage.setItem('documentId', documentId);
+    this.isButtonVisible = false
+  }
+
+  breakdownsummary(projectId, documentId){
+    this.router.navigate(['/projects/breakdownsummary'])
+    localStorage.setItem('documentId', documentId);
+    this.isButtonVisible = false
+
+  }
+
+  shotlisting(projectId, documentId){
+    this.router.navigate(['/projects/shot-divisions'])
+    localStorage.setItem('documentId', documentId);
+    this.isButtonVisible = false
+
+  }
+
+  shootschedule(projectId, documentId){
+    this.router.navigate(['/projects/shooting-schedule'])
+    localStorage.setItem('documentId', documentId);
+    this.isButtonVisible = false
+
+  }
+
+
+onCheck(projectId, documentId)
+{
+  if(this.page === "WritePlan")
+  {
+    this.gotoscreenplay(projectId, documentId);
+    
+  }
+  else if(this.page === "Breakdown")
+  {
+    this.breakdown(projectId, documentId);
+
+  }
+  if (this.page === "Breakdownsummary") {
+    this.breakdownsummary(projectId, documentId);
+  }
+  if (this.page === "Shootschedule") {
+    this.shootschedule(projectId, documentId)
+  }
+  if (this.page === "Shotlisting") {
+    this.shotlisting(projectId, documentId)
+  }
+
+}
+  
+  gotoscreenplay(projectId, documentId) {
+    this.router.navigate(['/projects/', projectId, 'documents', documentId, 'screenplay']);
+    localStorage.setItem('documentId', documentId);
+  }
+
+
+
+}

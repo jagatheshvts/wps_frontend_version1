@@ -206,13 +206,13 @@ export class DocumentsComponent implements OnInit {
     // Navigate to the screenplay page with extra
     this.router.navigate(['/projects/breakdown'])
     localStorage.setItem('documentId', documentId);
-    this.isButtonVisible = false
+    this.isButtonVisible = false;
   }
 
   breakdownsummary(projectId, documentId){
     this.router.navigate(['/projects/breakdownsummary'])
     localStorage.setItem('documentId', documentId);
-    this.isButtonVisible = false
+    this.isButtonVisible = false;
 
   }
 
@@ -229,6 +229,8 @@ export class DocumentsComponent implements OnInit {
     this.isButtonVisible = false
 
   }
+
+  
 
 
 onCheck(projectId, documentId)
@@ -253,6 +255,28 @@ onCheck(projectId, documentId)
     this.shotlisting(projectId, documentId)
   }
 
+  this.fetchDocumentDetails(documentId);
+
+}
+
+// FETCHING DOCUMENT NAME AND DETAILS 
+fetchDocumentDetails(documentId) {
+  this.projectService.fetchDocumentsbyid(documentId)
+  .subscribe(
+    data => {
+      console.log('Printing Document Details: ',data);
+      if(data.success == true) {
+        if (data.response.length != 0) {
+          let documentName = data.response.documentname;
+          localStorage.setItem('documentName', documentName);
+        }
+        else{
+          // No such Document available
+        }
+        
+      }
+    }
+  );
 }
   
   gotoscreenplay(projectId, documentId) {

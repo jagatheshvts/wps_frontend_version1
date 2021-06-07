@@ -1,0 +1,563 @@
+.butcss1{
+  margin-right: 3px!important;
+}
+
+.butcss1.cls{
+  color: gray;
+  background-color: #e4e1e1bd !important;
+}
+
+.example-list {
+  width: 100%;
+  max-width: 100%;
+  // border: solid 1px #ccc;
+  min-height: 60px;
+  display: block;
+  background: white;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.example-box {
+  padding: 15px 0px 10px 0px;
+  border-bottom: solid 1px #ccc;
+  color: rgba(0, 0, 0, 0.87);
+  // display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  cursor: move;
+  background: white;
+  font-size: 13px;
+}
+
+.cdk-drag-preview {
+  box-sizing: border-box;
+  border-radius: 4px;
+  box-shadow: 0 5px 5px -3px rgba(0, 0, 0, 0.2),
+              0 8px 10px 1px rgba(0, 0, 0, 0.14),
+              0 3px 14px 2px rgba(0, 0, 0, 0.12);
+}
+
+.cdk-drag-placeholder {
+  opacity: 0;
+}
+
+.cdk-drag-animating {
+  transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.example-box:last-child {
+  border: none;
+}
+
+.example-list.cdk-drop-list-dragging .example-box:not(.cdk-drag-placeholder) {
+  transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.tdcss{
+  padding: 2px 5px 2px 5px;
+}
+
+.thcss{
+  padding: 2px 5px 2px 5px;
+  font-weight: 700;
+}
+
+.iconcss{
+  font-size:15px;
+  padding: 1px 8px 1px 1px;
+}
+
+.css01{
+  padding-top: 24px;
+}
+
+.shotlist0{
+  background: #ffdb6a;
+  text-align: center;
+}
+
+.shotlist1{
+  background: #89efb8;
+  text-align: center;
+}
+
+
+/////////////////////////////////////////@at-root
+.custom-drp-ul.dropdown-menu.custom-color{
+  width: 362px;
+}
+
+.custom-drp-ul.dropdown-menu {
+  min-width: 100%;
+  width: 362px;
+  padding: 20px;
+}
+
+.dropdown-menu {
+  min-width: 0;
+  margin-bottom: 0;
+  border: 1px solid #D8E0E6;
+  border-radius: 2px;
+  -webkit-border-radius: 2px;
+  text-transform: initial;
+  z-index: 1001;
+}
+
+// .dropdown-menu {
+//   position: absolute;
+//   top: 100%;
+//   left: 0;
+//   z-index: 1000;
+//   display: none;
+//   float: left;
+//   min-width: 160px;
+//   padding: 0;
+//   margin: 0;
+//   list-style: none;
+//   font-size: 16px;
+//   text-align: left;
+//   background-color: #ffffff;
+//   border: 1px solid #f2f2f2;
+//   border-radius: 0;
+//   background-clip: padding-box;
+// }
+
+.custom-drp-ul .header {
+  color: #383e42;
+  font-size: 11px;
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.custom-drp-ul .custom-wrapper {
+  display: block;
+  margin: 0;
+}
+
+.custom-wrapper {
+  display: table;
+  //width: 35%;
+  margin-bottom: 18px;
+  margin-top: 18px;
+  border-spacing: 0;
+}
+.custom-drp-ul .custom-wrapper>div {
+  cursor: pointer;
+  display: inline-block;
+  margin: 0px 0px -6px 0px;
+}
+
+.custom-wrapper>div {
+  text-align: center;
+  display: table-cell;
+}
+
+.custom-drp-ul .custom-wrapper .customitem {
+  border-radius: 0;
+  width: 34px;
+  height: 34px;
+  line-height: 40px;
+  text-align: center;
+  position: relative;
+}
+
+.custom-drp-ul[_ngcontent-wmv-c143] .custom-wrapper[_ngcontent-wmv-c143] .customitem[_ngcontent-wmv-c143] {
+  border-radius: 0;
+  width: 40px;
+  height: 40px;
+  line-height: 40px;
+  text-align: center;
+  position: relative;
+}
+
+
+.custom-drp-ul[_ngcontent-gbi-c143] .custom-wrapper[_ngcontent-gbi-c143] > div[_ngcontent-gbi-c143] {
+  cursor: pointer;
+  display: inline-block;
+}
+
+.custom-drp-ul .custom-wrapper .custom-checkbox label.text-center {
+  text-align: center;
+}
+.custom-drp-ul .custom-wrapper .custom-checkbox label {
+  cursor: inherit;
+}
+.custom-checkbox label {
+  font-weight: normal;
+  font-size: 14px;
+  margin-bottom: 0;
+  text-align: left;
+  display: block;
+  cursor: pointer;
+}
+.custom-checkbox input[type="checkbox"] {
+  display: none;
+}
+input[type="checkbox"] {
+  position: relative;
+  top: -2px;
+}
+input[type="radio"], input[type="checkbox"] {
+  margin: 4px 0 0;
+  margin-top: 1px \9;
+  line-height: normal;
+}
+input[type="checkbox"], input[type="radio"] {
+  box-sizing: border-box;
+  padding: 0;
+}
+.custom-checkbox input[type="checkbox"]+span {
+  font-weight: normal;
+  position: relative;
+}
+
+.two {
+  color: green;
+    font-weight: 900;
+}
+
+.header{
+  width: 100%;
+  padding: 15px 35px 15px 0px;
+  color: rgba(0, 0, 0, 0.87);
+  box-sizing: border-box;
+  font-size: 14px;
+  font-weight: 600;
+  background-color: #d8d7d1;
+  margin-left: 0px;
+}
+.desc{  
+  text-decoration: underline;
+  padding-top: 5px;
+  white-space: nowrap;
+  max-width: 90% !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.loc{
+  color: gray !important;
+  font-size: 18px !important;
+  padding: 5px !important;
+}
+
+.ext{
+padding: 0px 8px 0px 5px !important;
+color: #8080806e !important;
+cursor: pointer;
+margin-bottom: 25px;
+}
+
+.ext:hover{
+color: #808080f7 !important;
+cursor: pointer;
+}
+
+.card{
+border-radius: 0px !important;;
+}
+
+.bmar{
+margin: 5px 2px;
+font-size: 10px;
+border-radius: 1.25rem !important;
+font-weight: 500 !important;
+background-color: #efefef !important;
+border: 1px solid gainsboro !important;
+//background-color: #108efe5c !important;
+}
+
+.assloc{
+padding: 0px 5px;
+cursor: pointer;
+font-size: 13px;
+}
+
+.assloc:hover{
+// text-decoration: underline;
+color: #599cca;
+}
+
+agm-map{
+height: 300px !important;
+width: 100%;
+}
+
+.Tdesc{
+text-decoration: underline !important;
+  font-size: 12px !important;
+}
+
+.mathead{
+background-color: #e0e0e0 !important;
+}
+
+.matheadcell{
+color: black !important;
+font-size: 14px !important;
+font-weight: 500 !important;
+}
+
+.tablecls{
+margin-bottom: 30px !important; 
+cursor: move;
+}
+
+.Dbreak{
+// margin-left: 40%;
+font-size: 14px;
+font-weight: 500;
+}
+
+.clsbreak{
+margin: 0px 40px 0px 40px;
+color: brown;
+}
+
+.descinp{
+max-width: 40%;
+  border: none;
+  outline: none;
+  background: #e0e0e0;
+  margin: 0px 40px 0px 0px;
+  padding: 10px;
+}
+
+.model{
+width: 250%;
+margin-left: -70%;
+padding: 25px;
+/* margin: 1px 0px 0px -70%; */
+background: white;
+}
+
+code, kbd, pre {
+background-color: #cfc;
+color: navy;
+font-family: Consolas, Monaco, 'Andale Mono', 'DejaVu Sans Mono', monospace;
+font-size: smaller;
+}
+
+pre {
+line-height: 1.5em;
+margin-bottom: 1.5em;
+margin-top: 1.5em;
+overflow: auto;
+padding: 0.75em 1.625em;
+}
+
+.box-list {
+// border: dashed black 1px;
+// display: inline-flex;
+align-items: center;
+flex-direction: column;
+/* when cdkDropListOrientation="horizontal" comment out flex properties below: */
+/* flex-direction: row; */
+margin: .5em;
+padding: .5em 0;
+width: 100%;
+}
+
+.box-list.cdk-drop-list-dragging .example-box:not(.cdk-drag-placeholder) {
+transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.drag-box {
+background-color: yellow;
+border: dashed orange 1px;
+cursor: move;
+display: flex;
+box-sizing: border-box;
+flex-grow: 1;
+justify-content: center;
+margin: .25em;
+padding: .25em;
+width: 90%;
+}
+
+.cdk-drag {
+/* this is the animation that fires for the drag */
+transition: transform 150ms ease;
+}
+
+.cdk-drag-animating {
+/* this is the animation that fires for the drop */
+transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.cdk-drag-placeholder {
+/* setting opacity to zero makes a blank space between list items during drag preview */
+opacity: 0;
+}
+
+.cdk-drag-preview {
+// background-color: greenyellow;
+box-sizing: border-box;
+border-radius: 4px;
+box-shadow: 0 5px 5px -3px rgba(0, 0, 0, 0.2),
+          0 8px 10px 1px rgba(0, 0, 0, 0.14),
+          0 3px 14px 2px rgba(0, 0, 0, 0.12);
+opacity: .7;
+}
+
+////////////////////////////////////////////////////////////////////////////////////////
+
+.section-heading {
+padding: 5px 10px;
+font-size: 15px;
+font-weight: bold;
+}
+
+.drag-container {
+width: 580px;
+max-width: 100%;
+margin: 0 25px 25px 0;
+display: inline-block;
+vertical-align: top;
+background-color: #e9ecef6e !important;
+padding: 15px 25px 15px 10px;
+border-radius: 5px;
+}
+
+.item-list {
+min-height: 60px;
+border-radius: 4px;
+display: block;
+}
+
+.item-box {
+padding: 8px 10px;
+border: solid 1px #ccc;
+margin-bottom: 5px;
+color: rgba(0, 0, 0, 0.87);
+display: flex;
+flex-direction: row;
+align-items: center;
+justify-content: space-between;
+box-sizing: border-box;
+cursor: move;
+background: white;
+font-size: 14px;
+border-radius: 20px;
+}
+
+.cdk-drag-preview {
+box-sizing: border-box;
+border-radius: 4px;
+box-shadow: 0 5px 5px -3px rgba(0, 0, 0, 0.2),
+            0 8px 10px 1px rgba(0, 0, 0, 0.14),
+            0 3px 14px 2px rgba(0, 0, 0, 0.12);
+border-radius: 20px;
+}
+
+.cdk-drag-placeholder {
+opacity: 0;
+}
+
+.cdk-drag-animating {
+transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.item-list.cdk-drop-list-dragging .item-box:not(.cdk-drag-placeholder) {
+transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.mat-form-field-appearance-fill .mat-form-field-flex{
+padding: 3px 5px 0px 10px !important;
+}
+
+// .mat-form-field{
+//   margin-left: 105% !important;
+// }
+
+:host ::ng-deep .mat-form-field-flex{
+padding: 5px 10px 0px 10px !important;
+background-color: transparent !important;
+}
+
+:host ::ng-deep .mat-form-field-wrapper{
+width: 65% !important;
+margin: -20px 0px -25px 60px !important;
+}
+//////scrollbar//////////
+
+.test{
+overflow-y: scroll;
+height: 470px;
+//padding: 0px;
+overflow-x: hidden;
+}
+
+.test_1{
+overflow-y: scroll;
+width: 103.5% !important;
+padding: 0px 10px 0px 0px;
+height: 330px;
+overflow-x: hidden;
+}
+
+// .test::-webkit-scrollbar-x {
+//   display: none;
+// }
+
+// .test {
+//   -ms-overflow-style: none;  /* IE and Edge */
+//   scrollbar-width: none;  /* Firefox */
+// }
+
+::-webkit-scrollbar {
+width: 8px;
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+background: #f1f1f1; 
+}
+
+/* Handle */
+::-webkit-scrollbar-thumb {
+background: #88888859; 
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+background: #8888888c; 
+}
+
+.topics{
+width: 100%;
+color: rgba(0, 0, 0, 0.87);
+font-weight: 600;
+margin-left: 0px;
+}
+
+.material-icons{
+font-size: 18px !important;
+color: gray;
+}
+
+.empty{
+padding: 30px 0% 0px 35%;
+font-size: 15px;
+font-weight: 600;
+color: #808080c7;
+}
+
+.flag{
+margin-right: -50px !important;
+color: #0bb952 !important;
+font-size: 21px !important;
+line-height: 0 !important;
+margin: 0px 0px 0px 10px;
+}
+
+.flag_T{
+color: #239dfe !important;
+font-size: 12px !important;
+line-height: 0 !important;
+margin: -15px 0px 0px 35px;
+font-weight: 800;
+}

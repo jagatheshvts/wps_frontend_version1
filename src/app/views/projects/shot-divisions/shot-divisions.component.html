@@ -5,12 +5,12 @@
 <div class="container-fluid">
   <div class="col-md-12 row">
     <div class="col-md-7 breadcrumb">
-      <h1>Shot List</h1>
+      <h1><a href="{{'../../#/projects/' + project_id + '/documents/' + document_id + '/screenplay'}}" title="">{{document_name}}</a></h1>
       <ul>
-        <li><a href="../projects">Projects</a></li>
-        <li><a href="../projects/documents">Document</a></li>
-        <li><a href="../shot-divisions">Shot List</a></li>
-        <!-- <li>Document</li> -->
+          <li><a href="../#/projects">Project</a></li>
+          <!-- <li><a href="{{'../../#/projects/' + project_id + '/documents/' + document_id + '/screenplay'}}" title="">Document</a></li> -->
+          <li><a href="{{'../../#/projects/' + project_id + '/documents;data=WritePlan'}}" title="">Document</a></li>
+          <li><a class="activepage">Shot List</a></li>
       </ul>
     </div>
     <div class="col-md-5 text-right">
@@ -39,8 +39,59 @@
 </div>
 <div _ngcontent-qyr-c18="" class="separator-breadcrumb border-top">
 </div>
+
+
 <div class="col-md-12 row">
   <div class="col-md-9">
+
+    
+    <div class="col-md-12 row" style="padding: 0; margin: 0;">
+      <div class="main-content">
+        <div appsidebarcontainer="" class="card chat-sidebar-container sidebar-container Headercss">
+          <div class="border-header">
+            <div class="row header-selection-shot" *ngIf="selectedSlugline" >
+              <div class="col-md-1" style="padding-left: 15px;">
+                <!-- <span class="material-icons ">navigate_before</span> -->
+                <span class="material-icons" *ngIf="slCurrIndex > 0" (click)="prevSlugline()">navigate_before</span>
+                <span class="material-icons disabled" *ngIf="slCurrIndex == 0">navigate_before</span>
+              </div>
+              <div class="col-md-5" style="padding: 0px;padding-left: 0px;">
+                  <span class="topheadshot headermargin">{{this.sceneposition}}.{{this.sluglineposition}} &nbsp; {{selectedSlugline.slugline_heading.context.en}} &nbsp; {{selectedSlugline.slugline_heading.setting.en}} - {{selectedSlugline.slugline_heading.sequence.en}}</span>
+              </div>
+              <div class="col-md-2" style="display: flex;">
+                <span class="material-icons" style="font-size: 18px; padding-right:5px;">location_on</span>
+                <!-- <h4 *ngIf='selectedSlugline.shootloctaion != ""' class = "hidden-style" (click)="openFormModal(selectedSlugline)">{{selectedSlugline.shootloctaion}}</h4> -->
+                <!-- <h4  class="asslocation topheadshot headermargin" (click)="openFormModal(selectedSlugline)">Assign Location</h4> -->
+                <div *ngIf='selectedSlugline.slugline_locations.loc_name' class=" topheadshot "(click)="openFormModal(selectedSlugline, j)">{{selectedSlugline.slugline_locations.loc_name}}</div>
+                <span *ngIf='!selectedSlugline.slugline_locations.loc_name' class="asslocation topheadshot " (click)="openFormModal(selectedSlugline, j)">Assign Location</span>
+              </div>
+              <div class="col-md-3 text-right" style="margin-top: -4px;">
+                <button type="button" class="butcss3 " style="margin-right: 7px;"
+                (click)="ShowScriptView()">Script</button>
+                <button type="button" class="butcss3 " style="margin-right: 7px;"
+                (click)="AddNewShot()">+ New Shot</button>
+                <button type="button" class="butcss3 " (click)="ShowListView()">List</button>
+              </div>
+              <div class="col-md-1">
+                <!-- <span class="material-icons ">navigate_next</span> -->
+                  <span class="material-icons" *ngIf="totalSluglines > (slCurrIndex+1)" (click)="nextSlugline()">navigate_next</span>
+                  <span class="material-icons disabled" *ngIf="(slCurrIndex+1) >= totalSluglines" >navigate_next</span>
+              </div>
+                  
+              
+              
+              
+
+              
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+
+<!-- 
     <div class="col-md-12 row" style="padding: 0; margin: 0;">
       <div class="main-content">
         <div appsidebarcontainer="" class="card chat-sidebar-container sidebar-container Headercss">
@@ -50,7 +101,7 @@
                 <div>
                   <div class="row" >
                     <div class="col-md-1">
-                      <span class="material-icons headermargin">navigate_before</span>
+                      <span class="material-icons ">navigate_before</span>
                     </div>
                     <div class="col-md-1">
                       <h4 style="font-size: 12px;" class="tophead headermargin">{{this.sceneposition}}.{{this.sluglineposition}}</h4>
@@ -67,12 +118,9 @@
                     <div class="col-md-2" style="display: flex; padding: 0px;">
                       <span class="material-icons loc headermargin"
                         style="font-size: 18px;padding: 2px 4px 0px 0px;">location_on</span>
-                        <div *ngIf='selectedSlugline.slugline_locations.loc_name' class=" topheadshott headermargin"(click)="openFormModal(selectedSlugline, j)">{{selectedSlugline.slugline_locations.loc_name}}</div>
-                      <h4 *ngIf='!selectedSlugline.slugline_locations.loc_name' class="asslocation topheadshott headermargin" (click)="openFormModal(selectedSlugline, j)">Assign Location</h4>
+                        <div *ngIf='selectedSlugline.slugline_locations.loc_name' class=" topheadshott "(click)="openFormModal(selectedSlugline, j)">{{selectedSlugline.slugline_locations.loc_name}}</div>
+                      <h4 *ngIf='!selectedSlugline.slugline_locations.loc_name' class="asslocation topheadshott " (click)="openFormModal(selectedSlugline, j)">Assign Location</h4>
                     </div>
-                    <!-- <div class="col-md-1">
-                      <h4 class="topheadshot headermargin" style="width: 95px; padding-left: 28px;">{{assignedlocation}}</h4>
-                  </div> -->
                   </div>
                 </div>
               </div>
@@ -85,13 +133,18 @@
                   <button type="button" class="butcss3 headermargin" style="margin-right: 7px;"
                     (click)="ShowListView()">List</button>
                 </div>
-                <span class="material-icons headermargin">navigate_next</span>
+                <span class="material-icons ">navigate_next</span>
               </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
+    </div> -->
+
+
+
+
+
     <div class="screenplayContentDiv" *ngIf="ScriptView">
       <div class="SL_heads">
         <div *ngFor="let Title of listviewlines; let i = index">
@@ -193,13 +246,13 @@
       <div appsidebarcontainer="" class="card chat-sidebar-container sidebar-container scene Headercss">
         <div class="scene">
           <div class="container scene-elements">
-            <div class="row sidebar-heading border-header">
+            <div class="row sidebar-heading border-header m-t-10 p-t-10">
               <!-- <div class="col-md-2" style="margin-top: 15px;">
                        <i class="i-Arrow-Back-3" ></i>
                   </div> -->
-              <div class="col-md-11">
+              <div class="col-md-12 border-bottom-grey-lt">
                 <div class="scene-selection topheadshot" style="font-weight: 400 !important">
-                  <h5 class="scenebreak">Scene Shot-List</h5>
+                  <!-- <h5 class="scenebreak">Scene Shot-List</h5> -->
                   <!--<mat-form-field appearance="fill">-->
                   <mat-select class="matselect" [(value)]="selectedSceneId"
                     (selectionChange)="sceneChange(selectedSceneId)">
@@ -207,9 +260,8 @@
                     <div class="fancy-scrollbar scenelist">
                       <mat-option [value]="scene.value" *ngFor="let scene of allScenesList; let i = index"
                         style="border-bottom: 0.5px solid #bbbbbb82;">
-                        <div class="scenename">
-                          <span >{{i+1}}. </span>
-                          <a class="sceneAtag">{{scene.viewValue}}</a>
+                        <div class="scenename text-uppercase">
+                          <a class="sceneAtag">SC {{i+1}}  &nbsp; {{scene.viewValue}}</a>
                         </div>
                       </mat-option>
                     </div>
@@ -227,6 +279,7 @@
                   <li class="slugline" (click)="selectSlugLine(slugline.slugline_id)"
                     [ngClass]="{ 'selectedslug': slugline.slugline_id == choosenSlugLine }">
                     <a href="javascript:void(0)">
+                      <!-- {{slugline.slugline_heading.numbering}} {{slugline.slugline_heading.content.en}} -->
                       {{slugline.slugline_heading.content.en}}
                     </a>
                   </li>

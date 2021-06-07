@@ -4,6 +4,9 @@ import {ShareService} from '../../../share.service';
 import { ProjectService } from '@app/shared/services/project.service';
 import { BreakdownService } from '@app/shared/services/breakdown.service';
 import { AuthService } from '@app/shared/services/auth.service';
+import { EncrDecrService } from '@app/shared/services/encrypt.service';
+// import { Router, ActivatedRoute } from '@angular/router';
+import { environment } from '../../../../environments/environment';
 import { DomSanitizer } from '@angular/platform-browser';
 import { Router, ActivatedRoute } from '@angular/router';
 import { debug } from 'console';
@@ -37,6 +40,7 @@ export class BreakdownsummaryComponent implements OnInit {
   dbScenesObject: any;
   project_id: string = "";
   document_id: string = "";
+  document_name: string = "";
   screenplay_id: string = "";
   loadEditor: boolean = false;
   userChanged: boolean = false;
@@ -52,10 +56,40 @@ export class BreakdownsummaryComponent implements OnInit {
   elements: boolean=false
   sceneInfo: boolean=false
   notes: boolean=false
+  elm_extras: boolean=true
+  elm_stunts: boolean=true
+  elm_costumes: boolean=true
+  elm_vechicles: boolean=true
+  elm_props: boolean=true
+  elm_makeup: boolean=true
+  elm_sound: boolean=true
+  elm_effects: boolean=true
+  elm_equipment: boolean=true
+  elm_dressing: boolean=true
   createdDate : any;
   documentName: any;
   sceneCount: any;
   scenesList: any;
+  slugline_notes: any = [];
+
+  el_extras :any = [];
+  el_stunts :any = [];
+  el_costumes :any = [];
+  el_vechicles :any = [];
+  el_props :any = [];
+  el_makeup :any = [];
+  el_sound :any = [];
+  el_music :any = [];
+  el_specialeffects :any = [];
+  el_specialequipments :any = [];
+  el_setdressing :any = [];
+  SetDressing :any = [];
+
+  ChkScDtl: any;
+  ChkCstMem: any;
+  ChkScNts: any;
+  ChkScBrk: any;
+  ChkSlBrk: any;
 //   scenesList:[
 //       {
 //         scenesList: [
@@ -850,6 +884,7 @@ export class BreakdownsummaryComponent implements OnInit {
     private authService: AuthService,
     private projectService: ProjectService,
     private sanitized: DomSanitizer,
+    private EncryptService: EncrDecrService,
     private Activatedroute:ActivatedRoute
   ) { }
 
@@ -859,8 +894,29 @@ export class BreakdownsummaryComponent implements OnInit {
       // this.document_id = params.get('document_id'); 
       this.project_id = localStorage.getItem('projectId');
       this.document_id = localStorage.getItem('documentId');
+      this.document_name = localStorage.getItem('documentName');
       this.fetchScenes();
     });
+
+    /*
+    var encrypted = this.EncryptService.set(environment.wpsEncryptKey, 'password@123456');
+    var decrypted = this.EncryptService.get(environment.wpsEncryptKey, encrypted);
+
+    console.log('Encrypted :' + encrypted);
+    console.log('Decrypted :' + decrypted);
+    */
+
+    // TO MAKE ALL FILTERS CHECKED BY DEFAULT 
+    this.ChkScDtl = true;
+    this.ChkCstMem = true;
+    this.ChkScNts = true;
+    this.ChkScBrk = true;
+    this.ChkSlBrk = true;
+    this.sceneDetails();
+    this.sceneElements();
+    this.sceneNotes();
+    this.sceneBreak();
+    this.sluglineBreak();
 
     // // this.summarray = this.sluglineList; 
     // this.infarray = this.scenesList;
@@ -882,14 +938,14 @@ export class BreakdownsummaryComponent implements OnInit {
       this.sluglinePageBreak=!this.sluglinePageBreak
     }
 
-     castMembers()
+    sceneElements()
     {
       this.elements=!this.elements
     }
 
     sceneDetails()
     {
-      this.sceneInfo=!this.sceneInfo
+      this.sceneInfo=!this.sceneInfo;
     }
     sceneNotes()
     {
@@ -911,7 +967,7 @@ export class BreakdownsummaryComponent implements OnInit {
       html2canvas(data).then(canvas => {
   
         var margin = 2;
-        var imgWidth = 220 - 2 * margin;
+        var imgWidth = 213 - 2 * margin;
   
         var pageHeight = 295;
         var imgHeight = ((canvas.height * imgWidth / canvas.width));
@@ -1007,19 +1063,54 @@ export class BreakdownsummaryComponent implements OnInit {
             }
             this.dbScenesObject = dbScenesObject;
             this.scenesList = scenesList;
+            console.log('Printing Scenes List: ',scenesList);
             this.createdDate = this.dbScenesObject.created_at;  
             this.documentName = this.dbScenesObject.documentname; 
             this.sceneCount = this.scenesList.length;
-            console.log(this.scenesList.length);
-            console.log(scenesList);
+            
+            for(let SceneObject of this.scenesList) {
+              let SceneBody = SceneObject.scene_body;
+              var sl_key = 0;
+              let Slugline_Notes = [];
+              for(let Sluglines of SceneBody) {
+                
+                for(let SluglineBody of Sluglines.slugline_body) {
+                  if(SluglineBody.type == "note"){
+                    // let Slugline_Notes = SluglineBody.content.en;
+                    
+                    // var encrypted = this.EncryptService.set(environment.wpsEncryptKey, 'password@123456');
+                    var Decrypted_Slugline_Notes = this.EncryptService.get(environment.wpsEncryptKey, SluglineBody.content.en);
+                    this.slugline_notes[sl_key] = Decrypted_Slugline_Notes;
+
+                    /* Sample Push of Slugline Notes to be displayed -- Not used this method since we have achieved in for loop itself using sl_key as above */
+                    // Slugline_Notes.push({
+                    //   'keyId': sl_key,
+                    //   'notes': Decrypted_Slugline_Notes
+                    // });
+                    
+                    
+                  }
+                }
+                sl_key++;
+              }
+              console.log('Printing Slugline_Notes: ',Slugline_Notes);
+              /* Sample Slugline Notes to be displayed -- Not used this method since we have achieved in for loop itself*/
+              // this.slugline_notes[0] = "Krithik Roshan getting up from his seat and making his way towards Jothabhai's tent";
+              // this.slugline_notes[1] = "Jothabhai is waiting in her luxury netted couch with traditional bridal costume";
+
+              
+            }
+            this.SetDressing = this.el_setdressing
+            // console.log('Set Dressing-',this.SetDressing);
+            // console.log(scenesList);
             this.editorContent = "";
             for (let [key, sceneObject] of Object.entries(scenesList)) {
-                if(sceneObject['htmlcontent']!=undefined) {
-                    this.editorContent += sceneObject['htmlcontent'];
-                }
+              if(sceneObject['htmlcontent']!=undefined) {
+                this.editorContent += sceneObject['htmlcontent'];
+              }
             }
-
-            console.log(this.editorContent);
+            
+            // console.log(this.editorContent);
           }
         }
         //sample content to load and test
@@ -1033,11 +1124,39 @@ export class BreakdownsummaryComponent implements OnInit {
   }
   
   printToCart(printSectionId: string){
+    // window.print();
+    // return false;
     let popupWinindow
     let innerContents = document.getElementById(printSectionId).innerHTML;
     popupWinindow = window.open('', '_blank', 'width=600,height=700,scrollbars=no,menubar=no,toolbar=no,location=no,status=no,titlebar=no');
     popupWinindow.document.open();
-    popupWinindow.document.write('<html><head><link rel="stylesheet" type="text/css" href="style.css" /></head><body onload="window.print()">' + innerContents + '</html>');
+    popupWinindow.document.write('<html><head><link rel="stylesheet" type="text/css" href="src/assets/css/style.css" /></head><body onload="window.print()">' + innerContents + '</html>');
+    popupWinindow.document.write(`<style>
+    .col-print-1 {width:8%;  float:left;}
+    .col-print-2 {width:16%; float:left;}
+    .col-print-3 {width:25%; float:left;}
+    .col-print-4 {width:33%; float:left;}
+    .col-print-5 {width:42%; float:left;}
+    .col-print-6 {width:50%; float:left;}
+    .col-print-7 {width:58%; float:left;}
+    .col-print-8 {width:66%; float:left;}
+    .col-print-9 {width:75%; float:left;}
+    .col-print-10{width:83%; float:left;}
+    .col-print-11{width:92%; float:left;}
+    .col-print-12{width:100%; float:left;}
+
+
+    .text-center { text-align: center; }
+    .text-bold { font-weight: bold; }
+    .text-capitalize { text-transform: capitalize; }
+    .text-uppercase { text-transform: uppercase; }
+    .pull-margin-top-10 { margin-top: -10px; }
+    .no-margin-bottom { margin-bottom: 0px; }
+    .semi-letter-spacing { letter-spacing: 0.5px; }
+    .full-border { border: 1px solid; }
+    .red {background: yellow; color: #FFF;}
+    </style>`);
+    // popupWinindow.document.write(innerContents);
     popupWinindow.document.close();
 }
 

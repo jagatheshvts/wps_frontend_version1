@@ -1,0 +1,100 @@
+.modal-content{
+  width: 150% !important;
+  margin-left: -50px !important;;
+}
+
+.picking{
+  // margin-left: 15px;
+  // margin-right: 5px;
+  display: flex;
+  padding: 5px;
+
+}
+
+.elein{
+  border: none;
+  border-bottom: 1px solid #ddd;
+  border-radius: 3px;
+  padding: 10px 5px 0px 10px;
+  margin: -15px 0px 0px 15px;
+  outline: none;
+  color: #47404fc9 !important;
+}
+
+.quntity {
+  padding-right: 10px;
+  display: flex;
+}
+
+.modal-header {
+  display: flex !important;
+  align-items: flex-start !important;
+  justify-content: space-between !important;
+  padding: 30px 15px 5px 15px !important;
+  border-bottom: none !important;
+}
+
+#myInput {
+  background-position: 10px 12px !important;
+  background-repeat: no-repeat !important;
+  width: 67% !important;
+  //font-size: 16px;
+  padding: 4px 4px 4px 4px !important;
+  border: 1px solid #ddd !important; 
+  margin-bottom: 12px !important;
+  margin-left: 12px !important;
+  border-right-width: 0px !important; 
+  border-left-width: 0px !important;
+  border-top-width: 0px !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  color: #47404fc9 !important;
+  text-transform: uppercase !important;
+
+}
+
+#myInput2{
+  background-position: 10px 12px !important;
+  background-repeat: no-repeat !important;
+  width: 67% !important;
+  //font-size: 16px;
+  padding: 4px 4px 4px 4px !important;
+  border: 1px solid #ddd !important;
+  margin-bottom: 12px !important;
+  margin-left: 12px !important;
+  border-right-width: 0px !important;
+  border-left-width: 0px !important;
+  border-top-width: 0px !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  color: #47404fc9 !important;
+  text-transform: uppercase !important;
+  
+}
+
+.catName{
+  margin: -5px 0px 0px 15px !important;
+  background-color: transparent !important;
+  padding: 0px !important;
+  text-decoration: none !important;
+  font-size: 15px !important;
+  color: black !important;
+  display: block !important;
+}
+
+.selecat{
+  display: flex;
+  padding: 15px;
+}
+
+.selecat:hover{
+  background-color:#dddddd57 ;
+}
+
+.selected {
+  background-color: #dddddda8;
+}
+
+// .selectedName{
+//   width: 10px !important;
+// }
