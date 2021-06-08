@@ -451,6 +451,7 @@ export class BreakdownComponent implements OnInit {
     //console.log("sceneList", selectedSceneList);
 
     /************To update Elements in selected slugline level *****************************/
+    //alert(selectedCategoryName);
     var selectedSluglineList = this.selectedSlugline;
     var elements_data = { "count": selectedItem.count, "name": selectedItem.name, "elementName": selectedItem.elementName, "position": selectedItem.position, "id": selectedItem.id, "selectedCategory": this.selectedTagCategory };
     var tempObject = { [selectedCategoryName]: [selectedElementText] };
@@ -475,90 +476,143 @@ export class BreakdownComponent implements OnInit {
         selectedSluglineList["slugline_elements_data"].splice(elementDataIndex, 1);
       }
     }
-
-    if (!selectedSluglineList.hasOwnProperty("slugline_elements")) {
-      if (selectedActionType == "Create" || selectedActionType == "Edit") {
-        selectedSluglineList["slugline_elements"] = [];
-        selectedSluglineList["slugline_elements"].push(tempObject);
+    //For characters, push in "slugline_characters" key
+    if(selectedCategoryName == "character")
+    {
+      if (!selectedSluglineList.hasOwnProperty("slugline_characters")) {
+        if (selectedActionType == "Create" || selectedActionType == "Edit") {
+          selectedSluglineList["slugline_characters"] = [];
+          selectedSluglineList["slugline_characters"].push(selectedElementText);
+        }
       }
-    }
 
-    var elementLength = selectedSluglineList["slugline_elements"].length;
-    if (elementLength == 0) {
-      if (selectedActionType == "Create" || selectedActionType == "Edit") {
-        selectedSluglineList["slugline_elements"].push(tempObject);
-      }
-    } else {
-      var checkElementExist = false;
-      for (var i = 0; i < elementLength; i++) {
-        if (selectedSluglineList["slugline_elements"][i].hasOwnProperty(selectedCategoryName)) {
-          checkElementExist = true;
-          var checkElementTextExist = selectedSluglineList["slugline_elements"][i][selectedCategoryName].includes(selectedElementText);
-          if (!checkElementTextExist) {
-            if (selectedActionType == "Create" || selectedActionType == "Edit") {
-              selectedSluglineList["slugline_elements"][i][selectedCategoryName].push(selectedElementText);
-            }
-          } else {
-            if (selectedActionType == "Remove") {
-              const index = selectedSluglineList["slugline_elements"][i][selectedCategoryName].indexOf(selectedElementText);
-              if (index > -1) {
-                selectedSluglineList["slugline_elements"][i][selectedCategoryName].splice(index, 1);
-              }
+      if (selectedSluglineList.hasOwnProperty("slugline_characters")) {
+        var checkElementTextExist = selectedSluglineList["slugline_characters"].includes(selectedElementText);
+        if (!checkElementTextExist) {
+          if (selectedActionType == "Create" || selectedActionType == "Edit") {
+            selectedSluglineList["slugline_characters"].push(selectedElementText);
+          }
+        } else {
+          if (selectedActionType == "Remove") {
+            const index = selectedSluglineList["slugline_characters"].indexOf(selectedElementText);
+            if (index > -1) {
+              selectedSluglineList["slugline_characters"].splice(index, 1);
             }
           }
         }
       }
-      if (!checkElementExist) {
+      
+
+    }
+    else
+    {
+      if (!selectedSluglineList.hasOwnProperty("slugline_elements")) {
         if (selectedActionType == "Create" || selectedActionType == "Edit") {
+          selectedSluglineList["slugline_elements"] = [];
           selectedSluglineList["slugline_elements"].push(tempObject);
         }
       }
-      selectedSluglineList["breakdown_reset"] = "N";
-      //if user changes category in edit mode, selected text will be pushed to new categoryname, remove text from previous category
-      if (selectedActionType == "Edit") {
-        if (previousElementData.selectedCategory.id !== elements_data.selectedCategory.id) {
-          console.log("User changed category==>", previousElementData.selectedCategory.id, elements_data.selectedCategory.id);
-          var prevCategoryName = previousElementData.selectedCategory.name.split(" ").join("").toLowerCase();
-          var elementNewLength = selectedSluglineList["slugline_elements"].length;
-          for (var i = 0; i < elementNewLength; i++) {
-            if (selectedSluglineList["slugline_elements"][i].hasOwnProperty(prevCategoryName)) {
-              const index = selectedSluglineList["slugline_elements"][i][prevCategoryName].indexOf(selectedElementText);
+  
+      var elementLength = selectedSluglineList["slugline_elements"].length;
+      if (elementLength == 0) {
+        if (selectedActionType == "Create" || selectedActionType == "Edit") {
+          selectedSluglineList["slugline_elements"].push(tempObject);
+        }
+      } else {
+        var checkElementExist = false;
+        for (var i = 0; i < elementLength; i++) {
+          if (selectedSluglineList["slugline_elements"][i].hasOwnProperty(selectedCategoryName)) {
+            checkElementExist = true;
+            var checkElementTextExist = selectedSluglineList["slugline_elements"][i][selectedCategoryName].includes(selectedElementText);
+            if (!checkElementTextExist) {
+              if (selectedActionType == "Create" || selectedActionType == "Edit") {
+                selectedSluglineList["slugline_elements"][i][selectedCategoryName].push(selectedElementText);
+              }
+            } else {
+              if (selectedActionType == "Remove") {
+                const index = selectedSluglineList["slugline_elements"][i][selectedCategoryName].indexOf(selectedElementText);
+                if (index > -1) {
+                  selectedSluglineList["slugline_elements"][i][selectedCategoryName].splice(index, 1);
+                }
+              }
+            }
+          }
+        }
+        if (!checkElementExist) {
+          if (selectedActionType == "Create" || selectedActionType == "Edit") {
+            selectedSluglineList["slugline_elements"].push(tempObject);
+          }
+        }
+        selectedSluglineList["breakdown_reset"] = "N";
+        //if user changes category in edit mode, selected text will be pushed to new categoryname, remove text from previous category
+        if (selectedActionType == "Edit") {
+          if (previousElementData.selectedCategory.id !== elements_data.selectedCategory.id) {
+            console.log("User changed category==>", previousElementData.selectedCategory.id, elements_data.selectedCategory.id);
+            var prevCategoryName = previousElementData.selectedCategory.name.split(" ").join("").toLowerCase();
+            if(prevCategoryName == "character")
+            {
+              const index = selectedSluglineList["slugline_characters"].indexOf(selectedElementText);
               if (index > -1) {
-                selectedSluglineList["slugline_elements"][i][prevCategoryName].splice(index, 1);
+                selectedSluglineList["slugline_characters"].splice(index, 1);
+              }
+            }
+            else {
+              var elementNewLength = selectedSluglineList["slugline_elements"].length;
+              for (var i = 0; i < elementNewLength; i++) {
+                if (selectedSluglineList["slugline_elements"][i].hasOwnProperty(prevCategoryName)) {
+                  const index = selectedSluglineList["slugline_elements"][i][prevCategoryName].indexOf(selectedElementText);
+                  if (index > -1) {
+                    selectedSluglineList["slugline_elements"][i][prevCategoryName].splice(index, 1);
+                  }
+                }
               }
             }
           }
         }
       }
     }
+    
 
     /************To update Elements in selected slugline level *****************************/
 
     /************To update Elements in scene level *****************************/
-    var elementLength = selectedSceneList["elements"].length;
-    if (elementLength == 0) {
-      //console.log("selectedJson", selectedJson);
-      //console.log("selectedTagCategory", this.selectedTagCategory);
-      var tempObject = { [selectedCategoryName]: [selectedElementText] };
-      selectedSceneList["elements"].push(tempObject);
-    } else {
-      //console.log(selectedCategoryName);
-      var checkElementExist = false;
-      for (var i = 0; i < elementLength; i++) {
-        if (selectedSceneList["elements"][i].hasOwnProperty(selectedCategoryName)) {
-          checkElementExist = true;
-          //console.log("same element");
-          var checkElementTextExist = selectedSceneList["elements"][i][selectedCategoryName].includes(selectedElementText);
-          if (!checkElementTextExist) {
-            selectedSceneList["elements"][i][selectedCategoryName].push(selectedElementText);
+    if(selectedCategoryName == "character")
+    {
+      var checkElementTextExist = selectedSceneList["characters"].includes(selectedElementText);
+        if (!checkElementTextExist) {
+          if (selectedActionType == "Create" || selectedActionType == "Edit") {
+            selectedSceneList["characters"].push(selectedElementText);
           }
         }
-      }
-      if (!checkElementExist) {
+    }
+    else 
+    {
+      var elementLength = selectedSceneList["elements"].length;
+      if (elementLength == 0) {
+        //console.log("selectedJson", selectedJson);
+        //console.log("selectedTagCategory", this.selectedTagCategory);
         var tempObject = { [selectedCategoryName]: [selectedElementText] };
         selectedSceneList["elements"].push(tempObject);
+      } else {
+        //console.log(selectedCategoryName);
+        var checkElementExist = false;
+        for (var i = 0; i < elementLength; i++) {
+          if (selectedSceneList["elements"][i].hasOwnProperty(selectedCategoryName)) {
+            checkElementExist = true;
+            //console.log("same element");
+            var checkElementTextExist = selectedSceneList["elements"][i][selectedCategoryName].includes(selectedElementText);
+            if (!checkElementTextExist) {
+              selectedSceneList["elements"][i][selectedCategoryName].push(selectedElementText);
+            }
+          }
+        }
+        if (!checkElementExist) {
+          var tempObject = { [selectedCategoryName]: [selectedElementText] };
+          selectedSceneList["elements"].push(tempObject);
+        }
       }
     }
+    
     /************To update Elements in scene level *****************************/
 
     selectedSluglineList["slugline_breakdown_htmlcontent"] = this.EncryptService.set(environment.wpsEncryptKey, this.removedHeaderHtml + $(".sceneTaggingSelector").html());

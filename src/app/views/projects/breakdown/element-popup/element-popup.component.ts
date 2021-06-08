@@ -24,7 +24,7 @@ export class ElementPopupComponent implements OnInit {
   masterElements = [
     {
       id: 1,
-      name: 'Cast members',
+      name: 'Character',
       color: '#71409C'
     },
     {

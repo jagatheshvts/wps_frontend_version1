@@ -399,7 +399,7 @@ export class EditorComponent implements OnInit {
     // console.log("GetImportData", Datas)
 
     var divID0 = uuid.v4();
-    this.BindImport = '<div class="divblottype_6" data-block="scenetitle" id="'+divID0+'" data-scenetitle="1">Scene Heading 1</div>'
+    this.BindImport = '<div class="divblottype_6" data-block="scenetitle" id="ST_'+divID0+'" data-scenetitle="1">Scene Heading 1</div>'
 
     Datas.forEach((element, index) => {
 
@@ -414,24 +414,24 @@ export class EditorComponent implements OnInit {
       if (element.$.Type == "Scene Heading") {
         if (isKeyPresent) {
           // console.log(element.$.Number);
-          this.BindImport += '<div class="divblottype_0" data-block="slugline" id="' + divID + '" data-sceneslugnumber="1.'+element.$.Number+'" data-slugline="'+element.$.Number+'">' + element.Text[0] + '</div>';
+          this.BindImport += '<div class="divblottype_0" data-block="slugline" id="SL_' + divID + '" data-sceneslugnumber="1.'+element.$.Number+'" data-slugline="'+element.$.Number+'">' + element.Text[0] + '</div>';
 
           // this.BindImport += '<div class="divblottype_0" data-block="slugline" id="' + divID + '" data-sceneslugnumber="1.1" data-slugline="1">' + element.Text[0] + '</div>';
         }
       }
       if (element.$.Type == "Action") {
         if (isKeyPresent) {
-          this.BindImport += '<div class="divblottype_1" data-block="action" id="' + divID + '">' + element.Text[0] + '</div>';
+          this.BindImport += '<div class="divblottype_1" data-block="action" id="A_' + divID + '">' + element.Text[0] + '</div>';
         }
       }
       if (element.$.Type == "Character") {
         if (isKeyPresent) {
-          this.BindImport += '<div class="divblottype_2" data-block="character" id="' + divID + '">' + element.Text[0] + '</div>';
+          this.BindImport += '<div class="divblottype_2" data-block="character" id="C_' + divID + '">' + element.Text[0] + '</div>';
         }
       }
       if (element.$.Type == "Dialogue") {
         if (isKeyPresent) {
-          this.BindImport += '<div class="divblottype_4" data-block="dialogue" id="' + divID + '">' + element.Text[0] + '</div>';
+          this.BindImport += '<div class="divblottype_4" data-block="dialogue" id="D_' + divID + '">' + element.Text[0] + '</div>';
         }
       }
       // if (element.$.Type == "") {

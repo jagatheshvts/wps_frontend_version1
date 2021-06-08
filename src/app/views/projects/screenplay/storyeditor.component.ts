@@ -232,7 +232,8 @@ export class StoryeditorComponent {
       paranthetical: { value: 3, name: 'paranthetical', shortkey: 'P', description: 'Parenthetical' },
       dialogue: { value: 4, name: 'dialogue', shortkey: 'D', description: 'Dialogue' },
       transition: { value: 5, name: 'transition', shortkey: 'R', description: 'Transition' },
-      note: { value: 7, name: 'note', shortkey: 'N', description: 'Notes' }
+      note: { value: 7, name: 'note', shortkey: 'N', description: 'Notes' },
+      synopsis: { value: 8, name: 'synopsis', shortkey: 'Y', description: 'Synopsis' }
     };
 
     StoryeditorComponent.BlotTypesMarginHeight = {
@@ -243,7 +244,8 @@ export class StoryeditorComponent {
       paranthetical: 0,
       dialogue: 0,
       transition: 0,
-      note: 32
+      note: 32,
+      synopsis: 32
     };
 
     StoryeditorComponent.PopupBlotTypes = [
@@ -254,7 +256,8 @@ export class StoryeditorComponent {
       { id: 3, value: 'Parenthetical' },
       { id: 4, value: 'Dialogue' },
       { id: 5, value: 'Transition' },
-      { id: 7, value: 'Note' }
+      { id: 7, value: 'Note' },
+      { id: 8, value: 'Synopsis' }
     ];
 
     StoryeditorComponent.popupTypes = {
@@ -933,12 +936,15 @@ export class StoryeditorComponent {
             sluglineBodyTempArray.push(tempBodyTypeJson); //start
             if (blockType == "character") {
               let characterName = domNodeObject.innerHTML.replace(/(<([^>]+)>)/gi, "").toLowerCase();
-              if (sluglineCharacterTempArray.indexOf(characterName) === -1) {
-                sluglineCharacterTempArray.push(characterName);
+              if (!characterName.includes('(v.o.)')) { 
+                if (sluglineCharacterTempArray.indexOf(characterName) === -1) {
+                  sluglineCharacterTempArray.push(characterName);
+                }
+                if (sceneTempCharacterArray.indexOf(characterName) === -1) {
+                  sceneTempCharacterArray.push(characterName);
+                }
               }
-              if (sceneTempCharacterArray.indexOf(characterName) === -1) {
-                sceneTempCharacterArray.push(characterName);
-              }
+              
             }
           }
           sluglineHTMLTempString += domNodeObject.outerHTML;
@@ -1225,6 +1231,11 @@ export class StoryeditorComponent {
               nextBlot = StoryeditorComponent.BlotTypes.slugline.name;
               popupType = StoryeditorComponent.popupTypes.SluglineType.name;
               break;
+            
+            case StoryeditorComponent.BlotTypes.synopsis.name:
+              nextBlot = StoryeditorComponent.BlotTypes.slugline.name;
+              popupType = StoryeditorComponent.popupTypes.SluglineType.name;
+              break;
 
             case StoryeditorComponent.BlotTypes.character.name:
               nextBlot = StoryeditorComponent.BlotTypes.dialogue.name;
@@ -1402,7 +1413,7 @@ export class StoryeditorComponent {
           if (blotType === StoryeditorComponent.BlotTypes.transition.value || blotType === StoryeditorComponent.BlotTypes.slugline.value && nextPopup === StoryeditorComponent.popupTypes.SluglineType.name || blotType === StoryeditorComponent.BlotTypes.character.value && nextPopup === StoryeditorComponent.popupTypes.Character.name) {
             offset = offset1;
           }
-          else if (blotType === StoryeditorComponent.BlotTypes.scenetitle.value || blotType === StoryeditorComponent.BlotTypes.action.value || blotType === StoryeditorComponent.BlotTypes.dialogue.value || blotType === StoryeditorComponent.BlotTypes.paranthetical.value || blotType === StoryeditorComponent.BlotTypes.note.value) {
+          else if (blotType === StoryeditorComponent.BlotTypes.scenetitle.value || blotType === StoryeditorComponent.BlotTypes.action.value || blotType === StoryeditorComponent.BlotTypes.dialogue.value || blotType === StoryeditorComponent.BlotTypes.paranthetical.value || blotType === StoryeditorComponent.BlotTypes.note.value || blotType === StoryeditorComponent.BlotTypes.synopsis.value) {
             StoryeditorComponent.closePopupList();
           }
           else {
@@ -2301,23 +2312,32 @@ export class StoryeditorComponent {
         processSplit(' and ');
       }
       else {
-        addChar(c);
+        if(result.characterAp == "(V.O.)")
+        {
+          addChar(c, false);
+        }
+        else {
+          addChar(c, true);
+        }
+        
       }
 
       function processSplit(s1) {
         var ls = c.split(s1);
         for (var x = 0; x < ls.length; x++) {
-          addChar(ls[x]);
+          addChar(ls[x], true);
         }
       }
 
-      function addChar(c) {
+      function addChar(c, pushIntoArray) {
         c = c ? c.trim().toUpperCase() : null;
         if (c) {
           if (!result.character) {
             result.character = [];
           }
-          result.character.push(c);
+          if(pushIntoArray){
+            result.character.push(c);
+          }
         }
       }
     }
