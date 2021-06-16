@@ -363,17 +363,7 @@ export class StoryeditorComponent {
         }
       },
       toolbar: {
-        container: '#toolbar',
-        /*handlers: {
-          'scenetitle': StoryeditorComponent.handlerSceneBlot,
-          'slugline': StoryeditorComponent.handlerSluglineBlot,
-          'action': StoryeditorComponent.handlerActionBlot,
-          'character': StoryeditorComponent.handlerCharacterBlot,
-          'paranthetical': StoryeditorComponent.handlerParenthicalBlot,
-          'dialogue': StoryeditorComponent.handlerDialogueBlot,
-          'transition': StoryeditorComponent.handlerTransitionBlot,
-          'note': StoryeditorComponent.handlerNoteBlot,
-        }*/
+        container: '#toolbar'
       },
       clipboard: {
         matchVisual: false
@@ -384,52 +374,6 @@ export class StoryeditorComponent {
     }
     this.createCustomEditorBlots();
   }
-
-  static handlerSceneBlot = function () {
-    //console.log("handlerSceneBlot called");
-    var selection = this.quill.getSelection();
-    var node = StoryeditorComponent.getCurrentBlot(this.quill, selection.index);
-    //console.log("node==>");
-    //console.log(node);
-    StoryeditorComponent.insertEmbed(this.quill, '', 'scenetitle', true);
-  }
-  static handlerSluglineBlot = function () {
-    //console.log("handlerSluglineBlot called");
-    var selection = this.quill.getSelection();
-    var node = StoryeditorComponent.getCurrentBlot(this.quill, selection.index);
-    //console.log("node==>");
-    //console.log(node);
-    StoryeditorComponent.insertEmbed(this.quill, '', 'slugline', true);
-  }
-  static handlerActionBlot = function () {
-    //console.log("handlerActionBlot called");
-    var selection = this.quill.getSelection();
-    var node = StoryeditorComponent.getCurrentBlot(this.quill, selection.index);
-    //console.log("node==>");
-    //console.log(node);
-    StoryeditorComponent.insertEmbed(this.quill, '', 'action', true);
-  }
-  static handlerCharacterBlot = function () {
-    //console.log("handlerCharacterBlot called");
-    StoryeditorComponent.insertEmbed(this.quill, '', 'character', true);
-  }
-  static handlerParenthicalBlot = function () {
-    //console.log("handlerParenthicalBlot called");
-    StoryeditorComponent.insertEmbed(this.quill, '', 'paranthetical', true);
-  }
-  static handlerDialogueBlot = function () {
-    //console.log("handlerDialogueBlot called");
-    StoryeditorComponent.insertEmbed(this.quill, '', 'dialogue', true);
-  }
-  static handlerTransitionBlot = function () {
-    //console.log("handlerTransitionBlot called");
-    StoryeditorComponent.insertEmbed(this.quill, '', 'transition', true);
-  }
-  static handlerNoteBlot = function () {
-    //console.log("handlerNoteBlot called");
-    StoryeditorComponent.insertEmbed(this.quill, '', 'note', true);
-  }
-
 
   createCustomEditorBlots() {
     //console.log(StoryeditorComponent.BlotTypes);
@@ -551,11 +495,12 @@ export class StoryeditorComponent {
                 });
               }
               if (exists) {
-                //console.log('blot alreadyExists');
+                console.log('blot alreadyExists');
                 delete match.attributes.id;
               }
             } else {
-              delete match.attributes.id;
+              //console.log("delete - 502 line number", match);
+              //delete match.attributes.id;
             }
           }
 
@@ -725,8 +670,9 @@ export class StoryeditorComponent {
 
     var currentSluglineNumber, prevSluglineNumber;
     var sluglineOffsetHeight = 0;
-    var sluglineTempObject = { "slugline_id": "", "slugline_pages": "", "sl_offset_height": 0, "slugline_locations": [], "slugline_count": [], "slugline_characters": [], "slugline_elements": [], "slugline_elements_data": [], "slugline_heading": {}, "slugline_body": [], "slugline_htmlcontent": "", "slugline_breakdown_htmlcontent": "", "breakdown_reset": "N" };
+    var sluglineTempObject = { "slugline_id": "", "slugline_pages": "", "sl_offset_height": 0, "slugline_locations": [], "slugline_count": [], "slugline_characters": [], "slugline_elements": [], "slugline_elements_data": [], "slugline_heading": {}, "slugline_body": [], "slugline_htmlcontent": "", "slugline_breakdown_htmlcontent": "", "breakdown_reset": "N", "slugline_synopsis": {}, "slugline_notes": {} };
     var sluglineBodyTempArray = [], sluglineLocationTempArray = [], sluglineCountTempArray = [], sluglineCharacterTempArray = [];
+    var sluglineSynopsisTempArray = {}, sluglineNotesTempArray = {};
     var sluglineHTMLTempString = "";
     var initialSluglineObject = "";
     var sceneId, sluglineId;
@@ -775,11 +721,14 @@ export class StoryeditorComponent {
             sluglineTempObject["slugline_locations"] = sluglineLocationTempArray;
             sluglineTempObject["slugline_count"] = sluglineCountTempArray;
             sluglineTempObject["slugline_characters"] = sluglineCharacterTempArray;
+            sluglineTempObject["slugline_synopsis"] = sluglineSynopsisTempArray;
+            sluglineTempObject["slugline_notes"] = sluglineNotesTempArray;
             tempSluglineArray.push(sluglineTempObject);//insert previous slugline temp json top main json object
 
             sluglineBodyTempArray = [], sluglineLocationTempArray = [], sluglineCountTempArray = [], sluglineCharacterTempArray = [];
+            sluglineSynopsisTempArray = {}, sluglineNotesTempArray = {};
             sluglineHTMLTempString = "";
-            sluglineTempObject = { "slugline_id": "", "slugline_pages": "", "sl_offset_height": 0, "slugline_locations": [], "slugline_count": [], "slugline_characters": [], "slugline_elements": [], "slugline_elements_data": [], "slugline_heading": {}, "slugline_body": [], "slugline_htmlcontent": "", "slugline_breakdown_htmlcontent": "", "breakdown_reset": "N" };
+            sluglineTempObject = { "slugline_id": "", "slugline_pages": "", "sl_offset_height": 0, "slugline_locations": [], "slugline_count": [], "slugline_characters": [], "slugline_elements": [], "slugline_elements_data": [], "slugline_heading": {}, "slugline_body": [], "slugline_htmlcontent": "", "slugline_breakdown_htmlcontent": "", "breakdown_reset": "N", "slugline_synopsis": {}, "slugline_notes": {} };
 
             sceneTitleTempObject["scene_body"] = tempSluglineArray;
             sceneTitleTempObject["htmlcontent"] = encryptServiceObject.set(environment.wpsEncryptKey, sceneTitleHTMLTempString);
@@ -848,11 +797,14 @@ export class StoryeditorComponent {
               sluglineTempObject["slugline_locations"] = sluglineLocationTempArray;
               sluglineTempObject["slugline_count"] = sluglineCountTempArray;
               sluglineTempObject["slugline_characters"] = sluglineCharacterTempArray;
+              sluglineTempObject["slugline_synopsis"] = sluglineSynopsisTempArray;
+              sluglineTempObject["slugline_notes"] = sluglineNotesTempArray;
               tempSluglineArray.push(sluglineTempObject);//insert previous slugline temp json top main json object
 
               sluglineBodyTempArray = [], sluglineLocationTempArray = [], sluglineCountTempArray = [], sluglineCharacterTempArray = [];
+              sluglineSynopsisTempArray = {}, sluglineNotesTempArray = {};
               sluglineHTMLTempString = "";
-              sluglineTempObject = { "slugline_id": "", "slugline_pages": "", "sl_offset_height": 0, "slugline_locations": [], "slugline_count": [], "slugline_characters": [], "slugline_elements": [], "slugline_elements_data": [], "slugline_heading": {}, "slugline_body": [], "slugline_htmlcontent": "", "slugline_breakdown_htmlcontent": "", "breakdown_reset": "N" };
+              sluglineTempObject = { "slugline_id": "", "slugline_pages": "", "sl_offset_height": 0, "slugline_locations": [], "slugline_count": [], "slugline_characters": [], "slugline_elements": [], "slugline_elements_data": [], "slugline_heading": {}, "slugline_body": [], "slugline_htmlcontent": "", "slugline_breakdown_htmlcontent": "", "breakdown_reset": "N", "slugline_synopsis": {}, "slugline_notes": {} };
             }
             var sluglineScript = StoryeditorComponent.getSluglineHeadingInfo(domNodeObject.innerHTML.replace(/(<([^>]+)>)/gi, ""));
             //console.log(sluglineScript);
@@ -946,6 +898,14 @@ export class StoryeditorComponent {
               }
               
             }
+            if(blockType == "synopsis")
+            {
+              sluglineSynopsisTempArray = tempBodyTypeJson;
+            }
+            else if(blockType == "note")
+            {
+              sluglineNotesTempArray = tempBodyTypeJson;
+            }
           }
           sluglineHTMLTempString += domNodeObject.outerHTML;
         }
@@ -982,6 +942,11 @@ export class StoryeditorComponent {
     sluglineTempObject["slugline_locations"] = sluglineLocationTempArray;
     sluglineTempObject["slugline_count"] = sluglineCountTempArray;
     sluglineTempObject["slugline_characters"] = sluglineCharacterTempArray;
+    //console.log(sluglineSynopsisTempArray);
+    //console.log(sluglineNotesTempArray);
+
+    sluglineTempObject["slugline_synopsis"] = sluglineSynopsisTempArray;
+    sluglineTempObject["slugline_notes"] = sluglineNotesTempArray;
     tempSluglineArray.push(sluglineTempObject);//insert previous slugline temp json top main json object
 
     sceneTitleTempObject["scene_body"] = tempSluglineArray;

@@ -174,14 +174,14 @@ export class EditorComponent implements OnInit {
   saveScenes(scenesObject: any) {
     //console.log("saveScenes function in editor comp");
     console.log(this.compscenes, scenesObject);
-    debugger
+    //debugger
     this.compscenes.forEach((element, index) => {
       console.log("scenesList :", element.scene_body);
       console.log("scenesObject :", scenesObject[index].scene_body);
 
       element.scene_body.forEach((element_1, index_1) => {
 
-        console.log(element_1.slugline_id,"=============",scenesObject[index].scene_body[index_1].slugline_id)
+        //console.log(element_1.slugline_id,"=============",scenesObject[index].scene_body[index_1].slugline_id)
         if (element_1.slugline_id == scenesObject[index].scene_body[index_1].slugline_id) {
           Object.assign(scenesObject[index].scene_body[index_1], { slugline_locations: element_1.slugline_locations });
         }
@@ -414,24 +414,24 @@ export class EditorComponent implements OnInit {
       if (element.$.Type == "Scene Heading") {
         if (isKeyPresent) {
           // console.log(element.$.Number);
-          this.BindImport += '<div class="divblottype_0" data-block="slugline" id="SL_' + divID + '" data-sceneslugnumber="1.'+element.$.Number+'" data-slugline="'+element.$.Number+'">' + element.Text[0] + '</div>';
+          this.BindImport += '<div class="divblottype_0" data-block="slugline" id="SL_' + index + '_' + divID + '" data-sceneslugnumber="1.'+element.$.Number+'" data-slugline="'+element.$.Number+'">' + element.Text[0] + '</div>';
 
           // this.BindImport += '<div class="divblottype_0" data-block="slugline" id="' + divID + '" data-sceneslugnumber="1.1" data-slugline="1">' + element.Text[0] + '</div>';
         }
       }
       if (element.$.Type == "Action") {
         if (isKeyPresent) {
-          this.BindImport += '<div class="divblottype_1" data-block="action" id="A_' + divID + '">' + element.Text[0] + '</div>';
+          this.BindImport += '<div class="divblottype_1" data-block="action" id="A_' + index + '_' + divID + '">' + element.Text[0] + '</div>';
         }
       }
       if (element.$.Type == "Character") {
         if (isKeyPresent) {
-          this.BindImport += '<div class="divblottype_2" data-block="character" id="C_' + divID + '">' + element.Text[0] + '</div>';
+          this.BindImport += '<div class="divblottype_2" data-block="character" id="C_' + index + '_' + divID + '">' + element.Text[0] + '</div>';
         }
       }
       if (element.$.Type == "Dialogue") {
         if (isKeyPresent) {
-          this.BindImport += '<div class="divblottype_4" data-block="dialogue" id="D_' + divID + '">' + element.Text[0] + '</div>';
+          this.BindImport += '<div class="divblottype_4" data-block="dialogue" id="D_' + index + '_' + divID + '">' + element.Text[0] + '</div>';
         }
       }
       // if (element.$.Type == "") {
@@ -449,7 +449,7 @@ export class EditorComponent implements OnInit {
     });
 
     //console.log("Imported HTML -----------> ", this.BindImport);
-    this.editorContent =this.BindImport;
+    this.editorContent = this.BindImport;
     this.moduleInnerLoading = false;
 
   }
