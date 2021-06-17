@@ -1122,39 +1122,96 @@ export class BreakdownsummaryComponent implements OnInit {
       }
     );
   }
+
+  printPage() {
+    window.print();
+  }
   
   printToCart(printSectionId: string){
     // window.print();
     // return false;
     let popupWinindow
     let innerContents = document.getElementById(printSectionId).innerHTML;
-    popupWinindow = window.open('', '_blank', 'width=600,height=700,scrollbars=no,menubar=no,toolbar=no,location=no,status=no,titlebar=no');
+    // popupWinindow = window.open('', '_blank', 'width=600,height=700,scrollbars=no,menubar=no,toolbar=no,location=no,status=no,titlebar=no');
+    popupWinindow = window.open('', '_blank');
     popupWinindow.document.open();
-    popupWinindow.document.write('<html><head><link rel="stylesheet" type="text/css" href="src/assets/css/style.css" /></head><body onload="window.print()">' + innerContents + '</html>');
+    popupWinindow.document.write('<!DOCTYPE html><html><head><link rel="stylesheet" href="node_modules/bootstrap/dist/css/bootstrap.css"><link rel="stylesheet" type="text/css" href="src/assets/css/print.css" /></head><body onload="window.print()">' + innerContents + '</html>');
     popupWinindow.document.write(`<style>
-    .col-print-1 {width:8%;  float:left;}
-    .col-print-2 {width:16%; float:left;}
-    .col-print-3 {width:25%; float:left;}
-    .col-print-4 {width:33%; float:left;}
-    .col-print-5 {width:42%; float:left;}
-    .col-print-6 {width:50%; float:left;}
-    .col-print-7 {width:58%; float:left;}
-    .col-print-8 {width:66%; float:left;}
-    .col-print-9 {width:75%; float:left;}
-    .col-print-10{width:83%; float:left;}
-    .col-print-11{width:92%; float:left;}
-    .col-print-12{width:100%; float:left;}
+      .website-font { font: 400 15px/24px Roboto, "Helvetica Neue", sans-serif }
+      .col-print-1 {width:8%;  float:left;}
+      .col-print-2 {width:16%; float:left;}
+      .col-print-3 {width:25%; float:left;}
+      .col-print-4 {width:33.33333333%; float:left;}
+      .col-print-5 {width:42%; float:left;}
+      .col-print-6 {width:50%; float:left;}
+      .col-print-7 {width:58%; float:left;}
+      .col-print-8 {width:66%; float:left;}
+      .col-print-9 {width:75%; float:left;}
+      .col-print-10{width:83%; float:left;}
+      .col-print-11{width:92%; float:left;}
+      .col-print-12{width:100%; float:left;}
 
-
-    .text-center { text-align: center; }
-    .text-bold { font-weight: bold; }
-    .text-capitalize { text-transform: capitalize; }
-    .text-uppercase { text-transform: uppercase; }
-    .pull-margin-top-10 { margin-top: -10px; }
-    .no-margin-bottom { margin-bottom: 0px; }
-    .semi-letter-spacing { letter-spacing: 0.5px; }
-    .full-border { border: 1px solid; }
-    .red {background: yellow; color: #FFF;}
+      .text-grey { color: #A8B5BF; }
+      .pull-right { float: right; }
+      .font-12 { font-size: 12px; }
+      .font-13 { font-size: 13px; }
+      .font-14 { font-size: 14px; }
+      .text-center { text-align: center; }
+      .text-bold { font-weight: bold; }
+      .text-capitalize { text-transform: capitalize; }
+      .text-uppercase { text-transform: uppercase; }
+      .pull-margin-top-10 { margin-top: -10px; }
+      .no-margin-bottom { margin-bottom: 0px; }
+      .semi-letter-spacing { letter-spacing: 0.5px; }
+      .full-border { border: 1px solid; }
+      .full-border-grey { border: 1px solid #ddd; }
+      .border-bottom-grey { border-bottom: 1px solid #ddd; }
+      .border-bottom-black { border-bottom: 2px solid #000; }
+      .extra-margin-2 { margin-left: 1px; margin-right: 1px; }
+      .clear-both { clear: both; }
+      .full-width { width: 100%; }
+      .pull-left { float:left; }
+      .padding-10 { padding: 10px; }
+      .no-padding { padding: 0px; }
+      .m-t-10 { margin-top: 10px; }
+      .m-t-20 { margin-top: 20px; }
+      .m-t-30 { margin-top: 30px; }
+      .m-l-10 { margin-left: 10px; }
+      .m-l-20 { margin-left: 20px; }
+      .m-l-30 { margin-left: 30px; }
+      .m-r-10 { margin-right: 10px; }
+      .m-r-20 { margin-right: 20px; }
+      .m-r-30 { margin-right: 30px; }
+      .m-b-5 { margin-bottom: 5px; }
+      .m-b-10 { margin-bottom: 10px; }
+      .m-b-20 { margin-bottom: 20px; }
+      .m-b-30 { margin-bottom: 30px; }
+      .min-height-30 { min-height: 30px; }
+      .min-height-40 { min-height: 40px; }
+      .min-height-50 { min-height: 50px; }
+      .min-height-100 { min-height: 100px; }
+      .min-height-130 { min-height: 130px; }
+      .min-height-260 { min-height: 260px; }
+      .box-panel {
+        padding: 10px 15px;
+        width: 100%;
+        margin: 0;
+      }
+      .material-icons {
+        font-family: 'Material Icons';
+        font-weight: normal;
+        font-style: normal;
+        font-size: 18px;
+        line-height: 1;
+        letter-spacing: normal;
+        text-transform: none;
+        display: inline-block;
+        white-space: nowrap;
+        word-wrap: normal;
+        direction: ltr;
+        -webkit-font-feature-settings: 'liga';
+        -webkit-font-smoothing: antialiased;
+      }
     </style>`);
     // popupWinindow.document.write(innerContents);
     popupWinindow.document.close();

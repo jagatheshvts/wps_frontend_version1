@@ -35,10 +35,17 @@
       <input id="open_FDX" #open_FDX class="btn btn-outline-secondary m-1" style="position:fixed; left:-100em"
         type="file" (change)="onFileChange($event)" accept=".FDX" />
 
-      <button class="butcss1 sn" (click)="saveScenes()">Save Script</button>
-      <button style="margin-right: 15px;" ejs-button (click)="onFileOpenClick()"
+      <button class="ql-save-script buttonCustomClass pull-right" matTooltip="Save Script" matTooltipClass="ttcls" (click)="saveScenes()">
+        <i class="i-Folder-Cloud"></i>
+      </button>
+      <button class="ql-import-script buttonCustomClass pull-right" matTooltip="Import Script" matTooltipClass="ttcls" (click)="onFileOpenClick()">
+        <i class="i-Upload"></i>
+      </button>
+
+      <!-- <button class="butcss1 sn" (click)="saveScenes()">Save Script</button> -->
+      <!-- <button style="margin-right: 15px;" ejs-button (click)="onFileOpenClick()"
         ejs-class="btn btn-outline-secondary m-1" tooltip tooltip-placement="bottom" class="butcss1 sn">Import
-        script</button>
+        script</button> -->
 
     </div>
 

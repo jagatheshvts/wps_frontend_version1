@@ -12,6 +12,10 @@ import 'quill-mention';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { RevisionModalComponent } from './revision-modal/revision-modal.component';
 import { EditorComponent } from './editor.component';
+
+// import { Observable } from 'rxjs/Observable';
+import { interval } from 'rxjs';
+
 import {
   NavigationService,
   IMenuItem,
@@ -209,6 +213,9 @@ export class StoryeditorComponent {
 
    //console.log('Encrypted :' + encrypted);
    //console.log('Encrypted :' + decrypted);*/
+    interval(30000).subscribe(x => {
+      this.saveScenes();
+    }); 
   }
 
   StoryeditorComponent = StoryeditorComponent;

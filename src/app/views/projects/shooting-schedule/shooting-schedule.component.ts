@@ -80,8 +80,9 @@ export class ShootingScheduleComponent implements OnInit {
   private newAttribute: any = {};
   moduleInnerLoading: boolean = false;
 
-  document_id: string;
   project_id: string;
+  document_id: string;
+  document_name: string;
   businessId: string;
   screenplay_id: string = "";
   dbScenesObject = {};
@@ -381,6 +382,8 @@ export class ShootingScheduleComponent implements OnInit {
   ngOnInit() {
     this.project_id = localStorage.getItem('projectId');
     this.document_id = localStorage.getItem('documentId');
+    this.document_name = localStorage.getItem('documentName');
+
     this.navigationService.publishNavigationChange(this.project_id, this.document_id);
     this.check();
 

@@ -36,6 +36,7 @@ export class BudgetPlanningComponent implements OnInit {
   moduleInnerLoading: boolean = false;
   project_id: string = "";
   document_id: string = "";
+  document_name: string = "";
   user_id: string = "";
   allScenesList: any = [];
   listviewlines: any;
@@ -79,6 +80,8 @@ export class BudgetPlanningComponent implements OnInit {
     this.selectedSlugline = [];
     this.project_id = localStorage.getItem('projectId');
     this.document_id = localStorage.getItem('documentId');
+    this.document_name = localStorage.getItem('documentName');
+
     this.GetBreakdownData();
     this.GetSceneInfo();
     setTimeout(() => {

@@ -4,7 +4,7 @@
   outline: none;
   box-shadow: none;
   font-size: 22px;
-  padding-bottom: 10px;
+  padding: 5px 0px;
 }
 :host ::ng-deep #toolbar .buttonCustomClass:hover {
 border-bottom: 4px solid #0095fc;
@@ -197,6 +197,8 @@ border-bottom: 4px solid #0095fc;
   background-color: #FFFFFF;
   position: relative;
 }
+
+.pull-right { float: right !important; }
 
 :host ::ng-deep .ql-container.ql-snow {
   width: 596px !important;

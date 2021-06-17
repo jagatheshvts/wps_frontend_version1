@@ -6,8 +6,8 @@
             <div class="col-md-7 breadcrumb">
               <h1>Documents</h1>
               <ul>
-                <li><a href="../projects">Projects</a></li>
-                <li>Document</li>
+                <li><a href="../#/projects">Project</a></li>
+                <li><a class="activepage">Document</a></li>
               </ul>
             </div>
                 <div class="col-md-5 text-right" >
@@ -152,7 +152,7 @@
                             </div>
                         </div>
                         <div class="col-md-4">
-                            <p class="m-1 text-title text-16 flex-grow-1 doctext">{{document.updated_at}}</p>
+                            <p class="m-1 text-title text-16 flex-grow-1 doctext">{{document.updated_at | date:'MMM d, y h:mma'}}</p>
                         </div>
                         <div class="col-md-4">
                             <div class="row">

@@ -14,6 +14,7 @@ import { DatePipe } from '@angular/common';
 import { ComponentCanDeactivate } from '@app/shared/helpers/pending-changes.guard';
 import { HostListener } from '@angular/core';
 import { Observable } from 'rxjs/Observable';
+import { interval } from 'rxjs';
 
 import { RevisionModalComponent } from './revision-modal/revision-modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -55,6 +56,7 @@ export class EditorComponent implements OnInit {
     private modalService: NgbModal,
     private Activatedroute: ActivatedRoute,
     private EncryptService: EncrDecrService
+    // private mySubscription: Subscription
   ) {
 
   }
@@ -65,6 +67,19 @@ export class EditorComponent implements OnInit {
       this.document_id = params.get('document_id');
       this.fetchScenes();
     });
+    // this.mySubscription = Observable.interval(10000)
+    // .subscribe((val) => { this.everyseconds(); });
+    
+    /* CODE TO CALL A FUNCTION EVERY 30 SECONDS 
+    interval(30000).subscribe(x => {
+      this.everyseconds();
+    });
+    */
+  }
+
+  everyseconds() {
+    // alert('It Works!!');
+
   }
 
   // @HostListener allows us to also guard against browser refresh, close, etc.
@@ -174,7 +189,7 @@ export class EditorComponent implements OnInit {
   saveScenes(scenesObject: any) {
     //console.log("saveScenes function in editor comp");
     console.log(this.compscenes, scenesObject);
-    debugger
+    // debugger
     this.compscenes.forEach((element, index) => {
       console.log("scenesList :", element.scene_body);
       console.log("scenesObject :", scenesObject[index].scene_body);
@@ -409,6 +424,7 @@ export class EditorComponent implements OnInit {
       let checkKeyPresenceInArray = key => arrrdata.some(obj => Object.keys(obj).includes(key));
       var isKeyPresent = checkKeyPresenceInArray('Text')
       // console.log(isKeyPresent);
+      
 
 
       if (element.$.Type == "Scene Heading") {
@@ -419,11 +435,16 @@ export class EditorComponent implements OnInit {
           // this.BindImport += '<div class="divblottype_0" data-block="slugline" id="' + divID + '" data-sceneslugnumber="1.1" data-slugline="1">' + element.Text[0] + '</div>';
         }
       }
+
+      // var actionBlockContents = '';
       if (element.$.Type == "Action") {
+        // debugger
         if (isKeyPresent) {
-          this.BindImport += '<div class="divblottype_1" data-block="action" id="A_' + divID + '">' + element.Text[0] + '</div>';
+          // actionBlockContents += '<div class="divblottype_1" data-block="action" id="A_' + actionDivID + '">' + element.Text[0] + '</div>';
+          this.BindImport += '<div class="divblottype_1" data-block="character" id="A_' + divID + '">' + element.Text[0] + '</div>';
         }
       }
+      // this.BindImport += actionBlockContents;
       if (element.$.Type == "Character") {
         if (isKeyPresent) {
           this.BindImport += '<div class="divblottype_2" data-block="character" id="C_' + divID + '">' + element.Text[0] + '</div>';

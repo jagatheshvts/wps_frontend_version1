@@ -108,36 +108,41 @@ export class NavigationService {
 
     {
       name: 'Plan',
-      description: 'Lorem ipsum dolor sit amet, consectetur adipisicing elit.',
+      description: 'Plan your script breakdowns',
       type: 'dropDown',
       icon: 'i-Computer-Secure',
       sub: [
         // { icon: 'i-Add-File', name: 'Shot Lists & Storyboards', state: '/Shotlist', type: 'link' },
-        { icon: 'i-File-Edit', name: 'Script Breakdown', state: '/projects/breakdown', type: 'link' },
+        { icon: 'i-File-Edit', name: 'Breakdown', state: '/projects/breakdown', type: 'link' },
+        { icon: 'i-File-Chart', name: 'Breakdown Summary', state: '/projects/breakdownsummary', type: 'link' },
         { icon: 'i-Blinklist', name: 'Shot List', state: '/projects/shot-divisions', type: 'link' },
         // { icon: 'i-Letter-Open', name: 'Shot List Preview', state: '/projects/shot-divison', type: 'link' },
-        { icon: 'i-File-Chart', name: 'Breakdown Summary', state: '/projects/breakdownsummary', type: 'link' },
-        { icon: 'i-Add-File', name: 'Elements', state: '/projects/elements', type: 'link' },
-        { icon: 'i-Add-File', name: 'Crewlist', state: '/projects/crewlists', type: 'link' },
+        // { icon: 'i-Add-File', name: 'Elements', state: '/projects/elements', type: 'link' },
+        // { icon: 'i-Business-Mens', name: 'Crewlist', state: '/projects/crewlists', type: 'link' },
       ]
     },
     {
       name: 'Shoot',
-      description: 'Lorem ipsum dolor sit amet, consectetur adipisicing elit.',
+      description: 'Schedule your shoot',
       type: 'dropDown',
       icon: 'i-Calendar-4',
       sub: [
         { icon: 'i-Shuffle-2', name: 'shooting-schedule', state: '/projects/shooting-schedule', type: 'link' },
-        { icon: 'i-Dollar', name: 'Budget Planning', state: '/projects/budget-planning', type: 'link' },
         { icon: 'i-Calendar', name: 'Call Sheet', state: '', type: 'link' },
+        { icon: 'i-Dollar', name: 'Budget Planning', state: '/projects/budget-planning', type: 'link' },
       ]
     },
     {
         name: 'Reports',
-        type: 'link',
+        description: 'Setting up your masters',
+        type: 'dropDown',
         tooltip: 'Reports',
         icon: 'i-Book',
-        state: ''
+        sub: [
+          { icon: 'i-Add-File', name: 'Elements', state: '/projects/elements', type: 'link' },
+          // { icon: 'i-Business-Mens', name: 'Crewlist', state: '/projects/crewlists', type: 'link' },
+          { icon: 'i-Conference', name: 'Crewlist', state: '/projects/crewlists', type: 'link' },
+        ]
     }
   ];
 
@@ -165,11 +170,24 @@ export class NavigationService {
     //   default:
     //     this.menuItems.next(this.defaultMenu);
     // }
-     if (projectId != null || documentId != null) {
+    
+    
+    // Old set of code commented by Sathish based on the requirement of showing Document Name in all screens
+    /* 
+    if (projectId != null || documentId != null) {
       this.menuItems.next(this.userMenu);
-          }
-     else if (projectId == null && documentId == null) {
+    } else if (projectId == null && documentId == null) {
       this.menuItems.next(this.defaultMenu);
-        }
+    } 
+    */
+    if (projectId != null && documentId != null) {
+      this.menuItems.next(this.userMenu);
+    } else if (projectId == null && documentId == null) {
+      this.menuItems.next(this.defaultMenu);
+    } else {
+      this.menuItems.next(this.defaultMenu);
+    }
+
+
   }
 }

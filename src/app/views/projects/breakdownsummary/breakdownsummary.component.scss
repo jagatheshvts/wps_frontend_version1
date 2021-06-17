@@ -348,6 +348,13 @@
 
   /* PRINT STYLES */
   @media print {
+    #printSectionId {
+      display: block;
+    }
+    .report-info {
+      display: block;
+    }
+
     .col-print-1 {width:8%;  float:left;}
     .col-print-2 {width:16%; float:left;}
     .col-print-3 {width:25%; float:left;}

@@ -1474,3 +1474,20 @@ body.mobile-nav-active #mobile-nav-toggle i {
 .css0{
   float: left;
 }
+
+
+
+/* Breadcrums Styles */
+.breadcrumb .activepage {
+  color: #159efc !important;
+}
+
+.breadcrumb ul li a {
+  color: #848686db !important;
+}
+
+.breadcrumb ul li:after {
+  background: #7979794a !important;
+  height: 12px !important;
+  top: 0px !important;
+}

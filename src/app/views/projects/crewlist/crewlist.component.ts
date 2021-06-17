@@ -20,6 +20,7 @@ export class CrewlistComponent implements OnInit {
   modalReference: any;
   project_id: string;
   document_id: string;
+  document_name: string = "";
   elementlength: any;
   colorcode: any;
   crewCost: any;
@@ -42,6 +43,7 @@ export class CrewlistComponent implements OnInit {
    ngOnInit(): void {
     this.project_id = localStorage.getItem('projectId');
     this.document_id = localStorage.getItem('documentId');
+    this.document_name = localStorage.getItem('documentName');
     
 
     this.projectService.fetchDocumentsbyid(this.document_id)

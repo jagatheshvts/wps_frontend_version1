@@ -135,6 +135,8 @@ export class BreakdownComponent implements OnInit {
     this.fetchscene();
     this.enableClickForTaggedElements();
     this.navigationService.publishNavigationChange(this.project_id, this.document_id);
+
+    // alert('Onload Works!!');
     // console.log(document.getElementById("0272abdb-463c-4600-80d0-4626a69d3fae"));
 
 
@@ -292,6 +294,9 @@ export class BreakdownComponent implements OnInit {
               // console.log('Printing Slugline:', this.selectedSlugline);
               //Removing Header div from html content   
               this.selectedSluglineContent = this.removeHeaderDiv(this.selectedSlugline['slugline_breakdown_htmlcontent']);
+
+              console.log('Printing selectedSluglineContent: ',this.selectedSluglineContent);
+
               //Removing Header div from html content
               this.selectedSluglineContent = this.sanitized.bypassSecurityTrustHtml(this.selectedSluglineContent);
               this.selectedSluglineBreakdownReset = this.selectedSlugline['breakdown_reset'];

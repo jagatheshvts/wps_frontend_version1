@@ -1,4 +1,4 @@
-
+<!-- <link rel="stylesheet" type="text/css" href="../../../../../src/assets/css/print.css" /> -->
     <div class="col-md-12 row" >
         <div class="col-md-7 breadcrumb">
             <h1><a href="{{'../../#/projects/' + project_id + '/documents/' + document_id + '/screenplay'}}" title="">{{document_name}}</a></h1>
@@ -33,6 +33,7 @@
                    <button class="btn dots" [matMenuTriggerFor]="menu">ooo</button>
                    <mat-menu #menu="matMenu">
                         <button mat-menu-item style="outline: none;" (click)="printToCart('printSectionId')">
+                        <!-- <button mat-menu-item style="outline: none;" (click)="printPage()"> -->
                             <mat-icon>print</mat-icon>
                             <span>PRINT</span>
                         </button>
@@ -53,8 +54,8 @@
 
   <div class ="col-md-12 row" >   
         
-        <div class="col-md-9"  style="width: 90%; float:left;" id="printSectionId">
-            <div class="preview-callsheet centering" id="print_script">
+        <div class="col-md-8"  style="width: 90%; float:left;" id="printSectionId">
+            <div class="preview-callsheet centering website-font" id="print_script">
                 <div class="header-info clearfix">
                     <div class="branded-logo" style="display: none">
                         <div>
@@ -71,7 +72,7 @@
                         <h2 class="indent-both text-left with-t-padding" style="position: relative">
                             <span class="fontello breakdown">   
                             </span> 
-                            <span class="ng-binding text-capitalize">
+                            <span class="ng-binding text-capitalize redPrint">
                                 {{documentName}}
                             </span> 
                             <span class="pull-right font-12 text-grey semi-bold semi-letter-spacing">
@@ -96,7 +97,7 @@
                 </div>
             
                 <div class="modal-body"  *ngFor="let scene of scenesList; let i = index">
-                    <div *ngFor="let slugline of scene.scene_body; let sl_key = index" id="slugline_{{slugline.slugline_heading.numbering}}" style="padding-bottom: 34px;">
+                    <div *ngFor="let slugline of scene.scene_body; let sl_key = index" id="slugline_{{slugline.slugline_heading.numbering}}" class="clear-both" style="padding-bottom: 34px;">
                         <div class="row slugline-info">
                             <div class="col-md-12 no-padding indent-both">
                                 <!-- {{slugline.slugline_heading.content.en}} -->
@@ -158,7 +159,7 @@
 
                         
                         <div class=" row slugline-info" *ngIf="elements">
-                            <div class="col-md-4 custom-margin min-height-50" *ngFor="let sl_elements of slugline.slugline_elements | keyvalue">
+                            <div class="col-md-4 col-print-4 custom-margin min-height-50" *ngFor="let sl_elements of slugline.slugline_elements | keyvalue">
 
                                 <div *ngFor="let sl_elm of sl_elements.value | keyvalue">
                                     <h4 class="font-14 semibold m-b-5 custom-padding semi-letter-spacing border-bottom-grey text-uppercase">{{sl_elm.key}} <span *ngIf="sl_elm.value.length > 0">({{sl_elm.value.length}})</span></h4>
@@ -333,12 +334,15 @@
             </div>
         </div>
     
-    <div class="col-md-3" style="width: 10%; float: right;">
-        <div class="container content-right"> 
-            <div class="scene-selection">
-                <div class="elementsname-list">
+        <div class="col-md-4" style="width: 10%; float: right;">
+            <div class="container content-right"> 
+                <div class="scene-selection">
+                    <div class="elementsname-list">
                         <table *ngFor="let scene of scenesList;" >
                             <tr  *ngFor="let slugline of scene.scene_body;" (click)="setRow(slugline.slugline_heading.numbering)" [ngClass]="{'highlight': selectedIndex === slugline.slugline_heading.numbering}">
+                                <td id="sluglinelist-checkbox">
+                                    <input type="checkbox" />
+                                </td>
                                 <td style="width:44.8px; height: 40px;" id="sluglinelist-number">
 
                                     {{scene.scene_heading.numbering}}.{{slugline.slugline_heading.numbering}}
