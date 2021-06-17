@@ -14,6 +14,7 @@ export class ElementPopupComponent implements OnInit {
     private activeModal: NgbActiveModal,
   ) { }
 
+  item_count: string = '1';
   textType: string = '';
   selectedElementText: string = '';  
   selectedText: string = '';  
@@ -120,21 +121,22 @@ export class ElementPopupComponent implements OnInit {
   addElement() {
     console.log(this.sceneElement);
     console.log(this.selectedText, this.selectedTagCategory, this.tagAllCheckbox);
-    var passData = {"selectedText": this.selectedText, "selectedElementText": this.selectedElementText, "popupSceneElement": this.sceneElement, "selectedTagCategory": this.selectedTagCategory, "tagAllCheckbox": this.tagAllCheckbox, "action": "add", "count": "1"}
+    var passData = {"selectedText": this.selectedText, "selectedElementText": this.selectedElementText, "popupSceneElement": this.sceneElement, "selectedTagCategory": this.selectedTagCategory, "tagAllCheckbox": this.tagAllCheckbox, "action": "add", "count": this.item_count}
     this.activeModal.close(passData);
   }
 
   updateElement() {
+    console.log(this.item_count);
     console.log(this.sceneElement);
     console.log(this.selectedText, this.selectedTagCategory, this.tagAllCheckbox);
-    var passData = {"selectedText": this.selectedText, "selectedElementText": this.selectedElementText, "popupSceneElement": this.sceneElement, "selectedTagCategory": this.selectedTagCategory, "tagAllCheckbox": this.tagAllCheckbox, "action": "update", "count": "1"}
+    var passData = {"selectedText": this.selectedText, "selectedElementText": this.selectedElementText, "popupSceneElement": this.sceneElement, "selectedTagCategory": this.selectedTagCategory, "tagAllCheckbox": this.tagAllCheckbox, "action": "update", "count": this.item_count}
     this.activeModal.close(passData);
   }
 
   removeElement() {
     console.log(this.sceneElement);
     console.log(this.selectedText, this.selectedTagCategory, this.tagAllCheckbox);
-    var passData = {"selectedText": this.selectedText, "selectedElementText": this.selectedElementText, "popupSceneElement": this.sceneElement, "selectedTagCategory": this.selectedTagCategory, "tagAllCheckbox": this.tagAllCheckbox, "action": "remove", "count": "1"}
+    var passData = {"selectedText": this.selectedText, "selectedElementText": this.selectedElementText, "popupSceneElement": this.sceneElement, "selectedTagCategory": this.selectedTagCategory, "tagAllCheckbox": this.tagAllCheckbox, "action": "remove", "count": this.item_count}
     this.activeModal.close(passData);
   }
 }
