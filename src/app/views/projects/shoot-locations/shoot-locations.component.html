@@ -1,0 +1,88 @@
+<div class="col-md-12 row" >
+    <div class="col-md-7 breadcrumb">
+      <h1><a href="{{'../../#/projects/' + project_id + '/documents/' + document_id + '/screenplay'}}" title="">{{document_name}}</a></h1>
+      <ul>
+        <li><a href="../#/projects">Project</a></li>
+        <!-- <li><a href="{{'../../#/projects/' + project_id + '/documents/' + document_id + '/screenplay'}}" title="">Document</a></li> -->
+        <li><a href="{{'../../#/projects/' + project_id + '/documents;data=WritePlan'}}" title="">Document</a></li>
+        <li><a class="activepage">Shoot Location</a></li>
+      </ul>
+    </div>
+    <div class="col-md-5 text-right">    
+        <button ejs-class="btnclass btn btn-outline-secondary"
+        tooltip tooltip-placement="bottom" class="butcss1" (click)="open(newshootlocation)">+ New Shoot Location</button>
+        
+        <!--
+        <button class="btn dots" [matMenuTriggerFor]="menu">ooo</button>
+        <mat-menu #menu="matMenu">
+            <button mat-menu-item style="outline: none;" onclick="window.print()">
+                <mat-icon>print</mat-icon>
+                <span>PRINT</span>
+            </button>
+            <button mat-menu-item style="outline: none;">
+                <mat-icon>fullscreen</mat-icon>
+                <span>Full preview</span>
+            </button>
+            <button mat-menu-item style="outline: none;">
+                <mat-icon>help_outline</mat-icon>
+                <span>Tutorial</span>
+            </button>
+        </mat-menu> -->
+    </div>
+</div>
+
+<!-- CREATE NEW SHOOT LOCATION - MODAL POPUP -->
+<ng-template #newshootlocation>
+    <div class="container-fluid" >
+        <div class="row" >
+            <div class="col-sm-4 card-style" >
+
+                <div class="modal-header-content" >
+                    <div class="card-body-content">
+                        <!-- <img src="./assets/images/checklist.png" class="image-style"> -->
+                        <mat-icon> category</mat-icon>
+                        <h4 class="text">Create New Crew</h4>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-sm-8 card-layout-style">
+                <div class="card-content" >
+                    <div class="modal-body">
+                        <div class= "form-wrapper padding-field" >
+
+                            <form class="crew-name">
+                                <div class="category-full-width">
+                                  <!-- <mat-label>Ta</mat-label> -->
+                                  <input class="catnam"  [formControl]="shootLocationFormControl" placeholder="Crew Name" required >
+                                  
+                                </div>
+                            </form>
+
+                        </div>
+                        <div class="modal-footer">
+
+                            <button type="button"  class="butcss1-1" (click)="createcrew(crewFormControl)" >
+                                Create
+                            </button>
+
+                        </div>
+
+                    </div>
+            
+                </div>
+            </div>
+        </div>
+    </div>
+</ng-template>
+
+<!-- SEPARATOR -->
+<div _ngcontent-xjv-c330="" _ngcontent-qyr-c18="" class="separator-breadcrumb border-top"></div>
+
+<!-- IF LOCATIONS AVAILABLE -->
+<div class="main-content disp"></div>
+
+<!-- IF NO RECORDS FOUND -->
+<div class="imgdisp">
+    <img src="../../../../assets/images/empty.png" alt="Italian Trulli" style="width: 40%;">
+</div>

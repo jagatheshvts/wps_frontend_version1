@@ -13,6 +13,7 @@ import { EncrDecrService } from '@app/shared/services/encrypt.service';
 import { Router, ActivatedRoute } from '@angular/router';
 import { environment } from '../../../../environments/environment';
 import { ShootingModalComponent } from '../shootingModal/shooting-modal.component';
+import { AssignLocationComponent } from '../assign-location/assign-location.component';
 import { ProjectService } from '@app/shared/services/project.service';
 // import { AssignlocationService } from '@app/shared/services/assignlocation.service';
 
@@ -87,6 +88,7 @@ export class BreakdownComponent implements OnInit {
   selectedSluglineIndex: number;
   selectedSluglineBreakdownReset: any = "N";
   selectedSluglineContent: any = "";
+  selectedSluglineSynopsis: any = "";
   selectedSluglineCharacters: any;
   selectedSluglineElements: any;
   moduleInnerLoading: boolean = false;
@@ -282,7 +284,7 @@ export class BreakdownComponent implements OnInit {
               let dbScenesObject = data.scenesList[count - 1];
               this.selectedSceneDetails = dbScenesObject;
               this.selectedSceneList = dbScenesObject.scenesList;
-              // console.log('Printing selectedSceneDetails:', this.selectedSceneList);
+              console.log('Printing selectedSceneDetails:', this.selectedSceneList);
               this.sluglinesList = dbScenesObject.scenesList.scene_body;
               if(this.sluglinesList.length > 5)
                 this.show = true; 
@@ -413,13 +415,15 @@ export class BreakdownComponent implements OnInit {
   public selectSlugLine(slugline_id: any) {
     this.choosenSlugLine = slugline_id;
     var index = 0;
+    this.selectedSluglineSynopsis = '';
     for (let [key, slugline] of Object.entries(this.sluglinesList)) {
       if (slugline['slugline_id'] == slugline_id) {
         this.selectedSluglineIndex = index;
         this.selectedSlugline = slugline;
-        console.log(this.selectedSlugline);
+        console.log('Printing SeclectedSlugline: ', this.selectedSlugline);
         //Removing Header div from html content
         this.selectedSluglineContent = this.removeHeaderDiv(this.selectedSlugline['slugline_breakdown_htmlcontent']);
+        this.selectedSluglineSynopsis = this.removeHeaderDiv(this.selectedSlugline['slugline_synopsis'].content.en);
         //Removing Header div from html content
         console.log(this.selectedSluglineContent);
         this.selectedSluglineContent = this.sanitized.bypassSecurityTrustHtml(this.selectedSluglineContent);
@@ -1310,10 +1314,11 @@ export class BreakdownComponent implements OnInit {
     // console.log(this.scenelistarr);
      var index = [];
      var preLoc =  this.selectedSlugline.slugline_locations;
-     const modalRef = this.modalService.open(ShootingModalComponent, { ariaLabelledBy: 'modal-basic-title' })
+     const modalRef = this.modalService.open(AssignLocationComponent, { ariaLabelledBy: 'modal-basic-title' });
+    //  const modalRef = this.modalService.open(ShootingModalComponent, { ariaLabelledBy: 'modal-basic-title' });
      modalRef.componentInstance.ShootLocation = preLoc;
      modalRef.result.then((result) => {
-       if(result != 'close') {
+       /* if(result != 'close') {
  
          this.scenelistarr.forEach(element => {
            element.scene_body.forEach(element_1 => {
@@ -1348,7 +1353,7 @@ export class BreakdownComponent implements OnInit {
                  this.loading = false;
              });
              
-       }
+       } */
        
      }, (reason) => {
        //console.log('Err!', reason);

@@ -16,7 +16,8 @@ import { SharedModule } from './shared/shared.module';
 import {DragDropModule} from '@angular/cdk/drag-drop';
 import {AgmCoreModule} from '@agm/core';
 import {MatDatepickerModule} from '@angular/material/datepicker';
-import {SidebarLargeComponent} from '@app/shared/components/layouts/admin-layout-sidebar-large/sidebar-large/sidebar-large.component.ts';
+// import {SidebarLargeComponent} from '@app/shared/components/layouts/admin-layout-sidebar-large/sidebar-large/sidebar-large.component.ts';
+import { SatPopoverModule } from '@ncstate/sat-popover';
 
 @NgModule({
   declarations: [
@@ -36,11 +37,12 @@ import {SidebarLargeComponent} from '@app/shared/components/layouts/admin-layout
       //apiKey: 'AIzaSyBrq1je1sWFJluYR3IiK2EyAcH0_2hU7s4',
       libraries: ['places'],
       // apiVersion: 'quarterly'
-    })
+    }),
+    SatPopoverModule
   ],
   providers: [
     DatePipe,
-    SidebarLargeComponent,
+    // SidebarLargeComponent,
     { provide: HTTP_INTERCEPTORS, useClass: JwtInterceptor, multi: true },
     { provide: HTTP_INTERCEPTORS, useClass: ErrorInterceptor, multi: true },
     { provide: LocationStrategy,  useClass: HashLocationStrategy}

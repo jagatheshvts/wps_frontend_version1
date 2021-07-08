@@ -45,6 +45,11 @@ import {MatNativeDateModule} from '@angular/material/core';
 import { CrewlistComponent } from './crewlist/crewlist.component';
 import { BudgetPlanningComponent } from './budget-planning/budget-planning.component';
 import { PlanningPopupComponent } from './budget-planning/planning-popup/planning-popup.component';
+import { AssignLocationComponent } from './assign-location/assign-location.component';
+import { ShootLocationsComponent } from './shoot-locations/shoot-locations.component';
+import { EditCategoryPopoverComponent } from './edit-category-popover/edit-category-popover.component';
+// import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { SatPopoverModule } from '@ncstate/sat-popover';
 //import { MatMomentDateModule } from "@angular/material-moment-adapter";
 // import { BreakdownsummaryComponent } from './breakdownsummary/breakdownsummary.component';
 // import { CeilPipe } from '../../../app/ceil.pipe';
@@ -61,7 +66,7 @@ import { PlanningPopupComponent } from './budget-planning/planning-popup/plannin
      ElementsComponent, ProjectModalComponent,
       ProjectdashboardComponent, DocumentsComponent,
       ShotDivisionsComponent, ShotpopupComponent, ElementPopupComponent,
-      BreakdownComponent, ShootingModalComponent, SortPipe, BreakdownsummaryComponent, CrewlistComponent, BudgetPlanningComponent, PlanningPopupComponent],
+      BreakdownComponent, ShootingModalComponent, SortPipe, BreakdownsummaryComponent, CrewlistComponent, BudgetPlanningComponent, PlanningPopupComponent, AssignLocationComponent, ShootLocationsComponent, EditCategoryPopoverComponent],
 
 
   // @NgModule({
@@ -98,7 +103,9 @@ import { PlanningPopupComponent } from './budget-planning/planning-popup/plannin
       apiKey :'AIzaSyBbiGd_HnuwOqiOeUNFQNR4DO8mxYf9Z7Q',
       libraries: ['places'],
       // apiVersion: 'quarterly'
-    })
+    }),
+    // BrowserAnimationsModule,
+    SatPopoverModule
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })

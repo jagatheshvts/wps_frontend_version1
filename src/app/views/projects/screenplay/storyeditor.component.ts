@@ -213,9 +213,10 @@ export class StoryeditorComponent {
 
    //console.log('Encrypted :' + encrypted);
    //console.log('Encrypted :' + decrypted);*/
-    interval(30000).subscribe(x => {
-      this.saveScenes();
-    }); 
+
+    // interval(30000).subscribe(x => {
+      // this.saveScenes();
+    // }); 
   }
 
   StoryeditorComponent = StoryeditorComponent;

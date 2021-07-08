@@ -37,6 +37,7 @@
                             <mat-icon>print</mat-icon>
                             <span>PRINT</span>
                         </button>
+                        <!--
                         <button mat-menu-item style="outline: none;">
                             <mat-icon>fullscreen</mat-icon>
                             <span>Full preview</span>
@@ -44,7 +45,7 @@
                         <button mat-menu-item style="outline: none;">
                             <mat-icon>help_outline</mat-icon>
                             <span>Tutorial</span>
-                        </button>
+                        </button> -->
                     </mat-menu>
             </div>
     </div>
@@ -54,7 +55,7 @@
 
   <div class ="col-md-12 row" >   
         
-        <div class="col-md-8"  style="width: 90%; float:left;" id="printSectionId">
+        <div class="col-md-8"  style="width: 90%; float:left;" >
             <div class="preview-callsheet centering website-font" id="print_script">
                 <div class="header-info clearfix">
                     <div class="branded-logo" style="display: none">
@@ -126,6 +127,7 @@
                             </div>
                             <div class="col-md-10 col-print-10">
                                 <div class="row m-t-10">
+                                    <span class="font-14 semi-letter-spacing custom-padding full-width pull-left">{{slugline_synopsis[sl_key]}}</span>
                                     <div class="row col-md-5 col-print-5">
                                         <span class="material-icons" style="font-size: 18px; padding: 2px 4px 0px 0px;">location_on</span>
                                         <h5 class="semi-bold text-uppercase">{{slugline.slugline_locations[0]}}</h5>
@@ -333,24 +335,112 @@
                 </div>
             </div>
         </div>
+
+        <div class="col-md-8"  style="width: 90%; float:left; display: none;" id="printSectionId">
+            <div class="preview-callsheet centering website-font" id="print_script">
+                <div class="header-info clearfix">
+                    
+                    <div class="table">
+                        <div class="indent-both report-info" style="width: 100%; float: left;">
+                            <h4 class="semi-letter-spacing text-center full-border">BREAKDOWN SHEET</h4>
+                        </div>
+                    <div class="report-info" style="width: 100%; float: left;">
+                        <h2 class="indent-both text-left with-t-padding" style="position: relative">
+                            <span class="fontello breakdown">   
+                            </span> 
+                            <span class="ng-binding text-capitalize redPrint">
+                                {{documentName}}
+                            </span> 
+                            <span class="pull-right font-12 text-grey semi-bold semi-letter-spacing">
+                                Total no. of Scenes - {{sceneCount}}
+                            </span>
+                        </h2>
+                        
+                        <h5 class="indent-both text-grey semi-bold pull-margin-top-10">Script created on {{createdDate | date:'MMM d, y'}} </h5>
+                        
+                    </div>
+
+                    <div class="company-info ng-scope" style="width: 30%; float: right;">
+                        <div class="name ng-binding ng-scope">
+                            
+                        </div>
+                    </div>
+                    </div>
+                </div>
+            
+                <div class="modal-body"  *ngFor="let scene of scenesList; let i = index">
+                    <div *ngFor="let slugline of scene.scene_body; let sl_key = index" id="printSlugline_{{slugline.slugline_heading.numbering}}" class="clear-both" style="padding-bottom: 34px;">
+                        <div class="row slugline-info">
+                            <div class="col-md-12 no-padding indent-both">
+                                <h4 class="font-14 text-bold m-b-5 custom-padding no-margin-bottom  semi-letter-spacing border-bottom-black text-uppercase">{{slugline.slugline_heading.context.en}} {{slugline.slugline_heading.setting.en}} - {{slugline.slugline_heading.sequence.en}} </h4>  
+                            </div>
+                        </div> 
+                        
+                        <div class="row slugline-info indent-both" *ngIf="sceneInfo">
+                            <div class="col-md-1 col-print-1 padding-10 text-center" style="background-color: aquamarine; "> 
+                                <h1 class="no-margin-bottom">{{scene.scene_heading.numbering}}.{{slugline.slugline_heading.numbering}}</h1>
+                            </div>
+                            <div class="col-md-10 col-print-10">
+                                <div class="row m-t-10">
+                                    <span class="font-14 semi-letter-spacing custom-padding full-width pull-left">{{slugline_synopsis[sl_key]}}</span>
+                                    <div class="row col-md-5 col-print-5">
+                                        <span class="material-icons" style="font-size: 18px; padding: 2px 4px 0px 0px;">location_on</span>
+                                        <h5 class="semi-bold text-uppercase">{{slugline.slugline_locations[0]}}</h5>
+                                    </div>
+                                </div>
+                                
+                            </div>
+                        </div>
+                        <div class="row slugline-info" *ngIf="notes">
+                            <div class="col-md-12 custom-margin no-padding indent-both">
+                                <h4 class="font-14 semibold m-b-5 custom-padding semi-letter-spacing border-bottom-grey text-uppercase">Scene Notes</h4>
+                                <div  *ngFor="let divbody of slugline.slugline_body;">
+                                    <div *ngIf="divbody.type == 'note'">
+                                        <span class="font-14 semi-letter-spacing custom-padding full-width pull-left">{{slugline_notes[sl_key]}}</span>
+                                    </div>    
+                                </div>    
+                            </div>
+                        </div> 
+                        
+                        <div class=" row slugline-info" *ngIf="elements">
+                            <div class="col-md-4 col-print-4 custom-margin min-height-50" *ngFor="let sl_elements of slugline.slugline_elements | keyvalue">
+
+                                <div *ngFor="let sl_elm of sl_elements.value | keyvalue">
+                                    <h4 class="font-14 semibold m-b-5 custom-padding semi-letter-spacing border-bottom-grey text-uppercase">{{sl_elm.key}} <span *ngIf="sl_elm.value.length > 0">({{sl_elm.value.length}})</span></h4>
+                                    <span class="font-14 semi-letter-spacing custom-padding full-width pull-left text-capitalize" *ngFor="let elementsList of sl_elm.value">{{elementsList}}</span>
+                                </div>
+                                
+                            </div>
+                        </div>
+
+                        <div *ngIf="sluglinePageBreak" class="view-page-break hidden-xs with-long-margin">
+                            <p style="page-break-after: always;"></p>
+                        </div>
+                    </div>  
+                    
+                    <div class="view-page-break hidden-xs with-long-margin" *ngIf="scenePageBreak">
+                        <p style="page-break-after: always;"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
     
         <div class="col-md-4" style="width: 10%; float: right;">
             <div class="container content-right"> 
                 <div class="scene-selection">
                     <div class="elementsname-list">
                         <table *ngFor="let scene of scenesList;" >
-                            <tr  *ngFor="let slugline of scene.scene_body;" (click)="setRow(slugline.slugline_heading.numbering)" [ngClass]="{'highlight': selectedIndex === slugline.slugline_heading.numbering}">
-                                <td id="sluglinelist-checkbox">
-                                    <input type="checkbox" />
+                            <tr  *ngFor="let slugline of scene.scene_body; let i = index;" (click)="setRow(slugline.slugline_heading.numbering)" [ngClass]="{'highlight': selectedIndex === slugline.slugline_heading.numbering}">
+                                <td id="sluglinelist-checkbox" style="width: 10%;">
+                                    <mat-checkbox class="example-margin no-margin-bottom" [(ngModel)]="slugline.checked" (click)="shareSlugline(slugline.slugline_heading.numbering,i)" >
+                                    </mat-checkbox>
                                 </td>
-                                <td style="width:44.8px; height: 40px;" id="sluglinelist-number">
-
-                                    {{scene.scene_heading.numbering}}.{{slugline.slugline_heading.numbering}}
-
+                                <td align="center" id="sluglinelist-number" style="width: 12%;">
+                                        {{scene.scene_heading.numbering}}.{{slugline.slugline_heading.numbering}}
                                 </td>
 
                                 <td   id="sluglinelist-info">   
-                                    {{slugline.slugline_heading.content.en}}
+                                    <span class="p-l-10 p-r-10 pull-left">{{slugline.slugline_heading.content.en}}</span>
                                 </td>
 
                             </tr>

@@ -13,6 +13,7 @@ import { ElementlistComponent} from './elements/elementlist/elementlist.componen
 import { BreakdownComponent } from './breakdown/breakdown.component';
 import { BreakdownsummaryComponent} from './breakdownsummary/breakdownsummary.component';
 import { BudgetPlanningComponent } from './budget-planning/budget-planning.component';
+import { ShootLocationsComponent } from './shoot-locations/shoot-locations.component';
 
 
 const screenplayModule = () => import('./screenplay/screenplay.module').then(x => x.ScreenplayModule);
@@ -71,6 +72,9 @@ const routes: Routes = [
   },
   {
     path: 'budget-planning', component: BudgetPlanningComponent
+  },
+  {
+    path: 'shoot-locations', component: ShootLocationsComponent
   }
 ];
 

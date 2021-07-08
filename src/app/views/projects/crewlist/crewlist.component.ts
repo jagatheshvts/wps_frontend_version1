@@ -27,6 +27,10 @@ export class CrewlistComponent implements OnInit {
   theInput: any;
   theColor: any;
   loading = false;
+   isEditing: boolean = false;
+  enableEditIndex = null;
+  displayedColumns = ['Category', 'Tier', 'Price'];
+  
 
   constructor(
     private modalService: NgbModal, 
@@ -38,6 +42,7 @@ export class CrewlistComponent implements OnInit {
    }
 
    crewlist: any =[];
+   crewarraylist: any =[];
    FinalCrewlist: any =[];
 
    ngOnInit(): void {
@@ -70,7 +75,7 @@ export class CrewlistComponent implements OnInit {
           this.crewlist = CrewlistArry;
           this.FinalCrewlist = FinalCrewListArry;
           // this.crewlist = data.response.crewlist;
-          this.elementlength = data.response.breakdown_categories.length;
+          this.elementlength = data.response.crewlist.length;
           console.log(this.elementlength);
         })
 
@@ -92,25 +97,63 @@ export class CrewlistComponent implements OnInit {
   }
   
 
+
+  
+  
+ demolist(obj){
+
+  $('.depatments').attr('style','background-color: f7f7f7 !important;color: #47404f !important');
+  $('#depatments_'+obj).attr('style','background-color: #0095fc !important;color: #fff !important');
+  $('.demo_hide').attr('style','display: none !important');
+  $('.demo_hides').attr('style','display: none !important');
+  $('#demolists_'+obj).attr('style','display: block !important');
+  $('#demolist_'+obj).attr('style','display: block !important;');
+  
+ }
+
+		
+  updateList(id, field) {
+  if(field == 'Category'){
+    var id = id;
+    var Category = $('#Category_'+id).val();
+    alert(id);
+    alert(Category);
+  }else if(field == 'Tier'){
+    var id = id;
+    var Tier = $('#Tier_'+id).val();
+    alert(id);
+    alert(Tier);
+  }else if(field == 'Price'){
+    var id = id;
+    var Tier = $('#Price_'+id).val();
+    alert(id);
+    alert(Tier);
+  }
+ 
+  }
+
+
+
+  
   crewFormControl = new FormControl('', [Validators.required]);
   crewCostFormControl = new FormControl('',[Validators.required])
-
-  createcrew(crewFormControl: FormControl){
-
-    
-    
-
+  crewDepartmentFormControl = new FormControl('',[Validators.required])
+  crewTierFormControl = new FormControl('',[Validators.required])
+  createcrew(crewFormControl: FormControl,crewDepartmentFormControl: FormControl,crewTierFormControl: FormControl){
     this.crewCost = $('#crewCost').val();
-    // alert(this.crewCost);
+    this.crewDepartmentFormControl = $('#crewDepartment').val();
+    
     
     // return false;
 
     this.crewlist.push(
       {
-        id: this.elementlength + 1,
-        category: this.crewFormControl.value,
+        Id: this.elementlength + 1,
+        Category: this.crewFormControl.value,
+        Department: this.crewDepartmentFormControl,
+        Tier: this.crewTierFormControl.value,
         costStatus: 1,
-        cost: this.crewCost,
+        Price: this.crewCost,
       }
     )
     this.projectService.updateDocumentCrewlistById(this.document_id, this.crewlist)
@@ -130,6 +173,56 @@ export class CrewlistComponent implements OnInit {
   }
 
   closeResult = '';
+
+  crewDepartmentsFormControl = new FormControl('',[Validators.required])
+  createcrewss(crewFormControl: FormControl,crewDepartmentsFormControl: FormControl){
+    this.crewDepartmentsFormControl = $('#crewDepartments').val();
+    //alert(this.crewDepartmentsFormControl);
+    
+    // return false;
+
+    this.crewlist.push(
+      {
+        Id: this.elementlength + 1,
+        
+        Category: this.crewFormControl.value,
+        Department: this.crewDepartmentsFormControl,
+        Tier: this.crewTierFormControl.value,
+        costStatus: 1,
+        Price: this.crewCost,
+      }
+    )
+    this.projectService.updateDocumentCrewlistById(this.document_id, this.crewlist)
+    .subscribe(
+        data => {
+            console.log('testing',data);
+            if(data.success == true) {
+                this.toastr.success(data.msg, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
+                this.modalReference.close('added');
+                window.location.reload();
+            }
+            this.loading = false;
+        },
+        error => {
+            this.loading = false;
+        });
+      
+  }
+
+  save() {
+    this.isEditing = false;
+    this.enableEditIndex = null;
+  }
+
+  cancel() {
+    this.isEditing = false;
+    this.enableEditIndex = null;
+  }
+
+
+
+
+
 
   open(newcrew) {
     this.modalReference = this.modalService.open(newcrew, {ariaLabelledBy: 'modal-basic-title',size: 'md'})

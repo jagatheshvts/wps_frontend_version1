@@ -1171,6 +1171,21 @@ background-color:#ffffff !important;
 .p-t-10 { padding-top: 10px; } 
 .p-t-20 { padding-top: 20px; } 
 .border-bottom-grey-lt { border-bottom: 0.5px solid #eeeeeec2; }
+.text-grey-dark { color: #8e8d8d; }
+.semi-letter-spacing { letter-spacing: 0.5px; }
+.font-12 { font-size: 12px; }
+.text-italic { font-style: italic; }
+.no-margin { margin: 0px !important; }
+.no-margin-top { margin-top: 0px !important; }
+.clear-both { clear: both; }
+.float-left { float: left; }
+.text-truncate {
+  display: inline-block;
+  max-width: 400px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .disabled {
   color:#DDD;
 }

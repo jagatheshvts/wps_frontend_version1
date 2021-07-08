@@ -19,6 +19,8 @@ element.style {
     box-sizing: border-box;
 }
 
+
+
 .card-style{
     background-color:#fff;
      padding: 0%;
@@ -220,7 +222,149 @@ display: contents !important;
     width: 24px;
     margin-right: 52px;
 }
+.box {
+    background: #fff;
+    margin-bottom: 10px;
+    padding: 10px 25px;
+   border-radius: 3px;
+   text-align: left;
+   display: block;
+   font-size: 18px;
+}
+.boxs {
+ border-radius: 3px;
+ //box-shadow: 0 2px 5px 0 rgba(0, 0, 0, 0.16), 0 2px 10px 0 rgba(0, 0, 0, 0.12);
+ padding: 10px 25px;
+ text-align: left;;
+ display: block;
+ margin-top: 0px;
+ background: #fff;
+ margin-right: 10px;
+ 
 
+}
+.btnCircle {
+ border-radius: 50% ;
+ padding: 0.4vw;
+ display: flex;
+ justify-content: center;
+ align-items: center;
+ font-size: 2vw;
+ outline:none;
+ border: none;
+ float: right;
+ margin-top: -15px;
+ margin-right: -15px;
+}
+
+
+
+.btnBackgroundColor{
+ background:#287ab4;
+}
+
+.btnColor{
+ color: white;
+}
+.pointer {
+ cursor: pointer;
+}
+.depat{
+ margin-right: 10px;
+ 
+}
+
+.scrolls {
+ unicode-bidi:bidi-override;
+ //direction: rtl;
+ overflow: scroll;
+ overflow-x: hidden!important;
+
+}
+.panel-overflow {
+ max-height: 400px;
+ overflow-y: auto;
+}
+.scrollss {
+ unicode-bidi:bidi-override;
+ //direction: rtl;
+ overflow: scroll;
+ overflow-x: hidden!important;
+
+}
+.panel-overflows {
+ max-height: 400px;
+ overflow-y: auto;
+}
+.panel-default {
+    background: #FFF;
+    border: 1px solid #E1E1E1;
+    width: 100%;
+    height: auto;
+    padding: 15px;
+}
+.box-pannel {
+ border: 1px solid #DDD;
+ border-radius: 5px;
+}
+.scroll-content {
+ max-height:300px;
+ overflow-y: auto;
+
+}
+::-webkit-scrollbar {
+ width: 3px;
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+ // background: #f1f1f1; 
+ background: #f1f1f18f; 
+}
+
+/* Handle */
+::-webkit-scrollbar-thumb {
+ // background: #888; 
+ background: #dfe6e2; 
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+ // background: #555; 
+ background: #dfe6e2; 
+}
+input:focus, textarea:focus, select:focus{
+ outline: none;
+}
+
+@media all and (min-width: 768px) {
+ tr  {
+   td {
+     vertical-align: middle !important;
+   }
+   
+   input {
+     &:not([class]) {
+       padding: 0.5rem 0.5rem;
+       border: none;
+       
+     }
+   }
+ }
+}
+
+
+.txt {
+ 
+ 
+ &:read-write:focus {
+     //outline: 5px auto rgba(0, 150, 255, 1);
+     outline: none;
+
+     padding-bottom: 5px;
+     border-bottom: 1px solid #333;
+ }
+}
 
 
 

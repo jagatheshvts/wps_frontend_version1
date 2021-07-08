@@ -199,6 +199,9 @@ border-bottom: 4px solid #0095fc;
 }
 
 .pull-right { float: right !important; }
+.blue-txt { color: #0095fc; }
+.text-bold-md { font-weight: 600; }
+.border-left-grey { border-left: 1px solid #DDD !important; }
 
 :host ::ng-deep .ql-container.ql-snow {
   width: 596px !important;

@@ -71,6 +71,11 @@ export class BreakdownsummaryComponent implements OnInit {
   sceneCount: any;
   scenesList: any;
   slugline_notes: any = [];
+  slugline_synopsis: any = [];
+
+  ignoreSlugline: boolean=false;
+  AllSluglines: any = [];
+  // CheckedSlugline: boolean=true;
 
   el_extras :any = [];
   el_stunts :any = [];
@@ -1068,27 +1073,38 @@ export class BreakdownsummaryComponent implements OnInit {
             this.documentName = this.dbScenesObject.documentname; 
             this.sceneCount = this.scenesList.length;
             
+            this.AllSluglines = [];
             for(let SceneObject of this.scenesList) {
               let SceneBody = SceneObject.scene_body;
               var sl_key = 0;
               let Slugline_Notes = [];
               for(let Sluglines of SceneBody) {
+                // Define All Sluglines here globaly
+                Sluglines.checked = true;
+                this.AllSluglines.push(Sluglines);
                 
                 for(let SluglineBody of Sluglines.slugline_body) {
+
+                  
+
                   if(SluglineBody.type == "note"){
                     // let Slugline_Notes = SluglineBody.content.en;
                     
                     // var encrypted = this.EncryptService.set(environment.wpsEncryptKey, 'password@123456');
                     var Decrypted_Slugline_Notes = this.EncryptService.get(environment.wpsEncryptKey, SluglineBody.content.en);
                     this.slugline_notes[sl_key] = Decrypted_Slugline_Notes;
-
+                    
                     /* Sample Push of Slugline Notes to be displayed -- Not used this method since we have achieved in for loop itself using sl_key as above */
                     // Slugline_Notes.push({
-                    //   'keyId': sl_key,
+                      //   'keyId': sl_key,
                     //   'notes': Decrypted_Slugline_Notes
                     // });
                     
                     
+                  }
+                  if(SluglineBody.type == "synopsis"){
+                    var Decrypted_Slugline_Synopsis = this.EncryptService.get(environment.wpsEncryptKey, SluglineBody.content.en);
+                    this.slugline_synopsis[sl_key] = Decrypted_Slugline_Synopsis;
                   }
                 }
                 sl_key++;
@@ -1127,6 +1143,36 @@ export class BreakdownsummaryComponent implements OnInit {
     window.print();
   }
   
+  shareSlugline(sluglineId,i) {
+    
+    // alert(CheckedSlugline);
+    console.log('Printing AllSluglines: ',this.AllSluglines);
+    var PrntSlugId = document.getElementById('printSlugline_'+sluglineId);
+
+    if (this.AllSluglines) {
+      setTimeout(() => {
+        console.log(this.AllSluglines[i].checked);
+        if(this.AllSluglines[i].checked == true) {
+          PrntSlugId.style.display = 'block';      // Remove Class is not working in Print
+        } else {
+          PrntSlugId.style.display = 'none';          // Add Class is not working in Print
+        }
+      },100);
+      // console.log(this.AllSluglines[i].breakdown_reset);
+      // this.AllSluglines[i].checked = ! this.AllSluglines[i].checked;
+    }
+
+    
+    
+    
+    // if checkbox is selected 
+    // PrntSlugId.classList.add('exclude');
+    // else if checkbox is not selected
+    // PrntSlugId.classList.remove('exclude');
+
+    // this.ignoreSlugline = true;
+  }
+
   printToCart(printSectionId: string){
     // window.print();
     // return false;

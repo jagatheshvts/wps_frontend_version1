@@ -86,6 +86,21 @@ export class ProjectService {
         }));
     }
 
+    // DELETE DOCUMENT
+    removeDocumentById(projectId, documentId) {
+        // return this.http.delete(`${environment.apiUrl}/document/removeDocument/${documentId}`)
+        // return this.http.post(`${environment.apiUrl}/document/removeDocument`, {documentId: documentId})
+        return this.http.put(`${environment.apiUrl}/document/removeDocument`, {documentId: documentId})
+        .pipe(map(responseData => {
+            return responseData;
+        }));
+        /* return this.http.put<any>(`${environment.apiUrl}/document/removeDocument`, {documentId: documentId})
+        .pipe(map(responseData => {
+            //console.log(responseData);
+            return responseData;
+        })); */
+    }
+
     insertScripts(projectId, documentId, createdDate, scenesArray) {
         const user = this.userValue;
         return this.http.post<any>(`${environment.apiUrl}/scenes/saveScenes`, {projectId: projectId, documentId: documentId, createdBy: user.id, createdDate: createdDate, scenesList: scenesArray})

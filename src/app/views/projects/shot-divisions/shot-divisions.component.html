@@ -28,12 +28,15 @@
           class="i-Share"></i>
       </button> -->
 
+      <!--       
       <button class="butcss1 cls" [matMenuTriggerFor]="menu">ooo</button>
       <mat-menu #menu="matMenu">
         <button mat-menu-item style="outline: none;" onclick="window.print()">print</button>
         <button mat-menu-item style="outline: none;">Full preview</button>
         <button mat-menu-item style="outline: none;">Tutorial</button>
-      </mat-menu>
+      </mat-menu> -->
+
+
     </div>
   </div>
 </div>
@@ -56,7 +59,8 @@
                 <span class="material-icons disabled" *ngIf="slCurrIndex == 0">navigate_before</span>
               </div>
               <div class="col-md-5" style="padding: 0px;padding-left: 0px;">
-                  <span class="topheadshot headermargin">{{this.sceneposition}}.{{this.sluglineposition}} &nbsp; {{selectedSlugline.slugline_heading.context.en}} &nbsp; {{selectedSlugline.slugline_heading.setting.en}} - {{selectedSlugline.slugline_heading.sequence.en}}</span>
+                  <span class="topheadshot headermargin float-left no-margin-top">{{this.sceneposition}}.{{this.sluglineposition}} &nbsp; {{selectedSlugline.slugline_heading.context.en}} &nbsp; {{selectedSlugline.slugline_heading.setting.en}} - {{selectedSlugline.slugline_heading.sequence.en}}</span>                  
+                  <span class="text-italic font-12 semi-letter-spacing float-left clear-both text-grey-dark text-truncate" style="max-width: 400px;">{{selectedSluglineSynopsis}}</span>
               </div>
               <div class="col-md-2" style="display: flex;">
                 <span class="material-icons" style="font-size: 18px; padding-right:5px;">location_on</span>

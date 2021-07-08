@@ -13,7 +13,7 @@
                 <div class="col-md-5 text-right" >
 
                     <button  ejs-class="btnclass btn btn-outline-secondary" tooltip tooltip-placement="bottom" class="butcss1"
-                    (click)="open(newcategory)" *ngIf="isButtonVisible">
+                    (click)="open(template)" *ngIf="isButtonVisible">
                         + New Document
                     </button>
                     <!-- <input id="open_FDX" #open_FDX class="btn btn-outline-secondary m-1"
@@ -22,27 +22,30 @@
                     <!-- <button  ejs-button (click)="onFileOpenClick()" ejs-class="btn btn-outline-secondary m-1"
                     tooltip tooltip-placement="bottom" class="butcss1 with-marigin-left">Import script</button>
                      -->
-                       <button class="btn dots" [matMenuTriggerFor]="menu">ooo</button>
-                       <mat-menu #menu="matMenu">
-                            <button mat-menu-item style="outline: none;" onclick="window.print()">
-                                <mat-icon>print</mat-icon>
-                                <span>PRINT</span>
-                            </button>
-                            <button mat-menu-item style="outline: none;">
-                                <mat-icon>fullscreen</mat-icon>
-                                <span>Full preview</span>
-                            </button>
-                            <button mat-menu-item style="outline: none;">
-                                <mat-icon>help_outline</mat-icon>
-                                <span>Tutorial</span>
-                            </button>
-                        </mat-menu>
+                    
+                    <!--                        
+                    <button class="btn dots" [matMenuTriggerFor]="menu">ooo</button>
+                    <mat-menu #menu="matMenu">
+                        <button mat-menu-item style="outline: none;" onclick="window.print()">
+                            <mat-icon>print</mat-icon>
+                            <span>PRINT</span>
+                        </button>
+                        <button mat-menu-item style="outline: none;">
+                            <mat-icon>fullscreen</mat-icon>
+                            <span>Full preview</span>
+                        </button>
+                        <button mat-menu-item style="outline: none;">
+                            <mat-icon>help_outline</mat-icon>
+                            <span>Tutorial</span>
+                        </button>
+                    </mat-menu>
+                    -->
                 </div>
         </div>
     <!-- </div> -->
 
 
-<ng-template #newcategory >
+<ng-template #template >
 
     <!-- <div class="modal-content"> -->
         <div class="container-fluid">
@@ -170,7 +173,7 @@
                                                     <mat-icon>share</mat-icon>
                                                   <span>SHARE DOCUMENT</span>
                                                 </button>
-                                                <button mat-menu-item class="buttons-2" (click)="press(removewindow)">
+                                                <button mat-menu-item class="buttons-2" (click)="removeDocument(project_id, document._id)">
                                                     <mat-icon>remove_circle_outline</mat-icon>
                                                   <span>REMOVE DOCUMENT</span>
                                                 </button>

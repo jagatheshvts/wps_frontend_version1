@@ -133,7 +133,7 @@ export class NavigationService {
       ]
     },
     {
-        name: 'Reports',
+        name: 'Masters',
         description: 'Setting up your masters',
         type: 'dropDown',
         tooltip: 'Reports',
@@ -142,6 +142,7 @@ export class NavigationService {
           { icon: 'i-Add-File', name: 'Elements', state: '/projects/elements', type: 'link' },
           // { icon: 'i-Business-Mens', name: 'Crewlist', state: '/projects/crewlists', type: 'link' },
           { icon: 'i-Conference', name: 'Crewlist', state: '/projects/crewlists', type: 'link' },
+          { icon: 'i-Map-Marker', name: 'Shoot Locations', state: '/projects/shoot-locations', type: 'link' },
         ]
     }
   ];

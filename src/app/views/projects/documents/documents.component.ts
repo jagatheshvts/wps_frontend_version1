@@ -1,4 +1,4 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit, Input, ViewChild, ElementRef } from '@angular/core';
 import { NgbModal,ModalDismissReasons } from '@ng-bootstrap/ng-bootstrap';
 import { Form, FormBuilder,FormControl,FormGroup,Validators } from '@angular/forms';
 import { CdkDragDrop, moveItemInArray } from '@angular/cdk/drag-drop';
@@ -33,6 +33,7 @@ export class DocumentsComponent implements OnInit {
   documentNameControl = new FormControl('', [Validators.required]);
   page : any;
   isButtonVisible = false;
+  NewCat : string = "newcategory";
 
  constructor( 
    private formBuilder: FormBuilder, 
@@ -49,7 +50,8 @@ export class DocumentsComponent implements OnInit {
      }
 
 
-  
+  @ViewChild('template') template: ElementRef;
+
   ngOnInit() {
     localStorage.removeItem('documentId');
     this.Activatedroute.paramMap.subscribe(params => { 
@@ -89,6 +91,15 @@ export class DocumentsComponent implements OnInit {
             this.documentList = data.response;
             $('.disp').hide();
             $('.imgdisp').show();
+            
+            // SHOW CREATE DOCUMENT POPUP ON-LOAD IF NO DOCUMENT IS AVAILABLE
+            this.modalReference = this.modalService.open(this.template, {ariaLabelledBy: 'modal-basic-title'});
+            this.modalReference.result.then((result) => {
+              this.closeResult = `Closed with: ${result}`;
+            }, (reason) => {
+              this.closeResult = `Dismissed ${this.getDismissReason(reason)}`;
+            });
+            
           }
           
         }
@@ -277,6 +288,34 @@ fetchDocumentDetails(documentId) {
       }
     }
   );
+}
+
+// REMOVE DOCUMENT
+removeDocument(projectId, documentId) {
+  // alert(projectId);
+  // alert(documentId);
+
+
+  this.projectService.removeDocumentById(projectId, documentId)
+  .subscribe(
+    data => {
+        console.log('Delete Ret Data: ', data);
+        return false;
+        // if(data.success == true) {
+        //     this.toastr.success(data.msg, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
+        //     this.fetchProjectDocuments();
+        //     this.modalReference.close();
+        //     this.gotoscreenplay(this.projectId, data.response._id);
+        // }
+    },
+    error => {
+    }
+  );
+
+
+
+
+
 }
   
   gotoscreenplay(projectId, documentId) {

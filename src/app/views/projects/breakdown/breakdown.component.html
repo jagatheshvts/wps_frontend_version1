@@ -30,13 +30,16 @@
             <!-- <button type="button" ejs-class="btn btn-outline-secondary m-1 pop" ngbPopover="Share" tooltip='share'
             triggers="mouseenter:mouseleave" class="butcss1 with-marigin-right" (click)="open(sharewindow)"><i class="i-Share"></i>
             </button> -->
-  
+            
+            <!--   
             <button class="butcss1 cls" [matMenuTriggerFor]="menu">ooo</button>
             <mat-menu #menu="matMenu">
                 <button mat-menu-item style="outline: none;" onclick="window.print()">print</button>
                 <button mat-menu-item style="outline: none;">Full preview</button>
                 <button mat-menu-item style="outline: none;">Tutorial</button>
-            </mat-menu>
+            </mat-menu> -->
+
+
         </div>
     </div>
   </div>
@@ -55,7 +58,8 @@
                                 <span class="material-icons disabled" *ngIf="slCurrIndex == 0">navigate_before</span>
                             </div>
                             <div class="col-md-5" style="padding: 0px;">
-                                <h4 class="topheadshot headermargin">{{selectedSceneList.scene_heading.numbering}}.{{selectedSlugline.slugline_heading.numbering}} &nbsp; {{selectedSlugline.slugline_heading.context.en}} &nbsp; {{selectedSlugline.slugline_heading.setting.en}} &nbsp; {{selectedSlugline.slugline_heading.sequence.en}}</h4>
+                                <h4 class="topheadshot headermargin no-margin">{{selectedSceneList.scene_heading.numbering}}.{{selectedSlugline.slugline_heading.numbering}} &nbsp; {{selectedSlugline.slugline_heading.context.en}} &nbsp; {{selectedSlugline.slugline_heading.setting.en}} &nbsp; {{selectedSlugline.slugline_heading.sequence.en}}</h4>
+                                <span class="text-italic font-12 semi-letter-spacing text-grey-dark text-truncate" style="max-width: 400px;">{{selectedSluglineSynopsis}}</span>
                             </div>
                             <div class="col-md-2" style="display: flex;">
                               <span class="material-icons" style="font-size: 18px; padding: 2px 4px 0px 0px;">location_on</span>

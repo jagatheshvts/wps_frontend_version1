@@ -76,6 +76,7 @@ export class ShotDivisionsComponent implements OnInit {
   selectedSlugline: any;
   selectedSluglineIndex: number;
   selectedSluglineContent: any = "";
+  selectedSluglineSynopsis: any = "";
   selectedSluglineCharacters: any;
   selectedSluglineElements: any;
   moduleInnerLoading: boolean = false;
@@ -94,6 +95,7 @@ export class ShotDivisionsComponent implements OnInit {
   Title: any;
   Titles: any;
   SluglineHeading: string;
+  removedHeaderHtml: string = "";
 
   sceneId: string;
   sluglineId: string;
@@ -377,6 +379,24 @@ export class ShotDivisionsComponent implements OnInit {
 
 
   removeHeaderDiv(slugline_htmlcontent) {
+    var parentObject = this;
+    //Removing Header div from html content
+    var el = document.createElement('div');
+    el.innerHTML = this.EncryptService.get(environment.wpsEncryptKey, slugline_htmlcontent);
+    el.querySelectorAll('div').forEach(function (item, index) {
+      if (item.className == "divblottype_0") {
+        parentObject.removedHeaderHtml = item.outerHTML;
+        item.parentNode.removeChild(item);
+      } else if (item.className == "divblottype_7") {
+        parentObject.removedHeaderHtml = item.outerHTML;
+        item.parentNode.removeChild(item);
+      } else if (item.className == "divblottype_8") {
+        parentObject.removedHeaderHtml = item.outerHTML;
+        item.parentNode.removeChild(item);
+      }
+    });
+    
+    /* 
     //Removing Header div from html content
     var el = document.createElement('div');
     el.innerHTML = this.EncryptService.get(environment.wpsEncryptKey, this.selectedSlugline['slugline_htmlcontent']);
@@ -385,7 +405,7 @@ export class ShotDivisionsComponent implements OnInit {
         item.parentNode.removeChild(item);
       }
     });
-
+    */
     return el.innerHTML;
     //Removing Header div from html content
   }
@@ -409,6 +429,7 @@ export class ShotDivisionsComponent implements OnInit {
         this.selectedSlugline = slugline;
         this.SluglineHeading = this.selectedSlugline['slugline_heading'];
         this.selectedSluglineContent = this.removeHeaderDiv(this.selectedSlugline['slugline_htmlcontent']);
+        this.selectedSluglineSynopsis = this.removeHeaderDiv(this.selectedSlugline['slugline_synopsis'].content.en);
         this.selectedSluglineCharacters = this.selectedSlugline['slugline_characters'];
         this.selectedSluglineElements = this.selectedSlugline['slugline_elements'];
         
