@@ -20,6 +20,8 @@ export class ShootLocationsComponent implements OnInit {
 
   modalReference: any;
 
+  LocationDetails: any = [];
+
   constructor(
     private modalService: NgbModal, 
     private Router:Router,
@@ -35,8 +37,41 @@ export class ShootLocationsComponent implements OnInit {
     this.document_name = localStorage.getItem('documentName');
   }
 
-  shootLocationFormControl = new FormControl('', [Validators.required]);
+  LocationName = new FormControl('', [Validators.required]);
+  LocationType = new FormControl('', [Validators.required]);
+  LocationAddress = new FormControl('', [Validators.required]);
+  LocationLandmark = new FormControl('', [Validators.required]);
+  LocationNotes = new FormControl('', [Validators.required]);
   // crewCostFormControl = new FormControl('',[Validators.required])
+
+  createshootlocation() {
+    
+
+    this.LocationDetails.push({
+      id: 3,
+      location: this.LocationName.value,
+      type: this.LocationType.value,
+      address: this.LocationAddress.value,
+      landmark: this.LocationLandmark.value,
+      notes: this.LocationNotes.value
+    });
+
+    console.log(this.LocationDetails);
+    this.projectService.updateProjectLocations(this.project_id, this.LocationDetails)
+    .subscribe(
+        data => {
+            console.log('Printing RetData: ', data);
+            return false;
+            if(data.success == true) {
+                this.toastr.success(data.msg, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
+                this.modalReference.close('added');
+            }
+            // this.loading = false;
+        },
+        error => {
+            // this.loading = false;
+        });
+  }
 
   closeResult = '';
   open(newshootlocation) {

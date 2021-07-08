@@ -208,5 +208,14 @@ export class ProjectService {
     }
 
     /* Budget Planning Screen -- Ends here */
+
+    // Updateing Locations in Project
+    updateProjectLocations(projectId, locationDetails){
+        return this.http.post<any>(`${environment.apiUrl}/project/updateProjectLocations`, {projectId:projectId, locationDetails: locationDetails})
+        .pipe(map(responseData => {
+            //console.log(responseData);
+            return responseData;
+        }));
+    }
     
 }

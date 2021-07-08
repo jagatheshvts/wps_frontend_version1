@@ -29,7 +29,7 @@ element.style {
      padding: 0%;
     // border-radius: 10px 0px 0px 10px;
     text-align: center;
-    border-right: 1px solid gray;
+    border-right: 1px solid #DDD;
 }
 
 .card {
@@ -50,6 +50,12 @@ element.style {
     margin-left: auto !important;
     padding-top: 50px !important;
     height: 300px !important;
+}
+.container-fluid-custom {
+    width: 100%;
+    margin-right: auto !important;
+    margin-left: auto !important;
+    padding: 30px !important;
 }
 
 // .card-body-content{
@@ -112,16 +118,15 @@ element.style {
 }
 
 .butcss1-1{
-margin-left: 56px !important;
-padding-left: 50px !important;
-padding-right: 50px !important;
-padding: 6px 13px 6px 13px;
-background-color: #0095fc !important;
-outline: none;
-border: none;
-border-radius: 4px;
-width: max-content;
-color: white;
+    width: 100% !important;
+    padding: 10px;
+    background-color: #0095fc !important;
+    outline: none;
+    border: none;
+    border-radius: 4px;
+    width: max-content;
+    color: white;
+    text-transform: capitalize;
 }
 
 .modal-footer {
@@ -202,12 +207,14 @@ display: contents !important;
   .catnam{
     box-shadow: none;
     border: none;
-    border-bottom: 1px solid #9e9b9bd4;
+    // border-bottom: 1px solid #9e9b9bd4;
+    border-bottom: 1px solid #DDD;
     width: 100%;
-    padding: 9px;
-    border-radius: 5px;
+    padding: 6px 0px;
+    // border-radius: 5px;
     outline: none;
-
+    font-size: 13px;
+    letter-spacing: 0.5px;
   }
   
 .colorpikr{
@@ -225,3 +232,34 @@ display: contents !important;
     width: 24px;
     margin-right: 52px;
 }
+
+.icon-sm { 
+    font-size: 18px !important; 
+    position: absolute;
+    left: 4%;
+}
+.icon-top-1 { top: 4%; }
+.icon-top-2 { top: 20%; }
+.icon-top-3 { top: 34%; }
+.icon-top-4 { top: 50%; }
+.icon-top-5 { top: 67%; }
+.grey-icon { color: #DDD; }
+.dark-grey-txt { color: #848484; }
+.font-12 { font-size: 12px; }
+.font-13 { font-size: 13px; }
+.font-16 { font-size: 16px; }
+.text-uppercase { text-transform: uppercase; }
+.text-bold { font-weight: bold; }
+.semi-letter-spacing { letter-spacing: 0.5px; }
+.ng-touched::-webkit-input-placeholder { color: #CCC; }
+.ng-untouched::-webkit-input-placeholder { color: #CCC; }
+.m-t-10 { margin-top: 10px; }
+.m-t-20 { margin-top: 20px; }
+.m-t-30 { margin-top: 30px; }
+.m-t-40 { margin-top: 40px; }
+.m-t-50 { margin-top: 50px; }
+.m-b-10 { margin-bottom: 10px; }
+.m-b-20 { margin-bottom: 20px; }
+.m-b-30 { margin-bottom: 30px; }
+.m-b-40 { margin-bottom: 40px; }
+.m-b-50 { margin-bottom: 50px; }

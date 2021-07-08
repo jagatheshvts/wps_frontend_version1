@@ -33,15 +33,15 @@
 
 <!-- CREATE NEW SHOOT LOCATION - MODAL POPUP -->
 <ng-template #newshootlocation>
-    <div class="container-fluid" >
+    <div class="container-fluid-custom" >
         <div class="row" >
             <div class="col-sm-4 card-style" >
 
                 <div class="modal-header-content" >
                     <div class="card-body-content">
                         <!-- <img src="./assets/images/checklist.png" class="image-style"> -->
-                        <mat-icon> category</mat-icon>
-                        <h4 class="text">Create New Crew</h4>
+                        <mat-icon class="grey-icon"> place</mat-icon>
+                        <h4 class="text dark-grey-txt font-16">Create New <br/> Shoot Location</h4>
                     </div>
                 </div>
             </div>
@@ -52,18 +52,41 @@
                         <div class= "form-wrapper padding-field" >
 
                             <form class="crew-name">
-                                <div class="category-full-width">
-                                  <!-- <mat-label>Ta</mat-label> -->
-                                  <input class="catnam"  [formControl]="shootLocationFormControl" placeholder="Crew Name" required >
-                                  
+                                <div class="category-full-width m-t-10 m-b-20">
+                                    <mat-icon class="icon-sm dark-grey-txt icon-top-1">title</mat-icon>
+                                    <mat-label class="text-uppercase dark-grey-txt font-12 text-bold semi-letter-spacing">Location</mat-label>
+                                    <input class="catnam" [formControl]="LocationName" placeholder="Location" required >                                  
+                                </div>
+                                <div class="category-full-width m-t-30 m-b-20">
+                                    <!-- <mat-icon class="icon-sm dark-grey-txt icon-top-2">place</mat-icon> -->
+                                    <mat-radio-group [formControl]="LocationType">
+                                        <mat-radio-button class="text-uppercase dark-grey-txt font-12 semi-letter-spacing" style="width: 35%;" name="LocationType" value="Public" >Public</mat-radio-button>                                  
+                                        <mat-radio-button class="text-uppercase dark-grey-txt font-12 semi-letter-spacing" style="width: 36%;" name="LocationType" value="Private">Private</mat-radio-button>                                  
+                                        <mat-radio-button class="text-uppercase dark-grey-txt font-12 semi-letter-spacing" name="LocationType" value="Studio">Studio</mat-radio-button>                                  
+                                    </mat-radio-group>
+                                </div>
+                                <div class="category-full-width m-t-10 m-b-20">
+                                    <mat-icon class="icon-sm dark-grey-txt icon-top-3">place</mat-icon>
+                                    <mat-label class="text-uppercase dark-grey-txt font-12 text-bold semi-letter-spacing">Address</mat-label>
+                                    <input class="catnam" [formControl]="LocationAddress" placeholder="Address" required >                        
+                                </div>
+                                <div class="category-full-width m-t-10 m-b-20">
+                                    <mat-icon class="icon-sm dark-grey-txt icon-top-4">pin_drop</mat-icon>
+                                    <mat-label class="text-uppercase dark-grey-txt font-12 text-bold semi-letter-spacing">Landmark</mat-label>
+                                    <input class="catnam" [formControl]="LocationLandmark" placeholder="Landmark" required >                                  
+                                </div>
+                                <div class="category-full-width m-t-10 m-b-20">
+                                    <mat-icon class="icon-sm dark-grey-txt icon-top-5">notes</mat-icon>
+                                    <mat-label class="text-uppercase dark-grey-txt font-12 text-bold semi-letter-spacing">Notes</mat-label>
+                                    <input class="catnam" [formControl]="LocationNotes" placeholder="Additional Notes" required >                                  
                                 </div>
                             </form>
 
                         </div>
                         <div class="modal-footer">
 
-                            <button type="button"  class="butcss1-1" (click)="createcrew(crewFormControl)" >
-                                Create
+                            <button type="button"  class="butcss1-1" (click)="createshootlocation()" >
+                                Create Shoot Location
                             </button>
 
                         </div>
