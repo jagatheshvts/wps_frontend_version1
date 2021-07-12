@@ -37,10 +37,10 @@
         <div class="row" >
             <div class="col-sm-4 card-style" >
 
-                <div class="modal-header-content" >
+                <div class="modal-header-content custom-margin" >
                     <div class="card-body-content">
                         <!-- <img src="./assets/images/checklist.png" class="image-style"> -->
-                        <mat-icon class="grey-icon"> place</mat-icon>
+                        <mat-icon class="grey-icon font-xl"> place</mat-icon>
                         <h4 class="text dark-grey-txt font-16">Create New <br/> Shoot Location</h4>
                     </div>
                 </div>
@@ -52,7 +52,7 @@
                         <div class= "form-wrapper padding-field" >
 
                             <form class="crew-name">
-                                <div class="category-full-width m-t-10 m-b-20">
+                                <div class="category-full-width m-b-20">
                                     <mat-icon class="icon-sm dark-grey-txt icon-top-1">title</mat-icon>
                                     <mat-label class="text-uppercase dark-grey-txt font-12 text-bold semi-letter-spacing">Location</mat-label>
                                     <input class="catnam" [formControl]="LocationName" placeholder="Location" required >                                  
@@ -103,9 +103,114 @@
 <div _ngcontent-xjv-c330="" _ngcontent-qyr-c18="" class="separator-breadcrumb border-top"></div>
 
 <!-- IF LOCATIONS AVAILABLE -->
-<div class="main-content disp"></div>
+<div class="main-content disp">
+    <div class="container-fluid-custom box-panel">
+        <mat-tab-group mat-align-tabs="end" animationDuration="0ms">
+            <!-- 
+            <mat-tab label="First">View 1</mat-tab>
+            <mat-tab label="Second">View 2</mat-tab>
+            <mat-tab label="Third">View 3</mat-tab>
+             -->
+            <mat-tab> 
+                <ng-template mat-tab-label>
+                    <mat-icon class="example-tab-icon">location_city</mat-icon>
+                    <span (click)="showLocationByType('Public')">
+                        PUBLIC
+                    </span>
+                </ng-template>
+                <div class="row col-md-12 m-t-20">
+                    <div class="col-lg-3 col-md-6 col-sm-6" *ngFor="let ShootLocation of LocationList" >
+                        <div class="card card-icon-bg card-icon-bg-primary o-hidden mb-4">
+                            <div  class="card-body text-center">
+                                <div class="img-col">
+                                    <div class="stretchy-wrapper  imageRatio-0" >
+                                        <mat-icon class="custom-mat-icon-div">place</mat-icon>
+                                        <a class="card-link">View Map</a>
+                                    </div>
+                                </div>
+                                <div class="custom-content semi-letter-spacing">
+                                    <h4 class="text-uppercase dark-grey-txt font-12 text-bold semi-letter-spacing">{{ShootLocation.location}}</h4>
+                                    <span class="dark-grey-txt font-12">{{ShootLocation.address}}</span>
+                                    <span class="font-11 grey-text">{{ShootLocation.landmark}}</span>
+                                    <span class="text-italic font-11 m-t-10">{{ShootLocation.notes}}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- IF NO RECORDS FOUND -->
+                    <div *ngIf="LocationList == '0'" class="col-lg-12 imgdisp">
+                        <img src="../../../../assets/images/empty.png" alt="Italian Trulli" width="500" >
+                    </div>
+                </div>
+            </mat-tab>
+            <mat-tab> 
+                <ng-template mat-tab-label>
+                    <mat-icon class="example-tab-icon">domain</mat-icon>
+                    <span (click)="showLocationByType('Private')">
+                        PRIVATE
+                    </span>
+                </ng-template>
+                <div class="row col-md-12 m-t-20">
+                    <div class="col-lg-3 col-md-6 col-sm-6" *ngFor="let ShootLocation of LocationList" >
+                        <div class="card card-icon-bg card-icon-bg-primary o-hidden mb-4">
+                            <div  class="card-body text-center">
+                                <div class="img-col">
+                                    <div class="stretchy-wrapper  imageRatio-0" >
+                                        <mat-icon class="custom-mat-icon-div">place</mat-icon>
+                                        <a class="card-link">View Map</a>
+                                    </div>
+                                </div>
+                                <div class="custom-content semi-letter-spacing">
+                                    <h4 class="text-uppercase dark-grey-txt font-12 text-bold semi-letter-spacing">{{ShootLocation.location}}</h4>
+                                    <span class="dark-grey-txt font-12">{{ShootLocation.address}}</span>
+                                    <span class="font-11 grey-text">{{ShootLocation.landmark}}</span>
+                                    <span class="text-italic font-11 m-t-10">{{ShootLocation.notes}}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- IF NO RECORDS FOUND -->
+                    <div *ngIf="LocationList == '0'" class="col-lg-12 imgdisp">
+                        <img src="../../../../assets/images/empty.png" alt="Italian Trulli" width="500" >
+                    </div>
+                </div>
+            </mat-tab>
+            <mat-tab> 
+                <ng-template mat-tab-label>
+                    <mat-icon class="example-tab-icon">store</mat-icon>
+                    <span (click)="showLocationByType('Studio')">
+                        STUDIO
+                    </span>
+                </ng-template>
+                <div class="row col-md-12 m-t-20">
+                    <div class="col-lg-3 col-md-6 col-sm-6" *ngFor="let ShootLocation of LocationList" >
+                        <div class="card card-icon-bg card-icon-bg-primary o-hidden mb-4">
+                            <div  class="card-body text-center">
+                                <div class="img-col">
+                                    <div class="stretchy-wrapper  imageRatio-0" >
+                                        <mat-icon class="custom-mat-icon-div">place</mat-icon>
+                                        <a class="card-link">View Map</a>
+                                    </div>
+                                </div>
+                                <div class="custom-content semi-letter-spacing">
+                                    <h4 class="text-uppercase dark-grey-txt font-12 text-bold semi-letter-spacing">{{ShootLocation.location}}</h4>
+                                    <span class="dark-grey-txt font-12">{{ShootLocation.address}}</span>
+                                    <span class="font-11 grey-text">{{ShootLocation.landmark}}</span>
+                                    <span class="text-italic font-11 m-t-10">{{ShootLocation.notes}}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
 
-<!-- IF NO RECORDS FOUND -->
-<div class="imgdisp">
-    <img src="../../../../assets/images/empty.png" alt="Italian Trulli" style="width: 40%;">
+                    <!-- IF NO RECORDS FOUND -->
+                    <div *ngIf="LocationList == '0'" class="col-lg-12 imgdisp">
+                        <img src="../../../../assets/images/empty.png" alt="Italian Trulli" width="500" >
+                    </div>
+                </div>
+            </mat-tab>
+        </mat-tab-group>
+    </div>
 </div>
+

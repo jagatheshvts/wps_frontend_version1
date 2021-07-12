@@ -20,6 +20,9 @@ export class ShootLocationsComponent implements OnInit {
 
   modalReference: any;
 
+  ShootLocations: any;
+  LocationList: any;
+  LatestLocations: any;
   LocationDetails: any = [];
 
   constructor(
@@ -35,6 +38,9 @@ export class ShootLocationsComponent implements OnInit {
     this.project_id = localStorage.getItem('projectId');
     this.document_id = localStorage.getItem('documentId');
     this.document_name = localStorage.getItem('documentName');
+
+    this.fetchAllLocations();
+    this.fetchLatestLocations();
   }
 
   LocationName = new FormControl('', [Validators.required]);
@@ -46,9 +52,29 @@ export class ShootLocationsComponent implements OnInit {
 
   createshootlocation() {
     
+    // ARRAY SORT
+    var SortedLocation = this.LatestLocations.sort((n1,n2) => {
+      if (n1.id > n2.id) {
+          return -1;      // DESCENDING
+          // return 1;    // ASCENDING
+      }
+  
+      if (n1.id < n2.id) {
+          return 1;       // DESCENDING
+          // return -1;   // ASCENDING
+      }
+  
+      return 0;
+    });
+    
+    if(this.LatestLocations.length > 0) {
+      var nextId = Number(SortedLocation[0].id) + 1;
+    } else {
+      var nextId = 1;
+    }
 
     this.LocationDetails.push({
-      id: 3,
+      id: nextId,
       location: this.LocationName.value,
       type: this.LocationType.value,
       address: this.LocationAddress.value,
@@ -56,15 +82,14 @@ export class ShootLocationsComponent implements OnInit {
       notes: this.LocationNotes.value
     });
 
-    console.log(this.LocationDetails);
     this.projectService.updateProjectLocations(this.project_id, this.LocationDetails)
     .subscribe(
         data => {
             console.log('Printing RetData: ', data);
-            return false;
             if(data.success == true) {
-                this.toastr.success(data.msg, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
-                this.modalReference.close('added');
+              this.toastr.success('Created Shoot Location', 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
+              this.modalReference.close('added');
+              this.fetchAllLocations();
             }
             // this.loading = false;
         },
@@ -72,6 +97,57 @@ export class ShootLocationsComponent implements OnInit {
             // this.loading = false;
         });
   }
+  
+  // FETCH ALL SHOOT LOCATIONS LINKED TO THE PROJECT
+  fetchAllLocations() {
+    this.projectService.fetchAllShootLocations(this.project_id)
+    .subscribe(
+        data => {
+            this.ShootLocations = data.response[0].shootlocations;
+
+            // console.log('Printing All Locations: ', this.ShootLocations);
+            this.ShootLocations.forEach(function (Locations) {
+              // Based on existing locations marked for this slugline, we need to mark all those existing locations
+              // Locations.checked = true;
+            });
+            return false;
+            
+            // this.loading = false;
+        },
+        error => {
+            // this.loading = false;
+        });
+
+    
+    setTimeout(() => {
+      this.showLocationByType('Public');
+    },1000);
+    
+  }
+
+  // GROUPING THE LOCATIONS BASED ON TYPE OF LOCATION (ie.) PUBLIC / PRIVATE / STUDIO
+  showLocationByType(LocType) {
+    const LocData = this.ShootLocations.filter((Location)=>(Location.type == LocType));
+    if(LocData.length > 0) {
+      this.LocationList = LocData;
+    } else {
+      this.LocationList = 0;
+    }
+    console.log('Printing Shoot:',this.LocationList);
+  }
+
+  // FETCH THE LATEST LOCATIONS LINKED TO THE PROJECT
+  fetchLatestLocations() {
+    this.projectService.fetchLatestLocations(this.project_id)
+    .subscribe(
+        data => {
+            this.LatestLocations = data.response[0].shootlocations;
+        },
+        error => {
+            // this.loading = false;
+        });
+  }
+
 
   closeResult = '';
   open(newshootlocation) {

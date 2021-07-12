@@ -65,8 +65,8 @@
                               <span class="material-icons" style="font-size: 18px; padding: 2px 4px 0px 0px;">location_on</span>
                               <!-- <h4 *ngIf='selectedSlugline.shootloctaion != ""' class = "hidden-style" (click)="openFormModal(selectedSlugline)">{{selectedSlugline.shootloctaion}}</h4> -->
                               <!-- <h4  class="asslocation topheadshot headermargin" (click)="openFormModal(selectedSlugline)">Assign Location</h4> -->
-                              <div *ngIf='selectedSlugline.slugline_locations.loc_name' class=" topheadshot headermargin"(click)="openFormModal(selectedSlugline, j)">{{selectedSlugline.slugline_locations.loc_name}}</div>
-                              <h4 *ngIf='!selectedSlugline.slugline_locations.loc_name' class="asslocation topheadshot headermargin" (click)="openFormModal(selectedSlugline, j)">Assign Location</h4>
+                              <div *ngIf='selectedSlugline.slugline_locations[0]' class=" topheadshot headermargin"(click)="openFormModal(selectedSceneList.scene_id,selectedSlugline, j)">{{selectedSlugline.slugline_locations[0]}}</div>
+                              <h4 *ngIf='!selectedSlugline.slugline_locations[0]' class="asslocation topheadshot headermargin" (click)="openFormModal(selectedSceneList.scene_id,selectedSlugline, j)">Assign Location</h4>
                             </div>
                             <div class="col-md-1">
                                 <h4 class="topheadshot headermargin">{{linescountroundvalue}} - {{linessum}}/{{linedena}}</h4>

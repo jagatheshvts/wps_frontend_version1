@@ -1310,13 +1310,15 @@ export class BreakdownComponent implements OnInit {
     );
   }
 
-  openFormModal(sluglineid) {
+  openFormModal(sceneId, sluglineId) {
     // console.log(this.scenelistarr);
      var index = [];
      var preLoc =  this.selectedSlugline.slugline_locations;
      const modalRef = this.modalService.open(AssignLocationComponent, { ariaLabelledBy: 'modal-basic-title' });
     //  const modalRef = this.modalService.open(ShootingModalComponent, { ariaLabelledBy: 'modal-basic-title' });
      modalRef.componentInstance.ShootLocation = preLoc;
+     modalRef.componentInstance.SceneId = sceneId;
+     modalRef.componentInstance.SluglineData = sluglineId;
      modalRef.result.then((result) => {
        /* if(result != 'close') {
  

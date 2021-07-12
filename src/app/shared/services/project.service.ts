@@ -217,5 +217,32 @@ export class ProjectService {
             return responseData;
         }));
     }
+
+    // Fetch all shoot locations in Project 
+    fetchAllShootLocations(projectId) {
+        const user = this.userValue;
+        return  this.http.get<any>(`${environment.apiUrl}/project/fetchAllShootLocations/`+projectId)
+        .pipe(map(responseData => {
+            return responseData;
+        }));
+    }
+
+    // Fetch latest locations in Project 
+    fetchLatestLocations(projectId) {
+        const user = this.userValue;
+        return  this.http.get<any>(`${environment.apiUrl}/project/fetchLatestLocations/`+projectId)
+        .pipe(map(responseData => {
+            return responseData;
+        }));
+    }
+
+    // Assign Locations in Document Slugline
+    assignShootLocation(projectId, documentId, selectedLocations, sceneId, sluglineId){
+        return this.http.put<any>(`${environment.apiUrl}/project/assignShootLocation`, {projectId:projectId, documentId:documentId, selectedLocations:selectedLocations, sceneId:sceneId, sluglineId: sluglineId})
+        .pipe(map(responseData => {
+            //console.log(responseData);
+            return responseData;
+        }));
+    }
     
 }
