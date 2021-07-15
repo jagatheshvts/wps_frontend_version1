@@ -15,6 +15,8 @@ import { ShootingScheduleService } from '@app/shared/services/shooting-schedule.
 import { RowContext } from '@angular/cdk/table';
 import clonedeep from 'lodash.clonedeep';
 import { ShootingModalComponent } from '../shootingModal/shooting-modal.component';
+import { ShootingPopupComponent } from './shooting-popup/shooting-popup.component';
+
 import { Key } from 'protractor';
 import { SortPipe } from './sort.pipe';
 import * as $ from 'jquery';
@@ -100,6 +102,8 @@ export class ShootingScheduleComponent implements OnInit {
   pusheditems = [];
   _alldata: any[];
   break;
+  scene_id: string;
+  sceneposition: string;
 
   showMyContainer: boolean = false;
 
@@ -483,8 +487,12 @@ export class ShootingScheduleComponent implements OnInit {
               this.sluglineid = "";
               this.pages = "";
               this.location = "";
+              this.scene_id = "";
 
               for (let [key, sceneObject] of Object.entries(this.scenesList)) {
+                this.scene_id = sceneObject['scene_id'];
+                var index = this.scenesList.findIndex(x => x.scene_id === this.scene_id);
+                this.sceneposition = index + 1;
                 for (let [key, scenebody] of Object.entries(sceneObject['scene_body'])) {
                   if (scenebody['slugline_heading'] != undefined) {
                     this.context = scenebody['slugline_heading']['context']['en'];
@@ -499,8 +507,8 @@ export class ShootingScheduleComponent implements OnInit {
                     this.arr[0].shotlist.push(
                       {
                         sluglineid: this.sluglineid,
-                        sceneno: "SC1",
-                        numbering: this.numbering, //SL.No
+                        sceneno: "SC"+ this.sceneposition,
+                        numbering: this.sceneposition +'.'+ this.numbering, //SL.No
                         context: this.context, //I.E
                         setting: this.setting, //slug line setting
                         sequence: this.sequence, //D.N
@@ -509,19 +517,20 @@ export class ShootingScheduleComponent implements OnInit {
                         pages: this.pages,
                         esth: "",
                         flag: "",
+                        scene_id: this.scene_id
                       });
-                    // console.log(this.arr);                                      
+                     console.log(this.arr);                                      
                   }
                 }
               }
             }
           }
           this.loadEditor = true;
-          this.moduleInnerLoading = false;
           this.weeks[0].unassigned.push(this.arr[0]);
           // this.saveShot(this.businessId,this.arr);
           this.findShootingSchedule();
         });
+        this.moduleInnerLoading = false;
   }
 
   saveShot(businessId, arr) {
@@ -549,10 +558,11 @@ export class ShootingScheduleComponent implements OnInit {
         error => {
           //this.toastr.error('Something went wrong. Try again later', 'Error!', { timeOut: 3000, closeButton: true, progressBar: true });
           this.loading = false;
-        });
+        }); 
   }
 
   findShootingSchedule() {
+    this.moduleInnerLoading = true;
     this.shootingScheduleService.fetchshootingschedulebyid(this.document_id)
       .subscribe(
         (data: any) => {
@@ -611,6 +621,7 @@ export class ShootingScheduleComponent implements OnInit {
 
     console.log("ass:", this.assignedDays);
     console.log("unass:", this.UnassignedDays);
+    this.moduleInnerLoading = false;
   }
 
   updateloc(assigned, unassigned) {
@@ -725,6 +736,15 @@ export class ShootingScheduleComponent implements OnInit {
 
       return `with: ${reason}`;
     }
+  }
+
+  openpopup(scene_id,slugline_id, SLdata){
+    const modalRef = this.modalService.open(ShootingPopupComponent, { ariaLabelledBy: 'modal-basic-title', size: 'lg' })
+    modalRef.componentInstance.slugline_id = slugline_id;
+    modalRef.componentInstance.scene_id = scene_id;
+    modalRef.componentInstance.SLdata = SLdata;
+    modalRef.result.then((result) => {
+    });
   }
 
   openFormModal(sluglineid, schedata, type) {

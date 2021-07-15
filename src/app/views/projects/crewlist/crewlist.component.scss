@@ -19,8 +19,26 @@ element.style {
     box-sizing: border-box;
 }
 
+.mat-form-field-infix {
+  display: block;
+  position: relative;
+  flex: auto;
+  min-width: 0;
+}
 
-
+.mat-button-wrapper{
+  color: #2196f3;
+  box-sizing: border-box;
+    
+    
+    min-width: 40px;
+    padding: 0 16px;
+    border-radius: 2px;
+    overflow: visible;
+    font-family: Roboto, "Helvetica Neue", sans-serif;
+    font-size: 14px;
+    box-shadow: none;
+}
 .card-style{
     background-color:#fff;
      padding: 0%;
@@ -46,7 +64,7 @@ element.style {
     margin-right: auto !important;
     margin-left: auto !important;
     padding-top: 50px !important;
-    height: 300px !important;
+    
 }
 
 // .card-body-content{
@@ -74,14 +92,15 @@ element.style {
 
 .material-icons {
     font-family: 'Material Icons' !important;
-    font-weight: 800 !important;
+   // font-weight: 800 !important;
     font-style: initial !important;
-    font-size: 80px !important;
-    line-height: 2 !important;
+   // font-size: 80px !important;
+    line-height: 1 !important;
     text-transform: none !important;
     display: inline-block !important;
     white-space: nowrap !important;
     word-wrap: normal !important;
+    font-size: 22px !important;
     direction: ltr !important;
     -webkit-font-smoothing: antialiased !important;
 }
@@ -109,9 +128,9 @@ element.style {
 }
 
 .butcss1-1{
-margin-left: 56px !important;
-padding-left: 50px !important;
-padding-right: 50px !important;
+//margin-left: 56px !important;
+//padding-left: 50px !important;
+//padding-right: 50px !important;
 padding: 6px 13px 6px 13px;
 background-color: #0095fc !important;
 outline: none;
@@ -214,14 +233,7 @@ display: contents !important;
     border-radius: 12px 12px 12px 12px !important;
 }
 
-.mat-icon {
-    background-repeat: no-repeat;
-    display: inline-block;
-    fill: currentColor;
-    height: 24px;
-    width: 24px;
-    margin-right: 52px;
-}
+
 .box {
     background: #fff;
     margin-bottom: 10px;
@@ -282,7 +294,7 @@ display: contents !important;
 
 }
 .panel-overflow {
- max-height: 400px;
+ max-height: 500px;
  overflow-y: auto;
 }
 .scrollss {
@@ -299,10 +311,13 @@ display: contents !important;
 .panel-default {
     background: #FFF;
     border: 1px solid #E1E1E1;
-    width: 100%;
+    width: 93%;
     height: auto;
     padding: 15px;
+    float: right;
+    margin-right: 70px;
 }
+
 .box-pannel {
  border: 1px solid #DDD;
  border-radius: 5px;
@@ -368,11 +383,126 @@ input:focus, textarea:focus, select:focus{
 
 
 
+.btnBackgroundColor{
+  background:#287ab4;
+}
+
+.btnColor{
+  color: white;
+}
+.pointer {
+  cursor: pointer;
+}
+.depat{
+  margin-right: 10px;
+  
+}
+
+.scrolls {
+  unicode-bidi:bidi-override;
+  //direction: rtl;
+  overflow: scroll;
+  overflow-x: hidden!important;
+ 
+}
+.panel-overflow {
+  max-height: 400px;
+  overflow-y: auto;
+}
+.scrollss {
+  unicode-bidi:bidi-override;
+  //direction: rtl;
+  overflow: scroll;
+  overflow-x: hidden!important;
+ 
+}
+.panel-overflows {
+  max-height: 400px;
+  overflow-y: auto;
+}
+.box-pannel {
+  border: 1px solid #DDD;
+  border-radius: 5px;
+}
+.scroll-content {
+  max-height:300px;
+  overflow-y: auto;
+ 
+}
+::-webkit-scrollbar {
+  width: 3px;
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+  // background: #f1f1f1; 
+  background: #f1f1f18f; 
+}
+
+/* Handle */
+::-webkit-scrollbar-thumb {
+  // background: #888; 
+  background: #dfe6e2; 
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+  // background: #555; 
+  background: #dfe6e2; 
+}
+input:focus, textarea:focus, select:focus{
+  outline: none;
+}
+
+@media all and (min-width: 768px) {
+  tr  {
+    td {
+      vertical-align: middle !important;
+    }
+    
+    input {
+      &:not([class]) {
+        padding: 0.5rem 0.5rem;
+        border: none;
+        
+      }
+    }
+  }
+}
 
 
+.txt {
+  
+  
+  &:read-write:focus {
+      //outline: 5px auto rgba(0, 150, 255, 1);
+      outline: none;
 
+      padding-bottom: 5px;
+      border-bottom: 1px solid #333;
+  }
+}
 
+table {
+  width: 100%;
+  margin: auto;
+}
+.mat-cell.mat-column-comment {
+  cursor: pointer;
+}
 
+.add-comment {
+  opacity: 0.4;
+}
+
+.actives{
+  background-color: f7f7f7 !important;
+  color: #47404f !important
+}
+.actives{
+  background-color: #0095fc !important;
+  color: #fff !important;
+}
 
 
 

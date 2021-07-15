@@ -5,6 +5,7 @@ import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { ProjectService } from '@app/shared/services/project.service';
 import * as $ from 'jquery';
+import { KeyObject } from 'crypto';
 
 
 @Component({
@@ -12,6 +13,7 @@ import * as $ from 'jquery';
   templateUrl: './crewlist.component.html',
   styleUrls: ['./crewlist.component.scss']
 })
+
 export class CrewlistComponent implements OnInit {
   
   elearray :any =[];
@@ -29,14 +31,15 @@ export class CrewlistComponent implements OnInit {
   loading = false;
    isEditing: boolean = false;
   enableEditIndex = null;
-  displayedColumns = ['Category', 'Tier', 'Price'];
+ 
   
-
   constructor(
     private modalService: NgbModal, 
     private Router:Router,
     private projectService:ProjectService,
     private toastr: ToastrService,
+
+    
   ) {
     
    }
@@ -44,21 +47,22 @@ export class CrewlistComponent implements OnInit {
    crewlist: any =[];
    crewarraylist: any =[];
    FinalCrewlist: any =[];
-
+   
+  
    ngOnInit(): void {
     this.project_id = localStorage.getItem('projectId');
     this.document_id = localStorage.getItem('documentId');
     this.document_name = localStorage.getItem('documentName');
-    
-
     this.projectService.fetchDocumentsbyid(this.document_id)
+    
+   
+   
     // this.BreakdownService.FetchSceneNameList("5f72d12c758caa01ed17a35e", "5f87eaf8ae92932dd807e7e7", businessId)
       .subscribe(
         data => {
           console.log('elements:',data.response.breakdown_categories);
-          
           // console.log("Printing Crewlist:", data.response.crewlist);
-
+         
           const CrewlistArry = data.response.crewlist;
 
           const grouped = groupBy(CrewlistArry, crews => crews.Department);
@@ -71,16 +75,14 @@ export class CrewlistComponent implements OnInit {
           console.log('Printing Crewlist - ',CrewlistArry);
           console.log('---------');
           console.log('Printing Finalists',FinalCrewListArry);
-
           this.crewlist = CrewlistArry;
           this.FinalCrewlist = FinalCrewListArry;
           // this.crewlist = data.response.crewlist;
           this.elementlength = data.response.crewlist.length;
           console.log(this.elementlength);
-        })
+        })  
 
       this.color = "purple";
-
       function groupBy(list, keyGetter) {
           const map = new Map();
           list.forEach((item) => {
@@ -93,47 +95,39 @@ export class CrewlistComponent implements OnInit {
               }
           });
           return map;
-      }
+      }      
   }
-  
 
-
-  
-  
- demolist(obj){
-
+  depatmentlist(obj){
   $('.depatments').attr('style','background-color: f7f7f7 !important;color: #47404f !important');
   $('#depatments_'+obj).attr('style','background-color: #0095fc !important;color: #fff !important');
-  $('.demo_hide').attr('style','display: none !important');
-  $('.demo_hides').attr('style','display: none !important');
-  $('#demolists_'+obj).attr('style','display: block !important');
-  $('#demolist_'+obj).attr('style','display: block !important;');
-  
+  $('.depatmentdetails').attr('style','display: none !important');
+  $('#depatmentdetails_'+obj).attr('style','display: block !important');
+
  }
 
-		
-  updateList(id, field) {
-  if(field == 'Category'){
-    var id = id;
-    var Category = $('#Category_'+id).val();
-    alert(id);
-    alert(Category);
-  }else if(field == 'Tier'){
-    var id = id;
-    var Tier = $('#Tier_'+id).val();
-    alert(id);
-    alert(Tier);
-  }else if(field == 'Price'){
-    var id = id;
-    var Tier = $('#Price_'+id).val();
-    alert(id);
-    alert(Tier);
+  editCategory(id,Category:string,Tier:string,Price:string,Department:string) {
+    var catId = id;    
+    this.projectService.updateDocumentCategory(this.project_id,this.document_id,catId,Category,Department,Tier,Price )
+    .subscribe(
+      data => {
+          if(data.success == true) {
+              this.toastr.success(data.msg, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
+              this.ngOnInit();
+              $('#popupclose').css('display','none');  
+             // $('#depatments_Acting').trigger("click");
+          }
+          this.loading = false;
+      },
+      error => {
+          this.loading = false;
+      });
+      
+  }
+  closepop(){
+    $('#popupclose').css('display','none');
   }
  
-  }
-
-
-
   
   crewFormControl = new FormControl('', [Validators.required]);
   crewCostFormControl = new FormControl('',[Validators.required])
@@ -163,6 +157,8 @@ export class CrewlistComponent implements OnInit {
             if(data.success == true) {
                 this.toastr.success(data.msg, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
                 this.modalReference.close('added');
+                
+                //window.location.reload();
             }
             this.loading = false;
         },

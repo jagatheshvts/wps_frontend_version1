@@ -10,7 +10,7 @@
     </div>
         <div class="col-md-5 text-right">    
             <button ejs-class="btnclass btn btn-outline-secondary"
-            tooltip tooltip-placement="bottom" class="butcss1" (click)="open(newcrew)">+ New Crew</button>
+            tooltip tooltip-placement="bottom" class="butcss1" (click)="open(newcrews)">+ New Depatment</button>
             
             <!--
             <button class="btn dots" [matMenuTriggerFor]="menu">ooo</button>
@@ -31,16 +31,15 @@
         </div>
 </div>
 
-
-<ng-template #newcrew>
+<ng-template #newcrews>
     <div class="container-fluid" >
         <div class="row" >
             <div class="col-sm-4 card-style" >
 
                 <div class="modal-header-content" >
-                    <div class="card-body-content" style="margin-top: -42px;">
+                    <div class="card-body-content" style="margin-top: -24px;">
                         <!-- <img src="./assets/images/checklist.png" class="image-style"> -->
-                        <mat-icon> category</mat-icon>
+                        <mat-icon style="margin-right: 69px;"> category</mat-icon>
                         <h4 class="text">New Department</h4>
                         <br>
                     </div>
@@ -50,16 +49,13 @@
             <div class="col-sm-8 card-layout-style">
                 <div class="card-content" >
                     <div class="modal-body">
-                        <div class= "form-wrapper padding-field" >
-
-                            <form class="crew-name">
-                                <div class="category-full-width">
-                                  <!-- <mat-label>Ta</mat-label> -->
-                                  <input class="catnam" [formControl]="crewDepartmentsFormControl" id="crewDepartments" placeholder="Department Name" required >
-                                  
-                                </div>
-                            </form>
-                    </div>
+                        <div class= "form-wrapper padding-field" style="caret-color: #0095fc;">
+                                <form class="crew-cost">
+                                    <mat-form-field class="example-full-width matinput" style="width: 272px;">
+                                        <input matInput placeholder="Depatment..." [formControl]="crewDepartmentsFormControl" id="crewDepartments" placeholder="Department Name" disabled>
+                                      </mat-form-field>
+                                </form>
+                        </div>
                     <br>
                 <div class="modal-footer">
                     <button type="button"  class="butcss1-1" (click)="createcrewss(crewFormControl)" style="float: right;">
@@ -72,10 +68,7 @@
         </div>
     </div>
 </ng-template>
-
-
 <!-- line separator -->
-
 <div _ngcontent-qyr-c18="" class="separator-breadcrumb border-top">
 
 </div>
@@ -85,7 +78,7 @@
     <div class="col-3">
      
       <div class="panel-overflow scrolls">
-      <div class="depat" (click)="demolist(ell.key)" *ngFor= "let ell of FinalCrewlist | keyvalue">
+      <div class="depat" id="depatmentlists" (click)="depatmentlist(ell.key)" *ngFor= "let ell of FinalCrewlist | keyvalue">
           <div class="elementlist box pointer depatments" id="depatments_{{ell.key}}">
             <div class="FormControl"> {{ell.key}}</div>
           </div>
@@ -95,56 +88,70 @@
     <div class="col-9"> 
       <div class="panel-overflows scrollss">
       <div class="elementlist depats" *ngFor= "let ell of FinalCrewlist | keyvalue">
-          <div class="demo_hide boxs" id="demolists_{{ell.key}}" style="display:none">
+          <div class="depatmentdetails boxs" id="depatmentdetails_{{ell.key}}" style="display:none">
           <label class=""><h2><b>{{ell.key}}</b></h2></label>
           <label class="pointer" (click)="open(newcrew)" style="color: #0095fc;float: right;font-size: 14px;margin-top: 10px;">+ Add CrewList</label>
           <!-- <div class="example-container mat-elevation-z8" *ngFor= "let crewCat of ell.value"> -->
-              <table class="table table-striped">
-                  <thead>
-                      <tr>
-                          <th style="padding:10px;min-width: 260px;">Category</th>
-                          <th style="padding:10px;min-width: 100px;">Tier</th>
-                          <th style="padding:10px;text-align: right;">Price</th>
-                      </tr>
-                  </thead>
-                  <tbody>
-                      <tr *ngFor="let crewCat of ell.value">
-                            <td style="padding:10px;">
-                                <span class="editable" [satPopoverAnchor]="CategoryPopover" (click)="CategoryPopover.open()">{{crewCat.Category}}</span>
-                                <!-- 
-                                <u class="editable" [satPopoverAnchor]="p" (click)="p.open()">
-                                Bowser
-                                </u> 
-                                -->
-                                <sat-popover #CategoryPopover hasBackdrop forceAlignment>
-                                    <div class="panel-default">
-                                        <h2>Edit Category!!</h2>
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th style="padding:10px;min-width: 260px;">Category</th>
+                        <th style="padding:10px;min-width: 100px;">Tier</th>
+                        <th style="padding:10px;text-align: center;">Price</th>
+                        <th style="padding:10px;text-align: center;">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let crewCat of ell.value">
+                        <td style="padding:10px;">
+                            <span class="txt">{{crewCat.Category}}</span>
+                          </td>
+                          <td style="padding:10px;">
+                            <span class="txt">{{crewCat.Tier}}</span>
+                          </td>
+                          <td style="text-align: center;">
+                            <span class="txt">Rs.{{crewCat.Price}}.00</span>
+                          </td>
+                          <td style="padding:2px;text-align: center;">
+                            <span class="btn" [satPopoverAnchor]="CategoryPopover" (click)="CategoryPopover.open()"><mat-icon style="color: #0095fc;font-size: 22px !important;">edit</mat-icon></span>
+                            <sat-popover #CategoryPopover hasBackdrop forceAlignment>
+                                <form class="example-form">
+                                <div class="panel-default" id="popupclose">
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <form class="crew-cost">
+                                                <mat-form-field class="example-full-width matinput" style="width:160px;">
+                                                    <input class="Category" matInput placeholder="Category..." value="{{crewCat.Category}}" #Category>
+                                                    <input class="Department" hidden="true" matInput placeholder="Category..." value="{{crewCat.Department}}" #Department>
+                                                  </mat-form-field>
+                                            </form>  
+                                        </div>
+                                        <div class="col-md-4">
+                                            <form class="crew-cost" style="margin-left: 12px;">
+                                                <mat-form-field class="example-full-width matinput" style="width:60px;margin-left: 50px;">
+                                                    <input class="Tier" matInput placeholder="Tier..." value="{{crewCat.Tier}}" id="crewCat.Tier" #Tier>
+                                                  </mat-form-field>
+                                            </form>  
+                                        </div>
+                                        <div class="col-md-4">
+                                            <form class="crew-cost" style="float:right;">
+                                                <mat-form-field class="example-full-width matinput" style="width:60px;">
+                                                    <input class="Price" matInput placeholder="Price..." value="{{crewCat.Price}}" id="{{crewCat.Price}}" #Price>
+                                                  </mat-form-field>
+                                            </form>  
+                                        </div>
                                     </div>
-                                </sat-popover>    
-
-                            </td>
-                            <td style="padding:10px;">
-                                <span class="editable" [satPopoverAnchor]="TierPopover" (click)="TierPopover.open()">{{crewCat.Tier}}</span>
-                                <sat-popover #TierPopover hasBackdrop forceAlignment>
-                                    <div class="panel-default">
-                                        <h2>Edit Tier!!</h2>
+                                    <div class="col-sm-12">
+                                        <button type="submit" mat-button class="mat-button-wrapper" (click)="editCategory(crewCat.Id,Category.value, Tier.value, Price.value,Department.value)" style="float: right;margin-right: -17px;">Save</button>
+                                        <button type="submit" mat-button class="mat-button-wrapper" (click)="closepop()" style="float: right;">Cancel</button>
                                     </div>
-                                </sat-popover>
-                            </td>
-                            <td style="padding:10px;text-align: right;">
-                                <span class="txt" [satPopoverAnchor]="PricePopover" (click)="PricePopover.open()">Rs.{{crewCat.Price}}.00</span>
-                                <sat-popover #PricePopover hasBackdrop forceAlignment>
-                                    <div class="panel-default">
-                                        <h2>Edit Price!!</h2>
-                                    </div>
-                                </sat-popover>
-                            </td>
-                      </tr>
-                  </tbody>
-                </table>
-
-                
-          
+                                </div>
+                                </form>
+                            </sat-popover>          
+                        </td>
+                    </tr>
+                </tbody>
+              </table>
             <!-- </div> -->
         </div>
         <ng-template #newcrew>
@@ -155,7 +162,7 @@
                       <div class="modal-header-content" >
                           <div class="card-body-content">
                               <!-- <img src="./assets/images/checklist.png" class="image-style"> -->
-                              <mat-icon> category</mat-icon>
+                              <mat-icon style="margin-left: -65px;margin-top: 45px;"> category</mat-icon>
                               <h4 class="text">Create New Crew</h4>
                           </div>
                       </div>
@@ -166,36 +173,28 @@
                           <div class="modal-body">
                               <div class= "form-wrapper padding-field" >
                                   <form role="form">
-                                      <fieldset class="form-group">
-                                                  <select [formControl]="crewDepartmentFormControl" name="crewDepartment" id="crewDepartment" name="crewDepartment" class="form-control" disabled>
-                                                      <option>{{ell.key}}</option>
-                                                  </select>
-                                          </fieldset>
-                                  </form>
-                                  <form class="crew-name">
-                                      <div class="category-full-width">
-                                        <!-- <mat-label>Ta</mat-label> -->
-                                        <input class="catnam" [formControl]="crewFormControl" placeholder="Crew Name" required >
-                                        
-                                      </div>
-                                  </form>
-      
+                                    <fieldset class="form-group">
+                                    <select [formControl]="crewDepartmentFormControl" name="crewDepartment" id="crewDepartment" name="crewDepartment" class="form-control" style="width: 95%;" disabled>
+                                        <option>{{ell.key}}</option>
+                                    </select>
+                                    </fieldset>
+                                  </form>                                 
                                   <form class="crew-cost">
-                                      <div class="category-full-width">
-                                        <!-- <mat-label>Ta</mat-label> -->
-                                        <input class="catnam" name="crewCost" id="crewCost" [formControl]="crewCostFormControl" placeholder="Crew Cost"  >
-                                        
-                                      </div>
-                                  </form>      
-                                                 
-                                  <form class="crew-cost">
-                                      <div class="category-full-width">
-                                        <!-- <mat-label>Ta</mat-label> -->
-                                        <input class="catnam" id="crewTier" name="crewTier" id="crewTier" [formControl]="crewTierFormControl" placeholder="Crew Tier">
-                                      </div>
-                                  </form>
-                                  
-                                  
+                                    <mat-form-field class="example-full-width matinput" style="width: 264px;">
+                                        <input [formControl]="crewFormControl" matInput placeholder="Category" required >
+                                      </mat-form-field>
+                                </form>
+                                <form class="crew-cost">
+                                    <mat-form-field class="example-full-width matinput" style="width: 264px;">
+                                        <input id="crewTier" name="crewTier" id="crewTier" [formControl]="crewTierFormControl" matInput placeholder="Tier" required>
+                                      </mat-form-field>
+                                </form> 
+                                <form class="crew-cost">
+                                    <mat-form-field class="example-full-width matinput" style="width: 264px;">
+                                        <input name="crewCost" id="crewCost" [formControl]="crewCostFormControl" matInput placeholder="Price" required >
+                                      </mat-form-field>
+                                </form>
+                                      
                           </div>
                           <br>
                       <div class="col-sm-12 modal-footer">
@@ -252,12 +251,15 @@
                 </mat-expansion-panel>
             </mat-accordion>
         </div>
+       </div>
     </div>
      -->
 
     
 
-    <!-- Just for Reference -->
+<div style=" min-height:210px;" class="flex-wrap">
+   
+    <!-- Jllust for Reference -->
     <!-- <a routerLink="../elements/elementlist">{{ell.category}}</a> -->
     <!--     
     <div _ngcontent-qyr-c18="" class="row col-md-12">

@@ -59,7 +59,7 @@
                             </div>
                             <div class="col-md-5" style="padding: 0px;">
                                 <h4 class="topheadshot headermargin no-margin">{{selectedSceneList.scene_heading.numbering}}.{{selectedSlugline.slugline_heading.numbering}} &nbsp; {{selectedSlugline.slugline_heading.context.en}} &nbsp; {{selectedSlugline.slugline_heading.setting.en}} &nbsp; {{selectedSlugline.slugline_heading.sequence.en}}</h4>
-                                <span class="text-italic font-12 semi-letter-spacing text-grey-dark text-truncate" style="max-width: 400px;">{{selectedSluglineSynopsis}}</span>
+                                <span class="text-italic text-capitalize font-12 semi-letter-spacing text-grey-dark text-truncate" style="max-width: 400px;">{{selectedSluglineSynopsis}}</span>
                             </div>
                             <div class="col-md-2" style="display: flex;">
                               <span class="material-icons" style="font-size: 18px; padding: 2px 4px 0px 0px;">location_on</span>
@@ -113,6 +113,7 @@
                                                 <div class="fancy-scrollbar scenelist">
                                                     <mat-option [value]="scene.value" *ngFor="let scene of allScenesList; let i = index"  style="border-bottom: 0.5px solid #bbbbbb82;">
                                                         <div class="scenename">
+                                                            
                                                             <a class="sceneAtag text-uppercase">SC {{i+1}} &nbsp; {{scene.viewValue}}</a>
                                                         </div>
                                                     </mat-option>
@@ -128,11 +129,12 @@
                         <div class="cont" [class.show]="show">
                             <ul class="fancy-scrollbar sluglist"  >
                                 <div *ngFor= "let slugline of sluglinesList">
-                                <li class = "slugline" (click) = "selectSlugLine(slugline.slugline_id)"  [ngClass]="{ 'selectedslug': slugline.slugline_id == choosenSlugLine }">
-                                    <a href="javascript:void(0)">
-                                        {{slugline.slugline_heading.content.en}}
-                                    </a>
-                                </li>
+                                    <li class = "slugline" (click) = "selectSlugLine(slugline.slugline_id)"  [ngClass]="{ 'selectedslug': slugline.slugline_id == choosenSlugLine }">
+                                        <a class="full-width" href="javascript:void(0)">
+                                            {{selectedSceneList.scene_heading.numbering}}.{{slugline.slugline_heading.numbering}} &nbsp; {{slugline.slugline_heading.content.en}}
+                                        </a>
+                                        <span class="syniopsis">{{slugline.SluglineSynopsis}}</span>
+                                    </li>
                               </div>
                             </ul>
                         </div>

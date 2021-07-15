@@ -101,6 +101,7 @@ export class AssignLocationComponent implements OnInit {
     this.projectService.assignShootLocation(this.project_id, this.document_id, selectedLocations, sceneId, sluglineId)
     .subscribe(data => {
         console.log('Printing Response: ', data);
+        // return data;
 
         // this.loading = false;
     },

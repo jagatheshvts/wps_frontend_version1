@@ -675,6 +675,7 @@ export class StoryeditorComponent {
     var sceneTitleTempObject = { "scene_id": "", "locations": [], "characters": [], "elements": [], "scene_heading": {}, "scene_body": [], "htmlcontent": "", "encrypted": "Y" };
     var sceneTitleHTMLTempString = "";
     var sceneTempLocationArray = [], sceneTempCharacterArray = [];
+    var TempCharList = [];
 
     var currentSluglineNumber, prevSluglineNumber;
     var sluglineOffsetHeight = 0;
@@ -896,16 +897,23 @@ export class StoryeditorComponent {
             sluglineBodyTempArray.push(tempBodyTypeJson); //start
             if (blockType == "character") {
               let characterName = domNodeObject.innerHTML.replace(/(<([^>]+)>)/gi, "").toLowerCase();
+              
               if (!characterName.includes('(v.o.)')) { 
                 if (sluglineCharacterTempArray.indexOf(characterName) === -1) {
                   sluglineCharacterTempArray.push(characterName);
                 }
-                if (sceneTempCharacterArray.indexOf(characterName) === -1) {
-                  sceneTempCharacterArray.push(characterName);
+                                
+                if (TempCharList.indexOf(characterName) === -1) {
+                  // sceneTempCharacterArray.push({"character":characterName});
+                  TempCharList.push(characterName);
+                  sceneTempCharacterArray.push({"character":characterName});
                 }
               }
-              
+
+
             }
+
+
             if(blockType == "synopsis")
             {
               sluglineSynopsisTempArray = tempBodyTypeJson;

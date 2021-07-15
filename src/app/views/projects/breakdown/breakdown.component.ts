@@ -84,7 +84,8 @@ export class BreakdownComponent implements OnInit {
   slugline: any;
   selectedSluglineBody: any = [];
   testindex: 0;
-
+  
+  AllSceneCount: any = [];
   selectedSluglineIndex: number;
   selectedSluglineBreakdownReset: any = "N";
   selectedSluglineContent: any = "";
@@ -247,7 +248,9 @@ export class BreakdownComponent implements OnInit {
                 allScenesList = dbScenesObject.scenesNameList;
               }
 
-              console.log('Printing all Scenes: ', allScenesList);
+              this.AllSceneCount = allScenesList;
+
+              // console.log('Printing all Scenes: ', allScenesList);
 
               for (let [key, sceneObject] of Object.entries(allScenesList)) {
                 this.allScenesList.push({ value: sceneObject['sceneId'], viewValue: sceneObject['sceneName'] });
@@ -269,6 +272,7 @@ export class BreakdownComponent implements OnInit {
   GetSceneInfo(index) {
     const user = this.authService.userValue;
     let scene_id = this.selectedSceneId;
+    this.selectedSluglineSynopsis = '';
     // if (index != 0) {
     //   this.testindex = index;
     // }
@@ -304,7 +308,31 @@ export class BreakdownComponent implements OnInit {
               //Removing Header div from html content   
               this.selectedSluglineContent = this.removeHeaderDiv(this.selectedSlugline['slugline_breakdown_htmlcontent']);
 
-              console.log('Printing selectedSluglineContent: ',this.selectedSluglineContent);
+              if(this.selectedSlugline['slugline_synopsis'].content) {
+                if(this.selectedSlugline['slugline_synopsis'].content.en) {
+                  this.selectedSluglineSynopsis = this.removeHeaderDiv(this.selectedSlugline['slugline_synopsis'].content.en);
+                }
+              } 
+      
+
+              let SluglineCount = this.sluglinesList.length;
+              let Sluglines = this.sluglinesList;
+              
+              for(var sc = 1; sc <= this.AllSceneCount.length; sc++) {
+                // let SceneNumber = this.AllSceneCount[sc].scene_heading.numbering;
+                for(var sy = 0; sy < SluglineCount; sy++) {
+                  if(Sluglines[sy]['slugline_synopsis'].content) {
+                    if(Sluglines[sy]['slugline_synopsis'].content.en) {
+                      this.sluglinesList[sy].SluglineSynopsis = this.removeHeaderDiv( Sluglines[sy]['slugline_synopsis'].content.en);
+                    }
+                  }
+                  this.sluglinesList[sy].SceneNumber = sc;
+                }
+              }
+              console.log("Printing Final List with Synopsis:",this.sluglinesList);
+
+
+
 
               //Removing Header div from html content
               this.selectedSluglineContent = this.sanitized.bypassSecurityTrustHtml(this.selectedSluglineContent);
@@ -423,7 +451,13 @@ export class BreakdownComponent implements OnInit {
         console.log('Printing SeclectedSlugline: ', this.selectedSlugline);
         //Removing Header div from html content
         this.selectedSluglineContent = this.removeHeaderDiv(this.selectedSlugline['slugline_breakdown_htmlcontent']);
-        this.selectedSluglineSynopsis = this.removeHeaderDiv(this.selectedSlugline['slugline_synopsis'].content.en);
+        
+        if(this.selectedSlugline['slugline_synopsis'].content) {
+          if(this.selectedSlugline['slugline_synopsis'].content.en) {
+            this.selectedSluglineSynopsis = this.removeHeaderDiv(this.selectedSlugline['slugline_synopsis'].content.en);
+          }
+        } 
+
         //Removing Header div from html content
         console.log(this.selectedSluglineContent);
         this.selectedSluglineContent = this.sanitized.bypassSecurityTrustHtml(this.selectedSluglineContent);
@@ -1320,6 +1354,7 @@ export class BreakdownComponent implements OnInit {
      modalRef.componentInstance.SceneId = sceneId;
      modalRef.componentInstance.SluglineData = sluglineId;
      modalRef.result.then((result) => {
+      //  console.log("Printing Results: ",result);
        /* if(result != 'close') {
  
          this.scenelistarr.forEach(element => {
@@ -1358,7 +1393,8 @@ export class BreakdownComponent implements OnInit {
        } */
        
      }, (reason) => {
-       //console.log('Err!', reason);
+      //  console.log('Err!', reason);
+      this.GetSceneInfo(this.slCurrIndex);
      });
     }
   }

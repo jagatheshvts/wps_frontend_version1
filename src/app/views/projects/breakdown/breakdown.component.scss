@@ -1073,7 +1073,16 @@ background-color:#ffffff;
 }
 
 //line numbering
-
+.syniopsis {
+  text-transform: capitalize;
+  font-style: italic;
+  width: 100%;
+  color: #a7a6a6;
+}
+.syniopsis::before {
+  content: "\A";
+  white-space: pre;
+}
 
 .linenumbering{
   padding-left: 313px !important;
@@ -1087,7 +1096,11 @@ background-color:#ffffff;
 .text-grey-dark { color: #8e8d8d; }
 .semi-letter-spacing { letter-spacing: 0.5px; }
 .font-12 { font-size: 12px; }
+.full-width { width: 100%; }
+.pull-left { float: left; }
+.pull-right { float: right; }
 .text-italic { font-style: italic; }
+.text-capitalize { text-transform: capitalize; }
 .no-margin { margin: 0px !important; }
 .text-truncate {
   display: inline-block;

@@ -41,7 +41,7 @@ import { BreakdownsummaryComponent } from './breakdownsummary/breakdownsummary.c
 import {EncrDecrService} from '../../shared/services/encrypt.service';  
 import {MatDatepickerModule} from '@angular/material/datepicker';
 import {MatNativeDateModule} from '@angular/material/core';
-//import { ShootingPopupComponent } from './shooting-schedule/shooting-popup/shooting-popup.component';
+import { ShootingPopupComponent } from './shooting-schedule/shooting-popup/shooting-popup.component';
 import { CrewlistComponent } from './crewlist/crewlist.component';
 import { BudgetPlanningComponent } from './budget-planning/budget-planning.component';
 import { PlanningPopupComponent } from './budget-planning/planning-popup/planning-popup.component';
@@ -66,7 +66,7 @@ import { SatPopoverModule } from '@ncstate/sat-popover';
      ElementsComponent, ProjectModalComponent,
       ProjectdashboardComponent, DocumentsComponent,
       ShotDivisionsComponent, ShotpopupComponent, ElementPopupComponent,
-      BreakdownComponent, ShootingModalComponent, SortPipe, BreakdownsummaryComponent, CrewlistComponent, BudgetPlanningComponent, PlanningPopupComponent, AssignLocationComponent, ShootLocationsComponent, EditCategoryPopoverComponent],
+      BreakdownComponent, ShootingModalComponent, SortPipe, BreakdownsummaryComponent, CrewlistComponent, ShootingPopupComponent, BudgetPlanningComponent, PlanningPopupComponent, AssignLocationComponent, ShootLocationsComponent, EditCategoryPopoverComponent],
 
 
   // @NgModule({

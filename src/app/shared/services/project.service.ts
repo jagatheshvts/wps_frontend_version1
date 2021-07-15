@@ -245,4 +245,12 @@ export class ProjectService {
         }));
     }
     
+
+    updateDocumentCategory(projectId, documentId, catId,Category,Department,Tier,Price) {
+        return this.http.put<any>(`${environment.apiUrl}/document/updateDocumentCategory`, {projectId: projectId, documentId: documentId, catId: catId, Category: Category, Department:Department, Tier: Tier, Price: Price})
+        .pipe(map(responseData => {
+            console.log(responseData);
+            return responseData;
+        }));
+    }
 }
