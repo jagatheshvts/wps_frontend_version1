@@ -1102,6 +1102,8 @@ background-color:#ffffff;
 .text-italic { font-style: italic; }
 .text-capitalize { text-transform: capitalize; }
 .no-margin { margin: 0px !important; }
+.text-overflow { text-overflow: ellipsis !important; }
+.custom-margin { margin-top: -25px; margin-bottom: -10px; }
 .text-truncate {
   display: inline-block;
   max-width: 400px;

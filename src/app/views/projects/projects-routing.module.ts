@@ -14,6 +14,7 @@ import { BreakdownComponent } from './breakdown/breakdown.component';
 import { BreakdownsummaryComponent} from './breakdownsummary/breakdownsummary.component';
 import { BudgetPlanningComponent } from './budget-planning/budget-planning.component';
 import { ShootLocationsComponent } from './shoot-locations/shoot-locations.component';
+import { CharactercastComponent } from './character-cast/character-cast.component';
 
 
 const screenplayModule = () => import('./screenplay/screenplay.module').then(x => x.ScreenplayModule);
@@ -75,6 +76,9 @@ const routes: Routes = [
   },
   {
     path: 'shoot-locations', component: ShootLocationsComponent
+  },
+  {
+    path: 'character-cast', component: CharactercastComponent
   }
 ];
 

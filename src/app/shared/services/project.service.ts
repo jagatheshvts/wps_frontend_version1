@@ -253,4 +253,12 @@ export class ProjectService {
             return responseData;
         }));
     }
+    updateDocumentactorartist(projectId, documentId, scene_id, character, artistDetails) {
+        return this.http.put<any>(`${environment.apiUrl}/document/updateDocumentactorartist`, {projectId: projectId, documentId: documentId, scene_id:scene_id,character: character,artistDetails:artistDetails})
+        .pipe(map(responseData => {
+            console.log(responseData);
+            return responseData;
+        }));
+    }
+    
 }

@@ -20,7 +20,7 @@ export class ErrorInterceptor implements HttpInterceptor {
                 errorMessage = `Error: ${err.error.message}`;
             } else {
                 // Server-side errors
-                if (err.status === 400) {
+                if (err.status === 401) {
                     // auto logout if 400 response returned from api
                     this.authService.logout();
                 }
@@ -47,13 +47,13 @@ export class ErrorInterceptor implements HttpInterceptor {
                                         //this.toastr.error(errorMsg, 'Error!', { timeOut: 5000, closeButton: true, progressBar: true });
                                         errorMessage = errorMessage ? errorMessage + "<br />" + errorMsg : errorMsg;  
                                     } else {
-                                        errorMessage = "Something went wrong. Try again later";
+                                        errorMessage = "1. Something went wrong. Try again later";
                                     }
                                 } 
                                 console.log("inside object");
                             }
                             if(!errorMessage) {
-                                errorMessage = "Something went wrong. Try again later";
+                                errorMessage = "2. Something went wrong. Try again later";
                             }
                         } else {
                             if(responseServerJson.errors?.errors) {
@@ -67,7 +67,8 @@ export class ErrorInterceptor implements HttpInterceptor {
                                 console.log("inside errors");
                             }
                             if(!errorMessage) {
-                                errorMessage = "Something went wrong. Try again later";
+                                // errorMessage = "3. Something went wrong. Try again later";
+                                this.authService.logout();
                             }
                         }
                     }

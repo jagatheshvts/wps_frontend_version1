@@ -140,8 +140,9 @@ export class NavigationService {
         icon: 'i-Book',
         sub: [
           { icon: 'i-Add-File', name: 'Elements', state: '/projects/elements', type: 'link' },
+          { icon: 'i-Conference', name: 'Character - Cast', state: '/projects/character-cast', type: 'link' },
           // { icon: 'i-Business-Mens', name: 'Crewlist', state: '/projects/crewlists', type: 'link' },
-          { icon: 'i-Conference', name: 'Crewlist', state: '/projects/crewlists', type: 'link' },
+          { icon: 'i-Business-Mens', name: 'Depatment', state: '/projects/crewlists', type: 'link' },
           { icon: 'i-Map-Marker', name: 'Shoot Locations', state: '/projects/shoot-locations', type: 'link' },
         ]
     }

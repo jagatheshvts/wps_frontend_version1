@@ -698,6 +698,8 @@ export class StoryeditorComponent {
         }
         var blockType = domNodeObject.dataset.block;
         var marginHeight = StoryeditorComponent.BlotTypesMarginHeight[blockType];
+
+        
         if (prevSceneTitleNumber != currentSceneTitleNumber) {
           if (currentSceneTitleNumber > 1) {
             sluglineTempObject["slugline_body"] = sluglineBodyTempArray;
@@ -709,11 +711,14 @@ export class StoryeditorComponent {
               if (initialSluglineObject['slugline_htmlcontent'].replace(/<[^>]*>/g, '') !== sluglineHTMLTempString.replace(/<[^>]*>/g, '')) {
                 //console.log("Not equal");
                 //Some content changed - Empty/Replace Breakdown html with Editor Html, elements, elementsData
-                sluglineTempObject["slugline_breakdown_htmlcontent"] = encryptServiceObject.set(environment.wpsEncryptKey, sluglineHTMLTempString);
+                debugger
+                sluglineTempObject["slugline_breakdown_htmlcontent"] = initialSluglineObject["slugline_breakdown_htmlcontent"];
+                // sluglineTempObject["slugline_breakdown_htmlcontent"] = encryptServiceObject.set(environment.wpsEncryptKey, sluglineHTMLTempString);
+                
                 if (sluglineTempObject["slugline_elements"].length > 0 || sluglineTempObject["slugline_elements_data"].length > 0) {
-                  sluglineTempObject["breakdown_reset"] = "Y";
-                  sluglineTempObject["slugline_elements"] = [];
-                  sluglineTempObject["slugline_elements_data"] = [];
+                  // sluglineTempObject["breakdown_reset"] = "Y";
+                  // sluglineTempObject["slugline_elements"] = [];
+                  // sluglineTempObject["slugline_elements_data"] = [];
                 }
               } else {
                 sluglineTempObject["slugline_breakdown_htmlcontent"] = initialSluglineObject["slugline_breakdown_htmlcontent"];//no encrypt for previous values
@@ -774,6 +779,9 @@ export class StoryeditorComponent {
             currentSluglineNumber = domNodeObject.dataset.slugline;
           }
           //console.log("currentSluglineNumber==>" + currentSluglineNumber);
+
+
+
           if (prevSluglineNumber != currentSluglineNumber) {
             if (currentSluglineNumber > 1 && prevSluglineNumber) {
               sluglineTempObject["slugline_body"] = sluglineBodyTempArray;
@@ -785,11 +793,14 @@ export class StoryeditorComponent {
                 if (initialSluglineObject['slugline_htmlcontent'].replace(/<[^>]*>/g, '') !== sluglineHTMLTempString.replace(/<[^>]*>/g, '')) {
                   //console.log("Not equal");
                   //Some content changed - Empty/Replace Breakdown html with Editor Html, elements, elementsData
-                  sluglineTempObject["slugline_breakdown_htmlcontent"] = encryptServiceObject.set(environment.wpsEncryptKey, sluglineHTMLTempString);
+                  debugger
+                  sluglineTempObject["slugline_breakdown_htmlcontent"] = initialSluglineObject["slugline_breakdown_htmlcontent"];
+                  // sluglineTempObject["slugline_breakdown_htmlcontent"] = encryptServiceObject.set(environment.wpsEncryptKey, sluglineHTMLTempString);
+                  
                   if (sluglineTempObject["slugline_elements"].length > 0 || sluglineTempObject["slugline_elements_data"].length > 0) {
-                    sluglineTempObject["breakdown_reset"] = "Y";
-                    sluglineTempObject["slugline_elements"] = [];
-                    sluglineTempObject["slugline_elements_data"] = [];
+                    // sluglineTempObject["breakdown_reset"] = "Y";
+                    // sluglineTempObject["slugline_elements"] = [];
+                    // sluglineTempObject["slugline_elements_data"] = [];
                   }
                 } else {
                   sluglineTempObject["slugline_breakdown_htmlcontent"] = initialSluglineObject["slugline_breakdown_htmlcontent"];//no encrypt for previous values
@@ -937,11 +948,13 @@ export class StoryeditorComponent {
       if (initialSluglineObject['slugline_htmlcontent'].replace(/<[^>]*>/g, '') !== sluglineHTMLTempString.replace(/<[^>]*>/g, '')) {
         //console.log("Not equal");
         //Some content changed - Empty/Replace Breakdown html with Editor Html, elements, elementsData
-        sluglineTempObject["slugline_breakdown_htmlcontent"] = encryptServiceObject.set(environment.wpsEncryptKey, sluglineHTMLTempString);
+        debugger
+        sluglineTempObject["slugline_breakdown_htmlcontent"] = initialSluglineObject["slugline_breakdown_htmlcontent"];
+        // sluglineTempObject["slugline_breakdown_htmlcontent"] = encryptServiceObject.set(environment.wpsEncryptKey, sluglineHTMLTempString);
         if (sluglineTempObject["slugline_elements"].length > 0 || sluglineTempObject["slugline_elements_data"].length > 0) {
-          sluglineTempObject["breakdown_reset"] = "Y";
-          sluglineTempObject["slugline_elements"] = [];
-          sluglineTempObject["slugline_elements_data"] = [];
+          // sluglineTempObject["breakdown_reset"] = "Y";
+          // sluglineTempObject["slugline_elements"] = [];
+          // sluglineTempObject["slugline_elements_data"] = [];
         }
       } else {
         sluglineTempObject["slugline_breakdown_htmlcontent"] = initialSluglineObject["slugline_breakdown_htmlcontent"];//no encrypt for previous values

@@ -1,0 +1,122 @@
+import { Component, OnInit } from '@angular/core';
+import { NgbModal,ModalDismissReasons } from '@ng-bootstrap/ng-bootstrap';
+import { FormControl,Validators } from '@angular/forms';
+import { Router } from '@angular/router';
+import { ToastrService } from 'ngx-toastr';
+import { ProjectService } from '@app/shared/services/project.service';
+import * as $ from 'jquery';
+
+
+
+@Component({
+  selector: 'app-character-cast',
+  templateUrl: './character-cast.component.html',
+  styleUrls: ['./character-cast.component.scss']
+})
+export class CharactercastComponent implements OnInit {
+  enableEditIndex = null;
+  project_id: string;
+  document_id: string;
+  scene_id:string;
+  document_name: string = "";
+  characterNameList:any;
+  modalReference: any;
+  isEditing: boolean = false;
+ 
+  constructor(
+    private modalService: NgbModal, 
+    private Router:Router,
+    private projectService:ProjectService,
+    private toastr: ToastrService,
+  ) { 
+    
+  }
+  crewlist: any =[];
+  crewarraylist: any =[];
+  scenesList: any=[];
+  artistDetails: any=[];
+  characters: any=[];
+  infarray: any=[];
+  charactersarr: any=[];
+  Finalcharacter: any=[];
+  characterslist: any=[];
+  Finalcharacters: any=[];
+  loading = false;
+  characterslists: any=[];
+  ngOnInit(): void {
+    this.project_id = localStorage.getItem('projectId');
+    this.document_id = localStorage.getItem('documentId');
+    this.document_name = localStorage.getItem('documentName');
+
+    
+    
+    
+    this.projectService.fetchDocumentsbyid(this.document_id)
+
+    // this.BreakdownService.FetchSceneNameList("5f72d12c758caa01ed17a35e", "5f87eaf8ae92932dd807e7e7", businessId)
+      .subscribe(
+        data => {
+          console.log('elements:',data.response.scenesList);
+          // console.log("Printing Crewlist:", data.response.crewlist);
+          this.scenesList = data.response.scenesList;
+          this.scene_id =this.scenesList[0].scene_id;
+          console.log('scene_id',this.scene_id);
+          this.infarray = this.scenesList;
+          this.charactersarr = this.scenesList[0].characters;
+          this.Finalcharacter = this.charactersarr;
+          console.log('characters',this.Finalcharacter);
+        })    
+       
+      function groupBy(list, keyGetter) {
+          const map = new Map();
+          list.forEach((item) => {
+              const key = keyGetter(item);
+              
+              const collection = map.get(key);
+              if (!collection) {
+                  map.set(key, [item]);
+              } else {
+                  collection.push(item);
+              }
+          });
+          return map;
+      }  
+    
+     
+          
+  }
+  
+  editactorartist(character:string,artist:string,email:string,mobile:string) {
+    console.log('character',character);
+    this.isEditing = false;
+    this.enableEditIndex = null;
+    this.artistDetails = {
+        "artist":artist,
+        "email":email,
+        "mobile":mobile
+    }; 
+    console.log('character',character);
+    console.log('ArtistDetails',this.artistDetails);
+
+    this.projectService.updateDocumentactorartist(this.project_id,this.document_id,this.scene_id,character,this.artistDetails)
+    .subscribe(
+      data => {
+        console.log('semo',data);
+          if(data.success == true) {
+              this.toastr.success(data.msg, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
+              window.location.reload();
+          }
+          this.loading = false;
+      },
+      error => {
+          this.loading = false;
+      });
+  }
+
+  
+  switchEditMode(i) {
+    this.isEditing = true;
+    this.enableEditIndex = i;
+  }
+  
+}
