@@ -33,7 +33,9 @@
           </td>
         </ng-container>
         <ng-container *ngIf="enableEditIndex == i">
-          <td style="width:22%;"><input class="form-control" [(ngModel)]="actor.character" disabled/></td>
+          <td style="width:22%;"><input class="form-control" [(ngModel)]="actor.character" disabled/>
+            <input type="checkbox" [(ngModel)]="actor.isNew" />
+          </td>
           <td style="width:22%;"><input class="form-control" [(ngModel)]="actor.artist"/></td>
           <td style="width:22%;">
             <div class="md-errors-spacer" [hidden]="email.valid || email.untouched">

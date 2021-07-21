@@ -64,7 +64,17 @@ export class CharactercastComponent implements OnInit {
           this.infarray = this.scenesList;
           this.charactersarr = this.scenesList[0].characters;
           this.Finalcharacter = this.charactersarr;
+          
+          this.Finalcharacter.forEach((artist) => {
+            if(artist.artistdetails) {
+              artist.isNew = false;
+            } else {
+              artist.isNew = true;
+            }
+          });
+          
           console.log('characters',this.Finalcharacter);
+
         })    
        
       function groupBy(list, keyGetter) {

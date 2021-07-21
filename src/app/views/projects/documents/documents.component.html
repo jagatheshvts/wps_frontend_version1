@@ -159,9 +159,17 @@
                         </div>
                         <div class="col-md-4">
                             <div class="row">
-                                <div class="col-md-6"> <p class="m-1 text-title text-16 flex-grow-1 doctext">1 member</p>
+                                <div class="col-md-4"> <p class="m-1 text-title text-16 flex-grow-1 doctext">1 member</p>
                                 </div>
-                                <div class="col-md-3">
+                                <div class="col-md-5">
+                                    <mat-slide-toggle
+                                        [(ngModel)]="document.checked"
+                                        class="example-margin"
+                                        [color]="color"
+                                        (change)="changed()">
+                                            Lock Script
+                                            <!-- Lock {{document.checked}} -->
+                                    </mat-slide-toggle>
                                 </div>
                                 <div class="col-md-3">
                                     <button mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu" class="menu">
