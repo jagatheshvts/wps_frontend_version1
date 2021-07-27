@@ -245,6 +245,7 @@ export class EditorComponent implements OnInit {
           }
         );
     }
+    this.scenesList = scenesObject;//After saving assign the object to the variable - breakdown reset issue
   }
 
   openrevision(contentId: any, sluglineId: any, sceneId: any, currentElementHTML: string) {

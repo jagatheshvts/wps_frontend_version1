@@ -710,11 +710,12 @@ export class StoryeditorComponent {
             sluglineTempObject["slugline_body"] = sluglineBodyTempArray;
             if (initialSluglineObject) {
               //console.log(initialSluglineObject['slugline_htmlcontent'].replace(/<[^>]*>/g, ''));
-              //console.log(sluglineHTMLTempString.replace(/<[^>]*>/g, ''));
+              console.log(sluglineHTMLTempString.replace(/<[^>]*>/g, ''));
               //Strip html tags and check string
               initialSluglineObject['slugline_htmlcontent'] = encryptServiceObject.get(environment.wpsEncryptKey, initialSluglineObject['slugline_htmlcontent']);
+              console.log(initialSluglineObject['slugline_htmlcontent'].replace(/<[^>]*>/g, ''));
               if (initialSluglineObject['slugline_htmlcontent'].replace(/<[^>]*>/g, '') !== sluglineHTMLTempString.replace(/<[^>]*>/g, '')) {
-                //console.log("Not equal");
+                console.log("Not equal");
                 //Some content changed - Empty/Replace Breakdown html with Editor Html, elements, elementsData
                 sluglineTempObject["slugline_breakdown_htmlcontent"] = encryptServiceObject.set(environment.wpsEncryptKey, sluglineHTMLTempString);
                 if (sluglineTempObject["slugline_elements"].length > 0 || sluglineTempObject["slugline_elements_data"].length > 0) {
@@ -784,13 +785,15 @@ export class StoryeditorComponent {
           if (prevSluglineNumber != currentSluglineNumber) {
             if (currentSluglineNumber > 1 && prevSluglineNumber) {
               sluglineTempObject["slugline_body"] = sluglineBodyTempArray;
+              console.log(initialSluglineObject);
               if (initialSluglineObject) {
                 //console.log(initialSluglineObject['slugline_htmlcontent'].replace(/<[^>]*>/g, ''));
-                //console.log(sluglineHTMLTempString.replace(/<[^>]*>/g, ''));
+                console.log(sluglineHTMLTempString.replace(/<[^>]*>/g, ''));
                 //Strip html tags and check string
                 initialSluglineObject['slugline_htmlcontent'] = encryptServiceObject.get(environment.wpsEncryptKey, initialSluglineObject['slugline_htmlcontent']);
+                console.log(initialSluglineObject['slugline_htmlcontent'].replace(/<[^>]*>/g, ''));
                 if (initialSluglineObject['slugline_htmlcontent'].replace(/<[^>]*>/g, '') !== sluglineHTMLTempString.replace(/<[^>]*>/g, '')) {
-                  //console.log("Not equal");
+                  console.log("Not equal");
                   //Some content changed - Empty/Replace Breakdown html with Editor Html, elements, elementsData
                   sluglineTempObject["slugline_breakdown_htmlcontent"] = encryptServiceObject.set(environment.wpsEncryptKey, sluglineHTMLTempString);
                   if (sluglineTempObject["slugline_elements"].length > 0 || sluglineTempObject["slugline_elements_data"].length > 0) {
@@ -938,11 +941,12 @@ export class StoryeditorComponent {
     sluglineTempObject["slugline_body"] = sluglineBodyTempArray;
     if (initialSluglineObject) {
       //console.log(initialSluglineObject['slugline_htmlcontent'].replace(/<[^>]*>/g, ''));
-      //console.log(sluglineHTMLTempString.replace(/<[^>]*>/g, ''));
+      console.log(sluglineHTMLTempString.replace(/<[^>]*>/g, ''));
       //Strip html tags and check string
       initialSluglineObject['slugline_htmlcontent'] = encryptServiceObject.get(environment.wpsEncryptKey, initialSluglineObject['slugline_htmlcontent']);
+      console.log(initialSluglineObject['slugline_htmlcontent'].replace(/<[^>]*>/g, ''));
       if (initialSluglineObject['slugline_htmlcontent'].replace(/<[^>]*>/g, '') !== sluglineHTMLTempString.replace(/<[^>]*>/g, '')) {
-        //console.log("Not equal");
+        console.log("Not equal");
         //Some content changed - Empty/Replace Breakdown html with Editor Html, elements, elementsData
         sluglineTempObject["slugline_breakdown_htmlcontent"] = encryptServiceObject.set(environment.wpsEncryptKey, sluglineHTMLTempString);
         if (sluglineTempObject["slugline_elements"].length > 0 || sluglineTempObject["slugline_elements_data"].length > 0) {
