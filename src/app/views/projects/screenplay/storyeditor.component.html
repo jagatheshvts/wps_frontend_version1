@@ -1,7 +1,13 @@
 <div class="col-md-12 row">
   <div class="col-md-8" style="margin-top: 15px;">
 
-    <div id="toolbar" class="container">
+    <div class="module-loader" *ngIf="moduleInnerLoading">
+      <div class="spinner spinner-bubble spinner-bubble-primary mr-3"></div>
+    </div>
+
+    <!-- <div id="toolbar" *ngIf="scriptEditable == false" class="container"> -->
+    
+    <div id="toolbar" [hidden]="!scriptEditable" class="container">
       <button class="ql-scenetitle buttonCustomClass" matTooltip="Scene Title" matTooltipClass="ttcls">
         <i class="i-Tag-5"></i>
       </button>
@@ -47,6 +53,10 @@
         ejs-class="btn btn-outline-secondary m-1" tooltip tooltip-placement="bottom" class="butcss1 sn">Import
         script</button> -->
 
+    </div>
+    <div id="toolbar" [hidden]="scriptEditable" class="container extra-padding box-panel">
+      <h2 class="blue-txt">Script is Locked! </h2>
+      <h4 class="dark-grey-txt">Go to document setting to unlock the script</h4>
     </div>
 
     <div class="screenplayContentDiv_1">

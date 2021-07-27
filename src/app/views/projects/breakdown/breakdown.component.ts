@@ -374,6 +374,7 @@ export class BreakdownComponent implements OnInit {
 
   // DELETE PROP FROM ELEMENTS
   deleteElements(prop) {
+    console.log("Printing Selected Elements: ", prop);
     /* this.BreakdownService.DeletePropElement(this.project_id, this.document_id, prop)
     .subscribe(
       data => {
@@ -495,6 +496,7 @@ export class BreakdownComponent implements OnInit {
   }
 
   public updateSceneLevelElementJson(selectedJson: any) {
+    debugger
     //foo.results.find(item => item.id === 2)
     var selectedSceneList = this.selectedSceneList;
     var selectedCategoryName = this.selectedTagCategory.name.split(" ").join("").toLowerCase();
@@ -879,6 +881,7 @@ export class BreakdownComponent implements OnInit {
   }
 
   createTaggingSelector(range, sceneElement, id, type) {
+    debugger
     console.log(range, sceneElement, id, type);
     sceneElement.id = id;
     if (this.popupOpened) {
@@ -913,6 +916,7 @@ export class BreakdownComponent implements OnInit {
         this.onReloadTagElement(null, { range: range, item: sceneElement, type: 'Edit', cancel: false });
         this.updateSceneLevelElementJson({ range: range, item: sceneElement, type: 'Edit' });
       } else if (result.action == "remove") {
+        debugger
         this.onReloadTagElement(null, { range: range, item: sceneElement, type: 'Remove', cancel: false });
         this.updateSceneLevelElementJson({ range: range, item: sceneElement, type: 'Remove' });
       }

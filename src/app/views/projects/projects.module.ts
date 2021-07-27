@@ -50,6 +50,8 @@ import { AssignLocationComponent } from './assign-location/assign-location.compo
 import { ShootLocationsComponent } from './shoot-locations/shoot-locations.component';
 import { CharactercastComponent } from './character-cast/character-cast.component';
 import { EditCategoryPopoverComponent } from './edit-category-popover/edit-category-popover.component';
+import { ShotlistsummaryComponent } from './shotlist-summary/shotlist-summary.component';
+
 // import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { SatPopoverModule } from '@ncstate/sat-popover';
 //import { MatMomentDateModule } from "@angular/material-moment-adapter";
@@ -68,7 +70,7 @@ import { SatPopoverModule } from '@ncstate/sat-popover';
      ElementsComponent, ProjectModalComponent,
       ProjectdashboardComponent, DocumentsComponent,
       ShotDivisionsComponent, ShotpopupComponent, ElementPopupComponent,
-      BreakdownComponent, ShootingModalComponent, SortPipe, BreakdownsummaryComponent, CrewlistComponent, ShootingPopupComponent, BudgetPlanningComponent, PlanningPopupComponent, AssignLocationComponent, ShootLocationsComponent, CharactercastComponent, EditCategoryPopoverComponent],
+      BreakdownComponent, ShootingModalComponent, SortPipe, BreakdownsummaryComponent, CrewlistComponent, ShootingPopupComponent, BudgetPlanningComponent, PlanningPopupComponent, AssignLocationComponent, ShootLocationsComponent, CharactercastComponent, EditCategoryPopoverComponent, ShotlistsummaryComponent],
 
 
   // @NgModule({

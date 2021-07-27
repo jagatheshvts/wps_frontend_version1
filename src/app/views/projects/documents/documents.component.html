@@ -166,8 +166,9 @@
                                         [(ngModel)]="document.checked"
                                         class="example-margin"
                                         [color]="color"
-                                        (change)="changed()">
-                                            Lock Script
+                                        (change)="LockScript(document)">
+                                            <span class="m-1 text-title text-16 flex-grow-1 doctext" *ngIf="document.checked">Unlock Script</span>
+                                            <span class="m-1 text-title text-16 flex-grow-1 doctext" *ngIf="!document.checked">Lock Script</span>
                                             <!-- Lock {{document.checked}} -->
                                     </mat-slide-toggle>
                                 </div>
@@ -177,14 +178,14 @@
                                     </button>
 
                                         <mat-menu #menu="matMenu" >
-                                                <button mat-menu-item class="buttons-1" (click)="open(sharewindow)">
-                                                    <mat-icon>share</mat-icon>
-                                                  <span>SHARE DOCUMENT</span>
-                                                </button>
-                                                <button mat-menu-item class="buttons-2" (click)="removeDocument(project_id, document._id)">
-                                                    <mat-icon>remove_circle_outline</mat-icon>
-                                                  <span>REMOVE DOCUMENT</span>
-                                                </button>
+                                            <button mat-menu-item class="buttons-1" (click)="open(sharewindow)">
+                                                <mat-icon>share</mat-icon>
+                                                <span>SHARE DOCUMENT</span>
+                                            </button>
+                                            <button *ngIf="document.documentstatus" mat-menu-item class="buttons-2" (click)="removeDocument(project_id, document._id)">
+                                                <mat-icon>remove_circle_outline</mat-icon>
+                                                <span>REMOVE DOCUMENT</span>
+                                            </button>
                                         </mat-menu>
                                 </div>
                             </div>

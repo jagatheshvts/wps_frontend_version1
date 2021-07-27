@@ -47,6 +47,9 @@ export class EditorComponent implements OnInit {
   compscenes: any;
   BindImport: string = "";
 
+  documentData: any = [];
+  documentLockStatus: any = "";
+
   constructor(
     private datePipe: DatePipe,
     private projectService: ProjectService,
@@ -66,19 +69,27 @@ export class EditorComponent implements OnInit {
       this.project_id = params.get('project_id');
       this.document_id = params.get('document_id');
       this.fetchScenes();
+      this.fetchDocumentById();
     });
     // this.mySubscription = Observable.interval(10000)
     // .subscribe((val) => { this.everyseconds(); });
     
-    /* CODE TO CALL A FUNCTION EVERY 30 SECONDS 
-    interval(30000).subscribe(x => {
-      this.everyseconds();
+    // CODE TO CALL A FUNCTION EVERY 120 SECONDS ( 2 MINUTES )
+    interval(120000).subscribe(x => {
+      this.everyTwoMinute();
     });
-    */
+   
   }
 
-  everyseconds() {
-    // alert('It Works!!');
+  everyTwoMinute() {
+    setTimeout(() => {
+      if(this.documentLockStatus == "locked"){
+        // this.moduleInnerLoading = true;
+        return false;       /* Returns Nothing */
+      } else if(this.documentLockStatus == "default"){
+        this.saveScenes(this.scenesList);
+      }
+    },1000);
 
   }
 
@@ -110,6 +121,20 @@ export class EditorComponent implements OnInit {
     } else {
       return true;
     }
+  }
+
+  
+  fetchDocumentById() {
+    this.projectService.fetchDocumentsbyid(this.document_id)
+    .subscribe(
+      data => {
+          this.documentData = data.response;
+          this.documentLockStatus = data.response.lockstatus;
+          console.log("Printing Document Data: ",data.response);
+      },
+      error => {
+      }
+    );
   }
 
   fetchScenes() {

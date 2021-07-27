@@ -78,6 +78,14 @@ export class ProjectService {
         }));
     }
 
+    updateDocumentLockStatus(projectId, documentId, lockStatus) {
+        return this.http.put<any>(`${environment.apiUrl}/document/updateDocumentLockStatus`, {projectId: projectId, documentId: documentId, lockStatus: lockStatus})
+        .pipe(map(responseData => {
+            //console.log(responseData);
+            return responseData;
+        }));
+    }
+
     updateDocumentCrewlistById(documentId, crewlist){
         return this.http.put<any>(`${environment.apiUrl}/document/updateDocumentCrewlistById`, {documentId: documentId, crewlist: crewlist})
         .pipe(map(responseData => {
@@ -88,9 +96,9 @@ export class ProjectService {
 
     // DELETE DOCUMENT
     removeDocumentById(projectId, documentId) {
-        // return this.http.delete(`${environment.apiUrl}/document/removeDocument/${documentId}`)
+        return this.http.delete(`${environment.apiUrl}/document/removeDocument_v1/${documentId}`)
         // return this.http.post(`${environment.apiUrl}/document/removeDocument`, {documentId: documentId})
-        return this.http.put(`${environment.apiUrl}/document/removeDocument`, {documentId: documentId})
+        // return this.http.put(`${environment.apiUrl}/document/removeDocument`, {documentId: documentId})
         .pipe(map(responseData => {
             return responseData;
         }));
@@ -123,7 +131,27 @@ export class ProjectService {
         const user = this.userValue;
         return this.http.get<any>(`${environment.apiUrl}/scenes/fetchScenes?projectId=` + projectId + `&documentId=` + documentId)
         .pipe(map(responseData => {
-            console.log(responseData);
+            // console.log(responseData);
+            return responseData;
+        }));
+    }
+
+    // FETCHING DOCUMENT SCENES FROM DOCUMENT COLLECTION
+    fetchDocScenes(projectId, documentId) {
+        const user = this.userValue;
+        return this.http.get<any>(`${environment.apiUrl}/scenes/fetchDocScenes?projectId=` + projectId + `&documentId=` + documentId)
+        .pipe(map(responseData => {
+            // console.log(responseData);
+            return responseData;
+        }));
+    }
+    
+    // FETCHING SHOT-LISTS FROM SHOT DIVISION COLLECTION
+    fetchShotDivisions(projectId, documentId, sluglineId) {
+        const user = this.userValue;
+        return this.http.get<any>(`${environment.apiUrl}/scenes/fetchShotDivisions?projectId=` + projectId + `&documentId=` + documentId + `&sluglineId=` + sluglineId)
+        .pipe(map(responseData => {
+            // console.log(responseData);
             return responseData;
         }));
     }

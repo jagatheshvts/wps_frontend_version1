@@ -116,6 +116,11 @@ export class StoryeditorComponent {
   filelist: any;
   file: File;
 
+  documentData: any = [];
+  documentLockStatus: any = "";
+  scriptEditable: boolean = false;
+  moduleInnerLoading: boolean = false;
+
   public keyPressBindings: any;
   public modules: any;
   static popupInfo: any;
@@ -206,7 +211,7 @@ export class StoryeditorComponent {
       //console.log("projectId =>", this.project_id , "documentId =>", this.document_id);
     })
 
-    
+    this.fetchDocumentById();
 
     this.navigationService.publishNavigationChange(this.project_id, this.document_id);
 
@@ -219,6 +224,19 @@ export class StoryeditorComponent {
     // interval(30000).subscribe(x => {
       // this.saveScenes();
     // }); 
+  }
+
+  fetchDocumentById() {
+    this.projectService.fetchDocumentsbyid(this.document_id)
+    .subscribe(
+      data => {
+          this.documentData = data.response;
+          this.documentLockStatus = data.response.lockstatus;
+          console.log("Printing Document Data: ",data.response);
+      },
+      error => {
+      }
+    );
   }
 
   StoryeditorComponent = StoryeditorComponent;
@@ -479,15 +497,27 @@ export class StoryeditorComponent {
   editorCreated(quill) {
     // tslint:disable-next-line:no-console
     // console.log('editor-created', quill);
-    //console.log(this.scenesObject);
+    // console.log("Printing Sceenes Objects: ",this.scenesObject);
+    // console.log("Printing documentLockStatus: ",this.documentLockStatus);
     //quill.setSelection(999999);
-        
-    quill.focus();
+    this.moduleInnerLoading = true;
+    setTimeout(() => {
+      if(this.documentLockStatus == "locked"){
+        quill.disable(); /* DISABLE ENTIRE EDITOR - RESTRICT TO MAKE CHANGES IF THE SCRIPT IS LOCKED */
+        this.scriptEditable = false;
+      } else if(this.documentLockStatus == "default"){
+        quill.focus();
+        this.scriptEditable = true;
+      }
+      this.moduleInnerLoading = false;
+    },1000);
+
     
-    // quill.disable(); /* DISABLE ENTIRE EDITOR - RESTRICT TO MAKE CHANGES IF THE SCRIPT IS LOCKED */
     
     quill.clipboard.addMatcher(Node.ELEMENT_NODE, function (node, delta) {//paste content event
       //console.log(node);
+      // console.log('Printing node: ', node);
+      // console.log('Printing delta: ', delta);
       //console.log('pasted content');
       delta.ops.forEach(function (match) {
         //console.log(match);

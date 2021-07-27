@@ -15,6 +15,7 @@ import { BreakdownsummaryComponent} from './breakdownsummary/breakdownsummary.co
 import { BudgetPlanningComponent } from './budget-planning/budget-planning.component';
 import { ShootLocationsComponent } from './shoot-locations/shoot-locations.component';
 import { CharactercastComponent } from './character-cast/character-cast.component';
+import { ShotlistsummaryComponent } from './shotlist-summary/shotlist-summary.component';
 
 
 const screenplayModule = () => import('./screenplay/screenplay.module').then(x => x.ScreenplayModule);
@@ -79,6 +80,9 @@ const routes: Routes = [
   },
   {
     path: 'character-cast', component: CharactercastComponent
+  },
+  {
+    path: 'shotlist-summary', component: ShotlistsummaryComponent
   }
 ];
 
