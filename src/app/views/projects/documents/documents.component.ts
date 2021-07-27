@@ -23,7 +23,7 @@ import {
 })
 export class DocumentsComponent implements OnInit {
   public documentEditor: DocumentEditorComponent;
-  documentList : any[] = [];
+  documentList : any = [];
   project_id: string = "";
   moduleInnerLoading: boolean = false;
   projectId: string = null;
@@ -86,6 +86,19 @@ export class DocumentsComponent implements OnInit {
             this.documentList = data.response;
             $('.disp').show();
             $('.imgdisp').hide();
+
+            this.documentList.forEach((docs, index) => {
+              if(docs.lockstatus) {
+                if(docs.lockstatus == "locked") {
+                  docs.checked = true;
+                } else {
+                  docs.checked = false;
+                }
+              } else {
+                docs.checked = false;
+              }
+            });
+
           }
           else{
             this.documentList = data.response;
@@ -298,9 +311,12 @@ removeDocument(projectId, documentId) {
 
   this.projectService.removeDocumentById(projectId, documentId)
   .subscribe(
-    data => {
-        console.log('Delete Ret Data: ', data);
-        return false;
+    response => {
+        console.log('Delete Ret Data: ', response);
+        if(response) {
+          this.toastr.success('Document Removed Successfully', 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
+          this.fetchProjectDocuments();
+        }
         // if(data.success == true) {
         //     this.toastr.success(data.msg, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
         //     this.fetchProjectDocuments();
@@ -309,14 +325,25 @@ removeDocument(projectId, documentId) {
         // }
     },
     error => {
+      console.log("Printing Error: ",error);
     }
   );
-
-
-
-
-
 }
+
+// LOCK / UNLOCK SCRIPT
+LockScript(documentData) {
+  console.log("Printing Lock Status:"+documentData._id,documentData.checked);
+  this.projectService.updateDocumentLockStatus(this.project_id, documentData._id, documentData.checked)
+  .subscribe(
+    data => {
+        console.log(data);
+        
+    },
+    error => {
+    }
+  );
+}
+
   
   gotoscreenplay(projectId, documentId) {
     this.router.navigate(['/projects/', projectId, 'documents', documentId, 'screenplay']);

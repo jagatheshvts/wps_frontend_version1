@@ -116,6 +116,7 @@ export class NavigationService {
         { icon: 'i-File-Edit', name: 'Breakdown', state: '/projects/breakdown', type: 'link' },
         { icon: 'i-File-Chart', name: 'Breakdown Summary', state: '/projects/breakdownsummary', type: 'link' },
         { icon: 'i-Blinklist', name: 'Shot List', state: '/projects/shot-divisions', type: 'link' },
+        { icon: 'i-Add-File', name: 'ShotList Summary', state: '/projects/shotlist-summary', type: 'link' },
         // { icon: 'i-Letter-Open', name: 'Shot List Preview', state: '/projects/shot-divison', type: 'link' },
         // { icon: 'i-Add-File', name: 'Elements', state: '/projects/elements', type: 'link' },
         // { icon: 'i-Business-Mens', name: 'Crewlist', state: '/projects/crewlists', type: 'link' },
@@ -142,7 +143,7 @@ export class NavigationService {
           { icon: 'i-Add-File', name: 'Elements', state: '/projects/elements', type: 'link' },
           { icon: 'i-Conference', name: 'Character - Cast', state: '/projects/character-cast', type: 'link' },
           // { icon: 'i-Business-Mens', name: 'Crewlist', state: '/projects/crewlists', type: 'link' },
-          { icon: 'i-Business-Mens', name: 'Depatment', state: '/projects/crewlists', type: 'link' },
+          { icon: 'i-Business-Mens', name: 'Department', state: '/projects/crewlists', type: 'link' },
           { icon: 'i-Map-Marker', name: 'Shoot Locations', state: '/projects/shoot-locations', type: 'link' },
         ]
     }
