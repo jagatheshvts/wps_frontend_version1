@@ -15,11 +15,12 @@
                 <button class="butcss1" [matMenuTriggerFor]="filter">Filters</button>
                 <mat-menu #filter="matMenu">
                     <section class="example-section">
-                        <mat-checkbox class="example-margin" [(ngModel)]="ChkScDtl" (change)="sceneDetails()">Scene Details</mat-checkbox><br>
+                        <!-- <mat-checkbox class="example-margin" [(ngModel)]="ChkScDtl" (change)="sceneDetails()">Scene Details</mat-checkbox><br> -->
                         <mat-checkbox class="example-margin" [(ngModel)]="ChkCstMem" (change)="sceneElements()">Elements</mat-checkbox><br>
                         <mat-checkbox class="example-margin" [(ngModel)]="ChkScNts" (change)="sceneNotes()">Notes</mat-checkbox><br>
                         <!-- <mat-checkbox class="example-margin" [(ngModel)]="ChkScBrk" (change)="sceneBreak()">Scene Break</mat-checkbox><br> -->
                         <mat-checkbox class="example-margin" [(ngModel)]="ChkSlBrk" (change)="sluglineBreak()">Slugline Break</mat-checkbox><br>
+                        <mat-checkbox class="example-margin" [(ngModel)]="ChkSlScrp" (change)="sluglineScripts()">Slugline Break</mat-checkbox><br>
 
                     </section>
                 </mat-menu>
@@ -32,8 +33,11 @@
 
                    <button class="btn dots" [matMenuTriggerFor]="menu">ooo</button>
                    <mat-menu #menu="matMenu">
-                        <button mat-menu-item style="outline: none;" (click)="printToCart('printSectionId')">
-                        <!-- <button mat-menu-item style="outline: none;" (click)="printPage()"> -->
+                        <!-- 'printSectionId' - PRINTING HIDDEN PRINT PANEL  -->
+                        <!--<button mat-menu-item style="outline: none;" (click)="printToCart('printSectionId')">-->
+
+                        <!-- 'print_script'   - PRINTING DISPLAY PANEL ITSELF  -->
+                        <button mat-menu-item style="outline: none;" (click)="printToCart('print_script')">
                             <mat-icon>print</mat-icon>
                             <span>PRINT</span>
                         </button>
@@ -127,7 +131,7 @@
                             </div>
                             <div class="col-md-10 col-print-10">
                                 <div class="row m-t-10">
-                                    <span class="font-14 semi-letter-spacing custom-padding full-width pull-left">{{slugline_synopsis[sl_key]}}</span>
+                                    <span class="font-14 semi-letter-spacing custom-padding full-width pull-left">{{slugline.Synopsis}}</span>
                                     <div class="row col-md-5 col-print-5">
                                         <span class="material-icons" style="font-size: 18px; padding: 2px 4px 0px 0px;">location_on</span>
                                         <h5 class="semi-bold text-uppercase">{{slugline.slugline_locations[0]}}</h5>
@@ -142,7 +146,7 @@
                                 <div  *ngFor="let divbody of slugline.slugline_body;">
                                     <div *ngIf="divbody.type == 'note'">
                                         <!-- <span class="font-14 semi-letter-spacing custom-padding full-width pull-left">{{divbody.content.en}}</span> -->
-                                        <span class="font-14 semi-letter-spacing custom-padding full-width pull-left">{{slugline_notes[sl_key]}}</span>
+                                        <span class="font-14 semi-letter-spacing custom-padding full-width pull-left">{{slugline.Notes}}</span>
                                     </div>    
                                 </div>    
                             </div>
@@ -161,6 +165,16 @@
 
                         
                         <div class=" row slugline-info" *ngIf="elements">
+                            <div class="col-md-4 col-print-4 custom-margin min-height-50" >
+
+                                <!-- <div *ngFor="let sl_elm of sl_characters.value | keyvalue"> -->
+                                    <h4 class="font-14 semibold m-b-5 custom-padding semi-letter-spacing border-bottom-grey text-uppercase">Characters <span *ngIf="slugline.slugline_characters.length > 0">({{slugline.slugline_characters.length}})</span></h4>
+                                    <span class="font-14 semi-letter-spacing custom-padding full-width pull-left text-capitalize" *ngFor="let sl_characters of slugline.slugline_characters | keyvalue">{{sl_characters.value}}</span>
+                                <!-- </div> -->
+                                
+                            </div>
+
+
                             <div class="col-md-4 col-print-4 custom-margin min-height-50" *ngFor="let sl_elements of slugline.slugline_elements | keyvalue">
 
                                 <div *ngFor="let sl_elm of sl_elements.value | keyvalue">
@@ -180,6 +194,17 @@
                                 <span class="font-14 semi-letter-spacing custom-padding full-width pull-left">Krithik Roshan</span>
                                 <span class="font-14 semi-letter-spacing custom-padding full-width pull-left">Jotha Bhai</span>
                             </div> -->
+                        </div>
+
+                        <div class=" row slugline-info" *ngIf="sl_scripts">
+                            <div class="col-md-12 col-print-12 custom-margin min-height-50" >
+
+                                <!-- <div *ngFor="let sl_elm of sl_characters.value | keyvalue"> -->
+                                    <h4 class="font-14 semibold m-b-5 custom-padding semi-letter-spacing border-bottom-grey text-uppercase">Script</h4>
+                                    <span class="font-14 semi-letter-spacing custom-padding full-width pull-left text-capitalize" *ngFor="let sl_characters of slugline.slugline_characters | keyvalue">{{sl_characters.value}}</span>
+                                <!-- </div> -->
+                                
+                            </div>
                         </div>
 
                         <!--                         

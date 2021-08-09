@@ -68,6 +68,7 @@ export class ShotDivisionsComponent implements OnInit {
   newShotCount: any;
   testindex: 0;
 
+  AllSceneCount: any = [];
   allScenesList: any = [];
   scenelistarr: any;
   selectedSceneId: any;
@@ -272,6 +273,8 @@ export class ShotDivisionsComponent implements OnInit {
               } catch (e) {
                 allScenesList = dbScenesObject.scenesNameList;
               }
+              
+              this.AllSceneCount = allScenesList;
 
               console.log('allScenesList', allScenesList);
               for (let [key, sceneObject] of Object.entries(allScenesList)) {
@@ -344,7 +347,27 @@ export class ShotDivisionsComponent implements OnInit {
               
               //Removing Header div from html content
               this.selectedSluglineContent = this.removeHeaderDiv(this.selectedSlugline['slugline_htmlcontent']);
-              console.log('Printing Slugline Contents: ', this.selectedSluglineContent);
+              if(this.selectedSlugline['slugline_synopsis'].content) {
+                if(this.selectedSlugline['slugline_synopsis'].content.en) {
+                  this.selectedSluglineSynopsis = this.removeHeaderDiv(this.selectedSlugline['slugline_synopsis'].content.en);
+                }
+              }
+
+              let SluglineCount = this.sluglinesList.length;
+              let Sluglines = this.sluglinesList;
+              
+              for(var sc = 1; sc <= this.AllSceneCount.length; sc++) {
+                // let SceneNumber = this.AllSceneCount[sc].scene_heading.numbering;
+                for(var sy = 0; sy < SluglineCount; sy++) {
+                  if(Sluglines[sy]['slugline_synopsis'].content) {
+                    if(Sluglines[sy]['slugline_synopsis'].content.en) {
+                      this.sluglinesList[sy].SluglineSynopsis = this.removeHeaderDiv( Sluglines[sy]['slugline_synopsis'].content.en);
+                    }
+                  }
+                  this.sluglinesList[sy].SceneNumber = sc;
+                }
+              }
+              
               // this.selectedSluglineContent = this.sanitized.bypassSecurityTrustHtml(this.selectedSluglineContent);
               //Removing Header div from html content
               this.selectedSluglineCharacters = this.selectedSlugline['slugline_characters'];
@@ -428,8 +451,14 @@ export class ShotDivisionsComponent implements OnInit {
         this.selectedSluglineIndex = index;
         this.selectedSlugline = slugline;
         this.SluglineHeading = this.selectedSlugline['slugline_heading'];
+        
         this.selectedSluglineContent = this.removeHeaderDiv(this.selectedSlugline['slugline_htmlcontent']);
-        this.selectedSluglineSynopsis = this.removeHeaderDiv(this.selectedSlugline['slugline_synopsis'].content.en);
+        if(this.selectedSlugline['slugline_synopsis'].content) {
+          if(this.selectedSlugline['slugline_synopsis'].content.en) {
+            this.selectedSluglineSynopsis = this.removeHeaderDiv(this.selectedSlugline['slugline_synopsis'].content.en);
+          }
+        }
+
         this.selectedSluglineCharacters = this.selectedSlugline['slugline_characters'];
         this.selectedSluglineElements = this.selectedSlugline['slugline_elements'];
         

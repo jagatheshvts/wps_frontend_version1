@@ -120,6 +120,8 @@ export class NavigationService {
         // { icon: 'i-Letter-Open', name: 'Shot List Preview', state: '/projects/shot-divison', type: 'link' },
         // { icon: 'i-Add-File', name: 'Elements', state: '/projects/elements', type: 'link' },
         // { icon: 'i-Business-Mens', name: 'Crewlist', state: '/projects/crewlists', type: 'link' },
+        { icon: 'i-Shuffle-2', name: 'shooting-schedule', state: '/projects/shooting-schedule', type: 'link' },
+        { icon: 'i-Dollar', name: 'Budget Planning', state: '/projects/budget-planning', type: 'link' },
       ]
     },
     {
@@ -127,10 +129,8 @@ export class NavigationService {
       description: 'Schedule your shoot',
       type: 'dropDown',
       icon: 'i-Calendar-4',
-      sub: [
-        { icon: 'i-Shuffle-2', name: 'shooting-schedule', state: '/projects/shooting-schedule', type: 'link' },
-        { icon: 'i-Calendar', name: 'Call Sheet', state: '', type: 'link' },
-        { icon: 'i-Dollar', name: 'Budget Planning', state: '/projects/budget-planning', type: 'link' },
+      sub: [        
+        { icon: 'i-Calendar', name: 'Call Sheet', state: '', type: 'link' },        
       ]
     },
     {

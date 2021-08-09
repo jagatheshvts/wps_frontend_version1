@@ -1166,6 +1166,22 @@ background-color:#ffffff !important;
   color: black;
 }
 
+//line numbering
+.syniopsis {
+  text-transform: capitalize;
+  font-style: italic;
+  width: 100%;
+  color: #a7a6a6;
+}
+.syniopsis::before {
+  content: "\A";
+  white-space: pre;
+}
+
+.linenumbering{
+  padding-left: 313px !important;
+}
+
 .m-t-10 { margin-top: 10px; } 
 .m-t-20 { margin-top: 20px; } 
 .p-t-10 { padding-top: 10px; } 
@@ -1179,6 +1195,7 @@ background-color:#ffffff !important;
 .no-margin-top { margin-top: 0px !important; }
 .clear-both { clear: both; }
 .float-left { float: left; }
+.custom-margin { margin-top: -25px; margin-bottom: -10px; }
 .text-truncate {
   display: inline-block;
   max-width: 400px;

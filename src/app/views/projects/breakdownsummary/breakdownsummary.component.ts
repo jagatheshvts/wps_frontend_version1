@@ -56,6 +56,7 @@ export class BreakdownsummaryComponent implements OnInit {
   elements: boolean=false
   sceneInfo: boolean=false
   notes: boolean=false
+  sl_scripts: boolean=true
   elm_extras: boolean=true
   elm_stunts: boolean=true
   elm_costumes: boolean=true
@@ -95,6 +96,7 @@ export class BreakdownsummaryComponent implements OnInit {
   ChkScNts: any;
   ChkScBrk: any;
   ChkSlBrk: any;
+  ChkSlScrp: any;
 //   scenesList:[
 //       {
 //         scenesList: [
@@ -917,11 +919,13 @@ export class BreakdownsummaryComponent implements OnInit {
     this.ChkScNts = true;
     this.ChkScBrk = true;
     this.ChkSlBrk = true;
+    this.ChkSlScrp = false;
     this.sceneDetails();
     this.sceneElements();
     this.sceneNotes();
     this.sceneBreak();
     this.sluglineBreak();
+    this.sluglineScripts();
 
     // // this.summarray = this.sluglineList; 
     // this.infarray = this.scenesList;
@@ -946,6 +950,11 @@ export class BreakdownsummaryComponent implements OnInit {
     sceneElements()
     {
       this.elements=!this.elements
+    }
+    
+    sluglineScripts()
+    {
+      this.sl_scripts=!this.sl_scripts
     }
 
     sceneDetails()
@@ -1083,8 +1092,9 @@ export class BreakdownsummaryComponent implements OnInit {
                 Sluglines.checked = true;
                 this.AllSluglines.push(Sluglines);
                 
+                
                 for(let SluglineBody of Sluglines.slugline_body) {
-
+                  
                   
 
                   if(SluglineBody.type == "note"){
@@ -1092,7 +1102,9 @@ export class BreakdownsummaryComponent implements OnInit {
                     
                     // var encrypted = this.EncryptService.set(environment.wpsEncryptKey, 'password@123456');
                     var Decrypted_Slugline_Notes = this.EncryptService.get(environment.wpsEncryptKey, SluglineBody.content.en);
-                    this.slugline_notes[sl_key] = Decrypted_Slugline_Notes;
+                    /* This piece of code is been commented as sl_key is mismatching*/
+                    // this.slugline_notes[sl_key] = Decrypted_Slugline_Notes;
+                    Sluglines.Notes = Decrypted_Slugline_Notes;
                     
                     /* Sample Push of Slugline Notes to be displayed -- Not used this method since we have achieved in for loop itself using sl_key as above */
                     // Slugline_Notes.push({
@@ -1104,12 +1116,14 @@ export class BreakdownsummaryComponent implements OnInit {
                   }
                   if(SluglineBody.type == "synopsis"){
                     var Decrypted_Slugline_Synopsis = this.EncryptService.get(environment.wpsEncryptKey, SluglineBody.content.en);
-                    this.slugline_synopsis[sl_key] = Decrypted_Slugline_Synopsis;
+                    /* This piece of code is been commented as sl_key is mismatching*/
+                    // this.slugline_synopsis[sl_key] = Decrypted_Slugline_Synopsis; 
+                    Sluglines.Synopsis = Decrypted_Slugline_Synopsis;
                   }
                 }
                 sl_key++;
               }
-              console.log('Printing Slugline_Notes: ',Slugline_Notes);
+              // console.log('Printing Slugline_Notes: ',Slugline_Notes);
               /* Sample Slugline Notes to be displayed -- Not used this method since we have achieved in for loop itself*/
               // this.slugline_notes[0] = "Krithik Roshan getting up from his seat and making his way towards Jothabhai's tent";
               // this.slugline_notes[1] = "Jothabhai is waiting in her luxury netted couch with traditional bridal costume";
@@ -1147,7 +1161,8 @@ export class BreakdownsummaryComponent implements OnInit {
     
     // alert(CheckedSlugline);
     console.log('Printing AllSluglines: ',this.AllSluglines);
-    var PrntSlugId = document.getElementById('printSlugline_'+sluglineId);
+    // var PrntSlugId = document.getElementById('printSlugline_'+sluglineId);
+    var PrntSlugId = document.getElementById('slugline_'+sluglineId);
 
     if (this.AllSluglines) {
       setTimeout(() => {
@@ -1155,7 +1170,7 @@ export class BreakdownsummaryComponent implements OnInit {
         if(this.AllSluglines[i].checked == true) {
           PrntSlugId.style.display = 'block';      // Remove Class is not working in Print
         } else {
-          PrntSlugId.style.display = 'none';          // Add Class is not working in Print
+          PrntSlugId.style.display = 'none';       // Add Class is not working in Print
         }
       },100);
       // console.log(this.AllSluglines[i].breakdown_reset);

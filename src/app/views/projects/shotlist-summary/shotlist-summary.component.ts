@@ -76,6 +76,7 @@ export class ShotlistsummaryComponent implements OnInit {
   slugline_id: any =[];
   ignoreSlugline: boolean=false;
   AllSluglines: any = [];
+  AllDocSluglines: any = [];
   // CheckedSlugline: boolean=true;
 
   el_extras :any = [];
@@ -375,19 +376,26 @@ export class ShotlistsummaryComponent implements OnInit {
         
         if(data.success == true) {
           let dbScenesObject = data.scenesList[0];
+
+          this.AllDocSluglines = [];
           for(let docScenes of dbScenesObject.scenesList) {
+            let i = 0;
             for(let docSluglines of docScenes.scene_body) {
+              this.AllDocSluglines[docSluglines.slugline_id] = docSluglines;
               if(docSluglines.slugline_id != "") {
                 this.projectService.fetchShotDivisions(this.project_id, this.document_id, docSluglines.slugline_id)
                 .subscribe(
                   response => {
                     console.log("Printing ShotDivision response: ",response);
+                    this.AllDocSluglines[docSluglines.slugline_id].ShotList = response.shotList[0].shotList;
                   }
                 );
-
+                
               }
+              i++;
             }
           }
+          console.log('Printing AllDocSluglines: ',this.AllDocSluglines);
         }
         
       }

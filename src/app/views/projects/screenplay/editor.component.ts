@@ -76,7 +76,8 @@ export class EditorComponent implements OnInit {
     
     // CODE TO CALL A FUNCTION EVERY 120 SECONDS ( 2 MINUTES )
     interval(120000).subscribe(x => {
-      this.everyTwoMinute();
+      // TEMPORARILY DISABLED THE FUNCTION CALL TO AVOID HINDERENCES WHILE THE APP IN DEVELOPMENT MODE
+      // this.everyTwoMinute();   
     });
    
   }
