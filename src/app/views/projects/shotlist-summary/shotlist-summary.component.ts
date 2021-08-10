@@ -32,7 +32,7 @@ export class ShotlistsummaryComponent implements OnInit {
 
 
   @ViewChild('subpage')
-  subpage: ElementRef; 
+  subpage: ElementRef;
 
   popupOpened: boolean = false;
 
@@ -71,14 +71,22 @@ export class ShotlistsummaryComponent implements OnInit {
   sceneCount: any;
   scenesList: any;
   SceneBody: any;
+  shotList: any;
+  ShotDivision: any;
+  finalscenesList: any = [];
+  TotalShots: any;
+  finalshotlist: any;
+  slugline_body: any;
   slugline_notes: any = [];
   slugline_synopsis: any = [];
   slugline_id: any =[];
   ignoreSlugline: boolean=false;
   AllSluglines: any = [];
-  AllDocSluglines: any = [];
+  shotType: any;
+  ShotDivisionlist: any;
+  ShotDivisionDescription: any =[];
   // CheckedSlugline: boolean=true;
-
+  docSluglines: any =[];
   el_extras :any = [];
   el_stunts :any = [];
   el_costumes :any = [];
@@ -91,12 +99,13 @@ export class ShotlistsummaryComponent implements OnInit {
   el_specialequipments :any = [];
   el_setdressing :any = [];
   SetDressing :any = [];
-
+  Slugliness :any = [];
   ChkScDtl: any;
   ChkCstMem: any;
   ChkScNts: any;
   ChkScBrk: any;
   ChkSlBrk: any;
+  ShotDivisionlisttotal: any = [];
 
 
   constructor(
@@ -106,20 +115,22 @@ export class ShotlistsummaryComponent implements OnInit {
     private projectService: ProjectService,
     private sanitized: DomSanitizer,
     private EncryptService: EncrDecrService,
-    private Activatedroute:ActivatedRoute
+    private Activatedroute:ActivatedRoute,
+
   ) { }
 
   ngOnInit(): void {
-    this.Activatedroute.paramMap.subscribe(params => { 
-      // this.project_id = params.get('project_id'); 
-      // this.document_id = params.get('document_id'); 
+    this.Activatedroute.paramMap.subscribe(params => {
+      // this.project_id = params.get('project_id');
+      // this.document_id = params.get('document_id');
       this.project_id = localStorage.getItem('projectId');
       this.document_id = localStorage.getItem('documentId');
       this.document_name = localStorage.getItem('documentName');
       this.fetchScenes();
       this.fetchDocScenes();
-     
-      
+
+
+
     });
 
     /*
@@ -130,7 +141,7 @@ export class ShotlistsummaryComponent implements OnInit {
     console.log('Decrypted :' + decrypted);
     */
 
-    // TO MAKE ALL FILTERS CHECKED BY DEFAULT 
+    // TO MAKE ALL FILTERS CHECKED BY DEFAULT
     this.ChkScDtl = true;
     this.ChkCstMem = true;
     this.ChkScNts = true;
@@ -142,7 +153,7 @@ export class ShotlistsummaryComponent implements OnInit {
     this.sceneBreak();
     this.sluglineBreak();
 
-    // // this.summarray = this.sluglineList; 
+    // // this.summarray = this.sluglineList;
     // this.infarray = this.scenesList;
     // this.charactersarr = this.scenesList[0].scenesList[0].scene_body[0].slugline_characters;
     // // this.charactersarr = this.scenesList[0].characters;
@@ -152,12 +163,12 @@ export class ShotlistsummaryComponent implements OnInit {
     // console.log(this.scenesList);
   }
 
- 
+
   sceneBreak()
     {
       this.scenePageBreak=!this.scenePageBreak
     }
-    
+
     sluglineBreak()
     {
       this.sluglinePageBreak=!this.sluglinePageBreak
@@ -180,7 +191,7 @@ export class ShotlistsummaryComponent implements OnInit {
     scrolltoslugline(el:HTMLElement){
       el.scrollIntoView()
     }
-    
+
     public setRow(_slugline: number) {
       document.querySelector('#slugline_'+_slugline).scrollIntoView();
       this.selectedIndex = _slugline;
@@ -190,49 +201,49 @@ export class ShotlistsummaryComponent implements OnInit {
 
       var data = document.getElementById('print_script');
       html2canvas(data).then(canvas => {
-  
+
         var margin = 2;
         var imgWidth = 213 - 2 * margin;
-  
+
         var pageHeight = 295;
         var imgHeight = ((canvas.height * imgWidth / canvas.width));
         console.log(canvas.height, canvas.width, imgHeight);
         var heightLeft = imgHeight;
-  
+
         const contentDataURL = canvas.toDataURL('image/png')
         let pdf = new jspdf('p', 'mm', 'letter');
         var position = 0;
-  
-  
+
+
         pdf.addImage(contentDataURL, 'PNG', margin, position, imgWidth, imgHeight);
         heightLeft -= pageHeight;
-  
+
         while (heightLeft >= 0) {
           position = heightLeft - imgHeight;
           pdf.addPage();
-  
+
           pdf.addImage(contentDataURL, 'PNG', margin, position, imgWidth, imgHeight);
-  
+
           heightLeft -= pageHeight;
         }
-  
+
         pdf.save('newPDF.pdf');
       });
-  
+
     }
-    
+
     // onPrint(){
     //   window.print();
     // }
-    
+
 
   closeResult = '';
 
-  // public  getSlugLines() : any 
+  // public  getSlugLines() : any
   // {
   //   // this.fetchScenes();
   //     return this.scenesList[0].scenesList[0].scene_body;
-       
+
   // }
 
   open(sharewindow) {
@@ -290,16 +301,17 @@ export class ShotlistsummaryComponent implements OnInit {
             try {
               scenesList = JSON.parse(dbScenesObject.scenesList);
             } catch (e) {
-              scenesList = dbScenesObject.scenesList;      
+              scenesList = dbScenesObject.scenesList;
             }
             this.dbScenesObject = dbScenesObject;
             this.scenesList = scenesList;
             // console.log('Printing Scenes List: ',scenesList);
-            this.createdDate = this.dbScenesObject.created_at;  
-            this.documentName = this.dbScenesObject.documentname; 
+            this.createdDate = this.dbScenesObject.created_at;
+            this.documentName = this.dbScenesObject.documentname;
             this.sceneCount = this.scenesList.length;
-            
+
             this.AllSluglines = [];
+
             for(let SceneObject of this.scenesList) {
               let SceneBody = SceneObject.scene_body;
               var sl_key = 0;
@@ -307,27 +319,20 @@ export class ShotlistsummaryComponent implements OnInit {
               for(let Sluglines of SceneBody) {
                 // Define All Sluglines here globaly
                 Sluglines.checked = true;
-                // console.log('Sluglines',Sluglines);
+                 //console.log('Sluglines',Sluglines);
                 this.AllSluglines.push(Sluglines);
-                
+
                 for(let SluglineBody of Sluglines.slugline_body) {
-
-                  
-
                   if(SluglineBody.type == "note"){
                     // let Slugline_Notes = SluglineBody.content.en;
-                    
                     // var encrypted = this.EncryptService.set(environment.wpsEncryptKey, 'password@123456');
                     var Decrypted_Slugline_Notes = this.EncryptService.get(environment.wpsEncryptKey, SluglineBody.content.en);
                     this.slugline_notes[sl_key] = Decrypted_Slugline_Notes;
-                    
                     /* Sample Push of Slugline Notes to be displayed -- Not used this method since we have achieved in for loop itself using sl_key as above */
                     // Slugline_Notes.push({
                       //   'keyId': sl_key,
                     //   'notes': Decrypted_Slugline_Notes
                     // });
-                    
-                    
                   }
                   if(SluglineBody.type == "synopsis"){
                     var Decrypted_Slugline_Synopsis = this.EncryptService.get(environment.wpsEncryptKey, SluglineBody.content.en);
@@ -341,7 +346,7 @@ export class ShotlistsummaryComponent implements OnInit {
               // this.slugline_notes[0] = "Krithik Roshan getting up from his seat and making his way towards Jothabhai's tent";
               // this.slugline_notes[1] = "Jothabhai is waiting in her luxury netted couch with traditional bridal costume";
 
-              
+
             }
             this.SetDressing = this.el_setdressing
             // console.log('Set Dressing-',this.SetDressing);
@@ -352,7 +357,7 @@ export class ShotlistsummaryComponent implements OnInit {
                 this.editorContent += sceneObject['htmlcontent'];
               }
             }
-            
+
             // console.log(this.editorContent);
           }
         }
@@ -373,31 +378,39 @@ export class ShotlistsummaryComponent implements OnInit {
     this.projectService.fetchDocScenes(this.project_id, this.document_id)
     .subscribe(
       data => {
-        
-        if(data.success == true) {
-          let dbScenesObject = data.scenesList[0];
+        this.TotalShots = 0;
 
-          this.AllDocSluglines = [];
-          for(let docScenes of dbScenesObject.scenesList) {
-            let i = 0;
+        if(data.success == true) {
+           this.dbScenesObject = data.scenesList[0];
+          this.ShotDivisionlist = [];
+          for(let docScenes of this.dbScenesObject.scenesList) {
             for(let docSluglines of docScenes.scene_body) {
-              this.AllDocSluglines[docSluglines.slugline_id] = docSluglines;
+              this.SceneBody = docSluglines;
+
               if(docSluglines.slugline_id != "") {
                 this.projectService.fetchShotDivisions(this.project_id, this.document_id, docSluglines.slugline_id)
                 .subscribe(
                   response => {
-                    console.log("Printing ShotDivision response: ",response);
-                    this.AllDocSluglines[docSluglines.slugline_id].ShotList = response.shotList[0].shotList;
+                    this.ShotDivision = response.shotList;
+                    this.slugline_id=docSluglines.slugline_id;
+                    this.slugline_id = this.slugline_id;
+
+                    this.ShotDivisionlisttotal =this.ShotDivision[0].shotList;
+                    //console.log('ShotDivisionlisttotal',this.ShotDivisionlisttotal);
+                    this.ShotDivisionlist.push(this.ShotDivisionlisttotal);
+                    console.log('ShotDivisionlist',this.ShotDivisionlist)
+                    this.ShotDivision.forEach(ShotLs => {
+                      this.TotalShots = Number(this.TotalShots) + Number(ShotLs.shotList.length);
+                    });
+
                   }
                 );
-                
               }
-              i++;
+
             }
           }
-          console.log('Printing AllDocSluglines: ',this.AllDocSluglines);
         }
-        
+
       }
     );
   }
@@ -405,19 +418,23 @@ export class ShotlistsummaryComponent implements OnInit {
   printPage() {
     window.print();
   }
-  
-  shareSlugline(sluglineId,i) {
-    
-    // alert(CheckedSlugline);
-    // console.log('Printing AllSluglines: ',this.AllSluglines);
-    var PrntSlugId = document.getElementById('printSlugline_'+sluglineId);
 
+
+
+  shareSlugline(sluglineId,i) {
+
+
+     //console.log('Printing AllSluglines: ',sluglineId);
+    var PrntSlugId = document.getElementById('slugline_'+sluglineId);
+    //console.log('PrntSlugId',PrntSlugId);
     if (this.AllSluglines) {
       setTimeout(() => {
         console.log(this.AllSluglines[i].checked);
         if(this.AllSluglines[i].checked == true) {
+          //console.log('AllSluglines',this.AllSluglines[i]);
           PrntSlugId.style.display = 'block';      // Remove Class is not working in Print
         } else {
+          //console.log('AllSluglines',this.AllSluglines[i]);
           PrntSlugId.style.display = 'none';          // Add Class is not working in Print
         }
       },100);
@@ -425,10 +442,10 @@ export class ShotlistsummaryComponent implements OnInit {
       // this.AllSluglines[i].checked = ! this.AllSluglines[i].checked;
     }
 
-    
-    
-    
-    // if checkbox is selected 
+
+
+
+    // if checkbox is selected
     // PrntSlugId.classList.add('exclude');
     // else if checkbox is not selected
     // PrntSlugId.classList.remove('exclude');

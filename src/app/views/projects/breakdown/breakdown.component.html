@@ -169,7 +169,7 @@
                             <div>
                                 <mat-tab label="ELEMENTS">
                                     <div class="fancy-scrollbar elementlist">
-                                    <mat-accordion *ngFor= "let elementsList of selectedSluglineElements" (click)="slideup(show)"  >
+                                    <mat-accordion *ngFor= "let elementsList of selectedSluglineElements; let indxKey = index" (click)="slideup(show)"  >
                                         <mat-expansion-panel *ngFor= "let taggedList of elementsList | keyvalue">
                                                 <mat-expansion-panel-header  >
                                                     <mat-panel-title >
@@ -188,7 +188,7 @@
                                                           <!--<input type="text" [value]="20" style="width: 27px;
                                                          border-radius: 10px 10px 10px 10px;
                                                          height: 18px; margin-left: 108px;text-align: center;"> -->
-                                                         <span class="material-icons" style="font-size: 18px; padding: 2px 10px 0px 0px; float:right;" (click)="deleteElements(taggedList)">delete</span>
+                                                         <span class="material-icons" style="font-size: 18px; padding: 2px 10px 0px 0px; float:right;" (click)="deleteElements(taggedList, taggedText, indxKey)">delete</span>
                                                     </li>
                                                 </ul>
                                         </mat-expansion-panel>

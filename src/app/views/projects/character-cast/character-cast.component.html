@@ -21,47 +21,47 @@
 </tr>
 </thead>
  <tbody class="rows">
- <ng-container *ngFor="let actor of Finalcharacter; index as i;">
-      <tr>
-        <ng-container *ngIf="enableEditIndex != i">
-          <td style="width:22%;text-transform: capitalize;">{{actor.character}}</td>
-          <td style="width:22%;text-transform: capitalize;"><span *ngIf="actor.artistdetails">{{actor.artistdetails.artist}}</span></td>
-          <td style="width:22%;"><span *ngIf="actor.artistdetails">{{actor.artistdetails.email}}</span></td>
-          <td style="width:22%;"><span *ngIf="actor.artistdetails">{{actor.artistdetails.mobile}}</span></td>
-          <td class="text-center" *ngIf="enableEditIndex != i" style="width:12%;">
-            <span (click)="switchEditMode(i)"><mat-icon style="color: #d1d0d3;font-size: 19px !important;margin-top: -10px;cursor: pointer;float: right;margin-right: 2px;">edit_outline</mat-icon></span>
-          </td>
-        </ng-container>
-        <ng-container *ngIf="enableEditIndex == i">
-          <td style="width:22%;"><input class="form-control" [(ngModel)]="actor.character" disabled/>
-            <input type="checkbox" [(ngModel)]="actor.isNew" />
-          </td>
-          <td style="width:22%;"><input class="form-control" [(ngModel)]="actor.artist"/></td>
-          <td style="width:22%;">
-            <div class="md-errors-spacer" [hidden]="email.valid || email.untouched">
-              <div  *ngIf="email.errors && email.errors.required" style="color:red;margin-top: -18px;">
-                  *Email is required
-              </div>
-              <div  *ngIf="email.errors && email.errors.pattern" style="color:red;margin-top: -18px;">
-                  *Email is invalid
-              </div>
-          </div>
-            <input class="form-control" #email="ngModel" [(ngModel)]="actor.email" required pattern="^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$"/>
-          
-          </td>
-          <td style="width:22%;">
-            <div class="md-errors-spacer" [hidden]="mobile.valid || mobile.untouched">
-              <div  *ngIf="mobile.errors && mobile.errors.required" style="color:red;margin-top: -18px;">
-                  *Please enter valid phone number
-              </div>
-              <div  *ngIf="mobile.errors && mobile.errors.pattern" style="color:red;margin-top: -18px;">
-                  *Please enter valid phone number
-              </div>
-          </div>
-            <input class="form-control" #mobile="ngModel" [(ngModel)]="actor.mobile" required pattern="[6789][0-9]{9}"/></td>
-          <td class="text-center" style="width:12%;"><span (click)="editactorartist(actor.character,actor.artist,actor.email,actor.mobile)"><mat-icon style="color:#1d98ff;font-size: 19px !important;margin-top: -3px;cursor: pointer;float: right;margin-right: 2px;">done_outline</mat-icon></span></td>
-        </ng-container>
-      </tr>             
-    </ng-container>
+      <ng-container *ngFor="let actor of Finalcharacter; index as i;">
+        <tr>
+          <ng-container *ngIf="enableEditIndex != i">
+            <td style="width:22%;text-transform: capitalize;">{{actor.character}}</td>
+            <td style="width:22%;text-transform: capitalize;"><span *ngIf="actor.artistdetails">{{actor.artistdetails.artist}}</span></td>
+            <td style="width:22%;"><span *ngIf="actor.artistdetails">{{actor.artistdetails.email}}</span></td>
+            <td style="width:22%;"><span *ngIf="actor.artistdetails">{{actor.artistdetails.mobile}}</span></td>
+            <td class="text-center" *ngIf="enableEditIndex != i" style="width:12%;">
+              <span (click)="switchEditMode(i)"><mat-icon style="color: #d1d0d3;font-size: 19px !important;margin-top: -10px;cursor: pointer;float: right;margin-right: 2px;">edit_outline</mat-icon></span>
+            </td>
+          </ng-container>
+          <ng-container *ngIf="enableEditIndex == i">
+            <td style="width:22%;"><input class="form-control" [(ngModel)]="actor.character" disabled/>
+              <input type="checkbox" [(ngModel)]="actor.isNew" />
+            </td>
+            <td style="width:22%;"><input class="form-control" [(ngModel)]="actor.artist"/></td>
+            <td style="width:22%;">
+              <div class="md-errors-spacer" [hidden]="email.valid || email.untouched">
+                <div  *ngIf="email.errors && email.errors.required" style="color:red;margin-top: -18px;">
+                    *Email is required
+                </div>
+                <div  *ngIf="email.errors && email.errors.pattern" style="color:red;margin-top: -18px;">
+                    *Email is invalid
+                </div>
+            </div>
+              <input class="form-control" #email="ngModel" [(ngModel)]="actor.email" required pattern="^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$"/>
+            
+            </td>
+            <td style="width:22%;">
+              <div class="md-errors-spacer" [hidden]="mobile.valid || mobile.untouched">
+                <div  *ngIf="mobile.errors && mobile.errors.required" style="color:red;margin-top: -18px;">
+                    *Please enter valid phone number
+                </div>
+                <div  *ngIf="mobile.errors && mobile.errors.pattern" style="color:red;margin-top: -18px;">
+                    *Please enter valid phone number
+                </div>
+            </div>
+              <input class="form-control" #mobile="ngModel" [(ngModel)]="actor.mobile" required pattern="[6789][0-9]{9}"/></td>
+            <td class="text-center" style="width:12%;"><span (click)="editactorartist(actor.character,actor.artist,actor.email,actor.mobile)"><mat-icon style="color:#1d98ff;font-size: 19px !important;margin-top: -3px;cursor: pointer;float: right;margin-right: 2px;">done_outline</mat-icon></span></td>
+          </ng-container>
+        </tr>             
+      </ng-container>
   </tbody>
 </table>

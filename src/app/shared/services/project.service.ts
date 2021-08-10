@@ -273,6 +273,15 @@ export class ProjectService {
         }));
     }
     
+    // REMOVE / UPDATE SLUGLINE ELEMENTS BY SLUGLINE ID
+    updateSluglineElements(projectId, documentId, sluglineElements, sceneId, sluglineId){
+        return this.http.put<any>(`${environment.apiUrl}/document/updateSluglineElements`, {projectId:projectId, documentId:documentId, sluglineElements:sluglineElements, sceneId:sceneId, sluglineId: sluglineId})
+        .pipe(map(responseData => {
+            //console.log(responseData);
+            return responseData;
+        }));
+    }
+    
 
     updateDocumentCategory(projectId, documentId, catId,Category,Department,Tier,Price) {
         return this.http.put<any>(`${environment.apiUrl}/document/updateDocumentCategory`, {projectId: projectId, documentId: documentId, catId: catId, Category: Category, Department:Department, Tier: Tier, Price: Price})

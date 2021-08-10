@@ -49,7 +49,7 @@ export class CharactercastComponent implements OnInit {
     this.document_name = localStorage.getItem('documentName');
 
     
-    
+    // this.charactersarr = [];
     
     this.projectService.fetchDocumentsbyid(this.document_id)
 
@@ -62,8 +62,22 @@ export class CharactercastComponent implements OnInit {
           this.scene_id =this.scenesList[0].scene_id;
           console.log('scene_id',this.scene_id);
           this.infarray = this.scenesList;
-          this.charactersarr = this.scenesList[0].characters;
-          this.Finalcharacter = this.charactersarr;
+
+          let allCharacters = [];
+          let allCharArry = [];
+
+          for(let eachScChar of this.scenesList) {
+            allCharacters.push(eachScChar.characters);
+          }
+
+          for(let c=0; c<allCharacters.length; c++) {
+            for(let d=0; d<allCharacters[c].length; d++) {
+              allCharArry.push(allCharacters[c][d]);
+            }
+          }
+          
+          // this.charactersarr = this.scenesList[0].characters;
+          this.Finalcharacter = allCharArry;
           
           this.Finalcharacter.forEach((artist) => {
             if(artist.artistdetails) {

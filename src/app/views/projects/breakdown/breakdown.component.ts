@@ -373,8 +373,26 @@ export class BreakdownComponent implements OnInit {
   }
 
   // DELETE PROP FROM ELEMENTS
-  deleteElements(prop) {
-    console.log("Printing Selected Elements: ", prop);
+  deleteElements(SelectedElement, SelectedProp, indxKey) {
+    let Selectedkey = SelectedElement.key;
+    const index = this.selectedSluglineElements[indxKey][Selectedkey].indexOf(SelectedProp);
+    if (index > -1) {
+      this.selectedSluglineElements[indxKey][Selectedkey].splice(index, 1);
+    }
+    
+    console.log("Print Final Array: ", this.selectedSluglineElements); 
+    let scene_id = this.selectedSceneId;
+    let slugline_id = this.selectedSlugline.slugline_id;
+    
+
+    this.projectService.updateSluglineElements(this.project_id, this.document_id, this.selectedSluglineElements,this.selectedSceneId,slugline_id)
+    .subscribe(
+      data => {
+        console.log('Printing Ret Data:', data);
+      }
+    );
+
+    
     /* this.BreakdownService.DeletePropElement(this.project_id, this.document_id, prop)
     .subscribe(
       data => {
