@@ -82,11 +82,17 @@ export class ShotlistsummaryComponent implements OnInit {
   slugline_id: any =[];
   ignoreSlugline: boolean=false;
   AllSluglines: any = [];
+  AllDocSluglines: any = [];
+  AllSluglineShots: any = [];
+  SluglineShots: any = [];
   shotType: any;
   ShotDivisionlist: any;
   ShotDivisionDescription: any =[];
   // CheckedSlugline: boolean=true;
   docSluglines: any =[];
+
+  docScenesList: any;
+
   el_extras :any = [];
   el_stunts :any = [];
   el_costumes :any = [];
@@ -127,7 +133,10 @@ export class ShotlistsummaryComponent implements OnInit {
       this.document_id = localStorage.getItem('documentId');
       this.document_name = localStorage.getItem('documentName');
       this.fetchScenes();
-      this.fetchDocScenes();
+      // this.fetchDocScenes();
+    
+      // FETCH SHOT LISTS FROM SHOT DIVISION BASED ON DOCUMENT COLLECTION (MASTER) 
+      this.fetchShotLists();
 
 
 
@@ -371,7 +380,156 @@ export class ShotlistsummaryComponent implements OnInit {
     );
   }
 
+
   fetchDocScenes() {
+    this.moduleInnerLoading = true;
+    const user = this.authService.userValue;
+    let businessId = user.id;
+
+    this.projectService.fetchDocScenes(this.project_id, this.document_id)
+    .subscribe(
+      data => {
+        
+        if(data.success == true) {
+          let dbScenesObject = data.scenesList[0];
+
+          let MyArry = [];
+          this.AllDocSluglines = [];
+          let DocSlug = [];
+          this.SluglineShots = this.scenesList;
+          for(let docScenes of dbScenesObject.scenesList) {
+            let i = 0;
+            
+            for(let docSluglines of docScenes.scene_body) {
+              
+              // this.AllDocSluglines[docSluglines.slugline_id] = docSluglines;
+              // DocSlug[docSluglines.slugline_id] = docSluglines;
+              // this.AllDocSluglines = docSluglines;
+              if(docSluglines.slugline_id != "") {
+                // this.fetchShotLists(docSluglines.slugline_id);
+                this.projectService.fetchShotDivisions(this.project_id, this.document_id, docSluglines.slugline_id)
+                .subscribe(
+                  response => {
+
+                    // this.AllSluglineShots = response;
+                    // console.log("Printing ShotDivision response: ",response.shotList[0]);
+                    if(response.shotList[0] != undefined) {
+                      // this.AllDocSluglines[docSluglines.slugline_id].ShotList = response.shotList[0].shotList;
+                      // DocSlug[docSluglines.slugline_id].ShotList = response.shotList[0].shotList;
+                      // this.AllDocSluglines.ShotList = response.shotList[0].shotList;
+                      this.AllDocSluglines = response.shotList[0];
+                      // console.log("Printing Response: ",this.AllDocSluglines);
+
+                      const inventory = [
+                        {slugline_id: '704ab63f-02ed-42b2-8e29-1cfdfba0d81b', quantity: 2},
+                        {slugline_id: 'bb8bfa7f-1ea1-4019-8e47-00e1e5990f3d', quantity: 0},
+                        {slugline_id: 'd2770978-1f00-4dda-bcc7-6d2372cebf18', quantity: 5}
+                      ];
+                      // console.log("Printing inventory: ",inventory);
+
+                      // let IsSlugFound = inventory.find((x)=>(x.slugline_id === 'bb8bfa7f-1ea1-4019-8e47-00e1e5990f3d'));
+                      // console.log(IsSlugFound);
+                    }
+                    // if(response.shotList[0].shotList.length != 0) {
+                    //   this.AllDocSluglines[docSluglines.slugline_id].ShotList = response.shotList[0].shotList;
+                    // }
+                  }
+                );
+                
+              }
+              i++;
+            }
+          }
+
+          
+          // console.log('Printing AllDocSluglines: ',this.AllDocSluglines);
+          // console.log('Printing MyArry: ',MyArry);
+          // console.log('Printing JSON AllDocSluglines: ',JSON.stringify(MyArry));
+
+          /* 
+          this.SluglineShots.forEach(SceneData => {
+            SceneData.scene_body.forEach((SluglineData) => {
+              // let IsSlugFound = this.AllSluglineShots.filter((Slug)=>(Slug.slugline_id == SluglineData.slugline_id));
+              SluglineData.ShotList = '23';
+            });
+          });
+
+          console.log('Printing SluglineShots: ',this.SluglineShots); */
+
+          // let ShotListData = [];
+          // for(let SlugData of this.SluglineShots) {
+          //   console.log('Print ShotListData: ',SlugData);
+          // }
+
+          const inventory = [
+            {slugline_id: '704ab63f-02ed-42b2-8e29-1cfdfba0d81b', quantity: 2},
+            {slugline_id: 'bb8bfa7f-1ea1-4019-8e47-00e1e5990f3d', quantity: 0},
+            {slugline_id: 'd2770978-1f00-4dda-bcc7-6d2372cebf18', quantity: 5}
+          ];
+          
+          
+
+          // let IsSlugFound = inventory.find((x)=>(x.slugline_id === '704ab63f-02ed-42b2-8e29-1cfdfba0d81b'));
+          // let IsSlugFound = this.AllDocSluglines.find((x)=>(x.slugline_id === '704ab63f-02ed-42b2-8e29-1cfdfba0d81b'));
+          // console.log(IsSlugFound);
+        }
+        
+      }
+    );
+
+    
+  }
+
+  fetchShotLists() {
+    this.projectService.fetchDocShotDivision(this.project_id, this.document_id, this.document_name)
+    .subscribe(
+      response => {
+          // this.AllSluglineShots.push(response);
+          // this.AllSluglineShots.length;
+          let DocRows = response.shotDivisionlist;
+          let DocumentFound = DocRows.find((x)=>(x._id === this.document_id));
+          console.log("Printing DocRows", DocRows);
+          console.log("Printing Document Status", DocumentFound);
+          
+
+          
+          let DocShotDivision = DocRows[0]; // FETCHING FIRST RECORD REPRESENTS OF RETRIEVING THE DOCUMENT DATA 
+
+          let ShotDivision = [];
+
+          for(let i=0; i<DocRows.length; i++) {
+            ShotDivision.push(DocRows[i].ShotDivision);
+          }
+
+          this.docScenesList = DocShotDivision.scenesList;
+          let sc = 0;
+          DocShotDivision.scenesList.forEach(Scenes => {
+            let sl = 0;
+            Scenes.scene_body.forEach(Sluglines => {
+              let sluglineId = Sluglines.slugline_id;
+              let ShotFound = ShotDivision.find((x)=>(x.sluglineId === sluglineId));
+              let Shots = [];
+              if(ShotFound)
+                Shots = ShotFound;
+
+              this.docScenesList[sc].scene_body[sl].ShotList = Shots;
+
+              sl++;
+            });
+            sc++;
+          });
+
+          
+          console.log("Printing Final Data: ", this.docScenesList);
+
+          
+
+        }
+      );
+      
+  }
+
+  fetchDocScenes_v1() {
     this.moduleInnerLoading = true;
     const user = this.authService.userValue;
     let businessId = user.id;

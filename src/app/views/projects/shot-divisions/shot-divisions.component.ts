@@ -662,6 +662,16 @@ export class ShotDivisionsComponent implements OnInit {
     }
 
   }
+
+  uuidv4() {
+    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+      var r = Math.random() * 16 | 0, v = c == 'x' ? r : (r & 0x3 | 0x8);
+      return v.toString(16);
+    });
+  }
+  
+  
+
   createTaggingSelector(range, sceneElement, id, type) {
     const user = this.authService.userValue;
     let userId = user.id;
@@ -675,12 +685,14 @@ export class ShotDivisionsComponent implements OnInit {
     modalRef.componentInstance.selectedText = labels[0];
     modalRef.result.then((result) => {
       // console.log(result[0], this.Title[0], labels, this.listviewlines);
+      let shotId = this.uuidv4();
       this.Title = labels;
       // console.log(this.project_id, this.document_id, user.id, this.sceneId, this.sluglineId);
       let SDlistofslugline;
       let SD_data = [{
         slugline_id: this.sluglineId,
           SDlistofslugline: [{
+          shotId: shotId,
           shotFrom: 'Script',
           //SLPosition: (this.listviewlines.length + 1),
           shotType: result[0],
@@ -698,6 +710,7 @@ export class ShotDivisionsComponent implements OnInit {
         shot_division_data: SD_data
       }
       console.log(MainData);
+      
 
       this.ShotDivisonService.findAndUpdateShotDivision(MainData)
         .subscribe(
@@ -804,14 +817,21 @@ export class ShotDivisionsComponent implements OnInit {
   }
 
   AddNewShot() {
+
+    // alert(this.sluglineId);
+    // console.log(this.newShotCount);
+    // return false;
+
     const user = this.authService.userValue;
     let userId = user.id;
     const modalRef = this.modalService.open(ShotpopupComponent, { ariaLabelledBy: 'modal-basic-title', size: 'lg' });
     modalRef.componentInstance.selectedText = labels[0];
     modalRef.result.then((result) => {
 
+      let shotId = this.uuidv4();
       this.Title = labels;
       let shotdivision = {
+          shotId: shotId,
           shotType: result[0],
           ShotHighlight: this.Title[0],
           shotFrom: 'Non-Script' 
@@ -822,10 +842,10 @@ export class ShotDivisionsComponent implements OnInit {
       
       //console.log(MainData);
       //this.SaveShotDivision(MainData);
-       debugger
       this.findShotDivision();
 
      if(this.newShotCount){
+      
 
       //let Shotdata = [] = this.newShotCount.shotList.push(shotdivision[0]);
 
@@ -841,6 +861,8 @@ export class ShotDivisionsComponent implements OnInit {
 
      }
      else{
+      
+
       // let MainData = {
       //   project_id: this.project_id,
       //   document_id: this.document_id,
@@ -855,6 +877,7 @@ export class ShotDivisionsComponent implements OnInit {
       let SD_data = [{
           slugline_id: this.sluglineId,
           SDlistofslugline: [{
+            shotId: shotId,
             shotType: result[0],
             ShotHighlight: this.Title[0],
             shotFrom: 'Non-Script' 
@@ -883,7 +906,62 @@ export class ShotDivisionsComponent implements OnInit {
     }
   });
   }
+
   EditShotDivision(list) {
+    if(list.shotId){
+
+      const user = this.authService.userValue;
+      let userId = user.id;
+      const modalRef = this.modalService.open(ShotpopupComponent, { ariaLabelledBy: 'modal-basic-title', size: 'lg' });
+      modalRef.componentInstance.selectedText = list;
+      modalRef.componentInstance.DataMode = 'Edit';
+      modalRef.result.then((result) => {
+  
+        console.log("Printing Result: ", result);
+        let MainUpdData = {
+          projectId: this.project_id,
+          documentId: this.document_id,
+          userId: userId,
+          shotId: list.shotId,
+          sceneId: this.sceneId,
+          sluglineId: this.sluglineId,
+          shotType: result[0]
+        }
+        this.ShotDivisonService.updateShotList(MainUpdData)
+        // this.ShotDivisonService.findAndUpdateShotDivision(MainData)
+          .subscribe(
+            data => {
+              console.log('resultData', data);
+              // debugger
+              this.findShotDivision();
+            }
+          );
+        return false;
+  
+        this.Title = labels;
+        let shotdivision = { shotType: result[0], ShotHighlight: this.Title[0], shotFrom: 'Non-Script' };
+        this.stringifiedData = JSON.stringify({ shotType: result, ShotHighlight: this.Title });
+  
+        $("#SL_heads").load(location.href + "#SL_heads");
+        let MainData = {
+          project_id: this.project_id,
+          document_id: this.document_id,
+          userId: userId,
+          scene_id: this.sceneId,
+          slugline_id: this.sluglineId,
+        }
+        console.log("Printing Shot Division: ", shotdivision);
+        // this.SaveShotDivision(MainData);
+  
+      }, (reason) => {
+        console.log('Err!', reason);
+  
+      });
+    }
+  }
+
+  // RECENT EDIT FUNCTION CALL
+  EditShotDivision_v1(list) {
     const user = this.authService.userValue;
     let userId = user.id;
     const modalRef = this.modalService.open(ShotpopupComponent, { ariaLabelledBy: 'modal-basic-title', size: 'lg' });
@@ -891,20 +969,60 @@ export class ShotDivisionsComponent implements OnInit {
     modalRef.componentInstance.DataMode = 'Edit';
     modalRef.result.then((result) => {
 
+      let shotId = this.uuidv4();
       this.Title = labels;
       let shotdivision = { shotType: result[0], ShotHighlight: this.Title[0], shotFrom: 'Non-Script' };
       this.stringifiedData = JSON.stringify({ shotType: result, ShotHighlight: this.Title });
 
       $("#SL_heads").load(location.href + "#SL_heads");
+
+      let SD_data = [{
+          slugline_id: this.sluglineId,
+          SDlistofslugline: [{
+            shotId: shotId,
+            shotType: result[0],
+            ShotHighlight: this.Title[0],
+            shotFrom: 'Script' 
+        }]
+      }];
       let MainData = {
         project_id: this.project_id,
         document_id: this.document_id,
+        userId: user.id,
+        scene_id: this.sceneId,
+        slugline_id: this.sluglineId,
+        shot_division_data: SD_data
+      }
+      let MainUpdData = {
+        shotType: result[0]
+      }
+      console.log("Printing Main Data: ", MainData);
+      console.log("Printing Main Updated Data: ", MainUpdData);
+      return false;
+      
+      this.ShotDivisonService.updateShotList(MainUpdData)
+      // this.ShotDivisonService.findAndUpdateShotDivision(MainData)
+        .subscribe(
+          data => {
+            console.log('resultData', data);
+            // debugger
+            this.findShotDivision();
+          }
+        );
+      /* 
+      let MainData = {
+        // project_id: this.project_id,
+        // document_id: this.document_id,
+        projectId: this.project_id,
+        documentId: this.document_id,
         userId: userId,
         scene_id: this.sceneId,
         slugline_id: this.sluglineId,
+        shotdivision: shotdivision,
       }
       //console.log(shotdivision);
-      this.SaveShotDivision(MainData);
+      // this.SaveShotDivision(MainData);
+      this.UpdateShotDivision(MainData,"scene"); */
 
     }, (reason) => {
       console.log('Err!', reason);

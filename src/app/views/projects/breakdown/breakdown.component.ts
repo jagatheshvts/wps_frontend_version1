@@ -374,6 +374,15 @@ export class BreakdownComponent implements OnInit {
 
   // DELETE PROP FROM ELEMENTS
   deleteElements(SelectedElement, SelectedProp, indxKey) {
+    /* 
+    console.log("Printing This Seleceted: ",this);
+    var currentElementId = $(this).attr('id');
+    console.log(currentElementId);
+    console.log(this.selectedSluglineContent);
+    let breakdownContent = this.EncryptService.set(environment.wpsEncryptKey, this.removedHeaderHtml + $(".sceneTaggingSelector").html());
+    console.log(breakdownContent);
+    return false; 
+    */
     let Selectedkey = SelectedElement.key;
     const index = this.selectedSluglineElements[indxKey][Selectedkey].indexOf(SelectedProp);
     if (index > -1) {
@@ -1035,8 +1044,11 @@ export class BreakdownComponent implements OnInit {
 
   enableClickForTaggedElements() {
     //console.log("enableClickForTaggedElements called");
+
+    console.log("Printing This: ",this);
     var parentObject = this;
     $(document).on("click", ".with-highlight", function () {
+      debugger
       var currentElementId = $(this).attr('id');
       //console.log(currentElementId);
       var selectedSluglineList = parentObject.selectedSlugline;
@@ -1376,6 +1388,8 @@ export class BreakdownComponent implements OnInit {
      modalRef.componentInstance.SceneId = sceneId;
      modalRef.componentInstance.SluglineData = sluglineId;
      modalRef.result.then((result) => {
+      this.GetSceneInfo(this.slCurrIndex);
+      this.toastr.success("Shoot Location Added.", 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
       //  console.log("Printing Results: ",result);
        /* if(result != 'close') {
  

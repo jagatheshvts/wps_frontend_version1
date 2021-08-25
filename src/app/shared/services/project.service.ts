@@ -146,6 +146,16 @@ export class ProjectService {
         }));
     }
     
+    // FETCHING DOCUMENT SCENES FROM DOCUMENT COLLECTION AND SHOT DIVISION
+    fetchDocShotDivision(projectId, documentId, documentName) {
+        const user = this.userValue;
+        return this.http.get<any>(`${environment.apiUrl}/scenes/fetchDocShotDivision?projectId=` + projectId + `&documentId=` + documentId + `&documentName=` + documentName)
+        .pipe(map(responseData => {
+            // console.log(responseData);
+            return responseData;
+        }));
+    }
+    
     // FETCHING SHOT-LISTS FROM SHOT DIVISION COLLECTION
     fetchShotDivisions(projectId, documentId, sluglineId) {
         const user = this.userValue;

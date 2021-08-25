@@ -1,5 +1,6 @@
 // import { Component, OnInit } from '@angular/core';
 import { Component, OnInit, Input, ViewChild, ElementRef } from '@angular/core';
+import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormGroup, FormBuilder, FormArray, FormControl, Validators, ValidatorFn } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
@@ -24,6 +25,7 @@ export class AssignLocationComponent implements OnInit {
   CreateLocationDiv = false;
 
   constructor(
+    private activeModal: NgbActiveModal, 
     private Router:Router,
     private projectService:ProjectService,
     private toastr: ToastrService,
@@ -39,6 +41,12 @@ export class AssignLocationComponent implements OnInit {
 
     this.fetchAllLocations();
   }
+
+  LocationName = new FormControl('', [Validators.required]);
+  LocationType = new FormControl('', [Validators.required]);
+  LocationAddress = new FormControl('', [Validators.required]);
+  LocationLandmark = new FormControl('', [Validators.required]);
+  LocationNotes = new FormControl('', [Validators.required]);
 
 
   fetchAllLocations() {
@@ -114,6 +122,11 @@ export class AssignLocationComponent implements OnInit {
     this.CreateLocationDiv = true;
     this.LocationBtn = false;
   }
+  
+  ShowExistingLocationDiv() {
+    this.CreateLocationDiv = false;
+    this.LocationBtn = true;
+  }
 
   HideLocationDiv() {
     this.CreateLocationDiv = false;
@@ -128,9 +141,38 @@ export class AssignLocationComponent implements OnInit {
   ];
 
   filterProducts({target: {value}}) {
-    // console.log(this.SluglineData);
-    const filteredProducts = this.SluglineData.slugline_locations.filter(filtered=>filtered.includes(value))
-    console.log(filteredProducts) // this prints the array of filtered
+    // console.log("Printing Slugline Data: ", this.SluglineData.slugline_locations);
+    // console.log("Printing ShootLocations: ", this.ShootLocations);
+
+    let products = [
+      {name: 'banana'},
+      {name: 'apple'},
+      {name: 'orange'}
+    ];
+    
+    let Locs = [
+      {id: 2, location: "Apartment", type: "Private"},
+      {id: 4, location: "Marina Mall", type: "Public"},
+      {id: 3, location: "Cloud Nine", type: "Studio"}
+    ];
+
+    let filteredProducts = this.ShootLocations;
+
+    // const filteredProducts = products.filter(filtered=>filtered.name.includes(value));
+    // const filteredProducts = this.SluglineData.slugline_locations.filter(filtered=>filtered.includes(value))
+    filteredProducts = this.ShootLocations.filter(filtered=>filtered.location.includes(value));
+    console.log(filteredProducts); // this prints the array of filtered
+
+    this.ShootLocations = filteredProducts;
+  }
+
+  AssignLocationClose() {
+    this.activeModal.close();
+  }
+
+  createshootlocation() {
+    // this.modalReference.close('added');
+    this.activeModal.close();
   }
 
 

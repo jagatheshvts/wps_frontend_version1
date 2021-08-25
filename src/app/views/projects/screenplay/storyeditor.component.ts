@@ -893,9 +893,9 @@ export class StoryeditorComponent {
 
             if (sluglineScript.location && isSlugline) {
               let locationName = sluglineScript.location.toLowerCase();
-              if (sluglineLocationTempArray.indexOf(locationName) === -1) {
-                sluglineLocationTempArray.push(locationName);
-              }
+              // if (sluglineLocationTempArray.indexOf(locationName) === -1) {
+              //   sluglineLocationTempArray.push(locationName);
+              // }
               if (sceneTempLocationArray.indexOf(locationName) === -1) {
                 sceneTempLocationArray.push(locationName);
               }

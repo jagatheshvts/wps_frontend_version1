@@ -89,6 +89,9 @@ export class ShotpopupComponent implements OnInit, AfterViewInit {
   c_camera: boolean;
   currentCheckedValue = null;
 
+  ShotSize_CloseUps = "";
+  ShotSize_MediumShot = "";
+  ShotSize_LongShot = "";
   shotsize_closeups = [];
   vfx_vfx_vfx = [];
   camera_arr = [];
@@ -164,14 +167,14 @@ export class ShotpopupComponent implements OnInit, AfterViewInit {
       cameraheight: {
         title: "CAMERA HEIGHT",
         options: [
-          { id: 0, name: "Eye Level" },
-          { id: 1, name: "Low Angle" },
-          { id: 2, name: "High Angle" },
-          { id: 3, name: "Overhead" },
-          { id: 4, name: "Shoulder Level" },
-          { id: 5, name: "Hip Level" },
-          { id: 6, name: "Knee Level" },
-          { id: 7, name: "Ground Level" }
+          { id: 0, name: "Eye Level"},
+          { id: 1, name: "Low Angle"},
+          { id: 2, name: "High Angle"},
+          { id: 3, name: "Overhead"},
+          { id: 4, name: "Shoulder Level"},
+          { id: 5, name: "Hip Level"},
+          { id: 6, name: "Knee Level"},
+          { id: 7, name: "Ground Level"}
         ]
       },
       framing: {
@@ -392,7 +395,7 @@ export class ShotpopupComponent implements OnInit, AfterViewInit {
 
   ngOnInit(): void {
     console.log(this.shotdivision[0].shottype.cameraheight.options)
-    console.log(this.selectedText, this.DataMode);
+    console.log("Printing DataMode: ", this.selectedText, this.DataMode);
 
     this.FormShotsize = this.FormBuilder.group({
       shotsize_closeups: [''],
@@ -530,13 +533,76 @@ export class ShotpopupComponent implements OnInit, AfterViewInit {
     if (this.DataMode == 'Edit') {
       IpShotType = [''];
       setTimeout(x => this.triggerClickEvent(), 50);
+
+      // console.log("Printing ShotDivision OnLoad: ",this.shotdivision[0].shotsize.closeups.options);
+      let CloseUpsName = this.selectedText.shotType.shotsize.closeups.options[0];
+      if(CloseUpsName != '') {
+        let CloseUpsIndex = this.shotdivision[0].shotsize.closeups.options.findIndex(x => x.name === CloseUpsName);
+        this.shotdivision[0].shotsize.closeups.options[CloseUpsIndex].checked = true; 
+      }
+      // console.log("Printing ShotDivision AfterLoad: ",this.shotdivision[0].shotsize.closeups.options);
+      let LongshotsName = this.selectedText.shotType.shotsize.longshots.options[0];
+      if(LongshotsName != '') {
+        let LngShtIndx = this.shotdivision[0].shotsize.longshots.options.findIndex(x => x.name === LongshotsName);
+        this.shotdivision[0].shotsize.longshots.options[LngShtIndx].checked = true; 
+      }
+      let MdmShtName = this.selectedText.shotType.shotsize.mediumshots.options[0];
+      if(MdmShtName != '') {
+        let MdmShtIndx = this.shotdivision[0].shotsize.mediumshots.options.findIndex(x => x.name === MdmShtName);
+        this.shotdivision[0].shotsize.mediumshots.options[MdmShtIndx].checked = true; 
+      }
+
+      // MOVEMENT
+      let Movement = this.selectedText.shotType.movement.cameramovement.options[0];
+      if(Movement != '') {
+        let MvmntIndx = this.shotdivision[0].movement.cameramovement.options.findIndex(x => x.name === Movement);
+        this.shotdivision[0].movement.cameramovement.options[MvmntIndx].checked = true; 
+      }
+
+      // FRAME RATE
+      let FrameRate = this.selectedText.shotType.framerate.framerate.options[0];
+      if(FrameRate != '') {
+        let FrmRtIndx = this.shotdivision[0].framerate.options.findIndex(x => x.name === FrameRate);
+        this.shotdivision[0].framerate.options[FrmRtIndx].checked = true; 
+      }
+
+      let CamHtVal = [];  // SHOT TYPE - CAMERA HEIGHT
+      let DutchVal = [];  // SHOT TYPE - DUTCH ANGLE
+      let FocusVal = [];  // SHOT TYPE - FOCUS/DOF
+      let FrmngVal = [];  // SHOT TYPE - FRAMING
+      let CamDrVal = [];  // CAMERA 
+      let EqpMcVal = [];  // EQUIPMENT - MECHANISM 
+      let EqpDrVal = [];  // EQUIPMENT - DIRECTION 
+      let EqpTrVal = [];  // EQUIPMENT - TRACKS 
+      let LnsVwVal = [];  // LENS - ANGLE OF VIEW 
+      let LnsPrVal = [];  // LENS - PRIMES 
+      let SpEqpVal = [];  // SPECIAL EQUIPMENTS
+      
       //shotsize
-      this.inputshotsize.nativeElement.value = this.selectedText.shotType.shotsize.closeups.options[0];
+      if(this.selectedText.shotType.shotsize.closeups.options[0] != '')
+        this.inputshotsize.nativeElement.value = this.selectedText.shotType.shotsize.closeups.options[0];
+      else if(this.selectedText.shotType.shotsize.mediumshots.options[0] != '')
+        this.inputshotsize.nativeElement.value = this.selectedText.shotType.shotsize.mediumshots.options[0];
+      else if(this.selectedText.shotType.shotsize.longshots.options[0] != '')
+        this.inputshotsize.nativeElement.value = this.selectedText.shotType.shotsize.longshots.options[0];
+
       //shottype
-      this.selectedText.shotType.shottype.cameraheight.options[0].forEach(function (value, index) { IpShotType.push(value); });
-      this.selectedText.shotType.shottype.dutchangle.options[0].forEach(function (value, index) { IpShotType.push(value); });
-      this.selectedText.shotType.shottype.focus_dof.options[0].forEach(function (value, index) { IpShotType.push(value); });
-      this.selectedText.shotType.shottype.framing.options[0].forEach(function (value, index) { IpShotType.push(value); });
+      this.selectedText.shotType.shottype.cameraheight.options[0].forEach(function (value, index) { 
+        IpShotType.push(value); 
+        CamHtVal.push(value);
+      });
+      this.selectedText.shotType.shottype.dutchangle.options[0].forEach(function (value, index) {
+         IpShotType.push(value); 
+         DutchVal.push(value);
+      });
+      this.selectedText.shotType.shottype.focus_dof.options[0].forEach(function (value, index) { 
+        IpShotType.push(value); 
+        FocusVal.push(value);
+      });
+      this.selectedText.shotType.shottype.framing.options[0].forEach(function (value, index) { 
+        IpShotType.push(value); 
+        FrmngVal.push(value);
+      });
       this.inputShotType.nativeElement.value = IpShotType.join(" / ")
       //movement
       this.inputmovement.nativeElement.value = this.selectedText.shotType.movement.cameramovement.options[0];
@@ -546,19 +612,40 @@ export class ShotpopupComponent implements OnInit, AfterViewInit {
       this.selectedText.shotType.vfx.vfx.options[0].forEach(function (value, index) { Ipvfx.push(value); });
       this.inputvfx.nativeElement.value = Ipvfx.join(" / ");
       //camera
-      this.selectedText.shotType.camera.camera.options[0].forEach(function (value, index) { Ipcamera.push(value); });
+      this.selectedText.shotType.camera.camera.options[0].forEach(function (value, index) { 
+        Ipcamera.push(value); 
+        CamDrVal.push(value);
+      });
       this.inputcamera.nativeElement.value = Ipcamera.join(" / ");
       //Equipment
-      this.selectedText.shotType.equipments.direction.options[0].forEach(function (value, index) { IpEquip.push(value); });
-      this.selectedText.shotType.equipments.mechanism.options[0].forEach(function (value, index) { IpEquip.push(value); });
-      this.selectedText.shotType.equipments.tracks.options[0].forEach(function (value, index) { IpEquip.push(value); });
+      this.selectedText.shotType.equipments.direction.options[0].forEach(function (value, index) { 
+        IpEquip.push(value); 
+        EqpDrVal.push(value);
+      });
+      this.selectedText.shotType.equipments.mechanism.options[0].forEach(function (value, index) { 
+        IpEquip.push(value); 
+        EqpMcVal.push(value);
+      });
+      this.selectedText.shotType.equipments.tracks.options[0].forEach(function (value, index) { 
+        IpEquip.push(value); 
+        EqpTrVal.push(value);
+      });
       this.inputEquipment.nativeElement.value = IpEquip.join(" / ");
       //Lens
-      this.selectedText.shotType.lens.angleofview.options[0].forEach(function (value, index) { Iplens.push(value); });
-      this.selectedText.shotType.lens.primes.options[0].forEach(function (value, index) { Iplens.push(value); });
+      this.selectedText.shotType.lens.angleofview.options[0].forEach(function (value, index) { 
+        Iplens.push(value); 
+        LnsVwVal.push(value);
+      });
+      this.selectedText.shotType.lens.primes.options[0].forEach(function (value, index) { 
+        Iplens.push(value); 
+        LnsPrVal.push(value);
+      });
       this.inputLens.nativeElement.value = Iplens.join(" / ");
       //splequip
-      this.selectedText.shotType.specialequipments.options[0].forEach(function (value, index) { IpSplequip.push(value); });
+      this.selectedText.shotType.specialequipments.options[0].forEach(function (value, index) { 
+        IpSplequip.push(value); 
+        SpEqpVal.push(value);
+      });
       this.inputsplequip.nativeElement.value = IpSplequip.join(" / ");
 
       this.Sound.nativeElement.value = this.selectedText.shotType.Sound;
@@ -567,6 +654,73 @@ export class ShotpopupComponent implements OnInit, AfterViewInit {
       this.shotsizedesc.nativeElement.value = this.selectedText.shotType.ShotDescription;
       this.pretime.nativeElement.value = this.selectedText.shotType.preptime;
       this.shottime.nativeElement.value = this.selectedText.shotType.shottime;
+
+
+      // SHOT TYPE -- [CAMERA HEIGHT - CHECKBOX]
+      for(let cmh = 0; cmh < CamHtVal.length; cmh++) {
+        let ShTypeCamIndx = this.shotdivision[0].shottype.cameraheight.options.findIndex(x => x.name === CamHtVal[cmh]);
+        this.shotdivision[0].shottype.cameraheight.options[ShTypeCamIndx].checked = true;
+      }
+      
+      // SHOT TYPE -- [DUTCH ANGLE - CHECKBOX]
+      for(let dtc = 0; dtc < DutchVal.length; dtc++) {
+        let ShTypeDtcIndx = this.shotdivision[0].shottype.dutchangle.options.findIndex(x => x.name === DutchVal[dtc]);
+        this.shotdivision[0].shottype.dutchangle.options[ShTypeDtcIndx].checked = true;
+      }
+      
+      // SHOT TYPE -- [FOCUS/DOF -- CHECKBOX]
+      for(let foc = 0; foc < FocusVal.length; foc++) {
+        let ShTypeFocIndx = this.shotdivision[0].shottype.focus_dof.options.findIndex(x => x.name === FocusVal[foc]);
+        this.shotdivision[0].shottype.focus_dof.options[ShTypeFocIndx].checked = true;
+      }
+      
+      // SHOT TYPE -- [FRAMING -- CHECKBOX]
+      for(let frm = 0; frm < FrmngVal.length; frm++) {
+        let ShTypeFrmgIndx = this.shotdivision[0].shottype.framing.options.findIndex(x => x.name === FrmngVal[frm]);
+        this.shotdivision[0].shottype.framing.options[ShTypeFrmgIndx].checked = true;
+      }
+      
+      // CAMERA -- [CAMERA - CHECKBOX]
+      for(let cmr = 0; cmr < CamDrVal.length; cmr++) {
+        let CameraIndx = this.shotdivision[0].camera.options.findIndex(x => x.name === CamDrVal[cmr]);
+        this.shotdivision[0].camera.options[CameraIndx].checked = true;
+      }
+      
+      // EQUIPMENT -- [MECHANISM - CHECKBOX]
+      for(let mch = 0; mch < EqpMcVal.length; mch++) {
+        let EqpMchIndx = this.shotdivision[0].equipments.mechanism.options.findIndex(x => x.name === EqpMcVal[mch]);
+        this.shotdivision[0].equipments.mechanism.options[EqpMchIndx].checked = true;
+      }
+      
+      // EQUIPMENT -- [DIRECTION - CHECKBOX]
+      for(let dr = 0; dr < EqpDrVal.length; dr++) {
+        let EqpDrIndx = this.shotdivision[0].equipments.direction.options.findIndex(x => x.name === EqpDrVal[dr]);
+        this.shotdivision[0].equipments.direction.options[EqpDrIndx].checked = true;
+      }
+      
+      // EQUIPMENT -- [TRACKS - CHECKBOX]
+      for(let trk = 0; trk < EqpTrVal.length; trk++) {
+        let EqpTrkIndx = this.shotdivision[0].equipments.tracks.options.findIndex(x => x.name === EqpTrVal[trk]);
+        this.shotdivision[0].equipments.tracks.options[EqpTrkIndx].checked = true;
+      }
+      
+      // LENS -- [ANGLE OF VIEW - CHECKBOX]
+      for(let vw = 0; vw < LnsVwVal.length; vw++) {
+        let LnsViewIndx = this.shotdivision[0].lens.angleofview.options.findIndex(x => x.name === LnsVwVal[vw]);
+        this.shotdivision[0].lens.angleofview.options[LnsViewIndx].checked = true;
+      }
+      
+      // LENS -- [PRIMES - CHECKBOX]
+      for(let prm = 0; prm < LnsPrVal.length; prm++) {
+        let LnsPrimesIndx = this.shotdivision[0].lens.primes.options.findIndex(x => x.name === LnsPrVal[prm]);
+        this.shotdivision[0].lens.primes.options[LnsPrimesIndx].checked = true;
+      }
+      
+      // SPECIAL EQUIPMENT -- [SPECIAL EQUIPMENT - CHECKBOX]
+      for(let spleqp = 0; spleqp < SpEqpVal.length; spleqp++) {
+        let SplEqpIndx = this.shotdivision[0].specialequipments.options.findIndex(x => x.name === SpEqpVal[spleqp]);
+        this.shotdivision[0].specialequipments.options[SplEqpIndx].checked = true;
+      }
 
     }
   }
@@ -688,222 +842,519 @@ export class ShotpopupComponent implements OnInit, AfterViewInit {
 
 
   submitclose() {
+    
+    if (this.DataMode == 'Edit') {
 
-    const Formvfx = this.Formvfx.value.vfx_vfx
+      // EDIT EXISTING SHOT
+      let InpCamera = [];
+      let InpFraming = [];
+      let InpDutchAng = [];
+      let InpFocus = [];
+      let InpVFX = [];
+      let InpCam = [];
+      let InpEqpMech = [];
+      let InpEqpDir = [];
+      let InpEqpTrack = [];
+      let InpLnsVw = [];
+      let InpLnsPrm = [];
+      let InpSplEqp = [];
+
+      let CloseUps = this.selectedText.shotType.shotsize.closeups.options[0];
+      let Longshots = this.selectedText.shotType.shotsize.longshots.options[0];
+      let Mediumshots = this.selectedText.shotType.shotsize.mediumshots.options[0];
+      let Customshots = this.selectedText.shotType.shotsize.custom[0];
+      let MovementSht = this.selectedText.shotType.movement.cameramovement.options[0];
+      let FrameRate = this.selectedText.shotType.framerate.framerate.options[0];
+      let ShotSound = this.selectedText.shotType.Sound;
+      let ShotLight = this.selectedText.shotType.Lighting;
+      let ShotSubj = this.selectedText.shotType.Subject;
+      let ShotDescr = this.selectedText.shotType.ShotDescription;
+      let ShotPrepTime = this.selectedText.shotType.preptime;
+      let ShotTime = this.selectedText.shotType.shottime;
+      
+      this.selectedText.shotType.shottype.cameraheight.options[0].forEach(function (value, index) { InpCamera.push(value); });  
+      
+      
+      // SHOT SIZE -- CLOSE-UPS
+      if(this.ShotSize_CloseUps != '') {
+        CloseUps = this.ShotSize_CloseUps;
+        Mediumshots = '';
+        Longshots = '';
+      }
+      
+      // SHOT SIZE -- LONG SHOTS
+      if(this.ShotSize_LongShot != '') {
+        Longshots = this.ShotSize_LongShot;
+        CloseUps = '';
+        Mediumshots = '';
+      }
+      
+      // SHOT SIZE -- MEDIUM SHOTS
+      if(this.ShotSize_MediumShot != '') {
+        Mediumshots = this.ShotSize_MediumShot;
+        CloseUps = '';
+        Longshots = '';
+      }
+      
+      // SHOT SIZE -- CUSTOM SHOTS
+      if(this.FormShotsize.value.shotsize_custom != '') 
+        Customshots = this.FormShotsize.value.shotsize_custom;
+
+      
+      // MOVEMENT
+      if(this.FormMovement.value.Movement_cameramovement != '') 
+        MovementSht = this.FormMovement.value.Movement_cameramovement;
+      
+      // FRAMERATE
+      if(this.FormMovement.value.Movement_cameramovement != '') 
+        FrameRate = this.Formframerate.value.framerate_framerate;
+      
+      // SHOT DESCRIPTION
+      if(this.shotsizedesc.nativeElement.value != '') 
+        ShotDescr = this.shotsizedesc.nativeElement.value;
+      
+        // SUBJECT
+      if(this.Subject.nativeElement.value != '') 
+        ShotSubj = this.Subject.nativeElement.value;
+
+      // SOUND
+      if(this.Sound.nativeElement.value != '') 
+        ShotSound = this.Sound.nativeElement.value;
+
+      // LIGHTING
+      if(this.Lighting.nativeElement.value != '') 
+        ShotLight = this.Lighting.nativeElement.value;
+
+      // PREPRATION TIME
+      if(this.pretime.nativeElement.value != '') 
+        ShotPrepTime = this.pretime.nativeElement.value;
+
+      // SHOT TIME
+      if(this.shottime.nativeElement.value != '') 
+        ShotTime = this.shottime.nativeElement.value;
+        
+
+      // SHOT TYPE -- CAMERA HEIGHT
+      const shottypeCameraheight = this.FormShotType.value.ShotType_cameraheight
+        .map((checked, i) => checked ? this.cameraheight_arr[i].name : null)
+        .filter(v => v !== null);
+      let FinshottypeCameraheight = shottypeCameraheight.concat(InpCamera);           // MERGE TWO ARRAYS
+      FinshottypeCameraheight = [...new Set([...shottypeCameraheight,...InpCamera])]; // MERGE & REMOVES DUPLICATES
+      
+      // SHOT TYPE -- FRAMING
+      const shottypeFraming = this.FormShotType.value.ShotType_framing
+        .map((checked, i) => checked ? this.framing_arr[i].name : null)
+        .filter(v => v !== null);
+      let FinshottypeFraming = shottypeFraming.concat(InpFraming);           // MERGE TWO ARRAYS
+      FinshottypeFraming = [...new Set([...shottypeFraming,...InpFraming])]; // MERGE & REMOVES DUPLICATES
+
+      // SHOT TYPE -- DUTCH ANGLE
+      const shottypeDutchangle = this.FormShotType.value.ShotType_dutchangle
+        .map((checked, i) => checked ? this.dutchangle_arr[i].name : null)
+        .filter(v => v !== null);
+      let FinshottypeDutchAng = shottypeDutchangle.concat(InpDutchAng);           // MERGE TWO ARRAYS
+      FinshottypeDutchAng = [...new Set([...shottypeDutchangle,...InpDutchAng])]; // MERGE & REMOVES DUPLICATES
+
+      // SHOT TYPE -- FOCUS
+      const shottypeFocusDof = this.FormShotType.value.ShotType_Focus_DOF
+        .map((checked, i) => checked ? this.focus_dof_arr[i].name : null)
+        .filter(v => v !== null);
+      let FinshottypeFocus = shottypeFocusDof.concat(InpFocus);           // MERGE TWO ARRAYS
+      FinshottypeFocus = [...new Set([...shottypeFocusDof,...InpFocus])]; // MERGE & REMOVES DUPLICATES
+
+
+      // VFX
+      const FormVFX = this.Formvfx.value.vfx_vfx
+        .map((checked, i) => checked ? this.vfx_vfx_vfx[i].name : null)
+        .filter(v => v !== null);
+      let FinVFX = FormVFX.concat(InpVFX);           // MERGE TWO ARRAYS
+      FinVFX = [...new Set([...FormVFX,...InpVFX])]; // MERGE & REMOVES DUPLICATES
+      
+      // CAM A, CAM B..
+      const FormCamera = this.Formcamera.value.camera_camera
+        .map((checked, i) => checked ? this.camera_arr[i].name : null)
+        .filter(v => v !== null);
+      let FinCamera = FormCamera.concat(InpCam);           // MERGE TWO ARRAYS
+      FinCamera = [...new Set([...FormCamera,...InpCam])]; // MERGE & REMOVES DUPLICATES
+
+      
+      // EQUIPMENTS -- MECHANISM
+      const equipmentsMechanism = this.Formequipments.value.equipments_mechanism
+        .map((checked, i) => checked ? this.mechanism_arr[i].name : null)
+        .filter(v => v !== null);
+      let FinEqpMech = equipmentsMechanism.concat(InpEqpMech);           // MERGE TWO ARRAYS
+      FinEqpMech = [...new Set([...equipmentsMechanism,...InpEqpMech])]; // MERGE & REMOVES DUPLICATES
+
+      // EQUIPMENTS -- DIRECTION
+      const equipmentsDirection = this.Formequipments.value.equipments_direction
+        .map((checked, i) => checked ? this.direction_arr[i].name : null)
+        .filter(v => v !== null);
+      let FinEqpDir = equipmentsDirection.concat(InpEqpDir);           // MERGE TWO ARRAYS
+      FinEqpDir = [...new Set([...equipmentsDirection,...InpEqpDir])]; // MERGE & REMOVES DUPLICATES
+
+      // EQUIPMENTS -- TRACKS
+      const equipmentsTracks = this.Formequipments.value.equipments_tracks
+        .map((checked, i) => checked ? this.tracks_arr[i].name : null)
+        .filter(v => v !== null);
+      let FinEqpTrack = equipmentsTracks.concat(InpEqpTrack);           // MERGE TWO ARRAYS
+      FinEqpTrack = [...new Set([...equipmentsTracks,...InpEqpTrack])]; // MERGE & REMOVES DUPLICATES
+
+      
+      // LENS -- ANGLE OF VIEW
+      const lensAngleofview = this.Formlens.value.lens_angleofview
+        .map((checked, i) => checked ? this.angleofview_arr[i].name : null)
+        .filter(v => v !== null);
+      let FinLensView = lensAngleofview.concat(InpLnsVw);           // MERGE TWO ARRAYS
+      FinLensView = [...new Set([...lensAngleofview,...InpLnsVw])]; // MERGE & REMOVES DUPLICATES
+
+      // LENS -- PRIMES
+      const lensPrimes = this.Formlens.value.lens_primes
+        .map((checked, i) => checked ? this.primes_arr[i].name : null)
+        .filter(v => v !== null);
+      let FinLensPrime = lensPrimes.concat(InpLnsPrm);           // MERGE TWO ARRAYS
+      FinLensPrime = [...new Set([...lensPrimes,...InpLnsPrm])]; // MERGE & REMOVES DUPLICATES
+
+      // SPECIAL EQUIPMENT
+      const specialEquipments = this.Formspecialequipments.value.specialequipments_specialequipments
+        .map((checked, i) => checked ? this.specialequipments_arr[i].name : null)
+        .filter(v => v !== null);
+      let FinSplEqp = specialEquipments.concat(InpSplEqp);           // MERGE TWO ARRAYS
+      FinSplEqp = [...new Set([...specialEquipments,...InpSplEqp])]; // MERGE & REMOVES DUPLICATES
+
+      // UPDATING THE SHOT TYPE
+      let updshotdivision = [{
+
+        shotsize: {
+          closeups: {
+            title: "CLOSE_UPS",
+            options: [CloseUps]
+          },
+          longshots: {
+            title: "LONG SHOTS",
+            options: [Longshots]
+          },
+          mediumshots: {
+            title: "MEDIUM SHOTS",
+            options: [Mediumshots]
+          },
+          custom: [Customshots]
+        },
+        shottype: {
+          cameraheight: {
+            title: "CAMERA HEIGHT",
+            options: [FinshottypeCameraheight]
+          },
+          framing: {
+            title: "FRAMING",
+            options: [FinshottypeFraming]
+          },
+          dutchangle: {
+            title: "DUTCH ANGLE",
+            options: [FinshottypeDutchAng]
+          },
+          focus_dof: {
+            title: "FOCUS / DOF",
+            options: [FinshottypeFocus]
+          },
+          custom: ''
+        },
+        movement:
+        {
+          cameramovement: {
+            title: "CAMERA MOVEMENT",
+            options: [MovementSht]
+          },
+          custom: [this.FormMovement.value.Movement_custom]
+        },
+        vfx:
+        {
+          vfx: {
+            title: "VFX",
+            options: [FinVFX]
+          },
+          custom: ''
+        },
+        camera:
+        {
+          camera: {
+            title: "CAMERA",
+            options: [FinCamera]
+          },
+          custom: ''
+        },
+        equipments:
+        {
+          mechanism: {
+            title: "MECHANISM",
+            options: [FinEqpMech]
+          },
+          direction: {
+            title: "DIRECTION",
+            options: [FinEqpDir]
+          },
+          tracks: {
+            title: "TRACKS",
+            options: [FinEqpTrack]
+          },
+          custom: ''
+        },
+        lens:
+        {
+          angleofview: {
+            title: "ANGLE OF VIEW",
+            options: [FinLensView]
+          },
+          primes: {
+            title: "PRIMES",
+            options: [FinLensPrime]
+          }
+        },
+        framerate:
+        {
+          framerate: {
+            title: "FRAME RATE",
+            options: [FrameRate]
+          },
+          custom: [this.Formframerate.value.framerate_custom]
+        },
+        specialequipments:
+        {
+          title: "SPECIAL EQUIPMENT",
+          options: [FinSplEqp]
+        },
+        ShotDescription: ShotDescr,
+        Subject: ShotSubj,
+        Sound: ShotSound,
+        Lighting: ShotLight,
+        preptime: ShotPrepTime,
+        shottime: ShotTime
+      }];
+
+      console.log("Printing Final ShotDivision: ", updshotdivision);
+      this.activeModal.close(updshotdivision);
+
+    } else {
+      
+      // ADD NEW SHOT
+      const Formvfx = this.Formvfx.value.vfx_vfx
       .map((checked, i) => checked ? this.vfx_vfx_vfx[i].name : null)
       .filter(v => v !== null);
 
-    const Formcamera = this.Formcamera.value.camera_camera
-      .map((checked, i) => checked ? this.camera_arr[i].name : null)
-      .filter(v => v !== null);
+      const Formcamera = this.Formcamera.value.camera_camera
+        .map((checked, i) => checked ? this.camera_arr[i].name : null)
+        .filter(v => v !== null);
 
-    const equipments_mechanism = this.Formequipments.value.equipments_mechanism
-      .map((checked, i) => checked ? this.mechanism_arr[i].name : null)
-      .filter(v => v !== null);
-    const equipments_direction = this.Formequipments.value.equipments_direction
-      .map((checked, i) => checked ? this.direction_arr[i].name : null)
-      .filter(v => v !== null);
+      const equipments_mechanism = this.Formequipments.value.equipments_mechanism
+        .map((checked, i) => checked ? this.mechanism_arr[i].name : null)
+        .filter(v => v !== null);
+      const equipments_direction = this.Formequipments.value.equipments_direction
+        .map((checked, i) => checked ? this.direction_arr[i].name : null)
+        .filter(v => v !== null);
 
-    const equipments_tracks = this.Formequipments.value.equipments_tracks
-      .map((checked, i) => checked ? this.tracks_arr[i].name : null)
-      .filter(v => v !== null);
+      const equipments_tracks = this.Formequipments.value.equipments_tracks
+        .map((checked, i) => checked ? this.tracks_arr[i].name : null)
+        .filter(v => v !== null);
 
-    const lens_angleofview = this.Formlens.value.lens_angleofview
-      .map((checked, i) => checked ? this.angleofview_arr[i].name : null)
-      .filter(v => v !== null);
-    const lens_primes = this.Formlens.value.lens_primes
-      .map((checked, i) => checked ? this.primes_arr[i].name : null)
-      .filter(v => v !== null);
+      const lens_angleofview = this.Formlens.value.lens_angleofview
+        .map((checked, i) => checked ? this.angleofview_arr[i].name : null)
+        .filter(v => v !== null);
+      const lens_primes = this.Formlens.value.lens_primes
+        .map((checked, i) => checked ? this.primes_arr[i].name : null)
+        .filter(v => v !== null);
 
-    const specialequipments_specialequipments = this.Formspecialequipments.value.specialequipments_specialequipments
-      .map((checked, i) => checked ? this.specialequipments_arr[i].name : null)
-      .filter(v => v !== null);
+      const specialequipments_specialequipments = this.Formspecialequipments.value.specialequipments_specialequipments
+        .map((checked, i) => checked ? this.specialequipments_arr[i].name : null)
+        .filter(v => v !== null);
 
-    const shottype_cameraheight = this.FormShotType.value.ShotType_cameraheight
-      .map((checked, i) => checked ? this.cameraheight_arr[i].name : null)
-      .filter(v => v !== null);
-    const shottype_framing = this.FormShotType.value.ShotType_framing
-      .map((checked, i) => checked ? this.framing_arr[i].name : null)
-      .filter(v => v !== null);
-    const shottype_dutchangle = this.FormShotType.value.ShotType_dutchangle
-      .map((checked, i) => checked ? this.dutchangle_arr[i].name : null)
-      .filter(v => v !== null);
-    const shottype_focus_dof = this.FormShotType.value.ShotType_Focus_DOF
-      .map((checked, i) => checked ? this.focus_dof_arr[i].name : null)
-      .filter(v => v !== null);
-
-
-    console.log(ShotType, vfx, camera, equipments, lens, specialequipments);
-    // console.log(this.FormShotsize.value);
-    // console.log(this.FormMovement.value);
-
-    // console.log(this.Formframerate.value);
+      const shottype_cameraheight = this.FormShotType.value.ShotType_cameraheight
+        .map((checked, i) => checked ? this.cameraheight_arr[i].name : null)
+        .filter(v => v !== null);
+      const shottype_framing = this.FormShotType.value.ShotType_framing
+        .map((checked, i) => checked ? this.framing_arr[i].name : null)
+        .filter(v => v !== null);
+      const shottype_dutchangle = this.FormShotType.value.ShotType_dutchangle
+        .map((checked, i) => checked ? this.dutchangle_arr[i].name : null)
+        .filter(v => v !== null);
+      const shottype_focus_dof = this.FormShotType.value.ShotType_Focus_DOF
+        .map((checked, i) => checked ? this.focus_dof_arr[i].name : null)
+        .filter(v => v !== null);
 
 
+      console.log(ShotType, vfx, camera, equipments, lens, specialequipments);
 
-    // console.log(Formvfx);
-    // console.log(Formcamera);
-    // console.log(equipments_mechanism);
-    // console.log(equipments_direction); console.log(equipments_tracks);
-    // console.log(lens_angleofview); console.log(lens_primes); console.log(specialequipments_specialequipments);
+      let ShotData = []
+      ShotData.push(
+        { key: 'ShotType_cameraheight', value: shottype_cameraheight },
+        { key: 'shottype_framing', value: shottype_framing },
+        { key: 'shottype_dutchangle', value: shottype_dutchangle },
+        { key: 'shottype_focus_dof', value: shottype_focus_dof },
+        { key: 'FormShotsize', value: this.FormShotsize.value },
+        { key: 'FormMovement', value: this.FormMovement.value },
+        { key: 'Formframerate', value: this.Formframerate.value },
+        { key: 'Formvfx', value: Formvfx },
+        { key: 'Formcamera', value: Formcamera },
+        { key: 'equipments_mechanism', value: equipments_mechanism },
+        { key: 'equipments_direction', value: equipments_direction },
+        { key: 'equipments_tracks', value: equipments_tracks },
+        { key: 'lens_angleofview', value: lens_angleofview },
+        { key: 'lens_primes', value: lens_primes },
+        { key: 'specialequipments', value: specialequipments_specialequipments },
+        { key: 'Shot Description', value: this.shotsizedesc.nativeElement.value },
+        { key: 'Subject', value: this.Subject.nativeElement.value },
+        { key: 'Sound', value: this.Sound.nativeElement.value },
+        { key: 'Lighting', value: this.Lighting.nativeElement.value },
+        { key: 'preptime', value: this.pretime.nativeElement.value },
+        { key: 'shottime', value: this.shottime.nativeElement.value },
 
-    // console.log(this.FormShotType.get('ShotType_custom'))
-
-    let ShotData = []
-    ShotData.push(
-      { key: 'ShotType_cameraheight', value: shottype_cameraheight },
-      { key: 'shottype_framing', value: shottype_framing },
-      { key: 'shottype_dutchangle', value: shottype_dutchangle },
-      { key: 'shottype_focus_dof', value: shottype_focus_dof },
-      { key: 'FormShotsize', value: this.FormShotsize.value },
-      { key: 'FormMovement', value: this.FormMovement.value },
-      { key: 'Formframerate', value: this.Formframerate.value },
-      { key: 'Formvfx', value: Formvfx },
-      { key: 'Formcamera', value: Formcamera },
-      { key: 'equipments_mechanism', value: equipments_mechanism },
-      { key: 'equipments_direction', value: equipments_direction },
-      { key: 'equipments_tracks', value: equipments_tracks },
-      { key: 'lens_angleofview', value: lens_angleofview },
-      { key: 'lens_primes', value: lens_primes },
-      { key: 'specialequipments', value: specialequipments_specialequipments },
-      { key: 'Shot Description', value: this.shotsizedesc.nativeElement.value },
-      { key: 'Subject', value: this.Subject.nativeElement.value },
-      { key: 'Sound', value: this.Sound.nativeElement.value },
-      { key: 'Lighting', value: this.Lighting.nativeElement.value },
-      { key: 'preptime', value: this.pretime.nativeElement.value },
-      { key: 'shottime', value: this.shottime.nativeElement.value },
-
-    );
+      );
 
 
-    let shotdivision = [{
+      let shotdivision = [{
 
-      shotsize: {
-        closeups: {
-          title: "CLOSE_UPS",
-          options: [this.FormShotsize.value.shotsize_closeups]
+        shotsize: {
+          closeups: {
+            title: "CLOSE_UPS",
+            options: [this.ShotSize_CloseUps]
+            // options: [this.FormShotsize.value.shotsize_closeups]
+          },
+          longshots: {
+            title: "LONG SHOTS",
+            options: [this.ShotSize_LongShot]
+            // options: [this.FormShotsize.value.shotsize_longshots]
+          },
+          mediumshots: {
+            title: "MEDIUM SHOTS",
+            options: [this.ShotSize_MediumShot]
+            // options: [this.FormShotsize.value.shotsize_mediumshots]
+          },
+          custom: [this.FormShotsize.value.shotsize_custom]
         },
-        longshots: {
-          title: "LONG SHOTS",
-          options: [this.FormShotsize.value.shotsize_longshots]
+        shottype: {
+          cameraheight: {
+            title: "CAMERA HEIGHT",
+            options: [shottype_cameraheight]
+          },
+          framing: {
+            title: "FRAMING",
+            options: [shottype_framing]
+          },
+          dutchangle: {
+            title: "DUTCH ANGLE",
+            options: [shottype_dutchangle]
+          },
+          focus_dof: {
+            title: "FOCUS / DOF",
+            options: [shottype_focus_dof]
+          },
+          custom: ''
         },
-        mediumshots: {
-          title: "MEDIUM SHOTS",
-          options: [this.FormShotsize.value.shotsize_mediumshots]
+        movement:
+        {
+          cameramovement: {
+            title: "CAMERA MOVEMENT",
+            options: [this.FormMovement.value.Movement_cameramovement]
+          },
+          custom: [this.FormMovement.value.Movement_custom]
         },
-        custom: [this.FormShotsize.value.shotsize_custom]
-      },
-      shottype: {
-        cameraheight: {
-          title: "CAMERA HEIGHT",
-          options: [shottype_cameraheight]
+        vfx:
+        {
+          vfx: {
+            title: "VFX",
+            options: [Formvfx]
+          },
+          custom: ''
         },
-        framing: {
-          title: "FRAMING",
-          options: [shottype_framing]
+        camera:
+        {
+          camera: {
+            title: "CAMERA",
+            options: [Formcamera]
+          },
+          custom: ''
         },
-        dutchangle: {
-          title: "DUTCH ANGLE",
-          options: [shottype_dutchangle]
+        equipments:
+        {
+          mechanism: {
+            title: "MECHANISM",
+            options: [equipments_mechanism]
+          },
+          direction: {
+            title: "DIRECTION",
+            options: [equipments_direction]
+          },
+          tracks: {
+            title: "TRACKS",
+            options: [equipments_tracks]
+          },
+          custom: ''
         },
-        focus_dof: {
-          title: "FOCUS / DOF",
-          options: [shottype_focus_dof]
+        lens:
+        {
+          angleofview: {
+            title: "ANGLE OF VIEW",
+            options: [lens_angleofview]
+          },
+          primes: {
+            title: "PRIMES",
+            options: [lens_primes]
+          }
         },
-        custom: ''
-      },
-      movement:
-      {
-        cameramovement: {
-          title: "CAMERA MOVEMENT",
-          options: [this.FormMovement.value.Movement_cameramovement]
+        framerate:
+        {
+          framerate: {
+            title: "FRAME RATE",
+            options: [this.Formframerate.value.framerate_framerate]
+          },
+          custom: [this.Formframerate.value.framerate_custom]
         },
-        custom: [this.FormMovement.value.Movement_custom]
-      },
-      vfx:
-      {
-        vfx: {
-          title: "VFX",
-          options: [Formvfx]
+        specialequipments:
+        {
+          title: "SPECIAL EQUIPMENT",
+          options: [specialequipments_specialequipments]
         },
-        custom: ''
-      },
-      camera:
-      {
-        camera: {
-          title: "CAMERA",
-          options: [Formcamera]
-        },
-        custom: ''
-      },
-      equipments:
-      {
-        mechanism: {
-          title: "MECHANISM",
-          options: [equipments_mechanism]
-        },
-        direction: {
-          title: "DIRECTION",
-          options: [equipments_direction]
-        },
-        tracks: {
-          title: "TRACKS",
-          options: [equipments_tracks]
-        },
-        custom: ''
-      },
-      lens:
-      {
-        angleofview: {
-          title: "ANGLE OF VIEW",
-          options: [lens_angleofview]
-        },
-        primes: {
-          title: "PRIMES",
-          options: [lens_primes]
-        }
-      },
-      framerate:
-      {
-        framerate: {
-          title: "FRAME RATE",
-          options: [this.Formframerate.value.framerate_framerate]
-        },
-        custom: [this.Formframerate.value.framerate_custom]
-      },
-      specialequipments:
-      {
-        title: "SPECIAL EQUIPMENT",
-        options: [specialequipments_specialequipments]
-      },
-      ShotDescription: this.shotsizedesc.nativeElement.value,
-      Subject: this.Subject.nativeElement.value,
-      Sound: this.Sound.nativeElement.value,
-      Lighting: this.Lighting.nativeElement.value,
-      preptime: this.pretime.nativeElement.value,
-      shottime: this.shottime.nativeElement.value
+        ShotDescription: this.shotsizedesc.nativeElement.value,
+        Subject: this.Subject.nativeElement.value,
+        Sound: this.Sound.nativeElement.value,
+        Lighting: this.Lighting.nativeElement.value,
+        preptime: this.pretime.nativeElement.value,
+        shottime: this.shottime.nativeElement.value
 
-    }];
-    let pushing = [];
-    pushing.push(shotdivision);
+      }];
+      let pushing = [];
+      pushing.push(shotdivision);
 
-    console.log('**************pushing**************', pushing)
+      // console.log('ShotData', ShotData)
 
-    console.log('ShotData', ShotData)
+      var passData = shotdivision;
+      this.activeModal.close(passData);
+    }
 
-    var passData = shotdivision;
-    this.activeModal.close(passData);
+
+    
   }
 
 
   checkState(el, type) {
 
     let shottype = [];
-    console.log(el.value)
-
-    if (type == 'Shotsize') {
-      this.inputshotsize.nativeElement.value = el.value;
+    console.log(el.value);
+    
+    if (type == 'Shotsize_CloseUps') {
+      this.ShotSize_MediumShot = "";
+      this.ShotSize_LongShot = "";
+      this.ShotSize_CloseUps = el.value;
+    } else if (type == 'Shotsize_MediumShots') {
+      this.ShotSize_CloseUps = "";
+      this.ShotSize_LongShot = "";
+      this.ShotSize_MediumShot = el.value;
+    } else if (type == 'Shotsize_LongShots') {
+      this.ShotSize_CloseUps = "";
+      this.ShotSize_MediumShot = "";
+      this.ShotSize_LongShot = el.value;
     }
+    // if (type == 'Shotsize') {
+    //   this.inputshotsize.nativeElement.value = el.value;
+    // }
     if (type == 'movement') {
       this.inputmovement.nativeElement.value = el.value;
     }
