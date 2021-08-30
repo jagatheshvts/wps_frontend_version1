@@ -74,6 +74,7 @@ export class BreakdownsummaryComponent implements OnInit {
   slugline_notes: any = [];
   slugline_synopsis: any = [];
 
+  selectAllSlugline: boolean=true;
   ignoreSlugline: boolean=false;
   AllSluglines: any = [];
   // CheckedSlugline: boolean=true;
@@ -1157,6 +1158,12 @@ export class BreakdownsummaryComponent implements OnInit {
     window.print();
   }
   
+  selectAllOption(obj) {
+    // alert(this.selectAllSlugline);
+    console.log(obj.checked)
+  }
+
+
   shareSlugline(sluglineId,i) {
     
     // alert(CheckedSlugline);

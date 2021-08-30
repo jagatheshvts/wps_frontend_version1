@@ -365,7 +365,7 @@ export class ShotpopupComponent implements OnInit, AfterViewInit {
   getShotType_dutchangle() { return this.shotdivision[0].shottype.dutchangle.options; }
   getShotType_Focus_DOF() { return this.shotdivision[0].shottype.focus_dof.options; }
 
-  private addvfx() {
+  /* private addvfx() {
     debugger
     if(this.DataMode == 'Edit'){
       this.vfx_vfx_vfx.map((o, i) => {
@@ -380,7 +380,8 @@ export class ShotpopupComponent implements OnInit, AfterViewInit {
     else{
       this.vfx_vfx_vfx.forEach(() => this.vfxFormArray.push(new FormControl(false)));
     }
-  }
+  } */
+  private addvfx() { this.vfx_vfx_vfx.forEach(() => this.vfxFormArray.push(new FormControl(false))); }
   private addcamera() { this.camera_arr.forEach(() => this.cameraFormArray.push(new FormControl(false))); }
   private addmechanism() { this.mechanism_arr.forEach(() => this.mechanismFormArray.push(new FormControl(false))); console.log(this.mechanism_arr) }
   private adddirection() { this.direction_arr.forEach(() => this.directionFormArray.push(new FormControl(false))); }
@@ -532,6 +533,11 @@ export class ShotpopupComponent implements OnInit, AfterViewInit {
   ngAfterViewInit() {
     if (this.DataMode == 'Edit') {
       IpShotType = [''];
+      Ipvfx = [''];
+      Ipcamera = [''];
+      IpEquip = [''];
+      Iplens = [''];
+      IpSplequip = [''];
       setTimeout(x => this.triggerClickEvent(), 50);
 
       // console.log("Printing ShotDivision OnLoad: ",this.shotdivision[0].shotsize.closeups.options);
@@ -570,6 +576,7 @@ export class ShotpopupComponent implements OnInit, AfterViewInit {
       let DutchVal = [];  // SHOT TYPE - DUTCH ANGLE
       let FocusVal = [];  // SHOT TYPE - FOCUS/DOF
       let FrmngVal = [];  // SHOT TYPE - FRAMING
+      let VfxVxVal = [];  // CAMERA 
       let CamDrVal = [];  // CAMERA 
       let EqpMcVal = [];  // EQUIPMENT - MECHANISM 
       let EqpDrVal = [];  // EQUIPMENT - DIRECTION 
@@ -609,8 +616,13 @@ export class ShotpopupComponent implements OnInit, AfterViewInit {
       //framerate
       this.inputframerate.nativeElement.value = this.selectedText.shotType.framerate.framerate.options[0];
       //vfx
-      this.selectedText.shotType.vfx.vfx.options[0].forEach(function (value, index) { Ipvfx.push(value); });
+      this.selectedText.shotType.vfx.vfx.options[0].forEach(function (value, index) { 
+        Ipvfx.push(value); 
+        VfxVxVal.push(value);
+      });
       this.inputvfx.nativeElement.value = Ipvfx.join(" / ");
+      
+      console.log("Printing Selected Camera Options: ",this.selectedText.shotType.camera.camera.options[0])
       //camera
       this.selectedText.shotType.camera.camera.options[0].forEach(function (value, index) { 
         Ipcamera.push(value); 
@@ -680,6 +692,12 @@ export class ShotpopupComponent implements OnInit, AfterViewInit {
         this.shotdivision[0].shottype.framing.options[ShTypeFrmgIndx].checked = true;
       }
       
+      // VFX -- [VFX - CHECKBOX]
+      for(let vfx = 0; vfx < VfxVxVal.length; vfx++) {
+        let VfxIndx = this.shotdivision[0].vfx.options.findIndex(x => x.name === VfxVxVal[vfx]);
+        this.shotdivision[0].vfx.options[VfxIndx].checked = true;
+      }
+            
       // CAMERA -- [CAMERA - CHECKBOX]
       for(let cmr = 0; cmr < CamDrVal.length; cmr++) {
         let CameraIndx = this.shotdivision[0].camera.options.findIndex(x => x.name === CamDrVal[cmr]);
@@ -844,7 +862,6 @@ export class ShotpopupComponent implements OnInit, AfterViewInit {
   submitclose() {
     
     if (this.DataMode == 'Edit') {
-
       // EDIT EXISTING SHOT
       let InpCamera = [];
       let InpFraming = [];
@@ -1343,14 +1360,20 @@ export class ShotpopupComponent implements OnInit, AfterViewInit {
       this.ShotSize_MediumShot = "";
       this.ShotSize_LongShot = "";
       this.ShotSize_CloseUps = el.value;
+
+      this.inputshotsize.nativeElement.value = el.value;
     } else if (type == 'Shotsize_MediumShots') {
       this.ShotSize_CloseUps = "";
       this.ShotSize_LongShot = "";
       this.ShotSize_MediumShot = el.value;
+
+      this.inputshotsize.nativeElement.value = el.value;
     } else if (type == 'Shotsize_LongShots') {
       this.ShotSize_CloseUps = "";
       this.ShotSize_MediumShot = "";
       this.ShotSize_LongShot = el.value;
+
+      this.inputshotsize.nativeElement.value = el.value;
     }
     // if (type == 'Shotsize') {
     //   this.inputshotsize.nativeElement.value = el.value;

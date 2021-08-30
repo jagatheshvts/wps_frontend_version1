@@ -20,6 +20,9 @@ export class AssignLocationComponent implements OnInit {
   document_name: string = "";
 
   ShootLocations: any;
+  LocationList: any;
+  LatestLocations: any;
+  LocationDetails: any = [];
 
   LocationBtn = true;
   CreateLocationDiv = false;
@@ -40,6 +43,7 @@ export class AssignLocationComponent implements OnInit {
     this.document_name = localStorage.getItem('documentName');
 
     this.fetchAllLocations();
+    this.fetchLatestLocations();
   }
 
   LocationName = new FormControl('', [Validators.required]);
@@ -71,6 +75,18 @@ export class AssignLocationComponent implements OnInit {
 
             
             // this.loading = false;
+        },
+        error => {
+            // this.loading = false;
+        });
+  }
+
+  // FETCH THE LATEST LOCATIONS LINKED TO THE PROJECT
+  fetchLatestLocations() {
+    this.projectService.fetchLatestLocations(this.project_id)
+    .subscribe(
+        data => {
+            this.LatestLocations = data.response[0].shootlocations;
         },
         error => {
             // this.loading = false;
@@ -141,6 +157,7 @@ export class AssignLocationComponent implements OnInit {
   ];
 
   filterProducts({target: {value}}) {
+    alert('It Works');
     // console.log("Printing Slugline Data: ", this.SluglineData.slugline_locations);
     // console.log("Printing ShootLocations: ", this.ShootLocations);
 
@@ -172,7 +189,54 @@ export class AssignLocationComponent implements OnInit {
 
   createshootlocation() {
     // this.modalReference.close('added');
-    this.activeModal.close();
+    
+    // ARRAY SORT
+    var SortedLocation = this.LatestLocations.sort((n1,n2) => {
+      if (n1.id > n2.id) {
+          return -1;      // DESCENDING
+          // return 1;    // ASCENDING
+      }
+  
+      if (n1.id < n2.id) {
+          return 1;       // DESCENDING
+          // return -1;   // ASCENDING
+      }
+  
+      return 0;
+    });
+    
+    if(this.LatestLocations.length > 0) {
+      var nextId = Number(SortedLocation[0].id) + 1;
+    } else {
+      var nextId = 1;
+    }
+
+    this.LocationDetails.push({
+      id: nextId,
+      location: this.LocationName.value,
+      type: this.LocationType.value,
+      address: this.LocationAddress.value,
+      landmark: this.LocationLandmark.value,
+      notes: this.LocationNotes.value
+    });
+
+    this.projectService.updateProjectLocations(this.project_id, this.LocationDetails)
+    .subscribe(
+        data => {
+            console.log('Printing RetData: ', data);
+            if(data.success == true) {
+              this.toastr.success('Created Shoot Location', 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
+              // this.modalReference.close('added');
+              // this.activeModal.close();
+              this.fetchAllLocations();
+              this.CreateLocationDiv = false;
+              this.LocationBtn = true;
+            }
+            // this.loading = false;
+        },
+        error => {
+            // this.loading = false;
+        });
   }
 
 

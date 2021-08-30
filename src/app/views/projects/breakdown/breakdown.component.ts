@@ -92,6 +92,7 @@ export class BreakdownComponent implements OnInit {
   selectedSluglineSynopsis: any = "";
   selectedSluglineCharacters: any;
   selectedSluglineElements: any;
+  selectedSluglineElementsData: any;
   moduleInnerLoading: boolean = false;
   selectedTagCategory: any;
   selectedSceneBody: any = [];
@@ -339,6 +340,7 @@ export class BreakdownComponent implements OnInit {
               this.selectedSluglineBreakdownReset = this.selectedSlugline['breakdown_reset'];
               this.selectedSluglineCharacters = this.selectedSlugline['slugline_characters'];
               this.selectedSluglineElements = this.selectedSlugline['slugline_elements'];
+              this.selectedSluglineElementsData = this.selectedSlugline['slugline_elements_data'];
               // this.selectedSceneBody = this.selectedSceneBody['slugline_body']
               this.selectedSluglineBody = this.selectedSlugline['slugline_body']
               this.lineno = [];  // emptying ines array
@@ -374,15 +376,26 @@ export class BreakdownComponent implements OnInit {
 
   // DELETE PROP FROM ELEMENTS
   deleteElements(SelectedElement, SelectedProp, indxKey) {
+
+    // CODE TO REMOVE BOTH ELEMENT AND UPDATE CONTENT OF THE ELEMENT
+    let SelectedSlugElmnt = this.selectedSluglineElementsData.filter((SlugElmnt)=>(SlugElmnt.elementName == SelectedProp));
+    // this.CategoryList = this.DocCrewList.filter((Crew)=>(Crew.Department == Dept));
+    
+    this.selectedTagCategory = SelectedSlugElmnt[0].selectedCategory;
+    var position = SelectedSlugElmnt[0].position;
+    var range = this.getRangeFromPosition(position);
+
+    // UPDATE BREAKDOWN ELEMENT HTML CONTENT  
+    this.onReloadTagElement(null, { range: range, item: SelectedSlugElmnt[0], type: 'Remove', cancel: false });
+
+    // REMOVES ELEMENT FROM SCENES LIST IN DOCUMENT
+    this.updateSceneLevelElementJson({ range: null, item: SelectedSlugElmnt[0], type: 'Remove' });
+
+    
+    // Below code is not used since it removes only the data from mongo db. It should also modify the breakdown element content
+
+    // CODE TO REMOVE ELEMENT FROM SCENES LIST FROM MONGO DB [DOCUMENT COLLECTION]
     /* 
-    console.log("Printing This Seleceted: ",this);
-    var currentElementId = $(this).attr('id');
-    console.log(currentElementId);
-    console.log(this.selectedSluglineContent);
-    let breakdownContent = this.EncryptService.set(environment.wpsEncryptKey, this.removedHeaderHtml + $(".sceneTaggingSelector").html());
-    console.log(breakdownContent);
-    return false; 
-    */
     let Selectedkey = SelectedElement.key;
     const index = this.selectedSluglineElements[indxKey][Selectedkey].indexOf(SelectedProp);
     if (index > -1) {
@@ -399,7 +412,7 @@ export class BreakdownComponent implements OnInit {
       data => {
         console.log('Printing Ret Data:', data);
       }
-    );
+    ); */
 
     
     /* this.BreakdownService.DeletePropElement(this.project_id, this.document_id, prop)
@@ -1050,12 +1063,13 @@ export class BreakdownComponent implements OnInit {
     $(document).on("click", ".with-highlight", function () {
       debugger
       var currentElementId = $(this).attr('id');
-      //console.log(currentElementId);
+      
       var selectedSluglineList = parentObject.selectedSlugline;
       //console.log(selectedSluglineList);
       if (selectedSluglineList.hasOwnProperty("slugline_elements_data")) {
         var getCurrentElementData = parentObject.searchValueinObject("id", currentElementId, selectedSluglineList['slugline_elements_data']);
         //console.log(getCurrentElementData);
+        
         if (getCurrentElementData) {
           var position = getCurrentElementData.position;
           if (position && position.length > 0) {

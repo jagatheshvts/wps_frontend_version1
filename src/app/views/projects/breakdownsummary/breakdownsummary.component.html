@@ -454,6 +454,7 @@
             <div class="container content-right"> 
                 <div class="scene-selection">
                     <div class="elementsname-list">
+                        <mat-checkbox class="example-margin no-margin-bottom" [(ngModel)]="selectAllSlugline" (click)="selectAllOption($event)" ></mat-checkbox>Select All
                         <table *ngFor="let scene of scenesList;" >
                             <tr  *ngFor="let slugline of scene.scene_body; let i = index;" (click)="setRow(slugline.slugline_heading.numbering)" [ngClass]="{'highlight': selectedIndex === slugline.slugline_heading.numbering}">
                                 <td id="sluglinelist-checkbox" style="width: 10%;">
