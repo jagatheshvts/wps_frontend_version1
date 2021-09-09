@@ -66,5 +66,14 @@ fetchScenes(projectId, documentId) {
   }));
 }
 
+fetchDocShootingSchedule(documentId) {
+  // return this.http.get<any>(`${environment.apiUrl}/shootingschedule/fetchDocShootingSchedule/`+ documentId)
+  return this.http.get<any>(`${environment.apiUrl}/shootingschedule/fetchDocShootingSchedule?documentId=` + documentId)
+  .pipe(map(responseData => {
+      console.log(responseData);
+      return responseData;
+  }));
+}
+
 
 }

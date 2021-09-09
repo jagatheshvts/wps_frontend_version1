@@ -2062,6 +2062,7 @@ export class StoryeditorComponent {
     //console.log(renderList);
     if (popupTypes) {
       if (popupType === StoryeditorComponent.popupTypes.Character.name) {
+        debugger
         popupTypes.values = StoryeditorComponent.getCharacters(quillEditor);
       } else if (popupType === StoryeditorComponent.popupTypes.Location.name) {
         popupTypes.values = StoryeditorComponent.getLocations(quillEditor);

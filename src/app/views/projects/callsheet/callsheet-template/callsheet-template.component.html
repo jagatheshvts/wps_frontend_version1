@@ -1,0 +1,177 @@
+<div id="myModal">
+    <div class="modal-header planning-header">
+        <div class="container-fluid" >
+          <div class="col-md-12 row" >
+            <div class="col-md-4" >
+                <h4 class="text-bold-md text-center" >Production Office</h4>
+                <div class="row border-black">
+                    <div class="col-md-12 border-black-bottom">Phone: </div>  
+                    <div class="col-md-12">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="">Director</div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="">Barath Neelakandan</div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="">1st AD</div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="">Swathi</div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="">Associate Producer</div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class=""></div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="">UPM</div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class=""></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="col-md-4 m-t-30" >
+              <h1 class="text-center text-bold text-uppercase">{{document_name}}</h1>
+              <div class="cntr_box" >7:00 AM</div>
+            </div>
+            <div class="col-md-4">
+                <h3 class="text-center text-bold">CALL SHEET</h3>
+                <div class="row border-black">
+                    <div class="col-md-12 border-black-bottom">Date: Thursday Aug 6, 2020</div>                    
+                    <!-- <span>Date: {{AssignedData.date}}</span> -->
+                    <div class="col-md-12">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="">Day 1 of </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="">Breakfast: 6:20 AM </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-5">
+                                <div class="">Shooting Call:</div>
+                            </div>
+                            <div class="col-md-7">
+                                <div class="">8:00 AM </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-5">
+                                <div class="">1st Meal:</div>
+                            </div>
+                            <div class="col-md-7">
+                                <div class="">1:00 PM to 1:30 PM </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-5">
+                                <div class="">2nd Meal:</div>
+                            </div>
+                            <div class="col-md-7">
+                                <div class="">7:00 PM to 7:30 PM </div>
+                            </div>
+                        </div>
+                        <div class="row border-black-bottom">
+                            <div class="col-md-5">
+                                <div class="">Wrap:</div>
+                            </div>
+                            <div class="col-md-7">
+                                <div class="">7:00 PM</div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-2">
+                                <div class="">Weather:</div>
+                            </div>
+                            <div class="col-md-10">
+                                <div class=""></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+          </div>
+        </div>
+        
+    </div>
+    <div class="modal-body">
+      <div class="container-fluid" >
+        <div class="col-md-12 row" >
+          <div class="col-md-12" >
+            <div class="row header">
+                <div class="col-md-1">
+                    <h4 >Scene #</h4>
+                </div>
+                <div class="col-md-6">
+                    <h4 >Sets & Descriptions</h4>
+                </div>
+                <div class="col-md-1">
+                    <h4 >Cast</h4>
+                </div>
+                <div class="col-md-1">
+                    <h4 >D/N-SD</h4>
+                </div>
+                <div class="col-md-1">
+                    <h4 >Pages</h4>
+                </div>
+                <div class="col-md-2">
+                    <h4 >Location / Notes</h4>
+                </div>
+            </div>
+            <div class="row" *ngFor="let Shotlist of ShotlistPerDay; let ShtIndx = index">
+                <div class="col-md-1">
+                    <label>{{Shotlist.numbering}}</label>
+                </div>
+                <div class="col-md-6">
+                    <label>{{Shotlist.context}} {{Shotlist.setting}} {{Shotlist.sequence}}</label><br/>
+                    <!-- <label class="clear: both; white-space: pre-line;">Rekha shouting at Krish - 1,2,3,4</label> -->
+                </div>
+                <div class="col-md-1">
+                    <label>{{Shotlist.castid}}</label>
+                </div>
+                <div class="col-md-1">
+                    <label>Day - 1</label>
+                </div>
+                <div class="col-md-1">
+                    <label>{{Shotlist.pages}}</label>
+                </div>
+                <div class="col-md-2">
+                    <label>The Park</label>
+                </div>
+            </div>
+
+            
+          </div>
+        </div>
+        <div class="col-md-12 row">
+          <div class="col-md-3" ></div>
+          <div class="col-md-9 text-right" >
+            <!-- <label class="font-lg text-bold"><span class="font-12 text-bold">TOTAL PRICE: </span>  ${{TotalPrice | number: '1.2-2'}}</label> -->
+        </div>
+    </div>
+</div>
+<div class="modal-footer">
+  <div class="container-fluid">
+    <div class="col-md-12 row" style="font-size: 12px;" >
+      <div class="col-md-3"></div>
+      <div class="col-md-9 text-right no-padding">
+        <!-- <button type="button" class="butcss1 letter-spacing-md" (click)="SavePlanning()"> CONFIRM PLANNING </button> -->
+      </div>
+    </div>
+  </div>
+</div>
+        

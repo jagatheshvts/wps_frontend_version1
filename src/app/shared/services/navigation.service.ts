@@ -130,7 +130,7 @@ export class NavigationService {
       type: 'dropDown',
       icon: 'i-Calendar-4',
       sub: [        
-        { icon: 'i-Calendar', name: 'Call Sheet', state: '', type: 'link' },        
+        { icon: 'i-Calendar', name: 'Call Sheet', state: '/projects/callsheet', type: 'link' },        
       ]
     },
     {
