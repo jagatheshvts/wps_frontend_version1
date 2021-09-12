@@ -18,10 +18,12 @@ import {AgmCoreModule} from '@agm/core';
 import {MatDatepickerModule} from '@angular/material/datepicker';
 // import {SidebarLargeComponent} from '@app/shared/components/layouts/admin-layout-sidebar-large/sidebar-large/sidebar-large.component.ts';
 import { SatPopoverModule } from '@ncstate/sat-popover';
+import { CallsheetComponent } from './callsheet.component';
 
 @NgModule({
   declarations: [
     AppComponent,
+    CallsheetComponent,
   ],
   imports: [
     BrowserModule,

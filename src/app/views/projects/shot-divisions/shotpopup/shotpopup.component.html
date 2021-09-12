@@ -1,15 +1,23 @@
 <div class="modal-body" style="border-bottom: 1px solid grey;">
   <div class="row">
     <div class="col-md-4" style="position: relative;border-right: 0.5px solid #dadada;">
+      <!-- <h2>The king's Daughters</h2> -->
       <div class="sidetxt">
         <div>
           <i class="i-Management" style="font-size: 50px; color: #949090;"></i>
         </div>
         <div>
-          <h3 class="text-center" style="margin-bottom: 6px">Edit Shot for Scene - {{this.selectedSceneCount}}</h3>
+          
+          <h3 class="text-center" style="margin-bottom: 6px">Edit Shot for Scene - {{this.selectedSceneCount}}</h3> 
           <h4 style="color: gray;">"{{this.selectedSceneName}}"</h4>
           <div class="text-center" style="font-size: 11px; font-weight: 600;margin-bottom: 24px;color: #0095fc;">1 ·
             {{this.SluglineHeading}}</div>
+          <!--             
+          <h1 class="text-center" style="margin-bottom: 6px">Edit Shot</h1>
+          <h4 style="color: #0095fc;">SC 1 WEDDING SEQUENCE</h4>
+          <div class="text-center" style="font-size: 11px; font-weight: 600;margin-bottom: 24px;color: gray;">1 ·
+            1.1 EXT. ROOPANGARH FORT - EVENING</div> 
+          -->
         </div>
       </div>
     </div>
@@ -41,9 +49,13 @@
                       <div class="css1">
                         <div class="css2"><label class="css0">{{shotdivision[0].shotsize.closeups.title}}</label></div>
                         <div>
+                          <!-- <mat-radio-button #get_closeup
+                            *ngFor="let closeups of shotdivision[0].shotsize.closeups.options" [checked]="closeups.checked" [value]="closeups.name"
+                            (click)="checkState(get_closeup, 'Shotsize')">{{closeups.name}}</mat-radio-button> -->
+                          
                           <mat-radio-button #get_closeup
-                            *ngFor="let closeups of shotdivision[0].shotsize.closeups.options" [value]="closeups.name"
-                            (click)="checkState(get_closeup, 'Shotsize')">{{closeups.name}}</mat-radio-button>
+                            *ngFor="let closeups of shotdivision[0].shotsize.closeups.options" [value]="closeups.name" [checked]="closeups.checked"
+                            (click)="checkState(get_closeup, 'Shotsize_CloseUps')">{{closeups.name}}</mat-radio-button>
                         </div>
                       </div>
                       <div class="css1">
@@ -52,7 +64,7 @@
                         <div>
                           <mat-radio-button #get_mediumshot
                             *ngFor="let mediumshots of shotdivision[0].shotsize.mediumshots.options"
-                            value={{mediumshots.name}} (click)="checkState(get_mediumshot, 'Shotsize')">{{mediumshots.name}}
+                            value={{mediumshots.name}} [checked]="mediumshots.checked" (click)="checkState(get_mediumshot, 'Shotsize_MediumShots')">{{mediumshots.name}}
                           </mat-radio-button>
                         </div>
                       </div>
@@ -63,7 +75,7 @@
                         <div>
                           <mat-radio-button #get_longshot
                             *ngFor="let longshots of shotdivision[0].shotsize.longshots.options"
-                            value={{longshots.name}} (click)="checkState(get_longshot, 'Shotsize')">{{longshots.name}}
+                            value={{longshots.name}} [checked]="longshots.checked" (click)="checkState(get_longshot, 'Shotsize_LongShots')">{{longshots.name}}
                           </mat-radio-button>
                         </div>
                       </div>
@@ -92,13 +104,14 @@
                       (click)="closepop('ShotType')">close</span></div>
                   <div class="col-md-4" style="float: left;">
                     <div class="css1">
-                      <div class="css2"><label class="css0">{{shotdivision[0].shottype.cameraheight.title}}</label>
+                      <div class="css2">
+                        <label class="css0">{{shotdivision[0].shottype.cameraheight.title}}</label>
                       </div>
                       <div>
                         <section class="example-section">
                           <span class="example-list-section" formArrayName="ShotType_cameraheight"
                             *ngFor="let cameraheight of cameraheightFormArray.controls; let i = index">
-                            <mat-checkbox class="example-margin" value={{cameraheight_arr[i].name}}
+                            <mat-checkbox class="example-margin" value={{cameraheight_arr[i].name}} [(ngModel)]="cameraheight_arr[i].checked"
                               [formControlName]="i" #get_cameraheight (change)="onCheckboxChagen(get_cameraheight, 'ShotType')">
                               {{cameraheight_arr[i].name}}
                             </mat-checkbox>
@@ -115,7 +128,7 @@
                         <section class="example-section">
                           <span class="example-list-section" formArrayName="ShotType_framing"
                             *ngFor="let framing of framingFormArray.controls; let i = index">
-                            <mat-checkbox class="example-margin" value={{framing_arr[i].name}} [formControlName]="i" #get_shottypeframing (change)="onCheckboxChagen(get_shottypeframing, 'ShotType')">
+                            <mat-checkbox class="example-margin" value={{framing_arr[i].name}} [(ngModel)]="framing_arr[i].checked" [formControlName]="i" #get_shottypeframing (change)="onCheckboxChagen(get_shottypeframing, 'ShotType')">
                               {{framing_arr[i].name}}
                             </mat-checkbox>
                           </span>
@@ -131,7 +144,7 @@
                         <section class="example-section">
                           <span class="example-list-section" formArrayName="ShotType_dutchangle"
                             *ngFor="let dutchangle of dutchangleFormArray.controls; let i = index">
-                            <mat-checkbox class="example-margin" value={{dutchangle_arr[i].name}} [formControlName]="i"  #get_shottypedutchangle (change)="onCheckboxChagen(get_shottypedutchangle, 'ShotType')">
+                            <mat-checkbox class="example-margin" value={{dutchangle_arr[i].name}} [(ngModel)]="dutchangle_arr[i].checked" [formControlName]="i"  #get_shottypedutchangle (change)="onCheckboxChagen(get_shottypedutchangle, 'ShotType')">
                               {{dutchangle_arr[i].name}}
                             </mat-checkbox>
                           </span>
@@ -147,7 +160,7 @@
                         <section class="example-section">
                           <span class="example-list-section" formArrayName="ShotType_Focus_DOF"
                             *ngFor="let focus_dof of focus_dofFormArray.controls; let i = index">
-                            <mat-checkbox class="example-margin" value={{focus_dof_arr[i].name}} [formControlName]="i" #get_shottypeFocus_DOF (change)="onCheckboxChagen(get_shottypeFocus_DOF, 'ShotType')">
+                            <mat-checkbox class="example-margin" value={{focus_dof_arr[i].name}} [(ngModel)]="focus_dof_arr[i].checked" [formControlName]="i" #get_shottypeFocus_DOF (change)="onCheckboxChagen(get_shottypeFocus_DOF, 'ShotType')">
                               {{focus_dof_arr[i].name}}
                             </mat-checkbox>
                           </span>
@@ -193,7 +206,7 @@
                         <div>
                           <mat-radio-button #get_cameramovement
                             *ngFor="let cameramovement of shotdivision[0].movement.cameramovement.options"
-                            value={{cameramovement.name}} (click)="checkState(get_cameramovement,'movement')">
+                            value={{cameramovement.name}} [checked]="cameramovement.checked" (click)="checkState(get_cameramovement,'movement')">
                             {{cameramovement.name}}</mat-radio-button>
                           <!-- </mat-radio-group> -->
                         </div>
@@ -239,7 +252,7 @@
                         <section class="example-section">
                           <span class="example-list-section" formArrayName="vfx_vfx"
                             *ngFor="let vfx of vfxFormArray.controls; let i = index">
-                            <mat-checkbox class="example-margin" [formControlName]="i" value={{vfx_vfx_vfx[i].name}}
+                            <mat-checkbox class="example-margin" value={{vfx_vfx_vfx[i].name}} [(ngModel)]="vfx_vfx_vfx[i].checked"  [formControlName]="i" 
                             #get_vfx (change)="onCheckboxChagen(get_vfx, 'vfx')">
                               {{vfx_vfx_vfx[i].name}}
                             </mat-checkbox>
@@ -279,7 +292,7 @@
                         <section class="example-section">
                           <span class="example-list-section" formArrayName="camera_camera"
                             *ngFor="let camera of cameraFormArray.controls; let i = index">
-                            <mat-checkbox class="example-margin" [formControlName]="i" #getamera value={{camera_arr[i].name}}
+                            <mat-checkbox class="example-margin" [(ngModel)]="camera_arr[i].checked" [formControlName]="i" #getamera value={{camera_arr[i].name}}
                              (change)="onCheckboxChagen(getamera, 'camera')" >
                               {{camera_arr[i].name}}
                             </mat-checkbox>
@@ -326,7 +339,7 @@
                         <section class="example-section">
                           <span class="example-list-section" formArrayName="equipments_mechanism"
                             *ngFor="let mechanism of mechanismFormArray.controls; let i = index">
-                            <mat-checkbox class="example-margin" [formControlName]="i" #equipmentsmechanism value={{mechanism_arr[i].name}}
+                            <mat-checkbox class="example-margin" value={{mechanism_arr[i].name}} [(ngModel)]="mechanism_arr[i].checked"  [formControlName]="i" #equipmentsmechanism 
                             (change)="onCheckboxChagen(equipmentsmechanism, 'equipments')">{{mechanism_arr[i].name}}
                             </mat-checkbox>
                           </span>
@@ -341,7 +354,7 @@
                         <section class="example-section">
                           <span class="example-list-section" formArrayName="equipments_direction"
                             *ngFor="let direction of directionFormArray.controls; let i = index">
-                            <mat-checkbox class="example-margin" [formControlName]="i" #equipmentdirection value={{direction_arr[i].name}}
+                            <mat-checkbox class="example-margin" value={{direction_arr[i].name}} [(ngModel)]="direction_arr[i].checked" [formControlName]="i" #equipmentdirection 
                             (change)="onCheckboxChagen(equipmentdirection, 'equipments')">{{direction_arr[i].name}}
                             </mat-checkbox>
                           </span>
@@ -356,7 +369,7 @@
                         <section class="example-section">
                           <span class="example-list-section" formArrayName="equipments_tracks"
                             *ngFor="let tracks of tracksFormArray.controls; let i = index">
-                            <mat-checkbox class="example-margin" [formControlName]="i" #equipmenttracks value={{tracks_arr[i].name}}
+                            <mat-checkbox class="example-margin" value={{tracks_arr[i].name}} [(ngModel)]="tracks_arr[i].checked"  [formControlName]="i" #equipmenttracks 
                             (change)="onCheckboxChagen(equipmenttracks, 'equipments')">{{tracks_arr[i].name}}
                             </mat-checkbox>
                           </span>
@@ -396,7 +409,7 @@
                         <section class="example-section">
                           <span class="example-list-section" formArrayName="lens_angleofview"
                             *ngFor="let angleofview of angleofviewFormArray.controls; let i = index">
-                            <mat-checkbox class="example-margin" [formControlName]="i" #getangleofview value={{angleofview_arr[i].name}}
+                            <mat-checkbox class="example-margin" [formControlName]="i" #getangleofview value={{angleofview_arr[i].name}} [(ngModel)]="angleofview_arr[i].checked"
                             (change)="onCheckboxChagen(getangleofview, 'lens')" >{{angleofview_arr[i].name}}
                             </mat-checkbox>
                           </span>
@@ -411,7 +424,7 @@
                         <section class="example-section">
                           <span class="example-list-section" formArrayName="lens_primes"
                             *ngFor="let primes of primesFormArray.controls; let i = index">
-                            <mat-checkbox style="margin-right: 15px;display: initial !important;" class="example-margin" value={{primes_arr[i].name}}
+                            <mat-checkbox style="margin-right: 15px;display: initial !important;" class="example-margin" value={{primes_arr[i].name}} [(ngModel)]="primes_arr[i].checked"
                               [formControlName]="i" #lensprimes (change)="onCheckboxChagen(lensprimes, 'lens')" >
                               {{primes_arr[i].name}}
                             </mat-checkbox>
@@ -455,7 +468,7 @@
                         </div>
                         <div>
                           <mat-radio-button style="width: 118px;" #get_framerate
-                            *ngFor="let framerate of shotdivision[0].framerate.options" value={{framerate.name}}
+                            *ngFor="let framerate of shotdivision[0].framerate.options" value={{framerate.name}} [checked]="framerate.checked" 
                             (click)="checkState(get_framerate, 'framerate')">
                             {{framerate.name}}
                           </mat-radio-button>
@@ -494,7 +507,7 @@
                         <section class="example-section">
                           <span class="example-list-section" formArrayName="specialequipments_specialequipments"
                             *ngFor="let specialequipments of FormspecialequipmentsFormArray.controls; let i = index">
-                            <mat-checkbox class="example-margin" [formControlName]="i" #specialequip  value={{specialequipments_arr[i].name}}
+                            <mat-checkbox class="example-margin" [formControlName]="i" #specialequip  value={{specialequipments_arr[i].name}} [(ngModel)]="specialequipments_arr[i].checked"
                             (change)="onCheckboxChagen(specialequip, 'specialequipments')">{{specialequipments_arr[i].name}}
                             </mat-checkbox>
                           </span>

@@ -22,20 +22,21 @@ export class CharactercastComponent implements OnInit {
   characterNameList:any;
   modalReference: any;
   isEditing: boolean = false;
- 
+
   constructor(
-    private modalService: NgbModal, 
+    private modalService: NgbModal,
     private Router:Router,
     private projectService:ProjectService,
     private toastr: ToastrService,
-  ) { 
-    
+  ) {
+
   }
   crewlist: any =[];
   crewarraylist: any =[];
   scenesList: any=[];
   artistDetails: any=[];
   characters: any=[];
+  character: any=[];
   infarray: any=[];
   charactersarr: any=[];
   Finalcharacter: any=[];
@@ -48,9 +49,9 @@ export class CharactercastComponent implements OnInit {
     this.document_id = localStorage.getItem('documentId');
     this.document_name = localStorage.getItem('documentName');
 
-    
-    // this.charactersarr = [];
-    
+
+
+
     this.projectService.fetchDocumentsbyid(this.document_id)
 
     // this.BreakdownService.FetchSceneNameList("5f72d12c758caa01ed17a35e", "5f87eaf8ae92932dd807e7e7", businessId)
@@ -78,7 +79,7 @@ export class CharactercastComponent implements OnInit {
           
           // this.charactersarr = this.scenesList[0].characters;
           this.Finalcharacter = allCharArry;
-          
+
           this.Finalcharacter.forEach((artist) => {
             if(artist.artistdetails) {
               artist.isNew = false;
@@ -86,16 +87,16 @@ export class CharactercastComponent implements OnInit {
               artist.isNew = true;
             }
           });
-          
+
           console.log('characters',this.Finalcharacter);
 
-        })    
-       
+        })
+
       function groupBy(list, keyGetter) {
           const map = new Map();
           list.forEach((item) => {
               const key = keyGetter(item);
-              
+
               const collection = map.get(key);
               if (!collection) {
                   map.set(key, [item]);
@@ -104,31 +105,48 @@ export class CharactercastComponent implements OnInit {
               }
           });
           return map;
-      }  
-    
-     
-          
+      }
+
+
+
   }
-  
-  editactorartist(character:string,artist:string,email:string,mobile:string) {
-    console.log('character',character);
+
+  editactorartist(artistData) {
+
+    let artistName = "";
+    let artistEmail = "";
+    let artistMobile = "";
+
+    this.character = artistData.character;
+
+console.log('characters',this.characters);
+    if(artistData.isNew == true) {
+      artistName = artistData.artist;
+      artistEmail = artistData.email;
+      artistMobile = artistData.mobile;
+    } else if (artistData.isNew == false) {
+      // Proceed to Update
+      artistName = artistData.artistdetails.artist;
+      artistEmail = artistData.artistdetails.email;
+      artistMobile = artistData.artistdetails.mobile;
+    }
     this.isEditing = false;
     this.enableEditIndex = null;
     this.artistDetails = {
-        "artist":artist,
-        "email":email,
-        "mobile":mobile
-    }; 
-    console.log('character',character);
+        "artist":artistName,
+        "email":artistEmail,
+        "mobile":artistMobile
+    };
+    console.log('character',this.character);
     console.log('ArtistDetails',this.artistDetails);
 
-    this.projectService.updateDocumentactorartist(this.project_id,this.document_id,this.scene_id,character,this.artistDetails)
+    this.projectService.updateDocumentactorartist(this.project_id,this.document_id,this.scene_id,this.character,this.artistDetails)
     .subscribe(
       data => {
         console.log('semo',data);
           if(data.success == true) {
               this.toastr.success(data.msg, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
-              window.location.reload();
+
           }
           this.loading = false;
       },
@@ -137,10 +155,12 @@ export class CharactercastComponent implements OnInit {
       });
   }
 
-  
+
   switchEditMode(i) {
-    this.isEditing = true;
+    this.isEditing = false;
     this.enableEditIndex = i;
   }
-  
+
+
+
 }

@@ -29,8 +29,8 @@ element.style {
 .mat-button-wrapper{
   color: #2196f3;
   box-sizing: border-box;
-    
-    
+
+
     min-width: 40px;
     padding: 0 16px;
     border-radius: 2px;
@@ -64,7 +64,7 @@ element.style {
     margin-right: auto !important;
     margin-left: auto !important;
     padding-top: 50px !important;
-    
+
 }
 
 // .card-body-content{
@@ -80,9 +80,9 @@ element.style {
 
 
 .card-layout-style{
-    background-color:#fff; 
+    background-color:#fff;
     padding: 0px;
-    //  border-radius: 0px 10px 10px 0px; 
+    //  border-radius: 0px 10px 10px 0px;
  }
 
 
@@ -143,12 +143,12 @@ color: white;
 .modal-footer {
 display: contents !important;
 }
- 
+
 .modal-content {
     position: relative;
     display: flex;
     flex-direction: column;
-    width: 100%;
+    width: 567px;
     pointer-events: auto;
     background-color: #fff;
     background-clip: padding-box;
@@ -172,7 +172,7 @@ display: contents !important;
 }
 
 .image-style{
-    
+
     width: 39%;
     margin-left: 15px;
 }
@@ -184,7 +184,7 @@ display: contents !important;
     max-width: 500px;
     width: 85%;
   }
-  
+
   .category-full-width {
     width: 100%;
   }
@@ -214,7 +214,7 @@ display: contents !important;
     margin-right: 10px;
     outline: none;
   }
-  
+
   .catnam{
     box-shadow: none;
     border: none;
@@ -225,7 +225,7 @@ display: contents !important;
     outline: none;
 
   }
-  
+
 .colorpikr{
     width: 27% !important;
     height: 20px !important;
@@ -252,7 +252,7 @@ display: contents !important;
  margin-top: 0px;
  background: #fff;
  margin-right: 10px;
- 
+
 
 }
 .btnCircle {
@@ -283,7 +283,7 @@ display: contents !important;
 }
 .depat{
  margin-right: 10px;
- 
+
 }
 
 .scrolls {
@@ -333,20 +333,20 @@ display: contents !important;
 
 /* Track */
 ::-webkit-scrollbar-track {
- // background: #f1f1f1; 
- background: #f1f1f18f; 
+ // background: #f1f1f1;
+ background: #f1f1f18f;
 }
 
 /* Handle */
 ::-webkit-scrollbar-thumb {
- // background: #888; 
- background: #dfe6e2; 
+ // background: #888;
+ background: #dfe6e2;
 }
 
 /* Handle on hover */
 ::-webkit-scrollbar-thumb:hover {
- // background: #555; 
- background: #dfe6e2; 
+ // background: #555;
+ background: #dfe6e2;
 }
 input:focus, textarea:focus, select:focus{
  outline: none;
@@ -357,12 +357,12 @@ input:focus, textarea:focus, select:focus{
    td {
      vertical-align: middle !important;
    }
-   
+
    input {
      &:not([class]) {
        padding: 0.5rem 0.5rem;
        border: none;
-       
+
      }
    }
  }
@@ -370,8 +370,8 @@ input:focus, textarea:focus, select:focus{
 
 
 .txt {
- 
- 
+
+
  &:read-write:focus {
      //outline: 5px auto rgba(0, 150, 255, 1);
      outline: none;
@@ -395,7 +395,7 @@ input:focus, textarea:focus, select:focus{
 }
 .depat{
   margin-right: 10px;
-  
+
 }
 
 .scrolls {
@@ -403,7 +403,7 @@ input:focus, textarea:focus, select:focus{
   //direction: rtl;
   overflow: scroll;
   overflow-x: hidden!important;
- 
+
 }
 .panel-overflow {
   max-height: 400px;
@@ -414,7 +414,7 @@ input:focus, textarea:focus, select:focus{
   //direction: rtl;
   overflow: scroll;
   overflow-x: hidden!important;
- 
+
 }
 .panel-overflows {
   max-height: 400px;
@@ -427,7 +427,7 @@ input:focus, textarea:focus, select:focus{
 .scroll-content {
   max-height:300px;
   overflow-y: auto;
- 
+
 }
 ::-webkit-scrollbar {
   width: 3px;
@@ -435,20 +435,20 @@ input:focus, textarea:focus, select:focus{
 
 /* Track */
 ::-webkit-scrollbar-track {
-  // background: #f1f1f1; 
-  background: #f1f1f18f; 
+  // background: #f1f1f1;
+  background: #f1f1f18f;
 }
 
 /* Handle */
 ::-webkit-scrollbar-thumb {
-  // background: #888; 
-  background: #dfe6e2; 
+  // background: #888;
+  background: #dfe6e2;
 }
 
 /* Handle on hover */
 ::-webkit-scrollbar-thumb:hover {
-  // background: #555; 
-  background: #dfe6e2; 
+  // background: #555;
+  background: #dfe6e2;
 }
 input:focus, textarea:focus, select:focus{
   outline: none;
@@ -459,12 +459,12 @@ input:focus, textarea:focus, select:focus{
     td {
       vertical-align: middle !important;
     }
-    
+
     input {
       &:not([class]) {
         padding: 0.5rem 0.5rem;
         border: none;
-        
+
       }
     }
   }
@@ -472,8 +472,8 @@ input:focus, textarea:focus, select:focus{
 
 
 .txt {
-  
-  
+
+
   &:read-write:focus {
       //outline: 5px auto rgba(0, 150, 255, 1);
       outline: none;

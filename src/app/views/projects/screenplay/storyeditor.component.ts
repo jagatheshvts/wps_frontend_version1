@@ -900,9 +900,9 @@ export class StoryeditorComponent {
 
             if (sluglineScript.location && isSlugline) {
               let locationName = sluglineScript.location.toLowerCase();
-              if (sluglineLocationTempArray.indexOf(locationName) === -1) {
-                sluglineLocationTempArray.push(locationName);
-              }
+              // if (sluglineLocationTempArray.indexOf(locationName) === -1) {
+              //   sluglineLocationTempArray.push(locationName);
+              // }
               if (sceneTempLocationArray.indexOf(locationName) === -1) {
                 sceneTempLocationArray.push(locationName);
               }
@@ -2077,6 +2077,7 @@ export class StoryeditorComponent {
     //console.log(renderList);
     if (popupTypes) {
       if (popupType === StoryeditorComponent.popupTypes.Character.name) {
+        debugger
         popupTypes.values = StoryeditorComponent.getCharacters(quillEditor);
       } else if (popupType === StoryeditorComponent.popupTypes.Location.name) {
         popupTypes.values = StoryeditorComponent.getLocations(quillEditor);

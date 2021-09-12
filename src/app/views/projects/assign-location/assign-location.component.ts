@@ -1,5 +1,6 @@
 // import { Component, OnInit } from '@angular/core';
 import { Component, OnInit, Input, ViewChild, ElementRef } from '@angular/core';
+import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormGroup, FormBuilder, FormArray, FormControl, Validators, ValidatorFn } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
@@ -19,11 +20,15 @@ export class AssignLocationComponent implements OnInit {
   document_name: string = "";
 
   ShootLocations: any;
+  LocationList: any;
+  LatestLocations: any;
+  LocationDetails: any = [];
 
   LocationBtn = true;
   CreateLocationDiv = false;
 
   constructor(
+    private activeModal: NgbActiveModal, 
     private Router:Router,
     private projectService:ProjectService,
     private toastr: ToastrService,
@@ -38,7 +43,14 @@ export class AssignLocationComponent implements OnInit {
     this.document_name = localStorage.getItem('documentName');
 
     this.fetchAllLocations();
+    this.fetchLatestLocations();
   }
+
+  LocationName = new FormControl('', [Validators.required]);
+  LocationType = new FormControl('', [Validators.required]);
+  LocationAddress = new FormControl('', [Validators.required]);
+  LocationLandmark = new FormControl('', [Validators.required]);
+  LocationNotes = new FormControl('', [Validators.required]);
 
 
   fetchAllLocations() {
@@ -63,6 +75,18 @@ export class AssignLocationComponent implements OnInit {
 
             
             // this.loading = false;
+        },
+        error => {
+            // this.loading = false;
+        });
+  }
+
+  // FETCH THE LATEST LOCATIONS LINKED TO THE PROJECT
+  fetchLatestLocations() {
+    this.projectService.fetchLatestLocations(this.project_id)
+    .subscribe(
+        data => {
+            this.LatestLocations = data.response[0].shootlocations;
         },
         error => {
             // this.loading = false;
@@ -114,6 +138,11 @@ export class AssignLocationComponent implements OnInit {
     this.CreateLocationDiv = true;
     this.LocationBtn = false;
   }
+  
+  ShowExistingLocationDiv() {
+    this.CreateLocationDiv = false;
+    this.LocationBtn = true;
+  }
 
   HideLocationDiv() {
     this.CreateLocationDiv = false;
@@ -128,9 +157,86 @@ export class AssignLocationComponent implements OnInit {
   ];
 
   filterProducts({target: {value}}) {
-    // console.log(this.SluglineData);
-    const filteredProducts = this.SluglineData.slugline_locations.filter(filtered=>filtered.includes(value))
-    console.log(filteredProducts) // this prints the array of filtered
+    alert('It Works');
+    // console.log("Printing Slugline Data: ", this.SluglineData.slugline_locations);
+    // console.log("Printing ShootLocations: ", this.ShootLocations);
+
+    let products = [
+      {name: 'banana'},
+      {name: 'apple'},
+      {name: 'orange'}
+    ];
+    
+    let Locs = [
+      {id: 2, location: "Apartment", type: "Private"},
+      {id: 4, location: "Marina Mall", type: "Public"},
+      {id: 3, location: "Cloud Nine", type: "Studio"}
+    ];
+
+    let filteredProducts = this.ShootLocations;
+
+    // const filteredProducts = products.filter(filtered=>filtered.name.includes(value));
+    // const filteredProducts = this.SluglineData.slugline_locations.filter(filtered=>filtered.includes(value))
+    filteredProducts = this.ShootLocations.filter(filtered=>filtered.location.includes(value));
+    console.log(filteredProducts); // this prints the array of filtered
+
+    this.ShootLocations = filteredProducts;
+  }
+
+  AssignLocationClose() {
+    this.activeModal.close();
+  }
+
+  createshootlocation() {
+    // this.modalReference.close('added');
+    
+    // ARRAY SORT
+    var SortedLocation = this.LatestLocations.sort((n1,n2) => {
+      if (n1.id > n2.id) {
+          return -1;      // DESCENDING
+          // return 1;    // ASCENDING
+      }
+  
+      if (n1.id < n2.id) {
+          return 1;       // DESCENDING
+          // return -1;   // ASCENDING
+      }
+  
+      return 0;
+    });
+    
+    if(this.LatestLocations.length > 0) {
+      var nextId = Number(SortedLocation[0].id) + 1;
+    } else {
+      var nextId = 1;
+    }
+
+    this.LocationDetails.push({
+      id: nextId,
+      location: this.LocationName.value,
+      type: this.LocationType.value,
+      address: this.LocationAddress.value,
+      landmark: this.LocationLandmark.value,
+      notes: this.LocationNotes.value
+    });
+
+    this.projectService.updateProjectLocations(this.project_id, this.LocationDetails)
+    .subscribe(
+        data => {
+            console.log('Printing RetData: ', data);
+            if(data.success == true) {
+              this.toastr.success('Created Shoot Location', 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
+              // this.modalReference.close('added');
+              // this.activeModal.close();
+              this.fetchAllLocations();
+              this.CreateLocationDiv = false;
+              this.LocationBtn = true;
+            }
+            // this.loading = false;
+        },
+        error => {
+            // this.loading = false;
+        });
   }
 
 

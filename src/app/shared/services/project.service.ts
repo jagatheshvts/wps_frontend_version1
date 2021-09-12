@@ -146,6 +146,16 @@ export class ProjectService {
         }));
     }
     
+    // FETCHING DOCUMENT SCENES FROM DOCUMENT COLLECTION AND SHOT DIVISION
+    fetchDocShotDivision(projectId, documentId, documentName) {
+        const user = this.userValue;
+        return this.http.get<any>(`${environment.apiUrl}/scenes/fetchDocShotDivision?projectId=` + projectId + `&documentId=` + documentId + `&documentName=` + documentName)
+        .pipe(map(responseData => {
+            // console.log(responseData);
+            return responseData;
+        }));
+    }
+    
     // FETCHING SHOT-LISTS FROM SHOT DIVISION COLLECTION
     fetchShotDivisions(projectId, documentId, sluglineId) {
         const user = this.userValue;
@@ -283,7 +293,15 @@ export class ProjectService {
     }
     
 
-    updateDocumentCategory(projectId, documentId, catId,Category,Department,Tier,Price) {
+    updateDocumentCategory(projectId, documentId, catId, Category, ArtistName, Email, Phone, Department, Tier, Price, Duble, Spciel, Sunday) {
+        return this.http.put<any>(`${environment.apiUrl}/document/updateDocumentCategory`, {projectId: projectId, documentId: documentId, catId: catId, Category: Category, ArtistName:ArtistName, Email:Email, Phone:Phone, Department:Department, Tier:Tier, Price:Price,Duble:Duble,Spciel:Spciel,Sunday:Sunday})
+        .pipe(map(responseData => {
+            console.log(responseData);
+            return responseData;
+        }));
+    }
+    
+    updateDocumentCategory_v1(projectId, documentId, catId,Category,Department,Tier,Price) {
         return this.http.put<any>(`${environment.apiUrl}/document/updateDocumentCategory`, {projectId: projectId, documentId: documentId, catId: catId, Category: Category, Department:Department, Tier: Tier, Price: Price})
         .pipe(map(responseData => {
             console.log(responseData);

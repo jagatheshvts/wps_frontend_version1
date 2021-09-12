@@ -15,8 +15,9 @@ import { KeyObject } from 'crypto';
 })
 
 export class CrewlistComponent implements OnInit {
-  
+
   elearray :any =[];
+;
   displayMode: number;
   color :string;
   modalReference: any;
@@ -28,41 +29,44 @@ export class CrewlistComponent implements OnInit {
   crewCost: any;
   theInput: any;
   theColor: any;
+  shotcrewlist: any;
+  unshotcrewlist: any;
   loading = false;
    isEditing: boolean = false;
   enableEditIndex = null;
- 
-  
+  moduleInnerLoading: boolean = false;
+  activevalue: any;
+  jquery: any;
+  $: any;
   constructor(
-    private modalService: NgbModal, 
+    private modalService: NgbModal,
     private Router:Router,
     private projectService:ProjectService,
     private toastr: ToastrService,
 
-    
+
   ) {
-    
+
    }
 
    crewlist: any =[];
    crewarraylist: any =[];
    FinalCrewlist: any =[];
-   
-  
+
+
    ngOnInit(): void {
     this.project_id = localStorage.getItem('projectId');
     this.document_id = localStorage.getItem('documentId');
     this.document_name = localStorage.getItem('documentName');
+    this.moduleInnerLoading = true;
     this.projectService.fetchDocumentsbyid(this.document_id)
-    
-   
-   
+
     // this.BreakdownService.FetchSceneNameList("5f72d12c758caa01ed17a35e", "5f87eaf8ae92932dd807e7e7", businessId)
       .subscribe(
         data => {
           console.log('elements:',data.response.breakdown_categories);
           // console.log("Printing Crewlist:", data.response.crewlist);
-         
+
           const CrewlistArry = data.response.crewlist;
 
           const grouped = groupBy(CrewlistArry, crews => crews.Department);
@@ -77,10 +81,13 @@ export class CrewlistComponent implements OnInit {
           console.log('Printing Finalists',FinalCrewListArry);
           this.crewlist = CrewlistArry;
           this.FinalCrewlist = FinalCrewListArry;
+
           // this.crewlist = data.response.crewlist;
           this.elementlength = data.response.crewlist.length;
           console.log(this.elementlength);
-        })  
+          this.moduleInnerLoading = false;
+        })
+
 
       this.color = "purple";
       function groupBy(list, keyGetter) {
@@ -95,49 +102,91 @@ export class CrewlistComponent implements OnInit {
               }
           });
           return map;
-      }      
-  }
+      }
 
+     //this.activevalue = $('#depatments_Acting').trigger("click");
+     //console.log('testing',this.activevalue);
+     ///////Depatment Search//////////
+      $(".search").keyup(function () {
+        var filter = $(this).val(), count = 0;
+
+        $(".element-holder .element").each(function () {
+
+            var current = $('.element').attr('data-name');
+            if ($(this).text().search(new RegExp(filter, "i")) < 0) {
+                $(this).fadeOut();
+
+            } else {
+                $(this).show();
+                count++;
+            }
+        });
+
+    });
+    ///////Depatment Search//////////
+   // $("#depatmentsearch").trigger("click");
+
+  }
+  beforeUnloadHandler(event) {
+    if (this.FinalCrewlist) {
+      return false;
+    } else {
+      return true;
+    }
+  }
+  doBeforeUnload() {
+    if (this.FinalCrewlist) {
+      return false;
+    } else {
+      return true;
+    }
+  }
   depatmentlist(obj){
   $('.depatments').attr('style','background-color: f7f7f7 !important;color: #47404f !important');
   $('#depatments_'+obj).attr('style','background-color: #0095fc !important;color: #fff !important');
   $('.depatmentdetails').attr('style','display: none !important');
   $('#depatmentdetails_'+obj).attr('style','display: block !important');
-
  }
 
-  editCategory(id,Category:string,Tier:string,Price:string,Department:string) {
-    var catId = id;    
-    this.projectService.updateDocumentCategory(this.project_id,this.document_id,catId,Category,Department,Tier,Price )
+  editCategory(id,Category:string,ArtistName:string,Email:string,Phone:string,Tier:string,Price:string,Department:string,Duble:string,Spciel:string,Sunday:string) {
+    var catId = id;
+    this.projectService.updateDocumentCategory(this.project_id,this.document_id,catId,Category,ArtistName,Email,Phone,Department,Tier,Price,Duble,Spciel,Sunday)
     .subscribe(
       data => {
           if(data.success == true) {
               this.toastr.success(data.msg, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
               this.ngOnInit();
-              $('#popupclose').css('display','none');  
-             // $('#depatments_Acting').trigger("click");
+              $('#popupclose').css('display','none');
           }
           this.loading = false;
       },
       error => {
           this.loading = false;
       });
-      
+
   }
   closepop(){
-    $('#popupclose').css('display','none');
+    $("#popupclose").hide();
   }
- 
-  
+
+
+
+
   crewFormControl = new FormControl('', [Validators.required]);
   crewCostFormControl = new FormControl('',[Validators.required])
   crewDepartmentFormControl = new FormControl('',[Validators.required])
   crewTierFormControl = new FormControl('',[Validators.required])
-  createcrew(crewFormControl: FormControl,crewDepartmentFormControl: FormControl,crewTierFormControl: FormControl){
+  crewArtistFormControl = new FormControl('',[Validators.required])
+  crewEmailFormControl = new FormControl('',[Validators.required])
+  crewPhoneFormControl = new FormControl('',[Validators.required])
+  crewDubleCostFormControl = new FormControl('',[Validators.required])
+  crewSpcielCostFormControl = new FormControl('',[Validators.required])
+  crewSundayCostFormControl = new FormControl('',[Validators.required])
+  createcrew(crewFormControl: FormControl,crewDepartmentFormControl: FormControl,crewTierFormControl: FormControl,crewArtistFormControl: FormControl,crewEmailFormControl: FormControl,crewPhoneFormControl: FormControl,crewDubleCostFormControl: FormControl,crewSpcielCostFormControl: FormControl,crewSundayCostFormControl: FormControl){
     this.crewCost = $('#crewCost').val();
     this.crewDepartmentFormControl = $('#crewDepartment').val();
-    
-    
+
+
     // return false;
 
     this.crewlist.push(
@@ -146,6 +195,12 @@ export class CrewlistComponent implements OnInit {
         Category: this.crewFormControl.value,
         Department: this.crewDepartmentFormControl,
         Tier: this.crewTierFormControl.value,
+        ArtistName: this.crewArtistFormControl.value,
+        Email: this.crewEmailFormControl.value,
+        Phone: this.crewPhoneFormControl.value,
+        Duble: this.crewDubleCostFormControl.value,
+        Spciel: this.crewSpcielCostFormControl.value,
+        Sunday: this.crewSundayCostFormControl.value,
         costStatus: 1,
         Price: this.crewCost,
       }
@@ -157,7 +212,7 @@ export class CrewlistComponent implements OnInit {
             if(data.success == true) {
                 this.toastr.success(data.msg, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
                 this.modalReference.close('added');
-                
+                this.ngOnInit();
                 //window.location.reload();
             }
             this.loading = false;
@@ -165,7 +220,7 @@ export class CrewlistComponent implements OnInit {
         error => {
             this.loading = false;
         });
-      
+
   }
 
   closeResult = '';
@@ -174,13 +229,13 @@ export class CrewlistComponent implements OnInit {
   createcrewss(crewFormControl: FormControl,crewDepartmentsFormControl: FormControl){
     this.crewDepartmentsFormControl = $('#crewDepartments').val();
     //alert(this.crewDepartmentsFormControl);
-    
+
     // return false;
 
     this.crewlist.push(
       {
         Id: this.elementlength + 1,
-        
+
         Category: this.crewFormControl.value,
         Department: this.crewDepartmentsFormControl,
         Tier: this.crewTierFormControl.value,
@@ -202,7 +257,7 @@ export class CrewlistComponent implements OnInit {
         error => {
             this.loading = false;
         });
-      
+
   }
 
   save() {

@@ -20,6 +20,16 @@ export class ShotDivisonService {
     this.user = this.userSubject.asObservable();
   }
   
+
+  // UPDATE SHOT LIST INSIDE SHOT DIVISION USING FILTER
+  updateShotList(MainData) {
+    return this.http.put<any>(`${environment.apiUrl}/scenes/updateShotList`, {MainData: MainData })
+      .pipe(map(responseData => {
+        console.log(responseData);
+        return responseData;
+      }));
+  }
+
   findAndUpdateShotDivision(MainData) {
     console.log(MainData);
     return this.http.post<any>(`${environment.apiUrl}/scenes/findAndUpdateShotDivision`, {MainData: MainData })
