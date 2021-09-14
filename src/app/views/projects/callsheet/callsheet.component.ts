@@ -16,6 +16,7 @@ export class CallsheetComponent implements OnInit {
 
   moduleInnerLoading: boolean = false;
   assignedDays: any = [];
+  DocShootingSchedule: any = [];
 
   constructor(
     private modalService: NgbModal,
@@ -62,6 +63,7 @@ export class CallsheetComponent implements OnInit {
       .subscribe(
         (data: any) => {
           console.log("Printing Doc Shooting Schedule Data: ", data);
+          this.DocShootingSchedule = data;
         });
         
   }
@@ -72,6 +74,7 @@ export class CallsheetComponent implements OnInit {
     // modalRef.componentInstance.slugline_id = slugline_id;
     modalRef.componentInstance.DayId = currentDayData.id;
     modalRef.componentInstance.AssignedData = currentDayData;
+    modalRef.componentInstance.DocShootingSchedule = this.DocShootingSchedule.ShootingScheduleList;
     modalRef.result.then((result) => {
     });
 
