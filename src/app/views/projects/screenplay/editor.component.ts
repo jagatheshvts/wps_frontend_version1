@@ -223,7 +223,7 @@ export class EditorComponent implements OnInit {
       element.scene_body.forEach((element_1, index_1) => {
 
         //console.log(element_1.slugline_id,"=============",scenesObject[index].scene_body[index_1].slugline_id)
-        if (element_1.slugline_id == scenesObject[index].scene_body[index_1].slugline_id) {
+        if (element_1.slugline_id == scenesObject[index]?.scene_body[index_1]?.slugline_id) {
           Object.assign(scenesObject[index].scene_body[index_1], { slugline_locations: element_1.slugline_locations });
         }
         else {
