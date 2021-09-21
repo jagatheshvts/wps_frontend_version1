@@ -80,6 +80,7 @@ export class ShotlistsummaryComponent implements OnInit {
   slugline_notes: any = [];
   slugline_synopsis: any = [];
   slugline_id: any =[];
+  selectAllSlugline: boolean=true;
   ignoreSlugline: boolean=false;
   AllSluglines: any = [];
   AllDocSluglines: any = [];
@@ -578,6 +579,34 @@ export class ShotlistsummaryComponent implements OnInit {
   }
 
 
+  // SELECT ALL
+  selectAllOption() {
+    // alert(this.selectAllSlugline);
+    setTimeout(() => {
+      
+      for(let SceneObject of this.scenesList) {
+        let SceneBody = SceneObject.scene_body;
+        var sl_key = 0;
+        let Slugline_Notes = [];
+        for(let Sluglines of SceneBody) {
+          var sluglineId = Sluglines.slugline_heading.numbering;
+
+          if(this.selectAllSlugline == true){
+            // Define All Sluglines here globaly
+            Sluglines.checked = true;            
+            this.shareSlugline(sluglineId,sl_key);
+          } else if(this.selectAllSlugline == false){
+            // Define All Sluglines here globaly
+            Sluglines.checked = false;            
+            this.shareSlugline(sluglineId,sl_key);
+          }
+
+        }
+      }
+      
+      
+    },100);
+  }
 
   shareSlugline(sluglineId,i) {
 

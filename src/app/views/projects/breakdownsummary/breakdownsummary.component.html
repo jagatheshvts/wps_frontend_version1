@@ -19,8 +19,8 @@
                         <mat-checkbox class="example-margin" [(ngModel)]="ChkCstMem" (change)="sceneElements()">Elements</mat-checkbox><br>
                         <mat-checkbox class="example-margin" [(ngModel)]="ChkScNts" (change)="sceneNotes()">Notes</mat-checkbox><br>
                         <!-- <mat-checkbox class="example-margin" [(ngModel)]="ChkScBrk" (change)="sceneBreak()">Scene Break</mat-checkbox><br> -->
+                        <mat-checkbox class="example-margin" [(ngModel)]="ChkSlScrp" (change)="sluglineScripts()">Script</mat-checkbox><br>
                         <mat-checkbox class="example-margin" [(ngModel)]="ChkSlBrk" (change)="sluglineBreak()">Slugline Break</mat-checkbox><br>
-                        <mat-checkbox class="example-margin" [(ngModel)]="ChkSlScrp" (change)="sluglineScripts()">Slugline Break</mat-checkbox><br>
 
                     </section>
                 </mat-menu>
@@ -57,6 +57,17 @@
   <div _ngcontent-qyr-c18="" class="separator-breadcrumb border-top">
   </div>
 
+  
+    <!-- 
+    // DISPLAYED SAMPLE HTML CONTENTS
+    <div class="screenplayContentDiv">
+        <div class="editorDiv">
+            <h2>It should show HTML Content here..</h2>
+            <div id = "html-content" class="ql-editor sceneTaggingSelector scene-wrapper" [(innerHTML)]="selectedSluglineContent">
+            </div>
+        </div>
+    </div> -->
+                
   <div class ="col-md-12 row" >   
         
         <div class="col-md-8"  style="width: 90%; float:left;" >
@@ -100,6 +111,7 @@
                     </div>
                     </div>
                 </div>
+
             
                 <div class="modal-body"  *ngFor="let scene of scenesList; let i = index">
                     <div *ngFor="let slugline of scene.scene_body; let sl_key = index" id="slugline_{{slugline.slugline_heading.numbering}}" class="clear-both" style="padding-bottom: 34px;">
@@ -201,7 +213,7 @@
 
                                 <!-- <div *ngFor="let sl_elm of sl_characters.value | keyvalue"> -->
                                     <h4 class="font-14 semibold m-b-5 custom-padding semi-letter-spacing border-bottom-grey text-uppercase">Script</h4>
-                                    <span class="font-14 semi-letter-spacing custom-padding full-width pull-left text-capitalize" *ngFor="let sl_characters of slugline.slugline_characters | keyvalue">{{sl_characters.value}}</span>
+                                    <span class="font-14 semi-letter-spacing custom-padding full-width pull-left text-capitalize" class="ql-editor" [(innerHTML)]="slugline.Scripts"></span>
                                 <!-- </div> -->
                                 
                             </div>

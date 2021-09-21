@@ -94,6 +94,23 @@ export class ProjectService {
         }));
     }
 
+    cloneCrewCategory(documentId, ClonedData) {
+        return this.http.post<any>(`${environment.apiUrl}/document/cloneCrewCategory`, {documentId: documentId, ClonedData: ClonedData })
+          .pipe(map(responseData => {
+            console.log(responseData);
+            return responseData;
+        }));
+    }
+
+    // FETCH CATEGORY DETAILS BY CATEGORY ID FROM CREWLIST ARRAY IN DOCUMENT
+    /* fetchCategoryDetailsById(documentId, categoryId) {
+        return this.http.get<any>(`${environment.apiUrl}/document/fetchCategoryDetailsById?documentId=` + documentId + `&categoryId=` + categoryId)
+        .pipe(map(responseData => {
+            // console.log(responseData);
+            return responseData;
+        }));
+    }  */
+
     // DELETE DOCUMENT
     removeDocumentById(projectId, documentId) {
         return this.http.delete(`${environment.apiUrl}/document/removeDocument_v1/${documentId}`)

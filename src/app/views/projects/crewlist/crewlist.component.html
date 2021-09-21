@@ -77,7 +77,8 @@
 <div class="module-loader" *ngIf="moduleInnerLoading">
   <div class="spinner spinner-bubble spinner-bubble-primary mr-3"></div>
 </div>
-<div class="row" (window:beforeunload)="doBeforeUnload()">
+<!-- <div class="row" (window:beforeunload)="doBeforeUnload()"> -->
+<div class="row" >
 <div class="col-md-3">
 <mat-form-field style="width: 265px;">
   <input matInput class="search" type="text" placeholder="Search..." style="width: 90%;">
@@ -87,7 +88,56 @@
 </span>
 </div>
 </div>
+
+
+
+
 <div class="row">
+  <div class="col-3 panel-overflow scrolls element-holder">
+    <div class="depat element" id="depatmentlists" (click)="ShowDeptCategories(ell.key)" *ngFor= "let ell of DepartmentData | keyvalue ;let i = index">
+      <div class="box pointer depatments"> 
+        <div class="FormControl element">{{ell.key}}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-9">
+    <div class="elementlist depats">
+      <div class="depatmentdetails boxs">
+        <label class=""><h2>Acting</h2></label>
+        <label class="pointer" style="color: #0095fc;float: right;font-size: 14px;margin-top: 10px;">+ Add CrewList</label>
+
+        <table class="table" id="testing">
+          <thead>
+              <tr>
+                <th style="padding:10px;min-width: 150px;">Category</th>
+                <th style="padding:10px;min-width: 100px;">Artist</th>
+                <th style="padding:10px;min-width: 100px;">Email</th>
+                <th style="padding:10px;min-width: 100px;">Phone</th>
+                <th style="padding:10px;min-width: 50px;">Tier</th>
+                <th style="padding:10px;min-width: 150px;">Perday Cost</th>
+                <th style="padding:10px;text-align: center;">Action</th>
+              </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let CrewCat of CategoryList">
+              <td>{{CrewCat.Category}}</td>
+              <td>{{CrewCat.ArtistName}}</td>
+              <td>{{CrewCat.Email}}</td>
+              <td>{{CrewCat.Phone}}</td>
+              <td>{{CrewCat.Tier}}</td>
+              <td>{{CrewCat.Price}}</td>
+              <td></td>
+            </tr>
+          </tbody>
+        </table>
+
+      </div>
+  </div>
+</div>
+
+
+
+<div class="row" style="display: none;">
   <div class="col-3 panel-overflow scrolls element-holder">
 
     <div class="">
@@ -150,7 +200,14 @@
                           <span class="txt" *ngIf="crewCat.SundayCost"><b>Sunday-</b></span><span *ngIf="crewCat.SundayCost" style="margin-left:1px;">Rs.{{crewCat.SundayCost}}.00<br></span>
                         </td>
                         <td style="padding:2px;text-align: center;">
-                          <span class="btn" [satPopoverAnchor]="CategoryPopover" (click)="CategoryPopover.open()"><mat-icon style="color: #0095fc;font-size: 22px !important;">edit</mat-icon></span>
+                          <span class="btn" [satPopoverAnchor]="CategoryPopover" (click)="CategoryPopover.open()">
+                            <mat-icon title="Edit" style="color: #0095fc;font-size: 18px !important;">edit</mat-icon>
+                            
+                          </span>
+                          <span>
+                            <mat-icon (click)="cloneCategory(crewCat)" title="Clone" style="color: #0095fc;font-size: 18px !important; ">file_copy</mat-icon>
+                            <!-- <mat-icon title="Clone" style="color: #0095fc;font-size: 18px !important; ">control_point_duplicate</mat-icon> -->
+                          </span>
                           <sat-popover #CategoryPopover hasBackdrop forceAlignment>
                               <form class="example-form">
                               <div class="panel-default" id="popupclose" style="width: 500px;margin-left: -279px;">

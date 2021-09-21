@@ -17,7 +17,7 @@ import { KeyObject } from 'crypto';
 export class CrewlistComponent implements OnInit {
 
   elearray :any =[];
-;
+
   displayMode: number;
   color :string;
   modalReference: any;
@@ -53,12 +53,20 @@ export class CrewlistComponent implements OnInit {
    crewarraylist: any =[];
    FinalCrewlist: any =[];
 
+   DepartmentData: any =[];
+   CrewlistData: any =[];
+   CategoryList: any =[];
+
 
    ngOnInit(): void {
     this.project_id = localStorage.getItem('projectId');
     this.document_id = localStorage.getItem('documentId');
     this.document_name = localStorage.getItem('documentName');
     this.moduleInnerLoading = true;
+
+    this.fetchCrewlist('Acting');
+    /* 
+    
     this.projectService.fetchDocumentsbyid(this.document_id)
 
     // this.BreakdownService.FetchSceneNameList("5f72d12c758caa01ed17a35e", "5f87eaf8ae92932dd807e7e7", businessId)
@@ -122,11 +130,60 @@ export class CrewlistComponent implements OnInit {
             }
         });
 
-    });
+      }); */
     ///////Depatment Search//////////
    // $("#depatmentsearch").trigger("click");
 
   }
+
+  // FETCHING CREWLIST
+  fetchCrewlist(Dept) {
+    this.projectService.fetchDocumentsbyid(this.document_id)
+    .subscribe(
+      data => {
+        const CrewlistArry = data.response.crewlist;
+        console.log("Printing CrewlistArry: ", CrewlistArry);
+
+        const grouped = groupBy(CrewlistArry, crews => crews.Department);
+        let FinalCrewListArry = [];
+        grouped.forEach((item) => {
+          FinalCrewListArry[item[0].Department] = item;
+          // FinalCrewListArry.push(item);
+        });
+        // console.log("Printing FinalCrewListArry: ", FinalCrewListArry);
+        this.CrewlistData = CrewlistArry;
+        this.DepartmentData = FinalCrewListArry;
+
+
+        function groupBy(list, keyGetter) {
+          const map = new Map();
+          list.forEach((item) => {
+              const key = keyGetter(item);
+              const collection = map.get(key);
+              if (!collection) {
+                  map.set(key, [item]);
+              } else {
+                  collection.push(item);
+              }
+          });
+          return map;
+        }
+
+
+        this.moduleInnerLoading = false;
+        this.ShowDeptCategories(Dept);
+      });
+  }
+
+  ShowDeptCategories(Dept) {
+    console.log("Printing CrewlistData: ",this.CrewlistData);
+    this.CategoryList = this.CrewlistData.filter((Crew)=>(Crew.Department == Dept));
+    console.log("Printing Category List: ", this.CategoryList);
+    // let AllDeptData = this.AllDeptData;
+  }
+
+
+  /*
   beforeUnloadHandler(event) {
     if (this.FinalCrewlist) {
       return false;
@@ -140,13 +197,13 @@ export class CrewlistComponent implements OnInit {
     } else {
       return true;
     }
-  }
+  } */
   depatmentlist(obj){
-  $('.depatments').attr('style','background-color: f7f7f7 !important;color: #47404f !important');
-  $('#depatments_'+obj).attr('style','background-color: #0095fc !important;color: #fff !important');
-  $('.depatmentdetails').attr('style','display: none !important');
-  $('#depatmentdetails_'+obj).attr('style','display: block !important');
- }
+    $('.depatments').attr('style','background-color: f7f7f7 !important;color: #47404f !important');
+    $('#depatments_'+obj).attr('style','background-color: #0095fc !important;color: #fff !important');
+    $('.depatmentdetails').attr('style','display: none !important');
+    $('#depatmentdetails_'+obj).attr('style','display: block !important');
+  }
 
   editCategory(id,Category:string,ArtistName:string,Email:string,Phone:string,Tier:string,Price:string,Department:string,Duble:string,Spciel:string,Sunday:string) {
     var catId = id;
@@ -282,6 +339,85 @@ export class CrewlistComponent implements OnInit {
     }, (reason) => {
       this.closeResult = `Dismissed ${this.getDismissReason(reason)}`;
     });
+  }
+
+  cloneCategory(CategoryDetails) {
+
+    let CatId = CategoryDetails.Id;
+    // this.projectService.fetchCategoryDetailsById(this.document_id, CategoryId, )
+    this.projectService.fetchDocumentsbyid(this.document_id)
+    .subscribe(
+      data => {
+        let CrewList = data.response.crewlist;
+        let CurrentCategory = CrewList.find((c) =>(c.Id == CatId));
+
+        // ASSIGNING VALUES TO CREW LIST ARRAY
+        // let ClonedCrew = [];
+        let ClonedCrew = {
+            Id: this.elementlength + 1,
+            Category: CurrentCategory.Category,
+            Department: CurrentCategory.Department,
+            Tier: CurrentCategory.Tier,
+            ArtistName: '',
+            Email: '',
+            Phone: '',
+            // DoubleCost: CurrentCategory.DoubleCost,
+            // SpecialCost: CurrentCategory.SpecialCost,
+            // SundayCost: CurrentCategory.SundayCost,
+            // costStatus: CurrentCategory.costStatus,
+            Price: CurrentCategory.Price
+        }
+
+        console.log("Printing Current Crewlist: ", ClonedCrew);
+        this.projectService.cloneCrewCategory(this.document_id, ClonedCrew)
+        .subscribe(
+            data => {
+              console.log("Printing Cloned Ret Data: ", ClonedCrew);
+            },
+            error => {
+                this.loading = false;
+            });
+
+
+      },
+      error => {
+          // this.loading = false;
+      }
+    );
+
+    // CREATE DUPLICATE ENTRY BY UPDATING THE DOCUMENT CREWLIST ARRAY
+    /* 
+    this.crewlist.push(
+      {
+        Id: this.elementlength + 1,
+        Category: this.crewFormControl.value,
+        Department: this.crewDepartmentFormControl,
+        Tier: this.crewTierFormControl.value,
+        ArtistName: this.crewArtistFormControl.value,
+        Email: this.crewEmailFormControl.value,
+        Phone: this.crewPhoneFormControl.value,
+        Duble: this.crewDubleCostFormControl.value,
+        Spciel: this.crewSpcielCostFormControl.value,
+        Sunday: this.crewSundayCostFormControl.value,
+        costStatus: 1,
+        Price: this.crewCost,
+      }
+    )
+    this.projectService.updateDocumentCrewlistById(this.document_id, this.crewlist)
+    .subscribe(
+        data => {
+            console.log(data);
+            if(data.success == true) {
+                this.toastr.success(data.msg, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
+                this.modalReference.close('added');
+                this.ngOnInit();
+                //window.location.reload();
+            }
+            this.loading = false;
+        },
+        error => {
+            this.loading = false;
+        }); */
   }
 
   private getDismissReason(reason: any): string {

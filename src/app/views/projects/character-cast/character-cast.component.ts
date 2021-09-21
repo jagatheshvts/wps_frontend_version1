@@ -49,9 +49,18 @@ export class CharactercastComponent implements OnInit {
     this.document_id = localStorage.getItem('documentId');
     this.document_name = localStorage.getItem('documentName');
 
+    this.fetchCharacters();
 
 
 
+    
+
+
+
+  }
+
+  //
+  fetchCharacters() {
     this.projectService.fetchDocumentsbyid(this.document_id)
 
     // this.BreakdownService.FetchSceneNameList("5f72d12c758caa01ed17a35e", "5f87eaf8ae92932dd807e7e7", businessId)
@@ -106,9 +115,6 @@ export class CharactercastComponent implements OnInit {
           });
           return map;
       }
-
-
-
   }
 
   editactorartist(artistData) {
@@ -145,6 +151,7 @@ console.log('characters',this.characters);
       data => {
         console.log('semo',data);
           if(data.success == true) {
+              this.fetchCharacters();
               this.toastr.success(data.msg, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
 
           }

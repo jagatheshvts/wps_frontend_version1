@@ -20,7 +20,7 @@
                   <mat-checkbox class="example-margin" [(ngModel)]="ChkCstMem" (change)="sceneElements()">Elements</mat-checkbox><br>
 
                   <!-- <mat-checkbox class="example-margin" [(ngModel)]="ChkScBrk" (change)="sceneBreak()">Scene Break</mat-checkbox><br> -->
-                  <!--<mat-checkbox class="example-margin" [(ngModel)]="ChkSlBrk" (change)="sluglineBreak()">Slugline Break</mat-checkbox><br>-->
+                  <mat-checkbox class="example-margin" [(ngModel)]="ChkSlBrk" (change)="sluglineBreak()">Slugline Break</mat-checkbox><br>
 
               </section>
           </mat-menu>
@@ -33,7 +33,7 @@
 
              <button class="btn dots" [matMenuTriggerFor]="menu">ooo</button>
              <mat-menu #menu="matMenu">
-                  <button mat-menu-item style="outline: none;" (click)="printToCart('printSectionId')">
+                  <button mat-menu-item style="outline: none;" (click)="printToCart('print_shot')">
                   <!-- <button mat-menu-item style="outline: none;" (click)="printPage()"> -->
                       <mat-icon>print</mat-icon>
                       <span>PRINT</span>
@@ -57,7 +57,7 @@
 <div class ="col-md-12 row" >
 
   <div class="col-md-8"  style="width: 90%; float:left;" >
-      <div class="preview-callsheet centering website-font" id="print_script">
+      <div class="preview-callsheet centering website-font" id="print_shot">
           <div class="header-info clearfix">
               <div class="branded-logo" style="display: none">
                   <div>
@@ -234,46 +234,14 @@
 
                         </div>
                     </div>
+                    <div *ngIf="sluglinePageBreak" class="view-page-break hidden-xs with-long-margin">
+                        <p style="page-break-after: always;"></p>
+                    </div>
                     
 
                 </div>
             </div>
 
-          <div class="modal-body"  *ngFor="let scene of scenesList; let i = index" style="display: none;">
-              <div *ngFor="let slugline of scene.scene_body; let sl_key = index" id="slugline_{{slugline.slugline_heading.numbering}}" class="clear-both" style="padding-bottom: 34px;">
-                  <div class="row slugline-info">
-                      <div class="col-md-12 no-padding indent-both">
-                          <!-- {{slugline.slugline_heading.content.en}} -->
-                          <!-- SC {{scene.scene_heading.numbering}} &nbsp; {{slugline.slugline_heading.setting.en}}  -->
-                          <h4 class="font-14 text-bold m-b-5 custom-padding no-margin-bottom  semi-letter-spacing border-bottom-black text-uppercase">{{slugline.slugline_heading.context.en}} {{slugline.slugline_heading.setting.en}} - {{slugline.slugline_heading.sequence.en}} </h4>
-                      </div>
-                  </div>
-
-
-                  <div class="row slugline-info indent-both" *ngIf="sceneInfo">
-                      <div class="col-md-1 col-print-1 padding-10 text-center" style="background-color: aquamarine; ">
-                          <h1 class="no-margin-bottom">{{scene.scene_heading.numbering}}.{{slugline.slugline_heading.numbering}}</h1>
-                      </div>
-                      <div class="col-md-10 col-print-10">
-                          <div class="row m-t-10">
-                              <span class="font-14 semi-letter-spacing custom-padding full-width pull-left">{{slugline_synopsis[sl_key]}}</span>
-                              <div class="row col-md-5 col-print-5">
-                                  <span class="material-icons" style="font-size: 18px; padding: 2px 4px 0px 0px;">location_on</span>
-                                  <h5 class="semi-bold text-uppercase">{{slugline.slugline_locations[0]}}</h5>
-                              </div>
-                          </div>
-
-                      </div>
-                  </div>
-                  
-                  
-
-
-
-
-
-                </div>
-          </div>
       </div>
   </div>
 
@@ -371,6 +339,7 @@
       <div class="container content-right">
           <div class="scene-selection">
               <div class="elementsname-list">
+                 <mat-checkbox class="example-margin no-margin-bottom" [(ngModel)]="selectAllSlugline" (click)="selectAllOption()" ></mat-checkbox>Select All
                   <table *ngFor="let scene of scenesList;" >
                       <tr  *ngFor="let slugline of scene.scene_body; let i = index;" (click)="setRow(slugline.slugline_heading.numbering)" [ngClass]="{'highlight': selectedIndex === slugline.slugline_heading.numbering}">
                           <td id="sluglinelist-checkbox" style="width: 10%;">

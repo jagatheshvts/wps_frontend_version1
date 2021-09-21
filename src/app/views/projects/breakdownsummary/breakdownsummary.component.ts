@@ -56,7 +56,7 @@ export class BreakdownsummaryComponent implements OnInit {
   elements: boolean=false
   sceneInfo: boolean=false
   notes: boolean=false
-  sl_scripts: boolean=true
+  sl_scripts: boolean=false
   elm_extras: boolean=true
   elm_stunts: boolean=true
   elm_costumes: boolean=true
@@ -78,6 +78,8 @@ export class BreakdownsummaryComponent implements OnInit {
   ignoreSlugline: boolean=false;
   AllSluglines: any = [];
   // CheckedSlugline: boolean=true;
+  removedHeaderHtml: string = "";
+  selectedSluglineContent: any = "";
 
   el_extras :any = [];
   el_stunts :any = [];
@@ -134,7 +136,7 @@ export class BreakdownsummaryComponent implements OnInit {
     this.ChkScNts = true;
     this.ChkScBrk = true;
     this.ChkSlBrk = true;
-    this.ChkSlScrp = false;
+    this.ChkSlScrp = true;
     this.sceneDetails();
     this.sceneElements();
     this.sceneNotes();
@@ -297,6 +299,8 @@ export class BreakdownsummaryComponent implements OnInit {
             this.documentName = this.dbScenesObject.documentname; 
             this.sceneCount = this.scenesList.length;
             
+            // this.selectedSluglineContent =  this.removeHeaderDiv(this.scenesList[0].scene_body[0].slugline_breakdown_htmlcontent);
+            
             this.AllSluglines = [];
             for(let SceneObject of this.scenesList) {
               let SceneBody = SceneObject.scene_body;
@@ -307,6 +311,10 @@ export class BreakdownsummaryComponent implements OnInit {
                 Sluglines.checked = true;
                 this.AllSluglines.push(Sluglines);
                 
+                // var Decrypted_Slugline_Scripts = this.EncryptService.get(environment.wpsEncryptKey, Sluglines.slugline_breakdown_htmlcontent);
+                var Decrypted_Slugline_Scripts =  this.removeHeaderDiv(Sluglines.slugline_breakdown_htmlcontent);
+                // var finalScript = this.sanitized.bypassSecurityTrustHtml(Decrypted_Slugline_Scripts);
+                Sluglines.Scripts = Decrypted_Slugline_Scripts;
                 
                 for(let SluglineBody of Sluglines.slugline_body) {
                   
@@ -335,6 +343,8 @@ export class BreakdownsummaryComponent implements OnInit {
                     // this.slugline_synopsis[sl_key] = Decrypted_Slugline_Synopsis; 
                     Sluglines.Synopsis = Decrypted_Slugline_Synopsis;
                   }
+
+                  
                 }
                 sl_key++;
               }
@@ -366,6 +376,28 @@ export class BreakdownsummaryComponent implements OnInit {
         // this.enableClickForRevisionDivs();
       }
     );
+  }
+
+  removeHeaderDiv(slugline_breakdown_htmlcontent) {
+    var parentObject = this;
+    //Removing Header div from html content
+    var el = document.createElement('div');
+    el.innerHTML = this.EncryptService.get(environment.wpsEncryptKey, slugline_breakdown_htmlcontent);
+    el.querySelectorAll('div').forEach(function (item, index) {
+      if (item.className == "divblottype_0") {
+        parentObject.removedHeaderHtml = item.outerHTML;
+        item.parentNode.removeChild(item);
+      } else if (item.className == "divblottype_7") {
+        parentObject.removedHeaderHtml = item.outerHTML;
+        item.parentNode.removeChild(item);
+      } else if (item.className == "divblottype_8") {
+        parentObject.removedHeaderHtml = item.outerHTML;
+        item.parentNode.removeChild(item);
+      }
+    });
+    //console.log(parentObject.removedHeaderHtml);
+    return el.innerHTML;
+    //Removing Header div from html content
   }
 
   printPage() {
