@@ -22,7 +22,11 @@
           "builder": "@angular-devkit/build-angular:browser",
           "options": {
             "allowedCommonJsDependencies": [
-              "highlight.js"
+              "highlight.js",
+              "@babel/runtime-corejs3",
+              "crypto-js",
+              "canvg",
+              "jquery"
             ],
             "outputPath": "dist/story-writing",
             "index": "src/index.html",
