@@ -2,15 +2,18 @@
     <div class="spinner spinner-bubble spinner-bubble-primary mr-3"></div>
 </div>
 <!-- <div class="row"> -->
+    <div class="container-fluid">
         <div class="col-md-12 row" >
             <div class="col-md-7 breadcrumb">
-              <h1>Documents</h1>
+              <!-- <h1>Documents</h1> -->
+              <i _ngcontent-kox-c126="" class="i-Computer-Secure nav-icon font-24 text-bold-md padding-9 border-grey grey-icon"></i>
               <ul>
-                <li><a href="../#/projects">Project</a></li>
-                <li><a class="activepage">Document</a></li>
+                <!-- <li><a class="font-16 blue-txt" href="../#/projects">Projects</a></li> -->
+                <li><a class="font-16 blue-txt" href="{{'../../#/projects/' + project_id + '/documents;data=WritePlan'}}">Jotha Akbar</a></li>
+                <li><a class="font-16 ">Documents</a></li>
               </ul>
             </div>
-                <div class="col-md-5 text-right" >
+                <div class="col-md-5 text-right custom-white-space" >
 
                     <button  ejs-class="btnclass btn btn-outline-secondary" tooltip tooltip-placement="bottom" class="butcss1"
                     (click)="open(template)" *ngIf="isButtonVisible">
@@ -42,6 +45,7 @@
                     -->
                 </div>
         </div>
+    </div>
     <!-- </div> -->
 
 
@@ -116,7 +120,7 @@
 </div>
 
 
-<div class="main-content disp">
+<div class="main-content disp container-panel">
     <div appsidebarcontainer="" class="card chat-sidebar-container sidebar-container">
         <div class="border-bottom">
             <div class="row header">

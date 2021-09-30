@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { NgbModal,ModalDismissReasons } from '@ng-bootstrap/ng-bootstrap';
-import { FormControl,Validators } from '@angular/forms';
+import { FormGroup, FormControl,Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { ProjectService } from '@app/shared/services/project.service';
@@ -16,6 +16,7 @@ import { KeyObject } from 'crypto';
 
 export class CrewlistComponent implements OnInit {
 
+  
   elearray :any =[];
 
   displayMode: number;
@@ -56,6 +57,11 @@ export class CrewlistComponent implements OnInit {
    DepartmentData: any =[];
    CrewlistData: any =[];
    CategoryList: any =[];
+   CurrentDept: string;
+   LastElement: string;
+
+  //  FixedPayment: boolean = true;
+  //  DailyBeta: boolean = true;
 
 
    ngOnInit(): void {
@@ -64,7 +70,9 @@ export class CrewlistComponent implements OnInit {
     this.document_name = localStorage.getItem('documentName');
     this.moduleInnerLoading = true;
 
-    this.fetchCrewlist('Acting');
+    this.CurrentDept = 'Acting';
+    this.fetchCrewlist(this.CurrentDept);
+
     /* 
     
     this.projectService.fetchDocumentsbyid(this.document_id)
@@ -150,9 +158,18 @@ export class CrewlistComponent implements OnInit {
           FinalCrewListArry[item[0].Department] = item;
           // FinalCrewListArry.push(item);
         });
-        // console.log("Printing FinalCrewListArry: ", FinalCrewListArry);
+        console.log("Printing FinalCrewListArry: ", FinalCrewListArry);
         this.CrewlistData = CrewlistArry;
         this.DepartmentData = FinalCrewListArry;
+        
+        // let LastElement = FinalCrewListArry.sort((a, b) => a.Category - b.Category);
+        // let newarr = FinalCrewListArry.sort((a, b) => a.Category - b.Category);
+
+        /* SORTING ARRAY TO GET LAST ELEMENT [LATEST CATEGORY ID] TO SAVE NEXT CAT ID */
+        var sortedCategoryById = CrewlistArry.sort(function(a,b){
+          return b.Id >a.Id?1:b.Id <a.Id?-1:0
+        })
+        this.LastElement = sortedCategoryById[0].Id;
 
 
         function groupBy(list, keyGetter) {
@@ -176,10 +193,16 @@ export class CrewlistComponent implements OnInit {
   }
 
   ShowDeptCategories(Dept) {
-    console.log("Printing CrewlistData: ",this.CrewlistData);
+    this.CurrentDept = Dept;
+            
+    // console.log("Printing CrewlistData: ",this.CrewlistData);
     this.CategoryList = this.CrewlistData.filter((Crew)=>(Crew.Department == Dept));
-    console.log("Printing Category List: ", this.CategoryList);
-    // let AllDeptData = this.AllDeptData;
+    // console.log("Printing Category List: ", this.CategoryList);
+    var sortedCategory = this.CategoryList.sort(function(a,b){
+      return a.Category >b.Category?1:a.Category <b.Category?-1:0
+    });
+
+    console.log("Printing CatList: ", this.CategoryList);
   }
 
 
@@ -205,14 +228,36 @@ export class CrewlistComponent implements OnInit {
     $('#depatmentdetails_'+obj).attr('style','display: block !important');
   }
 
-  editCategory(id,Category:string,ArtistName:string,Email:string,Phone:string,Tier:string,Price:string,Department:string,Duble:string,Spciel:string,Sunday:string) {
+  editCategory(CrewCat) {
+
+    console.log(CrewCat);
+
+    this.projectService.updateDocumentCategoryById(this.project_id,this.document_id,CrewCat)
+    .subscribe(
+      data => {
+          if(data.success == true) {
+              this.toastr.success(data.msg, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
+              // this.ngOnInit();
+              this.fetchCrewlist(this.CurrentDept);
+              $('#popupclose').css('display','none');
+          }
+          this.loading = false;
+      },
+      error => {
+          this.loading = false;
+      });
+    return false;
+  }
+
+  editCategory_v1(id,Category:string,ArtistName:string,Email:string,Phone:string,Tier:string,Price:string,Department:string,Duble:string,Spciel:string,Sunday:string) {
     var catId = id;
     this.projectService.updateDocumentCategory(this.project_id,this.document_id,catId,Category,ArtistName,Email,Phone,Department,Tier,Price,Duble,Spciel,Sunday)
     .subscribe(
       data => {
           if(data.success == true) {
               this.toastr.success(data.msg, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
-              this.ngOnInit();
+              // this.ngOnInit();
+              this.fetchCrewlist(this.CurrentDept);
               $('#popupclose').css('display','none');
           }
           this.loading = false;
@@ -224,6 +269,18 @@ export class CrewlistComponent implements OnInit {
   }
   closepop(){
     $("#popupclose").hide();
+  }
+
+  SelectFixedPayment(IsFixedPayment, CatgIndx){
+    console.log(this.CategoryList);
+    this.CategoryList[CatgIndx].IsFixedPayment = IsFixedPayment;
+    // this.FixedPayment = IsFixedPayment;
+    // setTimeout(x => console.log("Printing FixedPayment After: ", this.FixedPayment), 50);
+  }
+  SelectDailyPayment(IsDailyBeta, CatgIndx){
+    this.CategoryList[CatgIndx].IsDailyBeta = IsDailyBeta;
+    // this.DailyBeta = IsDailyBeta;
+    // setTimeout(x => console.log("Printing DailyBeta After: ", this.DailyBeta), 50);
   }
 
 
@@ -262,14 +319,16 @@ export class CrewlistComponent implements OnInit {
         Price: this.crewCost,
       }
     )
-    this.projectService.updateDocumentCrewlistById(this.document_id, this.crewlist)
+    // this.projectService.updateDocumentCrewlistById(this.document_id, this.crewlist)
+    this.projectService.cloneCrewCategory(this.document_id, this.crewlist)
     .subscribe(
         data => {
             console.log(data);
             if(data.success == true) {
                 this.toastr.success(data.msg, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
                 this.modalReference.close('added');
-                this.ngOnInit();
+                this.fetchCrewlist(this.crewDepartmentFormControl);
+                // this.ngOnInit();
                 //window.location.reload();
             }
             this.loading = false;
@@ -342,7 +401,7 @@ export class CrewlistComponent implements OnInit {
   }
 
   cloneCategory(CategoryDetails) {
-
+    
     let CatId = CategoryDetails.Id;
     // this.projectService.fetchCategoryDetailsById(this.document_id, CategoryId, )
     this.projectService.fetchDocumentsbyid(this.document_id)
@@ -354,9 +413,9 @@ export class CrewlistComponent implements OnInit {
         // ASSIGNING VALUES TO CREW LIST ARRAY
         // let ClonedCrew = [];
         let ClonedCrew = {
-            Id: this.elementlength + 1,
-            Category: CurrentCategory.Category,
+            Id: this.LastElement + 1,
             Department: CurrentCategory.Department,
+            Category: CurrentCategory.Category,
             Tier: CurrentCategory.Tier,
             ArtistName: '',
             Email: '',
@@ -373,6 +432,7 @@ export class CrewlistComponent implements OnInit {
         .subscribe(
             data => {
               console.log("Printing Cloned Ret Data: ", ClonedCrew);
+              this.fetchCrewlist(CurrentCategory.Department);
             },
             error => {
                 this.loading = false;

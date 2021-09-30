@@ -156,19 +156,19 @@
                                 </h4>
                                 <div>
                                     <span class="font-14 semi-letter-spacing custom-padding full-width pull-left text-capitalize">
-                                    <label style="margin: 0px;"
+                                    <label style="margin: 0px; width: 100%;"
                                         *ngFor="let camheg of list.shotType.shottype.cameraheight.options[0]; let i = index" class="listlbl">
                                         <span><span>- </span>{{camheg}}</span>
                                     </label>
-                                    <label style="margin: 0px;"
+                                    <label style="margin: 0px; width: 100%;"
                                         *ngFor="let dutchangle of list.shotType.shottype.dutchangle.options[0]; let i = index" class="listlbl">
                                         <span><span>- </span>{{dutchangle}}</span>
                                     </label>
-                                    <label style="margin: 0px;"
+                                    <label style="margin: 0px; width: 100%;"
                                         *ngFor="let focus_dof of list.shotType.shottype.focus_dof.options[0]; let i = index" class="listlbl">
                                         <span><span>- </span>{{focus_dof}}</span>
                                     </label>
-                                    <label style="margin: 0px;" *ngFor="let framing of list.shotType.shottype.framing.options[0]; let i = index"
+                                    <label style="margin: 0px; width: 100%;" *ngFor="let framing of list.shotType.shottype.framing.options[0]; let i = index"
                                         class="listlbl">
                                         <span><span>- </span>{{framing}}</span>
                                     </label>
@@ -188,6 +188,92 @@
                                     </span>
                                 </div>
                             
+                                </div>
+                            
+                                <!-- VFX -->
+                                <div class="col-md-4 col-print-4 custom-margin min-height-50"
+                                *ngIf="list.shotType.vfx.vfx.options[0] != ''">
+                                    <h4 class="font-14 semibold m-b-5 custom-padding semi-letter-spacing border-bottom-grey text-uppercase">VFX
+                                    </h4>
+                                    <div>
+                                        <span class="font-14 semi-letter-spacing custom-padding full-width pull-left text-capitalize">
+                                            <label style="margin: 0px; width: 100%;"
+                                                *ngFor="let vfx of list.shotType.vfx.vfx.options[0]; let i = index" class="listlbl">
+                                                <span><span>- </span>{{vfx}}</span>
+                                            </label>
+                                            <!-- <label class="listlbl">{{list.shotType.vfx.vfx.options[0]}}</label> -->
+                                        </span>
+                                    </div>                            
+                                </div>
+                                
+                                <!-- CAMERA -->
+                                <div class="col-md-4 col-print-4 custom-margin min-height-50"
+                                *ngIf="list.shotType.camera.camera.options[0] != ''">
+                                    <h4 class="font-14 semibold m-b-5 custom-padding semi-letter-spacing border-bottom-grey text-uppercase">CAMERA
+                                    </h4>
+                                    <div>
+                                        <span class="font-14 semi-letter-spacing custom-padding full-width pull-left text-capitalize">
+                                            <label style="margin: 0px; width: 100%;"
+                                                *ngFor="let camera of list.shotType.camera.camera.options[0]; let i = index" class="listlbl">
+                                                <span><span>- </span>{{camera}}</span>
+                                            </label>
+                                            <!-- <label class="listlbl">{{list.shotType.camera.camera.options[0]}}</label> -->
+                                        </span>
+                                    </div>                            
+                                </div>
+                                
+                                <!-- EQUIPMENTS -->
+                                <div class="col-md-4 col-print-4 custom-margin min-height-50"
+                                *ngIf="list.shotType.equipments.mechanism.options[0] && list.shotType.equipments.direction.options[0] && list.shotType.equipments.tracks.options[0] != ''">
+                                    <h4 class="font-14 semibold m-b-5 custom-padding semi-letter-spacing border-bottom-grey text-uppercase">EQUIPMENTS
+                                    </h4>
+                                    <div>
+                                        <span class="font-14 semi-letter-spacing custom-padding full-width pull-left text-capitalize">
+                                            <label style="margin: 0px; width: 100%;"
+                                                *ngFor="let eqp_mechanism of list.shotType.equipments.mechanism.options[0]; let i = index" class="listlbl">
+                                                <span><span>- </span>{{eqp_mechanism}}</span>
+                                            </label>
+                                            <label style="margin: 0px; width: 100%;"
+                                                *ngFor="let eqp_direction of list.shotType.equipments.direction.options[0]; let i = index" class="listlbl">
+                                                <span><span>- </span>{{eqp_direction}}</span>
+                                            </label>
+                                            <label style="margin: 0px; width: 100%;"
+                                                *ngFor="let eqp_tracks of list.shotType.equipments.tracks.options[0]; let i = index" class="listlbl">
+                                                <span><span>- </span>{{eqp_tracks}}</span>
+                                            </label>
+                                        </span>
+                                    </div>                            
+                                </div>
+                                
+                                <!-- LENS -->
+                                <div class="col-md-4 col-print-4 custom-margin min-height-50"
+                                *ngIf="list.shotType.lens.angleofview.options[0] && list.shotType.lens.primes.options[0] != ''">
+                                    <h4 class="font-14 semibold m-b-5 custom-padding semi-letter-spacing border-bottom-grey text-uppercase">LENS
+                                    </h4>
+                                    <div>
+                                        <span class="font-14 semi-letter-spacing custom-padding full-width pull-left text-capitalize">
+                                            <label style="margin: 0px; width: 100%;"
+                                                *ngFor="let lens_angle of list.shotType.lens.angleofview.options[0]; let i = index" class="listlbl">
+                                                <span><span>- </span>{{lens_angle}}</span>
+                                            </label>
+                                            <label style="margin: 0px; width: 100%;"
+                                                *ngFor="let lens_primes of list.shotType.lens.primes.options[0]; let i = index" class="listlbl">
+                                                <span><span>- </span>{{lens_primes}}</span>
+                                            </label>
+                                        </span>
+                                    </div>                            
+                                </div>
+                            
+                                <!-- FRAME RATE -->
+                                <div class="col-md-4 col-print-4 custom-margin min-height-50"
+                                *ngIf="list.shotType.framerate.framerate.options[0] != ''">
+                                    <h4 class="font-14 semibold m-b-5 custom-padding semi-letter-spacing border-bottom-grey text-uppercase">FRAME RATE
+                                    </h4>
+                                    <div>
+                                        <span class="font-14 semi-letter-spacing custom-padding full-width pull-left text-capitalize">
+                                            <label class="listlbl">{{list.shotType.framerate.framerate.options[0]}}</label>
+                                        </span>
+                                    </div>                            
                                 </div>
                             
                                 <div class="col-md-4 col-print-4 custom-margin min-height-50" *ngIf="list.shotType.preptime != ''">
@@ -339,7 +425,7 @@
       <div class="container content-right">
           <div class="scene-selection">
               <div class="elementsname-list">
-                 <mat-checkbox class="example-margin no-margin-bottom" [(ngModel)]="selectAllSlugline" (click)="selectAllOption()" ></mat-checkbox>Select All
+                 <mat-checkbox class="example-margin no-margin-bottom custom-spacing" [(ngModel)]="selectAllSlugline" (click)="selectAllOption()" ></mat-checkbox>Select All
                   <table *ngFor="let scene of scenesList;" >
                       <tr  *ngFor="let slugline of scene.scene_body; let i = index;" (click)="setRow(slugline.slugline_heading.numbering)" [ngClass]="{'highlight': selectedIndex === slugline.slugline_heading.numbering}">
                           <td id="sluglinelist-checkbox" style="width: 10%;">

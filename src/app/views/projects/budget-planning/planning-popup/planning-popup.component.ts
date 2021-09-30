@@ -24,6 +24,8 @@ export class PlanningPopupComponent implements OnInit {
   TotalPrice: number = 0;
   DispPrice: number = 0;
   AllDeptData: any = [];
+  DepartmentData: any = [];
+  ShotLists: any = [];
 
   @ViewChild('inputshotsize') inputshotsize: ElementRef;
   constructor(
@@ -131,16 +133,48 @@ export class PlanningPopupComponent implements OnInit {
         data => {
           // console.log('elements:',data.response.breakdown_categories);
           
-          console.log("Printing Crewlist v1:", data.response);
-          // console.log("Printing Crewlist:", data.response.crewlist);
+          console.log("Printing AssignedData:", this.AssignedData);
+          this.ShotLists = this.AssignedData.shotlist;
 
+          console.log("Printing ShotLIsts: ", this.ShotLists);
+
+          
           const CrewlistArry = data.response.crewlist;
           this.DocCrewList = CrewlistArry;
-    },
-    error => {
-        // this.loading = false;
-        alert('It Fails!!');
-    }); 
+          
+          const grouped = groupBy(CrewlistArry, crews => crews.Department);
+          let FinalCrewListArry = [];
+          grouped.forEach((item) => {
+            FinalCrewListArry[item[0].Department] = item;
+            // FinalCrewListArry.push(item);
+          });
+          // console.log("Printing FinalCrewListArry: ", FinalCrewListArry);
+          // this.CrewlistData = CrewlistArry;
+          this.DepartmentData = FinalCrewListArry;
+
+
+          function groupBy(list, keyGetter) {
+            const map = new Map();
+            list.forEach((item) => {
+                const key = keyGetter(item);
+                const collection = map.get(key);
+                if (!collection) {
+                    map.set(key, [item]);
+                } else {
+                    collection.push(item);
+                }
+            });
+            return map;
+          }
+
+          this.showdeptcategories('Acting'); // Initial Load
+
+        },
+        error => {
+            // this.loading = false;
+            alert('It Fails!!');
+        }); 
+        
 
   }
 

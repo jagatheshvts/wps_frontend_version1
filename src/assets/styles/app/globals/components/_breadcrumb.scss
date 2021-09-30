@@ -1,8 +1,9 @@
 .breadcrumb {
     background: transparent;
     align-items: center;
-    margin: 0 0 1.25rem;
-    padding: 0;
+    // margin: 0 0 1.25rem;
+    // padding: 0;
+    margin-bottom:0px !important; 
     h1 {
         font-size: 1.5rem;
         line-height: 1;
@@ -23,12 +24,14 @@
             &:after {
                 position: absolute;
                 top: -1px;
-                right: 0;
-                content: "";
+                right: 3px;
+                content: ">";
                 height: 16px;
-                width: 1px;
+                width: 0px;
+                margin-top: 2px;
                 background: $gray-600;
                 border-radius: 5px;
+                color: #B1B1B1;
             }
             &:last-child {
                 &:after {
@@ -37,6 +40,7 @@
             }
             a {
                 color: $heading;
+                margin: 0px 5px 0px 5px;
             }
         }
     }

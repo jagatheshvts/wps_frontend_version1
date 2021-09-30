@@ -1,52 +1,31 @@
 <div id="myModal">
     <div class="modal-header planning-header">
         <div class="container-fluid" >
-          <div class="col-md-12 row" >
+          <div class="col-md-12 row" *ngFor="let ShotSlugline of ShotLists; let i = index">
             <div class="col-md-2" >
               <span  class="material-icons font-12 text-bold-md">multiple_stop</span>
-              <label class="font-12 text-bold-md" style="padding: 0px 0px 0px 10px;">INT.</label>
+              <label class="font-12 text-bold-md text-uppercase" style="padding: 0px 0px 0px 10px;">{{ShotSlugline.context}}</label>
             </div>
             <div class="col-md-1" >
-              <label class="font-12 text-bold-md">SC1</label>
+              <label class="font-12 text-bold-md text-uppercase">{{ShotSlugline.sceneno}}</label>
             </div>
             <div class="col-md-1" >
-              <label class="font-12 text-bold-md">1.1</label>
+              <label class="font-12 text-bold-md text-uppercase">{{ShotSlugline.numbering}}</label>
             </div>
             <div class="col-md-3" >
-              <label class="font-12 text-bold-md">ROOPANGARH FORT</label>
+              <label class="font-12 text-bold-md text-uppercase">{{ShotSlugline.setting}}</label>
             </div>
             <div class="col-md-2" >
               <span class="material-icons font-12 text-bold-md">wb_sunny</span>
-              <label class="font-12 text-bold-md" style="padding: 0px 0px 0px 10px;">MORNING</label>
+              <label class="font-12 text-bold-md text-uppercase" style="padding: 0px 0px 0px 10px;">{{ShotSlugline.sequence}}</label>
             </div>
             <div class="col-md-3" >
               <span class="material-icons font-12 text-bold-md">place</span>
-              <label class="font-12 text-bold-md" style="padding: 0px 0px 0px 10px;">ASSIGN LOCATION</label>
+              <label class="font-12 text-bold-md text-uppercase" style="padding: 0px 0px 0px 10px;">ASSIGN LOCATION</label>
             </div>
           </div>
-          <div class="col-md-12 row" >
-            <div class="col-md-2" >
-              <span  class="material-icons font-12 text-bold-md">multiple_stop</span>
-              <label class="font-12 text-bold-md" style="padding: 0px 0px 0px 10px;">INT.</label>
-            </div>
-            <div class="col-md-1" >
-              <label class="font-12 text-bold-md">SC1</label>
-            </div>
-            <div class="col-md-1" >
-              <label class="font-12 text-bold-md">1.1</label>
-            </div>
-            <div class="col-md-3" >
-              <label class="font-12 text-bold-md">ROOPANGARH FORT</label>
-            </div>
-            <div class="col-md-2" >
-              <span class="material-icons font-12 text-bold-md">wb_sunny</span>
-              <label class="font-12 text-bold-md" style="padding: 0px 0px 0px 10px;">MORNING</label>
-            </div>
-            <div class="col-md-3" >
-              <span class="material-icons font-12 text-bold-md">place</span>
-              <label class="font-12 text-bold-md" style="padding: 0px 0px 0px 10px;">ASSIGN LOCATION</label>
-            </div>
-          </div>
+
+          
         </div>
         
     </div>
@@ -56,13 +35,16 @@
           <div class="col-md-3" >
             <label class="font-12 text-bold border-bottom">DEPARTMENTS</label>
             <div class="deptlist scroll-content">
+              <mat-radio-button *ngFor="let Crew of DepartmentData | keyvalue; let i = index" (click)="showdeptcategories(Crew.key)" >{{Crew.key}}</mat-radio-button>
+              <!--
               <mat-radio-button (click)="showdeptcategories('Acting')" >Acting</mat-radio-button>
               <mat-radio-button (click)="showdeptcategories('Art')" >Art</mat-radio-button>
               <mat-radio-button (click)="showdeptcategories('Cinematography')" >Cinematography</mat-radio-button>
               <mat-radio-button (click)="showdeptcategories('Direction')" >Direction</mat-radio-button>
               <mat-radio-button (click)="showdeptcategories('Editing')" >Editing</mat-radio-button>
               <mat-radio-button (click)="showdeptcategories('IT-Team')" >IT-Team</mat-radio-button>
-              <mat-radio-button (click)="showdeptcategories('Make Up')" >Make Up</mat-radio-button>
+              <mat-radio-button (click)="showdeptcategories('Make Up')" >Make Up</mat-radio-button> 
+              -->
             </div>
           </div>
           <div class="col-md-9 box-pannel p-t-10 panel-overflow" >

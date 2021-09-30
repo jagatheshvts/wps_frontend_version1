@@ -63,7 +63,7 @@ element.style {
     padding-left: 15px !important;
     margin-right: auto !important;
     margin-left: auto !important;
-    padding-top: 50px !important;
+    // padding-top: 50px !important;
 
 }
 
@@ -310,7 +310,7 @@ display: contents !important;
 }
 .panel-default {
     background: #FFF;
-    border: 1px solid #E1E1E1;
+    border: 1px solid #0095fc;
     width: 93%;
     height: auto;
     padding: 15px;
@@ -504,6 +504,31 @@ table {
   color: #fff !important;
 }
 
-
-
+.activeElement {
+  background-color: #0095fc !important;
+  color: #fff !important;
+}
+.text-italic { font-style: italic; }
+.text-bold { font-weight: bold; }
+.text-semi-bold { font-weight: 600; }
+.text-grey { color: #909090; }
+.blue-text { color: #909090; }
+.letter-spacing-md {letter-spacing: 0.5px; }
+.letter-spacing {letter-spacing: 1px; }
+.m-t-10 { margin-top: 10px; }
+.m-t-20 { margin-top: 20px; }
+.m-t-30 { margin-top: 30px; }
+.p-t-10 { padding-top: 10px; }
+.p-t-20 { padding-top: 20px; }
+.p-t-30 { padding-top: 30px; }
+.font-12 { font-size: 12px; }
+.font-14 { font-size: 14px; }
+.font-16 { font-size: 16px; }
+.font-18 { font-size: 18px; }
+.font-20 { font-size: 20px; }
+.full-width { width: 100%; }
+.float-left { float: left; }
+.border-grey-top { border-top: 1px solid #EEE;}
+.uppercase { text-transform: uppercase; }
+.hidden { visibility: hidden; }
 

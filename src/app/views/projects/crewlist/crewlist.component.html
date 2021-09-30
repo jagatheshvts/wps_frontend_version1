@@ -1,34 +1,44 @@
-<div class="col-md-12 row" >
-  <div class="col-md-7 breadcrumb">
-    <h1><a href="{{'../../#/projects/' + project_id + '/documents/' + document_id + '/screenplay'}}" title="">{{document_name}}</a></h1>
-    <ul>
-      <li><a href="../#/projects">Project</a></li>
-      <!-- <li><a href="{{'../../#/projects/' + project_id + '/documents/' + document_id + '/screenplay'}}" title="">Document</a></li> -->
-      <li><a href="{{'../../#/projects/' + project_id + '/documents;data=WritePlan'}}" title="">Document</a></li>
-      <li><a class="activepage">Crew list</a></li>
-    </ul>
-  </div>
-      <div class="col-md-5 text-right">
-          <button ejs-class="btnclass btn btn-outline-secondary"
-          tooltip tooltip-placement="bottom" class="butcss1" (click)="open(newcrews)">+ New Depatment</button>
+<div class="container-fluid">
+  <div class="col-md-12 row" >
+    <div class="col-md-7 breadcrumb">
+      <i _ngcontent-kox-c126="" class="i-Business-Mens nav-icon font-24 text-bold-md padding-9 border-grey grey-icon"></i>
+      <ul>
+        <!-- <li><a class="font-16 blue-txt" href="../#/projects">Projects</a></li> -->
+        <li><a class="font-16 blue-txt" href="{{'../../#/projects/' + project_id + '/documents;data=WritePlan'}}">Jotha Akbar</a></li>
+        <li><a class="font-16 blue-txt" href="{{'../../#/projects/' + project_id + '/documents/' + document_id + '/screenplay'}}" title="">{{document_name}}</a></li>
+        <li><a class="font-16 ">Crew list</a></li>
+      </ul> 
+      <!-- 
+      <h1><a href="{{'../../#/projects/' + project_id + '/documents/' + document_id + '/screenplay'}}" title="">{{document_name}}</a></h1>
+      <ul>
+        <li><a href="../#/projects">Project</a></li>
+        <li><a href="{{'../../#/projects/' + project_id + '/documents;data=WritePlan'}}" title="">Document</a></li>
+        <li><a class="activepage">Crew list</a></li>
+      </ul> 
+      -->
+    </div>
+        <div class="col-md-5 text-right custom-white-space">
+            <button ejs-class="btnclass btn btn-outline-secondary"
+            tooltip tooltip-placement="bottom" class="butcss1" (click)="open(newcrews)">+ New Depatment</button>
 
-          <!--
-          <button class="btn dots" [matMenuTriggerFor]="menu">ooo</button>
-          <mat-menu #menu="matMenu">
-              <button mat-menu-item style="outline: none;" onclick="window.print()">
-                  <mat-icon>print</mat-icon>
-                  <span>PRINT</span>
-              </button>
-              <button mat-menu-item style="outline: none;">
-                  <mat-icon>fullscreen</mat-icon>
-                  <span>Full preview</span>
-              </button>
-              <button mat-menu-item style="outline: none;">
-                  <mat-icon>help_outline</mat-icon>
-                  <span>Tutorial</span>
-              </button>
-          </mat-menu> -->
-      </div>
+            <!--
+            <button class="btn dots" [matMenuTriggerFor]="menu">ooo</button>
+            <mat-menu #menu="matMenu">
+                <button mat-menu-item style="outline: none;" onclick="window.print()">
+                    <mat-icon>print</mat-icon>
+                    <span>PRINT</span>
+                </button>
+                <button mat-menu-item style="outline: none;">
+                    <mat-icon>fullscreen</mat-icon>
+                    <span>Full preview</span>
+                </button>
+                <button mat-menu-item style="outline: none;">
+                    <mat-icon>help_outline</mat-icon>
+                    <span>Tutorial</span>
+                </button>
+            </mat-menu> -->
+        </div>
+  </div>
 </div>
 
 <ng-template #newcrews>
@@ -69,70 +79,344 @@
   </div>
 </ng-template>
 <!-- line separator -->
+<!-- 
 <div _ngcontent-qyr-c18="" class="separator-breadcrumb border-top">
 
 </div>
+-->
 
 <!-- FULL PALLETE WITH LEFT SIDE BAR CONTAINS DEPARTMENTS & RIGHT PANEL AREA WITH LIST OF CATEGORIES RELATED TO IT -->
 <div class="module-loader" *ngIf="moduleInnerLoading">
   <div class="spinner spinner-bubble spinner-bubble-primary mr-3"></div>
 </div>
 <!-- <div class="row" (window:beforeunload)="doBeforeUnload()"> -->
-<div class="row" >
-<div class="col-md-3">
-<mat-form-field style="width: 265px;">
-  <input matInput class="search" type="text" placeholder="Search..." style="width: 90%;">
-</mat-form-field>
-<span style="margin-left: -22px;">
-<mat-icon matPrefix>search</mat-icon>
-</span>
-</div>
-</div>
 
 
 
 
-<div class="row">
+
+<div class="row container-panel">
+
+  <div class="col-md-12">
+    <div class="col-md-3">
+      <mat-form-field style="width: 265px;">
+        <input matInput class="search" type="text" placeholder="Search..." style="width: 90%;">
+      </mat-form-field>
+      <span style="margin-left: -22px;">
+      <mat-icon matPrefix>search</mat-icon>
+      </span>
+    </div>
+  </div>
   <div class="col-3 panel-overflow scrolls element-holder">
     <div class="depat element" id="depatmentlists" (click)="ShowDeptCategories(ell.key)" *ngFor= "let ell of DepartmentData | keyvalue ;let i = index">
-      <div class="box pointer depatments"> 
-        <div class="FormControl element">{{ell.key}}</div>
-      </div>
+      
+        <div class="box pointer depatments" [ngClass]="{'activeElement': ell.key === CurrentDept }" *ngIf="ell.key =='Acting' || ell.key =='Cinematography' || ell.key =='Direction'"> 
+          <div class="FormControl element" >{{ell.key}}</div>
+        </div>
+    </div>
+    <div class="depat element" id="depatmentlists" (click)="ShowDeptCategories(ell.key)" *ngFor= "let ell of DepartmentData | keyvalue ;let i = index">
+        <div class="box pointer depatments" [ngClass]="{'activeElement': ell.key === CurrentDept }" *ngIf="ell.key !=='Acting' && ell.key !=='Cinematography' && ell.key !=='Direction'"> 
+          <div class="FormControl element" >{{ell.key}}</div>
+        </div>
     </div>
   </div>
   <div class="col-9">
     <div class="elementlist depats">
       <div class="depatmentdetails boxs">
-        <label class=""><h2>Acting</h2></label>
-        <label class="pointer" style="color: #0095fc;float: right;font-size: 14px;margin-top: 10px;">+ Add CrewList</label>
+        <label class=""><h2>{{CurrentDept}}</h2></label>
+        <!-- <label class="pointer" (click)="open(addnewcrew)" style="color: #0095fc;float: right;font-size: 14px;margin-top: 10px;">+ Add CrewList</label> -->
+        <label class="pointer" (click)="open(addnewcrew)" style="color: #0095fc;float: right;font-size: 14px;margin-top: 10px;">+ Add CrewList</label>
 
         <table class="table" id="testing">
           <thead>
               <tr>
-                <th style="padding:10px;min-width: 150px;">Category</th>
-                <th style="padding:10px;min-width: 100px;">Artist</th>
-                <th style="padding:10px;min-width: 100px;">Email</th>
-                <th style="padding:10px;min-width: 100px;">Phone</th>
-                <th style="padding:10px;min-width: 50px;">Tier</th>
-                <th style="padding:10px;min-width: 150px;">Perday Cost</th>
-                <th style="padding:10px;text-align: center;">Action</th>
+                <th class="letter-spacing-md" style="padding:10px;min-width: 150px;">Category</th>
+                <th class="letter-spacing-md" style="padding:10px;min-width: 200px;">Artist</th>
+                <th class="letter-spacing-md" style="padding:10px;min-width: 150px;">Perday Cost</th>
+                <th class="letter-spacing-md" style="padding:10px;text-align: center;">Action</th>
               </tr>
           </thead>
           <tbody>
-            <tr *ngFor="let CrewCat of CategoryList">
-              <td>{{CrewCat.Category}}</td>
-              <td>{{CrewCat.ArtistName}}</td>
-              <td>{{CrewCat.Email}}</td>
-              <td>{{CrewCat.Phone}}</td>
-              <td>{{CrewCat.Tier}}</td>
-              <td>{{CrewCat.Price}}</td>
-              <td></td>
+            <tr *ngFor="let CrewCat of CategoryList; let indx = index; ">
+              <td>
+                <span *ngIf="CrewCat.Category" class="letter-spacing-md full-width float-left">{{CrewCat.Category}}</span>
+                <span *ngIf="CrewCat.Tier" class="letter-spacing-md full-width float-left text-grey font-12">Tier - {{CrewCat.Tier}}</span>
+                <span class="letter-spacing-md full-width float-left text-grey font-12 hidden">Tier - {{CrewCat.Tier}}</span>
+              </td>
+              <td>
+                <span *ngIf="CrewCat.ArtistName" class="letter-spacing-md full-width float-left text-bold">{{CrewCat.ArtistName}}</span>
+                <span *ngIf="CrewCat.Email" class="letter-spacing-md full-width float-left text-semi-bold text-grey font-12">{{CrewCat.Email}}</span>
+                <span *ngIf="CrewCat.Phone" class="letter-spacing-md full-width float-left text-grey font-12 text-italic">+91 {{CrewCat.Phone}}</span>
+              </td>
+              <td><span class="letter-spacing-md">{{CrewCat.Price}}</span></td>
+              <td>
+                <span class="btn" [satPopoverAnchor]="CategoryPopover" (click)="CategoryPopover.open()">
+                  <mat-icon title="Edit" style="color: #0095fc;font-size: 18px !important;">edit</mat-icon>
+                </span>
+                <span>
+                  <mat-icon (click)="cloneCategory(CrewCat)" title="Clone" style="color: #0095fc;font-size: 18px !important;  cursor: pointer;">file_copy</mat-icon>
+                  <!-- <mat-icon title="Clone" style="color: #0095fc;font-size: 18px !important; ">control_point_duplicate</mat-icon> -->
+                </span>
+                <sat-popover #CategoryPopover hasBackdrop forceAlignment>
+                  <form class="example-form">
+                    <div class="panel-default" id="popupclose" style="width: 150%; margin-right: 25px;">
+
+
+                      <!-- <div class="row">
+                        <div class="col-md-4">
+                          <form class="crew-cost">
+                            <mat-form-field class="example-full-width matinput" >
+                                <input class="Category" matInput placeholder="Category..." name="CategoryName" [(ngModel)]="CrewCat.Category" #Category>
+                            </mat-form-field>
+                          </form>
+                        </div>
+
+                      </div> -->
+
+                      
+                      <div class="row" id="popupcloses">
+                        <div class="col-md-4">
+                          <form class="crew-cost">
+                              <mat-form-field class="example-full-width matinput" >
+                                  <input class="Category" matInput placeholder="Category..." name="InpCategory" [(ngModel)]="CrewCat.Category" #Category>
+                                  <!-- <input class="Department" hidden="true" matInput placeholder="Category..." value="{{CrewCat.Department}}" #Department> -->
+                              </mat-form-field>
+                          </form>
+                        </div>
+                        <div class="col-md-4">
+                          <form class="crew-cost">
+                              <mat-form-field class="example-full-width matinput" >
+                                  <input class="Tier" matInput placeholder="Tier..." name="InpTier" [(ngModel)]="CrewCat.Tier" id="CrewCat.Tier" #Tier>
+                                </mat-form-field>
+                          </form>
+                        </div>
+                        
+                      </div>
+                      
+                      <div class="row">
+                        <div class="col-md-4">
+                          <form class="crew-cost">
+                              <mat-form-field class="example-full-width matinput" >
+                                <input class="ArtistName" matInput placeholder="Artist Name..." name="InpArtistName" [(ngModel)]="CrewCat.ArtistName" id="CrewCat.ArtistName" #ArtistName>
+                              </mat-form-field>
+                          </form>
+                        </div>
+                        <div class="col-md-4">
+                          <form class="crew-cost">
+                              <mat-form-field class="example-full-width matinput" >
+                                  <input class="Email" matInput placeholder="Artist Email..." name="InpArtistEmail" [(ngModel)]="CrewCat.Email" id="CrewCat.Email" #Email>
+                                </mat-form-field>
+                          </form>
+                        </div>
+                        <div class="col-md-4">
+                          <form class="crew-cost">
+                              <mat-form-field class="example-full-width matinput" >
+                                  <input class="Phone" matInput placeholder="Artist Phone..." name="InpArtistPhone" [(ngModel)]="CrewCat.Phone" id="CrewCat.Phone" #Phone>
+                                </mat-form-field>
+                          </form>
+                        </div>
+                        
+                        
+                      </div>
+
+                      <div class="row border-grey-top">
+                        <div class="col-md-12">
+                          <h5 class="m-t-10 blue-txt letter-spacing-md text-semi-bold"> PAYMENT DETAILS</h5>
+                        </div>
+                        <div class="col-md-4 p-t-10">
+                          <mat-checkbox class="example-margin" name="InpIsFxdPymnt" [(ngModel)]="CrewCat.IsFixedPayment" (click)="SelectFixedPayment(CrewCat.IsFixedPayment,indx)" #fxd_pmnt >
+                            Fixed Payment
+                          </mat-checkbox>
+                        </div>
+                        <div class="col-md-4">
+                          <form class="crew-cost">
+                            <mat-form-field class="example-full-width matinput" >
+                                <input class="FixedPayment" [disabled]="!CrewCat.IsFixedPayment" matInput placeholder="Amount ..." name="InpFxdPymnt" [(ngModel)]="CrewCat.FixedSalary"  #InpFxdPymnt>
+                              </mat-form-field>
+                          </form>
+                        </div>
+                      </div>
+                      <div class="row">
+                        <div class="col-md-4 p-t-10">
+                          <mat-checkbox class="example-margin" name="InpIsDlyPymnt" [(ngModel)]="CrewCat.IsDailyBeta" (click)="SelectDailyPayment(CrewCat.IsDailyBeta,indx)" #dly_beta >
+                            Daily Beta
+                          </mat-checkbox>
+                        </div>
+                        <div class="col-md-4">
+                          <form class="crew-cost">
+                              <mat-form-field class="example-full-width matinput" >
+                                  <input class="Price" matInput [disabled]="!CrewCat.IsDailyBeta" placeholder="Single Callsheet..." name="InpSingleCallsheetPrice" [(ngModel)]="CrewCat.Price" id="{{CrewCat.Price}}" #Price>
+                                </mat-form-field>
+                          </form>
+                        </div>
+                        <div class="col-md-4">
+                          <form class="crew-cost">
+                              <mat-form-field class="example-full-width matinput" >
+                                  <input class="Phone" matInput [disabled]="DailyBeta" placeholder="Double Callsheet ..." name="InpDoubleCallsheetPrice" [(ngModel)]="CrewCat.DoubleCost" id="CrewCat.DoubleCost" #Duble>
+                                </mat-form-field>
+                          </form>
+                        </div>
+                      </div>
+                      <div class="row">
+                        <div class="col-md-4"></div>
+                        <div class="col-md-4">
+                          <form class="crew-cost">
+                              <mat-form-field class="example-full-width matinput" >
+                                  <input class="Tier" matInput [disabled]="DailyBeta" placeholder="Special Callsheet..." name="InpSpecialCallsheetPrice" [(ngModel)]="CrewCat.SpecialCost" id="CrewCat.SpecialCost" #Spciel>
+                                </mat-form-field>
+                          </form>
+                        </div>
+                        <div class="col-md-4">
+                          <form class="crew-cost">
+                              <mat-form-field class="example-full-width matinput" >
+                                  <input class="sunday" matInput [disabled]="DailyBeta" placeholder="Sunday Callsheet..." name="InpSundayCallsheetPrice" [(ngModel)]="CrewCat.SundayCost" id="CrewCat.SundayCost" #Sunday>
+                                </mat-form-field>
+                          </form>
+                        </div>
+                      </div>
+                      
+                      <div class="col-sm-12">
+                          <button type="submit" mat-button class="mat-button-wrapper uppercase" (click)="editCategory(CrewCat)" style="float: right;margin-right: -17px;">Save</button>
+                          <!-- <button type="submit" mat-button class="mat-button-wrapper uppercase" (click)="editCategory(CrewCat.Id,Category.value,ArtistName.value,Email.value,Phone.value,Tier.value,Price.value,Department.value,Duble.value,Spciel.value,Sunday.value)" style="float: right;margin-right: -17px;">Save</button> -->
+                          <button type="submit" mat-button class="mat-button-wrapper uppercase" (click)="closepop()" style="float: right;">Cancel</button>
+                      </div>
+                    </div>
+                  </form>
+               </sat-popover>
+              </td>
             </tr>
           </tbody>
         </table>
 
       </div>
   </div>
+
+
+  <!-- ADD NEW CREWLIST TEMPLATE -->
+  <ng-template #addnewcrew >
+    
+
+
+
+
+    <div class="modal-content">
+    <div class="container-fluid">
+        <div class="row" style="margin-bottom: 10px;">
+            <div class="col-sm-3 card-style">
+                <div class="modal-header-content" >
+                    <div class="card-body-content">
+                        <mat-icon style="margin-left: -65px;margin-top: 110px;font-size: 80px !important;"> category</mat-icon>
+                        <h4 class="text">Create New Crew</h4>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-sm-9 card-layout-style">
+                <div class="card-content" >
+                    <div class="modal-body">
+                        <div class= "form-wrapper padding-field" >
+                          <div class="row">
+                            <div class="col-md-12">
+                            <form role="form">
+                              <fieldset class="form-group">
+                              <select [formControl]="crewDepartmentFormControl" name="crewDepartment" id="crewDepartment" name="crewDepartment" class="form-control" disabled>
+                                  <option>{{CurrentDept}}</option>
+                              </select>
+                              </fieldset>
+                            </form>
+                            </div>
+                          </div>
+                            <div class="row">
+                            <div class="col-md-6">
+                            <form class="crew-cost">
+                              <mat-form-field class="example-full-width matinput">
+                                  <input [formControl]="crewFormControl" matInput placeholder="Category" required >
+                                </mat-form-field>
+                          </form>
+                        </div>
+                        <div class="col-md-6">
+                          <form class="crew-cost">
+                            <mat-form-field class="example-full-width matinput">
+                                <input name="crewArtist" id="crewArtist" [formControl]="crewArtistFormControl" matInput placeholder="Artist" required >
+                              </mat-form-field>
+                        </form>
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-md-6">
+                        <form class="crew-cost">
+                          <mat-form-field class="example-full-width matinput">
+                              <input name="crewEmail" id="crewEmail" [formControl]="crewEmailFormControl" matInput placeholder="Email" required >
+                            </mat-form-field>
+                      </form>
+                    </div>
+                    <div class="col-md-6">
+                      <form class="crew-cost">
+                        <mat-form-field class="example-full-width matinput">
+                            <input name="crewPhone" id="crewPhone" [formControl]="crewPhoneFormControl" matInput placeholder="Phone" required >
+                          </mat-form-field>
+                    </form>
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-md-6">
+                          <form class="crew-cost">
+                              <mat-form-field class="example-full-width matinput">
+                                  <input id="crewTier" name="crewTier" id="crewTier" [formControl]="crewTierFormControl" matInput placeholder="Tier" required>
+                                </mat-form-field>
+                          </form>
+                        </div>
+                        <div class="col-md-6">
+                          <form class="crew-cost">
+                            <mat-form-field class="example-full-width matinput">
+                                <input name="crewCost" id="crewCost" [formControl]="crewCostFormControl" matInput placeholder="Single Callsheet " required >
+                              </mat-form-field>
+                        </form>
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-md-6">
+                        <form class="crew-cost">
+                          <mat-form-field class="example-full-width matinput">
+                              <input name="crewDubleCost" id="crewDubleCost" [formControl]="crewDubleCostFormControl" matInput placeholder="Duble Callsheet " required >
+                            </mat-form-field>
+                      </form>
+                    </div>
+                    <div class="col-md-6">
+                      <form class="crew-cost">
+                        <mat-form-field class="example-full-width matinput">
+                            <input name="crewSpcielCost" id="crewSpcielCost" [formControl]="crewSpcielCostFormControl" matInput placeholder="Spciel Callsheet" required >
+                          </mat-form-field>
+                    </form>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-md-6">
+                    <form class="crew-cost">
+                      <mat-form-field class="example-full-width matinput">
+                          <input name="crewSundayCost" id="crewSundayCost" [formControl]="crewSundayCostFormControl" matInput placeholder="Sunday callsheet" required >
+                        </mat-form-field>
+                  </form>
+                </div>
+              </div>
+                    </div>
+                    <br>
+                <div class="col-sm-12 modal-footer">
+                    <button type="button"  class="butcss1-1" (click)="createcrew(crewFormControl)" style="float: right;">
+                        Add CrewList
+                    </button>
+
+                </div>
+
+                 </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+  </div>
+  </ng-template>
+
 </div>
 
 
@@ -205,7 +489,7 @@
                             
                           </span>
                           <span>
-                            <mat-icon (click)="cloneCategory(crewCat)" title="Clone" style="color: #0095fc;font-size: 18px !important; ">file_copy</mat-icon>
+                            <mat-icon (click)="cloneCategory(crewCat)" title="Clone" style="color: #0095fc;font-size: 18px !important;">file_copy</mat-icon>
                             <!-- <mat-icon title="Clone" style="color: #0095fc;font-size: 18px !important; ">control_point_duplicate</mat-icon> -->
                           </span>
                           <sat-popover #CategoryPopover hasBackdrop forceAlignment>
@@ -214,7 +498,7 @@
                                   <div class="row" id="popupcloses">
                                       <div class="col-md-4">
                                           <form class="crew-cost">
-                                              <mat-form-field class="example-full-width matinput" style="width:150px;">
+                                              <mat-form-field class="example-full-width matinput" >
                                                   <input class="Category" matInput placeholder="Category..." value="{{crewCat.Category}}" #Category>
                                                   <input class="Department" hidden="true" matInput placeholder="Category..." value="{{crewCat.Department}}" #Department>
                                                 </mat-form-field>
@@ -222,14 +506,14 @@
                                       </div>
                                       <div class="col-md-4">
                                         <form class="crew-cost">
-                                            <mat-form-field class="example-full-width matinput" style="width:150px;">
+                                            <mat-form-field class="example-full-width matinput" >
                                                 <input class="ArtistName" matInput placeholder="ArtistName..." value="{{crewCat.ArtistName}}" id="crewCat.ArtistName" #ArtistName>
                                               </mat-form-field>
                                         </form>
                                     </div>
                                     <div class="col-md-4">
                                       <form class="crew-cost">
-                                          <mat-form-field class="example-full-width matinput" style="width:150px;">
+                                          <mat-form-field class="example-full-width matinput" >
                                               <input class="Email" matInput placeholder="Email..." value="{{crewCat.Email}}" id="crewCat.Email" #Email>
                                             </mat-form-field>
                                       </form>
@@ -238,21 +522,21 @@
                                   <div class="row">
                                   <div class="col-md-4">
                                     <form class="crew-cost">
-                                        <mat-form-field class="example-full-width matinput" style="width:150px;">
+                                        <mat-form-field class="example-full-width matinput" >
                                             <input class="Phone" matInput placeholder="Phone..." value="{{crewCat.Phone}}" id="crewCat.Phone" #Phone>
                                           </mat-form-field>
                                     </form>
                                 </div>
                                 <div class="col-md-4">
                                   <form class="crew-cost">
-                                      <mat-form-field class="example-full-width matinput" style="width:150px;">
+                                      <mat-form-field class="example-full-width matinput" >
                                           <input class="Tier" matInput placeholder="Tier..." value="{{crewCat.Tier}}" id="crewCat.Tier" #Tier>
                                         </mat-form-field>
                                   </form>
                               </div>
                               <div class="col-md-4">
                                 <form class="crew-cost">
-                                    <mat-form-field class="example-full-width matinput" style="width:150px;">
+                                    <mat-form-field class="example-full-width matinput" >
                                         <input class="Price" matInput placeholder="Single Callsheet..." value="{{crewCat.Price}}" id="{{crewCat.Price}}" #Price>
                                       </mat-form-field>
                                 </form>
@@ -261,21 +545,21 @@
                               <div class="row">
                                 <div class="col-md-4">
                                   <form class="crew-cost">
-                                      <mat-form-field class="example-full-width matinput" style="width:150px;">
+                                      <mat-form-field class="example-full-width matinput" >
                                           <input class="Phone" matInput placeholder="Double Callsheet ..." value="{{crewCat.DoubleCost}}" id="crewCat.DoubleCost" #Duble>
                                         </mat-form-field>
                                   </form>
                               </div>
                               <div class="col-md-4">
                                 <form class="crew-cost">
-                                    <mat-form-field class="example-full-width matinput" style="width:150px;">
+                                    <mat-form-field class="example-full-width matinput" >
                                         <input class="Tier" matInput placeholder="Special Callsheet..." value="{{crewCat.SpecialCost}}" id="crewCat.SpecialCost" #Spciel>
                                       </mat-form-field>
                                 </form>
                             </div>
                             <div class="col-md-4">
                               <form class="crew-cost">
-                                  <mat-form-field class="example-full-width matinput" style="width:150px;">
+                                  <mat-form-field class="example-full-width matinput" >
                                       <input class="sunday" matInput placeholder="Sunday Callsheet..." value="{{crewCat.SundayCost}}" id="crewCat.SundayCost" #Sunday>
                                     </mat-form-field>
                               </form>

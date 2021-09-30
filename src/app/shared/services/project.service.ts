@@ -310,6 +310,14 @@ export class ProjectService {
     }
     
 
+    updateDocumentCategoryById(projectId, documentId, categoryData) {
+        return this.http.put<any>(`${environment.apiUrl}/document/updateDocumentCategoryById`, {projectId: projectId, documentId: documentId, categoryData: categoryData})
+        .pipe(map(responseData => {
+            console.log(responseData);
+            return responseData;
+        }));
+    }
+    
     updateDocumentCategory(projectId, documentId, catId, Category, ArtistName, Email, Phone, Department, Tier, Price, Duble, Spciel, Sunday) {
         return this.http.put<any>(`${environment.apiUrl}/document/updateDocumentCategory`, {projectId: projectId, documentId: documentId, catId: catId, Category: Category, ArtistName:ArtistName, Email:Email, Phone:Phone, Department:Department, Tier:Tier, Price:Price,Duble:Duble,Spciel:Spciel,Sunday:Sunday})
         .pipe(map(responseData => {

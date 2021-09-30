@@ -1483,7 +1483,7 @@ body.mobile-nav-active #mobile-nav-toggle i {
 }
 
 .breadcrumb ul li a {
-  color: #848686db !important;
+  color: #848686db;
 }
 
 .breadcrumb ul li:after {
@@ -1491,3 +1491,19 @@ body.mobile-nav-active #mobile-nav-toggle i {
   height: 12px !important;
   top: 0px !important;
 }
+
+.font-12 { font-size: 12px; }
+.font-14 { font-size: 14px; }
+.font-16 { font-size: 16px; }
+.font-18 { font-size: 18px; }
+.font-20 { font-size: 20px; }
+.font-22 { font-size: 22px; }
+.font-24 { font-size: 24px; }
+.text-bold-md {font-weight: 500; }
+.blue-txt { color: #0093ff !important; }
+.padding-9 { padding: 9px !important; }
+.grey-icon { color: #A2A2A2 !important; }
+.border-grey { border: 1px solid #DDD !important; }
+.container-panel { padding: 0rem 1rem 2rem 2rem !important; }
+.custom-white-space { padding: 1rem; }
+.fixed-position { position: fixed; }

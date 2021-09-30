@@ -17,6 +17,8 @@
 @if $enable-grid-classes {
   .container-fluid {
     @include make-container();
+    background: #FFF; 
+    // padding: 10px !important;
   }
 }
 
