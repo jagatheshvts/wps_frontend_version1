@@ -404,64 +404,26 @@ export class BreakdownsummaryComponent implements OnInit {
     window.print();
   }
   
-  selectAllOption() {
-    // alert(this.selectAllSlugline);
+  selectAllOption(isChecked) {
     setTimeout(() => {
-      
-      for(let SceneObject of this.scenesList) {
+      for (let SceneObject of this.scenesList) {
         let SceneBody = SceneObject.scene_body;
-        var sl_key = 0;
-        let Slugline_Notes = [];
-        for(let Sluglines of SceneBody) {
-          var sluglineId = Sluglines.slugline_heading.numbering;
-
-          if(this.selectAllSlugline == true){
-            // Define All Sluglines here globaly
-            Sluglines.checked = true;            
-            this.shareSlugline(sluglineId,sl_key);
-          } else if(this.selectAllSlugline == false){
-            // Define All Sluglines here globaly
-            Sluglines.checked = false;            
-            this.shareSlugline(sluglineId,sl_key);
-          }
-
-        }
+        SceneBody.forEach(Sluglines => {
+          let sluglineId = Sluglines.slugline_heading.numbering;
+          Sluglines.checked = isChecked;
+          this.shareSlugline(sluglineId, isChecked);
+        });
       }
-      
-      
-    },100);
+    }, 100);
   }
 
-
-  shareSlugline(sluglineId,i) {
-    
-    // alert(CheckedSlugline);
-    console.log('Printing AllSluglines: ',this.AllSluglines);
-    // var PrntSlugId = document.getElementById('printSlugline_'+sluglineId);
-    var PrntSlugId = document.getElementById('slugline_'+sluglineId);
-
-    if (this.AllSluglines) {
-      setTimeout(() => {
-        console.log(this.AllSluglines[i].checked);
-        if(this.AllSluglines[i].checked == true) {
-          PrntSlugId.style.display = 'block';      // Remove Class is not working in Print
-        } else {
-          PrntSlugId.style.display = 'none';       // Add Class is not working in Print
-        }
-      },100);
-      // console.log(this.AllSluglines[i].breakdown_reset);
-      // this.AllSluglines[i].checked = ! this.AllSluglines[i].checked;
-    }
-
-    
-    
-    
-    // if checkbox is selected 
-    // PrntSlugId.classList.add('exclude');
-    // else if checkbox is not selected
-    // PrntSlugId.classList.remove('exclude');
-
-    // this.ignoreSlugline = true;
+  shareSlugline(sluglineId, isChecked) {
+    var PrntSlugId = document.getElementById('slugline_' + sluglineId);
+    let allCheckedSluglines = this.AllSluglines.filter((obj) => {
+      return obj.checked == true;
+    });
+    PrntSlugId.style.display = isChecked ? 'block' : 'none'; // removeClass will not works in pdf export
+    this.selectAllSlugline = allCheckedSluglines.length == this.AllSluglines.length;
   }
 
   printToCart(printSectionId: string){

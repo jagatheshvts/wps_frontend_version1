@@ -1134,17 +1134,10 @@ export class StoryeditorComponent {
 
   static onBackspaceKey(range, context, quillEditor) {
     //if at the begining of the line dont alllow to backspace into previous block
-    var node = StoryeditorComponent.getCurrentBlot(quillEditor, range.index);
-    /*console.log(node);
-   //console.log(context);
-   //console.log(range);*/
-    //if (node && !context.empty && !context.prefix && range && range.length === 0) {
+    let node = StoryeditorComponent.getCurrentBlot(quillEditor, range.index);
     if (node && !context.prefix && range && range.length === 0) {
-      var prev = node ? node.prev : null;
-      /*console.log(prev);
-     //console.log(StoryeditorComponent.getBlotType(node));
-     //console.log(StoryeditorComponent.getBlotType(prev));*/
-      if (prev && StoryeditorComponent.getBlotType(node.domNode) !== StoryeditorComponent.getBlotType(prev.domNode)) {
+      let prev = node ? node.prev : null;
+      if (prev && (StoryeditorComponent.getBlotType(node.domNode) !== StoryeditorComponent.getBlotType(prev.domNode) || this.getBlotType(prev) == StoryeditorComponent.BlotTypes.slugline.value)) {
         return false;
       }
     }
@@ -2632,5 +2625,9 @@ export class StoryeditorComponent {
     e.target.value = '';
   }
 
+   // close the popup when click on the outside the popup
+   closePopup($event){
+    StoryeditorComponent.closePopupList();   
+  }
 
 }
