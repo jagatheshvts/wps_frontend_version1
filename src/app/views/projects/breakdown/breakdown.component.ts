@@ -75,6 +75,7 @@ export class BreakdownComponent implements OnInit {
   project_id: string = "";
   document_id: string = "";
   document_name: string = "";
+  project_name: string = "";
   allScenesList: any = [];
   selectedSceneId: any;
   selectedSceneDetails: any;
@@ -129,6 +130,7 @@ export class BreakdownComponent implements OnInit {
     this.project_id = localStorage.getItem('projectId');
     this.document_id = localStorage.getItem('documentId');
     this.document_name = localStorage.getItem('documentName');
+    setTimeout(x => { this.project_name = localStorage.getItem('projectName'); },100);
     //   this.Activatedroute.paramMap.subscribe(params => { 
     //     this.project_id = params.get('project_id'); 
     //     this.document_id = params.get('document_id'); 
@@ -977,7 +979,8 @@ export class BreakdownComponent implements OnInit {
     // the array containing our textNodes
     var textNodeList = [];
     //console.log(divNodes);
-    var treeWalker = document.createTreeWalker(divNodes, NodeFilter.SHOW_TEXT, null, false);
+    // var treeWalker = document.createTreeWalker(divNodes, NodeFilter.SHOW_TEXT, null, false);
+    var treeWalker = document.createTreeWalker(divNodes, NodeFilter.SHOW_TEXT, null);
     while (treeWalker.nextNode()) {
       textNodeList.push(treeWalker.currentNode);
     }

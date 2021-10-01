@@ -18,6 +18,7 @@
   .container-fluid {
     @include make-container();
     background: #FFF; 
+    z-index: 87;
     // padding: 10px !important;
   }
 }

@@ -109,6 +109,7 @@ export class ProjectsComponent implements OnInit {
     // Navigate to the screenplay page with extras
     this.router.navigate(['/projects/', projectId, 'documents', { data: 'WritePlan' }]);
     localStorage.setItem('projectId', projectId);
+    this.fetchProjectDetails(projectId);
   }
   Breakdowndocument (projectId) {
     /*let navigationExtras: NavigationExtras = {
@@ -200,6 +201,26 @@ export class ProjectsComponent implements OnInit {
           });
       }
     }
+  }
+
+  // FETCHING PROJECT NAME AND DETAILS 
+  fetchProjectDetails(projectId) {
+    this.projectService.fetchProjectById(projectId)
+    .subscribe(
+      data => {
+        console.log('Printing Project Details: ',data);
+        if(data.success == true) {
+          // if (data.response.length == 1) {
+            let projectName = data.response.projectname;
+            localStorage.setItem('projectName', projectName);
+          // }
+          // else{
+            // No such Document available
+          // }
+          
+        }
+      }
+    );
   }
 
 //   handleFileInput(files: FileList) {

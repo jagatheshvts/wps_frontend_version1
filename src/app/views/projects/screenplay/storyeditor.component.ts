@@ -209,7 +209,7 @@ export class StoryeditorComponent {
       this.project_id = params.get('project_id');
       this.document_id = params.get('document_id');
       //console.log("projectId =>", this.project_id , "documentId =>", this.document_id);
-    })
+    });
 
     this.fetchDocumentById();
 

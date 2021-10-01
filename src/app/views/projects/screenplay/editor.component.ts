@@ -38,6 +38,8 @@ export class EditorComponent implements OnInit {
   scenesList: any;
   project_id: string = "";
   document_id: string = "";
+  document_name: string = "";
+  project_name: string = "";
   script_created_at: string = "";
   loadEditor: boolean = false;
   userChanged: boolean = false;
@@ -67,7 +69,9 @@ export class EditorComponent implements OnInit {
   ngOnInit() {
     this.Activatedroute.paramMap.subscribe(params => {
       this.project_id = params.get('project_id');
-      this.document_id = params.get('document_id');
+      this.document_id = params.get('document_id');      
+      this.document_name = localStorage.getItem('documentName');
+      setTimeout(x => { setTimeout(x => { this.project_name = localStorage.getItem('projectName'); },100); },500);
       this.fetchScenes();
       this.fetchDocumentById();
     });

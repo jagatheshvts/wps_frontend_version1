@@ -41,6 +41,7 @@ export class BreakdownsummaryComponent implements OnInit {
   project_id: string = "";
   document_id: string = "";
   document_name: string = "";
+  project_name: string = "";
   screenplay_id: string = "";
   loadEditor: boolean = false;
   userChanged: boolean = false;
@@ -119,6 +120,7 @@ export class BreakdownsummaryComponent implements OnInit {
       this.project_id = localStorage.getItem('projectId');
       this.document_id = localStorage.getItem('documentId');
       this.document_name = localStorage.getItem('documentName');
+      setTimeout(x => { this.project_name = localStorage.getItem('projectName'); },100);
       this.fetchScenes();
     });
 

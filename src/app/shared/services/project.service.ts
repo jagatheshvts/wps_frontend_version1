@@ -43,6 +43,16 @@ export class ProjectService {
         }));
     }
 
+    fetchProjectById(projectId) {
+        const user = this.userValue;
+        return this.http.get<any>(`${environment.apiUrl}/project/projectbyid/`+ projectId)
+        //return this.http.post<any>(`${environment.apiUrl}/document/getallprojectdocument`, {project: documentId})
+        .pipe(map(responseData => {
+            // console.log(responseData);
+            return responseData;
+        }));
+    }
+
     fetchDocuments(projectId) {
         const user = this.userValue;
         return this.http.post<any>(`${environment.apiUrl}/document/getallprojectdocument`, {projectId: projectId})
@@ -61,7 +71,7 @@ export class ProjectService {
             return responseData;
         }));
     }
-
+    
     createDocument(projectId, documentname) {      
         return this.http.post<any>(`${environment.apiUrl}/document/create`, {documentname: documentname, projectId: projectId})
         .pipe(map(responseData => {

@@ -85,6 +85,7 @@ export class ShootingScheduleComponent implements OnInit {
   project_id: string;
   document_id: string;
   document_name: string;
+  project_name: string;
   businessId: string;
   screenplay_id: string = "";
   dbScenesObject = {};
@@ -387,6 +388,7 @@ export class ShootingScheduleComponent implements OnInit {
     this.project_id = localStorage.getItem('projectId');
     this.document_id = localStorage.getItem('documentId');
     this.document_name = localStorage.getItem('documentName');
+    setTimeout(x => { this.project_name = localStorage.getItem('projectName'); },100);
 
     this.navigationService.publishNavigationChange(this.project_id, this.document_id);
     this.check();

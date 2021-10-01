@@ -25,6 +25,7 @@ export class DocumentsComponent implements OnInit {
   public documentEditor: DocumentEditorComponent;
   documentList : any = [];
   project_id: string = "";
+  project_name: string = "";
   moduleInnerLoading: boolean = false;
   projectId: string = null;
   documentId: string = null;
@@ -66,6 +67,8 @@ export class DocumentsComponent implements OnInit {
     }
 
     this.projectId = localStorage.getItem('projectId');
+    setTimeout(x => { setTimeout(x => { this.project_name = localStorage.getItem('projectName'); },100); },500);
+    
     console.log(localStorage.getItem('projectId'));
 
     this.categoryFormControl = this.formBuilder.group({      

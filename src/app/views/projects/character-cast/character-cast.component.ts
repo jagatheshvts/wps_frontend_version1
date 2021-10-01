@@ -19,6 +19,7 @@ export class CharactercastComponent implements OnInit {
   document_id: string;
   scene_id:string;
   document_name: string = "";
+  project_name: string = "";
   characterNameList:any;
   modalReference: any;
   isEditing: boolean = false;
@@ -48,6 +49,7 @@ export class CharactercastComponent implements OnInit {
     this.project_id = localStorage.getItem('projectId');
     this.document_id = localStorage.getItem('documentId');
     this.document_name = localStorage.getItem('documentName');
+    setTimeout(x => { this.project_name = localStorage.getItem('projectName'); },100);
 
     this.fetchCharacters();
 

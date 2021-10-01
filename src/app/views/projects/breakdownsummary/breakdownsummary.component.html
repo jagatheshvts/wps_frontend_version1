@@ -1,58 +1,52 @@
 <!-- <link rel="stylesheet" type="text/css" href="../../../../../src/assets/css/print.css" /> -->
-    <div class="col-md-12 row" >
-        <div class="col-md-7 breadcrumb">
-            <h1><a href="{{'../../#/projects/' + project_id + '/documents/' + document_id + '/screenplay'}}" title="">{{document_name}}</a></h1>
-            <ul>
-                <li><a href="../#/projects">Project</a></li>
-                <!-- <li><a href="{{'../../#/projects/' + project_id + '/documents/' + document_id + '/screenplay'}}" title="">Document</a></li> -->
-                <li><a href="{{'../../#/projects/' + project_id + '/documents;data=WritePlan'}}" title="">Document</a></li>
-                <li><a href="../../#/projects/breakdown">breakdown</a></li>
-                <li><a class="activepage">Breakdown summary</a></li>
-            </ul>
-        </div>
-            <div class="col-md-5 text-right">  
-                
-                <button class="butcss1" [matMenuTriggerFor]="filter">Filters</button>
-                <mat-menu #filter="matMenu">
-                    <section class="example-section">
-                        <!-- <mat-checkbox class="example-margin" [(ngModel)]="ChkScDtl" (change)="sceneDetails()">Scene Details</mat-checkbox><br> -->
-                        <mat-checkbox class="example-margin" [(ngModel)]="ChkCstMem" (change)="sceneElements()">Elements</mat-checkbox><br>
-                        <mat-checkbox class="example-margin" [(ngModel)]="ChkScNts" (change)="sceneNotes()">Notes</mat-checkbox><br>
-                        <!-- <mat-checkbox class="example-margin" [(ngModel)]="ChkScBrk" (change)="sceneBreak()">Scene Break</mat-checkbox><br> -->
-                        <mat-checkbox class="example-margin" [(ngModel)]="ChkSlScrp" (change)="sluglineScripts()">Script</mat-checkbox><br>
-                        <mat-checkbox class="example-margin" [(ngModel)]="ChkSlBrk" (change)="sluglineBreak()">Slugline Break</mat-checkbox><br>
+<div class="container-fluid">
+    <div class="col-md-12 row">
+      <div class="col-md-7 breadcrumb">
+        <i _ngcontent-kox-c126="" class="i-File-Chart nav-icon ng-star-inserted font-24 text-bold-md padding-9 border-grey grey-icon"></i>
+        <ul>
+            <!-- <li><a class="font-16 blue-txt" href="../#/projects">Projects</a></li> -->
+            <li><a class="font-16 blue-txt" href="{{'../../#/projects/' + project_id + '/documents;data=WritePlan'}}">{{project_name}}</a></li>
+            <li><a class="font-16 blue-txt" href="{{'../../#/projects/' + project_id + '/documents/' + document_id + '/screenplay'}}" title="">{{document_name}}</a></li>
+            <li><a class="font-16 blue-txt" href="{{'../../#/projects/breakdown'}}" title="">Breakdown</a></li>
+            <li><a class="font-16 ">Breakdown Summary</a></li>
+        </ul>
+      </div>
+      <div class="col-md-5 text-right custom-white-space">
+        <button class="butcss1" [matMenuTriggerFor]="filter">Filters</button>
+        <mat-menu #filter="matMenu">
+            <section class="example-section">
+                <mat-checkbox class="example-margin" [(ngModel)]="ChkCstMem" (change)="sceneElements()">Elements</mat-checkbox><br>
+                <mat-checkbox class="example-margin" [(ngModel)]="ChkScNts" (change)="sceneNotes()">Notes</mat-checkbox><br>
+                <mat-checkbox class="example-margin" [(ngModel)]="ChkSlScrp" (change)="sluglineScripts()">Script</mat-checkbox><br>
+                <mat-checkbox class="example-margin" [(ngModel)]="ChkSlBrk" (change)="sluglineBreak()">Slugline Break</mat-checkbox><br>
 
-                    </section>
-                </mat-menu>
+            </section>
+        </mat-menu>
 
-                <button ejs-class="btnclass btn btn-outline-secondary"
-                tooltip tooltip-placement="bottom" class="butcss1" (click)="open(sharewindow)">Share</button>
+        <button ejs-class="btnclass btn btn-outline-secondary"
+        tooltip tooltip-placement="bottom" class="butcss1" (click)="open(sharewindow)">Share</button>
 
-                <button ejs-class="btnclass btn btn-outline-secondary" tooltip tooltip-placement="bottom"
-                class="butcss1" (click)="generatePDF()">Save pdf</button>
+        <button ejs-class="btnclass btn btn-outline-secondary" tooltip tooltip-placement="bottom"
+        class="butcss1" (click)="generatePDF()">Save pdf</button>
 
-                   <button class="btn dots" [matMenuTriggerFor]="menu">ooo</button>
-                   <mat-menu #menu="matMenu">
-                        <!-- 'printSectionId' - PRINTING HIDDEN PRINT PANEL  -->
-                        <!--<button mat-menu-item style="outline: none;" (click)="printToCart('printSectionId')">-->
+        <button class="btn dots" [matMenuTriggerFor]="menu">ooo</button>
+        <mat-menu #menu="matMenu">
+            <!-- 'printSectionId' - PRINTING HIDDEN PRINT PANEL  -->
+            <!--<button mat-menu-item style="outline: none;" (click)="printToCart('printSectionId')">-->
 
-                        <!-- 'print_script'   - PRINTING DISPLAY PANEL ITSELF  -->
-                        <button mat-menu-item style="outline: none;" (click)="printToCart('print_script')">
-                            <mat-icon>print</mat-icon>
-                            <span>PRINT</span>
-                        </button>
-                        <!--
-                        <button mat-menu-item style="outline: none;">
-                            <mat-icon>fullscreen</mat-icon>
-                            <span>Full preview</span>
-                        </button>
-                        <button mat-menu-item style="outline: none;">
-                            <mat-icon>help_outline</mat-icon>
-                            <span>Tutorial</span>
-                        </button> -->
-                    </mat-menu>
-            </div>
+            <!-- 'print_script'   - PRINTING DISPLAY PANEL ITSELF  -->
+            <button mat-menu-item style="outline: none;" (click)="printToCart('print_script')">
+                <mat-icon>print</mat-icon>
+                <span>PRINT</span>
+            </button>
+        </mat-menu>
+  
+  
+      </div>
     </div>
+  </div>
+
+
 
   <div _ngcontent-qyr-c18="" class="separator-breadcrumb border-top">
   </div>

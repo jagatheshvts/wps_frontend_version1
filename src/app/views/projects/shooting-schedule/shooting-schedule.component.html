@@ -2,51 +2,43 @@
 
   <div class="col-md-12 row">
       <div class="col-md-7 breadcrumb">
-          <h2 class="pagehead"><a href="{{'../../#/projects/' + project_id + '/documents/' + document_id + '/screenplay'}}" title="">{{document_name}}</a></h2>
-              <ul>
-                <li><a href="../#/projects">Project</a></li>
-                <!-- <li><a href="{{'../../#/projects/' + project_id + '/documents/' + document_id + '/screenplay'}}" title="">Document</a></li> -->
-                <li><a href="{{'../../#/projects/' + project_id + '/documents;data=WritePlan'}}" title="">Document</a></li>
-                <li><a class="activepage">Shooting Schedule</a></li>
-              </ul>
+        <i _ngcontent-kox-c126="" class="i-Shuffle-2 nav-icon ng-star-inserted font-24 text-bold-md padding-9 border-grey grey-icon"></i> 
+        <ul>
+            <!-- <li><a class="font-16 blue-txt" href="../#/projects">Projects</a></li> -->
+            <li><a class="font-16 blue-txt" href="{{'../../#/projects/' + project_id + '/documents;data=WritePlan'}}">{{project_name}}</a></li>
+            <li><a class="font-16 blue-txt" href="{{'../../#/projects/' + project_id + '/documents/' + document_id + '/screenplay'}}" title="">{{document_name}}</a></li>
+            <li><a class="font-16 ">Shooting Schedule</a></li>
+        </ul>
       </div>
 
-      <div class="col-md-5 text-right">
+      <div class="col-md-5 text-right custom-white-space">
 
-                  <input id="open_sfdt" #open_sfdt class="btn btn-outline-secondary m-1"
-                  style="position:fixed; left:-100em" type="file" (change)="onFileChange($event)" accept=".sfdt"/>
+        <input id="open_sfdt" #open_sfdt class="btn btn-outline-secondary m-1"
+        style="position:fixed; left:-100em" type="file" (change)="onFileChange($event)" accept=".sfdt"/>
 
-                  <button  ejs-button (click)="onFileOpenClick()" ejs-class="btn btn-outline-secondary m-1"
-                  tooltip tooltip-placement="bottom" class="butcss1 with-marigin-left">Import script</button>
+        <button  ejs-button (click)="onFileOpenClick()" ejs-class="btn btn-outline-secondary m-1"
+        tooltip tooltip-placement="bottom" class="butcss1 with-marigin-left">Import script</button>
 
-                  <button type="button" class="butcss1"  ngbPopover="comments"
-                  triggers="mouseenter:mouseleave"><i class="i-Speach-Bubbles"></i></button>
+        <button type="button" class="butcss1"  ngbPopover="comments"
+        triggers="mouseenter:mouseleave"><i class="i-Speach-Bubbles"></i></button>
 
-                  <button type="button" class="butcss1" ngbPopover="Day Break" [matMenuTriggerFor]="Sortmenu"
-                    triggers="mouseenter:mouseleave"><i class="i-Receipt-4 iconcss"></i></button>
-                   <!-- (click)="AddShotcamera()" -->
-                   <mat-menu #Sortmenu="matMenu">
-                    <button mat-menu-item style="outline: none;" 
-                    (click)="testsort('sceneno');">Scene No.</button>
-                    <button mat-menu-item style="outline: none;" 
-                    (click)="testsort('numbering');">Slugline No.</button>
-                    <button mat-menu-item style="outline: none;" 
-                    (click)="testsort('sequence');">sequence</button>
-                    <button mat-menu-item style="outline: none;" 
-                    (click)="testsort('setting');">SL Setting</button>
-                    <button mat-menu-item style="outline: none;" 
-                    (click)="testsort('shootloctaion');">Location</button> 
-                    <button mat-menu-item style="outline: none;" 
-                    (click)="testsort('pages');">Pages</button> 
-                </mat-menu>
-                  <!-- 
-                  <button class="butcss1 cls" [matMenuTriggerFor]="menu">ooo</button>
-                  <mat-menu #menu="matMenu">
-                      <button mat-menu-item style="outline: none;" onclick="window.print()">print</button>
-                      <button mat-menu-item style="outline: none;">Full preview</button>
-                      <button mat-menu-item style="outline: none;">Tutorial</button>
-
-                  </mat-menu> -->
+        <button type="button" class="butcss1" ngbPopover="Day Break" [matMenuTriggerFor]="Sortmenu"
+          triggers="mouseenter:mouseleave"><i class="i-Receipt-4 iconcss"></i></button>
+          <!-- (click)="AddShotcamera()" -->
+        <mat-menu #Sortmenu="matMenu">
+          <button mat-menu-item style="outline: none;" 
+          (click)="testsort('sceneno');">Scene No.</button>
+          <button mat-menu-item style="outline: none;" 
+          (click)="testsort('numbering');">Slugline No.</button>
+          <button mat-menu-item style="outline: none;" 
+          (click)="testsort('sequence');">sequence</button>
+          <button mat-menu-item style="outline: none;" 
+          (click)="testsort('setting');">SL Setting</button>
+          <button mat-menu-item style="outline: none;" 
+          (click)="testsort('shootloctaion');">Location</button> 
+          <button mat-menu-item style="outline: none;" 
+          (click)="testsort('pages');">Pages</button> 
+        </mat-menu>
       </div>
 
   </div>

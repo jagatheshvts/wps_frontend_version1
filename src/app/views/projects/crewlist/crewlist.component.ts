@@ -25,6 +25,7 @@ export class CrewlistComponent implements OnInit {
   project_id: string;
   document_id: string;
   document_name: string = "";
+  project_name: string = "";
   elementlength: any;
   colorcode: any;
   crewCost: any;
@@ -68,6 +69,7 @@ export class CrewlistComponent implements OnInit {
     this.project_id = localStorage.getItem('projectId');
     this.document_id = localStorage.getItem('documentId');
     this.document_name = localStorage.getItem('documentName');
+    setTimeout(x => { this.project_name = localStorage.getItem('projectName'); },100);
     this.moduleInnerLoading = true;
 
     this.CurrentDept = 'Acting';
@@ -276,6 +278,11 @@ export class CrewlistComponent implements OnInit {
     this.CategoryList[CatgIndx].IsFixedPayment = IsFixedPayment;
     // this.FixedPayment = IsFixedPayment;
     // setTimeout(x => console.log("Printing FixedPayment After: ", this.FixedPayment), 50);
+  }
+  SelectCallSheetRates(IsCallSheetRates, CatgIndx){
+    this.CategoryList[CatgIndx].IsCallSheetRates = IsCallSheetRates;
+    // this.DailyBeta = IsDailyBeta;
+    // setTimeout(x => console.log("Printing DailyBeta After: ", this.DailyBeta), 50);
   }
   SelectDailyPayment(IsDailyBeta, CatgIndx){
     this.CategoryList[CatgIndx].IsDailyBeta = IsDailyBeta;
