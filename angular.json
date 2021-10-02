@@ -23,10 +23,13 @@
           "options": {
             "allowedCommonJsDependencies": [
               "highlight.js",
-              "@babel/runtime-corejs3",
               "crypto-js",
-              "canvg",
-              "jquery"
+              "canvg",             
+              "jquery",
+              "jspdf",
+              "raf",
+              "@babel/runtime-corejs3",
+              "core-js"
             ],
             "outputPath": "dist/story-writing",
             "index": "src/index.html",
