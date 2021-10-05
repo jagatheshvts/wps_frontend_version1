@@ -52,6 +52,7 @@ export class CharactercastComponent implements OnInit {
     setTimeout(x => { this.project_name = localStorage.getItem('projectName'); },100);
 
     this.fetchCharacters();
+    this.fetchSluglineById();
 
 
 
@@ -62,6 +63,14 @@ export class CharactercastComponent implements OnInit {
   }
 
   //
+  fetchSluglineById() {
+    var sluglineId = 'bd3163dc-706e-4196-a3e1-27ef9fcba3bf';
+    this.projectService.getSluglineById(this.document_id, sluglineId)
+    .subscribe(sluglineData => {
+      console.log("Printing Slugline Data: ", sluglineData);
+    });
+  }
+
   fetchCharacters() {
     this.projectService.fetchDocumentsbyid(this.document_id)
 
@@ -91,32 +100,18 @@ export class CharactercastComponent implements OnInit {
           // this.charactersarr = this.scenesList[0].characters;
           this.Finalcharacter = allCharArry;
 
-          this.Finalcharacter.forEach((artist) => {
-            if(artist.artistdetails) {
-              artist.isNew = false;
-            } else {
-              artist.isNew = true;
-            }
-          });
+          // this.Finalcharacter.forEach((artist) => {
+          //   if(artist.artistdetails) {
+          //     artist.isNew = false;
+          //   } else {
+          //     artist.isNew = true;
+          //   }
+          // });
 
           console.log('characters',this.Finalcharacter);
 
         })
 
-      function groupBy(list, keyGetter) {
-          const map = new Map();
-          list.forEach((item) => {
-              const key = keyGetter(item);
-
-              const collection = map.get(key);
-              if (!collection) {
-                  map.set(key, [item]);
-              } else {
-                  collection.push(item);
-              }
-          });
-          return map;
-      }
   }
 
   editactorartist(artistData) {
@@ -127,7 +122,7 @@ export class CharactercastComponent implements OnInit {
 
     this.character = artistData.character;
 
-console.log('characters',this.characters);
+    console.log('characters',this.characters);
     if(artistData.isNew == true) {
       artistName = artistData.artist;
       artistEmail = artistData.email;
@@ -143,10 +138,20 @@ console.log('characters',this.characters);
     this.artistDetails = {
         "artist":artistName,
         "email":artistEmail,
-        "mobile":artistMobile
+        "mobile":artistMobile,
+        "IsFixedPayment": artistData.IsFixedPayment,
+        "FixedSalary": artistData.FixedSalary,
+        "IsCallSheetRates": artistData.IsCallSheetRates,
+        "Price": artistData.Price,
+        "DoubleCost": artistData.DoubleCost,
+        "SpecialCost": artistData.SpecialCost,
+        "SundayCost": artistData.SundayCost,
+        "IsDailyBeta": artistData.IsDailyBeta,
+        "DailyBetaAmount": artistData.DailyBetaAmount
     };
     console.log('character',this.character);
     console.log('ArtistDetails',this.artistDetails);
+
 
     this.projectService.updateDocumentactorartist(this.project_id,this.document_id,this.scene_id,this.character,this.artistDetails)
     .subscribe(
@@ -164,12 +169,46 @@ console.log('characters',this.characters);
       });
   }
 
-
   switchEditMode(i) {
     this.isEditing = false;
     this.enableEditIndex = i;
   }
 
+  updateCharacterDetails(actor) {
+
+    this.projectService.updateCharacterStatus(this.project_id,this.document_id,this.scene_id,actor.character,actor)
+    .subscribe(
+      data => {
+          if(data.success == true) {
+              this.fetchCharacters();
+              this.toastr.success(data.msg, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
+
+          }
+          this.loading = false;
+      },
+      error => {
+          this.loading = false;
+      });
+
+  }
+
+
+  SelectFixedPayment(IsFixedPayment, CatgIndx){
+    // console.log("Printing Finalcharacter: ",this.Finalcharacter);
+    this.Finalcharacter[CatgIndx].IsFixedPayment = IsFixedPayment;
+    // this.FixedPayment = IsFixedPayment;
+    setTimeout(x => console.log("Printing FixedPayment After: ", this.Finalcharacter), 50);
+  }
+  SelectCallSheetRates(IsCallSheetRates, CatgIndx){
+    this.Finalcharacter[CatgIndx].IsCallSheetRates = IsCallSheetRates;
+    // this.DailyBeta = IsDailyBeta;
+    // setTimeout(x => console.log("Printing DailyBeta After: ", this.DailyBeta), 50);
+  }
+  SelectDailyPayment(IsDailyBeta, CatgIndx){
+    this.Finalcharacter[CatgIndx].IsDailyBeta = IsDailyBeta;
+    // this.DailyBeta = IsDailyBeta;
+    // setTimeout(x => console.log("Printing DailyBeta After: ", this.DailyBeta), 50);
+  }
 
 
 }

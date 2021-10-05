@@ -949,7 +949,6 @@ export class StoryeditorComponent {
                 if (sluglineCharacterTempArray.indexOf(characterName) === -1) {
                   sluglineCharacterTempArray.push(characterName);
                 }
-                                
                 if (TempCharList.indexOf(characterName) === -1) {
                   // sceneTempCharacterArray.push({"character":characterName});
                   TempCharList.push(characterName);

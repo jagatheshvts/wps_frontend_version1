@@ -351,4 +351,21 @@ export class ProjectService {
         }));
     }
     
+    // UPDATE CHARACTER PUBLISHED STATUS
+    updateCharacterStatus(projectId, documentId, scene_id, character, artistDetails) {
+        return this.http.put<any>(`${environment.apiUrl}/document/updateCharacterStatus`, {projectId: projectId, documentId: documentId, scene_id:scene_id,character: character,artistDetails:artistDetails})
+        .pipe(map(responseData => {
+            console.log(responseData);
+            return responseData;
+        }));
+    }
+
+    getSluglineById (documentId, sluglineId) {
+        return this.http.get<any>(`${environment.apiUrl}/document/getSluglineById?documentId=` + documentId + `&sluglineId=` + sluglineId)
+        .pipe(map(responseData => {
+            console.log(responseData);
+            return responseData;
+        }));
+    }
+    
 }

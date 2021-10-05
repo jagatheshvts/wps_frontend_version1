@@ -682,7 +682,7 @@ export class BreakdownComponent implements OnInit {
       var checkElementTextExist = selectedSceneList["characters"].includes(selectedElementText);
         if (!checkElementTextExist) {
           if (selectedActionType == "Create" || selectedActionType == "Edit") {
-            selectedSceneList["characters"].push(selectedElementText);
+            selectedSceneList["characters"].push({"character":selectedElementText});
           }
         }
     }
