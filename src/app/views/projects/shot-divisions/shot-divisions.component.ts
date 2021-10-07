@@ -519,7 +519,8 @@ export class ShotDivisionsComponent implements OnInit {
         console.log('Err!', reason);
       });
   }
-  showSelectedText(event: MouseEvent) {
+
+  showSelectedText(event: MouseEvent | TouchEvent) {
     getlabelarr = {}; 
     labels = [];
     this.Title = [];
@@ -609,9 +610,12 @@ export class ShotDivisionsComponent implements OnInit {
         }
       }
 
-      if (text && text !== '') {
+      if (text && text !== '' && event instanceof MouseEvent) {
         this.createTaggingSelector(text.trim(), range, null, "");
         //console.log("add tagging");
+      }
+      else { // this is for touch events
+      	return { text: text.trim(), range: range };
       }
     }
   }
@@ -823,7 +827,11 @@ export class ShotDivisionsComponent implements OnInit {
     // alert(this.sluglineId);
     // console.log(this.newShotCount);
     // return false;
-
+    let data = this.showSelectedText(null); // get the selection text if add through touch events
+    if(data && data.text && data.range){
+      this.createTaggingSelector(data.text, data.range, null, "");
+      return;
+    }
     const user = this.authService.userValue;
     let userId = user.id;
     const modalRef = this.modalService.open(ShotpopupComponent, { ariaLabelledBy: 'modal-basic-title', size: 'lg' });

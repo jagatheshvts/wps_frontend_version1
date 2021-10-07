@@ -159,7 +159,7 @@
           </div>
         </div>
       </div>
-      <div class="editorDiv" (mouseup)="showSelectedText($event)">
+      <div class="editorDiv" (mouseup)="showSelectedText($event)" (touchend)="showSelectedText($event)">
         <quill-view-html [content]="selectedSluglineContent" theme="snow"></quill-view-html>
       </div>
     </div>
