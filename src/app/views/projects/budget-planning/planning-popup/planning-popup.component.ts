@@ -319,8 +319,12 @@ export class PlanningPopupComponent implements OnInit {
     this.CalculateTotalPrice();
   }
 
+  changeCategoryPrice(CategoryData, indexKey) {
+    CategoryData.Price = CategoryData.DispPrice
+    this.CalculatePrice(CategoryData, indexKey);
+  }
   // CALCULATE THE PRICE ON CHANGE OF QUANTITY
-  CalculatePrice(CategoryData,indexKey, callsheet) {
+  CalculatePrice(CategoryData,indexKey, callsheet = 'single') {
     const CalcPrice = CategoryData.CategoryQty * CategoryData.Price;
     // console.log(CategoryData);
     this.CategoryList[indexKey].DispPrice = CalcPrice;
@@ -337,7 +341,7 @@ export class PlanningPopupComponent implements OnInit {
         Tier: CategoryData.Tier,
         ActualPrice: CategoryData.Price,
         DispPrice: CalcPrice,
-        CallSheet: callsheet || 'single',
+        CallSheet: callsheet,
         CategoryQty: CategoryData.CategoryQty,
         RowId: RowId
       }); 

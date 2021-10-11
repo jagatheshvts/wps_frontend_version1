@@ -77,10 +77,9 @@
               </div>
               <div class="col-md-2 no-padding">
                 <mat-form-field class="example matinput customQtyInp text-center">               
-                <input type='number' matInput min="0" [(ngModel)]="Categories.DispPrice"/>
+                <input type='number' matInput min="0" [(ngModel)]="Categories.DispPrice" (change)="changeCategoryPrice(Categories,index)"/>
                 <span matPrefix>$&nbsp;</span>
               </mat-form-field>
-                <!-- <label class="font-12 text-bold-md">${{Categories.DispPrice | number: '1.2-2'}}</label> -->
               </div>
             </div>
             
