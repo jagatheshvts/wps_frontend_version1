@@ -8,6 +8,7 @@ import { ShotDivisonService } from '@app/shared/services/shotdivision.service';
 import { ShootingScheduleService } from '@app/shared/services/shooting-schedule.service';
 import { ProjectService } from '@app/shared/services/project.service';
 import { PlanningPopupComponent } from './planning-popup/planning-popup.component';
+import { Router } from '@angular/router';
 
 // import {SidebarLargeComponent} from '@app/shared/components/layouts/admin-layout-sidebar-large/sidebar-large/sidebar-large.component.ts';
 // import {
@@ -60,6 +61,7 @@ export class BudgetPlanningComponent implements OnInit {
   }
 
   constructor(
+   private router: Router,
     private modalService: NgbModal,
     private toastr: ToastrService,
     private BreakdownService: BreakdownService,
@@ -286,11 +288,14 @@ export class BudgetPlanningComponent implements OnInit {
       }
     });
 
-    const modalRef = this.modalService.open(PlanningPopupComponent, { ariaLabelledBy: 'modal-basic-title', size: 'lg' })
-    // modalRef.componentInstance.slugline_id = slugline_id;
-    modalRef.componentInstance.DayId = currentDayData.id;
-    modalRef.componentInstance.AssignedData = currentDayData;
-    modalRef.result.then((result) => {
-    });
+   console.log("cur day data" + JSON.stringify(currentDayData));
+   this.projectService.setCurrentDayData(currentDayData);  
+   this.router.navigateByUrl(`/projects/budget-planning/${currentDayData.id}`);
+  //   const modalRef = this.modalService.open(PlanningPopupComponent, { ariaLabelledBy: 'modal-basic-title', size: 'lg' })
+  //  // modalRef.componentInstance.slugline_id = slugline_id;
+  //   modalRef.componentInstance.DayId = currentDayData.id;
+  //   modalRef.componentInstance.AssignedData = currentDayData;
+  //   modalRef.result.then((result) => {
+  //   });
   }
 }

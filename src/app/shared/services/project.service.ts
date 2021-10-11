@@ -22,6 +22,24 @@ export class ProjectService {
         this.user = this.userSubject.asObservable();
     }
 
+    /** Used to set and get the current day data in the budget planning module */
+    private currentDayData;
+
+    public setCurrentDayData(data){
+    this.currentDayData = data;
+  }
+
+  public getCurrentDayData(){
+    let temp = this.currentDayData;
+    this.clearCurrentDayData();
+    return temp;
+  }
+
+  clearCurrentDayData(){
+    this.currentDayData = undefined;
+  }
+
+  /* End of budget planning module day data **/
     public get userValue(): User {
         return this.userSubject.value;
     }
@@ -272,6 +290,21 @@ export class ProjectService {
         }));
     }
 
+    fetchSceneCharacters(projectId, documentId, sceneId){
+        return this.http.get<any>(`${environment.apiUrl}/scenes/getSceneCharacter?projectId=${projectId}&documentId=${documentId}&sceneId=${sceneId}`)
+        .pipe(map(responseData => {
+            console.log(responseData);
+            return responseData;
+        }));
+    }
+
+    fetchDayWiseCharacters(projectId, documentId, sceneId, dayId, sluglineIds){
+        return this.http.post<any>(`${environment.apiUrl}/scenes/getDaywiseCharacter`, {projectId: projectId, documentId: documentId, sceneId: sceneId, dayId: dayId, sluglineIds: sluglineIds})
+        .pipe(map(responseData => {
+            console.log(responseData);
+            return responseData;
+        }));
+    }
     /* Budget Planning Screen -- Ends here */
 
     // Updateing Locations in Project

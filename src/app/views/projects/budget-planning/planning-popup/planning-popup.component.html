@@ -1,3 +1,6 @@
+<div class="module-loader" *ngIf="spinnerLoading">
+  <div class="spinner spinner-bubble spinner-bubble-primary mr-3"></div>
+</div>
 <div id="myModal">
     <div class="modal-header planning-header">
         <div class="container-fluid" >
@@ -23,19 +26,17 @@
               <span class="material-icons font-12 text-bold-md">place</span>
               <label class="font-12 text-bold-md text-uppercase" style="padding: 0px 0px 0px 10px;">ASSIGN LOCATION</label>
             </div>
-          </div>
-
-          
-        </div>
-        
+          </div>          
+        </div>        
     </div>
+    
     <div class="modal-body">
       <div class="container-fluid" >
         <div class="col-md-12 row" >
-          <div class="col-md-3" >
+          <div class="col-md-2" >
             <label class="font-12 text-bold border-bottom">DEPARTMENTS</label>
             <div class="deptlist scroll-content">
-              <mat-radio-button *ngFor="let Crew of DepartmentData | keyvalue; let i = index" (click)="showdeptcategories(Crew.key)" >{{Crew.key}}</mat-radio-button>
+              <mat-radio-button *ngFor="let Crew of DepartmentData | keyvalue; let i = index" [checked]="i === 0" (click)="showdeptcategories(Crew.key)" >{{Crew.key}}</mat-radio-button>
               <!--
               <mat-radio-button (click)="showdeptcategories('Acting')" >Acting</mat-radio-button>
               <mat-radio-button (click)="showdeptcategories('Art')" >Art</mat-radio-button>
@@ -47,32 +48,59 @@
               -->
             </div>
           </div>
-          <div class="col-md-9 box-pannel p-t-10 panel-overflow" >
+          <div class="col-md-5 box-pannel p-t-10 panel-overflow" >
             <div class="col-md-12 row" *ngFor="let Categories of CategoryList; let index = index">
               <div class="col-md-1 m-t-3">
                 <mat-checkbox class="example-margin" [(ngModel)]="Categories.Checked" (click)="SelectCategory(Categories,index)" >
                 </mat-checkbox>
               </div>
-              <div class="col-md-5">
-                <label class="font-12 text-bold-md">{{Categories.Category}}</label>
+              <div class="col-md-4 no-padding">
+                <label class="font-12 text-bold-md">{{Categories.Category}} Tier - {{Categories.Tier}}</label>
               </div>
-              <div class="col-md-2">
-                <label class="font-12 text-bold-md">Tier - {{Categories.Tier}}</label>
-              </div>
-              <div class="col-md-2">
+              
+              <div class="col-md-2 no-padding">
                 <label class="font-12 text-bold-md float-left">x </label>
                 <mat-form-field class="example matinput customQtyInp text-center">
                   <input type='number' matInput min="0" [(ngModel)]="Categories.CategoryQty" (change)="CalculatePrice(Categories,index)" />
                   <!-- <input type="hidden" ([ngModel])="Categories.Price" /> -->
                 </mat-form-field>
               </div>
-              <div class="col-md-2">
-                <label class="font-12 text-bold-md">${{Categories.DispPrice | number: '1.2-2'}}</label>
+              <div class="col-md-3 no-padding">
+                <!-- <label class="font-12 text-bold-md">Tier - {{Categories.Tier}}</label> -->
+                <mat-form-field class="example matinput customQtyInp text-center">
+                <mat-select [value]="getCallSheet(Categories)" (selectionChange)="CalculatePrice(Categories,index, $event.value)">
+                  <mat-option *ngFor="let callsheet of callSheetDetails" [value]="callsheet.value">
+                    {{callsheet.viewValue}}
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
+              </div>
+              <div class="col-md-2 no-padding">
+                <mat-form-field class="example matinput customQtyInp text-center">               
+                <input type='number' matInput min="0" [(ngModel)]="Categories.DispPrice"/>
+                <span matPrefix>$&nbsp;</span>
+              </mat-form-field>
+                <!-- <label class="font-12 text-bold-md">${{Categories.DispPrice | number: '1.2-2'}}</label> -->
               </div>
             </div>
             
           </div>
-        </div>
+          <div class="col-md-5 box-pannel p-t-10 panel-overflow">
+            <div class="col-md-12 row">
+              <div class="col-md-4 row font-weight-bold"> Character </div>
+              <div class="col-md-4 row font-weight-bold"> Artist </div>
+              <div class="col-md-4 row font-weight-bold"> Daily Beta </div>
+            </div>
+            <div class="col-md-12 row" *ngFor="let Character of SlugLineCharacters; let index = index">
+              <div class="col-md-4 row p-t-10">{{Character?.character}}</div>
+              <!-- <div class="col-md-4 row p-t-10">{{Character?.artistdetails?.artist}}</div> -->
+              <div class="col-md-4 row p-t-10" [ngClass]="{'text-danger': Character.ArtistName==undefined}">{{Character.ArtistName ? Character.ArtistName : "Character cast no found"}}</div>
+              <div class="col-md-4 row p-t-10">${{(Character.DailyBetaAmount? Character.DailyBetaAmount : 0)  | number: '1.2-2'}}</div>
+            </div>
+
+           
+
+          </div>
         <div class="col-md-12 row">
           <div class="col-md-3" ></div>
           <div class="col-md-9 text-right" >
@@ -122,6 +150,7 @@
     <div class="col-md-12 row" style="font-size: 12px;" >
       <div class="col-md-3"></div>
       <div class="col-md-9 text-right no-padding">
+        <button type="button" class="butcss1 letter-spacing-md mr-3" (click)="goBack()"> CANCEL </button>
         <button type="button" class="butcss1 letter-spacing-md" (click)="SavePlanning()"> CONFIRM PLANNING </button>
       </div>
     </div>

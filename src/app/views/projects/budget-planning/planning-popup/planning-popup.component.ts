@@ -1,16 +1,19 @@
 import { ConditionalExpr } from '@angular/compiler';
-import { Component, OnInit, Input, ViewChild, ElementRef } from '@angular/core';
+import { Component, OnInit, Input, ViewChild, ElementRef, ViewEncapsulation } from '@angular/core';
 import { FormGroup, FormBuilder, FormArray, FormControl, Validators, ValidatorFn } from '@angular/forms';
 import { AuthService } from '@app/shared/services/auth.service';
 import { ProjectService } from '@app/shared/services/project.service';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
 import * as $ from 'jquery';
+import { ActivatedRoute } from '@angular/router';
+import { Location } from '@angular/common';
 
 @Component({
   selector: 'app-planning-popup',
   templateUrl: './planning-popup.component.html',
-  styleUrls: ['./planning-popup.component.scss']
+  styleUrls: ['./planning-popup.component.scss'],
+  encapsulation: ViewEncapsulation.None
 })
 export class PlanningPopupComponent implements OnInit {
 
@@ -26,14 +29,25 @@ export class PlanningPopupComponent implements OnInit {
   AllDeptData: any = [];
   DepartmentData: any = [];
   ShotLists: any = [];
+  SlugLineCharacters: any = [];
+  dailyBetaAmt: number = 0;
+  spinnerLoading: boolean = true;
+
+  callSheetDetails: object = [
+    {value: 'single', viewValue: 'Single Callsheet'},
+    {value: 'double', viewValue: 'Double Callsheet'},
+    {value: 'special', viewValue: 'Special Callsheet'},
+    {value: 'sunday', viewValue: 'Sunday Callsheet'}
+  ];
+  
 
   @ViewChild('inputshotsize') inputshotsize: ElementRef;
   constructor(
     private FormBuilder: FormBuilder,
     private projectService:ProjectService,
     private authService: AuthService,
-    private activeModal: NgbActiveModal,
-    private toastr: ToastrService
+    private toastr: ToastrService,
+    private location: Location
   ) { 
     const user = this.authService.userValue;
     this.user_id = user.id;
@@ -41,6 +55,7 @@ export class PlanningPopupComponent implements OnInit {
 
   @Input() DayId: any;
   @Input() AssignedData: any;
+  currentDayData: any;
 
   ngOnInit(): void {
     this.project_id = localStorage.getItem('projectId');
@@ -54,8 +69,13 @@ export class PlanningPopupComponent implements OnInit {
 
 
     });
-    this.fetchdeptdetails();
-    this.fetchplanningdetails();
+    this.AssignedData = this.projectService.getCurrentDayData();
+    this.DayId = this.AssignedData ? this.AssignedData['id'] : this.goBack();
+    if (this.DayId) {
+      this.fetchdeptdetails();
+      this.fetchplanningdetails();
+      this.fetchSceneCharacters();
+    }
   }
 
   focusinput(event, content) {
@@ -101,6 +121,34 @@ export class PlanningPopupComponent implements OnInit {
     else if (content == 'specialequipments') { $('.specialequipments').css({ 'display': 'none' }); }
   }
 
+  // Fetch the scene characters
+  fetchSceneCharacters() {
+    let sluglineIDs = [];
+    this.AssignedData.shotlist.forEach(shotlist=>{
+      sluglineIDs.push(shotlist.sluglineid);
+    });
+    console.log("slugline id " + sluglineIDs);
+    this.projectService.fetchDayWiseCharacters(this.project_id, this.document_id, this.AssignedData.shotlist[0].scene_id, this.DayId, sluglineIDs).subscribe(
+      data => {
+        console.log(`character details ` + data.scenesList[0]);
+        let sceneList = data.scenesList[0];
+        let sceneCharacters = sceneList.slugLineCharacters;
+        sceneCharacters.forEach(character => {
+          let slCharacter = sceneList.characters.filter(scene => {
+            return scene?.character?.toLowerCase() == character;
+          })
+          if (slCharacter && slCharacter.length) {
+            this.dailyBetaAmt+= parseFloat(slCharacter[0].DailyBetaAmount ? slCharacter[0].DailyBetaAmount : 0);
+            this.SlugLineCharacters.push(slCharacter[0]);
+          }
+        });
+        setTimeout(() => {
+          this.CalculateTotalPrice();
+          this.spinnerLoading = false;
+        }, 100);
+      }
+    );
+  }
   // FETCH PLANNING DETAILS FROM BUDGET PLANNING COLLECTION
   fetchplanningdetails() {
     this.projectService.fetchDaywisePlanning(this.project_id, this.document_id, this.user_id, this.DayId).subscribe(
@@ -114,12 +162,12 @@ export class PlanningPopupComponent implements OnInit {
             Tier: CategoryData.Tier,
             ActualPrice: CategoryData.ActualPrice,
             DispPrice: CategoryData.DispPrice,
+            CallSheet: CategoryData.CallSheet,
             CategoryQty: CategoryData.CategoryQty,
             RowId: CategoryData.RowId
           });
         }
         console.log('Printing Budget Planning Data: ',this.AllDeptData);
-        this.CalculateTotalPrice();
       }
     );
   }
@@ -192,6 +240,8 @@ export class PlanningPopupComponent implements OnInit {
       if(IsCatgFound) {
         value.Checked = true;
         value.CategoryQty = IsCatgFound.CategoryQty;
+        value.CallSheet = IsCatgFound.CallSheet;
+        value.DispPrice = IsCatgFound.DispPrice;
       }
       /* Based on Condition it should applied */
     });
@@ -259,6 +309,7 @@ export class PlanningPopupComponent implements OnInit {
         Tier: CategoryData.Tier,
         ActualPrice: CategoryData.Price,
         DispPrice: CategoryData.DispPrice,
+        CallSheet: CategoryData.CallSheet,
         CategoryQty: CategoryData.CategoryQty,
         RowId: RowId
       });
@@ -269,7 +320,7 @@ export class PlanningPopupComponent implements OnInit {
   }
 
   // CALCULATE THE PRICE ON CHANGE OF QUANTITY
-  CalculatePrice(CategoryData,indexKey) {
+  CalculatePrice(CategoryData,indexKey, callsheet) {
     const CalcPrice = CategoryData.CategoryQty * CategoryData.Price;
     // console.log(CategoryData);
     this.CategoryList[indexKey].DispPrice = CalcPrice;
@@ -286,6 +337,7 @@ export class PlanningPopupComponent implements OnInit {
         Tier: CategoryData.Tier,
         ActualPrice: CategoryData.Price,
         DispPrice: CalcPrice,
+        CallSheet: callsheet || 'single',
         CategoryQty: CategoryData.CategoryQty,
         RowId: RowId
       }); 
@@ -299,11 +351,14 @@ export class PlanningPopupComponent implements OnInit {
   CalculateTotalPrice() {
     let CalcTotPrice = 0;
     this.AllDeptData.forEach(function(DeptData) {
-      CalcTotPrice += DeptData.DispPrice;
-    });
-    this.TotalPrice = CalcTotPrice;
+      CalcTotPrice += parseFloat(DeptData.DispPrice);
+    });    
+    this.TotalPrice = CalcTotPrice + this.dailyBetaAmt;
   }
 
+  getCallSheet(category: any): string {
+    return category.CallSheet ? category.CallSheet : 'single';
+  }
   // SAVE PLANNING DATA
   SavePlanning() {
     console.log('Save AllDeptData', this.AllDeptData);
@@ -313,9 +368,13 @@ export class PlanningPopupComponent implements OnInit {
       console.log('Printing RetData: ',data);
       this.toastr.success('Planning Details Successfully Saved', 'Planning Confirmed!', { timeOut: 3000, closeButton: true, progressBar: true });
       setTimeout(() => {
-        this.activeModal.close(PlanningPopupComponent);
+        this.goBack();
       },2000);
     });
+  }
+
+  goBack() {
+    this.location.back();
   }
 
 }
