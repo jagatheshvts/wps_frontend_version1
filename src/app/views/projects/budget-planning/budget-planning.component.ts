@@ -2,6 +2,7 @@ import { Component, OnInit,Input, Output, EventEmitter, Injectable } from '@angu
 import { FormGroup, FormBuilder, FormArray, FormControl, Validators, ValidatorFn } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
+import { NavigationService, IMenuItem, IChildItem } from '@app/shared/services/navigation.service';
 import { BreakdownService } from '@app/shared/services/breakdown.service';
 import { AuthService } from '@app/shared/services/auth.service';
 import { ShotDivisonService } from '@app/shared/services/shotdivision.service';
@@ -42,6 +43,7 @@ export class BudgetPlanningComponent implements OnInit {
   user_id: string = "";
   allScenesList: any = [];
   listviewlines: any;
+  plannedDays: any = [];
   assignedDays: any = [];
 
   getColor(sequence) {
@@ -64,6 +66,7 @@ export class BudgetPlanningComponent implements OnInit {
    private router: Router,
     private modalService: NgbModal,
     private toastr: ToastrService,
+    private navigationService: NavigationService,
     private BreakdownService: BreakdownService,
     private authService: AuthService,
     private ShotDivisonService: ShotDivisonService,
@@ -83,11 +86,16 @@ export class BudgetPlanningComponent implements OnInit {
     this.selectedSlugline = [];
     this.project_id = localStorage.getItem('projectId');
     this.document_id = localStorage.getItem('documentId');
-    setTimeout(x => { this.project_name = localStorage.getItem('projectName'); },100);
-    this.document_name = localStorage.getItem('documentName');
+    
+    setTimeout(x => { 
+      this.document_name = localStorage.getItem('documentName');
+      this.project_name = localStorage.getItem('projectName'); 
+    },100);
 
     this.GetBreakdownData();
     this.GetSceneInfo();
+
+    this.navigationService.publishNavigationChange(this.project_id, this.document_id);
     setTimeout(() => {
         // this.selectSlugLine(this.slugline_id);
       }, 500);
@@ -257,10 +265,41 @@ export class BudgetPlanningComponent implements OnInit {
           else {
             // console.log("Found Data :", data);
 
-            data.response.assigned.forEach(element => {
-              this.assignedDays.push(element);
-            });
+            /* ARRAY SORT BASED IN INTERGER, NUMBER.. BUT NOT ALPHABETS
+            let array = [
+              { idx: 1, name: 'a', btn: 1, index: 2 },
+              { idx: 2, name: 'b', btn: 2, index: 3 },
+              { idx: 3, name: 'c', btn: 3, index: 1 }
+            ];
+            
+            // descending
+            let newarr = array.sort((a, b) => b.index - a.index);
+            
+            // ascending
+            let newarr = array.sort((a, b) => a.index - b.index);
+            */
 
+            data.response.assigned.forEach(element => {
+              this.plannedDays.push(element);
+            });
+            
+            // ARRAY SORT - INCLUDED APLHABETS AS WELL
+            var SortedLocation = this.plannedDays.sort((n1,n2) => {
+              if (n1.id > n2.id) {
+                  // return -1;      // DESCENDING
+                  return 1;    // ASCENDING
+              }
+          
+              if (n1.id < n2.id) {
+                  // return 1;       // DESCENDING
+                  return -1;   // ASCENDING
+              }
+          
+              return 0;
+            });
+            this.assignedDays = SortedLocation;
+            // this.assignedDays = this.plannedDays.sort((a, b) => a.id - b.id);
+            // console.log("SortedLocation: ", SortedLocation);
 
           }
         });

@@ -70,8 +70,12 @@ export class EditorComponent implements OnInit {
     this.Activatedroute.paramMap.subscribe(params => {
       this.project_id = params.get('project_id');
       this.document_id = params.get('document_id');      
-      this.document_name = localStorage.getItem('documentName');
-      setTimeout(x => { setTimeout(x => { this.project_name = localStorage.getItem('projectName'); },100); },500);
+      
+      setTimeout(x => { setTimeout(x => { 
+        this.document_name = localStorage.getItem('documentName');
+        this.project_name = localStorage.getItem('projectName'); 
+      },100); },500);
+      
       this.fetchScenes();
       this.fetchDocumentById();
     });

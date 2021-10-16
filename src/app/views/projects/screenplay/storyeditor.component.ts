@@ -118,7 +118,7 @@ export class StoryeditorComponent {
 
   documentData: any = [];
   documentLockStatus: any = "";
-  scriptEditable: boolean = false;
+  scriptEditable: boolean = true;
   moduleInnerLoading: boolean = false;
 
   public keyPressBindings: any;

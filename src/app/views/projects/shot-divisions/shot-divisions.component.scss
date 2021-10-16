@@ -949,8 +949,12 @@ background-color:#ffffff !important;
   font-weight: 600 !important;
   text-transform: uppercase !important;
   text-overflow: ellipsis;
-    white-space: nowrap;
-    overflow: hidden !important;
+  white-space: nowrap;
+  overflow: hidden !important;
+}
+
+.default-cursor {
+  cursor: default;
 }
 
 .topheadshott{
@@ -1190,9 +1194,11 @@ background-color:#ffffff !important;
 .text-grey-dark { color: #8e8d8d; }
 .semi-letter-spacing { letter-spacing: 0.5px; }
 .font-12 { font-size: 12px; }
+.text-xs { font-size: 10px; text-transform: lowercase; letter-spacing: 0.5px; }
 .text-italic { font-style: italic; }
 .no-margin { margin: 0px !important; }
 .no-margin-top { margin-top: 0px !important; }
+.full-width { width: 100%; }
 .clear-both { clear: both; }
 .float-left { float: left; }
 .custom-margin { margin-top: -25px; margin-bottom: -10px; }

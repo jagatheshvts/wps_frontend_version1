@@ -129,8 +129,10 @@ export class BreakdownComponent implements OnInit {
     // this.document_id = "5f90df22e208ec2826f14df0";
     this.project_id = localStorage.getItem('projectId');
     this.document_id = localStorage.getItem('documentId');
-    this.document_name = localStorage.getItem('documentName');
-    setTimeout(x => { this.project_name = localStorage.getItem('projectName'); },100);
+    setTimeout(x => { 
+      this.document_name = localStorage.getItem('documentName');
+      this.project_name = localStorage.getItem('projectName'); 
+    },100);
     //   this.Activatedroute.paramMap.subscribe(params => { 
     //     this.project_id = params.get('project_id'); 
     //     this.document_id = params.get('document_id'); 

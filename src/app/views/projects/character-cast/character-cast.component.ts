@@ -3,6 +3,7 @@ import { NgbModal,ModalDismissReasons } from '@ng-bootstrap/ng-bootstrap';
 import { FormControl,Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
+import { NavigationService, IMenuItem, IChildItem } from '@app/shared/services/navigation.service';
 import { ProjectService } from '@app/shared/services/project.service';
 import * as $ from 'jquery';
 
@@ -29,6 +30,7 @@ export class CharactercastComponent implements OnInit {
     private Router:Router,
     private projectService:ProjectService,
     private toastr: ToastrService,
+    private navigationService: NavigationService,
   ) {
 
   }
@@ -45,21 +47,21 @@ export class CharactercastComponent implements OnInit {
   Finalcharacters: any=[];
   loading = false;
   characterslists: any=[];
+  moduleInnerLoading: boolean = false;
+
   ngOnInit(): void {
     this.project_id = localStorage.getItem('projectId');
     this.document_id = localStorage.getItem('documentId');
-    this.document_name = localStorage.getItem('documentName');
-    setTimeout(x => { this.project_name = localStorage.getItem('projectName'); },100);
+    setTimeout(x => { 
+      this.document_name = localStorage.getItem('documentName');
+      this.project_name = localStorage.getItem('projectName'); 
+    },100);
 
+    this.navigationService.publishNavigationChange(this.project_id, this.document_id);
     this.fetchCharacters();
     this.fetchSluglineById();
-
-
-
+    this.moduleInnerLoading = true;
     
-
-
-
   }
 
   //
@@ -77,6 +79,7 @@ export class CharactercastComponent implements OnInit {
     // this.BreakdownService.FetchSceneNameList("5f72d12c758caa01ed17a35e", "5f87eaf8ae92932dd807e7e7", businessId)
       .subscribe(
         data => {
+          this.moduleInnerLoading = false;
           console.log('elements:',data.response.scenesList);
           // console.log("Printing Crewlist:", data.response.crewlist);
           this.scenesList = data.response.scenesList;

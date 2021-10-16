@@ -1,5 +1,6 @@
 import { Component, OnInit,Input } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NavigationService, IMenuItem, IChildItem } from '@app/shared/services/navigation.service';
 import { ShootingScheduleService } from '@app/shared/services/shooting-schedule.service';
 import {CallsheetTemplateComponent} from './callsheet-template/callsheet-template.component';
 
@@ -21,14 +22,19 @@ export class CallsheetComponent implements OnInit {
 
   constructor(
     private modalService: NgbModal,
+    private navigationService: NavigationService,
     protected shootingScheduleService: ShootingScheduleService,
   ) { }
 
   ngOnInit(): void {
     this.project_id = localStorage.getItem('projectId');
     this.document_id = localStorage.getItem('documentId');
-    this.document_name = localStorage.getItem('documentName');
-    setTimeout(x => { this.project_name = localStorage.getItem('projectName'); },100);
+    setTimeout(x => { 
+      this.document_name = localStorage.getItem('documentName');
+      this.project_name = localStorage.getItem('projectName'); 
+    },100);
+
+    this.navigationService.publishNavigationChange(this.project_id, this.document_id);
 
     this.findShootingSchedule();
     this.findDocShootingSchedule();

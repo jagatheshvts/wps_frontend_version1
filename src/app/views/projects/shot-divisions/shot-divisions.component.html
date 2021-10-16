@@ -61,15 +61,19 @@
                 <span class="material-icons disabled" *ngIf="slCurrIndex == 0">navigate_before</span>
               </div>
               <div class="col-md-5" style="padding: 0px;padding-left: 0px;">
-                  <span class="topheadshot headermargin float-left no-margin-top">{{this.sceneposition}}.{{this.sluglineposition}} &nbsp; {{selectedSlugline.slugline_heading.context.en}} &nbsp; {{selectedSlugline.slugline_heading.setting.en}} - {{selectedSlugline.slugline_heading.sequence.en}}</span>                  
+                  <!-- <span class="topheadshot headermargin float-left no-margin-top">{{this.sceneposition}}.{{this.sluglineposition}} &nbsp; {{selectedSlugline.slugline_heading.context.en}} &nbsp; {{selectedSlugline.slugline_heading.setting.en}} - {{selectedSlugline.slugline_heading.sequence.en}}</span>                   -->
+                  <span class="topheadshot headermargin float-left no-margin-top">{{selectedSceneList.scene_heading.numbering}}.{{selectedSlugline.slugline_heading.numbering}} &nbsp; {{selectedSlugline.slugline_heading.context.en}} &nbsp; {{selectedSlugline.slugline_heading.setting.en}} - {{selectedSlugline.slugline_heading.sequence.en}}</span>                  
                   <span class="text-italic font-12 semi-letter-spacing float-left clear-both text-grey-dark text-truncate" style="max-width: 400px;">{{selectedSluglineSynopsis}}</span>
               </div>
               <div class="col-md-2" style="display: flex;">
                 <span class="material-icons" style="font-size: 18px; padding-right:5px;">location_on</span>
                 <!-- <h4 *ngIf='selectedSlugline.shootloctaion != ""' class = "hidden-style" (click)="openFormModal(selectedSlugline)">{{selectedSlugline.shootloctaion}}</h4> -->
                 <!-- <h4  class="asslocation topheadshot headermargin" (click)="openFormModal(selectedSlugline)">Assign Location</h4> -->
-                <div *ngIf='selectedSlugline.slugline_locations.loc_name' class=" topheadshot "(click)="openFormModal(selectedSlugline, j)">{{selectedSlugline.slugline_locations.loc_name}}</div>
-                <span *ngIf='!selectedSlugline.slugline_locations.loc_name' class="asslocation topheadshot " (click)="openFormModal(selectedSlugline, j)">Assign Location</span>
+                <div *ngIf='selectedSlugline.slugline_locations[0]' class=" topheadshot default-cursor">
+                  <span class="full-width pull-left">{{selectedSlugline.slugline_locations[0]}}</span>
+                  <span class="full-width pull-left blue-txt text-xs" matTooltip="{{selectedSlugline.slugline_locations}}">+{{selectedSlugline.slugline_locations.length - 1}} more</span>
+                </div>
+                <span *ngIf='!selectedSlugline.slugline_locations[0]' class="topheadshot default-cursor">No Location</span>
               </div>
               <div class="col-md-3 text-right" style="margin-top: -4px;">
                 <button type="button" class="butcss3 " style="margin-right: 7px;"
@@ -286,7 +290,8 @@
                     [ngClass]="{ 'selectedslug': slugline.slugline_id == choosenSlugLine }">
                     <a href="javascript:void(0)">
                       <!-- {{slugline.slugline_heading.numbering}} {{slugline.slugline_heading.content.en}} -->
-                      {{slugline.slugline_heading.content.en}}
+                      <!-- {{this.sceneposition}}.{{slugline.slugline_heading.numbering}} &nbsp; {{slugline.slugline_heading.content.en}} -->
+                      {{selectedSceneList.scene_heading.numbering}}.{{slugline.slugline_heading.numbering}} &nbsp; {{slugline.slugline_heading.content.en}}
                     </a>
                     <span class="syniopsis text-truncate custom-margin">{{slugline.SluglineSynopsis}}</span>
                   </li>

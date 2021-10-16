@@ -5,6 +5,7 @@ import { ProjectService } from '@app/shared/services/project.service';
 import { BreakdownService } from '@app/shared/services/breakdown.service';
 import { AuthService } from '@app/shared/services/auth.service';
 import { EncrDecrService } from '@app/shared/services/encrypt.service';
+import { NavigationService, IMenuItem, IChildItem } from '@app/shared/services/navigation.service';
 // import { Router, ActivatedRoute } from '@angular/router';
 import { environment } from '../../../../environments/environment';
 import { DomSanitizer } from '@angular/platform-browser';
@@ -120,6 +121,7 @@ export class ShotlistsummaryComponent implements OnInit {
     private modalService: NgbModal,
     private share: ShareService,
     private authService: AuthService,
+    private navigationService: NavigationService,
     private projectService: ProjectService,
     private sanitized: DomSanitizer,
     private EncryptService: EncrDecrService,
@@ -134,7 +136,10 @@ export class ShotlistsummaryComponent implements OnInit {
       this.project_id = localStorage.getItem('projectId');
       this.document_id = localStorage.getItem('documentId');
       this.document_name = localStorage.getItem('documentName');
-      setTimeout(x => { this.project_name = localStorage.getItem('projectName'); },100);
+      setTimeout(x => { 
+        this.project_name = localStorage.getItem('projectName'); 
+      },100);
+      this.navigationService.publishNavigationChange(this.project_id, this.document_id);
       this.fetchScenes();
       // this.fetchDocScenes();
     
@@ -393,6 +398,7 @@ export class ShotlistsummaryComponent implements OnInit {
     .subscribe(
       data => {
         
+        
         if(data.success == true) {
           let dbScenesObject = data.scenesList[0];
 
@@ -422,12 +428,13 @@ export class ShotlistsummaryComponent implements OnInit {
                       // this.AllDocSluglines.ShotList = response.shotList[0].shotList;
                       this.AllDocSluglines = response.shotList[0];
                       // console.log("Printing Response: ",this.AllDocSluglines);
+                      
 
-                      const inventory = [
-                        {slugline_id: '704ab63f-02ed-42b2-8e29-1cfdfba0d81b', quantity: 2},
-                        {slugline_id: 'bb8bfa7f-1ea1-4019-8e47-00e1e5990f3d', quantity: 0},
-                        {slugline_id: 'd2770978-1f00-4dda-bcc7-6d2372cebf18', quantity: 5}
-                      ];
+                      // const inventory = [
+                      //   {slugline_id: '704ab63f-02ed-42b2-8e29-1cfdfba0d81b', quantity: 2},
+                      //   {slugline_id: 'bb8bfa7f-1ea1-4019-8e47-00e1e5990f3d', quantity: 0},
+                      //   {slugline_id: 'd2770978-1f00-4dda-bcc7-6d2372cebf18', quantity: 5}
+                      // ];
                       // console.log("Printing inventory: ",inventory);
 
                       // let IsSlugFound = inventory.find((x)=>(x.slugline_id === 'bb8bfa7f-1ea1-4019-8e47-00e1e5990f3d'));
@@ -487,48 +494,52 @@ export class ShotlistsummaryComponent implements OnInit {
     this.projectService.fetchDocShotDivision(this.project_id, this.document_id, this.document_name)
     .subscribe(
       response => {
-          // this.AllSluglineShots.push(response);
-          // this.AllSluglineShots.length;
-          let DocRows = response.shotDivisionlist;
-          let DocumentFound = DocRows.find((x)=>(x._id === this.document_id));
-          console.log("Printing DocRows", DocRows);
-          console.log("Printing Document Status", DocumentFound);
-          
+        this.TotalShots = 0;
+        
+        // this.AllSluglineShots.push(response);
+        // this.AllSluglineShots.length;
+        let DocRows = response.shotDivisionlist;
+        let DocumentFound = DocRows.find((x)=>(x._id === this.document_id));
+        console.log("Printing DocRows", DocRows);
+        console.log("Printing Document Status", DocumentFound);
+        
 
-          
-          let DocShotDivision = DocRows[0]; // FETCHING FIRST RECORD REPRESENTS OF RETRIEVING THE DOCUMENT DATA 
+        
+        let DocShotDivision = DocRows[0]; // FETCHING FIRST RECORD REPRESENTS OF RETRIEVING THE DOCUMENT DATA 
 
-          let ShotDivision = [];
+        let ShotDivision = [];
 
-          for(let i=0; i<DocRows.length; i++) {
-            ShotDivision.push(DocRows[i].ShotDivision);
-          }
-
-          this.docScenesList = DocShotDivision.scenesList;
-          let sc = 0;
-          DocShotDivision.scenesList.forEach(Scenes => {
-            let sl = 0;
-            Scenes.scene_body.forEach(Sluglines => {
-              let sluglineId = Sluglines.slugline_id;
-              let ShotFound = ShotDivision.find((x)=>(x.sluglineId === sluglineId));
-              let Shots = [];
-              if(ShotFound)
-                Shots = ShotFound;
-
-              this.docScenesList[sc].scene_body[sl].ShotList = Shots;
-
-              sl++;
-            });
-            sc++;
-          });
-
-          
-          console.log("Printing Final Data: ", this.docScenesList);
-
-          
-
+        for(let i=0; i<DocRows.length; i++) {
+          ShotDivision.push(DocRows[i].ShotDivision);
         }
-      );
+
+        this.docScenesList = DocShotDivision.scenesList;
+        let sc = 0;
+        DocShotDivision.scenesList.forEach(Scenes => {
+          let sl = 0;
+          Scenes.scene_body.forEach(Sluglines => {
+            let sluglineId = Sluglines.slugline_id;
+            let ShotFound = ShotDivision.find((x)=>(x.sluglineId === sluglineId));
+            let Shots = [];
+            if(ShotFound) {
+              Shots = ShotFound;
+              this.TotalShots = Number(this.TotalShots) + Number(ShotFound.shotList.length);
+            }
+
+            this.docScenesList[sc].scene_body[sl].ShotList = Shots;
+            
+
+            sl++;
+          });
+          sc++;
+        });
+
+        // console.log("Printing Final Data: ", this.docScenesList);
+
+          
+
+      }
+    );
       
   }
 
