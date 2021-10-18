@@ -40,7 +40,9 @@ export class AssignLocationComponent implements OnInit {
   ngOnInit(): void {
     this.project_id = localStorage.getItem('projectId');
     this.document_id = localStorage.getItem('documentId');
-    this.document_name = localStorage.getItem('documentName');
+    setTimeout(x => { 
+      this.document_name = localStorage.getItem('documentName');
+    },100);
 
     this.fetchAllLocations();
     this.fetchLatestLocations();

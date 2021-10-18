@@ -275,11 +275,15 @@ display: contents !important;
     .panel-default {
         background: #FFF;
         border: 1px solid #0095fc;
-        width: 93%;
+        // width: 93%;
+        width: 650px;
         height: auto;
         padding: 15px;
-        float: right;
-        margin-right: 70px;
+        // float: right;
+        // margin-right: 70px;
+        position: fixed;
+        top: 20%;
+        right: 1%;
     }
     .mat-button-wrapper{
         color: #2196f3;

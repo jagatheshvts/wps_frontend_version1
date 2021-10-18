@@ -5,6 +5,7 @@ import { ProjectService } from '@app/shared/services/project.service';
 import { BreakdownService } from '@app/shared/services/breakdown.service';
 import { AuthService } from '@app/shared/services/auth.service';
 import { EncrDecrService } from '@app/shared/services/encrypt.service';
+import { NavigationService, IMenuItem, IChildItem } from '@app/shared/services/navigation.service';
 // import { Router, ActivatedRoute } from '@angular/router';
 import { environment } from '../../../../environments/environment';
 import { DomSanitizer } from '@angular/platform-browser';
@@ -107,6 +108,7 @@ export class BreakdownsummaryComponent implements OnInit {
     private modalService: NgbModal,
     private share: ShareService,
     private authService: AuthService,
+    private navigationService: NavigationService,
     private projectService: ProjectService,
     private sanitized: DomSanitizer,
     private EncryptService: EncrDecrService,
@@ -119,8 +121,11 @@ export class BreakdownsummaryComponent implements OnInit {
       // this.document_id = params.get('document_id'); 
       this.project_id = localStorage.getItem('projectId');
       this.document_id = localStorage.getItem('documentId');
-      this.document_name = localStorage.getItem('documentName');
-      setTimeout(x => { this.project_name = localStorage.getItem('projectName'); },100);
+      setTimeout(x => { 
+        this.document_name = localStorage.getItem('documentName');
+        this.project_name = localStorage.getItem('projectName'); 
+      },100);
+      this.navigationService.publishNavigationChange(this.project_id, this.document_id);
       this.fetchScenes();
     });
 

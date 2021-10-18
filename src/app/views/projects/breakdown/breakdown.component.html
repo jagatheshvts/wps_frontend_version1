@@ -61,11 +61,15 @@
                                 <span class="text-italic text-capitalize font-12 semi-letter-spacing text-grey-dark text-truncate" style="max-width: 400px;">{{selectedSluglineSynopsis}}</span>
                             </div>
                             <div class="col-md-2" style="display: flex;">
-                              <span class="material-icons" style="font-size: 18px; padding: 2px 4px 0px 0px;">location_on</span>
-                              <!-- <h4 *ngIf='selectedSlugline.shootloctaion != ""' class = "hidden-style" (click)="openFormModal(selectedSlugline)">{{selectedSlugline.shootloctaion}}</h4> -->
-                              <!-- <h4  class="asslocation topheadshot headermargin" (click)="openFormModal(selectedSlugline)">Assign Location</h4> -->
-                              <div *ngIf='selectedSlugline.slugline_locations[0]' class=" topheadshot headermargin"(click)="openFormModal(selectedSceneList.scene_id,selectedSlugline, j)">{{selectedSlugline.slugline_locations[0]}}</div>
-                              <h4 *ngIf='!selectedSlugline.slugline_locations[0]' class="asslocation topheadshot headermargin" (click)="openFormModal(selectedSceneList.scene_id,selectedSlugline, j)">Assign Location</h4>
+                                <span class="material-icons" style="font-size: 18px; padding: 2px 4px 0px 0px;">location_on</span>
+                                <!-- <h4 *ngIf='selectedSlugline.shootloctaion != ""' class = "hidden-style" (click)="openFormModal(selectedSlugline)">{{selectedSlugline.shootloctaion}}</h4> -->
+                                <!-- <h4  class="asslocation topheadshot headermargin" (click)="openFormModal(selectedSlugline)">Assign Location</h4> -->
+                                <div *ngIf='selectedSlugline.slugline_locations[0]' class="topheadshot"(click)="openFormModal(selectedSceneList.scene_id,selectedSlugline, j)">
+                                    <span class="full-width pull-left">{{selectedSlugline.slugline_locations[0]}}</span>
+                                    <span class="full-width pull-left blue-txt text-xs" matTooltip="{{selectedSlugline.slugline_locations}}">+{{selectedSlugline.slugline_locations.length - 1}} more</span>
+                                </div>
+
+                                <h4 *ngIf='!selectedSlugline.slugline_locations[0]' class="asslocation topheadshot headermargin" (click)="openFormModal(selectedSceneList.scene_id,selectedSlugline, j)">Assign Location</h4>
                             </div>
                             <div class="col-md-1">
                                 <h4 class="topheadshot headermargin">{{linescountroundvalue}} - {{linessum}}/{{linedena}}</h4>

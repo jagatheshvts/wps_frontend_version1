@@ -3,6 +3,7 @@ import { NgbModal,ModalDismissReasons } from '@ng-bootstrap/ng-bootstrap';
 import { FormControl,Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
+import { NavigationService, IMenuItem, IChildItem } from '@app/shared/services/navigation.service';
 import { ProjectService } from '@app/shared/services/project.service';
 import * as $ from 'jquery';
 
@@ -31,6 +32,7 @@ export class ShootLocationsComponent implements OnInit {
     private Router:Router,
     private projectService:ProjectService,
     private toastr: ToastrService,
+    private navigationService: NavigationService,
   ) { 
     
   }
@@ -38,8 +40,12 @@ export class ShootLocationsComponent implements OnInit {
   ngOnInit(): void {
     this.project_id = localStorage.getItem('projectId');
     this.document_id = localStorage.getItem('documentId');
-    this.document_name = localStorage.getItem('documentName');
-    setTimeout(x => { this.project_name = localStorage.getItem('projectName'); },100);
+    setTimeout(x => { 
+      this.document_name = localStorage.getItem('documentName');
+      this.project_name = localStorage.getItem('projectName'); 
+    },100);
+
+    this.navigationService.publishNavigationChange(this.project_id, this.document_id);
 
     this.fetchAllLocations();
     this.fetchLatestLocations();

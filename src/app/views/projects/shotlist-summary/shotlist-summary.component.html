@@ -80,7 +80,7 @@
                           {{documentName}}
                       </span>
                       <span class="pull-right font-12 text-grey semi-bold semi-letter-spacing">
-                          Total no. of Shots - {{TotalShots}}
+                          Total no. of Shots - {{TotalShots | number}}
                       </span>
                       <!--
                       <span class="pull-right font-12 text-grey semi-bold semi-letter-spacing clear-both">
@@ -106,13 +106,20 @@
                         <div class="col-md-12 no-padding indent-both">
                             <!-- {{slugline.slugline_heading.content.en}} -->
                             <!-- SC {{scene.scene_heading.numbering}} &nbsp; {{slugline.slugline_heading.setting.en}}  -->
-                            <h4 class="font-14 text-bold m-b-5 custom-padding no-margin-bottom  semi-letter-spacing border-bottom-black text-uppercase">{{slugline.slugline_heading.context.en}} {{slugline.slugline_heading.setting.en}} - {{slugline.slugline_heading.sequence.en}} </h4>
+                            <h4 class="font-14 text-bold m-b-5 custom-padding no-margin-bottom  semi-letter-spacing border-bottom-black text-uppercase">{{slugline.slugline_heading.context.en}} {{slugline.slugline_heading.setting.en}} - {{slugline.slugline_heading.sequence.en}} 
+                                <span *ngIf="slugline.ShotList.shotList" class="pull-right font-12 text-grey semi-bold semi-letter-spacing">
+                                    No. of Shots - {{slugline.ShotList.shotList.length | number}}
+                                </span>
+                                <span *ngIf="!slugline.ShotList.shotList" class="pull-right font-12 text-grey semi-bold semi-letter-spacing">
+                                    No. of Shots - 0
+                                </span>
+                            </h4>
                         </div>
                     </div>
 
                     <div class="row slugline-info indent-both" *ngIf="sceneInfo">
                         <div class="col-md-1 col-print-1 padding-10 text-center" style="background-color: aquamarine; ">
-                            <h1 class="no-margin-bottom">{{scenes   .scene_heading.numbering}}.{{slugline.slugline_heading.numbering}}</h1>
+                            <h1 class="no-margin-bottom">{{scenes.scene_heading.numbering}}.{{slugline.slugline_heading.numbering}}</h1>
                         </div>
                         <div class="col-md-10 col-print-10">
                             <div class="row m-t-10">
@@ -137,45 +144,43 @@
                                 *ngIf="notes">{{list.shotType.ShotDescription}}</span>
                             </div>
                             <div class="row slugline-info" *ngIf="elements" style="padding: 0px 15px;width: 100%;">
-                                <div class="col-md-4 col-print-4 custom-margin min-height-50"
-                                *ngIf="list.shotType.shotsize.closeups.options[0] != ''">
-                                <h4 class="font-14 semibold m-b-5 custom-padding semi-letter-spacing border-bottom-grey text-uppercase">SHOT SIZE
-                                </h4>
-                                <div>
-                                    <span class="font-14 semi-letter-spacing custom-padding full-width pull-left text-capitalize">
-                                    <label class="listlbl">
-                                        {{list.shotType.shotsize.closeups.options[0]}}
-                                        {{list.shotType.shotsize.longshots.options[0]}}
-                                        {{list.shotType.shotsize.mediumshots.options[0]}}
-                                    </label>
-                                    </span>
-                                </div>
+                                <div class="col-md-4 col-print-4 custom-margin min-height-50">
+                                    <h4 class="font-14 semibold m-b-5 custom-padding semi-letter-spacing border-bottom-grey text-uppercase">SHOT SIZE
+                                    </h4>
+                                    <div>
+                                        <span class="font-14 semi-letter-spacing custom-padding full-width pull-left text-capitalize">
+                                        <label class="listlbl">
+                                            {{list.shotType.shotsize.closeups.options[0]}}
+                                            {{list.shotType.shotsize.longshots.options[0]}}
+                                            {{list.shotType.shotsize.mediumshots.options[0]}}
+                                        </label>
+                                        </span>
+                                    </div>
                                 </div>
                             
-                                <div class="col-md-4 col-print-4 custom-margin min-height-50" *ngIf="list.shotType.shottype.cameraheight.options[0] && list.shotType.shottype.dutchangle.options[0]
-                                    && list.shotType.shottype.focus_dof.options[0] && list.shotType.shottype.framing.options[0] != ''">
-                                <h4 class="font-14 semibold m-b-5 custom-padding semi-letter-spacing border-bottom-grey text-uppercase">SHOT Type
-                                </h4>
-                                <div>
-                                    <span class="font-14 semi-letter-spacing custom-padding full-width pull-left text-capitalize">
-                                    <label style="margin: 0px; width: 100%;"
-                                        *ngFor="let camheg of list.shotType.shottype.cameraheight.options[0]; let i = index" class="listlbl">
-                                        <span><span>- </span>{{camheg}}</span>
-                                    </label>
-                                    <label style="margin: 0px; width: 100%;"
-                                        *ngFor="let dutchangle of list.shotType.shottype.dutchangle.options[0]; let i = index" class="listlbl">
-                                        <span><span>- </span>{{dutchangle}}</span>
-                                    </label>
-                                    <label style="margin: 0px; width: 100%;"
-                                        *ngFor="let focus_dof of list.shotType.shottype.focus_dof.options[0]; let i = index" class="listlbl">
-                                        <span><span>- </span>{{focus_dof}}</span>
-                                    </label>
-                                    <label style="margin: 0px; width: 100%;" *ngFor="let framing of list.shotType.shottype.framing.options[0]; let i = index"
-                                        class="listlbl">
-                                        <span><span>- </span>{{framing}}</span>
-                                    </label>
-                                    </span>
-                                </div>
+                                <div class="col-md-4 col-print-4 custom-margin min-height-50" >
+                                    <h4 class="font-14 semibold m-b-5 custom-padding semi-letter-spacing border-bottom-grey text-uppercase">SHOT TYPE
+                                    </h4>
+                                    <div>
+                                        <span class="font-14 semi-letter-spacing custom-padding full-width pull-left text-capitalize">
+                                        <label style="margin: 0px; width: 100%;"
+                                            *ngFor="let camheg of list.shotType.shottype.cameraheight.options[0]; let i = index" class="listlbl">
+                                            <span><span>- </span>{{camheg}}</span>
+                                        </label>
+                                        <label style="margin: 0px; width: 100%;"
+                                            *ngFor="let dutchangle of list.shotType.shottype.dutchangle.options[0]; let i = index" class="listlbl">
+                                            <span><span>- </span>{{dutchangle}}</span>
+                                        </label>
+                                        <label style="margin: 0px; width: 100%;"
+                                            *ngFor="let focus_dof of list.shotType.shottype.focus_dof.options[0]; let i = index" class="listlbl">
+                                            <span><span>- </span>{{focus_dof}}</span>
+                                        </label>
+                                        <label style="margin: 0px; width: 100%;" *ngFor="let framing of list.shotType.shottype.framing.options[0]; let i = index"
+                                            class="listlbl">
+                                            <span><span>- </span>{{framing}}</span>
+                                        </label>
+                                        </span>
+                                    </div>
                             
                                 </div>
                             
@@ -350,7 +355,7 @@
                           {{documentName}}
                       </span>
                       <span class="pull-right font-12 text-grey semi-bold semi-letter-spacing">
-                          Total no. of Scenes - {{sceneCount}}
+                          Total no. of Shots - {{TotalShots}}
                       </span>
                   </h2>
 

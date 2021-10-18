@@ -74,6 +74,7 @@ export class ShotDivisionsComponent implements OnInit {
   scenelistarr: any;
   selectedSceneId: any;
   selectedSceneDetails: any;
+  selectedSceneList: any;
   sluglinesList: any;
   selectedSlugline: any;
   selectedSluglineIndex: number;
@@ -145,8 +146,11 @@ export class ShotDivisionsComponent implements OnInit {
     // debugger
     this.project_id = localStorage.getItem('projectId');
     this.document_id = localStorage.getItem('documentId');
-    this.document_name = localStorage.getItem('documentName');
-    setTimeout(x => { this.project_name = localStorage.getItem('projectName'); },100);
+    setTimeout(x => { 
+      this.document_name = localStorage.getItem('documentName');
+      this.project_name = localStorage.getItem('projectName'); 
+    },100);
+    this.navigationService.publishNavigationChange(this.project_id, this.document_id);
     this.check();
     this.GetBreakdownData();
     this.fetchscene();
@@ -331,6 +335,7 @@ export class ShotDivisionsComponent implements OnInit {
             if (count > 0) {
               let dbScenesObject = data.scenesList[count - 1];
               this.selectedSceneDetails = dbScenesObject;
+              this.selectedSceneList = dbScenesObject.scenesList;
               this.sluglinesList = dbScenesObject.scenesList.scene_body;
               if(this.sluglinesList.length > 5)
                 this.show = true; 

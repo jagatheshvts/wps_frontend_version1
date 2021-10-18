@@ -8,6 +8,7 @@ import { FormControl,Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ColorPickerModule, Cmyk } from 'ngx-color-picker';
 import { ToastrService } from 'ngx-toastr';
+import { NavigationService, IMenuItem, IChildItem } from '@app/shared/services/navigation.service';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { ProjectService } from '@app/shared/services/project.service';
 import * as $ from 'jquery';
@@ -37,6 +38,7 @@ export class ElementsComponent implements OnInit {
     private Router:Router,
     private projectService:ProjectService,
     private toastr: ToastrService,
+    private navigationService: NavigationService,
     //private activeModal: NgbActiveModal,
     ) { }
     elements: any =[];
@@ -126,10 +128,12 @@ export class ElementsComponent implements OnInit {
     // alert(this.elements);
     this.project_id = localStorage.getItem('projectId');
     this.document_id = localStorage.getItem('documentId');
-    this.document_name = localStorage.getItem('documentName');
-    setTimeout(x => { this.project_name = localStorage.getItem('projectName'); },100);
+    setTimeout(x => { 
+      this.document_name = localStorage.getItem('documentName');
+      this.project_name = localStorage.getItem('projectName'); 
+    },100);
 
-    console.log("elements:", this.document_id);
+    this.navigationService.publishNavigationChange(this.project_id, this.document_id);
 
     this.projectService.fetchDocumentsbyid(this.document_id)
     // this.BreakdownService.FetchSceneNameList("5f72d12c758caa01ed17a35e", "5f87eaf8ae92932dd807e7e7", businessId)
