@@ -27,11 +27,15 @@ export class PlanningPopupComponent implements OnInit {
   TotalPrice: number = 0;
   DispPrice: number = 0;
   AllDeptData: any = [];
+  characterData: any =[];
   DepartmentData: any = [];
   ShotLists: any = [];
   SlugLineCharacters: any = [];
   dailyBetaAmt: number = 0;
   spinnerLoading: boolean = true;
+  isCharactersFound: boolean;
+  characterPlanningData: any = [];
+  callSheetCost : number;
 
   callSheetDetails: object = [
     {value: 'single', viewValue: 'Single Callsheet'},
@@ -130,22 +134,48 @@ export class PlanningPopupComponent implements OnInit {
     console.log("slugline id " + sluglineIDs);
     this.projectService.fetchDayWiseCharacters(this.project_id, this.document_id, this.AssignedData.shotlist[0].scene_id, this.DayId, sluglineIDs).subscribe(
       data => {
+        setTimeout(() => {
+          
+       
         console.log(`character details ` + data.scenesList[0]);
+        let slCharacterPlanningData: any;
         let sceneList = data.scenesList[0];
+        if(sceneList && sceneList.slugLineCharacters) {         
         let sceneCharacters = sceneList.slugLineCharacters;
         sceneCharacters.forEach(character => {
           let slCharacter = sceneList.characters.filter(scene => {
             return scene?.character?.toLowerCase() == character;
           })
+          if(this.characterPlanningData){
+          slCharacterPlanningData = this.characterPlanningData.filter(planData=>{
+            return planData?.character?.toLowerCase() == character;
+          });
+          if(slCharacterPlanningData[0] && Object.keys(slCharacterPlanningData[0]).length)
+            slCharacterPlanningData[0].CallSheetCost = slCharacterPlanningData[0]?.CallSheetCost ? parseFloat(slCharacterPlanningData[0].CallSheetCost) : 0;
+        }
           if (slCharacter && slCharacter.length) {
             this.dailyBetaAmt+= parseFloat(slCharacter[0].DailyBetaAmount ? slCharacter[0].DailyBetaAmount : 0);
+            // slCharacter[0].CallSheetCost = 0; // default callsheet value to zero
+            slCharacter[0] = (slCharacterPlanningData && slCharacterPlanningData[0] && Object.keys(slCharacterPlanningData[0]).length) ? {...slCharacter[0], ...slCharacterPlanningData[0]} : slCharacter[0];
+            slCharacter[0].CallSheetCost = slCharacter[0]?.CallSheetCost ? slCharacter[0]?.CallSheetCost : 0;
             this.SlugLineCharacters.push(slCharacter[0]);
           }
-        });
-        setTimeout(() => {
-          this.CalculateTotalPrice();
-          this.spinnerLoading = false;
-        }, 100);
+        });      
+        this.characterPlanningData = this.SlugLineCharacters;
+        this.isCharactersFound = true; 
+        console.log("char planning data" + JSON.stringify(this.characterPlanningData));
+      }
+      else {
+        this.isCharactersFound = false;
+      }
+      setTimeout(() => {   
+              
+        this.calculateCallSheetCost();
+        this.CalculateTotalPrice();          
+        this.spinnerLoading = false;
+      }, 10);
+    }, 2000);
+       
       }
     );
   }
@@ -154,6 +184,7 @@ export class PlanningPopupComponent implements OnInit {
     this.projectService.fetchDaywisePlanning(this.project_id, this.document_id, this.user_id, this.DayId).subscribe(
       data => {
         let daywisePlanningData = data.PlanningList[0].daywisePlanning;
+        this.characterPlanningData = data.PlanningList[0]?.characterData;
         for (var CategoryData of daywisePlanningData) {
           this.AllDeptData.push({
             CategoryId: CategoryData.CategoryId,
@@ -319,6 +350,16 @@ export class PlanningPopupComponent implements OnInit {
     this.CalculateTotalPrice();
   }
 
+  changeCallSheetPrice(character, index, $event) {
+    if ($event) {
+      let callSheetCost = $event == 'single' ? character["Price"] : character[$event.charAt(0).toUpperCase() + $event.slice(1) + 'Cost']; // special --> SpecialCost
+      character.CallSheetCost = callSheetCost ? parseFloat(callSheetCost) : 0;     
+      this.characterPlanningData[index].CallSheet =  character.CallSheet = $event;
+    }
+    this.characterPlanningData[index].CallSheetCost = character.CallSheetCost ? character.CallSheetCost : 0;
+    this.calculateCallSheetCost();
+  }
+
   changeCategoryPrice(CategoryData, indexKey) {
     CategoryData.Price = CategoryData.DispPrice
     this.CalculatePrice(CategoryData, indexKey);
@@ -357,17 +398,24 @@ export class PlanningPopupComponent implements OnInit {
     this.AllDeptData.forEach(function(DeptData) {
       CalcTotPrice += parseFloat(DeptData.DispPrice);
     });    
-    this.TotalPrice = CalcTotPrice + this.dailyBetaAmt;
+    this.TotalPrice = CalcTotPrice + this.dailyBetaAmt + this.callSheetCost;
   }
 
-  getCallSheet(category: any): string {
-    return category.CallSheet ? category.CallSheet : 'single';
+  calculateCallSheetCost() {
+    this.callSheetCost = 0;
+    this.characterPlanningData.forEach(characterData =>{
+      this.callSheetCost += parseFloat(characterData.CallSheetCost);
+    });
+    this.CalculateTotalPrice();
+  }
+  getCallSheet(category: any, isArtist = false): string {
+    return category.CallSheet ? category.CallSheet : isArtist ? '' : 'single';
   }
   // SAVE PLANNING DATA
   SavePlanning() {
     console.log('Save AllDeptData', this.AllDeptData);
     // let totalPrice = '';
-    this.projectService.updatePlanningData(this.project_id, this.document_id, this.user_id, this.DayId, this.AllDeptData, this.TotalPrice).subscribe(
+    this.projectService.updatePlanningData(this.project_id, this.document_id, this.user_id, this.DayId, this.AllDeptData, this.characterPlanningData, this.TotalPrice).subscribe(
     data => {
       console.log('Printing RetData: ',data);
       this.toastr.success('Planning Details Successfully Saved', 'Planning Confirmed!', { timeOut: 3000, closeButton: true, progressBar: true });

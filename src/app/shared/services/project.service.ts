@@ -282,8 +282,8 @@ export class ProjectService {
     }
     
     // Updating All Selected Categories in Department based on the Day Choosed
-    updatePlanningData(projectId, documentId, userId, dayId, planningData, totalPrice){
-        return this.http.put<any>(`${environment.apiUrl}/scenes/updatePlanningData`, {projectId: projectId, documentId: documentId, userId: userId, dayId: dayId, planningData: planningData, totalPrice: totalPrice})
+    updatePlanningData(projectId, documentId, userId, dayId, planningData, characterPlanningData, totalPrice){
+        return this.http.put<any>(`${environment.apiUrl}/scenes/updatePlanningData`, {projectId: projectId, documentId: documentId, userId: userId, dayId: dayId, planningData: planningData, characterData: characterPlanningData, totalPrice: totalPrice})
         .pipe(map(responseData => {
             console.log(responseData);
             return responseData;

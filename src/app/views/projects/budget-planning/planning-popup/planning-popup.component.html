@@ -77,28 +77,46 @@
               </div>
               <div class="col-md-2 no-padding">
                 <mat-form-field class="example matinput customQtyInp text-center">               
-                <input type='number' matInput min="0" [(ngModel)]="Categories.DispPrice" (change)="changeCategoryPrice(Categories,index)"/>
+                <input type='number' autocomplete="off" matInput min="0" [(ngModel)]="Categories.DispPrice" (change)="changeCategoryPrice(Categories,index)"/>
                 <span matPrefix>$&nbsp;</span>
               </mat-form-field>
               </div>
             </div>
             
           </div>
-          <div class="col-md-5 box-pannel p-t-10 panel-overflow">
+          <div class="col-md-5 box-pannel p-t-10 panel-overflow" *ngIf="isCharactersFound">
             <div class="col-md-12 row">
-              <div class="col-md-4 row font-weight-bold"> Character </div>
-              <div class="col-md-4 row font-weight-bold"> Artist </div>
-              <div class="col-md-4 row font-weight-bold"> Daily Beta </div>
-            </div>
+              <div class="col-md-3 font-weight-bold pb-1"> Character </div>
+              <div class="col-md-2 font-weight-bold pb-1"> Artist </div>
+              <div class="col-md-2 font-weight-bold pb-1"> Daily Beta </div>
+              <div class="col-md-3 font-weight-bold pb-1"> Call Sheet </div>
+              <div class="col-md-2 font-weight-bold pb-1"> Cost </div>
+            </div>           
             <div class="col-md-12 row" *ngFor="let Character of SlugLineCharacters; let index = index">
-              <div class="col-md-4 row p-t-10">{{Character?.character}}</div>
+              <div class="col-md-3">{{Character?.character}}</div>
               <!-- <div class="col-md-4 row p-t-10">{{Character?.artistdetails?.artist}}</div> -->
-              <div class="col-md-4 row p-t-10" [ngClass]="{'text-danger': Character.ArtistName==undefined}">{{Character.ArtistName ? Character.ArtistName : "Character cast no found"}}</div>
-              <div class="col-md-4 row p-t-10">${{(Character.DailyBetaAmount? Character.DailyBetaAmount : 0)  | number: '1.2-2'}}</div>
-            </div>
-
-           
-
+              <div class="col-md-2" [ngClass]="{'text-danger': Character.ArtistName==undefined}">{{Character.ArtistName ? Character.ArtistName : "Character cast not found"}}</div>
+              <div class="col-md-2">${{(Character.DailyBetaAmount? Character.DailyBetaAmount : 0)  | number: '1.2-2'}}</div>
+             
+              <div class="col-md-3 no-padding">
+                <mat-form-field class="example matinput customQtyInp text-center">
+                  <mat-select [value]="getCallSheet(Character, true)" (selectionChange)="changeCallSheetPrice(Character, index, $event.value)">
+                    <mat-option  *ngFor="let callsheet of callSheetDetails" [value]="callsheet.value">
+                      {{callsheet.viewValue}}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+              <div class="col-md-2">
+                <mat-form-field class="example matinput customQtyInp text-center">               
+                  <input type='number' autocomplete="off" matInput min="0" [(ngModel)]="Character.CallSheetCost" (change)="changeCallSheetPrice(Character, index)" />
+                  <span matPrefix>$&nbsp;</span>
+                </mat-form-field>
+              </div> 
+          </div>
+          </div>
+          <div class="col-md-5 box-pannel p-t-10 panel-overflow text-danger" *ngIf="!isCharactersFound">
+            No characters found
           </div>
         <div class="col-md-12 row">
           <div class="col-md-3" ></div>
