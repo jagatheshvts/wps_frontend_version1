@@ -24,6 +24,21 @@
   <div class="spinner spinner-bubble spinner-bubble-primary mr-3"></div>
 </div>
 
+<!-- 
+// Mat Toggle works outside Sat-popover, but it fails to work inside Sat-popover
+<div class="row">
+  <div class="col-md-12">
+    <mat-slide-toggle 
+      [(ngModel)]="myFlagForSlideToggle">
+      Toggle me!
+    </mat-slide-toggle>
+    Slide toggle:{{myFlagForSlideToggle}} 
+    <mat-slide-toggle [(ngModel)]="IsDesignation"> Toggle me! </mat-slide-toggle>
+    
+    {{IsDesignation}}
+  </div>
+</div> -->
+
 <div class="row container-panel m-t-20">
 
   <div class="col-md-12">
@@ -65,7 +80,45 @@
                 <sat-popover #CharacterCastPopover hasBackdrop forceAlignment>
                   <form class="example-form">
                     <div class="panel-default" id="popupclose">
-                      <div class="row" id="popupcloses">
+                      
+
+
+                      <div class="row">
+                        <div class="col-md-12">
+                          <!-- 
+                          // Mat Toggle works outside Sat-popover, but it fails to work inside Sat-popover
+                          <mat-label class="mat-label-custom">Artist Details&nbsp;&nbsp;</mat-label>
+                          <mat-slide-toggle
+                          [(ngModel)]="IsDesignation"
+                          class="example-margin"
+                          [color]="color">
+                          </mat-slide-toggle>
+                          <mat-label class="mat-label-custom">&nbsp;&nbsp;Designation</mat-label>
+                          <span class="content-lt">Choose Designation to assign the character to specific category under Acting Department</span>
+                          -->
+                          <mat-radio-group [(ngModel)]="color">
+                            <mat-radio-button class="example-margin" value="primary">
+                              Artist Details
+                            </mat-radio-button>
+                            <mat-radio-button class="example-margin" value="accent">
+                              Designation
+                            </mat-radio-button>
+                          </mat-radio-group>
+                        </div>
+                      </div>
+
+                      <!-- DESIGNATION -->
+                      <div class="row m-t-10" *ngIf="actor.IsDesignation" >
+                        <div class="col-md-4">
+                          <mat-form-field class="example-full-width matinput" >
+                            <input class="Category" autocomplete="off" matInput placeholder="Category..." [(ngModel)]="actor.ArtistDesignation" name="InpArtistDesignation"  #ArtistDesignation>
+                          </mat-form-field>
+                          
+                        </div>
+                      </div>
+
+                      <!-- ARTIST DETAILS -->
+                      <div class="row m-t-10" *ngIf="!actor.IsDesignation" id="popupcloses">
                         <div class="col-md-4">
                           <mat-form-field class="example-full-width matinput" >
                             <input class="Category" autocomplete="off" matInput placeholder="Artist Name..." [(ngModel)]="actor.ArtistName" name="InpArtistName"  #ArtistName>

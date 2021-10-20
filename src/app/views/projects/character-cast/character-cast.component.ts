@@ -25,6 +25,9 @@ export class CharactercastComponent implements OnInit {
   modalReference: any;
   isEditing: boolean = false;
 
+  IsDesignation: boolean = true;
+  myFlagForSlideToggle: boolean = true;
+
   constructor(
     private modalService: NgbModal,
     private Router:Router,
@@ -193,6 +196,10 @@ export class CharactercastComponent implements OnInit {
           this.loading = false;
       });
 
+  }
+
+  changeDesignation(event, actor) {
+    actor.IsDesignation = event.checked;
   }
 
 

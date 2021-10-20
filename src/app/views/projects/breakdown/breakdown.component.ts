@@ -952,7 +952,7 @@ export class BreakdownComponent implements OnInit {
       this.tagAllCheckbox = result.tagAllCheckbox;
       sceneElement.count = result.count;
       sceneElement.elementName = result.selectedElementText;
-
+      
       if (result.action == "add") {
         this.onReloadTagElement(null, { range: range, item: sceneElement, type: 'Create', cancel: false, popupAnchor: id });
         this.updateSceneLevelElementJson({ range: range, item: sceneElement, type: 'Create' });
@@ -1188,7 +1188,8 @@ export class BreakdownComponent implements OnInit {
       // sceneElement.count = result.count;
       // sceneElement.elementName = result.selectedElementText;//id and name
 
-      console.log(result);
+      // console.log(result);
+      
 
       var SceneId = this.selectedSceneDetails.scenesList.scene_id;
       var slugline_id = this.selectedSlugline.slugline_id;
@@ -1199,58 +1200,71 @@ export class BreakdownComponent implements OnInit {
         var res = 0;
         var scres = 0;
 
-        elem = this.selectedSlugline.slugline_elements;
-        scenelem = this.selectedSceneList.elements;
-        var selcat = result.selectedTagCategory.name.split(" ").join("").toLowerCase();
 
-        elem.forEach(element => {
-          var key = Object.keys(element);
-          if (key == selcat) {
-            // element.push(result.selectedElementText);
-            let txt = '' + Object.keys(element);
-            element[txt].push(result.selectedElementText.toLowerCase());
-            res = 1;
-          }
-        });
-        if (res != 1) {
-          test = {
-            [selcat]: [
-              result.selectedElementText.toLowerCase()
-            ]
-          };
-          elem.push(test);
-        }
+        if(result.selectedTagCategory.name == "Character") {
+          this.selectedSlugline["slugline_characters"].push(result.selectedElementText.toLowerCase());
+          this.selectedSceneList["characters"].push({character:result.selectedElementText.toLowerCase()});
+        } else {
 
-        scenelem.forEach(scnelement => {
-          var sckey = Object.keys(scnelement);
-          if (sckey == selcat) {
-            // element.push(result.selectedElementText);
-            let sctxt = '' + Object.keys(scnelement);
-            scnelement[sctxt].push(result.selectedElementText.toLowerCase());
-            scres = 1;
+          elem = this.selectedSlugline.slugline_elements;
+          scenelem = this.selectedSceneList.elements;
+          var selcat = result.selectedTagCategory.name.split(" ").join("").toLowerCase();
+
+          elem.forEach(element => {
+            var key = Object.keys(element);
+            if (key == selcat) {
+              // element.push(result.selectedElementText);
+              let txt = '' + Object.keys(element);
+              element[txt].push(result.selectedElementText.toLowerCase());
+              res = 1;
+            }
+          });
+          if (res != 1) {
+            test = {
+              [selcat]: [
+                result.selectedElementText.toLowerCase()
+              ]
+            };
+            elem.push(test);
           }
-        });
-        if (scres != 1) {
-          sctest = {
-            [selcat]: [
-              result.selectedElementText.toLowerCase()
-            ]
-          };
-          scenelem.push(sctest);
+
+        
+          scenelem.forEach(scnelement => {
+            var sckey = Object.keys(scnelement);
+            if (sckey == selcat) {
+              // element.push(result.selectedElementText);
+              
+                let sctxt = '' + Object.keys(scnelement);
+                scnelement[sctxt].push(result.selectedElementText.toLowerCase());
+                scres = 1;
+              
+            }
+          });
+          if (scres != 1) {
+            sctest = {
+              [selcat]: [
+                result.selectedElementText.toLowerCase()
+              ]
+            };
+            scenelem.push(sctest);
+          }
         }
-        console.log(this.selectedSlugline);
+        console.log("Printing selectedSlugline", this.selectedSlugline);
         console.log(elem);
 
+        
         this.BreakdownService.updateBreakdownChanges(this.document_id, SceneId, this.selectedSceneList)
           .subscribe(
             data => {
               console.log('UpdateBreakdownData', data);
               if (data.success == true) {
                 //this.userChanged = false;
-                this.toastr.success(data.message, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
+                this.toastr.success(data.message, 'Success!', { timeOut: 1000, closeButton: true, progressBar: true });
               }
             }
           );
+        
+
       }
 
     }, (reason) => {
