@@ -935,8 +935,9 @@ export class BreakdownComponent implements OnInit {
     const modalRef = this.modalService.open(ElementPopupComponent, { ariaLabelledBy: 'modal-basic-title', size: 'sm' });
     modalRef.componentInstance.selectedText = sceneElement.name;
     modalRef.componentInstance.selectedElementText = sceneElement.elementName.trim();
-    
     modalRef.componentInstance.textType = type;
+    modalRef.componentInstance.document_id = this.document_id;    
+
     if (type == "Edit") {
       modalRef.componentInstance.item_count = sceneElement.count.trim();
       modalRef.componentInstance.popupSubmitDisableButton = false;
@@ -1179,6 +1180,7 @@ export class BreakdownComponent implements OnInit {
     var scenelem = [];
 
     const modalRef = this.modalService.open(ElementPopupComponent, { ariaLabelledBy: 'modal-basic-title', size: 'sm' });
+    modalRef.componentInstance.document_id = this.document_id;
 
     modalRef.result.then((result) => {
       //console.log(result);

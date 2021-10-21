@@ -1,6 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import {Category } from 'src/app/shared/models/category';
+import { ProjectService } from '@app/shared/services/project.service';
 
 @Component({
   selector: 'app-element-popup',
@@ -9,10 +10,16 @@ import {Category } from 'src/app/shared/models/category';
 })
 export class ElementPopupComponent implements OnInit {
   textselected: String;
+  scenesList: any[];
+  Finalcharacters: any[];
+  CharacterErrorMsg: string = "";
 
   constructor(
     private activeModal: NgbActiveModal,
+    private projectService:ProjectService,
   ) { }
+
+  @Input() document_id: any;
 
   item_count: string = '1';
   textType: string = '';
@@ -86,6 +93,7 @@ export class ElementPopupComponent implements OnInit {
   ];
 
   ngOnInit(): void {
+    this.fetchCharacters();
   }
 
   mufunction() {
@@ -118,11 +126,54 @@ export class ElementPopupComponent implements OnInit {
     this.tagAllCheckbox = !this.tagAllCheckbox;
   }
 
+  fetchCharacters() {
+    this.projectService.fetchDocumentsbyid(this.document_id)
+    .subscribe(
+      data => {
+        console.log('elements:',data.response.scenesList);
+        // console.log("Printing Crewlist:", data.response.crewlist);
+        this.scenesList = data.response.scenesList;
+
+        let allCharacters = [];
+        let allCharArry = [];
+
+        for(let eachScChar of this.scenesList) {
+          allCharacters.push(eachScChar.characters);
+        }
+
+        for(let c=0; c<allCharacters.length; c++) {
+          for(let d=0; d<allCharacters[c].length; d++) {
+            allCharArry.push(allCharacters[c][d]);
+          }
+        }
+        this.Finalcharacters = allCharArry;
+        console.log('characters',this.Finalcharacters);
+
+      }
+    );
+
+  }
+
   addElement() {
-    console.log(this.sceneElement);
-    console.log(this.selectedText, this.selectedTagCategory, this.tagAllCheckbox);
-    var passData = {"selectedText": this.selectedText, "selectedElementText": this.selectedElementText, "popupSceneElement": this.sceneElement, "selectedTagCategory": this.selectedTagCategory, "tagAllCheckbox": this.tagAllCheckbox, "action": "add", "count": this.item_count}
-    this.activeModal.close(passData);
+    // console.log(this.sceneElement);
+    // console.log(this.selectedText, this.selectedElementText, this.selectedTagCategory, this.tagAllCheckbox);
+    var SelectedElementName = this.selectedText = this.selectedElementText;
+    // console.log("Printing FoundCharacters: ", FoundCharacters);
+    if(this.selectedTagCategory.name == "Character") {
+      var FoundCharacters = this.Finalcharacters.find(x => x.character == SelectedElementName.toLowerCase());
+
+      if(!FoundCharacters) {
+        var passData = {"selectedText": this.selectedText, "selectedElementText": this.selectedElementText, "popupSceneElement": this.sceneElement, "selectedTagCategory": this.selectedTagCategory, "tagAllCheckbox": this.tagAllCheckbox, "action": "add", "count": this.item_count}
+        this.activeModal.close(passData);
+        this.CharacterErrorMsg = "";
+      } else {
+        this.CharacterErrorMsg = "Character Already Exists!";
+      }
+    } else {
+      var passData = {"selectedText": this.selectedText, "selectedElementText": this.selectedElementText, "popupSceneElement": this.sceneElement, "selectedTagCategory": this.selectedTagCategory, "tagAllCheckbox": this.tagAllCheckbox, "action": "add", "count": this.item_count}
+        this.activeModal.close(passData);
+    }
+    
   }
 
   updateElement() {

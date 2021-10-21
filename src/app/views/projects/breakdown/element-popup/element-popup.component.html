@@ -1,6 +1,6 @@
 <div class="modal-content">
-  <div class="modal-header">
-      <!-- <button type="button" class="btn btn-outline-success"> -->
+  <!-- 
+    <div class="modal-header">
       <div class="picking">
           <h4 style="margin-bottom: 3px;">Element</h4>
           <input [(ngModel)]="selectedElementText" class="elein">
@@ -9,20 +9,45 @@
           <h4 style="margin-bottom: 3px;">Qty</h4>
           <input style="width: 45px;" class="elein" [(ngModel)] = "item_count">
       </div>
-      <!-- </button> -->
-  </div>
+    </div>
+   -->
   <div class="modal-body">
       <div class="with-side-padding header-small clearfix spacing-half-top">
-          <div class="picking">
-          <h4>Category</h4>
-              <input type="text" id="myInput" [ngModel] = "selectedTagCategory.name" (keyup)="mufunction()" placeholder="Search for names.." title="Type in a name"
-              autocomplete="off" autocapitalize="off" spellcheck="false" class="form-control with-underline">
-          </div>
-          <!-- <div class="picking">
-              <h4 class="selectedName">category</h4>
-              <input [(ngModel)] = "selectedTagCategory.name" id="myInput2" type="text" placeholder="Selected Category" 
-              autocomplete="off" autocapitalize="off" spellcheck="false" class="form-control with-underline"> 
-          </div>                  -->
+            <!-- 
+            <div class="picking">
+                <h4>Category</h4>
+                <input type="text" id="myInput" [ngModel] = "selectedTagCategory.name" (keyup)="mufunction()" placeholder="Search for names.." title="Type in a name" autocomplete="off" autocapitalize="off" spellcheck="false" class="form-control with-underline">
+            </div>
+            -->
+
+            <div class="row">
+                <div class="col-md-9">
+                    <mat-form-field class="example-full-width matinput">
+                        <input #inputElement matInput placeholder="Element..." [(ngModel)]="selectedElementText" autocomplete="off">
+                    </mat-form-field>
+                    <!-- <span style="margin-bottom: 3px;">Element</span>
+                    <input [(ngModel)]="selectedElementText" class="elein"> -->
+                    <span [textContent]="CharacterErrorMsg" class="text-error float-left m-b-20" ></span>
+                </div>
+                <div class="col-md-3">
+                    <mat-form-field class="example-full-width matinput">
+                        <input #inputQty matInput placeholder="Qty..." [(ngModel)]="item_count" autocomplete="off">
+                    </mat-form-field>
+                    <!-- <span style="margin-bottom: 3px;">Qty</span>
+                    <input style="width: 45px;" class="elein" [(ngModel)] = "item_count"> -->
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <mat-form-field class="example-full-width matinput">
+                        <input #inputCategory matInput [ngModel]="selectedTagCategory.name" (keyup)="mufunction()" placeholder="Category.." autocomplete="off" autocapitalize="off" spellcheck="false">
+                    </mat-form-field>
+                </div>
+            </div>
+
+
+
+            <!-- LIST OF CATEGORIES -->
           <div class="list">
               <ul id="myUL" class="fancy-scrollbar popup">
                   <div *ngFor= "let category of masterElements">
@@ -30,11 +55,11 @@
                           <div [style.background-color]="category.color"  style="width: 10px; height: 10px; margin-right: 6px; border: 0px; border-radius: 100%;"></div>
                           <a class="catName">{{category.name}}</a>
                       </li>
-                      <!-- <li><a href="../projects/elements/elementlist">+ add category</a></li>         -->
                   </div>
               </ul>
           </div>
-      </div>
+      </div> 
+      
   </div>
 
       <div style="text-align: center; margin: 20px 0px 15px 0px;">
