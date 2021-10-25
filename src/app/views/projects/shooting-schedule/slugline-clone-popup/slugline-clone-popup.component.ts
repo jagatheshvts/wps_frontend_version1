@@ -21,7 +21,7 @@ export class SluglineClonePopupComponent implements OnInit {
     private toastr: ToastrService) { }
   ngOnInit() {
     this.mapshot = this.unassignedDays[0].shotlist.map(x => x);
-    this.cloneshot = this.mapshot.splice(this.index, 1);
+    this.cloneshot = JSON.parse(JSON.stringify(this.mapshot.splice(this.index, 1))); // deep copy without reference
     this.cloneshot[0].sluglinenotes = this.cloneshot[0]?.sluglinenotes ? this.cloneshot[0].sluglinenotes : "";
   }
 
