@@ -1,0 +1,14 @@
+<div id="myModal">
+  <div class="modal-header">
+    <h3 class="modal-title" >
+      Clone Slugline    
+    </h3>
+  </div>
+  <div class="modal-body">
+    <textarea matInput id="sluglineNotes" rows="3" placeholder="Enter Slugline Notes" #sluglineNotes [ngModel]="cloneshot[0].sluglinenotes"></textarea>
+  </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" (click)="activeModal.close('Close click')">Cancel</button>
+        <button type="button" class="btn btn-outline-secondary" (click)="clone(sluglineNotes.value)">Ok</button>
+      </div>
+    </div>

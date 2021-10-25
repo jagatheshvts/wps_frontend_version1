@@ -16,6 +16,7 @@ import { RowContext } from '@angular/cdk/table';
 import clonedeep from 'lodash.clonedeep';
 import { ShootingModalComponent } from '../shootingModal/shooting-modal.component';
 import { ShootingPopupComponent } from './shooting-popup/shooting-popup.component';
+import { SluglineClonePopupComponent } from './slugline-clone-popup/slugline-clone-popup.component';
 
 import { Key } from 'protractor';
 import { SortPipe } from './sort.pipe';
@@ -50,6 +51,7 @@ export class ShootingScheduleComponent implements OnInit {
 
   public documentEditor: DocumentEditorComponent;
   closeResult = '';
+  sluglineNotes: any;
   // public criteria: SortCriteria;
 
   getColor(sequence) {
@@ -675,13 +677,19 @@ export class ShootingScheduleComponent implements OnInit {
   }
 
   public clonesl(i) {
-    var mapshot = this.UnassignedDays[0].shotlist.map(x => x);
-    var cloneshot = mapshot.splice(i, 1);
-    this.UnassignedDays[0].shotlist.splice(i + 1, 0, cloneshot[0]);
-    this.weeks[0].unassigned.push(this.UnassignedDays[0]);
-    console.log(this.weeks);
-    console.log(this.UnassignedDays[0].shotlist);
-    this.UpdateshootingSchedule();
+    const modalRef = this.modalService.open(SluglineClonePopupComponent, { ariaLabelledBy: 'modal-basic-title', size: 'lg' });
+    modalRef.componentInstance.document_id = this.document_id;
+    modalRef.componentInstance.assignedDays = this.assignedDays;
+    modalRef.componentInstance.unassignedDays = this.UnassignedDays;
+    modalRef.componentInstance.weeks = this.weeks;
+    modalRef.componentInstance.index = i;
+    modalRef.result.then((result) => {
+    });   
+  }
+
+  displayNotes(content, sluglineNotes) {
+    this.sluglineNotes = sluglineNotes;
+    this.modalService.open(content, { size: 'lg', centered: true });
   }
 
   public onFileChange(e: any): void {
@@ -1030,5 +1038,3 @@ export class ShootingScheduleComponent implements OnInit {
 
 
 }
-
-
