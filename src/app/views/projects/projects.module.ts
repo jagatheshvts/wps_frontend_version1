@@ -43,6 +43,7 @@ import {EncrDecrService} from '../../shared/services/encrypt.service';
 import {MatDatepickerModule} from '@angular/material/datepicker';
 import {MatNativeDateModule} from '@angular/material/core';
 import { ShootingPopupComponent } from './shooting-schedule/shooting-popup/shooting-popup.component';
+import { SluglineClonePopupComponent } from './shooting-schedule/slugline-clone-popup/slugline-clone-popup.component';
 import { CrewlistComponent } from './crewlist/crewlist.component';
 import { BudgetPlanningComponent } from './budget-planning/budget-planning.component';
 import { PlanningPopupComponent } from './budget-planning/planning-popup/planning-popup.component';
@@ -73,7 +74,7 @@ import { CallsheetPopupComponent } from './shooting-schedule/callsheet-popup/cal
      ElementsComponent, ProjectModalComponent,
       ProjectdashboardComponent, DocumentsComponent,
       ShotDivisionsComponent, ShotpopupComponent, ElementPopupComponent,
-      BreakdownComponent, ShootingModalComponent, SortPipe, BreakdownsummaryComponent, CrewlistComponent, ShootingPopupComponent, BudgetPlanningComponent, PlanningPopupComponent, AssignLocationComponent, ShootLocationsComponent, CharactercastComponent, EditCategoryPopoverComponent, ShotlistsummaryComponent, CallsheetComponent, CallsheetTemplateComponent, CallsheetPopupComponent],
+      BreakdownComponent, ShootingModalComponent, SortPipe, BreakdownsummaryComponent, CrewlistComponent, ShootingPopupComponent, SluglineClonePopupComponent, BudgetPlanningComponent, PlanningPopupComponent, AssignLocationComponent, ShootLocationsComponent, CharactercastComponent, EditCategoryPopoverComponent, ShotlistsummaryComponent, CallsheetComponent, CallsheetTemplateComponent, CallsheetPopupComponent],
 
 
   // @NgModule({

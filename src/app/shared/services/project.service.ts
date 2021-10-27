@@ -80,6 +80,15 @@ export class ProjectService {
         }));
     }
 
+    fetchDocumentNames(projectId) {
+        const user = this.userValue;
+        return this.http.post<any>(`${environment.apiUrl}/document/getallprojectdocumentName`, {projectId: projectId})
+        .pipe(map(responseData => {
+            // console.log(responseData);
+            return responseData;
+        }));
+    }
+
     fetchDocumentsbyid(documentId) {
         const user = this.userValue;
         return this.http.get<any>(`${environment.apiUrl}/document/documentbyid/`+ documentId)

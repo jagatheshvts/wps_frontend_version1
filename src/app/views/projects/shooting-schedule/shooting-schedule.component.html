@@ -47,13 +47,6 @@
 <div class="separator-breadcrumb border-top">
 </div>
 
-<div class="row">
-  <div class="col-md-12">
-</div>
-</div>
-
-<br>
-
 
 
 <!-- <div #activeList="cdkDropList"
@@ -284,15 +277,15 @@
 
 
 
-<div class="container-fluid">
+<div class="shooting-schedule container-fluid">
 
-  <div class="row">
-    <div style="margin-left: 90%;margin-top: -30px;margin-bottom: 10px;">
-    <button (click)="add()" class="btn btn-outline-secondary m-1" style="float: right;">+ Add Days</button>
+  <div class="container-fluid row">
+    <div class="col-md-12 text-right">
+    <button (click)="add()" class="btn btn-outline-secondary m-1 mr-3" style="float: right;">+ Add Days</button>
   </div>
     </div>
 
-<div class="row">
+<div class="row mt-3">
   <div class="col-sm-6 col-md-6 col-lg-6" *ngFor="let weeks of UnassignedDays">
     <!-- UnassignedDays -->
 <div class="drag-container">
@@ -359,14 +352,15 @@
         <div *ngIf='customer.shootloctaion' class="assloc" (click)="openFormModal(customer.sluglineid, weeks, 'unass')">{{customer.shootloctaion}}</div>
         <div *ngIf='!customer.shootloctaion' class="assloc" (click)="openFormModal(customer.sluglineid, weeks, 'unass')">Assign Location</div>
     </div>
-    <div class="col-md-1" style="display: flex; padding: 0px;" *ngIf='customer.sluglineid != ""'>
+    <div class="col-md-1" (click)="$event.stopPropagation();" style="display: flex; padding: 0px;" *ngIf='customer.sluglineid != ""'>
+      <mat-icon title="Clone" (click)="clonesl(i);" style="font-size: 18px !important;  cursor: pointer;">file_copy</mat-icon>
       <!-- <span class="material-icons ext" matTooltip="Shot List" (click)="open(shotlist)">support</span>
       <span class="material-icons ext" matTooltip="Breakdown" (click)="open(breakdown)">layers</span> -->
-        <span class="material-icons ext" style="font-size: 24px !important; margin-bottom: 0px !important;" 
+        <!-- <span class="material-icons ext" style="font-size: 24px !important; margin-bottom: 0px !important;" 
         [matMenuTriggerFor]="Extra">more_horiz</span>
         <mat-menu #Extra="matMenu">
-          <button mat-menu-item style="outline: none;" (click)="clonesl(i)">+ Clone SL</button>
-      </mat-menu>
+          <button mat-menu-item style="outline: none;" (click)="clonesl(i);">+ Clone SL</button>
+      </mat-menu> -->
     </div>
     </div>
   </div>
@@ -389,6 +383,10 @@
         <mat-icon title="Call Sheet" (click)="openCallSheet()">featured_play_list</mat-icon>
       </div>
     <div class="col-md-6" style="padding: 0px 0px 0px 15px; margin-top: -4px;">
+      <div class="col-md-6" style="padding: 0px;">
+      {{week.id}}
+    </div>
+    <div class="col-md-6" style="padding: 8px 0px 0px 15px;">
       <mat-form-field appearance="fill">
         <!-- <mat-label>Choose a date</mat-label> -->
         <input matInput [matDatepicker]="picker" placeholder="Choose a date"
@@ -454,7 +452,8 @@
         <div *ngIf='customer.shootloctaion' class="assloc" (click)="openFormModal(customer.sluglineid,assignedDays, 'assig')">{{customer.shootloctaion}}</div>
         <div *ngIf='!customer.shootloctaion' class="assloc" (click)="openFormModal(customer.sluglineid,assignedDays, 'assig')">Assign Location</div>
     </div>
-    <div class="col-md-1" style="display: flex; padding: 0px;" *ngIf='customer.sluglineid != ""'>
+    <div class="col-md-1" (click)="$event.stopPropagation();" style="display: flex; padding: 0px;" *ngIf='customer.sluglinenotes && customer.sluglinenotes != ""'>
+      <mat-icon title="Slugline Notes" (click)="displayNotes(content, customer.sluglinenotes)" style="font-size: 18px !important;  cursor: pointer;">description</mat-icon>
       <!-- <span class="material-icons ext" matTooltip="Shot List" (click)="open(shotlist)">support</span>
       <span class="material-icons ext" matTooltip="Breakdown" (click)="open(breakdown)">layers</span> 
         <span class="material-icons ext" style="font-size: 24px !important; margin-bottom: 0px !important;" 
@@ -474,4 +473,16 @@
 </div>
 
 </div>
+<!-- Slugline notes dialog template -->
+<ng-template #content let-modal>
+  <div class="modal-header">
+    <span class="modal-title">Slugline Notes</span>
+    <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+  <div class="modal-body">
+   {{sluglineNotes}}
+  </div>  
+</ng-template>
 </div>

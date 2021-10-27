@@ -80,9 +80,10 @@ export class DocumentsComponent implements OnInit {
   fetchProjectDocuments() {
     this.moduleInnerLoading = true;
     let projectId = this.project_id ;
-    this.projectService.fetchDocuments(projectId)
+    this.projectService.fetchDocumentNames(projectId)
     .subscribe(
       data => {
+        debugger;
         console.log(data);
         if(data.success == true) {
           if (data.response.length != 0) {
