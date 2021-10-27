@@ -134,6 +134,14 @@ export class ShootingScheduleComponent implements OnInit {
     // 'Katherin'
   ];
 
+  
+  callSheetDetails: object = [
+    {value: 'single', viewValue: 'Single Callsheet'},
+    {value: 'double', viewValue: 'Double Callsheet'},
+    {value: 'special', viewValue: 'Special Callsheet'},
+    {value: 'sunday', viewValue: 'Sunday Callsheet'}
+  ];
+
   // date = new FormControl(new Date());
   date = "";
   test = [];

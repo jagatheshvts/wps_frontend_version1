@@ -352,6 +352,7 @@ export class BreakdownsummaryComponent implements OnInit {
     var AllSluglineDetails = [];
     for(var s=0; s<this.scenesList.length; s++){
 
+      var SceneNum = this.scenesList[s].scene_heading.numbering;
       var sluglines = this.scenesList[s].scene_body;
       for(var i=0; i<sluglines.length; i++) {
   
@@ -398,7 +399,7 @@ export class BreakdownsummaryComponent implements OnInit {
           
         
         var SlugArray = {
-          "SL#": sluglines[i].slugline_heading.numbering,
+          "SL#": SceneNum+'.'+sluglines[i].slugline_heading.numbering,
           "INT/EXT": sluglines[i].slugline_heading.context.en,
           "HEADING": sluglines[i].slugline_heading.setting.en,
           "NOTES": (sluglines[i].Notes) ? sluglines[i].Notes : "",
@@ -456,7 +457,7 @@ export class BreakdownsummaryComponent implements OnInit {
       }
     ]; */
 
-    this.BreakdownService.exportAsExcelFile(AllSluglineDetails, 'sample');  
+    this.BreakdownService.exportAsExcelFile(AllSluglineDetails, this.document_name);  
   }
 
   fetchScenes() {
