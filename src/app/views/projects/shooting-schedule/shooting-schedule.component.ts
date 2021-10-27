@@ -16,7 +16,7 @@ import { RowContext } from '@angular/cdk/table';
 import clonedeep from 'lodash.clonedeep';
 import { ShootingModalComponent } from '../shootingModal/shooting-modal.component';
 import { ShootingPopupComponent } from './shooting-popup/shooting-popup.component';
-import { CallsheetPopupComponent } from './callsheet-popup/callsheet-popup/callsheet-popup.component';
+import { CallsheetPopupComponent } from './callsheet-popup/callsheet-popup.component';
 import { SluglineClonePopupComponent } from './slugline-clone-popup/slugline-clone-popup.component';
 
 import { Key } from 'protractor';
