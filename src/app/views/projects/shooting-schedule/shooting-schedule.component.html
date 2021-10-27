@@ -381,9 +381,13 @@
   <div *ngFor="let week of assignedDays">
   <div class="drag-container">
     <div class="section-heading" style="display: flex !important;">
-      <div class="col-md-6" style="padding: 0px;">
-      {{week.id}}
-    </div>
+      <div class="col-md-2" style="padding: 0px;">
+        {{week.id}}
+      </div>
+      <div class="col-md-3" style="padding: 0px;"></div>
+      <div class="col-md-1" style="padding: 0px;">
+        <mat-icon title="Call Sheet" (click)="openCallSheet()">featured_play_list</mat-icon>
+      </div>
     <div class="col-md-6" style="padding: 0px 0px 0px 15px; margin-top: -4px;">
       <mat-form-field appearance="fill">
         <!-- <mat-label>Choose a date</mat-label> -->

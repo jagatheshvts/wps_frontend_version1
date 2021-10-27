@@ -82,6 +82,7 @@ export class BreakdownsummaryComponent implements OnInit {
   // CheckedSlugline: boolean=true;
   removedHeaderHtml: string = "";
   selectedSluglineContent: any = "";
+  selectedSluglines: any = [];
 
   el_extras :any = [];
   el_stunts :any = [];
@@ -103,12 +104,76 @@ export class BreakdownsummaryComponent implements OnInit {
   ChkSlBrk: any;
   ChkSlScrp: any;
 
+  masterElements = [
+    {
+      id: 1,
+      name: 'Character',
+      color: '#71409C'
+    },
+    {
+      id: 2,
+      name: 'Extras',
+      color: '#32A155'
+    },
+    {
+      id: 3,
+      name: 'Props',
+      color: '#CE5E43'
+    },
+    {
+      id: 4,
+      name: 'Set Dressing',
+      color: '#007CCC'
+    },
+    {
+      id: 5,
+      name: 'Costumes',
+      color: '#FF6F00'
+    },
+    {
+      id: 6,
+      name: 'Makeup',
+      color: '#FF54E6'
+    },
+    {
+      id: 7,
+      name: 'Vehicles',
+      color: '#00B6D5'
+    },
+    {
+      id: 8,
+      name: 'Stunts',
+      color: '#F22348'
+    },
+    {
+      id: 9,
+      name: 'Special Effects',
+      color: '#00B6B6'
+    },
+    {
+      id: 10,
+      name: 'Music',
+      color: '#00BCC6'
+    },
+    {
+      id: 11,
+      name: 'Sound',
+      color: '#DE38AC'
+    },
+    {
+      id: 12,
+      name: 'Special Equipment',
+      color: '#FF223F'
+    }
+  ];
+
 
   constructor(
     private modalService: NgbModal,
     private share: ShareService,
     private authService: AuthService,
     private navigationService: NavigationService,
+    private BreakdownService: BreakdownService,
     private projectService: ProjectService,
     private sanitized: DomSanitizer,
     private EncryptService: EncrDecrService,
@@ -279,6 +344,120 @@ export class BreakdownsummaryComponent implements OnInit {
     }
   }
 
+  // DOWNLOAD EXCEL FILE
+  // exportAsXLSX():void {  
+  exportAsXLSX() {  
+    // console.log(this.scenesList[0].scene_body);
+    // return false;
+    var AllSluglineDetails = [];
+    for(var s=0; s<this.scenesList.length; s++){
+
+      var sluglines = this.scenesList[s].scene_body;
+      for(var i=0; i<sluglines.length; i++) {
+  
+        var SL_Elements = sluglines[i].slugline_elements;
+        // console.log("Printing SL_Elements: ", SL_Elements);
+        let ElmntsObj = {
+          Props: "",
+          SetDressing: "",
+          SpecialEffects: "",
+          SpecialEquipments: "",
+          Costumes: "",
+          Extras: "",
+          Music: "",
+          Sound: "",
+          Makeup: "",
+          Stunts: "",
+          Vehicles: "",
+        };
+        
+        SL_Elements.forEach(SL_Elm => {
+          if(SL_Elm.props)
+            ElmntsObj.Props = SL_Elm.props.join();
+          if (SL_Elm.setdressing)
+            ElmntsObj.SetDressing = SL_Elm.setdressing.join();
+          if (SL_Elm.specialeffects)
+            ElmntsObj.SpecialEffects = SL_Elm.specialeffects.join();
+          if (SL_Elm.specialequipment)
+            ElmntsObj.SpecialEquipments = SL_Elm.specialequipment.join();
+          if (SL_Elm.costumes)
+            ElmntsObj.Costumes = SL_Elm.costumes.join();
+          if (SL_Elm.extras)
+            ElmntsObj.Extras = SL_Elm.extras.join();
+          if (SL_Elm.music)
+            ElmntsObj.Music = SL_Elm.music.join();
+          if (SL_Elm.sound)
+            ElmntsObj.Sound = SL_Elm.sound.join();
+          if (SL_Elm.makeup)
+            ElmntsObj.Makeup = SL_Elm.makeup.join();
+          if (SL_Elm.stunts)
+            ElmntsObj.Stunts = SL_Elm.stunts.join();
+          if (SL_Elm.vehicles)
+            ElmntsObj.Vehicles = SL_Elm.vehicles.join();
+        });
+          
+        
+        var SlugArray = {
+          "SL#": sluglines[i].slugline_heading.numbering,
+          "INT/EXT": sluglines[i].slugline_heading.context.en,
+          "HEADING": sluglines[i].slugline_heading.setting.en,
+          "NOTES": (sluglines[i].Notes) ? sluglines[i].Notes : "",
+          "CHARACTERS": (sluglines[i].slugline_characters[0]) ? sluglines[i].slugline_characters.join() : "",
+          "PROPS": ElmntsObj.Props,
+          "EXTRAS": ElmntsObj.Extras,
+          "SET DRESSING": ElmntsObj.SetDressing,
+          "COSTUMES": ElmntsObj.Costumes,
+          "MAKEUP": ElmntsObj.Makeup,
+          "VEHICLES": ElmntsObj.Vehicles,
+          "STUNTS": ElmntsObj.Stunts,
+          "SPECIAL EFFECTS": ElmntsObj.SpecialEffects,
+          "MUSIC": ElmntsObj.Music,
+          "SOUND": ElmntsObj.Sound,
+          "SPECIAL EQUIPMENT": ElmntsObj.SpecialEquipments,
+        };
+        
+  
+        /* 
+        DROPING THIS DYNAMIC MASTER ELEMENTS TECHNIQUE
+        MASTER ELEMENT LETS SAY [Prop]. 
+        BUT IN DB IT READS [prop].
+        DUE TO WHICH WE COULDN'T ACHIEVE DYNAMIC WAY OF SHOWING SLUGLINE ELEMENTS */
+  
+        /*
+        for(var e=0; e<this.masterElements.length; e++){
+          var CurrentElement = this.masterElements[e].name.toLowerCase();
+          // SlugArray[this.masterElements[e].name] = (sluglines[i].slugline_elements[0].CurrentElement) ? sluglines[i].slugline_elements[0].CurrentElement : "";        
+          SlugArray[this.masterElements[e].name] = (sluglines[i].slugline_elements[0]) ? sluglines[i].slugline_elements[0].this.masterElements[e].name : "";        
+        } */
+        
+  
+        console.log("Printing SlugArray: ", SlugArray);
+  
+        AllSluglineDetails.push(SlugArray);
+      }
+    }
+    
+    
+
+    // console.log(AllSluglineDetails);
+
+    // return false;
+    
+    // SAMPLE JSON
+    /* 
+    var ExcelData = [
+      {
+        color: "red",
+        value: "#f00"
+      },
+      {
+        color: "green",
+        value: "#0f0"
+      }
+    ]; */
+
+    this.BreakdownService.exportAsExcelFile(AllSluglineDetails, 'sample');  
+  }
 
   fetchScenes() {
     this.moduleInnerLoading = true;
@@ -431,6 +610,7 @@ export class BreakdownsummaryComponent implements OnInit {
     });
     PrntSlugId.style.display = isChecked ? 'block' : 'none'; // removeClass will not works in pdf export
     this.selectAllSlugline = allCheckedSluglines.length == this.AllSluglines.length;
+    // this.selectedSluglines = allCheckedSluglines;
   }
 
   printToCart(printSectionId: string){

@@ -1,0 +1,209 @@
+<div id="myModal">
+    <div class="modal-header">
+        <div class="row col-md-12">
+            <div class="col-md-6 semi-letter-spacing">
+                <h2 class="no-margin">Call Sheet</h2>
+            </div>
+            <div class="col-md-6 semi-letter-spacing text-right">
+                <!-- <i _ngcontent-kox-c126="" class="i-File-Edit nav-icon ng-star-inserted font-24 text-bold-md padding-9 border-grey grey-icon">View Call Sheet</i> -->
+                <button aria-haspopup="true" type="button" class="mat-menu-trigger butcss1">
+                    <!-- <i class="i-Receipt-4 iconcss"></i> -->
+                    View Call Sheet
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="modal-body">
+        <div class="container-fluid">
+            <div class="row ">
+                <div class="col-md-12 semi-letter-spacing">
+                    <mat-tab-group animationDuration="500ms" mat-align-tabs="left">
+                        <mat-tab label="Call Sheet - Timings" class="overflow-hidden">
+                            <div class="row col-md-12 m-t-20">
+                                <div class="col-md-4">
+                                    <mat-form-field class="matinput">
+                                        <input #inputStp1Date matInput placeholder="Call Sheet Date..." autocomplete="off">
+                                    </mat-form-field>
+                                </div>
+                                <div class="col-md-4">
+                                    <mat-form-field class="matinput">
+                                        <input #inputStp1Breakfast matInput placeholder="Breakfast..." autocomplete="off">
+                                    </mat-form-field>
+                                </div>
+                            </div>
+                            <div class="row col-md-12">
+                                <div class="col-md-4">
+                                    <mat-form-field class="matinput">
+                                        <input #inputStp1ShootingCall matInput placeholder="Shooting Call..." autocomplete="off">
+                                    </mat-form-field>
+                                </div>
+                                <div class="col-md-4">
+                                    <mat-form-field class="matinput">
+                                        <input #inputStp1FirstMeal matInput placeholder="1st Meal..." autocomplete="off">
+                                    </mat-form-field>
+                                </div>
+                            </div>
+                            <div class="row col-md-12">
+                                <div class="col-md-4">
+                                    <mat-form-field class="matinput">
+                                        <input #inputStp1Wrap matInput placeholder="Wrap Time..." autocomplete="off">
+                                    </mat-form-field>
+                                </div>
+                                <div class="col-md-4">
+                                    <mat-form-field class="matinput">
+                                        <input #inputStp1SecondMeal matInput placeholder="2nd Meal..." autocomplete="off">
+                                    </mat-form-field>
+                                </div>
+                            </div>
+                            
+                        </mat-tab>
+                        <mat-tab label="Pickup Master">
+                            <div class="row col-md-12 m-t-20">
+                                <div class="col-md-2">
+                                    <span>Jeeva</span>
+                                </div>
+                                <div class="col-md-2">
+                                    <span>Soldier</span>
+                                </div>
+                                <div class="col-md-3">
+                                    <mat-form-field class="matinput">
+                                        <input #inputStp2Status matInput placeholder="Status..." autocomplete="off">
+                                    </mat-form-field>
+                                </div>
+                                <div class="col-md-3">
+                                    <mat-form-field class="matinput">
+                                        <input #inputStp2Pickup matInput placeholder="Pickup..." autocomplete="off">
+                                    </mat-form-field>
+                                </div>
+                                <div class="col-md-2">
+                                    <mat-form-field class="matinput">
+                                        <input #inputStp2Arrive matInput placeholder="Arrive..." autocomplete="off">
+                                    </mat-form-field>
+                                </div>
+                                
+                            </div>
+                            <div class="row col-md-12">
+                                <div class="col-md-2">
+                                </div>
+                                <div class="col-md-2">
+                                </div>
+                                <div class="col-md-3">
+                                    <mat-form-field class="matinput">
+                                        <input #inputStp2Block matInput placeholder="Block..." autocomplete="off">
+                                    </mat-form-field>
+                                </div>
+                                <div class="col-md-3">
+                                    <mat-form-field class="matinput">
+                                        <input #inputStp2MUWard matInput placeholder="M/U Ward..." autocomplete="off">
+                                    </mat-form-field>
+                                </div>
+                                <div class="col-md-2">
+                                    <mat-form-field class="matinput">
+                                        <input #inputStp2Set matInput placeholder="Set..." autocomplete="off">
+                                    </mat-form-field>
+                                </div>
+                            </div>
+                            <div class="row col-md-12">
+                                <div class="col-md-2">
+                                </div>
+                                <div class="col-md-2">
+                                </div>
+                                
+                                <div class="col-md-3">
+                                    <mat-form-field class="matinput">
+                                        <input #inputStp2Remarks matInput placeholder="Remarks..." autocomplete="off">
+                                    </mat-form-field>
+                                </div>
+                            </div>
+
+                        </mat-tab>
+                        <mat-tab label="Background & Atmosphere">
+                            <div class="row col-md-12 m-t-20">
+                                <div class="col-md-4">
+                                    <mat-form-field class="matinput">
+                                        <input #inputStp3Description matInput placeholder="Description..." autocomplete="off">
+                                    </mat-form-field>
+                                </div>
+                                <div class="col-md-3">
+                                    <mat-form-field class="matinput">
+                                        <input #inputStp3ReportTime matInput placeholder="Report Time.." autocomplete="off">
+                                    </mat-form-field>
+                                </div>
+                                <div class="col-md-3">
+                                    <mat-form-field class="matinput">
+                                        <input #inputStp3SetCallTime matInput placeholder="Set Call Time..." autocomplete="off">
+                                    </mat-form-field>
+                                </div>
+                                <div class="col-md-2">
+                                    <mat-form-field class="matinput">
+                                        <input #inputStp3Scenes matInput placeholder="No. of Scenes..." autocomplete="off">
+                                    </mat-form-field>
+                                </div>
+                            </div>
+                        </mat-tab>
+                        <mat-tab label="Special Instructions">
+                            <div class="row col-md-12 m-t-20">
+                                <div class="col-md-3">
+                                    <mat-form-field class="matinput">
+                                        <input #inputStp4SetDress matInput placeholder="Set Dressing..." autocomplete="off">
+                                    </mat-form-field>
+                                </div>
+                                <div class="col-md-3">
+                                    <mat-form-field class="matinput">
+                                        <input #inputStp4Props matInput placeholder="Props.." autocomplete="off">
+                                    </mat-form-field>
+                                </div>
+                                <div class="col-md-3">
+                                    <mat-form-field class="matinput">
+                                        <input #inputStp4Makeup matInput placeholder="Makeup/Hair..." autocomplete="off">
+                                    </mat-form-field>
+                                </div>
+                                <div class="col-md-3">
+                                    <mat-form-field class="matinput">
+                                        <input #inputStp4Costumes matInput placeholder="Costumes..." autocomplete="off">
+                                    </mat-form-field>
+                                </div>
+                            </div>
+                            <div class="row col-md-12 m-t-20">
+                                <div class="col-md-3">
+                                    <mat-form-field class="matinput">
+                                        <input #inputStp4Vehicles matInput placeholder="Vehicles..." autocomplete="off">
+                                    </mat-form-field>
+                                </div>
+                                <div class="col-md-3">
+                                    <mat-form-field class="matinput">
+                                        <input #inputStp4Stunts matInput placeholder="Stunts.." autocomplete="off">
+                                    </mat-form-field>
+                                </div>
+                                <div class="col-md-3">
+                                    <mat-form-field class="matinput">
+                                        <input #inputStp4SplEft matInput placeholder="Special Effects..." autocomplete="off">
+                                    </mat-form-field>
+                                </div>
+                                <div class="col-md-3">
+                                    <mat-form-field class="matinput">
+                                        <input #inputStp4SplEqp matInput placeholder="Special Equipment..." autocomplete="off">
+                                    </mat-form-field>
+                                </div>
+                            </div>
+                            <div class="row col-md-12 m-t-20">
+                                <div class="col-md-3">
+                                    <mat-form-field class="matinput">
+                                        <input #inputStp4Music matInput placeholder="Music..." autocomplete="off">
+                                    </mat-form-field>
+                                </div>
+                                <div class="col-md-3">
+                                    <mat-form-field class="matinput">
+                                        <input #inputStp4Sound matInput placeholder="Sound.." autocomplete="off">
+                                    </mat-form-field>
+                                </div>
+                            </div>
+
+                        </mat-tab>
+                    </mat-tab-group>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer"></div>
+</div>

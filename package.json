@@ -34,6 +34,7 @@
     "core-js": "^3.6.5",
     "crypto-js": "^4.0.0",
     "echarts": "^4.8.0",
+    "file-saver": "^2.0.5",
     "highlight.js": "^10.1.2",
     "html2canvas": "^1.0.0-rc.7",
     "jquery": "^3.5.1",
@@ -58,6 +59,7 @@
     "tslib": "^2.0.1",
     "uuid": "^8.3.0",
     "web-animations-js": "^2.3.2",
+    "xlsx": "^0.17.3",
     "zone.js": "~0.10.3"
   },
   "devDependencies": {

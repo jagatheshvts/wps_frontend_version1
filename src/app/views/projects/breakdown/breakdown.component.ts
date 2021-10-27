@@ -16,6 +16,9 @@ import { ShootingModalComponent } from '../shootingModal/shooting-modal.componen
 import { AssignLocationComponent } from '../assign-location/assign-location.component';
 import { ProjectService } from '@app/shared/services/project.service';
 // import { AssignlocationService } from '@app/shared/services/assignlocation.service';
+// import { ExcelServicesService } from './services/excel-services.service';  
+import { HttpClient } from '@angular/common/http';  
+import { Observable } from 'rxjs';  
 
 
 import * as uuid from 'uuid';
@@ -121,6 +124,8 @@ export class BreakdownComponent implements OnInit {
   scenelistarr: any;
 
   popupOpened: boolean = false;
+
+  excel=[];
 
   // Scenes: any = [];
 
@@ -1412,6 +1417,43 @@ export class BreakdownComponent implements OnInit {
       }
     );
   }
+
+  /*
+  <!-- DOWNLOAD EXCEL OPTION -- WORKING CODE [MOVED TO BREAKDOWN SUMMARY] --> 
+  // DOWNLOAD EXCEL FILE
+  exportAsXLSX():void {  
+    var ExcelData = [
+      {
+        color: "red",
+        value: "#f00"
+      },
+      {
+        color: "green",
+        value: "#0f0"
+      },
+      {
+        color: "blue",
+        value: "#00f"
+      },
+      {
+        color: "cyan",
+        value: "#0ff"
+      },
+      {
+        color: "magenta",
+        value: "#f0f"
+      },
+      {
+        color: "yellow",
+        value: "#ff0"
+      },
+      {
+        color: "black",
+        value: "#000"
+      }
+    ];
+    this.BreakdownService.exportAsExcelFile(ExcelData, 'sample');  
+  } */
 
   openFormModal(sceneId, sluglineId) {
     // console.log(this.scenelistarr);

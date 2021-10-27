@@ -16,6 +16,7 @@ import { RowContext } from '@angular/cdk/table';
 import clonedeep from 'lodash.clonedeep';
 import { ShootingModalComponent } from '../shootingModal/shooting-modal.component';
 import { ShootingPopupComponent } from './shooting-popup/shooting-popup.component';
+import { CallsheetPopupComponent } from './callsheet-popup/callsheet-popup/callsheet-popup.component';
 
 import { Key } from 'protractor';
 import { SortPipe } from './sort.pipe';
@@ -742,6 +743,17 @@ export class ShootingScheduleComponent implements OnInit {
     }
   }
 
+  // OPEN CALL SHEET POPUP
+  openCallSheet(){
+    const modalRef = this.modalService.open(CallsheetPopupComponent, { ariaLabelledBy: 'modal-basic-title', size: 'xl' })
+    // modalRef.componentInstance.slugline_id = slugline_id;
+    // modalRef.componentInstance.scene_id = scene_id;
+    // modalRef.componentInstance.SLdata = SLdata;
+    modalRef.result.then((result) => {
+    });
+  }
+  
+  
   openpopup(scene_id,slugline_id, SLdata){
     const modalRef = this.modalService.open(ShootingPopupComponent, { ariaLabelledBy: 'modal-basic-title', size: 'lg' })
     modalRef.componentInstance.slugline_id = slugline_id;

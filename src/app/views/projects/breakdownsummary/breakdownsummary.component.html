@@ -27,7 +27,7 @@
         tooltip tooltip-placement="bottom" class="butcss1" (click)="open(sharewindow)">Share</button>
 
         <button ejs-class="btnclass btn btn-outline-secondary" tooltip tooltip-placement="bottom"
-        class="butcss1" (click)="generatePDF()">Save pdf</button>
+        class="butcss1" (click)="printToCart('print_script')">Print</button>
 
         <button class="btn dots" [matMenuTriggerFor]="menu">ooo</button>
         <mat-menu #menu="matMenu">
@@ -35,9 +35,13 @@
             <!--<button mat-menu-item style="outline: none;" (click)="printToCart('printSectionId')">-->
 
             <!-- 'print_script'   - PRINTING DISPLAY PANEL ITSELF  -->
-            <button mat-menu-item style="outline: none;" (click)="printToCart('print_script')">
-                <mat-icon>print</mat-icon>
-                <span>PRINT</span>
+            <button mat-menu-item style="outline: none;" (click)="generatePDF()">
+                <mat-icon>download</mat-icon>
+                <span>DOWNLOAD PDF</span>
+            </button>
+            <button mat-menu-item style="outline: none;" (click)="exportAsXLSX()">
+                <mat-icon>download</mat-icon>
+                <span>DOWNLOAD EXCEL</span>
             </button>
         </mat-menu>
   

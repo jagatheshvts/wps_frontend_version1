@@ -56,6 +56,7 @@ import { ShotlistsummaryComponent } from './shotlist-summary/shotlist-summary.co
 import { SatPopoverModule } from '@ncstate/sat-popover';
 import { CallsheetComponent } from './callsheet/callsheet.component';
 import { CallsheetTemplateComponent } from './callsheet/callsheet-template/callsheet-template.component';
+import { CallsheetPopupComponent } from './shooting-schedule/callsheet-popup/callsheet-popup/callsheet-popup.component';
 //import { MatMomentDateModule } from "@angular/material-moment-adapter";
 // import { BreakdownsummaryComponent } from './breakdownsummary/breakdownsummary.component';
 // import { CeilPipe } from '../../../app/ceil.pipe';
@@ -72,7 +73,7 @@ import { CallsheetTemplateComponent } from './callsheet/callsheet-template/calls
      ElementsComponent, ProjectModalComponent,
       ProjectdashboardComponent, DocumentsComponent,
       ShotDivisionsComponent, ShotpopupComponent, ElementPopupComponent,
-      BreakdownComponent, ShootingModalComponent, SortPipe, BreakdownsummaryComponent, CrewlistComponent, ShootingPopupComponent, BudgetPlanningComponent, PlanningPopupComponent, AssignLocationComponent, ShootLocationsComponent, CharactercastComponent, EditCategoryPopoverComponent, ShotlistsummaryComponent, CallsheetComponent, CallsheetTemplateComponent],
+      BreakdownComponent, ShootingModalComponent, SortPipe, BreakdownsummaryComponent, CrewlistComponent, ShootingPopupComponent, BudgetPlanningComponent, PlanningPopupComponent, AssignLocationComponent, ShootLocationsComponent, CharactercastComponent, EditCategoryPopoverComponent, ShotlistsummaryComponent, CallsheetComponent, CallsheetTemplateComponent, CallsheetPopupComponent],
 
 
   // @NgModule({
