@@ -68,10 +68,7 @@ export class LoginComponent implements OnInit {
             .pipe(first())
             .subscribe(
                 data => {
-                    this.hideOTP = false;
-                    //   this.router.navigateByUrl(this.returnUrl);
-                    //this.router.navigate([this.returnUrl]);
-                    this.loading = false;
+                    this.hideOTP = this.loading = false;
                 },
                 error => {
                     this.toastr.error('Username/password is incorrect', 'Login error!', { timeOut: 3000, closeButton: true, progressBar: true });
@@ -80,14 +77,17 @@ export class LoginComponent implements OnInit {
     }
 
     onOTPSubmit() {
-        this.otpSubmitted = true;
+        this.otpSubmitted = true;       
+        if (this.otpForm.invalid) {
+            return;
+        }
         this.loading = true;
         this.authService.loginWithOTP(this.f.username.value, this.f.password.value, this.otpf.otp.value)
             .pipe(first())
             .subscribe(
                 data => {
                     this.toastr.success('Successfully Logging...', 'Login success!', { timeOut: 3000, closeButton: true, progressBar: true });
-                    this.router.navigate([this.returnUrl]);
+                    // this.router.navigate([this.returnUrl]);
                     this.router.navigateByUrl(this.returnUrl);
                     this.loading = false;
                 },
