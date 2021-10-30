@@ -54,7 +54,7 @@ export class LoginComponent implements OnInit {
     get f() { return this.form.controls; }
     get otpf() { return this.otpForm.controls; }
 
-    onSubmit() {
+    onSubmit(isResendOTP: boolean = false) {
 
         this.submitted = true;
 
@@ -63,11 +63,12 @@ export class LoginComponent implements OnInit {
             return;
         }
 
-        this.loading = true;
+        this.loading = !isResendOTP;
         this.authService.login(this.f.username.value, this.f.password.value)
             .pipe(first())
             .subscribe(
                 data => {
+                    this.toastr.success('OTP send to your registered mail...', 'OTP Send success!', { timeOut: 3000, closeButton: true, progressBar: true });
                     this.hideOTP = this.loading = false;
                 },
                 error => {

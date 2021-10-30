@@ -85,7 +85,7 @@
                   <h2 style="color: #0095fc !important;font-size: 18px;">Verify OTP</h2>
                 </header>
 
-                <p>Please, enter OTP to sign in into your account.</p>
+                <p>Please, enter OTP to sign in to your account.</p>
 
                 <form [formGroup]="otpForm"  (ngSubmit)="onOTPSubmit()">
                   <div class="form-group">
@@ -100,7 +100,7 @@
 
                   <div class="form-group">    
                     <div class="resendbtn">
-                     Don't receive OTP? <a (click)="onSubmit()">Resend OTP</a>
+                     Don't receive OTP? <a (click)="onSubmit(true)">Resend OTP</a>
                     </div>       
                     <div class="btnalign">
                       <button [disabled]="loading" class="butcss1" style="width: 60%;">
