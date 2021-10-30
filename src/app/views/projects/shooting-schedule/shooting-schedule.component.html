@@ -347,7 +347,7 @@
         <span *ngIf='customer.sequence == "midnight"' class="material-icons">nights_stay</span>
         <label style="padding: 0px 0px 0px 10px;">{{customer.sequence}}</label>
       </div>
-      <div class="col-md-5" style="display: flex; padding-left: 8px;">
+      <div class="col-md-4" style="display: flex; padding-left: 8px;">
         <span class="material-icons">place</span>
         <div *ngIf='customer.shootloctaion' class="assloc" (click)="openFormModal(customer.sluglineid, weeks, 'unass')">{{customer.shootloctaion}}</div>
         <div *ngIf='!customer.shootloctaion' class="assloc" (click)="openFormModal(customer.sluglineid, weeks, 'unass')">Assign Location</div>
@@ -361,6 +361,9 @@
         <mat-menu #Extra="matMenu">
           <button mat-menu-item style="outline: none;" (click)="clonesl(i);">+ Clone SL</button>
       </mat-menu> -->
+    </div>
+    <div class="col-md-1" (click)="$event.stopPropagation();" style="display: flex; padding: 0px;" *ngIf='customer.iscloned'>
+      <mat-icon title="Cloned Slugline" style="font-size: 18px !important;cursor: default;">beenhere</mat-icon>
     </div>
     </div>
   </div>
@@ -463,7 +466,7 @@
         <div *ngIf='!customer.shootloctaion' class="assloc" (click)="openFormModal(customer.sluglineid,assignedDays, 'assig')">Assign Location</div>
     </div>
     <div class="col-md-1" (click)="$event.stopPropagation();" style="display: flex; padding: 0px;" *ngIf='customer.sluglinenotes && customer.sluglinenotes != ""'>
-      <mat-icon title="Slugline Notes" (click)="displayNotes(content, customer.sluglinenotes)" style="font-size: 18px !important;  cursor: pointer;">description</mat-icon>
+      <mat-icon title="Slugline Notes" (click)="displayNotes(content, customer)" style="font-size: 18px !important;  cursor: pointer;">description</mat-icon>
       <!-- <span class="material-icons ext" matTooltip="Shot List" (click)="open(shotlist)">support</span>
       <span class="material-icons ext" matTooltip="Breakdown" (click)="open(breakdown)">layers</span> 
         <span class="material-icons ext" style="font-size: 24px !important; margin-bottom: 0px !important;" 
@@ -471,7 +474,7 @@
         <mat-menu #Extra="matMenu">
           <button mat-menu-item style="outline: none;" (click)="clonesl(i)">+ Clone SL</button>
       </mat-menu>-->
-    </div>
+    </div>   
     </div>
     </div>
     <div class="col-md-12 row"  *ngIf='week.shotlist == ""' >
@@ -492,7 +495,24 @@
     </button>
   </div>
   <div class="modal-body">
-   {{sluglineNotes}}
+    <table class="table table-borderless">
+      <thead>
+        <tr>
+          <th scope="col" style="width: 150px;">Reference No</th>
+          <th scope="col">Notes</th>
+        </tr>
+      </thead>      
+      <tbody>
+      <tr scope="row">   
+        <td style="width: 150px;">
+          {{sluglineNotes.sluglinenotesref}}
+        </td>
+        <td>
+          {{sluglineNotes.sluglinenotes}}
+        </td>
+      </tr>      
+    </tbody>
+    </table>   
   </div>  
 </ng-template>
 </div>

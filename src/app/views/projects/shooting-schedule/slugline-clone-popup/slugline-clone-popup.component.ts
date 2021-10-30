@@ -1,4 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ShootingScheduleService } from '@app/shared/services/shooting-schedule.service';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
@@ -9,21 +10,28 @@ import { ToastrService } from 'ngx-toastr';
   styleUrls: ['./slugline-clone-popup.component.scss']
 })
 export class SluglineClonePopupComponent implements OnInit {
+  cloneForm: FormGroup;
   @Input() assignedDays: any;
   @Input() unassignedDays: any;
   @Input() document_id: string;
   @Input() weeks: any;
   @Input() index: any;
+
+  submitted: boolean = false;
   mapshot: any;
   cloneshot: any;
-  constructor(public activeModal: NgbActiveModal,
+  constructor(public activeModal: NgbActiveModal, private formBuilder: FormBuilder,
     protected shootingScheduleService: ShootingScheduleService,
     private toastr: ToastrService) { }
   ngOnInit() {
-    this.mapshot = this.unassignedDays[0].shotlist.map(x => x);
-    this.cloneshot = JSON.parse(JSON.stringify(this.mapshot.splice(this.index, 1))); // deep copy without reference
-    this.cloneshot[0].sluglinenotes = this.cloneshot[0]?.sluglinenotes ? this.cloneshot[0].sluglinenotes : "";
+    this.cloneForm = this.formBuilder.group({
+      sluglinenotesref: ['', [Validators.required]],
+      sluglinenotes: ['',]
+    });
   }
+
+  // convenience getter for easy access to form fields
+  get f() { return this.cloneForm.controls; }
 
   updateshootingSchedule() {
     let UpdateScheduleData = [{
@@ -46,12 +54,20 @@ export class SluglineClonePopupComponent implements OnInit {
 
   }
 
-  public clone(sluglineNotes) {    
-    this.cloneshot[0].sluglinenotes = sluglineNotes;
+  public clone() {
+    this.submitted = true;
+    if (this.cloneForm.invalid) {
+      return;
+    }
+    this.mapshot = this.unassignedDays[0].shotlist.map(x => x);
+    this.cloneshot = JSON.parse(JSON.stringify(this.mapshot.splice(this.index, 1))); // deep copy without reference
+    this.cloneshot[0].sluglinenotes = this.f.sluglinenotes.value;
+    this.cloneshot[0].sluglinenotesref = this.f.sluglinenotesref.value;
+    this.cloneshot[0].iscloned = true;
     this.unassignedDays[0].shotlist.splice(this.index + 1, 0, this.cloneshot[0]);
     this.weeks[0].unassigned.push(this.unassignedDays[0]);
     console.log(this.weeks);
     console.log(this.unassignedDays[0].shotlist);
-  this.updateshootingSchedule();
+    this.updateshootingSchedule();
   }
 }

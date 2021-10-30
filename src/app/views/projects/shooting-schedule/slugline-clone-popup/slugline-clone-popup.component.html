@@ -1,14 +1,32 @@
 <div id="myModal">
   <div class="modal-header">
-    <h3 class="modal-title" >
-      Clone Slugline    
+    <h3 class="modal-title">
+      Clone Slugline
     </h3>
   </div>
-  <div class="modal-body">
-    <textarea matInput id="sluglineNotes" rows="3" placeholder="Enter Slugline Notes" #sluglineNotes [ngModel]="cloneshot[0].sluglinenotes"></textarea>
-  </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-outline-secondary" (click)="activeModal.close('Close click')">Cancel</button>
-        <button type="button" class="btn btn-outline-secondary" (click)="clone(sluglineNotes.value)">Ok</button>
+  <form [formGroup]="cloneForm">
+  <div class="modal-body">  
+   
+      <div class="form-group">
+        <label for="sluglineReference">Slugline Reference No</label>
+        <input formControlName="sluglinenotesref" type="text" class="form-control" id="sluglineRefNo" [ngClass]="{ 'is-invalid': submitted && f.sluglinenotesref.errors }" />
+
+        <div *ngIf="submitted && f.sluglinenotesref.errors" class="invalid-feedback">
+          <div *ngIf="f.sluglinenotesref.errors.required">Reference No is required</div>
+        </div>
       </div>
-    </div>
+      <div class="form-group sluglineNotes">
+        <label for="sluglineNotes">Slugline Notes</label>
+        <textarea formControlName="sluglinenotes" class="form-control"></textarea>
+      </div>   
+   
+    <!-- <input matInput type="text" class="form-control" id="sluglineRefNo" placeholder="Enter Slugline Reference Number" placeholder="Slugline Reference No" [ngModel]="cloneshot[0].sluglinereferencenotes"> <br/> -->
+    <!-- <textarea matInput id="sluglineNotes" placeholder="Enter Slugline Notes" #sluglineNotes [ngModel]="cloneshot[0].sluglinenotes"></textarea> -->
+
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-outline-secondary" (click)="activeModal.close('Close click')">Cancel</button>
+    <button type="button" class="btn btn-outline-secondary" (click)="clone()">Ok</button>
+  </div>
+</form>
+</div>
