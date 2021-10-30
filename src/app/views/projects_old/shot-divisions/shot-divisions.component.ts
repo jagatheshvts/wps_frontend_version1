@@ -135,7 +135,7 @@ export class ShotDivisionsComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    // debugger
+    
     this.project_id = localStorage.getItem('projectId');
     this.document_id = localStorage.getItem('documentId');
     this.check();
@@ -340,7 +340,7 @@ export class ShotDivisionsComponent implements OnInit {
               this.sluglineId = this.selectedSlugline['slugline_id'];
               this.SluglineHeading = this.selectedSlugline['slugline_heading'].content.en;
               this.SluglineShootlocations = this.selectedSlugline['slugline_locations'];
-              // debugger
+              
               this.findShotDivision();
               //this.findAssignLocation();
 
@@ -493,7 +493,7 @@ export class ShotDivisionsComponent implements OnInit {
               totalcount += this.getlines[i].offset_height;
 
             }
-            //debugger
+            
             if (this.listviewlines) {
                          
               this.len = this.listviewlines.length + 1 ;
@@ -620,7 +620,7 @@ export class ShotDivisionsComponent implements OnInit {
         .subscribe(
           data => {
             console.log('resultData', data);
-            // debugger
+            
             this.findShotDivision();
           }
         );
@@ -640,7 +640,7 @@ export class ShotDivisionsComponent implements OnInit {
           //console.log(data);
           if (data.success == true) {
             this.toastr.success(data.msg, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
-            // debugger
+            
             this.findShotDivision();
           }
           this.loading = false;
@@ -661,7 +661,7 @@ export class ShotDivisionsComponent implements OnInit {
           //console.log(data);
           if (data.success == true) {
             this.toastr.success(data.msg, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
-            // debugger
+            
             this.findShotDivision();
           }
           this.loading = false;
@@ -791,7 +791,7 @@ export class ShotDivisionsComponent implements OnInit {
         .subscribe(
           data => {
             console.log('resultData', data);
-            // debugger
+            
             this.findShotDivision();
           }
         );

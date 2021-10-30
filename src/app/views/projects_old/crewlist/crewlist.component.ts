@@ -55,7 +55,7 @@ export class CrewlistComponent implements OnInit {
           const CrewlistArry = data.response.crewlist;
 
           const grouped = groupBy(CrewlistArry, crews => crews.Department);
-          // debugger
+          
           let FinalCrewListArry = [];
           grouped.forEach((item) => {
             FinalCrewListArry[item[0].Department] = item;

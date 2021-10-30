@@ -402,7 +402,7 @@ export class ShootingScheduleComponent implements OnInit {
           data.response.data[0].dayunassigned.forEach((item, index) => {
             item.id = index + 1;
           });
-          // debugger
+          
           this._serviceData = data.response.data;
           this._alldata = data.response.data[0];
 

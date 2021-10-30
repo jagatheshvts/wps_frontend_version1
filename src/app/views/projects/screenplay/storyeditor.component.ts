@@ -2584,7 +2584,7 @@ export class StoryeditorComponent {
   }
 
   public onFileChange(e: any): void {
-    //debugger
+    
     //this.EditorComponent.fileImportSelected(ImportJson);
     this.fileImportSelected.emit(e);
     var ImportJson = "";

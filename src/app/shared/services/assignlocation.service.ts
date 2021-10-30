@@ -22,7 +22,7 @@ export class AssignlocationService {
 
 
   findAssignLocation(projectId , documentId, sceneId , sluglineId) {
-    // debugger
+    
     return this.http.get<any>(`${environment.apiUrl}/assignlocation/findassignlocation?projectId=` + projectId + `&documentId=` + documentId + `&sceneId=` + sceneId + `&sluglineId=` + sluglineId)
       .pipe(map(responseData => {
         console.log(responseData);
@@ -31,7 +31,7 @@ export class AssignlocationService {
   }
 
   findassignlocationById(locationId) {
-    // debugger
+    
     return this.http.get<any>(`${environment.apiUrl}/assignlocation/findassignlocationById/` + locationId)
       .pipe(map(responseData => {
         console.log(responseData);
@@ -40,7 +40,7 @@ export class AssignlocationService {
   }
 
   SaveAssignLocation(data) {
-    // debugger
+    
     return this.http.post<any>(`${environment.apiUrl}/assignlocation/saveassignlocation`,  data)
       .pipe(map(responseData => {
         console.log(responseData);
