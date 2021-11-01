@@ -6,7 +6,7 @@ import { CrewlistComponent } from './crewlist/crewlist.component';
 import { ShootingScheduleComponent } from './shooting-schedule/shooting-schedule.component';
 import { ProjectdashboardComponent } from './projectdashboard/projectdashboard.component';
 import { DocumentsComponent } from './documents/documents.component';
-import { ShotDivisonComponent } from './shot-divison/shot-divison.component';
+// import { ShotDivisonComponent } from './shot-divison/shot-divison.component';
 import { ShotDivisionsComponent} from './shot-divisions/shot-divisions.component';
 import { DepartmentsComponent } from './departments/departments.component';
 import { ElementlistComponent} from './elements/elementlist/elementlist.component';
@@ -54,10 +54,10 @@ const routes: Routes = [
   {
     path: ':project_id/documents/:document_id/screenplay', loadChildren: screenplayModule
   },
-  {
-	  path: 'shot-divison', component: ShotDivisonComponent
+  // {
+	//   path: 'shot-divison', component: ShotDivisonComponent
 
-  },
+  // },
   {
 	  path: 'shot-divisions', component: ShotDivisionsComponent
 

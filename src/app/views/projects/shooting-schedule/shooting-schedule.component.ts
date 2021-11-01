@@ -433,7 +433,7 @@ export class ShootingScheduleComponent implements OnInit {
           data.response.data[0].dayunassigned.forEach((item, index) => {
             item.id = index + 1;
           });
-          // debugger
+          
           this._serviceData = data.response.data;
           this._alldata = data.response.data[0];
 
@@ -683,7 +683,7 @@ export class ShootingScheduleComponent implements OnInit {
       const unassdiffresults_1 = this.arr[0].shotlist.filter(({ sluglineid: id1 }) => element_1.shotlist.some(({ sluglineid: id2 }) =>
         id1 === id2));
       unassdiffresults.forEach((unassdiff, index) => {
-        Object.assign(unassdiff, { shootloctaion: unassdiffresults_1[index].shootloctaion });
+        Object.assign(unassdiff, { shootloctaion: unassdiffresults_1[index]?.shootloctaion ? unassdiffresults_1[index]?.shootloctaion : "" });
       });
     });
   }
@@ -714,7 +714,7 @@ export class ShootingScheduleComponent implements OnInit {
   }
 
   public clonesl(i) {
-    const modalRef = this.modalService.open(SluglineClonePopupComponent, { ariaLabelledBy: 'modal-basic-title', size: 'lg' });
+    const modalRef = this.modalService.open(SluglineClonePopupComponent, { ariaLabelledBy: 'modal-basic-title', size: 'lg', centered: true });
     modalRef.componentInstance.document_id = this.document_id;
     modalRef.componentInstance.assignedDays = this.assignedDays;
     modalRef.componentInstance.unassignedDays = this.UnassignedDays;

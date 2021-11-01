@@ -26,6 +26,7 @@
 
 .right{
     background-color:#fff; padding: 0%; border-radius: 0px 10px 10px 0px;
+    margin:auto;
 }
 
 .fields{
@@ -102,4 +103,29 @@ header.heading-colour {
   font-weight: bolder;
   color: #0095fc;
   padding: 1px 4px 0px 0px;
+}
+
+
+/* Chrome, Safari, Edge, Opera */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Firefox */
+input[type=number] {
+  -moz-appearance: textfield;
+}
+
+.resendbtn {
+    text-align: center;
+    text-align: center;
+    padding: 10px;   
+    font-size: 12px;
+}
+
+.resendbtn a {
+    color: #663399;
+    text-decoration: underline;
 }

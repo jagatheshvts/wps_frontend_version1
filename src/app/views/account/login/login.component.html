@@ -33,7 +33,7 @@
 
                 <!-- <a href="#"><i class="fas fa-arrow-left gray"></i></a> -->
               </header>
-              <div class="card-body">
+              <div class="card-body" [hidden]="!hideOTP">
 
                 <header class="heading-colour form-header ">
                   <h2 style="color: #0095fc !important;font-size: 18px;">Login</h2>
@@ -43,8 +43,8 @@
 
                 <form [formGroup]="form" (ngSubmit)="onSubmit()">
                   <div class="form-group">
-                    <label for="username">Username</label>
-                    <input type="text" formControlName="username" class="form-control"
+                    <!-- <label for="username">Username</label> -->
+                    <input type="text" formControlName="username" class="form-control" placeholder="Email"
                       [ngClass]="{ 'is-invalid': submitted && f.username.errors }" />
 
                     <div *ngIf="submitted && f.username.errors" class="invalid-feedback">
@@ -54,8 +54,8 @@
                   </div>
 
                   <div class="form-group">
-                    <label for="password">Password</label>
-                    <input type="password" formControlName="password" class="form-control"
+                    <!-- <label for="password">Password</label> -->
+                    <input type="password" formControlName="password" class="form-control" placeholder="Password"
                       [ngClass]="{ 'is-invalid': submitted && f.password.errors }" />
 
                     <div *ngIf="submitted && f.password.errors" class="invalid-feedback">
@@ -78,6 +78,38 @@
                   </div>
                 </form>
 
+              </div>
+
+              <div class="card-body" [hidden]="hideOTP">
+                <header class="heading-colour form-header ">
+                  <h2 style="color: #0095fc !important;font-size: 18px;">Verify OTP</h2>
+                </header>
+
+                <p>Please, enter OTP to sign in to your account.</p>
+
+                <form [formGroup]="otpForm"  (ngSubmit)="onOTPSubmit()">
+                  <div class="form-group">
+                    <!-- <label for="otp">Enter OTP</label> -->
+                    <input type="number" formControlName="otp" class="form-control"  [ngClass]="{ 'is-invalid': otpSubmitted && otpf.otp.errors }" placeholder="Enter OTP"/>  
+                    
+                    <div *ngIf="otpSubmitted && otpf.otp.errors" class="invalid-feedback">
+                      <div *ngIf="otpf.otp.errors.required">OTP is required</div> 
+                    </div>
+
+                  </div>
+
+                  <div class="form-group">    
+                    <div class="resendbtn">
+                     Don't receive OTP? <a (click)="onSubmit(true)">Resend OTP</a>
+                    </div>       
+                    <div class="btnalign">
+                      <button [disabled]="loading" class="butcss1" style="width: 60%;">
+                        <span *ngIf="loading" class="spinner-border spinner-border-sm mr-1"></span>
+                        Verify OTP
+                      </button>
+                    </div>
+                  </div>
+                </form>
               </div>
             </div>
           </div>

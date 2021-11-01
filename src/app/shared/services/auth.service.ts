@@ -27,27 +27,36 @@ export class AuthService {
     }
 
     login(email, password) {
-        return this.http.post<any>(`${environment.apiUrl}/auth/login`, { email: email, password: password })
+        return this.http.post<any>(`${environment.apiUrl}/auth/loginWithOTP`, { email: email, password: password })
             .pipe(map(responseData => {
                 //console.log(responseData);
-                if(responseData.success == true) {
-                    var sessionUser: User = {
-                        id: responseData.user._id,
-                        first_name: responseData.user.first_name,
-                        last_name: responseData.user.last_name,
-                        email: responseData.user.email,
-                        token: responseData.token,
-                        account_type: responseData.user.account_type
-                    };
-                    localStorage.setItem('user', JSON.stringify(sessionUser));
-                    //console.log(sessionUser);
-                    this.userSubject.next(sessionUser);
+                if(responseData.success) {
                     return responseData;
                 }                
                 // store user details and jwt token in local storage to keep user logged in between page refreshes
             }));
     }
 
+    loginWithOTP(email, password, otp){
+
+        return this.http.post<any>(`${environment.apiUrl}/auth/loginWithOTP`, { email: email, password: password, otp: otp })
+        .pipe(map(responseData => {
+            //console.log(responseData);
+            if(responseData.success) {
+                var sessionUser: User = {
+                    id: responseData.user._id,
+                    first_name: responseData.user.first_name,
+                    last_name: responseData.user.last_name,
+                    email: responseData.user.email,
+                    token: responseData.token,
+                    account_type: responseData.user.account_type
+                };
+                localStorage.setItem('user', JSON.stringify(sessionUser));
+                this.userSubject.next(sessionUser);
+                return responseData;
+            }
+        }));
+    }
     logout() {
         // remove user from local storage and set current user to null
         localStorage.removeItem('user');

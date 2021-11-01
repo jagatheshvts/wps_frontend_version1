@@ -223,7 +223,7 @@ export class EditorComponent implements OnInit {
   saveScenes(scenesObject: any) {
     //console.log("saveScenes function in editor comp");
     //console.log(this.compscenes, scenesObject);
-    //debugger
+    
     this.compscenes.forEach((element, index) => {
       //console.log("scenesList :", element.scene_body);
       //console.log("scenesObject :", scenesObject[index].scene_body);
@@ -473,7 +473,7 @@ export class EditorComponent implements OnInit {
 
       // var actionBlockContents = '';
       if (element.$.Type == "Action") {
-        // debugger
+        
         if (isKeyPresent) {
           this.BindImport += '<div class="divblottype_1" data-block="action" id="A_' + index + '_' + divID + '">' + element.Text[0] + '</div>';
         }

@@ -60,7 +60,7 @@ export class ElementlistComponent implements OnInit {
   AddCategory: string="welcome";
 
   // createcategory(){
-  //   // debugger
+  //   
   //   alert(this.AddCategory);
     
   // }

@@ -58,7 +58,7 @@ export class ProjectsComponent implements OnInit {
       this.document_id = params.get('document_id');
   })
     this.getAllProjects();
-    // debugger
+    
     //.SidebarLargeComponent.navfunction(this.projectId, this.documentId);
     this.navigationService.publishNavigationChange(this.project_id, this.document_id);
   }
