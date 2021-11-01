@@ -33,9 +33,21 @@
         <!-- <img src="../../../assets/images/project_logo/joker.png" (change)="onSelectFile($event)"
         style="padding: 20px 15px 0px 20px; cursor: pointer; "> -->
 
-        <img [src]="project.url ? project.url : url" (click)="fileInput.click()"
-        class="proimg0" [ngClass]="{'proimg0': !project.url, 'proimg1': project.url}">
-        <input type='file' style="display: none" (change)="onSelectFile($event.target.files, i)" #fileInput>
+        <!-- <img [src]="project.url ? project.url : url" (click)="fileInput.click()" class="proimg0" [ngClass]="{'proimg0': !project.url, 'proimg1': project.url}"> -->
+        <!-- <input type='file' style="display: none" (change)="onSelectFile($event.target.files, i)" #fileInput> -->
+
+        <img [src]="project.url ? project.url : url" class="proimg0" [ngClass]="{'proimg0': !project.url, 'proimg1': project.url}" [matMenuTriggerFor]="menu">
+        <!-- <button mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu" class="menu">
+          <mat-icon>more_vert</mat-icon>
+        </button> -->
+
+        <mat-menu #menu="matMenu" >
+          <button mat-menu-item class="buttons-1" (click)="fileInput.click()">
+              <input type='file' style="display: none" (click)="onSelectFile($event.target.files, i)" #fileInput>
+                <mat-icon>upload</mat-icon>
+                <span>UPLOAD COVER IMAGE</span>
+            </button>
+        </mat-menu>
 
         <!-- <div class="form-group">
           <label for="file">Choose File</label>
