@@ -9,6 +9,7 @@ import { NavigationService, IMenuItem, IChildItem } from '@app/shared/services/n
 // import { Router, ActivatedRoute } from '@angular/router';
 import { environment } from '../../../../environments/environment';
 import { DomSanitizer } from '@angular/platform-browser';
+import { DatePipe } from '@angular/common';
 import { Router, ActivatedRoute } from '@angular/router';
 import { debug } from 'console';
 import {ThemePalette} from '@angular/material/core';
@@ -104,6 +105,8 @@ export class BreakdownsummaryComponent implements OnInit {
   ChkSlBrk: any;
   ChkSlScrp: any;
 
+  date: any;
+
   masterElements = [
     {
       id: 1,
@@ -177,7 +180,8 @@ export class BreakdownsummaryComponent implements OnInit {
     private projectService: ProjectService,
     private sanitized: DomSanitizer,
     private EncryptService: EncrDecrService,
-    private Activatedroute:ActivatedRoute
+    private Activatedroute:ActivatedRoute,
+    public datepipe: DatePipe
   ) { }
 
   ngOnInit(): void {
@@ -348,7 +352,9 @@ export class BreakdownsummaryComponent implements OnInit {
   // exportAsXLSX():void {  
   exportAsXLSX() {  
     // console.log(this.scenesList[0].scene_body);
-    // return false;
+    // let CurrentDateTime = new  Date();
+    
+    
     var AllSluglineDetails = [];
     for(var s=0; s<this.scenesList.length; s++){
 

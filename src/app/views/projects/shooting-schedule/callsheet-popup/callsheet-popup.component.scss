@@ -1,6 +1,28 @@
 .semi-letter-spacing { letter-spacing: 0.5px; }
+.letter-spacing-full { letter-spacing: 1px; }
 .overflow-hidden { overflow: hidden !important; }
 .m-t-20 { margin-top: 20px; }
 .full-width { width: 100%; }
 .text-right { text-align: right; }
 .no-margin { margin: 0px !important; }
+.custom-spacing { padding: 7px 20px; }
+.border-radius-3 { border-radius: 3px; }
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-bold { font-weight: bold; }
+.text-bold-md { font-weight: 600; }
+.text-uppercase { text-transform: uppercase; }
+.text-capitalize { text-transform: capitalize; }
+.font-12 { font-size: 12px; }
+.font-16 { font-size: 16px; }
+.font-18 { font-size: 18px; }
+.font-36 { font-size: 36px; }
+.full-width { width: 100%; }
+.m-t-30 { margin-top: 30px; }
+.border-black { border: 1px solid #000; }
+.border-black-bottom { border-bottom: 1px solid #000; }
+.table th, .table td { 
+    padding: 0.25em !important;
+    font-size: 12px;
+    text-align: center;
+ }

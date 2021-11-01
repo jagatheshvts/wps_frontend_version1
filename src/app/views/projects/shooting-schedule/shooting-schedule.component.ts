@@ -89,6 +89,7 @@ export class ShootingScheduleComponent implements OnInit {
   document_id: string;
   document_name: string;
   project_name: string;
+  user_id: string;
   businessId: string;
   screenplay_id: string = "";
   dbScenesObject = {};
@@ -142,6 +143,10 @@ export class ShootingScheduleComponent implements OnInit {
     {value: 'sunday', viewValue: 'Sunday Callsheet'}
   ];
 
+  callSheetType: string = "";
+
+  DocShootingSchedule: any = [];
+
   // date = new FormControl(new Date());
   date = "";
   test = [];
@@ -194,6 +199,9 @@ export class ShootingScheduleComponent implements OnInit {
     protected shootingScheduleService: ShootingScheduleService,
     private sortPipe: SortPipe,
   ) {
+
+    const user = this.authService.userValue;
+    this.user_id = user.id;
 
     this.displayedColumns = ['sceneno', 'sluglineid', 'context', 'setting', 'sequence', 'castid', 'shootloctaion', 'pages', 'esth'];
     // this.groupByColumns = ['sceneno'];
@@ -407,6 +415,7 @@ export class ShootingScheduleComponent implements OnInit {
     this.check();
 
     this.fetchScenes();
+    // this.fetchCallSheets();
     //this.loaddata(); 
     // this.sortPipe.transform(this.UnassignedDays, "desc", "numbering");
   }
@@ -473,6 +482,17 @@ export class ShootingScheduleComponent implements OnInit {
       shotlist: []
     },
   ];
+
+  // FETCHING DAY WISE CALL SHEETS
+  fetchCallSheets() {
+    const UserId = "603cde7c64100e0a2c3b704f";
+    const DayId = "Day-2";
+    this.shootingScheduleService.fetchDaywiseCallSheets(this.project_id, this.document_id, UserId, DayId)
+      .subscribe(responseData => {
+          console.log("Printing Call Sheet: ", responseData);
+      });
+    // console.log("Printing Call Sheet: ", "responseData");
+  }
 
   fetchScenes() {
     this.moduleInnerLoading = true;
@@ -589,12 +609,20 @@ export class ShootingScheduleComponent implements OnInit {
             console.log("Found Data :", data);
 
             data.response.assigned.forEach(element => {
+              this.shootingScheduleService.fetchDaywiseCallSheets(this.project_id, this.document_id, this.user_id, element.id)
+              .subscribe(responseData => {
+                  // console.log("Printing Call Sheet INSIDE: ", responseData.CallSheetData[0]);
+                  element.callSheetType = responseData.CallSheetData[0].callSheetType;
+              });
+
+              // element.callSheetType = "single";
               this.assignedDays.push(element);
             });
 
             this.UnassignedDays.push(data.response.unassigned[0]);
 
             for (let week of this.assignedDays) {
+              // this.callSheetType = "double";
               this.connectedToo.push(week.id);
             };
 
@@ -759,14 +787,48 @@ export class ShootingScheduleComponent implements OnInit {
     }
   }
 
+  // UPDATE CALL SHEET TYPE
+  updateCallSheetType(callSheetType, dayId) {
+    const userId = this.user_id;
+    this.shootingScheduleService.updateCallSheetType(this.project_id, this.document_id, userId, dayId, callSheetType)
+      .subscribe(
+        data => {
+          console.log("Printing Callsheet Update Status: ", data);
+          /* 
+          if (data.success == true) {
+            this.toastr.success(data.msg, 'Update Success!', { timeOut: 3000, closeButton: true, progressBar: true });
+          }
+          this.loading = false; */
+        },
+        error => {
+          //this.toastr.error('Something went wrong. Try again later', 'Error!', { timeOut: 3000, closeButton: true, progressBar: true });
+          /* this.loading = false; */
+        }
+      );
+  }
+
+  // FETCHING DOCUMENT SHOOTING SCHEDULE
+  findDocShootingSchedule() {
+    this.shootingScheduleService.fetchDocShootingSchedule(this.document_id)
+      .subscribe(
+        (data: any) => {
+          // console.log("Printing Doc Shooting Schedule Data: ", data);
+          this.DocShootingSchedule = data;
+        });
+        
+  }
+
   // OPEN CALL SHEET POPUP
-  openCallSheet(){
-    const modalRef = this.modalService.open(CallsheetPopupComponent, { ariaLabelledBy: 'modal-basic-title', size: 'xl' })
-    // modalRef.componentInstance.slugline_id = slugline_id;
-    // modalRef.componentInstance.scene_id = scene_id;
-    // modalRef.componentInstance.SLdata = SLdata;
-    modalRef.result.then((result) => {
-    });
+  openCallSheet(currentDayData){
+    this.findDocShootingSchedule();
+    setTimeout(x => { 
+      const modalRef = this.modalService.open(CallsheetPopupComponent, { ariaLabelledBy: 'modal-basic-title', size: 'xl' })
+      modalRef.componentInstance.DayId = currentDayData.id;
+      modalRef.componentInstance.AssignedData = currentDayData;
+      modalRef.componentInstance.DocShootingSchedule = this.DocShootingSchedule.ShootingScheduleList;
+      modalRef.result.then((result) => {
+      });
+    },500);
   }
   
   

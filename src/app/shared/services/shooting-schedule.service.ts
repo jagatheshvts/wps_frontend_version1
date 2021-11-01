@@ -70,10 +70,50 @@ fetchDocShootingSchedule(documentId) {
   // return this.http.get<any>(`${environment.apiUrl}/shootingschedule/fetchDocShootingSchedule/`+ documentId)
   return this.http.get<any>(`${environment.apiUrl}/shootingschedule/fetchDocShootingSchedule?documentId=` + documentId)
   .pipe(map(responseData => {
-      console.log(responseData);
+      // console.log(responseData);
       return responseData;
   }));
 }
+
+// FETCH DAY WISE CALL SHEETS
+fetchDaywiseCallSheets(projectId, documentId, userId, dayId){
+  return this.http.get<any>(`${environment.apiUrl}/shootingschedule/fetchDayCallSheets?projectId=` + projectId + `&documentId=` + documentId + `&userId=` + userId + `&dayId=` + dayId)
+  .pipe(map(responseData => {
+      return responseData;
+  }));
+}
+getCallSheetMaster(projectId, documentId, userId, dayId){
+  return this.http.get<any>(`${environment.apiUrl}/shootingschedule/getCallSheetMaster?projectId=` + projectId + `&documentId=` + documentId + `&userId=` + userId + `&dayId=` + dayId)
+  .pipe(map(responseData => {
+      return responseData;
+  }));
+}
+
+// CREATE CALL SHEET DATA
+createCallSheet(projectId, documentId, userId, dayId){
+  return this.http.post<any>(`${environment.apiUrl}/shootingschedule/createCallSheet`, {projectId: projectId, documentId: documentId, userId: userId, dayId: dayId})
+  // return this.http.get<any>(`${environment.apiUrl}/shootingschedule/createCallSheet?projectId=` + projectId + `&documentId=` + documentId + `&userId=` + userId + `&dayId=` + dayId)
+  .pipe(map(responseData => {
+      return responseData;
+  }));
+}
+
+// UPDATE CALL SHEET TYPE
+updateCallSheetType(projectId, documentId, userId, dayId, callSheetType) {
+  return this.http.put<any>(`${environment.apiUrl}/shootingschedule/updateCallSheetType` , {projectId: projectId, documentId: documentId, userId: userId, dayId: dayId, callSheetType: callSheetType})
+  .pipe(map(responseData => {
+      return responseData;
+  }));
+}
+
+// UPDATE CALL SHEET DATA
+updateCallSheetData(projectId, documentId, userId, dayId, callSheetData, updType) {
+  return this.http.put<any>(`${environment.apiUrl}/shootingschedule/updateCallSheetData` , {projectId: projectId, documentId: documentId, userId: userId, dayId: dayId, callSheetData: callSheetData, updType: updType})
+  .pipe(map(responseData => {
+      return responseData;
+  }));
+}
+
 
 
 }

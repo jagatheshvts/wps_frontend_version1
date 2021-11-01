@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { DatePipe } from '@angular/common';
 import { Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, Observable } from 'rxjs';
@@ -19,7 +20,7 @@ export class BreakdownService {
   public userSubject: BehaviorSubject<User>;
     public user: Observable<User>;
 
-  constructor(private router: Router,private http: HttpClient) {
+  constructor(private router: Router,private http: HttpClient,public datepipe: DatePipe) {
 
     this.userSubject = new BehaviorSubject<User>(JSON.parse(localStorage.getItem('user')));
         this.user = this.userSubject.asObservable();
@@ -51,27 +52,19 @@ export class BreakdownService {
     }));
   }
 
-  generateExcel() {
-    const formDataForExport: FormData = new FormData();
-    formDataForExport.append('export', 'ALL');
-  
-    return this.http.post('http://localhost:8080/service/exportExcel.php', formDataForExport, {
-      headers: { 'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.9' },
-      responseType: 'blob',
-      observe: 'response'
-    });
-  }
-
   // DOWNLOAD EXCEL
   public exportAsExcelFile(json: any[], excelFileName: string): void {  
     const worksheet: XLSX.WorkSheet = XLSX.utils.json_to_sheet(json);  
-    const workbook: XLSX.WorkBook = { Sheets: { 'data': worksheet }, SheetNames: ['data'] };  
+    const workbook: XLSX.WorkBook = { Sheets: { 'Breakdown': worksheet }, SheetNames: ['Breakdown'] };  
     const excelBuffer: any = XLSX.write(workbook, { bookType: 'xlsx', type: 'array' });  
     this.saveAsExcelFile(excelBuffer, excelFileName);  
   }  
   private saveAsExcelFile(buffer: any, fileName: string): void {  
      const data: Blob = new Blob([buffer], {type: EXCEL_TYPE});  
-     FileSaver.saveAs(data, fileName + '_Breakdown_' + new  Date().getTime() + EXCEL_EXTENSION);  
+     const Today = new Date();
+     let CurrentDateTime =this.datepipe.transform(Today, 'ddMMyyyy_hhmms');
+     FileSaver.saveAs(data, fileName + '_Breakdown_' + CurrentDateTime + EXCEL_EXTENSION);  
+    //  FileSaver.saveAs(data, fileName + '_Breakdown_' + new  Date().getTime() + EXCEL_EXTENSION);  
   }
 
 }

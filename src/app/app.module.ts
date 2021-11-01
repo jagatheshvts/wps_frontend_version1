@@ -16,6 +16,7 @@ import { SharedModule } from './shared/shared.module';
 import {DragDropModule} from '@angular/cdk/drag-drop';
 import {AgmCoreModule} from '@agm/core';
 import {MatDatepickerModule} from '@angular/material/datepicker';
+import {NgxMatTimepickerModule} from 'ngx-mat-timepicker';
 // import {SidebarLargeComponent} from '@app/shared/components/layouts/admin-layout-sidebar-large/sidebar-large/sidebar-large.component.ts';
 import { SatPopoverModule } from '@ncstate/sat-popover';
 import { CallsheetComponent } from './callsheet.component';
@@ -35,6 +36,7 @@ import { CallsheetComponent } from './callsheet.component';
     FormsModule,
     MatButtonModule,
     MatDatepickerModule,
+    NgxMatTimepickerModule,
     AgmCoreModule.forRoot({
       //apiKey: 'AIzaSyBrq1je1sWFJluYR3IiK2EyAcH0_2hU7s4',
       libraries: ['places'],

@@ -6,196 +6,226 @@
             </div>
             <div class="col-md-6 semi-letter-spacing text-right">
                 <!-- <i _ngcontent-kox-c126="" class="i-File-Edit nav-icon ng-star-inserted font-24 text-bold-md padding-9 border-grey grey-icon">View Call Sheet</i> -->
-                <button aria-haspopup="true" type="button" class="mat-menu-trigger butcss1">
-                    <!-- <i class="i-Receipt-4 iconcss"></i> -->
+                <button type="button" id="html-content" class="butcss3 headermargin letter-spacing-full border-radius-3 custom-spacing" (click)="ShowCallSheet(true)" *ngIf="!ShowCallSheetView">
+                    <!-- <i class="i-Eye iconcss"></i> -->
                     View Call Sheet
                 </button>
+                <button type="button" id="html-content" class="butcss3 headermargin letter-spacing-full border-radius-3 custom-spacing" (click)="ShowCallSheet(false)" *ngIf="ShowCallSheetView">
+                    <!-- <i class="i-Eye iconcss"></i> -->
+                    Call Sheet Entries
+                </button>
+                
             </div>
         </div>
     </div>
-    <div class="modal-body">
+    <div class="modal-body" *ngIf="!ShowCallSheetView">
         <div class="container-fluid">
             <div class="row ">
                 <div class="col-md-12 semi-letter-spacing">
-                    <mat-tab-group animationDuration="500ms" mat-align-tabs="left">
+                    <mat-tab-group animationDuration="500ms" mat-align-tabs="left" (selectedTabChange)="ShowCurrentTab($event)">
                         <mat-tab label="Call Sheet - Timings" class="overflow-hidden">
-                            <div class="row col-md-12 m-t-20">
-                                <div class="col-md-4">
-                                    <mat-form-field class="matinput">
-                                        <input #inputStp1Date matInput placeholder="Call Sheet Date..." autocomplete="off">
-                                    </mat-form-field>
+                            <div *ngFor="let Timings of CallSheetTimings; index as timeIndx">
+                                <div class="row col-md-12 m-t-20">
+                                    <div class="col-md-4">
+                                        <mat-form-field class="matinput">
+                                            <input #inputStp1Date matInput [(ngModel)]="Timings.callSheetDate" placeholder="Call Sheet Date..." autocomplete="off">
+                                        </mat-form-field>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <mat-form-field class="matinput">
+                                            <input #inputStp1Breakfast matInput [(ngModel)]="Timings.breakfast" placeholder="Breakfast..." autocomplete="off">
+                                        </mat-form-field>
+                                    </div>
                                 </div>
-                                <div class="col-md-4">
-                                    <mat-form-field class="matinput">
-                                        <input #inputStp1Breakfast matInput placeholder="Breakfast..." autocomplete="off">
-                                    </mat-form-field>
+                                <div class="row col-md-12">
+                                    <div class="col-md-4">
+                                        <!--
+                                        <mat-form-field appearance="outline">
+                                            <mat-label>MY FIELD</mat-label>
+                                            <input
+                                              type="text"
+                                              matInput
+                                              [ngxMatTimepicker]="timepicker"
+                                              format="24"
+                                              [formControl]="formControlItem"
+                                            />
+                                          
+                                        </mat-form-field>
+                                          
+                                        <ngx-mat-timepicker #timepicker></ngx-mat-timepicker> -->
+                                        <mat-form-field class="matinput">
+                                            <input #inputStp1ShootingCall matInput [(ngModel)]="Timings.shootingCall" placeholder="Shooting Call..." autocomplete="off">
+                                        </mat-form-field>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <mat-form-field class="matinput">
+                                            <input #inputStp1FirstMeal matInput [(ngModel)]="Timings.firstMeal" placeholder="1st Meal..." autocomplete="off">
+                                        </mat-form-field>
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="row col-md-12">
-                                <div class="col-md-4">
-                                    <mat-form-field class="matinput">
-                                        <input #inputStp1ShootingCall matInput placeholder="Shooting Call..." autocomplete="off">
-                                    </mat-form-field>
-                                </div>
-                                <div class="col-md-4">
-                                    <mat-form-field class="matinput">
-                                        <input #inputStp1FirstMeal matInput placeholder="1st Meal..." autocomplete="off">
-                                    </mat-form-field>
-                                </div>
-                            </div>
-                            <div class="row col-md-12">
-                                <div class="col-md-4">
-                                    <mat-form-field class="matinput">
-                                        <input #inputStp1Wrap matInput placeholder="Wrap Time..." autocomplete="off">
-                                    </mat-form-field>
-                                </div>
-                                <div class="col-md-4">
-                                    <mat-form-field class="matinput">
-                                        <input #inputStp1SecondMeal matInput placeholder="2nd Meal..." autocomplete="off">
-                                    </mat-form-field>
+                                <div class="row col-md-12">
+                                    <div class="col-md-4">
+                                        <mat-form-field class="matinput">
+                                            <input #inputStp1Wrap matInput [(ngModel)]="Timings.wrapTime" placeholder="Wrap Time..." autocomplete="off">
+                                        </mat-form-field>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <mat-form-field class="matinput">
+                                            <input #inputStp1SecondMeal matInput [(ngModel)]="Timings.secondMeal" placeholder="2nd Meal..." autocomplete="off">
+                                        </mat-form-field>
+                                    </div>
                                 </div>
                             </div>
                             
                         </mat-tab>
                         <mat-tab label="Pickup Master">
-                            <div class="row col-md-12 m-t-20">
-                                <div class="col-md-2">
-                                    <span>Jeeva</span>
+                            <div *ngFor="let ChrList of CharactersList; index as i">
+                                <div class="row col-md-12 m-t-20" >
+                                    <div class="col-md-2">
+                                        <span>{{ChrList.character}}</span>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <span>{{ChrList.ArtistName}}</span>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <mat-form-field class="matinput">
+                                            <input #inputStp2Status matInput [(ngModel)]="ChrList.status"  placeholder="Status..." autocomplete="off">
+                                        </mat-form-field>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <mat-form-field class="matinput">
+                                            <input #inputStp2Pickup matInput [(ngModel)]="ChrList.pickupTime" placeholder="Pickup..." autocomplete="off">
+                                        </mat-form-field>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <mat-form-field class="matinput">
+                                            <input #inputStp2Arrive matInput [(ngModel)]="ChrList.arriveTime" placeholder="Arrive..." autocomplete="off">
+                                        </mat-form-field>
+                                    </div>
+                                    
                                 </div>
-                                <div class="col-md-2">
-                                    <span>Soldier</span>
+                                <div class="row col-md-12">
+                                    <div class="col-md-2">
+                                    </div>
+                                    <div class="col-md-2">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <mat-form-field class="matinput">
+                                            <input #inputStp2Block matInput [(ngModel)]="ChrList.block" placeholder="Block..." autocomplete="off">
+                                        </mat-form-field>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <mat-form-field class="matinput">
+                                            <input #inputStp2MUWard matInput [(ngModel)]="ChrList.muWard" placeholder="M/U Ward..." autocomplete="off">
+                                        </mat-form-field>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <mat-form-field class="matinput">
+                                            <input #inputStp2Set matInput [(ngModel)]="ChrList.set" placeholder="Set..." autocomplete="off">
+                                        </mat-form-field>
+                                    </div>
                                 </div>
-                                <div class="col-md-3">
-                                    <mat-form-field class="matinput">
-                                        <input #inputStp2Status matInput placeholder="Status..." autocomplete="off">
-                                    </mat-form-field>
-                                </div>
-                                <div class="col-md-3">
-                                    <mat-form-field class="matinput">
-                                        <input #inputStp2Pickup matInput placeholder="Pickup..." autocomplete="off">
-                                    </mat-form-field>
-                                </div>
-                                <div class="col-md-2">
-                                    <mat-form-field class="matinput">
-                                        <input #inputStp2Arrive matInput placeholder="Arrive..." autocomplete="off">
-                                    </mat-form-field>
-                                </div>
-                                
-                            </div>
-                            <div class="row col-md-12">
-                                <div class="col-md-2">
-                                </div>
-                                <div class="col-md-2">
-                                </div>
-                                <div class="col-md-3">
-                                    <mat-form-field class="matinput">
-                                        <input #inputStp2Block matInput placeholder="Block..." autocomplete="off">
-                                    </mat-form-field>
-                                </div>
-                                <div class="col-md-3">
-                                    <mat-form-field class="matinput">
-                                        <input #inputStp2MUWard matInput placeholder="M/U Ward..." autocomplete="off">
-                                    </mat-form-field>
-                                </div>
-                                <div class="col-md-2">
-                                    <mat-form-field class="matinput">
-                                        <input #inputStp2Set matInput placeholder="Set..." autocomplete="off">
-                                    </mat-form-field>
-                                </div>
-                            </div>
-                            <div class="row col-md-12">
-                                <div class="col-md-2">
-                                </div>
-                                <div class="col-md-2">
-                                </div>
-                                
-                                <div class="col-md-3">
-                                    <mat-form-field class="matinput">
-                                        <input #inputStp2Remarks matInput placeholder="Remarks..." autocomplete="off">
-                                    </mat-form-field>
+                                <div class="row col-md-12">
+                                    <div class="col-md-2">
+                                    </div>
+                                    <div class="col-md-2">
+                                    </div>
+                                    
+                                    <div class="col-md-3">
+                                        <mat-form-field class="matinput">
+                                            <input #inputStp2Remarks matInput [(ngModel)]="ChrList.remarks" placeholder="Remarks..." autocomplete="off">
+                                        </mat-form-field>
+                                    </div>
                                 </div>
                             </div>
 
                         </mat-tab>
                         <mat-tab label="Background & Atmosphere">
-                            <div class="row col-md-12 m-t-20">
-                                <div class="col-md-4">
-                                    <mat-form-field class="matinput">
-                                        <input #inputStp3Description matInput placeholder="Description..." autocomplete="off">
-                                    </mat-form-field>
-                                </div>
-                                <div class="col-md-3">
-                                    <mat-form-field class="matinput">
-                                        <input #inputStp3ReportTime matInput placeholder="Report Time.." autocomplete="off">
-                                    </mat-form-field>
-                                </div>
-                                <div class="col-md-3">
-                                    <mat-form-field class="matinput">
-                                        <input #inputStp3SetCallTime matInput placeholder="Set Call Time..." autocomplete="off">
-                                    </mat-form-field>
-                                </div>
-                                <div class="col-md-2">
-                                    <mat-form-field class="matinput">
-                                        <input #inputStp3Scenes matInput placeholder="No. of Scenes..." autocomplete="off">
-                                    </mat-form-field>
+                            <div *ngFor="let BgAtmos of BgAtmosphere; index as i">
+                                <div class="row col-md-12 m-t-20">
+                                    <div class="col-md-3">
+                                        <mat-form-field class="matinput">
+                                            <input #inputStp3Description matInput [(ngModel)]="BgAtmos.description" placeholder="Description..." autocomplete="off">
+                                        </mat-form-field>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <mat-form-field class="matinput">
+                                            <input #inputStp3ReportTime matInput [(ngModel)]="BgAtmos.reportTime" placeholder="Report Time.." autocomplete="off">
+                                        </mat-form-field>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <mat-form-field class="matinput">
+                                            <input #inputStp3SetCallTime matInput [(ngModel)]="BgAtmos.setCallTime" placeholder="Set Call Time..." autocomplete="off">
+                                        </mat-form-field>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <mat-form-field class="matinput">
+                                            <input #inputStp3Scenes matInput [(ngModel)]="BgAtmos.noOfScenes" placeholder="No. of Scenes..." autocomplete="off">
+                                        </mat-form-field>
+                                    </div>
+                                    <div class="col-md-1">
+                                        <mat-icon (click)="addNewRowBg()">add_circle_outline</mat-icon>
+                                    </div>
                                 </div>
                             </div>
                         </mat-tab>
                         <mat-tab label="Special Instructions">
-                            <div class="row col-md-12 m-t-20">
-                                <div class="col-md-3">
-                                    <mat-form-field class="matinput">
-                                        <input #inputStp4SetDress matInput placeholder="Set Dressing..." autocomplete="off">
-                                    </mat-form-field>
+                            <div *ngFor="let SplInst of SplInstructions; index as splIndx">
+                                <div class="row col-md-12 m-t-20">
+                                    <div class="col-md-3">
+                                        <mat-form-field class="matinput">
+                                            <input #inputStp4SetDress matInput [(ngModel)]="SplInst.setDressing" placeholder="Set Dressing..." autocomplete="off">
+                                        </mat-form-field>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <mat-form-field class="matinput">
+                                            <input #inputStp4Props matInput [(ngModel)]="SplInst.props" placeholder="Props.." autocomplete="off">
+                                        </mat-form-field>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <mat-form-field class="matinput">
+                                            <input #inputStp4Makeup matInput [(ngModel)]="SplInst.makeupHair" placeholder="Makeup/Hair..." autocomplete="off">
+                                        </mat-form-field>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <mat-form-field class="matinput">
+                                            <input #inputStp4Costumes matInput [(ngModel)]="SplInst.costumes" placeholder="Costumes..." autocomplete="off">
+                                        </mat-form-field>
+                                    </div>
                                 </div>
-                                <div class="col-md-3">
-                                    <mat-form-field class="matinput">
-                                        <input #inputStp4Props matInput placeholder="Props.." autocomplete="off">
-                                    </mat-form-field>
+                                <div class="row col-md-12 m-t-20">
+                                    <div class="col-md-3">
+                                        <mat-form-field class="matinput">
+                                            <input #inputStp4Vehicles matInput [(ngModel)]="SplInst.vehicles" placeholder="Vehicles..." autocomplete="off">
+                                        </mat-form-field>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <mat-form-field class="matinput">
+                                            <input #inputStp4Stunts matInput [(ngModel)]="SplInst.stunts" placeholder="Stunts.." autocomplete="off">
+                                        </mat-form-field>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <mat-form-field class="matinput">
+                                            <input #inputStp4SplEft matInput [(ngModel)]="SplInst.specialEffects" placeholder="Special Effects..." autocomplete="off">
+                                        </mat-form-field>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <mat-form-field class="matinput">
+                                            <input #inputStp4SplEqp matInput [(ngModel)]="SplInst.specialEquipment" placeholder="Special Equipment..." autocomplete="off">
+                                        </mat-form-field>
+                                    </div>
                                 </div>
-                                <div class="col-md-3">
-                                    <mat-form-field class="matinput">
-                                        <input #inputStp4Makeup matInput placeholder="Makeup/Hair..." autocomplete="off">
-                                    </mat-form-field>
-                                </div>
-                                <div class="col-md-3">
-                                    <mat-form-field class="matinput">
-                                        <input #inputStp4Costumes matInput placeholder="Costumes..." autocomplete="off">
-                                    </mat-form-field>
-                                </div>
-                            </div>
-                            <div class="row col-md-12 m-t-20">
-                                <div class="col-md-3">
-                                    <mat-form-field class="matinput">
-                                        <input #inputStp4Vehicles matInput placeholder="Vehicles..." autocomplete="off">
-                                    </mat-form-field>
-                                </div>
-                                <div class="col-md-3">
-                                    <mat-form-field class="matinput">
-                                        <input #inputStp4Stunts matInput placeholder="Stunts.." autocomplete="off">
-                                    </mat-form-field>
-                                </div>
-                                <div class="col-md-3">
-                                    <mat-form-field class="matinput">
-                                        <input #inputStp4SplEft matInput placeholder="Special Effects..." autocomplete="off">
-                                    </mat-form-field>
-                                </div>
-                                <div class="col-md-3">
-                                    <mat-form-field class="matinput">
-                                        <input #inputStp4SplEqp matInput placeholder="Special Equipment..." autocomplete="off">
-                                    </mat-form-field>
-                                </div>
-                            </div>
-                            <div class="row col-md-12 m-t-20">
-                                <div class="col-md-3">
-                                    <mat-form-field class="matinput">
-                                        <input #inputStp4Music matInput placeholder="Music..." autocomplete="off">
-                                    </mat-form-field>
-                                </div>
-                                <div class="col-md-3">
-                                    <mat-form-field class="matinput">
-                                        <input #inputStp4Sound matInput placeholder="Sound.." autocomplete="off">
-                                    </mat-form-field>
+                                <div class="row col-md-12 m-t-20">
+                                    <div class="col-md-3">
+                                        <mat-form-field class="matinput">
+                                            <input #inputStp4Music matInput [(ngModel)]="SplInst.music" placeholder="Music..." autocomplete="off">
+                                        </mat-form-field>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <mat-form-field class="matinput">
+                                            <input #inputStp4Sound matInput [(ngModel)]="SplInst.sound" placeholder="Sound.." autocomplete="off">
+                                        </mat-form-field>
+                                    </div>
                                 </div>
                             </div>
 
@@ -205,5 +235,251 @@
             </div>
         </div>
     </div>
-    <div class="modal-footer"></div>
+    <div class="modal-body" *ngIf="ShowCallSheetView">
+        <div class="container-fluid" >
+            <div class="col-md-12 row" >
+                <div class="col-md-4" >
+                    <h4 class="text-bold-md text-center" >Production Office</h4>
+                    <div class="row border-black">
+                        <div class="col-md-12 border-black-bottom">Phone: </div>  
+                        <div class="col-md-12">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="">Director</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="text-bold">Barath Neelakandan</div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="">1st AD</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="text-bold">Swathi</div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="">Associate Producer</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="text-bold"></div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="">UPM</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="text-bold"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+    
+                </div>
+                <div class="col-md-4 m-t-30" >
+                  <h1 class="text-center text-bold text-uppercase">{{document_name}}</h1>
+                  <div class="cntr_box" >{{shootingCallDate}}</div>
+                </div>
+                <div class="col-md-4">
+                    <h3 class="text-center text-bold">CALL SHEET</h3>
+                    <div class="row border-black">
+                        <div class="col-md-12 border-black-bottom">Date: <span class="text-bold font-18">{{CallSheetTimings[0].callSheetDate | date : "fullDate"}}</span></div>                    
+                        <!-- <span>Date: {{AssignedData.date}}</span> -->
+                        <div class="col-md-12">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="">{{DayId}} of </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="">Breakfast: <span class="text-bold">{{CallSheetTimings[0].breakfast}}</span> </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-5">
+                                    <div class="">Shooting Call:</div>
+                                </div>
+                                <div class="col-md-7">
+                                    <div class="text-bold">{{CallSheetTimings[0].shootingCall}}</div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-5">
+                                    <div class="">1st Meal:</div>
+                                </div>
+                                <div class="col-md-7">
+                                    <div class="text-bold">{{CallSheetTimings[0].firstMeal}}</div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-5">
+                                    <div class="">2nd Meal:</div>
+                                </div>
+                                <div class="col-md-7">
+                                    <div class="text-bold">{{CallSheetTimings[0].secondMeal}}</div>
+                                </div>
+                            </div>
+                            <div class="row border-black-bottom">
+                                <div class="col-md-5">
+                                    <div class="">Wrap:</div>
+                                </div>
+                                <div class="col-md-7">
+                                    <div class="text-bold">{{CallSheetTimings[0].wrapTime}}</div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-2">
+                                    <div class="">Weather:</div>
+                                </div>
+                                <div class="col-md-10">
+                                    <div class=""></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12 row" >
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Scene #</th>
+                            <th>Sets & Descriptions</th>
+                            <th>Cast</th>
+                            <th>D/N-SD</th>
+                            <th>Pages</th>
+                            <th>Location / Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let Shotlist of ShotlistPerDay; let ShtIndx = index">
+                            <td>{{Shotlist.numbering}}</td>
+                            <td class="text-left text-capitalize">{{Shotlist.context}} {{Shotlist.setting}} {{Shotlist.sequence}}</td>
+                            <td>{{Shotlist.castid}}</td>
+                            <td>Day - 1</td>
+                            <td>{{Shotlist.pages}}</td>
+                            <td>The Park</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+            </div>
+            
+            <div class="col-md-12 row">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Id</th>
+                            <th>Cast</th>
+                            <th>Character</th>
+                            <th>Status</th>
+                            <th>Pickup</th>
+                            <th>Arrive</th>
+                            <th>Block</th>
+                            <th>MU/Ward</th>
+                            <th>Set</th>
+                            <th>Remarks</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let TodayCharacters of CharactersList; let i = index;">
+                            <td>{{i + 1}}</td>
+                            <td class="text-left text-capitalize">{{TodayCharacters.ArtistName}}</td>
+                            <td class="text-left text-capitalize">{{TodayCharacters.character}}</td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="col-md-12 row">
+                <table class="table table-bordered col-md-6">
+                    <thead>
+                        <tr>
+                            <th colspan="5" class="text-center">Background & Atmosphere</th>
+                        </tr>
+                        <tr>
+                            <th>#</th>
+                            <th>Description</th>
+                            <th>Report</th>
+                            <th>Set Call</th>
+                            <th>Scenes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let BackgroundData of BgAtmosphere; index as bgIndx">
+                            <td>{{bgIndx + 1}}</td>
+                            <td>{{BackgroundData.description}}</td>
+                            <td>{{BackgroundData.reportTime}}</td>
+                            <td>{{BackgroundData.setCallTime}}</td>
+                            <td>{{BackgroundData.noOfScenes}}</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <table class="table table-bordered col-md-6">
+                    <thead>
+                        <tr>
+                            <th colspan="2" class="text-center">Special Instructions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="text-left text-bold" style="width:100px;">SET DRESSING: </td>
+                            <td>{{SplInstructions[0].setDressing}}</td>
+                        </tr>
+                        <tr>
+                            <td class="text-left text-bold">PROPS: </td>
+                            <td>{{SplInstructions[0].props}}</td>
+                        </tr>
+                        <tr>
+                            <td class="text-left text-bold">MAKEUP/HAIR: </td>
+                            <td>{{SplInstructions[0].makeupHair}}</td>
+                        </tr>
+                        <tr>
+                            <td class="text-left text-bold">COSTUMES: </td>
+                            <td>{{SplInstructions[0].costumes}}</td>
+                        </tr>
+                        <tr>
+                            <td class="text-left text-bold">MUSIC: </td>
+                            <td>{{SplInstructions[0].music}}</td>
+                        </tr>
+                        <tr>
+                            <td class="text-left text-bold">SOUND: </td>
+                            <td>{{SplInstructions[0].sound}}</td>
+                        </tr>
+                        <tr>
+                            <td class="text-left text-bold">VECHILES: </td>
+                            <td>{{SplInstructions[0].vehicles}}</td>
+                        </tr>
+                        <tr>
+                            <td class="text-left text-bold">STUNTS: </td>
+                            <td>{{SplInstructions[0].stunts}}</td>
+                        </tr>
+                        <tr>
+                            <td class="text-left text-bold">SPECIAL EFFECTS: </td>
+                            <td>{{SplInstructions[0].specialEffects}}</td>
+                        </tr>
+                        <tr>
+                            <td class="text-left text-bold">SPECIAL EQUIPMENT: </td>
+                            <td>{{SplInstructions[0].specialEquipment}}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer" *ngIf="!ShowCallSheetView">
+        <button type="button" id="html-content" class="butcss3 headermargin letter-spacing-full border-radius-3 custom-spacing" (click)="closePopup()">Cancel</button>
+        <button aria-haspopup="true" class="mat-menu-trigger butcss1 letter-spacing-full" (click)="UpdateCallSheet()">
+            <!-- <i class="i-Receipt-4 iconcss"></i> -->
+            Update Call Sheet
+        </button>
+    </div>
 </div>

@@ -83,7 +83,7 @@ export class DocumentsComponent implements OnInit {
     this.projectService.fetchDocumentNames(projectId)
     .subscribe(
       data => {
-        debugger;
+        // debugger;
         console.log(data);
         if(data.success == true) {
           if (data.response.length != 0) {
