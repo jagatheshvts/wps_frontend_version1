@@ -22,7 +22,7 @@
         <div class="container-fluid">
             <div class="row ">
                 <div class="col-md-12 semi-letter-spacing">
-                    <mat-tab-group animationDuration="500ms" mat-align-tabs="left" (selectedTabChange)="ShowCurrentTab($event)">
+                    <mat-tab-group animationDuration="0ms" mat-align-tabs="left" (selectedTabChange)="ShowCurrentTab($event)">
                         <mat-tab label="Call Sheet - Timings" class="overflow-hidden">
                             <div *ngFor="let Timings of CallSheetTimings; index as timeIndx">
                                 <div class="row col-md-12 m-t-20">
@@ -79,13 +79,16 @@
                             
                         </mat-tab>
                         <mat-tab label="Pickup Master">
+                            
                             <div *ngFor="let ChrList of CharactersList; index as i">
                                 <div class="row col-md-12 m-t-20" >
                                     <div class="col-md-2">
-                                        <span>{{ChrList.character}}</span>
+                                        <label class="full-width text-grey">Cast</label>
+                                        <span class="full-width text-uppercase semi-letter-spacing text-blue">{{ChrList.ArtistName}}</span>
                                     </div>
                                     <div class="col-md-2">
-                                        <span>{{ChrList.ArtistName}}</span>
+                                        <label class="full-width text-grey">Character</label>
+                                        <span class="full-width text-uppercase semi-letter-spacing text-blue">{{ChrList.character}}</span>
                                     </div>
                                     <div class="col-md-3">
                                         <mat-form-field class="matinput">
@@ -388,13 +391,13 @@
                             <td>{{i + 1}}</td>
                             <td class="text-left text-capitalize">{{TodayCharacters.ArtistName}}</td>
                             <td class="text-left text-capitalize">{{TodayCharacters.character}}</td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
+                            <td>{{TodayCharacters.status}}</td>
+                            <td>{{TodayCharacters.pickupTime}}</td>
+                            <td>{{TodayCharacters.arriveTime}}</td>
+                            <td>{{TodayCharacters.block}}</td>
+                            <td>{{TodayCharacters.muWard}}</td>
+                            <td>{{TodayCharacters.set}}</td>
+                            <td>{{TodayCharacters.remarks}}</td>
                         </tr>
                     </tbody>
                 </table>

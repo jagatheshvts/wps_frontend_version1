@@ -821,6 +821,7 @@ export class ShootingScheduleComponent implements OnInit {
   // OPEN CALL SHEET POPUP
   openCallSheet(currentDayData){
     this.findDocShootingSchedule();
+    this.moduleInnerLoading = true;
     setTimeout(x => { 
       const modalRef = this.modalService.open(CallsheetPopupComponent, { ariaLabelledBy: 'modal-basic-title', size: 'xl' })
       modalRef.componentInstance.DayId = currentDayData.id;
@@ -828,7 +829,8 @@ export class ShootingScheduleComponent implements OnInit {
       modalRef.componentInstance.DocShootingSchedule = this.DocShootingSchedule.ShootingScheduleList;
       modalRef.result.then((result) => {
       });
-    },500);
+      this.moduleInnerLoading = false;
+    },1000);
   }
   
   

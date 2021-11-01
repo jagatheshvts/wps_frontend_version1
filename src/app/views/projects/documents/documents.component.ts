@@ -340,7 +340,7 @@ LockScript(documentData) {
   .subscribe(
     data => {
         console.log(data);
-        
+        this.fetchProjectDocuments();
     },
     error => {
     }

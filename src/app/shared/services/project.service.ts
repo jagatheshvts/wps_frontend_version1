@@ -150,9 +150,9 @@ export class ProjectService {
 
     // DELETE DOCUMENT
     removeDocumentById(projectId, documentId) {
-        return this.http.delete(`${environment.apiUrl}/document/removeDocument_v1/${documentId}`)
+        // return this.http.delete(`${environment.apiUrl}/document/removeDocument_v1/${documentId}`)
         // return this.http.post(`${environment.apiUrl}/document/removeDocument`, {documentId: documentId})
-        // return this.http.put(`${environment.apiUrl}/document/removeDocument`, {documentId: documentId})
+        return this.http.put(`${environment.apiUrl}/document/removeDocument`, {documentId: documentId})
         .pipe(map(responseData => {
             return responseData;
         }));

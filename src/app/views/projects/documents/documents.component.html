@@ -10,14 +10,14 @@
               <ul>
                 <!-- <li><a class="font-16 blue-txt" href="../#/projects">Projects</a></li> -->
                 <li><a class="font-16 blue-txt" href="{{'../../#/projects/' + project_id + '/documents;data=WritePlan'}}">{{project_name}}</a></li>
-                <li><a class="font-16 ">Documents</a></li>
+                <li><a class="font-16 ">Scripts</a></li>
               </ul>
             </div>
                 <div class="col-md-5 text-right custom-white-space" >
 
                     <button  ejs-class="btnclass btn btn-outline-secondary" tooltip tooltip-placement="bottom" class="butcss1"
                     (click)="open(template)" *ngIf="isButtonVisible">
-                        + New Document
+                        + New Script
                     </button>
                     <!-- <input id="open_FDX" #open_FDX class="btn btn-outline-secondary m-1"
                     style="position:fixed; left:-100em" type="file" (change)="onFileChange($event)" accept=".FDX"/> -->
@@ -80,7 +80,7 @@
 
                                     <div style="padding: 0px 0px 0px 0px;">
                                         <h3 style="font-weight: 400 !important; color: #737272 !important;font-size: 16px !important; padding-left: 24px !important;">
-                                          Enter Document Name</h3>
+                                          Enter Script Name</h3>
                                     </div>
 
                                     <mat-form-field class=" form-group category-full-width">

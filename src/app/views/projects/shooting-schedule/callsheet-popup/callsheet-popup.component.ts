@@ -25,6 +25,7 @@ export class CallsheetPopupComponent implements OnInit {
   CurrentTab : number = 0; 
 
   ShotlistPerDay: any = [];
+  CharList: any = [];
   CharactersList: any = [];
   PickupDetails: any = [];
   CallSheetTimings: any = [];
@@ -60,7 +61,7 @@ export class CallsheetPopupComponent implements OnInit {
     // LISTING ALL CHARACTERS RELATED TO SCENES SLUGLINES
     this.ShotlistPerDay = this.AssignedData.shotlist;
     let ScenesList = this.DocShootingSchedule[0].scenesList;
-
+            
     this.ShotlistPerDay.forEach(Shots => {
       let SceneId = Shots.scene_id;
       let SluglineId = Shots.sluglineid;
@@ -70,10 +71,17 @@ export class CallsheetPopupComponent implements OnInit {
         let Sluglines = SceneFound.scene_body;
         let SceneCharacters = SceneFound.characters;
         let SluglineFound = Sluglines.find((y)=>(y.slugline_id === SluglineId));
+        
         if(SluglineFound) {
+          
           SluglineFound.slugline_characters.forEach(Char => {           
+            let CharacterCastFound = SceneCharacters.find((c)=>(c.character === Char)); 
+            this.CharList.push(CharacterCastFound);
+            
+            
             // TO AVOID DUPLICATE VALUES PUSHED INTO CHARACTER ARRAY
-            let CharacterFound = this.CharactersList.find((z)=>(z === Char)); 
+            /* let CharacterFound = this.CharactersList.find((z)=>(z.character === Char)); 
+            // console.log("Printing CharacterFound: "+Char, CharacterFound);
             if(!CharacterFound) {          
               let CharacterCastFound = SceneCharacters.find((c)=>(c.character === Char)); 
               setTimeout(y => { 
@@ -85,14 +93,36 @@ export class CallsheetPopupComponent implements OnInit {
                 CharacterCastFound.muWard = PickupCharFound.muWard;
                 CharacterCastFound.set = PickupCharFound.set;
                 CharacterCastFound.remarks = PickupCharFound.remarks;
-              },500);
+              },1000);
               
               this.CharactersList.push(CharacterCastFound);   // PUSHED INTO SAME ARRAY
-            }
+            } */
           });
           // this.CallSheetCharactersToday.push(SluglineFound.slugline_characters);   // PUSHED INTO SEPARATE ARRAY
+
         }
+
+
       }
+      const SluglineChar = this.CharList;
+
+      // TO AVOID DUPLICATE VALUES PUSHED INTO CHARACTER ARRAY
+      const toFindDuplicates = SluglineChar => SluglineChar.filter((item, index) => SluglineChar.indexOf(item) === index)
+      const FinalCharacters = toFindDuplicates(SluglineChar);
+      this.CharactersList = FinalCharacters;
+      setTimeout(y => { 
+        FinalCharacters.forEach((Chars,index) => {
+          let PickupCharFound = this.PickupDetails.find((p)=>(p.character === Chars.character)); 
+          this.CharactersList[index].status = PickupCharFound.status;
+          this.CharactersList[index].pickupTime = PickupCharFound.pickupTime;
+          this.CharactersList[index].arriveTime = PickupCharFound.arriveTime;
+          this.CharactersList[index].block = PickupCharFound.block;
+          this.CharactersList[index].muWard = PickupCharFound.muWard;
+          this.CharactersList[index].set = PickupCharFound.set;
+          this.CharactersList[index].remarks = PickupCharFound.remarks;
+        });
+      },1000);
+      
     });
   }
 
