@@ -24,9 +24,7 @@
 <div class="separator-breadcrumb border-top"></div>
 
 <div *ngIf="projectDIV" class="container-panel"> 
-  <div *ngFor="let project of projects ; index as i" class="card card-ecommerce-3 o-hidden mb-10 col-md-12 container row"
-  style="margin-bottom: 2% !important;display: -webkit-box;height: 210px;">
-
+  <div *ngFor="let project of projects ; index as i" class="card card-ecommerce-3 o-hidden mb-10 col-md-12 container row" style="margin-bottom: 2% !important;display: -webkit-box;height: 210px;">
     <div class="card1 card-ecommerce-3 o-hidden mb-10 col-md-2"
       style="padding: 20px 0px 10px 0px; text-align: center; margin-left: 5px; margin-top: 15px; margin-bottom: 15px; height: 180px;">
       <div class="avatar box-shadow-1 mb-2" style="border-radius: 50% !important;">
@@ -35,7 +33,7 @@
 
         <!-- <img [src]="project.url ? project.url : url" (click)="fileInput.click()" class="proimg0" [ngClass]="{'proimg0': !project.url, 'proimg1': project.url}"> -->
         <!-- <input type='file' style="display: none" (change)="onSelectFile($event.target.files, i)" #fileInput> -->
-
+        
         <img [src]="project.url ? project.url : url" class="proimg0" [ngClass]="{'proimg0': !project.url, 'proimg1': project.url}" [matMenuTriggerFor]="menu">
         <!-- <button mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu" class="menu">
           <mat-icon>more_vert</mat-icon>
@@ -43,7 +41,7 @@
 
         <mat-menu #menu="matMenu" >
           <button mat-menu-item class="buttons-1" (click)="fileInput.click()">
-              <input type='file' style="display: none" (click)="onSelectFile($event.target.files, i)" #fileInput>
+              <input type='file' style="display: none" (change)="onSelectFile($event.target.files, i)" #fileInput>
                 <mat-icon>upload</mat-icon>
                 <span>UPLOAD COVER IMAGE</span>
             </button>

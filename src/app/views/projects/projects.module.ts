@@ -42,7 +42,12 @@ import { BreakdownsummaryComponent } from './breakdownsummary/breakdownsummary.c
 import {EncrDecrService} from '../../shared/services/encrypt.service';  
 import {MatDatepickerModule} from '@angular/material/datepicker';
 import {MatNativeDateModule} from '@angular/material/core';
-import {NgxMatTimepickerModule} from 'ngx-mat-timepicker';
+// import {NgxMatTimepickerModule} from 'ngx-mat-timepicker';
+import {
+  NgxMatDatetimePickerModule,
+  NgxMatNativeDateModule,
+  NgxMatTimepickerModule
+} from '@angular-material-components/datetime-picker';
 import { ShootingPopupComponent } from './shooting-schedule/shooting-popup/shooting-popup.component';
 import { SluglineClonePopupComponent } from './shooting-schedule/slugline-clone-popup/slugline-clone-popup.component';
 import { CrewlistComponent } from './crewlist/crewlist.component';
@@ -106,7 +111,10 @@ import { CallsheetPopupComponent } from './shooting-schedule/callsheet-popup/cal
     MatExpansionModule, DocumentEditorAllModule,
     MatCheckboxModule, MatSelectModule, DragDropModule,
     MatTabsModule, MatInputModule, ScrollingModule, NgbModule,MatTableModule,
-    MatDatepickerModule,MatNativeDateModule,NgxMatTimepickerModule,
+    MatDatepickerModule,MatNativeDateModule,
+    NgxMatDatetimePickerModule,
+    NgxMatTimepickerModule,
+    NgxMatNativeDateModule,
     QuillModule.forRoot(),
     AgmCoreModule.forRoot({
       //apiKey: 'AIzaSyBrq1je1sWFJluYR3IiK2EyAcH0_2hU7s4',

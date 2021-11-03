@@ -2215,7 +2215,6 @@ export class StoryeditorComponent {
         s.splice(i, 1);
       }
     }
-
     var firstpart = s.length > 0 ? s[0].trim() : '';
     if (firstpart.length > 0) {
       //check if contains slugline number in front

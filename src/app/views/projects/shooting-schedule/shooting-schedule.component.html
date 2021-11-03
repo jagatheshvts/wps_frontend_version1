@@ -392,7 +392,24 @@
           <mat-datepicker #picker></mat-datepicker>
         </mat-form-field>
       </div>
-      <div class="col-md-2"></div>
+      <div class="col-md-2">
+          <!-- <ngx-mat-timepicker [(ngModel)]="myTimePicker"></ngx-mat-timepicker> -->
+          <!-- <ngx-mat-timepicker #picker [enableMeridian]="true" [(ngModel)]="myTimePicker"></ngx-mat-timepicker> -->
+        <!-- 
+        <mat-form-field>
+          <mat-label>MY FIELD</mat-label>
+          <input
+            type="text"
+            matInput
+            [ngxMatTimepicker]="timepicker"
+            format="24"
+            [formControl]="formControlItem"
+          />
+        
+        </mat-form-field>
+          
+        <ngx-mat-timepicker #timepicker></ngx-mat-timepicker> -->
+      </div>
       <div class="col-md-3" style="padding: 0px;">
         <mat-form-field class="example matinput customQtyInp text-center">
           <!-- <mat-select placeholder="Call Sheet Type..." [(ngModel)]="callSheetType" (selectionChange)="updateCallSheetType($event.value, week.id)"> -->

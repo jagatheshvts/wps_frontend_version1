@@ -27,19 +27,25 @@
                             <div *ngFor="let Timings of CallSheetTimings; index as timeIndx">
                                 <div class="row col-md-12 m-t-20">
                                     <div class="col-md-4">
-                                        <mat-form-field class="matinput">
+                                        <mat-form-field appearance="fill">
+                                            <input matInput [matDatepicker]="picker" placeholder="Call Sheet Date..."
+                                             [(ngModel)]="Timings.callSheetDate" [value]="Timings.callSheetDate">
+                                            <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                                            <mat-datepicker #picker></mat-datepicker>
+                                          </mat-form-field>
+                                        <!-- <mat-form-field class="matinput">
                                             <input #inputStp1Date matInput [(ngModel)]="Timings.callSheetDate" placeholder="Call Sheet Date..." autocomplete="off">
-                                        </mat-form-field>
+                                        </mat-form-field> -->
                                     </div>
-                                    <div class="col-md-4">
-                                        <mat-form-field class="matinput">
-                                            <input #inputStp1Breakfast matInput [(ngModel)]="Timings.breakfast" placeholder="Breakfast..." autocomplete="off">
-                                        </mat-form-field>
-                                    </div>
+                                    
                                 </div>
                                 <div class="row col-md-12">
-                                    <div class="col-md-4">
-                                        <!--
+                                    <div class="col-md-2">
+                                        <label class="full-width text-grey">Shooting Call</label>
+                                        <span class="text-blue">{{ConvertedShootingCallTime | date:'shortTime'}}</span> &nbsp; <mat-icon class="font-18 text-grey cursor-pointer" (click)="editShootingCall()">edit</mat-icon>
+
+                                        <ngx-mat-timepicker *ngIf="IsShooting" #picker [enableMeridian]="true" [(ngModel)]="shootingCallTime" ></ngx-mat-timepicker>
+                                        <!-- 
                                         <mat-form-field appearance="outline">
                                             <mat-label>MY FIELD</mat-label>
                                             <input
@@ -53,27 +59,57 @@
                                         </mat-form-field>
                                           
                                         <ngx-mat-timepicker #timepicker></ngx-mat-timepicker> -->
+                                        <!-- 
                                         <mat-form-field class="matinput">
                                             <input #inputStp1ShootingCall matInput [(ngModel)]="Timings.shootingCall" placeholder="Shooting Call..." autocomplete="off">
-                                        </mat-form-field>
+                                        </mat-form-field> -->
                                     </div>
-                                    <div class="col-md-4">
+                                    <div class="col-md-2">
+                                        <label class="full-width text-grey">Wrap Time</label>
+                                        <span class="text-blue">{{ConvertedWrapTime | date:'shortTime'}}</span> &nbsp; <mat-icon class="font-18 text-grey cursor-pointer" (click)="editWrapTime()">edit</mat-icon>
+
+                                        <ngx-mat-timepicker *ngIf="IsWrap" #picker [enableMeridian]="true" [(ngModel)]="wrapTime" ></ngx-mat-timepicker>
+                                        <!-- <mat-form-field class="matinput">
+                                            <input #inputStp1Wrap matInput [(ngModel)]="Timings.wrapTime" placeholder="Wrap Time..." autocomplete="off">
+                                        </mat-form-field> -->
+                                    </div>
+                                    <div class="col-md-2"></div>
+                                    <div class="col-md-2">
+                                        <label class="full-width text-grey">Breakfast</label>
+                                        <span class="text-blue">{{ConvertedBreakfastTime | date:'shortTime'}}</span> &nbsp; <mat-icon class="font-18 text-grey cursor-pointer" (click)="editBreakfast()">edit</mat-icon>
+
+                                        <ngx-mat-timepicker *ngIf="IsBreakfast" #picker [enableMeridian]="true" [(ngModel)]="breakfastTime" ></ngx-mat-timepicker>
+                                        <!--
                                         <mat-form-field class="matinput">
+                                            <input #inputStp1Breakfast matInput [(ngModel)]="Timings.breakfast" placeholder="Breakfast..." autocomplete="off">
+                                        </mat-form-field> -->
+                                    </div>
+                                    <div class="col-md-2">
+                                        <label class="full-width text-grey">1st Meal</label>
+                                        <span class="text-blue">{{ConvertedFirstMealTime | date:'shortTime'}}</span> &nbsp; <mat-icon class="font-18 text-grey cursor-pointer" (click)="editFirstMeal()">edit</mat-icon>
+
+                                        <ngx-mat-timepicker *ngIf="IsFirstMeal" #picker [enableMeridian]="true" [(ngModel)]="firstMealTime" ></ngx-mat-timepicker>
+                                        <!-- <mat-form-field class="matinput">
                                             <input #inputStp1FirstMeal matInput [(ngModel)]="Timings.firstMeal" placeholder="1st Meal..." autocomplete="off">
-                                        </mat-form-field>
+                                        </mat-form-field> -->
+                                    </div>
+                                    <div class="col-md-2">
+                                        <label class="full-width text-grey">2nd Meal</label>
+                                        <span class="text-blue">{{ConvertedSecondMealTime | date:'shortTime'}}</span> &nbsp; <mat-icon class="font-18 text-grey cursor-pointer" (click)="editSecondMeal()">edit</mat-icon>
+                                        <div class="border-grey width-90 padding-15" *ngIf="IsSecondMeal" >
+                                            <ngx-mat-timepicker *ngIf="IsSecondMeal" #picker [enableMeridian]="true" [(ngModel)]="secondMealTime" ></ngx-mat-timepicker>
+                                        </div>
+                                        <!-- <mat-form-field class="matinput">
+                                            <input #inputStp1SecondMeal matInput [(ngModel)]="Timings.secondMeal" placeholder="2nd Meal..." autocomplete="off">
+                                        </mat-form-field> -->
                                     </div>
                                 </div>
                                 <div class="row col-md-12">
-                                    <div class="col-md-4">
-                                        <mat-form-field class="matinput">
-                                            <input #inputStp1Wrap matInput [(ngModel)]="Timings.wrapTime" placeholder="Wrap Time..." autocomplete="off">
-                                        </mat-form-field>
-                                    </div>
-                                    <div class="col-md-4">
-                                        <mat-form-field class="matinput">
-                                            <input #inputStp1SecondMeal matInput [(ngModel)]="Timings.secondMeal" placeholder="2nd Meal..." autocomplete="off">
-                                        </mat-form-field>
-                                    </div>
+                                    
+                                    <label class="full-width text-grey">Last Meal</label>
+                                    
+                                    <!-- <ngx-mat-timepicker *ngIf="IsFirstMeal" #picker [enableMeridian]="true" [(ngModel)]="Timings.callSheetDate" ></ngx-mat-timepicker> -->
+                                    <ngx-mat-timepicker #picker [enableMeridian]="true" [(ngModel)]="lastMealTime" [value]="'0:00 am'" ></ngx-mat-timepicker>
                                 </div>
                             </div>
                             
@@ -163,11 +199,11 @@
                                     </div>
                                     <div class="col-md-2">
                                         <mat-form-field class="matinput">
-                                            <input #inputStp3Scenes matInput [(ngModel)]="BgAtmos.noOfScenes" placeholder="No. of Scenes..." autocomplete="off">
+                                            <input #inputStp3Scenes matInput type="number" [(ngModel)]="BgAtmos.noOfScenes" placeholder="No. of Scenes..." autocomplete="off">
                                         </mat-form-field>
                                     </div>
                                     <div class="col-md-1">
-                                        <mat-icon (click)="addNewRowBg()">add_circle_outline</mat-icon>
+                                        <mat-icon class="pull-right m-t-15" (click)="addNewRowBg()">add_circle_outline</mat-icon>
                                     </div>
                                 </div>
                             </div>
@@ -297,7 +333,7 @@
                                     <div class="">{{DayId}} of </div>
                                 </div>
                                 <div class="col-md-6">
-                                    <div class="">Breakfast: <span class="text-bold">{{CallSheetTimings[0].breakfast}}</span> </div>
+                                    <div class="">Breakfast: <span class="text-bold">{{ConvertedBreakfastTime | date:'shortTime'}}</span> </div>
                                 </div>
                             </div>
                             <div class="row">
@@ -305,7 +341,7 @@
                                     <div class="">Shooting Call:</div>
                                 </div>
                                 <div class="col-md-7">
-                                    <div class="text-bold">{{CallSheetTimings[0].shootingCall}}</div>
+                                    <div class="text-bold">{{ConvertedShootingCallTime | date:'shortTime'}}</div>
                                 </div>
                             </div>
                             <div class="row">
@@ -313,7 +349,7 @@
                                     <div class="">1st Meal:</div>
                                 </div>
                                 <div class="col-md-7">
-                                    <div class="text-bold">{{CallSheetTimings[0].firstMeal}}</div>
+                                    <div class="text-bold">{{ConvertedFirstMealTime | date:'shortTime'}}</div>
                                 </div>
                             </div>
                             <div class="row">
@@ -321,7 +357,7 @@
                                     <div class="">2nd Meal:</div>
                                 </div>
                                 <div class="col-md-7">
-                                    <div class="text-bold">{{CallSheetTimings[0].secondMeal}}</div>
+                                    <div class="text-bold">{{ConvertedSecondMealTime | date:'shortTime'}}</div>
                                 </div>
                             </div>
                             <div class="row border-black-bottom">
@@ -329,7 +365,7 @@
                                     <div class="">Wrap:</div>
                                 </div>
                                 <div class="col-md-7">
-                                    <div class="text-bold">{{CallSheetTimings[0].wrapTime}}</div>
+                                    <div class="text-bold">{{ConvertedWrapTime | date:'shortTime'}}</div>
                                 </div>
                             </div>
                             <div class="row">

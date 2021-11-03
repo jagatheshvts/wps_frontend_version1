@@ -1,5 +1,6 @@
 import { Component, OnInit, Input, ViewChild } from '@angular/core';
 import { FormControl } from "@angular/forms";
+import { DatePipe } from '@angular/common';
 import { AuthService } from '@app/shared//services/auth.service';
 import { ShootingScheduleService } from '@app/shared/services/shooting-schedule.service';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
@@ -33,10 +34,24 @@ export class CallsheetPopupComponent implements OnInit {
   SplInstructions: any = [];
   shootingCallDate: Date;
 
+  IsBreakfast: boolean = false;
+  IsShooting: boolean = false;
+  IsWrap: boolean = false;
+  IsFirstMeal: boolean = false;
+  IsSecondMeal: boolean = false;
+  today: number = Date.now();
+
+  ConvertedBreakfastTime: any;
+  ConvertedShootingCallTime: any;
+  ConvertedWrapTime: any;
+  ConvertedFirstMealTime: any;
+  ConvertedSecondMealTime: any;
+
   constructor(
     private authService: AuthService,
     protected shootingScheduleService: ShootingScheduleService,
     private modalService: NgbActiveModal, 
+    public datepipe: DatePipe
   ) { 
     const user = this.authService.userValue;
     this.user_id = user.id;
@@ -45,6 +60,13 @@ export class CallsheetPopupComponent implements OnInit {
   @Input() DayId: any;
   @Input() AssignedData: any;
   @Input() DocShootingSchedule: any;
+
+  @Input() breakfastTime: any;
+  @Input() shootingCallTime: any;
+  @Input() wrapTime: any;
+  @Input() firstMealTime: any;
+  @Input() secondMealTime: any;
+  @Input() lastMealTime: any;
 
   ngOnInit(): void {
     this.project_id = localStorage.getItem('projectId');
@@ -56,8 +78,7 @@ export class CallsheetPopupComponent implements OnInit {
 
     this.fetchCallSheets();
     this.getCallSheetMaster();
-
-
+    
     // LISTING ALL CHARACTERS RELATED TO SCENES SLUGLINES
     this.ShotlistPerDay = this.AssignedData.shotlist;
     let ScenesList = this.DocShootingSchedule[0].scenesList;
@@ -133,6 +154,12 @@ export class CallsheetPopupComponent implements OnInit {
           console.log("Printing Call Sheet Response: ", responseData.CallSheetData);
           if(responseData.CallSheetData.length > 0) {
             this.CallSheetTimings = responseData.CallSheetData[0].callSheetTimings;
+            this.ConvertedBreakfastTime = this.toTime(this.CallSheetTimings[0].breakfast);
+            this.ConvertedShootingCallTime = this.toTime(this.CallSheetTimings[0].shootingCall);
+            this.ConvertedWrapTime = this.toTime(this.CallSheetTimings[0].wrapTime);
+            this.ConvertedFirstMealTime = this.toTime(this.CallSheetTimings[0].firstMeal);
+            this.ConvertedSecondMealTime = this.toTime(this.CallSheetTimings[0].secondMeal);
+            
             this.PickupDetails = responseData.CallSheetData[0].pickupDetails;
             this.BgAtmosphere = responseData.CallSheetData[0].backgroudAtmosphere;
             this.SplInstructions = responseData.CallSheetData[0].specialInstruction;
@@ -145,7 +172,7 @@ export class CallsheetPopupComponent implements OnInit {
           // shootingCall.setHours(shootingCall.getHours()-4);
           // shootingCall.setMinutes(shootingCall.getMinutes()-59);
           const shootingCall = moment("06:30","hh:mm").subtract(10, 'minutes');
-          console.log(shootingCall);
+          console.log("Printing Set Call Time: ", shootingCall);
           // this.shootingCallDate = shootingCall;
       });
   }
@@ -186,9 +213,32 @@ export class CallsheetPopupComponent implements OnInit {
 
   // UPDATE CALL SHEET DETAILS
   UpdateCallSheet() {
+    let inp_ShootingCallTime = this.datepipe.transform(this.shootingCallTime, 'HH:mm:ss');
+    let inp_WrapTime = this.datepipe.transform(this.wrapTime, 'HH:mm:ss');
+    let inp_BreakfastTime = this.datepipe.transform(this.breakfastTime, 'HH:mm:ss');
+    let inp_FirstMealTime = this.datepipe.transform(this.firstMealTime, 'HH:mm:ss');
+    let inp_SecondMealTime = this.datepipe.transform(this.secondMealTime, 'HH:mm:ss');
+
+    const shootingCall = (inp_ShootingCallTime) ? inp_ShootingCallTime : this.CallSheetTimings[0].shootingCall;
+    const wrapTime = (inp_WrapTime) ? inp_WrapTime : this.CallSheetTimings[0].wrapTime;
+    const breakfast = (inp_BreakfastTime) ? inp_BreakfastTime : this.CallSheetTimings[0].breakfast;
+    const firstMeal = (inp_FirstMealTime) ? inp_FirstMealTime : this.CallSheetTimings[0].firstMeal;
+    const secondMeal = (inp_SecondMealTime) ? inp_SecondMealTime : this.CallSheetTimings[0].secondMeal;
+
+    const CallSheetTimingArry = {
+      callSheetDate: this.CallSheetTimings[0].callSheetDate, 
+      shootingCall: shootingCall, 
+      wrapTime: wrapTime, 
+      breakfast: breakfast, 
+      firstMeal: firstMeal, 
+      secondMeal: secondMeal, 
+      lastMeal: this.lastMealTime,  
+    };
+    
+    // UPDATE VALUES BASED ON CURRENT TAB
     switch(this.CurrentTab) {
       case 0: 
-        this.UpdateCallSheetData(this.CurrentTab, this.CallSheetTimings);
+        this.UpdateCallSheetData(this.CurrentTab, CallSheetTimingArry);
         break;
       case 1: 
         this.UpdateCallSheetData(this.CurrentTab, this.CharactersList);
@@ -239,9 +289,41 @@ export class CallsheetPopupComponent implements OnInit {
     this.ShowCallSheetView = Status;
   }
 
+  // EDIT SHOOTING CALL
+  editShootingCall() {
+    this.IsShooting = true;
+  }
+  
+  // EDIT WRAP TIME
+  editWrapTime() {
+    this.IsWrap = true;
+  }
+  
+  // EDIT BREAKFAST
+  editBreakfast() {
+    this.IsBreakfast = true;
+  }
+  
+  // EDIT FIRST MEAL
+  editFirstMeal() {
+    this.IsFirstMeal = true;
+  }
+  
+  // EDIT SECOND MEAL
+  editSecondMeal() {
+    this.IsSecondMeal = true;
+  }
+
   // CLOSE CALL SHEET POPUP
   closePopup() {
     this.modalService.close();
+  }
+
+  
+  // CONVERT STRING TO TIME
+  toTime(timeString){
+    var timeTokens = timeString.split(':');
+    return new Date(1970,0,1, timeTokens[0], timeTokens[1], timeTokens[2]);
   }
 
 }

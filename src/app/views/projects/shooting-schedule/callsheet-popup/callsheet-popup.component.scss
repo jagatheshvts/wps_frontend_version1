@@ -1,8 +1,8 @@
 .semi-letter-spacing { letter-spacing: 0.5px; }
 .letter-spacing-full { letter-spacing: 1px; }
 .overflow-hidden { overflow: hidden !important; }
-.m-t-20 { margin-top: 20px; }
 .full-width { width: 100%; }
+.width-90 { width: 90%; }
 .text-right { text-align: right; }
 .no-margin { margin: 0px !important; }
 .custom-spacing { padding: 7px 20px; }
@@ -19,7 +19,13 @@
 .font-16 { font-size: 16px; }
 .font-18 { font-size: 18px; }
 .font-36 { font-size: 36px; }
+.m-t-10 { margin-top: 10px; }
+.m-t-15 { margin-top: 15px; }
+.m-t-20 { margin-top: 20px; }
 .m-t-30 { margin-top: 30px; }
+.padding-15 { padding:5px 15px; }
+.cursor-pointer { cursor: pointer; }
+.border-grey { border: 1px solid #DDD; }
 .border-black { border: 1px solid #000; }
 .border-black-bottom { border-bottom: 1px solid #000; }
 .table th, .table td { 
@@ -27,3 +33,13 @@
     font-size: 12px;
     text-align: center;
  }
+
+ ::ng-deep .cdk-overlay-pane {
+    /* Do you changes here */
+    z-index: 99999 !important;
+}
+
+::ng-deep ngb-modal-backdrop, 
+::ng-deep ngb-modal-window {
+    z-index: 999 !important;
+}
