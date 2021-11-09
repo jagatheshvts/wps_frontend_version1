@@ -9,7 +9,7 @@ import { NavigationService, IMenuItem, IChildItem } from '@app/shared/services/n
 // import { Router, ActivatedRoute } from '@angular/router';
 import { environment } from '../../../../environments/environment';
 import { DomSanitizer } from '@angular/platform-browser';
-import { DatePipe } from '@angular/common';
+import { DatePipe, TitleCasePipe } from '@angular/common';
 import { Router, ActivatedRoute } from '@angular/router';
 import { debug } from 'console';
 import {ThemePalette} from '@angular/material/core';
@@ -19,7 +19,8 @@ import html2canvas from 'html2canvas';
 @Component({
   selector: 'app-breakdownsummary',
   templateUrl: './breakdownsummary.component.html',
-  styleUrls: ['./breakdownsummary.component.scss']
+  styleUrls: ['./breakdownsummary.component.scss'],
+  providers: [TitleCasePipe]
 })
 export class BreakdownsummaryComponent implements OnInit {
 
@@ -181,7 +182,8 @@ export class BreakdownsummaryComponent implements OnInit {
     private sanitized: DomSanitizer,
     private EncryptService: EncrDecrService,
     private Activatedroute:ActivatedRoute,
-    public datepipe: DatePipe
+    public datepipe: DatePipe,
+    public titleCasePipe: TitleCasePipe
   ) { }
 
   ngOnInit(): void {
@@ -380,36 +382,36 @@ export class BreakdownsummaryComponent implements OnInit {
         
         SL_Elements.forEach(SL_Elm => {
           if(SL_Elm.props)
-            ElmntsObj.Props = SL_Elm.props.join();
+            ElmntsObj.Props = this.titleCasePipe.transform(SL_Elm.props.join(', '));
           if (SL_Elm.setdressing)
-            ElmntsObj.SetDressing = SL_Elm.setdressing.join();
+            ElmntsObj.SetDressing = this.titleCasePipe.transform(SL_Elm.setdressing.join(', '));
           if (SL_Elm.specialeffects)
-            ElmntsObj.SpecialEffects = SL_Elm.specialeffects.join();
+            ElmntsObj.SpecialEffects = this.titleCasePipe.transform(SL_Elm.specialeffects.join(', '));
           if (SL_Elm.specialequipment)
-            ElmntsObj.SpecialEquipments = SL_Elm.specialequipment.join();
+            ElmntsObj.SpecialEquipments = this.titleCasePipe.transform(SL_Elm.specialequipment.join(', '));
           if (SL_Elm.costumes)
-            ElmntsObj.Costumes = SL_Elm.costumes.join();
+            ElmntsObj.Costumes = this.titleCasePipe.transform(SL_Elm.costumes.join(', '));
           if (SL_Elm.extras)
-            ElmntsObj.Extras = SL_Elm.extras.join();
+            ElmntsObj.Extras = this.titleCasePipe.transform(SL_Elm.extras.join(', '));
           if (SL_Elm.music)
-            ElmntsObj.Music = SL_Elm.music.join();
+            ElmntsObj.Music = this.titleCasePipe.transform(SL_Elm.music.join(', '));
           if (SL_Elm.sound)
-            ElmntsObj.Sound = SL_Elm.sound.join();
+            ElmntsObj.Sound = this.titleCasePipe.transform(SL_Elm.sound.join(', '));
           if (SL_Elm.makeup)
-            ElmntsObj.Makeup = SL_Elm.makeup.join();
+            ElmntsObj.Makeup = this.titleCasePipe.transform(SL_Elm.makeup.join(', '));
           if (SL_Elm.stunts)
-            ElmntsObj.Stunts = SL_Elm.stunts.join();
+            ElmntsObj.Stunts = this.titleCasePipe.transform(SL_Elm.stunts.join(', '));
           if (SL_Elm.vehicles)
-            ElmntsObj.Vehicles = SL_Elm.vehicles.join();
+            ElmntsObj.Vehicles = this.titleCasePipe.transform(SL_Elm.vehicles.join(', '));
         });
-          
+        
         
         var SlugArray = {
           "SL#": SceneNum+'.'+sluglines[i].slugline_heading.numbering,
           "INT/EXT": sluglines[i].slugline_heading.context.en,
           "HEADING": sluglines[i].slugline_heading.setting.en,
           "NOTES": (sluglines[i].Notes) ? sluglines[i].Notes : "",
-          "CHARACTERS": (sluglines[i].slugline_characters[0]) ? sluglines[i].slugline_characters.join() : "",
+          "CHARACTERS": (sluglines[i].slugline_characters[0]) ? this.titleCasePipe.transform(sluglines[i].slugline_characters.join(', ')) : "",
           "PROPS": ElmntsObj.Props,
           "EXTRAS": ElmntsObj.Extras,
           "SET DRESSING": ElmntsObj.SetDressing,

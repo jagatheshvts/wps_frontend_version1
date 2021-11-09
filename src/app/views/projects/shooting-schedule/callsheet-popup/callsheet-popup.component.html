@@ -104,13 +104,12 @@
                                         </mat-form-field> -->
                                     </div>
                                 </div>
-                                <div class="row col-md-12">
+                                <!-- <div class="row col-md-12">
                                     
                                     <label class="full-width text-grey">Last Meal</label>
                                     
-                                    <!-- <ngx-mat-timepicker *ngIf="IsFirstMeal" #picker [enableMeridian]="true" [(ngModel)]="Timings.callSheetDate" ></ngx-mat-timepicker> -->
                                     <ngx-mat-timepicker #picker [enableMeridian]="true" [(ngModel)]="lastMealTime" [value]="'0:00 am'" ></ngx-mat-timepicker>
-                                </div>
+                                </div> -->
                             </div>
                             
                         </mat-tab>
@@ -319,8 +318,12 @@
     
                 </div>
                 <div class="col-md-4 m-t-30" >
-                  <h1 class="text-center text-bold text-uppercase">{{document_name}}</h1>
-                  <div class="cntr_box" >{{shootingCallDate}}</div>
+                  <h2 class="text-center text-bold text-uppercase">{{document_name}}</h2>
+                  <div class="row" >
+                      <div class="col-md-3"></div>
+                      <div class="cntr_box col-md-6"  >{{preShootingCall | date:'shortTime'}}</div>
+                      <div class="col-md-3"></div>
+                  </div>
                 </div>
                 <div class="col-md-4">
                     <h3 class="text-center text-bold">CALL SHEET</h3>
@@ -439,29 +442,31 @@
                 </table>
             </div>
             <div class="col-md-12 row">
-                <table class="table table-bordered col-md-6">
-                    <thead>
-                        <tr>
-                            <th colspan="5" class="text-center">Background & Atmosphere</th>
-                        </tr>
-                        <tr>
-                            <th>#</th>
-                            <th>Description</th>
-                            <th>Report</th>
-                            <th>Set Call</th>
-                            <th>Scenes</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr *ngFor="let BackgroundData of BgAtmosphere; index as bgIndx">
-                            <td>{{bgIndx + 1}}</td>
-                            <td>{{BackgroundData.description}}</td>
-                            <td>{{BackgroundData.reportTime}}</td>
-                            <td>{{BackgroundData.setCallTime}}</td>
-                            <td>{{BackgroundData.noOfScenes}}</td>
-                        </tr>
-                    </tbody>
-                </table>
+                <div class=" col-md-6 no-padding">
+                    <table class="table table-bordered max-height-150">
+                        <thead>
+                            <tr>
+                                <th colspan="5" class="text-center">Background & Atmosphere</th>
+                            </tr>
+                            <tr>
+                                <th>#</th>
+                                <th>Description</th>
+                                <th>Report</th>
+                                <th>Set Call</th>
+                                <th>Scenes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let BackgroundData of BgAtmosphere; index as bgIndx">
+                                <td>{{bgIndx + 1}}</td>
+                                <td>{{BackgroundData.description}}</td>
+                                <td>{{BackgroundData.reportTime}}</td>
+                                <td>{{BackgroundData.setCallTime}}</td>
+                                <td>{{BackgroundData.noOfScenes}}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
                 <table class="table table-bordered col-md-6">
                     <thead>
                         <tr>

@@ -283,6 +283,8 @@ export class EditorComponent implements OnInit {
   }
 
   openrevision(contentId: any, sluglineId: any, sceneId: any, currentElementHTML: string) {
+    const selection = this.editorComponentInstance.editorInstance.quillEditor.getSelection();
+    
     //console.log("openrevision popup in editor component===>" + contentId);
     let projectId = this.project_id;
     let documentId = this.document_id;
@@ -322,17 +324,27 @@ export class EditorComponent implements OnInit {
     revmodal.componentInstance.screenplayId = screenplayId;
     revmodal.componentInstance.currentElementHTML = currentElementHTML;
     revmodal.componentInstance.selectedRevisionId = selectedRevisionId;
+    revmodal.componentInstance.cursorSelection = selection;
     revmodal.result.then((result) => {
+      // StoryeditorComponent.setCursorPosition(this.editorComponentInstance.editorInstance.quillEditor, selection);
+      // document.querySelector('#'+contentId).scrollIntoView();
+      
+      
+      
       //console.log(result, result.divId, result.selectedContent);
       //result.selectedRevision
+      
       this.popupOpened = false;
+      
       //console.log("before updating revision content in json - while close popup", this.scenesList, sceneId, sluglineId, contentId);
       //To get latest content editor - when closing popup
       this.editorComponentInstance.generateJsonObject(this.editorComponentInstance.editorInstance.quillEditor, this.EncryptService);
+      
       //console.log("before generating==>", this.scenesList);
       //To get latest content editor - when closing popup
       this.scenesList = this.editorComponentInstance.generatedSceneJsonObject;
       //console.log("after generating==>", this.scenesList);
+      
 
       if (this.scenesList != undefined) {
         for (let [key, sceneObject] of Object.entries(this.scenesList)) {
@@ -374,6 +386,7 @@ export class EditorComponent implements OnInit {
           }
         }
       }
+      
 
       //console.log("After updating revision content in json", this.scenesList);
 
@@ -394,7 +407,19 @@ export class EditorComponent implements OnInit {
       //this.editorContent = editorFullHTML;
       //this.editorComponentInstance.editorInstance.quillEditor.setContents([]);
       //this.editorComponentInstance.editorInstance.quillEditor.clipboard.dangerouslyPasteHTML(0, editorFullHTML);
-      this.editorComponentInstance.editorInstance.quillEditor.container.firstChild.innerHTML = editorFullHTML;//To update revised content in editor
+      // return false;
+      //To update revised content in editor
+      this.editorComponentInstance.editorInstance.quillEditor.container.firstChild.innerHTML = editorFullHTML;
+
+      // SET CURSOR POSITION TO CURRENT SELECTION & SCROLL TO CURRENT ID
+      setTimeout(x => { 
+        this.editorComponentInstance.editorInstance.quillEditor.setSelection(selection);
+        document.querySelector('#'+contentId).scrollIntoView();
+        // let el = document.getElementById(contentId);
+        // el.scrollIntoView();
+      },100);
+      
+      
       //this.editorComponentInstance.editorContent = editorFullHTML;
       //console.log("After replace revision content", editorFullHTML);
       //this.userChanged = true;

@@ -2564,7 +2564,7 @@ export class StoryeditorComponent {
   }
 
   openrevision(contentId: any) {
-
+    
     const revmodal = this.modalService.open(RevisionModalComponent, { ariaLabelledBy: 'modal-basic-title', centered: true });
     revmodal.componentInstance.dialogueid = contentId;
     //    result.then((result) => {

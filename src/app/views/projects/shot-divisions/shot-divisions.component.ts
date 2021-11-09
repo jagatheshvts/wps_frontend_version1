@@ -317,6 +317,7 @@ export class ShotDivisionsComponent implements OnInit {
   
   GetSceneInfo(index) {
 
+    this.listviewlines = [];
     const user = this.authService.userValue;
     let scene_id = this.selectedSceneId;
     this.sceneId = scene_id;

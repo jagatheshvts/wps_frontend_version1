@@ -686,7 +686,9 @@ export class BreakdownComponent implements OnInit {
     /************To update Elements in scene level *****************************/
     if(selectedCategoryName == "character")
     {
-      var checkElementTextExist = selectedSceneList["characters"].includes(selectedElementText);
+      debugger
+      // var checkElementTextExist = selectedSceneList["characters"].includes(selectedElementText);
+      var checkElementTextExist = selectedSceneList["characters"].some(scene => scene.character === selectedElementText);
         if (!checkElementTextExist) {
           if (selectedActionType == "Create" || selectedActionType == "Edit") {
             selectedSceneList["characters"].push({"character":selectedElementText});
@@ -930,7 +932,6 @@ export class BreakdownComponent implements OnInit {
   }
 
   createTaggingSelector(range, sceneElement, id, type) {
-    debugger
     console.log(range, sceneElement, id, type);
     sceneElement.id = id;
     if (this.popupOpened) {
@@ -942,6 +943,7 @@ export class BreakdownComponent implements OnInit {
     modalRef.componentInstance.selectedElementText = sceneElement.elementName.trim();
     modalRef.componentInstance.textType = type;
     modalRef.componentInstance.document_id = this.document_id;    
+    modalRef.componentInstance.selectedSluglineCharacters = this.selectedSluglineCharacters;    
 
     if (type == "Edit") {
       modalRef.componentInstance.item_count = sceneElement.count.trim();

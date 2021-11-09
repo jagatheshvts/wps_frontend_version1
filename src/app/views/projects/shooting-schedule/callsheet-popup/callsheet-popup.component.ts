@@ -40,6 +40,7 @@ export class CallsheetPopupComponent implements OnInit {
   IsFirstMeal: boolean = false;
   IsSecondMeal: boolean = false;
   today: number = Date.now();
+  preShootingCall: any;
 
   ConvertedBreakfastTime: any;
   ConvertedShootingCallTime: any;
@@ -171,8 +172,8 @@ export class CallsheetPopupComponent implements OnInit {
           // var shootingCall = this.CallSheetTimings[0].shootingCall;
           // shootingCall.setHours(shootingCall.getHours()-4);
           // shootingCall.setMinutes(shootingCall.getMinutes()-59);
-          const shootingCall = moment("06:30","hh:mm").subtract(10, 'minutes');
-          console.log("Printing Set Call Time: ", shootingCall);
+          this.preShootingCall = moment(this.ConvertedShootingCallTime,"hh:mm:ss").subtract(60, 'minutes').format();
+          console.log("Printing Set Call Time: ", this.preShootingCall);
           // this.shootingCallDate = shootingCall;
       });
   }

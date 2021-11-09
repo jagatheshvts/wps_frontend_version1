@@ -1,8 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Input, ViewChild } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
 import { ProjectService } from '@app/shared/services/project.service';
 import { AuthService } from '@app/shared//services/auth.service';
+import { StoryeditorComponent } from '../storyeditor.component';
 
 @Component({
   selector: 'app-revision-modal',
@@ -10,6 +11,7 @@ import { AuthService } from '@app/shared//services/auth.service';
   styleUrls: ['./revision-modal.component.scss']
 })
 export class RevisionModalComponent implements OnInit {
+  @ViewChild(StoryeditorComponent, { static: false }) editorComponentInstance: StoryeditorComponent;
 
   submitted = false;
   dialogueid: any;
@@ -68,6 +70,8 @@ export class RevisionModalComponent implements OnInit {
     private authService: AuthService,
   ) { }
 
+  @Input() cursorSelection: any;
+
   ngOnInit(): void {
     const user = this.authService.userValue;
     let businessId = user.id ;
@@ -104,6 +108,9 @@ export class RevisionModalComponent implements OnInit {
                 if(data.success == true) {
                     this.toastr.success("Revision Updated", 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
                     var returnObject = {"selectedContent": this.selectedcontent, "selectedRevisionId": this.selectedRevision_id, "sluglineId": this.sluglineId, "divId": this.divId, "action": "updateRevision"};
+                    // this.editorComponentInstance.editorInstance.quillEditor.setSelection(100);
+                    // document.querySelector('#'+this.divId).scrollIntoView();
+                    // this.activeModal.close(returnObject);
                     this.activeModal.close(returnObject);
                 }
                 this.loading = false;

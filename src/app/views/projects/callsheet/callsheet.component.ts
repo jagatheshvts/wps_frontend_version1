@@ -49,7 +49,7 @@ export class CallsheetComponent implements OnInit {
           if (data.response.length == 0) {
             // this.saveShot(this.businessId, this.arr);
             // this.fetchScenes();
-            alert('Its Empty');
+            alert('Oops! No day is Scheduled');
           }
           else {
             data.response.assigned.forEach(element => {

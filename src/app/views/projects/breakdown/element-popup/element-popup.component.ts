@@ -12,6 +12,7 @@ export class ElementPopupComponent implements OnInit {
   textselected: String;
   scenesList: any[];
   Finalcharacters: any[];
+  SluglineCharacters: any[];
   CharacterErrorMsg: string = "";
 
   constructor(
@@ -20,6 +21,7 @@ export class ElementPopupComponent implements OnInit {
   ) { }
 
   @Input() document_id: any;
+  @Input() selectedSluglineCharacters: any;
 
   item_count: string = '1';
   textType: string = '';
@@ -146,6 +148,7 @@ export class ElementPopupComponent implements OnInit {
             allCharArry.push(allCharacters[c][d]);
           }
         }
+        this.SluglineCharacters = allCharacters;
         this.Finalcharacters = allCharArry;
         console.log('characters',this.Finalcharacters);
 
@@ -155,12 +158,15 @@ export class ElementPopupComponent implements OnInit {
   }
 
   addElement() {
-    // console.log(this.sceneElement);
     // console.log(this.selectedText, this.selectedElementText, this.selectedTagCategory, this.tagAllCheckbox);
     var SelectedElementName = this.selectedText = this.selectedElementText;
     // console.log("Printing FoundCharacters: ", FoundCharacters);
     if(this.selectedTagCategory.name == "Character") {
-      var FoundCharacters = this.Finalcharacters.find(x => x.character == SelectedElementName.toLowerCase());
+      // CHECK IF SELECTED CHARACTER EXISTS IN ALL CHARACTERS
+      // var FoundCharacters = this.Finalcharacters.find(x => x.character == SelectedElementName.toLowerCase());
+      
+      // CHECK IF SELECTED CHARACTER EXISTS IN CURRENT SLUGLINE CHARACTERS
+      var FoundCharacters = this.selectedSluglineCharacters.find(x => x == SelectedElementName.toLowerCase());
 
       if(!FoundCharacters) {
         var passData = {"selectedText": this.selectedText, "selectedElementText": this.selectedElementText, "popupSceneElement": this.sceneElement, "selectedTagCategory": this.selectedTagCategory, "tagAllCheckbox": this.tagAllCheckbox, "action": "add", "count": this.item_count}
