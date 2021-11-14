@@ -1,5 +1,5 @@
 import { logging } from 'protractor';
-import { Component, OnInit, Input, NgModule, ViewChild, ElementRef, Renderer2, ɵConsole, AfterViewInit, Attribute } from '@angular/core';
+import { Component, OnInit, Input, NgModule, ViewChild, ElementRef, Renderer2, ɵConsole, AfterViewInit, Attribute, ChangeDetectorRef, AfterViewChecked  } from '@angular/core';
 import { FormGroup, FormBuilder, FormArray, FormControl, Validators, ValidatorFn } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { DomSanitizer } from '@angular/platform-browser';
@@ -27,7 +27,7 @@ let Ipmovement = [''];
 })
 
 
-export class ShotpopupComponent implements OnInit, AfterViewInit {
+export class ShotpopupComponent implements OnInit, AfterViewInit, AfterViewChecked {
 
   @ViewChild('Sound') Sound: ElementRef;
   @ViewChild('Lighting') Lighting: ElementRef;
@@ -346,7 +346,7 @@ export class ShotpopupComponent implements OnInit, AfterViewInit {
       ]
     }
   }]
-  constructor(private activeModal: NgbActiveModal, private sanitized: DomSanitizer, private FormBuilder: FormBuilder,
+  constructor(private activeModal: NgbActiveModal, private sanitized: DomSanitizer, private FormBuilder: FormBuilder, private cdRef: ChangeDetectorRef,
     private ren: Renderer2) {
 
 
@@ -743,6 +743,10 @@ export class ShotpopupComponent implements OnInit, AfterViewInit {
     }
   }
 
+  ngAfterViewChecked() {
+    this.cdRef.detectChanges();
+  }
+  
   loadEditData(EditData) {
     alert(EditData.shotType.shotsize.closeups.options[0]);
     this.inputshotsize.nativeElement.value(EditData.shotType.shotsize.closeups.options[0]);
