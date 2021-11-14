@@ -39,6 +39,14 @@ export class ShotDivisonService {
       }));
   }
 
+  findAndUpdateShotDivisionHTML(project_id, document_id, scene_id, slugline_id, shotdivision_html) {
+    
+    return this.http.post<any>(`${environment.apiUrl}/scenes/findAndUpdateShotDivisionHTML`, {projectId: project_id, documentId: document_id, sceneId: scene_id, sluglineId: slugline_id, shotdivisionsHTML: shotdivision_html})
+      .pipe(map(responseData => {
+        console.log(responseData);
+        return responseData;
+      }));
+  }
   saveShotDivision(MainData) {
     
     return this.http.post<any>(`${environment.apiUrl}/scenes/saveShotDivision`, {MainData: MainData })

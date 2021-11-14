@@ -721,7 +721,7 @@ export class StoryeditorComponent {
 
     var currentSluglineNumber, prevSluglineNumber;
     var sluglineOffsetHeight = 0;
-    var sluglineTempObject = { "slugline_id": "", "slugline_pages": "", "sl_offset_height": 0, "slugline_locations": [], "slugline_count": [], "slugline_characters": [], "slugline_elements": [], "slugline_elements_data": [], "slugline_heading": {}, "slugline_body": [], "slugline_htmlcontent": "", "slugline_breakdown_htmlcontent": "", "breakdown_reset": "N", "slugline_synopsis": {}, "slugline_notes": {} };
+    var sluglineTempObject = { "slugline_id": "", "slugline_pages": "", "sl_offset_height": 0, "slugline_locations": [], "slugline_count": [], "slugline_characters": [], "slugline_elements": [], "slugline_elements_data": [], "slugline_heading": {}, "slugline_body": [], "slugline_htmlcontent": "", "slugline_breakdown_htmlcontent": "", "slugline_shotdivisions_htmlcontent": "", "breakdown_reset": "N", "slugline_synopsis": {}, "slugline_notes": {} };
     var sluglineBodyTempArray = [], sluglineLocationTempArray = [], sluglineCountTempArray = [], sluglineCharacterTempArray = [];
     var sluglineSynopsisTempArray = {}, sluglineNotesTempArray = {};
     var sluglineHTMLTempString = "";
@@ -754,7 +754,7 @@ export class StoryeditorComponent {
               if (initialSluglineObject['slugline_htmlcontent'].replace(/<[^>]*>/g, '') !== sluglineHTMLTempString.replace(/<[^>]*>/g, '')) {
                 //console.log("Not equal");
                 //Some content changed - Empty/Replace Breakdown html with Editor Html, elements, elementsData
-                sluglineTempObject["slugline_breakdown_htmlcontent"] = encryptServiceObject.set(environment.wpsEncryptKey, sluglineHTMLTempString);
+                sluglineTempObject["slugline_breakdown_htmlcontent"] = encryptServiceObject.set(environment.wpsEncryptKey, sluglineHTMLTempString);                
                 if (sluglineTempObject["slugline_elements"].length > 0 || sluglineTempObject["slugline_elements_data"].length > 0) {
                   sluglineTempObject["breakdown_reset"] = "Y";
                   sluglineTempObject["slugline_elements"] = [];
@@ -767,6 +767,7 @@ export class StoryeditorComponent {
               //new slugline inserted from editor.
               sluglineTempObject["slugline_breakdown_htmlcontent"] = encryptServiceObject.set(environment.wpsEncryptKey, sluglineHTMLTempString);
             }
+            sluglineTempObject["slugline_shotdivisions_htmlcontent"] = sluglineTempObject["slugline_breakdown_htmlcontent"];
             if (sluglineOffsetHeight > 0) {
               sluglineTempObject["slugline_pages"] = parentObject.calculatePageLines(sluglineOffsetHeight);
               sluglineTempObject["sl_offset_height"] = sluglineOffsetHeight;
@@ -782,7 +783,7 @@ export class StoryeditorComponent {
             sluglineBodyTempArray = [], sluglineLocationTempArray = [], sluglineCountTempArray = [], sluglineCharacterTempArray = [];
             sluglineSynopsisTempArray = {}, sluglineNotesTempArray = {};
             sluglineHTMLTempString = "";
-            sluglineTempObject = { "slugline_id": "", "slugline_pages": "", "sl_offset_height": 0, "slugline_locations": [], "slugline_count": [], "slugline_characters": [], "slugline_elements": [], "slugline_elements_data": [], "slugline_heading": {}, "slugline_body": [], "slugline_htmlcontent": "", "slugline_breakdown_htmlcontent": "", "breakdown_reset": "N", "slugline_synopsis": {}, "slugline_notes": {} };
+            sluglineTempObject = { "slugline_id": "", "slugline_pages": "", "sl_offset_height": 0, "slugline_locations": [], "slugline_count": [], "slugline_characters": [], "slugline_elements": [], "slugline_elements_data": [], "slugline_heading": {}, "slugline_body": [], "slugline_htmlcontent": "", "slugline_breakdown_htmlcontent": "", "slugline_shotdivisions_htmlcontent": "", "breakdown_reset": "N", "slugline_synopsis": {}, "slugline_notes": {} };
 
             sceneTitleTempObject["scene_body"] = tempSluglineArray;
             sceneTitleTempObject["htmlcontent"] = encryptServiceObject.set(environment.wpsEncryptKey, sceneTitleHTMLTempString);
@@ -845,6 +846,7 @@ export class StoryeditorComponent {
                 //new slugline inserted from editor.
                 sluglineTempObject["slugline_breakdown_htmlcontent"] = encryptServiceObject.set(environment.wpsEncryptKey, sluglineHTMLTempString);
               }
+              sluglineTempObject["slugline_shotdivisions_htmlcontent"] =  sluglineTempObject["slugline_breakdown_htmlcontent"];              
               if (sluglineOffsetHeight > 0) {
                 sluglineTempObject["slugline_pages"] = parentObject.calculatePageLines(sluglineOffsetHeight);
                 sluglineTempObject["sl_offset_height"] = sluglineOffsetHeight;
@@ -860,7 +862,7 @@ export class StoryeditorComponent {
               sluglineBodyTempArray = [], sluglineLocationTempArray = [], sluglineCountTempArray = [], sluglineCharacterTempArray = [];
               sluglineSynopsisTempArray = {}, sluglineNotesTempArray = {};
               sluglineHTMLTempString = "";
-              sluglineTempObject = { "slugline_id": "", "slugline_pages": "", "sl_offset_height": 0, "slugline_locations": [], "slugline_count": [], "slugline_characters": [], "slugline_elements": [], "slugline_elements_data": [], "slugline_heading": {}, "slugline_body": [], "slugline_htmlcontent": "", "slugline_breakdown_htmlcontent": "", "breakdown_reset": "N", "slugline_synopsis": {}, "slugline_notes": {} };
+              sluglineTempObject = { "slugline_id": "", "slugline_pages": "", "sl_offset_height": 0, "slugline_locations": [], "slugline_count": [], "slugline_characters": [], "slugline_elements": [], "slugline_elements_data": [], "slugline_heading": {}, "slugline_body": [], "slugline_htmlcontent": "", "slugline_breakdown_htmlcontent": "", "slugline_shotdivisions_htmlcontent": "", "breakdown_reset": "N", "slugline_synopsis": {}, "slugline_notes": {} };
             }
             var sluglineScript = StoryeditorComponent.getSluglineHeadingInfo(domNodeObject.innerHTML.replace(/(<([^>]+)>)/gi, ""));
             //console.log(sluglineScript);
@@ -996,7 +998,8 @@ export class StoryeditorComponent {
     } else {
       //new slugline inserted from editor.
       sluglineTempObject["slugline_breakdown_htmlcontent"] = encryptServiceObject.set(environment.wpsEncryptKey, sluglineHTMLTempString);
-    }
+    }    
+    sluglineTempObject["slugline_shotdivisions_htmlcontent"] = sluglineTempObject["slugline_breakdown_htmlcontent"]
     if (sluglineOffsetHeight > 0) {
       sluglineTempObject["slugline_pages"] = parentObject.calculatePageLines(sluglineOffsetHeight);
       sluglineTempObject["sl_offset_height"] = sluglineOffsetHeight;
@@ -2197,7 +2200,7 @@ export class StoryeditorComponent {
     //console.log("getSluglineHeadingInfo==>" + name);
     var result = { sluglineScript: "", sluglineType: "", dayTime: "", location: "", exactTime: "" };
     if (name === '') { return result; }
-    var s = name.toLowerCase().trim().replace('\t', '').replace('\n', '').replace('  ', ' ').replace(/â€”/g, '-').replace(/â€“/, '-').replace(/--/, '-').replace(/\t/g, ' ').replace(/\u00A0/g, ' ').replace(/â€™/g, '\'').replace(/\((.*?)\)/, '').trim().replace(/-$/, '').trim();
+    var s = name.toLowerCase().trim().replace('\t', '').replace('\n', '').replace('  ', ' ').replace(/â€”/g, '-').replace(/â€“/, '-').replace(/--/, '-').replace(/\t/g, ' ').replace(/\u00A0/g, ' ').replace(/'/g, 'â€™').replace(/\((.*?)\)/, '').trim().replace(/-$/, '').trim();
     //check if day is sep by ', '
     for (var prop in StoryeditorComponent.ListsDayTime) {
       var l = StoryeditorComponent.ListsDayTime[prop];
@@ -2215,6 +2218,7 @@ export class StoryeditorComponent {
         s.splice(i, 1);
       }
     }
+
     var firstpart = s.length > 0 ? s[0].trim() : '';
     if (firstpart.length > 0) {
       //check if contains slugline number in front
@@ -2564,7 +2568,7 @@ export class StoryeditorComponent {
   }
 
   openrevision(contentId: any) {
-    
+
     const revmodal = this.modalService.open(RevisionModalComponent, { ariaLabelledBy: 'modal-basic-title', centered: true });
     revmodal.componentInstance.dialogueid = contentId;
     //    result.then((result) => {
@@ -2583,7 +2587,7 @@ export class StoryeditorComponent {
   }
 
   public onFileChange(e: any): void {
-    
+    //debugger
     //this.EditorComponent.fileImportSelected(ImportJson);
     this.fileImportSelected.emit(e);
     var ImportJson = "";
