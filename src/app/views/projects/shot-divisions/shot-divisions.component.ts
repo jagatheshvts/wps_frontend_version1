@@ -558,19 +558,29 @@ export class ShotDivisionsComponent implements OnInit {
       if (selection) {
         if (selection.rangeCount > 0) {
           range = selection.getRangeAt(0);
-          if (range.startContainer.parentNode?.firstElementChild?.id) {
-            startid = endid = range.startContainer.parentNode.firstElementChild.id;
-          } else if (range.startContainer?.firstElementChild?.id) {
-            startid = endid = range.startContainer.firstElementChild.id;
+          let regex = /\b/g, changedLeft, changedRight;
+          if (range && !range.collapsed) {
+            while (range.startOffset > 0 && range.toString && range.toString().length > 0 && range.toString()[0].match(regex)) {
+              range.setStart(range.startContainer, range.startOffset - 1);
+              changedLeft = true;
+            }
+            if (changedLeft) {
+              range.setStart(range.startContainer, range.startOffset + 1);
+            }
+            while (range.endOffset < range.endContainer.length && range.toString && range.toString().length > 0 && range.toString()[range.toString().length - 1].match(regex)) {
+              range.setEnd(range.endContainer, range.endOffset + 1);
+              changedRight = true;
+            }
+            if (changedRight) {
+              range.setEnd(range.endContainer, range.endOffset - 1);
+            }
           }
-          else {
-            startid = range.startContainer.parentNode.id; endid = range.endContainer.parentNode.id;
-          }
+          startid = range.startContainer.parentNode.id; endid = range.endContainer.parentNode.id;
           if (startid == "")
             startid = range.startContainer.parentNode.offsetParent.id;
           if (endid == "")
             endid = range.endContainer.parentNode.offsetParent.id;
-
+          console.log(`Start ${startid} end ${endid}`);
           if (startid != "" && endid != "") {
             this.getlines.forEach(function (value, index) {
               // console.log(startid,endid,value.div_id, value.offset_height);
@@ -800,7 +810,8 @@ export class ShotDivisionsComponent implements OnInit {
         range.insertNode(span);
         var position = this.getPosition(range, text);
         range = this.getRangeFromPosition(position);
-        this.showSelectedText(null, true);
+        //  this.showSelectedText(null, true);
+        labels[0]['startid'] = labels[0]['endid'] = id;     
         this.createTaggingSelector(text.trim(), range, null, "");
       }
       return range;
@@ -862,7 +873,7 @@ export class ShotDivisionsComponent implements OnInit {
     const user = this.authService.userValue;
     let userId = user.id;
     //console.log(range, sceneElement, id, type);
-    sceneElement.id = id;
+    //sceneElement.id = id;
     const modalRef = this.modalService.open(ShotpopupComponent, { ariaLabelledBy: 'modal-basic-title', size: 'lg' });
     //modalRef.componentInstance.model = new Company();
     modalRef.componentInstance.selectedSceneName = this.selectedSceneName;
@@ -987,7 +998,7 @@ export class ShotDivisionsComponent implements OnInit {
   AddNewShot() {    
     let data = this.showSelectedText(null); // get the selection text if add through touch events
     if(data && data.text && data.range){
-      this.createTaggingSelector(data.text, data.range, null, "");
+      this.addTaggingSelector(data.text, data.range, null, "");
       return;
     }
     const user = this.authService.userValue;
