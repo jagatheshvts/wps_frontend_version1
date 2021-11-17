@@ -231,7 +231,7 @@ export class EditorComponent implements OnInit {
   saveScenes(scenesObject: any) {
     //console.log("saveScenes function in editor comp");
     //console.log(this.compscenes, scenesObject);
-    
+    //debugger
     this.compscenes.forEach((element, index) => {
       //console.log("scenesList :", element.scene_body);
       //console.log("scenesObject :", scenesObject[index].scene_body);
@@ -374,6 +374,7 @@ export class EditorComponent implements OnInit {
                   sluglineObject['slugline_htmlcontent'] = this.replaceSceneHtmlContent(sluglineObject['slugline_htmlcontent'], result.divId, result.selectedContent, result.action);
                 }
                 sluglineObject["slugline_breakdown_htmlcontent"] = sluglineObject['slugline_htmlcontent'];
+                sluglineObject["slugline_shotdivisions_htmlcontent"] = sluglineObject['slugline_htmlcontent'];
                 if (sluglineObject["slugline_elements"].length > 0 || sluglineObject["slugline_elements_data"].length > 0) {
                   sluglineObject["breakdown_reset"] = "Y";
                   sluglineObject["slugline_elements"] = [];
@@ -394,7 +395,6 @@ export class EditorComponent implements OnInit {
           }
         }
       }
-      
 
       //console.log("After updating revision content in json", this.scenesList);
 
@@ -506,7 +506,7 @@ export class EditorComponent implements OnInit {
 
       // var actionBlockContents = '';
       if (element.$.Type == "Action") {
-        
+        // debugger
         if (isKeyPresent) {
           this.BindImport += '<div class="divblottype_1" data-block="action" id="A_' + index + '_' + divID + '">' + element.Text[0] + '</div>';
         }

@@ -768,6 +768,7 @@ export class StoryeditorComponent {
               //new slugline inserted from editor.
               sluglineTempObject["slugline_breakdown_htmlcontent"] = encryptServiceObject.set(environment.wpsEncryptKey, sluglineHTMLTempString);
             }
+            sluglineTempObject["slugline_shotdivisions_htmlcontent"] = sluglineTempObject["slugline_breakdown_htmlcontent"];
             if (sluglineOffsetHeight > 0) {
               sluglineTempObject["slugline_pages"] = parentObject.calculatePageLines(sluglineOffsetHeight);
               sluglineTempObject["sl_offset_height"] = sluglineOffsetHeight;
@@ -847,6 +848,7 @@ export class StoryeditorComponent {
                 //new slugline inserted from editor.
                 sluglineTempObject["slugline_breakdown_htmlcontent"] = encryptServiceObject.set(environment.wpsEncryptKey, sluglineHTMLTempString);
               }
+              sluglineTempObject["slugline_shotdivisions_htmlcontent"] =  sluglineTempObject["slugline_breakdown_htmlcontent"];              
               if (sluglineOffsetHeight > 0) {
                 sluglineTempObject["slugline_pages"] = parentObject.calculatePageLines(sluglineOffsetHeight);
                 sluglineTempObject["sl_offset_height"] = sluglineOffsetHeight;
@@ -1005,7 +1007,8 @@ export class StoryeditorComponent {
     } else {
       //new slugline inserted from editor.
       sluglineTempObject["slugline_breakdown_htmlcontent"] = encryptServiceObject.set(environment.wpsEncryptKey, sluglineHTMLTempString);
-    }
+    }    
+    sluglineTempObject["slugline_shotdivisions_htmlcontent"] = sluglineTempObject["slugline_breakdown_htmlcontent"]
     if (sluglineOffsetHeight > 0) {
       sluglineTempObject["slugline_pages"] = parentObject.calculatePageLines(sluglineOffsetHeight);
       sluglineTempObject["sl_offset_height"] = sluglineOffsetHeight;
@@ -2206,7 +2209,7 @@ export class StoryeditorComponent {
     //console.log("getSluglineHeadingInfo==>" + name);
     var result = { sluglineScript: "", sluglineType: "", dayTime: "", location: "", exactTime: "" };
     if (name === '') { return result; }
-    var s = name.toLowerCase().trim().replace('\t', '').replace('\n', '').replace('  ', ' ').replace(/â€”/g, '-').replace(/â€“/, '-').replace(/--/, '-').replace(/\t/g, ' ').replace(/\u00A0/g, ' ').replace(/â€™/g, '\'').replace(/\((.*?)\)/, '').trim().replace(/-$/, '').trim();
+    var s = name.toLowerCase().trim().replace('\t', '').replace('\n', '').replace('  ', ' ').replace(/â€”/g, '-').replace(/â€“/, '-').replace(/--/, '-').replace(/\t/g, ' ').replace(/\u00A0/g, ' ').replace(/'/g, 'â€™').replace(/\((.*?)\)/, '').trim().replace(/-$/, '').trim();
     //check if day is sep by ', '
     for (var prop in StoryeditorComponent.ListsDayTime) {
       var l = StoryeditorComponent.ListsDayTime[prop];
@@ -2224,6 +2227,7 @@ export class StoryeditorComponent {
         s.splice(i, 1);
       }
     }
+
     var firstpart = s.length > 0 ? s[0].trim() : '';
     if (firstpart.length > 0) {
       //check if contains slugline number in front
@@ -2573,7 +2577,7 @@ export class StoryeditorComponent {
   }
 
   openrevision(contentId: any) {
-    
+
     const revmodal = this.modalService.open(RevisionModalComponent, { ariaLabelledBy: 'modal-basic-title', centered: true });
     revmodal.componentInstance.dialogueid = contentId;
     //    result.then((result) => {
@@ -2592,7 +2596,7 @@ export class StoryeditorComponent {
   }
 
   public onFileChange(e: any): void {
-    
+    //debugger
     //this.EditorComponent.fileImportSelected(ImportJson);
     this.fileImportSelected.emit(e);
     var ImportJson = "";
