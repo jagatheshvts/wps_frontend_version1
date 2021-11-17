@@ -214,13 +214,13 @@ export class BreakdownsummaryComponent implements OnInit {
     this.ChkScNts = true;
     this.ChkScBrk = true;
     this.ChkSlBrk = true;
-    this.ChkSlScrp = true;
+    this.ChkSlScrp = false;
     this.sceneDetails();
     this.sceneElements();
     this.sceneNotes();
     this.sceneBreak();
     this.sluglineBreak();
-    this.sluglineScripts();
+    // this.sluglineScripts();
 
     // // this.summarray = this.sluglineList; 
     // this.infarray = this.scenesList;
@@ -495,13 +495,15 @@ export class BreakdownsummaryComponent implements OnInit {
             this.sceneCount = this.scenesList.length;
             
             // this.selectedSluglineContent =  this.removeHeaderDiv(this.scenesList[0].scene_body[0].slugline_breakdown_htmlcontent);
-            
+            var sl_ky = 0;
             this.AllSluglines = [];
             for(let SceneObject of this.scenesList) {
               let SceneBody = SceneObject.scene_body;
               var sl_key = 0;
               let Slugline_Notes = [];
               for(let Sluglines of SceneBody) {
+                
+
                 // Define All Sluglines here globaly
                 Sluglines.checked = true;
                 this.AllSluglines.push(Sluglines);
@@ -511,10 +513,34 @@ export class BreakdownsummaryComponent implements OnInit {
                 // var finalScript = this.sanitized.bypassSecurityTrustHtml(Decrypted_Slugline_Scripts);
                 Sluglines.Scripts = Decrypted_Slugline_Scripts;
                 
+
+                /* CODE TO PUSH ELEMENTS COUNT TO SLUGLINE ELEMENTS. [NOT COMPLETED - IN PROGRESS]
+                if(Sluglines.slugline_elements.length > 0) {
+
+                  for(let SluglineElements of Sluglines.slugline_elements) {
+                    // console.log(SluglineElements);
+                    var ElmKey = Object.keys(SluglineElements);
+                    let ElmValues = Object.values(SluglineElements);
+                    
+                    for(let ElementsName of ElmValues) {
+                      let ElementsNames = []; // DECLARED AS ARRAY SINCE ElementsName IS OF TYPE UNKNOWN
+                      ElementsNames.push(ElementsName);
+                      ElementsNames[0].forEach((element, indx) => {
+                        var elementFound = Sluglines.slugline_elements_data.find(e => e.name === element);
+                          
+                        if(element && elementFound) {
+                          // this.scenesList[sl_ky].scene_body[sl_key].slugline_elements[indx] = element +" ("+elementFound.count+")";
+                        }
+                      });
+                    }
+                  }
+                  
+                } */
+
+
+
                 for(let SluglineBody of Sluglines.slugline_body) {
                   
-                  
-
                   if(SluglineBody.type == "note"){
                     // let Slugline_Notes = SluglineBody.content.en;
                     
@@ -548,7 +574,7 @@ export class BreakdownsummaryComponent implements OnInit {
               // this.slugline_notes[0] = "Krithik Roshan getting up from his seat and making his way towards Jothabhai's tent";
               // this.slugline_notes[1] = "Jothabhai is waiting in her luxury netted couch with traditional bridal costume";
 
-              
+              sl_ky++;
             }
             this.SetDressing = this.el_setdressing
             // console.log('Set Dressing-',this.SetDressing);
@@ -567,6 +593,8 @@ export class BreakdownsummaryComponent implements OnInit {
         //this.editorContent = '<div class="divblottype_6" data-block="scenetitle" id="1b35f666-aecc-41a0-aad6-e72ea4986547e" data-scenetitle="1">Bigg Boss Season 4 - Week 1</div><div class="divblottype_0" data-block="slugline" id="1b35f666-aecc-41a0-aad6-e72ea487614e" data-slugline="1">INT. VIJAY TV SET - DAY</div><div class="divblottype_1" data-block="action" data-revision="Y" id="4ba7d2fe-311b-415c-8b08-815f43209b52">Introduction of all celebrities participating in the show <span class="with-highlight" id="el5f85bab008c336472a7e88da" data-color="#007ACC" style="color: rgb(0, 122, 204); cursor: pointer;">empty chairs</span></div><div class="divblottype_2" data-block="character" id="6f430772-25a8-4b05-a947-f01022b88439">KAMAL HAASAN</div><div class="divblottype_4" data-block="dialogue" id="a7d88723-44c3-4ae5-94f2-616a2b6eef0a">Welcome back to Bigg Boss - Season 4</div><div class="divblottype_1" data-block="action" id="9189b4ea-9257-4d82-b5c7-c9f6b9df5a81"><br></div><div class="divblottype_0" data-block="slugline" id="4ef6e268-a919-4272-9326-d1c3b435bb63" data-slugline="2">INT. VIJAY TV SET - AFTERNOON</div><div class="divblottype_1" data-block="action" id="4ba7d2fe-311b-415c-8b08-8fdghjjh52">2nd SL Introduction of all celebrities participating in the show</div><div class="divblottype_6" data-block="scenetitle" id="1bdfgr66-aecc-41a0-aad6-e72ea4986547e" data-scenetitle="2">Bigg Boss Season 4 - Week 2</div><div class="divblottype_0" data-block="slugline" id="1b387996-aecc-41a0-aad6-e72ea487614e" data-slugline="3">INT. VIJAY TV SET - NIGHT</div><div class="divblottype_1" data-block="action" id="4ba7d2fe-311b-415c-8b08-815f423efr552">Dance program of all celebrities participating in the show</div>';
         this.loadEditor = true;
         this.moduleInnerLoading = false;
+
+        console.log("Printing Extra scenesList: ", this.scenesList);
 
         // this.enableClickForRevisionDivs();
       }

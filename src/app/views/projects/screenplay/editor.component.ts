@@ -71,13 +71,15 @@ export class EditorComponent implements OnInit {
       this.project_id = params.get('project_id');
       this.document_id = params.get('document_id');      
       
-      setTimeout(x => { setTimeout(x => { 
-        this.document_name = localStorage.getItem('documentName');
-        this.project_name = localStorage.getItem('projectName'); 
-      },100); },500);
-      
-      this.fetchScenes();
       this.fetchDocumentById();
+      
+      // setTimeout(x => { 
+        // this.document_name = localStorage.getItem('documentName');
+        // this.project_name = localStorage.getItem('projectName'); 
+      // },1000);
+
+      this.fetchScenes();
+      
     });
     // this.mySubscription = Observable.interval(10000)
     // .subscribe((val) => { this.everyseconds(); });
@@ -139,7 +141,13 @@ export class EditorComponent implements OnInit {
       data => {
           this.documentData = data.response;
           this.documentLockStatus = data.response.lockstatus;
+          console.log(this.documentData);
+          let documentName = data.response.documentname;
+          localStorage.setItem('documentName', documentName);
           //console.log("Printing Document Data: ",data.response);
+
+          this.document_name = localStorage.getItem('documentName');
+          this.project_name = localStorage.getItem('projectName'); 
       },
       error => {
       }

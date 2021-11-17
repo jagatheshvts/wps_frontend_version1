@@ -90,8 +90,8 @@ getCallSheetMaster(projectId, documentId, userId, dayId){
 }
 
 // CREATE CALL SHEET DATA
-createCallSheet(projectId, documentId, userId, dayId){
-  return this.http.post<any>(`${environment.apiUrl}/shootingschedule/createCallSheet`, {projectId: projectId, documentId: documentId, userId: userId, dayId: dayId})
+createCallSheet(projectId, documentId, userId, dayId, dayDate){
+  return this.http.post<any>(`${environment.apiUrl}/shootingschedule/createCallSheet`, {projectId: projectId, documentId: documentId, userId: userId, dayId: dayId, callSheetDate: dayDate})
   // return this.http.get<any>(`${environment.apiUrl}/shootingschedule/createCallSheet?projectId=` + projectId + `&documentId=` + documentId + `&userId=` + userId + `&dayId=` + dayId)
   .pipe(map(responseData => {
       return responseData;

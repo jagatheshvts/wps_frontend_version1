@@ -262,6 +262,7 @@ export class DocumentsComponent implements OnInit {
 
 onCheck(projectId, documentId)
 {
+  debugger
   if(this.page === "WritePlan")
   {
     this.gotoscreenplay(projectId, documentId);

@@ -108,6 +108,8 @@ export class ShootingScheduleComponent implements OnInit {
   _alldata: any[];
   break;
   scene_id: string;
+  characters: any[];
+  slugline_characters: any[];
   sceneposition: string;
 
   showMyContainer: boolean = false;
@@ -526,6 +528,8 @@ export class ShootingScheduleComponent implements OnInit {
 
               for (let [key, sceneObject] of Object.entries(this.scenesList)) {
                 this.scene_id = sceneObject['scene_id'];
+                this.characters = sceneObject['characters'];
+
                 var index = this.scenesList.findIndex(x => x.scene_id === this.scene_id);
                 this.sceneposition = index + 1;
                 for (let [key, scenebody] of Object.entries(sceneObject['scene_body'])) {
@@ -536,25 +540,40 @@ export class ShootingScheduleComponent implements OnInit {
                     this.numbering = scenebody['slugline_heading']['numbering'];
                     this.sluglineid = scenebody['slugline_id'];
                     this.pages = scenebody['slugline_pages'];
+                    this.slugline_characters = scenebody['slugline_characters'];
                     this.location = scenebody['slugline_locations']['loc_name'];
 
-                    console.log(this.context, this.sequence, this.setting, this.numbering, this.location);
-                    this.arr[0].shotlist.push(
-                      {
+                    // setTimeout(x => { 
+                      
+                    
+                      var CharacterIds = [];
+                      this.slugline_characters.forEach(slugChars => {
+                        if(slugChars != "") {
+                          var scCharacters = this.characters.find(c => c.character === slugChars);
+                          if(scCharacters)
+                          CharacterIds.push(scCharacters.castId);
+                        }
+                      });
+                      // console.log("Printing Slug CharacterIds: ",CharacterIds);
+                      // console.log(this.context, this.sequence, this.setting, this.numbering, this.location);
+
+                      this.arr[0].shotlist.push( {
                         sluglineid: this.sluglineid,
                         sceneno: "SC"+ this.sceneposition,
                         numbering: this.sceneposition +'.'+ this.numbering, //SL.No
                         context: this.context, //I.E
                         setting: this.setting, //slug line setting
                         sequence: this.sequence, //D.N
-                        castid: ["2", "3"],
+                        // castid: ["2", "3"],
+                        castid: CharacterIds,
                         shootloctaion: this.location,
                         pages: this.pages,
                         esth: "",
                         flag: "",
                         scene_id: this.scene_id
                       });
-                     console.log(this.arr);                                      
+                      console.log(this.arr);          
+                    // },1000);                            
                   }
                 }
               }
@@ -571,7 +590,9 @@ export class ShootingScheduleComponent implements OnInit {
   saveShot(businessId, arr) {
 
     // this.weeks[0].unassigned.push(arr[0]) ;
-    // console.log(this.weeks);
+    // setTimeout(x => { 
+    //   console.log("Printing This Week Data: ", this.weeks);
+    // }, 100);
 
     let ScheduleData = [{
       project_id: this.project_id,
@@ -597,6 +618,7 @@ export class ShootingScheduleComponent implements OnInit {
   }
 
   findShootingSchedule() {
+    // console.log("Printing Unassigned: ", this.weeks);
     this.moduleInnerLoading = true;
     this.shootingScheduleService.fetchshootingschedulebyid(this.document_id)
       .subscribe(
@@ -825,6 +847,7 @@ export class ShootingScheduleComponent implements OnInit {
     setTimeout(x => { 
       const modalRef = this.modalService.open(CallsheetPopupComponent, { ariaLabelledBy: 'modal-basic-title', size: 'xl' })
       modalRef.componentInstance.DayId = currentDayData.id;
+      modalRef.componentInstance.DayDate = currentDayData.date;
       modalRef.componentInstance.AssignedData = currentDayData;
       modalRef.componentInstance.DocShootingSchedule = this.DocShootingSchedule.ShootingScheduleList;
       modalRef.result.then((result) => {

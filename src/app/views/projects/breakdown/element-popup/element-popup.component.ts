@@ -23,6 +23,7 @@ export class ElementPopupComponent implements OnInit {
   @Input() document_id: any;
   @Input() selectedSluglineCharacters: any;
 
+  prev_item_count: string;
   item_count: string = '1';
   textType: string = '';
   selectedElementText: string = '';  
@@ -169,14 +170,14 @@ export class ElementPopupComponent implements OnInit {
       var FoundCharacters = this.selectedSluglineCharacters.find(x => x == SelectedElementName.toLowerCase());
 
       if(!FoundCharacters) {
-        var passData = {"selectedText": this.selectedText, "selectedElementText": this.selectedElementText, "popupSceneElement": this.sceneElement, "selectedTagCategory": this.selectedTagCategory, "tagAllCheckbox": this.tagAllCheckbox, "action": "add", "count": this.item_count}
+        var passData = {"selectedText": this.selectedText, "selectedElementText": this.selectedElementText, "popupSceneElement": this.sceneElement, "selectedTagCategory": this.selectedTagCategory, "tagAllCheckbox": this.tagAllCheckbox, "action": "add", "count": this.item_count, "prevcount": this.prev_item_count}
         this.activeModal.close(passData);
         this.CharacterErrorMsg = "";
       } else {
         this.CharacterErrorMsg = "Character Already Exists!";
       }
     } else {
-      var passData = {"selectedText": this.selectedText, "selectedElementText": this.selectedElementText, "popupSceneElement": this.sceneElement, "selectedTagCategory": this.selectedTagCategory, "tagAllCheckbox": this.tagAllCheckbox, "action": "add", "count": this.item_count}
+      var passData = {"selectedText": this.selectedText, "selectedElementText": this.selectedElementText, "popupSceneElement": this.sceneElement, "selectedTagCategory": this.selectedTagCategory, "tagAllCheckbox": this.tagAllCheckbox, "action": "add", "count": this.item_count, "prevcount": this.prev_item_count}
         this.activeModal.close(passData);
     }
     
@@ -186,14 +187,14 @@ export class ElementPopupComponent implements OnInit {
     console.log(this.item_count);
     console.log(this.sceneElement);
     console.log(this.selectedText, this.selectedTagCategory, this.tagAllCheckbox);
-    var passData = {"selectedText": this.selectedText, "selectedElementText": this.selectedElementText, "popupSceneElement": this.sceneElement, "selectedTagCategory": this.selectedTagCategory, "tagAllCheckbox": this.tagAllCheckbox, "action": "update", "count": this.item_count}
+    var passData = {"selectedText": this.selectedText, "selectedElementText": this.selectedElementText, "popupSceneElement": this.sceneElement, "selectedTagCategory": this.selectedTagCategory, "tagAllCheckbox": this.tagAllCheckbox, "action": "update", "count": this.item_count, "prevcount": this.prev_item_count}
     this.activeModal.close(passData);
   }
 
   removeElement() {
     console.log(this.sceneElement);
     console.log(this.selectedText, this.selectedTagCategory, this.tagAllCheckbox);
-    var passData = {"selectedText": this.selectedText, "selectedElementText": this.selectedElementText, "popupSceneElement": this.sceneElement, "selectedTagCategory": this.selectedTagCategory, "tagAllCheckbox": this.tagAllCheckbox, "action": "remove", "count": this.item_count}
+    var passData = {"selectedText": this.selectedText, "selectedElementText": this.selectedElementText, "popupSceneElement": this.sceneElement, "selectedTagCategory": this.selectedTagCategory, "tagAllCheckbox": this.tagAllCheckbox, "action": "remove", "count": this.item_count, "prevcount": this.prev_item_count}
     this.activeModal.close(passData);
   }
 }

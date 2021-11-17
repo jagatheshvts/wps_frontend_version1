@@ -95,6 +95,7 @@ export class BreakdownComponent implements OnInit {
   selectedSluglineContent: any = "";
   selectedSluglineSynopsis: any = "";
   selectedSluglineCharacters: any;
+  selectedSluglineElementsDisp: any;
   selectedSluglineElements: any;
   selectedSluglineElementsData: any;
   moduleInnerLoading: boolean = false;
@@ -348,6 +349,7 @@ export class BreakdownComponent implements OnInit {
               this.selectedSluglineContent = this.sanitized.bypassSecurityTrustHtml(this.selectedSluglineContent);
               this.selectedSluglineBreakdownReset = this.selectedSlugline['breakdown_reset'];
               this.selectedSluglineCharacters = this.selectedSlugline['slugline_characters'];
+              this.selectedSluglineElementsDisp = this.selectedSlugline['slugline_elements_disp'];
               this.selectedSluglineElements = this.selectedSlugline['slugline_elements'];
               this.selectedSluglineElementsData = this.selectedSlugline['slugline_elements_data'];
               // this.selectedSceneBody = this.selectedSceneBody['slugline_body']
@@ -513,7 +515,9 @@ export class BreakdownComponent implements OnInit {
         this.selectedSluglineContent = this.sanitized.bypassSecurityTrustHtml(this.selectedSluglineContent);
         this.selectedSluglineBreakdownReset = this.selectedSlugline['breakdown_reset'];
         this.selectedSluglineCharacters = this.selectedSlugline['slugline_characters'];
+        this.selectedSluglineElementsDisp = this.selectedSlugline['slugline_elements_disp'];
         this.selectedSluglineElements = this.selectedSlugline['slugline_elements'];
+        this.selectedSluglineElementsData = this.selectedSlugline['slugline_elements_data'];
         this.moduleInnerLoading = false;
         //this.enableClickForTaggedElements();
       }
@@ -555,6 +559,11 @@ export class BreakdownComponent implements OnInit {
     var selectedItem = selectedJson.item;
     var selectedActionType = selectedJson.type;
     var sluglineDivId = selectedItem.position.divId;
+    
+    
+    var selectedItemPrevCount = selectedItem.prevcount;
+    var selectedElementPrevDispText = selectedElementText + ' (' + selectedItemPrevCount + ')';
+    var selectedElementDispText = selectedElementText + ' (' + selectedItem.count + ')';
     //console.log("elements length==>" + selectedSceneList["elements"].length);
     //console.log("sceneList", selectedSceneList);
 
@@ -563,6 +572,7 @@ export class BreakdownComponent implements OnInit {
     var selectedSluglineList = this.selectedSlugline;
     var elements_data = { "count": selectedItem.count, "category_id": selectedCategoryId, "category": selectedCategoryName, "name": selectedItem.name, "elementName": selectedItem.elementName, "position": selectedItem.position, "id": selectedItem.id, "selectedCategory": this.selectedTagCategory };
     var tempObject = { [selectedCategoryName]: [selectedElementText] };
+    var tempDispObject = { [selectedCategoryName]: [selectedElementDispText] };
     var previousElementData = { "count": "", "category_id": selectedCategoryId, "category": "", "name": "", "elementName": "", "position": {}, "id": "", "selectedCategory": { id: "", color: "", name: "" } };
 
     if (!selectedSluglineList.hasOwnProperty("slugline_elements_data")) {
@@ -618,6 +628,8 @@ export class BreakdownComponent implements OnInit {
         if (selectedActionType == "Create" || selectedActionType == "Edit") {
           selectedSluglineList["slugline_elements"] = [];
           selectedSluglineList["slugline_elements"].push(tempObject);
+          selectedSluglineList["slugline_elements_disp"] = [];
+          selectedSluglineList["slugline_elements_disp"].push(tempDispObject);
         }
       }
   
@@ -625,22 +637,50 @@ export class BreakdownComponent implements OnInit {
       if (elementLength == 0) {
         if (selectedActionType == "Create" || selectedActionType == "Edit") {
           selectedSluglineList["slugline_elements"].push(tempObject);
+          selectedSluglineList["slugline_elements_disp"].push(tempDispObject);
         }
       } else {
         var checkElementExist = false;
+        var checkDispElementExist = false;
         for (var i = 0; i < elementLength; i++) {
+          if (selectedSluglineList["slugline_elements_disp"][i].hasOwnProperty(selectedCategoryName)) {
+            checkDispElementExist = true;
+            var checkDispElementTextExist = selectedSluglineList["slugline_elements_disp"][i][selectedCategoryName].includes(selectedElementText);
+            if (!checkDispElementTextExist) {
+              if (selectedActionType == "Create" || selectedActionType == "Edit") {
+                const index = selectedSluglineList["slugline_elements_disp"][i][selectedCategoryName].indexOf(selectedElementPrevDispText);
+                if (index > -1) {
+                  // selectedSluglineList["slugline_elements"][i][selectedCategoryName].splice(index, 1);
+                  selectedSluglineList["slugline_elements_disp"][i][selectedCategoryName].splice(index, 1);
+                }
+
+                // selectedSluglineList["slugline_elements"][i][selectedCategoryName].push(selectedElementText);
+                selectedSluglineList["slugline_elements_disp"][i][selectedCategoryName].push(selectedElementDispText);
+              }
+            } else {
+              if (selectedActionType == "Remove") {
+                const index = selectedSluglineList["slugline_elements_disp"][i][selectedCategoryName].indexOf(selectedElementText);
+                if (index > -1) {
+                  // selectedSluglineList["slugline_elements"][i][selectedCategoryName].splice(index, 1);
+                  selectedSluglineList["slugline_elements_disp"][i][selectedCategoryName].splice(index, 1);
+                }
+              }
+            }
+          }
           if (selectedSluglineList["slugline_elements"][i].hasOwnProperty(selectedCategoryName)) {
             checkElementExist = true;
             var checkElementTextExist = selectedSluglineList["slugline_elements"][i][selectedCategoryName].includes(selectedElementText);
             if (!checkElementTextExist) {
               if (selectedActionType == "Create" || selectedActionType == "Edit") {
                 selectedSluglineList["slugline_elements"][i][selectedCategoryName].push(selectedElementText);
+                // selectedSluglineList["slugline_elements_disp"][i][selectedCategoryName].push(selectedElementDispText);
               }
             } else {
               if (selectedActionType == "Remove") {
                 const index = selectedSluglineList["slugline_elements"][i][selectedCategoryName].indexOf(selectedElementText);
                 if (index > -1) {
                   selectedSluglineList["slugline_elements"][i][selectedCategoryName].splice(index, 1);
+                  // selectedSluglineList["slugline_elements_disp"][i][selectedCategoryName].splice(index, 1);
                 }
               }
             }
@@ -649,6 +689,13 @@ export class BreakdownComponent implements OnInit {
         if (!checkElementExist) {
           if (selectedActionType == "Create" || selectedActionType == "Edit") {
             selectedSluglineList["slugline_elements"].push(tempObject);
+            // selectedSluglineList["slugline_elements_disp"].push(tempDispObject);
+          }
+        }
+        if (!checkDispElementExist) {
+          if (selectedActionType == "Create" || selectedActionType == "Edit") {
+            // selectedSluglineList["slugline_elements"].push(tempObject);
+            selectedSluglineList["slugline_elements_disp"].push(tempDispObject);
           }
         }
         selectedSluglineList["breakdown_reset"] = "N";
@@ -671,6 +718,7 @@ export class BreakdownComponent implements OnInit {
                   const index = selectedSluglineList["slugline_elements"][i][prevCategoryName].indexOf(selectedElementText);
                   if (index > -1) {
                     selectedSluglineList["slugline_elements"][i][prevCategoryName].splice(index, 1);
+                    selectedSluglineList["slugline_elements_disp"][i][prevCategoryName].splice(index, 1);
                   }
                 }
               }
@@ -946,6 +994,7 @@ export class BreakdownComponent implements OnInit {
     modalRef.componentInstance.selectedSluglineCharacters = this.selectedSluglineCharacters;    
 
     if (type == "Edit") {
+      modalRef.componentInstance.prev_item_count = sceneElement.count.trim();
       modalRef.componentInstance.item_count = sceneElement.count.trim();
       modalRef.componentInstance.popupSubmitDisableButton = false;
     }
@@ -959,6 +1008,7 @@ export class BreakdownComponent implements OnInit {
       this.selectedTagCategory = result.selectedTagCategory;
       this.tagAllCheckbox = result.tagAllCheckbox;
       sceneElement.count = result.count;
+      sceneElement.prevcount = result.prevcount;
       sceneElement.elementName = result.selectedElementText;
       
       if (result.action == "add") {
@@ -1103,6 +1153,50 @@ export class BreakdownComponent implements OnInit {
         }
       }
     });
+  }
+  
+  
+  ClickTaggedElements(taggedText) {
+    //console.log("enableClickForTaggedElements called");
+
+    // console.log("Printing This: ",this);
+    var parentObject = this;
+    console.log('Printing taggedText: ',taggedText);
+    console.log('Printing Current Element Data: ',this.selectedSluglineElementsData);
+    var elementDataFound = this.selectedSluglineElementsData.find(e => e.elementName.toLowerCase() === taggedText);
+    
+    // setTimeout(() => {
+
+    if(elementDataFound)
+      var currentElementId = elementDataFound.id;
+      
+      var selectedSluglineList = parentObject.selectedSlugline;
+      //console.log(selectedSluglineList);
+      if (selectedSluglineList.hasOwnProperty("slugline_elements_data")) {
+        var getCurrentElementData = parentObject.searchValueinObject("id", currentElementId, selectedSluglineList['slugline_elements_data']);
+        //console.log(getCurrentElementData);
+        
+        if (getCurrentElementData) {
+          var position = getCurrentElementData.position;
+          if (position && position.length > 0) {
+            if (getCurrentElementData.name == undefined) {
+              getCurrentElementData.name = position.variant;
+            }
+            if (getCurrentElementData.elementName == undefined) {
+              getCurrentElementData.elementName = getCurrentElementData.name;
+            }
+            var range = parentObject.getRangeFromPosition(position);
+            //console.log(getCurrentElementData.name, range, getCurrentElementData);
+            if (range) {
+              getCurrentElementData.isNew = false;
+              console.log('dynamic tagged element click');
+              parentObject.createTaggingSelector(range, getCurrentElementData, currentElementId, 'Edit');
+            }
+          }
+        }
+      }
+      
+    // },100);
   }
 
   addTaggingSelectorForElement(sceneEl) {

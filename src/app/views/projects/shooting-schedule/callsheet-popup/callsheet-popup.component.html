@@ -6,15 +6,20 @@
             </div>
             <div class="col-md-6 semi-letter-spacing text-right">
                 <!-- <i _ngcontent-kox-c126="" class="i-File-Edit nav-icon ng-star-inserted font-24 text-bold-md padding-9 border-grey grey-icon">View Call Sheet</i> -->
-                <button type="button" id="html-content" class="butcss3 headermargin letter-spacing-full border-radius-3 custom-spacing" (click)="ShowCallSheet(true)" *ngIf="!ShowCallSheetView">
+                <button type="button" id="html-content" class="butcss3 headermargin letter-spacing-full border-radius-3 custom-spacing" (click)="ShowCallSheet(true)" title="View Call Sheet" *ngIf="!ShowCallSheetView">
                     <!-- <i class="i-Eye iconcss"></i> -->
                     View Call Sheet
                 </button>
-                <button type="button" id="html-content" class="butcss3 headermargin letter-spacing-full border-radius-3 custom-spacing" (click)="ShowCallSheet(false)" *ngIf="ShowCallSheetView">
+                <button type="button" class="butcss3 headermargin letter-spacing-full border-radius-3 custom-spacing" (click)="ShowCallSheet(false)" title="Call Sheet Entries" *ngIf="ShowCallSheetView" >
                     <!-- <i class="i-Eye iconcss"></i> -->
                     Call Sheet Entries
                 </button>
                 
+                <mat-icon (click)="PrintCallSheet('PrintCallSheetTemplate')" title="Print Call Sheet" class="mat-icon notranslate material-icons mat-icon-no-color text-grey-dark custom-position cursor-pointer" >print</mat-icon>
+                
+                <!-- <button mat-fab color="primary" aria-label="Example icon button with a delete icon">
+                    <mat-icon>delete</mat-icon>
+                </button> -->
             </div>
         </div>
     </div>
@@ -27,12 +32,21 @@
                             <div *ngFor="let Timings of CallSheetTimings; index as timeIndx">
                                 <div class="row col-md-12 m-t-20">
                                     <div class="col-md-4">
-                                        <mat-form-field appearance="fill">
+                                        <!-- <mat-form-field appearance="fill">
                                             <input matInput [matDatepicker]="picker" placeholder="Call Sheet Date..."
                                              [(ngModel)]="Timings.callSheetDate" [value]="Timings.callSheetDate">
                                             <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
                                             <mat-datepicker #picker></mat-datepicker>
-                                          </mat-form-field>
+                                        </mat-form-field> -->
+                                        
+                                        <!-- HIDDEN SINCE THE CALL SHEET IS SHOWN IN SHOOTING SCHEDULE
+                                        <mat-form-field appearance="fill">
+                                            <input matInput [matDatepicker]="picker" placeholder="Call Sheet Date..."
+                                             [(ngModel)]="CallSheetDate" [value]="CallSheetDate" (dateInput)="onCallSheetDate($event.value)">
+                                            <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                                            <mat-datepicker #picker></mat-datepicker>
+                                        </mat-form-field> -->
+                                        
                                         <!-- <mat-form-field class="matinput">
                                             <input #inputStp1Date matInput [(ngModel)]="Timings.callSheetDate" placeholder="Call Sheet Date..." autocomplete="off">
                                         </mat-form-field> -->
@@ -274,7 +288,7 @@
         </div>
     </div>
     <div class="modal-body" *ngIf="ShowCallSheetView">
-        <div class="container-fluid" >
+        <div class="container-fluid">
             <div class="col-md-12 row" >
                 <div class="col-md-4" >
                     <h4 class="text-bold-md text-center" >Production Office</h4>
@@ -328,7 +342,8 @@
                 <div class="col-md-4">
                     <h3 class="text-center text-bold">CALL SHEET</h3>
                     <div class="row border-black">
-                        <div class="col-md-12 border-black-bottom">Date: <span class="text-bold font-18">{{CallSheetTimings[0].callSheetDate | date : "fullDate"}}</span></div>                    
+                        <!-- <div class="col-md-12 border-black-bottom">Date: <span class="text-bold font-18">{{CallSheetTimings[0].callSheetDate | date : "fullDate"}}</span></div>                     -->
+                        <div class="col-md-12 border-black-bottom">Date: <span class="text-bold font-18">{{DayDate | date : "fullDate"}}</span></div>                    
                         <!-- <span>Date: {{AssignedData.date}}</span> -->
                         <div class="col-md-12">
                             <div class="row">
@@ -519,10 +534,326 @@
             </div>
         </div>
     </div>
+    <div class="modal-body" style="display:none;">
+        <div class="container-fluid" id="PrintCallSheetTemplate">
+            <div class="col-md-12 col-print-12 row" >
+                <h2 class="text-center text-bold text-uppercase">{{document_name}}</h2>
+            </div>
+            <div class="col-md-12 col-print-12 row" >
+                <div class="col-md-4 col-print-4" >
+                    <table class="table table-bordered" style="width:100%">
+                        <thead>
+                            <tr>
+                                <th colspan="2" class="text-center">Production Office</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Phone</td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>Director</td>
+                                <td>Bharath Neelakandan</td>
+                            </tr>
+                            <tr>
+                                <td>1st AD</td>
+                                <td>Swathi</td>
+                            </tr>
+                            <tr>
+                                <td>Associate</td>
+                                <td>UPM</td>
+                            </tr>
+                            <tr>
+                                <td>Producer</td>
+                                <td></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <!-- <h4 class="text-bold-md text-center" >Production Office</h4> -->
+                    <!-- <div class="row border-black">
+                        <div class="col-md-12 col-print-12 border-black-bottom">Phone: </div>  
+                        <div class="col-md-12 col-print-12">
+                            <div class="row">
+                                <div class="col-md-6 col-print-6">
+                                    <div class="">Director</div>
+                                </div>
+                                <div class="col-md-6 col-print-6">
+                                    <div class="text-bold">Barath Neelakandan</div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 col-print-6">
+                                    <div class="">1st AD</div>
+                                </div>
+                                <div class="col-md-6 col-print-6">
+                                    <div class="text-bold">Swathi</div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 col-print-6">
+                                    <div class="">Associate Producer</div>
+                                </div>
+                                <div class="col-md-6 col-print-6">
+                                    <div class="text-bold"></div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 col-print-6">
+                                    <div class="">UPM</div>
+                                </div>
+                                <div class="col-md-6 col-print-6">
+                                    <div class="text-bold"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div> -->
+    
+                </div>
+                <div class="col-md-4 col-print-4 m-t-30" >
+                  <!-- <h2 class="text-center text-bold text-uppercase">{{document_name}}</h2> -->
+                  <div class="row" >
+                      <!-- <div class="col-md-3 col-print-3"></div> -->
+                      <div class="cntr_box col-md-6 col-print-6"  >{{preShootingCall | date:'shortTime'}}</div>
+                      <!-- <div class="col-md-3 col-print-3"></div> -->
+                  </div>
+                </div>
+                <div class="col-md-4 col-print-4">
+
+                    <table class="table table-bordered" style="width:100%">
+                        <thead>
+                            <tr>
+                                <th colspan="2" class="text-center">CALL SHEET</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Date</td>
+                                <td>{{DayDate | date : "fullDate"}}</td>
+                                <!-- <td>{{CallSheetTimings[0].callSheetDate | date : "fullDate"}}</td> -->
+                            </tr>
+                            <tr>
+                                <td>Shooting Call</td>
+                                <td>{{ConvertedShootingCallTime | date:'shortTime'}}</td>
+                            </tr>
+                            <tr>
+                                <td>Breakfast</td>
+                                <td>{{ConvertedBreakfastTime | date:'shortTime'}}</td>
+                            </tr>
+                            <tr>
+                                <td>1st Meal</td>
+                                <td>{{ConvertedFirstMealTime | date:'shortTime'}}</td>
+                            </tr>
+                            <tr>
+                                <td>2nd Meal</td>
+                                <td>{{ConvertedSecondMealTime | date:'shortTime'}}</td>
+                            </tr>
+                            <tr>
+                                <td>Wrap</td>
+                                <td>{{ConvertedWrapTime | date:'shortTime'}}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <!-- <h3 class="text-center text-bold">CALL SHEET</h3> -->
+                    <!-- <div class="row border-black">
+                        <div class="col-md-12 col-print-12 border-black-bottom">Date: <span class="text-bold font-18">{{CallSheetTimings[0].callSheetDate | date : "fullDate"}}</span></div>
+                        <div class="col-md-12 col-print-12">
+                            <div class="row">
+                                <div class="col-md-6 col-print-6">
+                                    <div class="">{{DayId}} of </div>
+                                </div>
+                                <div class="col-md-6 col-print-6">
+                                    <div class="">Breakfast: <span class="text-bold">{{ConvertedBreakfastTime | date:'shortTime'}}</span> </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-5 col-print-5">
+                                    <div class="">Shooting Call:</div>
+                                </div>
+                                <div class="col-md-7 col-print-7">
+                                    <div class="text-bold">{{ConvertedShootingCallTime | date:'shortTime'}}</div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-5 col-print-5">
+                                    <div class="">1st Meal:</div>
+                                </div>
+                                <div class="col-md-7 col-print-7">
+                                    <div class="text-bold">{{ConvertedFirstMealTime | date:'shortTime'}}</div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-5 col-print-5">
+                                    <div class="">2nd Meal:</div>
+                                </div>
+                                <div class="col-md-7 col-print-7">
+                                    <div class="text-bold">{{ConvertedSecondMealTime | date:'shortTime'}}</div>
+                                </div>
+                            </div>
+                            <div class="row border-black-bottom">
+                                <div class="col-md-5 col-print-5">
+                                    <div class="">Wrap:</div>
+                                </div>
+                                <div class="col-md-7 col-print-7">
+                                    <div class="text-bold">{{ConvertedWrapTime | date:'shortTime'}}</div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-2 col-print-2">
+                                    <div class="">Weather:</div>
+                                </div>
+                                <div class="col-md-10 col-print-10">
+                                    <div class=""></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div> -->
+                </div>
+            </div>
+            <div class="col-md-12 col-print-12 row m-t-30" >
+                <table class="table table-bordered" style="width:100%">
+                    <thead>
+                        <tr>
+                            <th>Scene #</th>
+                            <th>Sets & Descriptions</th>
+                            <th>Cast</th>
+                            <th>D/N-SD</th>
+                            <th>Pages</th>
+                            <th>Location / Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let Shotlist of ShotlistPerDay; let ShtIndx = index">
+                            <td>{{Shotlist.numbering}}</td>
+                            <td class="text-left text-capitalize">{{Shotlist.context}} {{Shotlist.setting}} {{Shotlist.sequence}}</td>
+                            <td>{{Shotlist.castid}}</td>
+                            <td>Day - 1</td>
+                            <td>{{Shotlist.pages}}</td>
+                            <td>The Park</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+            </div>
+            
+            <div class="col-md-12 col-print-12 row m-t-30">
+                <table class="table table-bordered" style="width:100%">
+                    <thead>
+                        <tr>
+                            <th>Id</th>
+                            <th>Cast</th>
+                            <th>Character</th>
+                            <th>Status</th>
+                            <th>Pickup</th>
+                            <th>Arrive</th>
+                            <th>Block</th>
+                            <th>MU/Ward</th>
+                            <th>Set</th>
+                            <th>Remarks</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let TodayCharacters of CharactersList; let i = index;">
+                            <td>{{i + 1}}</td>
+                            <td class="text-left text-capitalize">{{TodayCharacters.ArtistName}}</td>
+                            <td class="text-left text-capitalize">{{TodayCharacters.character}}</td>
+                            <td>{{TodayCharacters.status}}</td>
+                            <td>{{TodayCharacters.pickupTime}}</td>
+                            <td>{{TodayCharacters.arriveTime}}</td>
+                            <td>{{TodayCharacters.block}}</td>
+                            <td>{{TodayCharacters.muWard}}</td>
+                            <td>{{TodayCharacters.set}}</td>
+                            <td>{{TodayCharacters.remarks}}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="col-md-12 col-print-12 row m-t-30">
+                <div class=" col-md-6 col-print-6 no-padding">
+                    <table class="table table-bordered max-height-150" style="width:99%">
+                        <thead>
+                            <tr>
+                                <th colspan="5" class="text-center">Background & Atmosphere</th>
+                            </tr>
+                            <tr>
+                                <th>#</th>
+                                <th>Description</th>
+                                <th>Report</th>
+                                <th>Set Call</th>
+                                <th>Scenes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let BackgroundData of BgAtmosphere; index as bgIndx">
+                                <td>{{bgIndx + 1}}</td>
+                                <td>{{BackgroundData.description}}</td>
+                                <td>{{BackgroundData.reportTime}}</td>
+                                <td>{{BackgroundData.setCallTime}}</td>
+                                <td>{{BackgroundData.noOfScenes}}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class=" col-md-6 col-print-6 no-padding">
+                    
+                    <table class="table table-bordered" style="width:100%">
+                        <thead>
+                            <tr>
+                                <th colspan="2" class="text-center">Special Instructions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="text-left text-bold" style="width:100px;">SET DRESSING: </td>
+                                <td>{{SplInstructions[0].setDressing}}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-left text-bold">PROPS: </td>
+                                <td>{{SplInstructions[0].props}}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-left text-bold">MAKEUP/HAIR: </td>
+                                <td>{{SplInstructions[0].makeupHair}}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-left text-bold">COSTUMES: </td>
+                                <td>{{SplInstructions[0].costumes}}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-left text-bold">MUSIC: </td>
+                                <td>{{SplInstructions[0].music}}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-left text-bold">SOUND: </td>
+                                <td>{{SplInstructions[0].sound}}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-left text-bold">VECHILES: </td>
+                                <td>{{SplInstructions[0].vehicles}}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-left text-bold">STUNTS: </td>
+                                <td>{{SplInstructions[0].stunts}}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-left text-bold">SPECIAL EFFECTS: </td>
+                                <td>{{SplInstructions[0].specialEffects}}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-left text-bold">SPECIAL EQUIPMENT: </td>
+                                <td>{{SplInstructions[0].specialEquipment}}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
     <div class="modal-footer" *ngIf="!ShowCallSheetView">
         <button type="button" id="html-content" class="butcss3 headermargin letter-spacing-full border-radius-3 custom-spacing" (click)="closePopup()">Cancel</button>
         <button aria-haspopup="true" class="mat-menu-trigger butcss1 letter-spacing-full" (click)="UpdateCallSheet()">
-            <!-- <i class="i-Receipt-4 iconcss"></i> -->
+            <!-- <i class="i-Receipt-4 iconcss"></i> --> 
             Update Call Sheet
         </button>
     </div>

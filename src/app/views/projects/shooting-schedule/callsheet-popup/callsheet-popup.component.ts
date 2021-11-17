@@ -29,6 +29,7 @@ export class CallsheetPopupComponent implements OnInit {
   CharList: any = [];
   CharactersList: any = [];
   PickupDetails: any = [];
+  CallSheetDate: any = [];
   CallSheetTimings: any = [];
   BgAtmosphere: any = [];
   SplInstructions: any = [];
@@ -59,6 +60,7 @@ export class CallsheetPopupComponent implements OnInit {
   }
 
   @Input() DayId: any;
+  @Input() DayDate: any;
   @Input() AssignedData: any;
   @Input() DocShootingSchedule: any;
 
@@ -154,6 +156,7 @@ export class CallsheetPopupComponent implements OnInit {
       .subscribe(responseData => {
           console.log("Printing Call Sheet Response: ", responseData.CallSheetData);
           if(responseData.CallSheetData.length > 0) {
+            this.CallSheetDate = responseData.CallSheetData[0].callSheetDate;
             this.CallSheetTimings = responseData.CallSheetData[0].callSheetTimings;
             this.ConvertedBreakfastTime = this.toTime(this.CallSheetTimings[0].breakfast);
             this.ConvertedShootingCallTime = this.toTime(this.CallSheetTimings[0].shootingCall);
@@ -188,7 +191,7 @@ export class CallsheetPopupComponent implements OnInit {
 
   // CREATE CALL SHEET ENTRY
   createCallSheet() {
-    this.shootingScheduleService.createCallSheet(this.project_id, this.document_id, this.user_id, this.DayId)
+    this.shootingScheduleService.createCallSheet(this.project_id, this.document_id, this.user_id, this.DayId, this.DayDate)
       .subscribe(
         data => {
           console.log("Printing createCallSheet: ", data);
@@ -273,6 +276,25 @@ export class CallsheetPopupComponent implements OnInit {
       );
   }
 
+  
+
+  // UPDATE CALL SHEET DATE
+  /* 
+  onCallSheetDate(event) {
+    console.log(event);
+    console.log(this.DayId);
+
+    // UPDATE SHOOTING SCEDULE CALL SHEET DATE
+    this.shootingScheduleService.updateShootingCallSheetDate(this.project_id, this.document_id, this.user_id, this.DayId, event)
+    .subscribe(data => {
+      console.log("Printing retData: ", data);
+    });
+
+    // UPDATE CALL SHEET DATE IN CALL SHEET COLLECTION
+  } */
+
+
+
   // ADD NEW ROW IN BACKGROUND & ATMOSPHERE TAB
   addNewRowBg() {
     this.BgAtmosphere.push(
@@ -283,6 +305,85 @@ export class CallsheetPopupComponent implements OnInit {
         noOfScenes: ""
       }
     );
+  }
+
+  // PRINT CALL SHEET
+  PrintCallSheet(printSectionId: string) {
+    let popupWinindow
+    let innerContents = document.getElementById(printSectionId).innerHTML;
+    // popupWinindow = window.open('', '_blank', 'width=600,height=700,scrollbars=no,menubar=no,toolbar=no,location=no,status=no,titlebar=no');
+    popupWinindow = window.open('', '_blank');
+    popupWinindow.document.open();
+    popupWinindow.document.write('<!DOCTYPE html><html><head><link rel="stylesheet" href="node_modules/bootstrap/dist/css/bootstrap.css"><link rel="stylesheet" type="text/css" href="src/assets/css/print.css" /></head><body onload="window.print()">' + innerContents + '</html>');
+    popupWinindow.document.write(`<style>
+      .website-font { font: 400 15px/24px Roboto, "Helvetica Neue", sans-serif }
+      .col-print-1 {width:8%;  float:left;}
+      .col-print-2 {width:16%; float:left;}
+      .col-print-3 {width:25%; float:left;}
+      .col-print-4 {width:33.33333333%; float:left;}
+      .col-print-5 {width:42%; float:left;}
+      .col-print-6 {width:50%; float:left;}
+      .col-print-7 {width:58%; float:left;}
+      .col-print-8 {width:66%; float:left;}
+      .col-print-9 {width:75%; float:left;}
+      .col-print-10{width:83%; float:left;}
+      .col-print-11{width:92%; float:left;}
+      .col-print-12{width:100%; float:left;}
+
+      .semi-letter-spacing { letter-spacing: 0.5px; }
+      .letter-spacing-full { letter-spacing: 1px; }
+      .overflow-hidden { overflow: hidden !important; }
+      .full-width { width: 100%; }
+      .width-90 { width: 90%; }
+      .text-right { text-align: right; }
+      .no-margin { margin: 0px !important; }
+      .no-padding { padding: 0px !important; }
+      .custom-spacing { padding: 7px 20px; }
+      .border-radius-3 { border-radius: 3px; }
+      .text-grey { color: #BBB; }
+      .text-blue { color: #0095fc; }
+      .text-center { text-align: center; }
+      .text-left { text-align: left; }
+      .text-bold { font-weight: bold; }
+      .text-bold-md { font-weight: 600; }
+      .text-uppercase { text-transform: uppercase; }
+      .text-capitalize { text-transform: capitalize; }
+      .font-12 { font-size: 12px; }
+      .font-16 { font-size: 16px; }
+      .font-18 { font-size: 18px; }
+      .font-36 { font-size: 36px; }
+      .m-t-10 { margin-top: 10px; }
+      .m-t-15 { margin-top: 15px; }
+      .m-t-20 { margin-top: 20px; }
+      .m-t-30 { margin-top: 30px; }
+      .padding-15 { padding:5px 15px; }
+      .cursor-pointer { cursor: pointer; }
+      .border-grey { border: 1px solid #DDD; }
+      .border-black { border: 1px solid #000; }
+      .border-black-bottom { border-bottom: 1px solid #000; }
+      .table th, .table td { 
+          padding: 0.25em !important;
+          font-size: 12px;
+          text-align: center;
+      }
+      table, th, td {
+        border: 1px solid #BBB;
+        border-collapse: collapse;
+      }
+      .max-height-150 {
+          max-height: 150px;
+      }
+      .cntr_box {
+          font-size: 30px;
+          font-weight: bold;
+          text-align: center;
+          margin-left: 24%;
+          padding: 10px 10px;
+          border: 1px solid #332e38;
+      }
+    </style>`);
+    // popupWinindow.document.write(innerContents);
+    popupWinindow.document.close();
   }
 
   // SWITCH TO VIEW CALL SHEET
