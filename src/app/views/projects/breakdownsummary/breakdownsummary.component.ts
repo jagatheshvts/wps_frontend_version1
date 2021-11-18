@@ -656,7 +656,17 @@ export class BreakdownsummaryComponent implements OnInit {
     let popupWinindow
     let innerContents = document.getElementById(printSectionId).innerHTML;
     // popupWinindow = window.open('', '_blank', 'width=600,height=700,scrollbars=no,menubar=no,toolbar=no,location=no,status=no,titlebar=no');
-    popupWinindow = window.open('', '_blank');
+
+    // var tab = document.getElementById(printSectionId);
+    // var win = window.open('', '', 'height=700,width=700');
+    // win.document.write(tab.outerHTML);
+    // win.document.close();
+    // win.print();
+    // return false;
+
+    // window.print();
+    // return false;
+    popupWinindow = window.open('', '_blank', 'height=700,width=900');
     popupWinindow.document.open();
     popupWinindow.document.write('<!DOCTYPE html><html><head><link rel="stylesheet" href="node_modules/bootstrap/dist/css/bootstrap.css"><link rel="stylesheet" type="text/css" href="src/assets/css/print.css" /></head><body onload="window.print()">' + innerContents + '</html>');
     popupWinindow.document.write(`<style>
@@ -735,6 +745,224 @@ export class BreakdownsummaryComponent implements OnInit {
         -webkit-font-feature-settings: 'liga';
         -webkit-font-smoothing: antialiased;
       }
+
+
+
+
+      .screenplayDiv {
+        background-color: #f7f7f7;
+      }
+      .screenplayContentDiv {
+        padding-top: 48px !important;
+        padding-bottom: 96px !important;
+        width:823px;
+        background-color: #FFFFFF;
+        position: relative;
+      }
+      .editorDiv {
+        width: 100%; margin-left: 96px
+      }
+      .ql-editor {
+        min-height: 820px;
+        overflow: initial!important;
+        font-size: 12pt;
+        line-height: 1.8;
+        margin-left: auto;
+        margin-right: auto;
+        width: 100%;
+      }
+      #toolbar {
+        /* left: 171px; */
+        position: fixed;
+        /* z-index: 1; */
+        z-index: 87;
+        border: none !important;
+        /* width: 61%; */
+        width: 55%;
+        background-color: #ffffff;
+        /* padding: 10px 18px 0px 18px; */
+        /* top: 90px; */
+        top: 148px;
+        box-shadow: 0px 0px 5px #DDD;
+      }
+      
+      .ql-container.ql-snow {
+        border-color: #eee;
+        background: #FFFFFF;
+        border: 0px;
+        width: 596px;
+      }
+      .ql-editor .divblottype_0::after {
+        left: 100%;
+        top: 0;
+        text-align: left;
+      }
+      .ql-editor .divblottype_0::before {
+        right: 100%;
+        text-align: left;
+      }
+      .ql-editor .divblottype_0::before, .ql-editor .divblottype_0::after {
+        width: calc(16px*2.5);
+        content: attr(data-sceneslugnumber);
+        position: absolute;
+      }
+      .ql-editor .divblottype_0, .ql-editor .divblottype_1, .ql-editor .divblottype_2, .ql-editor .divblottype_6, .ql-editor .divblottype_7, .ql-editor .divblottype_8, .ql-editor .divblottype_9, .ql-editor .divblottype_10 {
+        margin-top: 16px;
+      }
+      .ql-editor .divblottype_0, .ql-editor .divblottype_6 {
+        margin-top: 32px;
+      }
+      .ql-editor .divblottype_0, .ql-editor .divblottype_2, .ql-editor .divblottype_5, .ql-editor .divblottype_6 {
+        text-transform: uppercase;
+      }
+      .ql-editor .divblottype_0, .ql-editor .divblottype_1, .ql-editor .divblottype_2, .ql-editor .divblottype_3, .ql-editor .divblottype_4, .ql-editor .divblottype_5 .ql-editor .divblottype_6, .ql-editor .divblottype_7, .ql-editor .divblottype_8, .ql-editor .divblottype_9, .ql-editor .divblottype_10 {
+        white-space: pre-wrap;
+      }
+      .ql-editor .divblottype_0 {
+        font-weight: 600;
+      }
+      .ql-editor .divblottype_6::after {
+        left: 100%;
+        top: 0;
+        text-align: left;
+      }
+      .ql-editor .divblottype_6::before {
+        right: 100%;
+        text-align: left;
+      }
+      .ql-editor .divblottype_6::before, .ql-editor .divblottype_6::after {
+        width: calc(16px*4);
+        content: "SC " attr(data-scenetitle);
+        position: absolute;
+      }
+      .ql-editor .divblottype_6 {
+        font-weight: 600;
+        text-transform: uppercase;
+      }
+      .ql-editor .divblottype_7 {
+        font-style: italic;
+        margin-top: 32px;
+        margin-bottom: 16px;
+      }
+      .ql-editor .divblottype_8 {
+        margin-top: 32px;
+        margin-bottom: 16px;
+      }
+      .ql-editor .divblottype_8::after {
+        left: 100%;
+        top: 0;
+        text-align: left;
+      }
+      .ql-editor .divblottype_8::before {
+        right: 100%;
+        text-align: left;
+      }
+      .ql-editor .divblottype_8::before, .ql-editor .divblottype_8::after {
+        width: calc(16px*4);
+        content: "SY";
+        position: absolute;
+      }
+      .ql-editor .divblottype_2 {
+        max-width: 67.23%;
+        margin-left: 31.05%;
+      }
+      .ql-editor .divblottype_3 {
+        max-width: 42.66%;
+        margin-left: 22.86%;
+      }
+      .ql-editor .divblottype_4 {
+        max-width: 59.04%;
+        margin-left: 14.67%;
+      }
+      .ql-editor .divblottype_3:before {
+        content: '(';
+      }
+      .ql-editor .divblottype_3:after {
+        content: ')';
+      }
+      .ql-editor .divblottype_5 {
+        text-align: right;
+      }
+      .ql-editor>div {
+        padding-left: 5px;
+        padding-right: 5px;
+        border-radius: 4px;
+        font-family: Courier, monospace;
+        word-wrap: break-word;
+        word-break: break-word;
+        color: #000;
+        line-height: 1;
+        -webkit-user-select: text;
+        position: relative;
+      }
+      
+      .lightDotClass{
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background-color: #d4d4d4;
+        box-shadow: 15px 0px 0px #d4d4d4, 30px 0px 0px 0px #d4d4d4;
+      }
+      
+      .darkDotClass{
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background-color: #8e8e8e;
+        box-shadow: 15px 0px 0px #8e8e8e, 30px 0px 0px 0px #8e8e8e;
+      }
+      
+      /*.ql-editor .divblottype_1, .ql-editor .divblottype_4 {
+        pointer-events:none;
+      }*/
+      .ql-editor .with-highlight {
+        cursor: pointer;
+        font-weight: bold;
+      }
+      #screenPlayEditorDiv .ql-editor .divblottype_1, #screenPlayEditorDiv .ql-editor .divblottype_4 {
+        pointer-events:none;
+      }
+      #screenPlayEditorDiv .ql-editor .divblottype_1::after, #screenPlayEditorDiv .ql-editor .divblottype_4::after {
+        content: ' ';
+        background-image: url("../assets/images/dots-gray.png");
+        position: absolute;
+        margin: -10px 20px 0px 10px;
+        padding: 5px 10px 4px 20px;
+        /*opacity: 0.1;*/
+        cursor: pointer;
+        pointer-events:auto;
+      }
+      #screenPlayEditorDiv .ql-editor .divblottype_1:hover::after, #screenPlayEditorDiv .ql-editor .divblottype_4:hover::after {
+        content: ' ';
+        background-image: url("../assets/images/dots-black.png");
+        position: absolute;
+        margin: -10px 20px 0px 10px;
+        padding: 5px 10px 4px 20px;
+        /*opacity: 0.1;*/
+        cursor: pointer;
+        pointer-events:auto;
+      }
+      #screenPlayEditorDiv .ql-editor .divblottype_1[data-revision="Y"]::after, #screenPlayEditorDiv .ql-editor .divblottype_4[data-revision="Y"]::after {
+        content: ' ';
+        background-image: url("../assets/images/dots-light-green.png");
+        position: absolute;
+        margin: -10px 20px 0px 10px;
+        padding: 5px 10px 4px 20px;
+        /*opacity: 0.5;*/
+        cursor: pointer;
+        pointer-events:auto;
+      }
+      #screenPlayEditorDiv .ql-editor .divblottype_1[data-revision="Y"]:hover::after, #screenPlayEditorDiv .ql-editor .divblottype_4[data-revision="Y"]:hover::after {
+        content: ' ';
+        background-image: url("../assets/images/dots-green.png");
+        position: absolute;
+        margin: -10px 20px 0px 10px;
+        padding: 5px 10px 4px 20px;
+        /*opacity: 0.5;*/
+        cursor: pointer;
+        pointer-events:auto;
+      }
+      
     </style>`);
     // popupWinindow.document.write(innerContents);
     popupWinindow.document.close();

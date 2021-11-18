@@ -659,7 +659,7 @@ export class ShotlistsummaryComponent implements OnInit {
     let popupWinindow
     let innerContents = document.getElementById(printSectionId).innerHTML;
     // popupWinindow = window.open('', '_blank', 'width=600,height=700,scrollbars=no,menubar=no,toolbar=no,location=no,status=no,titlebar=no');
-    popupWinindow = window.open('', '_blank');
+    popupWinindow = window.open('', '_blank', 'height=700,width=900');
     popupWinindow.document.open();
     popupWinindow.document.write('<!DOCTYPE html><html><head><link rel="stylesheet" href="node_modules/bootstrap/dist/css/bootstrap.css"><link rel="stylesheet" type="text/css" href="src/assets/css/print.css" /></head><body onload="window.print()">' + innerContents + '</html>');
     popupWinindow.document.write(`<style>

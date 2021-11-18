@@ -2,6 +2,7 @@ import { Component, OnInit, Input, ViewChild } from '@angular/core';
 import { FormControl } from "@angular/forms";
 import { DatePipe } from '@angular/common';
 import { AuthService } from '@app/shared//services/auth.service';
+import { ToastrService } from 'ngx-toastr';
 import { ShootingScheduleService } from '@app/shared/services/shooting-schedule.service';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import * as moment from 'moment';
@@ -53,6 +54,7 @@ export class CallsheetPopupComponent implements OnInit {
     private authService: AuthService,
     protected shootingScheduleService: ShootingScheduleService,
     private modalService: NgbActiveModal, 
+    private toastr: ToastrService,
     public datepipe: DatePipe
   ) { 
     const user = this.authService.userValue;
@@ -263,6 +265,7 @@ export class CallsheetPopupComponent implements OnInit {
       .subscribe(
         data => {
           console.log("Printing Callsheet Update Status: ", data);
+          this.toastr.success(data.msg, 'Update Success!', { timeOut: 3000, closeButton: true, progressBar: true });
           /* 
           if (data.success == true) {
             this.toastr.success(data.msg, 'Update Success!', { timeOut: 3000, closeButton: true, progressBar: true });

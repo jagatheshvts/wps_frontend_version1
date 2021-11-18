@@ -45,6 +45,7 @@
     <table id="customers">
       <thead>
         <tr>
+          <th>Cast Id</th>
           <th>Character</th>
           <th>Artist</th>
           <th>Email</th>
@@ -57,6 +58,7 @@
         <ng-container *ngFor="let actor of Finalcharacter; index as i;">
           <tr>
             <ng-container *ngIf="enableEditIndex != i">
+              <td style="width:8%;text-transform: capitalize;">{{actor.castId}}</td>
               <td style="width:22%;text-transform: capitalize;">{{actor.character}}</td>
               <td style="width:22%;text-transform: capitalize;">{{actor.ArtistName}}</td>
               <td style="width:22%;">{{actor.ArtistEmail}}</td>

@@ -27,25 +27,18 @@
 
         <button ejs-class="btnclass btn btn-outline-secondary" tooltip tooltip-placement="bottom" class="butcss1" (click)="open(sharewindow)">Share</button>
 
-        <button ejs-class="btnclass btn btn-outline-secondary" tooltip tooltip-placement="bottom" class="butcss1" (click)="generatePDF()">Save pdf</button>
+        <!-- <button ejs-class="btnclass btn btn-outline-secondary" tooltip tooltip-placement="bottom" class="butcss1" (click)="generatePDF()">Save pdf</button> -->
+        
+        <button ejs-class="btnclass btn btn-outline-secondary" tooltip tooltip-placement="bottom" class="butcss1" (click)="printToCart('print_shot')">Print</button>
 
+        <!--
         <button class="btn dots" [matMenuTriggerFor]="menu">ooo</button>
         <mat-menu #menu="matMenu">
             <button mat-menu-item style="outline: none;" (click)="printToCart('print_shot')">
-            <!-- <button mat-menu-item style="outline: none;" (click)="printPage()"> -->
                 <mat-icon>print</mat-icon>
                 <span>PRINT</span>
             </button>
-            <!--
-            <button mat-menu-item style="outline: none;">
-                <mat-icon>fullscreen</mat-icon>
-                <span>Full preview</span>
-            </button>
-            <button mat-menu-item style="outline: none;">
-                <mat-icon>help_outline</mat-icon>
-                <span>Tutorial</span>
-            </button> -->
-        </mat-menu>
+        </mat-menu> -->
   
   
       </div>
