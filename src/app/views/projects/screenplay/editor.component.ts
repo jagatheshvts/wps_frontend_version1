@@ -375,6 +375,7 @@ export class EditorComponent implements OnInit {
                 }
                 sluglineObject["slugline_breakdown_htmlcontent"] = sluglineObject['slugline_htmlcontent'];
                 sluglineObject["slugline_shotdivisions_htmlcontent"] = sluglineObject['slugline_htmlcontent'];
+                sluglineObject["shotdivisions_reset"] = "Y";
                 if (sluglineObject["slugline_elements"].length > 0 || sluglineObject["slugline_elements_data"].length > 0) {
                   sluglineObject["breakdown_reset"] = "Y";
                   sluglineObject["slugline_elements"] = [];

@@ -721,7 +721,7 @@ export class StoryeditorComponent {
 
     var currentSluglineNumber, prevSluglineNumber;
     var sluglineOffsetHeight = 0;
-    var sluglineTempObject = { "slugline_id": "", "slugline_pages": "", "sl_offset_height": 0, "slugline_locations": [], "slugline_count": [], "slugline_characters": [], "slugline_elements_disp": [],"slugline_elements": [], "slugline_elements_data": [], "slugline_heading": {}, "slugline_body": [], "slugline_htmlcontent": "", "slugline_breakdown_htmlcontent": "", "breakdown_reset": "N", "slugline_synopsis": {}, "slugline_notes": {} };
+    var sluglineTempObject = { "slugline_id": "", "slugline_pages": "", "sl_offset_height": 0, "slugline_locations": [], "slugline_count": [], "slugline_characters": [],"slugline_elements_disp": [],"slugline_elements": [],"slugline_elements_data": [], "slugline_heading": {}, "slugline_body": [], "slugline_htmlcontent": "", "slugline_breakdown_htmlcontent": "", "slugline_shotdivisions_htmlcontent": "", "breakdown_reset": "N", "shotdivisions_reset": "N", "slugline_synopsis": {}, "slugline_notes": {} };
     var sluglineBodyTempArray = [], sluglineLocationTempArray = [], sluglineCountTempArray = [], sluglineCharacterTempArray = [];
     var sluglineSynopsisTempArray = {}, sluglineNotesTempArray = {};
     var sluglineHTMLTempString = "";
@@ -754,21 +754,25 @@ export class StoryeditorComponent {
               if (initialSluglineObject['slugline_htmlcontent'].replace(/<[^>]*>/g, '') !== sluglineHTMLTempString.replace(/<[^>]*>/g, '')) {
                 //console.log("Not equal");
                 //Some content changed - Empty/Replace Breakdown html with Editor Html, elements, elementsData
-                sluglineTempObject["slugline_breakdown_htmlcontent"] = encryptServiceObject.set(environment.wpsEncryptKey, sluglineHTMLTempString);
-                if (sluglineTempObject["slugline_elements_disp"].length > 0 || sluglineTempObject["slugline_elements"].length > 0 || sluglineTempObject["slugline_elements_data"].length > 0) {
-                  sluglineTempObject["breakdown_reset"] = "Y";
-                  sluglineTempObject["slugline_elements_disp"] = [];
+                let encryptedHTML = encryptServiceObject.set(environment.wpsEncryptKey, sluglineHTMLTempString);
+                sluglineTempObject["slugline_breakdown_htmlcontent"] = encryptedHTML;
+                sluglineTempObject["slugline_shotdivisions_htmlcontent"] = encryptedHTML;
+                sluglineTempObject["shotdivisions_reset"] = "Y";      
+                if (sluglineTempObject["slugline_elements"].length > 0 || sluglineTempObject["slugline_elements_data"].length > 0) {
+                  sluglineTempObject["breakdown_reset"] = "Y";                  
                   sluglineTempObject["slugline_elements"] = [];
                   sluglineTempObject["slugline_elements_data"] = [];
-                }
+                }                
               } else {
                 sluglineTempObject["slugline_breakdown_htmlcontent"] = initialSluglineObject["slugline_breakdown_htmlcontent"];//no encrypt for previous values
+                sluglineTempObject["slugline_shotdivisions_htmlcontent"] = initialSluglineObject["slugline_shotdivisions_htmlcontent"];
               }
             } else {
               //new slugline inserted from editor.
-              sluglineTempObject["slugline_breakdown_htmlcontent"] = encryptServiceObject.set(environment.wpsEncryptKey, sluglineHTMLTempString);
+              let encryptedHTML = encryptServiceObject.set(environment.wpsEncryptKey, sluglineHTMLTempString);
+              sluglineTempObject["slugline_breakdown_htmlcontent"] = encryptedHTML;
+              sluglineTempObject["slugline_shotdivisions_htmlcontent"] = encryptedHTML;
             }
-            sluglineTempObject["slugline_shotdivisions_htmlcontent"] = sluglineTempObject["slugline_breakdown_htmlcontent"];
             if (sluglineOffsetHeight > 0) {
               sluglineTempObject["slugline_pages"] = parentObject.calculatePageLines(sluglineOffsetHeight);
               sluglineTempObject["sl_offset_height"] = sluglineOffsetHeight;
@@ -784,7 +788,7 @@ export class StoryeditorComponent {
             sluglineBodyTempArray = [], sluglineLocationTempArray = [], sluglineCountTempArray = [], sluglineCharacterTempArray = [];
             sluglineSynopsisTempArray = {}, sluglineNotesTempArray = {};
             sluglineHTMLTempString = "";
-            sluglineTempObject = { "slugline_id": "", "slugline_pages": "", "sl_offset_height": 0, "slugline_locations": [], "slugline_count": [], "slugline_characters": [], "slugline_elements_disp": [],"slugline_elements": [], "slugline_elements_data": [], "slugline_heading": {}, "slugline_body": [], "slugline_htmlcontent": "", "slugline_breakdown_htmlcontent": "", "breakdown_reset": "N", "slugline_synopsis": {}, "slugline_notes": {} };
+            sluglineTempObject = { "slugline_id": "", "slugline_pages": "", "sl_offset_height": 0, "slugline_locations": [], "slugline_count": [], "slugline_characters": [],"slugline_elements_disp": [],"slugline_elements": [], "slugline_elements_data": [], "slugline_heading": {}, "slugline_body": [], "slugline_htmlcontent": "", "slugline_breakdown_htmlcontent": "", "slugline_shotdivisions_htmlcontent": "", "breakdown_reset": "N", "shotdivisions_reset": "N", "slugline_synopsis": {}, "slugline_notes": {} };
 
             sceneTitleTempObject["scene_body"] = tempSluglineArray;
             sceneTitleTempObject["htmlcontent"] = encryptServiceObject.set(environment.wpsEncryptKey, sceneTitleHTMLTempString);
@@ -834,21 +838,25 @@ export class StoryeditorComponent {
                 if (initialSluglineObject['slugline_htmlcontent'].replace(/<[^>]*>/g, '') !== sluglineHTMLTempString.replace(/<[^>]*>/g, '')) {
                   //console.log("Not equal");
                   //Some content changed - Empty/Replace Breakdown html with Editor Html, elements, elementsData
-                  sluglineTempObject["slugline_breakdown_htmlcontent"] = encryptServiceObject.set(environment.wpsEncryptKey, sluglineHTMLTempString);
-                  if (sluglineTempObject["slugline_elements_disp"].length > 0 || sluglineTempObject["slugline_elements"].length > 0 || sluglineTempObject["slugline_elements_data"].length > 0) {
+                  let encryptedHTML = encryptServiceObject.set(environment.wpsEncryptKey, sluglineHTMLTempString);
+                  sluglineTempObject["slugline_breakdown_htmlcontent"] = encryptedHTML;
+                  sluglineTempObject["slugline_shotdivisions_htmlcontent"] = encryptedHTML;
+                  sluglineTempObject["shotdivisions_reset"] = "Y";
+                  if (sluglineTempObject["slugline_elements"].length > 0 || sluglineTempObject["slugline_elements_data"].length > 0) {
                     sluglineTempObject["breakdown_reset"] = "Y";
-                    sluglineTempObject["slugline_elements_disp"] = [];
                     sluglineTempObject["slugline_elements"] = [];
                     sluglineTempObject["slugline_elements_data"] = [];
                   }
                 } else {
                   sluglineTempObject["slugline_breakdown_htmlcontent"] = initialSluglineObject["slugline_breakdown_htmlcontent"];//no encrypt for previous values
+                  sluglineTempObject["slugline_shotdivisions_htmlcontent"] = initialSluglineObject["slugline_shotdivisions_htmlcontent"];
                 }
               } else {
                 //new slugline inserted from editor.
-                sluglineTempObject["slugline_breakdown_htmlcontent"] = encryptServiceObject.set(environment.wpsEncryptKey, sluglineHTMLTempString);
-              }
-              sluglineTempObject["slugline_shotdivisions_htmlcontent"] =  sluglineTempObject["slugline_breakdown_htmlcontent"];              
+                let encryptedHTML = encryptServiceObject.set(environment.wpsEncryptKey, sluglineHTMLTempString);
+                sluglineTempObject["slugline_breakdown_htmlcontent"] = encryptedHTML;
+                sluglineTempObject["slugline_shotdivisions_htmlcontent"] = encryptedHTML;
+              }                     
               if (sluglineOffsetHeight > 0) {
                 sluglineTempObject["slugline_pages"] = parentObject.calculatePageLines(sluglineOffsetHeight);
                 sluglineTempObject["sl_offset_height"] = sluglineOffsetHeight;
@@ -864,7 +872,7 @@ export class StoryeditorComponent {
               sluglineBodyTempArray = [], sluglineLocationTempArray = [], sluglineCountTempArray = [], sluglineCharacterTempArray = [];
               sluglineSynopsisTempArray = {}, sluglineNotesTempArray = {};
               sluglineHTMLTempString = "";
-              sluglineTempObject = { "slugline_id": "", "slugline_pages": "", "sl_offset_height": 0, "slugline_locations": [], "slugline_count": [], "slugline_characters": [], "slugline_elements_disp": [],"slugline_elements": [], "slugline_elements_data": [], "slugline_heading": {}, "slugline_body": [], "slugline_htmlcontent": "", "slugline_breakdown_htmlcontent": "", "breakdown_reset": "N", "slugline_synopsis": {}, "slugline_notes": {} };
+              sluglineTempObject = { "slugline_id": "", "slugline_pages": "", "sl_offset_height": 0, "slugline_locations": [], "slugline_count": [], "slugline_characters": [], "slugline_elements_disp": [],"slugline_elements": [], "slugline_elements_data": [], "slugline_heading": {}, "slugline_body": [], "slugline_htmlcontent": "", "slugline_breakdown_htmlcontent": "", "slugline_shotdivisions_htmlcontent": "", "shotdivisions_reset": "N", "breakdown_reset": "N", "slugline_synopsis": {}, "slugline_notes": {} };
             }
             var sluglineScript = StoryeditorComponent.getSluglineHeadingInfo(domNodeObject.innerHTML.replace(/(<([^>]+)>)/gi, ""));
             //console.log(sluglineScript);
@@ -994,21 +1002,25 @@ export class StoryeditorComponent {
       if (initialSluglineObject['slugline_htmlcontent'].replace(/<[^>]*>/g, '') !== sluglineHTMLTempString.replace(/<[^>]*>/g, '')) {
         //console.log("Not equal");
         //Some content changed - Empty/Replace Breakdown html with Editor Html, elements, elementsData
-        sluglineTempObject["slugline_breakdown_htmlcontent"] = encryptServiceObject.set(environment.wpsEncryptKey, sluglineHTMLTempString);
-        if (sluglineTempObject["slugline_elements_disp"].length > 0 || sluglineTempObject["slugline_elements"].length > 0 || sluglineTempObject["slugline_elements_data"].length > 0) {
+        let encryptedHTML = encryptServiceObject.set(environment.wpsEncryptKey, sluglineHTMLTempString);
+        sluglineTempObject["slugline_breakdown_htmlcontent"] = encryptedHTML;
+        sluglineTempObject["slugline_shotdivisions_htmlcontent"] = encryptedHTML;
+        sluglineTempObject["shotdivisions_reset"] = "Y";
+        if (sluglineTempObject["slugline_elements"].length > 0 || sluglineTempObject["slugline_elements_data"].length > 0) {
           sluglineTempObject["breakdown_reset"] = "Y";
-          sluglineTempObject["slugline_elements_disp"] = [];
           sluglineTempObject["slugline_elements"] = [];
           sluglineTempObject["slugline_elements_data"] = [];
         }
       } else {
         sluglineTempObject["slugline_breakdown_htmlcontent"] = initialSluglineObject["slugline_breakdown_htmlcontent"];//no encrypt for previous values
+        sluglineTempObject["slugline_shotdivisions_htmlcontent"] = initialSluglineObject["slugline_shotdivisions_htmlcontent"];
       }
     } else {
       //new slugline inserted from editor.
-      sluglineTempObject["slugline_breakdown_htmlcontent"] = encryptServiceObject.set(environment.wpsEncryptKey, sluglineHTMLTempString);
-    }    
-    sluglineTempObject["slugline_shotdivisions_htmlcontent"] = sluglineTempObject["slugline_breakdown_htmlcontent"]
+        let encryptedHTML = encryptServiceObject.set(environment.wpsEncryptKey, sluglineHTMLTempString);
+        sluglineTempObject["slugline_breakdown_htmlcontent"] = encryptedHTML;
+        sluglineTempObject["slugline_shotdivisions_htmlcontent"] = encryptedHTML;
+    }
     if (sluglineOffsetHeight > 0) {
       sluglineTempObject["slugline_pages"] = parentObject.calculatePageLines(sluglineOffsetHeight);
       sluglineTempObject["sl_offset_height"] = sluglineOffsetHeight;
