@@ -21,6 +21,7 @@ import {
   IMenuItem,
   IChildItem
 } from '@app/shared/services/navigation.service';
+import { ShotDivisonService } from '@app/shared/services/shotdivision.service';
 
 
 var Keyboard = Quill.import('modules/keyboard');
@@ -249,7 +250,8 @@ export class StoryeditorComponent {
     private modalService: NgbModal,
     private navigationService: NavigationService,
     private EncryptService: EncrDecrService,
-    private EditorComponent: EditorComponent
+    private EditorComponent: EditorComponent,
+    private shotdivisionsService: ShotDivisonService
   ) {
 
     StoryeditorComponent.BlotTypes = {
@@ -728,7 +730,7 @@ export class StoryeditorComponent {
     var initialSluglineObject = "";
     var sceneId, sluglineId;
 
-    ch.forEach(function (node) {
+    ch.forEach((node)=> {
       //console.log(node);
       var domNodeObject = node.domNode;
       //console.log(domNodeObject);
@@ -757,6 +759,7 @@ export class StoryeditorComponent {
                 let encryptedHTML = encryptServiceObject.set(environment.wpsEncryptKey, sluglineHTMLTempString);
                 sluglineTempObject["slugline_breakdown_htmlcontent"] = encryptedHTML;
                 sluglineTempObject["slugline_shotdivisions_htmlcontent"] = encryptedHTML;
+                this.updateScriptToNonscript(this.project_id, this.document_id, sceneId, sluglineTempObject["slugline_id"]);
                 sluglineTempObject["shotdivisions_reset"] = "Y";      
                 if (sluglineTempObject["slugline_elements"].length > 0 || sluglineTempObject["slugline_elements_data"].length > 0) {
                   sluglineTempObject["breakdown_reset"] = "Y";                  
@@ -841,6 +844,7 @@ export class StoryeditorComponent {
                   let encryptedHTML = encryptServiceObject.set(environment.wpsEncryptKey, sluglineHTMLTempString);
                   sluglineTempObject["slugline_breakdown_htmlcontent"] = encryptedHTML;
                   sluglineTempObject["slugline_shotdivisions_htmlcontent"] = encryptedHTML;
+                  this.updateScriptToNonscript(this.project_id, this.document_id, sceneId, sluglineTempObject["slugline_id"]);
                   sluglineTempObject["shotdivisions_reset"] = "Y";
                   if (sluglineTempObject["slugline_elements"].length > 0 || sluglineTempObject["slugline_elements_data"].length > 0) {
                     sluglineTempObject["breakdown_reset"] = "Y";
@@ -1005,6 +1009,7 @@ export class StoryeditorComponent {
         let encryptedHTML = encryptServiceObject.set(environment.wpsEncryptKey, sluglineHTMLTempString);
         sluglineTempObject["slugline_breakdown_htmlcontent"] = encryptedHTML;
         sluglineTempObject["slugline_shotdivisions_htmlcontent"] = encryptedHTML;
+        this.updateScriptToNonscript(this.project_id, this.document_id, sceneId, sluglineTempObject["slugline_id"]);
         sluglineTempObject["shotdivisions_reset"] = "Y";
         if (sluglineTempObject["slugline_elements"].length > 0 || sluglineTempObject["slugline_elements_data"].length > 0) {
           sluglineTempObject["breakdown_reset"] = "Y";
@@ -1049,6 +1054,13 @@ export class StoryeditorComponent {
     //console.log(currentHTMLString);
   }
 
+  /** Updating the shotdivisions script to non-script while editing the script */
+  updateScriptToNonscript(project_id, document_id, scene_id, slugline_id) {  
+    this.shotdivisionsService.updateScriptToNonscript(project_id, document_id, scene_id, slugline_id)
+      .subscribe(data => {
+        console.log("updateScriptToNonscript: ", data);
+      });
+  }
   saveScenes() {
     const quill = this.editorInstance.quillEditor;
     this.generateJsonObject(quill, this.EncryptService);

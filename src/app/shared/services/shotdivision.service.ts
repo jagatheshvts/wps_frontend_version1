@@ -47,6 +47,16 @@ export class ShotDivisonService {
         return responseData;
       }));
   }
+
+  updateScriptToNonscript(project_id, document_id, scene_id, slugline_id) {
+    
+    return this.http.post<any>(`${environment.apiUrl}/scenes/updateScriptToNonscript`, {projectId: project_id, documentId: document_id, sceneId: scene_id, sluglineId: slugline_id})
+      .pipe(map(responseData => {
+        console.log(responseData);
+        return responseData;
+      }));
+  }
+
   saveShotDivision(MainData) {
     
     return this.http.post<any>(`${environment.apiUrl}/scenes/saveShotDivision`, {MainData: MainData })

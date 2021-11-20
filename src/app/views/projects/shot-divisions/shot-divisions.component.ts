@@ -188,7 +188,7 @@ export class ShotDivisionsComponent implements OnInit {
         if (result != 'close') {
           //  console.log('Printing Listview lines: ',index, result, this.listviewlines)    
           let deletedShot = this.listviewlines.splice(index, 1);
-          this.removeTag(deletedShot[0].ShotHighlight.startid);
+          this.removeTag(deletedShot[0]?.ShotHighlight?.startid);
           console.log(this.listviewlines);
 
           let MainData_drag = {
@@ -579,9 +579,9 @@ export class ShotDivisionsComponent implements OnInit {
           }
           startid = range.startContainer.parentNode.id; endid = range.endContainer.parentNode.id;
           if (startid == "")
-            startid = range.startContainer.parentNode.offsetParent.id;
+            startid = range.startContainer.parentNode?.offsetParent?.id;
           if (endid == "")
-            endid = range.endContainer.parentNode.offsetParent.id;
+            endid = range.endContainer.parentNode?.offsetParent?.id;
           console.log(`Start ${startid} end ${endid}`);
           if (startid != "" && endid != "") {
             this.getlines.forEach(function (value, index) {
