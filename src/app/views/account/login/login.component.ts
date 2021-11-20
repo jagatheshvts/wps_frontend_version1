@@ -68,7 +68,7 @@ export class LoginComponent implements OnInit {
             .pipe(first())
             .subscribe(
                 data => {
-                    this.toastr.success('OTP send to your registered mail...', 'OTP Send success!', { timeOut: 3000, closeButton: true, progressBar: true });
+                    this.toastr.success('OTP sent to your registered mail...', 'OTP Send success!', { timeOut: 3000, closeButton: true, progressBar: true });
                     this.hideOTP = this.loading = false;
                 },
                 error => {

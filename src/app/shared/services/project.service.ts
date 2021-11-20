@@ -409,5 +409,29 @@ export class ProjectService {
             return responseData;
         }));
     }
+
+    // SEND OTP TO REMOVE PROJECT
+    sendProjectRemoveOTP(projectId, projectName, userId) {
+        return this.http.post<any>(`${environment.apiUrl}/project/sendProjectRemoveOTP`, { projectId: projectId, projectName: projectName, userId: userId })
+        .pipe(map(responseData => {
+            //console.log(responseData);
+            if(responseData.success) {
+                return responseData;
+            }                
+            // store user details and jwt token in local storage to keep user logged in between page refreshes
+        }));
+    }
+    
+    // REMOVE PROJECT WITH VERIFIED OTP
+    removeProjectWithOTP(projectId, otp) {
+        return this.http.post<any>(`${environment.apiUrl}/project/removeProjectWithOTP`, { projectId: projectId, otp: otp })
+        .pipe(map(responseData => {
+            //console.log(responseData);
+            if(responseData.success) {
+                return responseData;
+            }                
+            // store user details and jwt token in local storage to keep user logged in between page refreshes
+        }));
+    }
     
 }

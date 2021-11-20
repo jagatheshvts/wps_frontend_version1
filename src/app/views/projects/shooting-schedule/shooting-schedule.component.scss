@@ -591,3 +591,7 @@ font-weight: 800;
 ngb-modal-backdrop, ngb-modal-window, .modal {
   z-index: 999 !important;
 }
+
+.full-width { width: 100% !important; }
+.pull-left { float: left !important; }
+.text-capitalize { text-transform: capitalize; }

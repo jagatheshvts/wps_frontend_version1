@@ -31,6 +31,7 @@
 .border-grey { border: 1px solid #DDD; }
 .border-black { border: 1px solid #000; }
 .border-black-bottom { border-bottom: 1px solid #000; }
+.border-bottom-grey { border-bottom: 1px solid #DDD; }
 .table th, .table td { 
     padding: 0.25em !important;
     font-size: 12px;
@@ -48,7 +49,7 @@
     border: 1px solid #332e38;
  }
 
- ::ng-deep .cdk-overlay-pane {
+::ng-deep .cdk-overlay-pane {
     /* Do you changes here */
     z-index: 99999 !important;
 }

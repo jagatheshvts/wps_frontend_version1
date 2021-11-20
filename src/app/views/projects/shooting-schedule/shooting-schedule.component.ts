@@ -220,7 +220,7 @@ export class ShootingScheduleComponent implements OnInit {
     // for (let week of this.assignedDays) {
     //   this.connectedToo.push(week.id);
     // };
-    this.activeCustomers = [{
+    /* this.activeCustomers = [{
       id: 'Unassigned',
       shotlist: [
         {
@@ -329,7 +329,7 @@ export class ShootingScheduleComponent implements OnInit {
         }
       ]
     }
-    ];
+    ]; */
 
     // for (let week of this.activeCustomers) {
     //   this.connectedToo.push(week.id);
@@ -350,6 +350,10 @@ export class ShootingScheduleComponent implements OnInit {
   }
 
   drop(event: CdkDragDrop<string[]>) {
+    // console.log("Printing AssignedDays", this.assignedDays);
+    // console.log("Printing UnassignedDays", this.UnassignedDays);
+    // alert('It WOrks');
+    // return false;
     console.log(event);
     if (event.previousContainer === event.container) {
       moveItemInArray(event.container.data, event.previousIndex, event.currentIndex);
@@ -395,7 +399,7 @@ export class ShootingScheduleComponent implements OnInit {
   }
 
   testsort(sortby) {
-    debugger
+    // debugger
     //   this.criteria = {
     //   property: sortby,
     //   descending: value
@@ -541,7 +545,8 @@ export class ShootingScheduleComponent implements OnInit {
                     this.sluglineid = scenebody['slugline_id'];
                     this.pages = scenebody['slugline_pages'];
                     this.slugline_characters = scenebody['slugline_characters'];
-                    this.location = scenebody['slugline_locations']['loc_name'];
+                    // this.location = scenebody['slugline_locations']['loc_name'];
+                    this.location = scenebody['slugline_locations'];
 
                     // setTimeout(x => { 
                       
@@ -566,7 +571,7 @@ export class ShootingScheduleComponent implements OnInit {
                         sequence: this.sequence, //D.N
                         // castid: ["2", "3"],
                         castid: CharacterIds,
-                        shootloctaion: this.location,
+                        shootlocation: this.location,
                         pages: this.pages,
                         esth: "",
                         flag: "",
@@ -659,7 +664,7 @@ export class ShootingScheduleComponent implements OnInit {
 
             console.log(this.oldSLCount);
 
-            this.updateloc(this.assignedDays, this.UnassignedDays);
+            // this.updateloc(this.assignedDays, this.UnassignedDays);
 
             var a1 = this.arr[0].shotlist;
             var a2 = this.oldSLCount;
@@ -696,7 +701,8 @@ export class ShootingScheduleComponent implements OnInit {
       const assdiffresults_1 = this.arr[0].shotlist.filter(({ sluglineid: id1 }) => element.shotlist.some(({ sluglineid: id2 }) =>
         id1 === id2));
       assdiffresults.forEach(assdiff => {
-        Object.assign(assdiff, { shootloctaion: assdiffresults_1[0].shootloctaion });
+        // Object.assign(assdiff, { shootloctaion: assdiffresults_1[0].shootloctaion });
+        Object.assign(assdiff, { shootlocation: assdiffresults_1[0].shootloctaion });
       });
     });
     unassigned.forEach(element_1 => {
@@ -705,7 +711,8 @@ export class ShootingScheduleComponent implements OnInit {
       const unassdiffresults_1 = this.arr[0].shotlist.filter(({ sluglineid: id1 }) => element_1.shotlist.some(({ sluglineid: id2 }) =>
         id1 === id2));
       unassdiffresults.forEach((unassdiff, index) => {
-        Object.assign(unassdiff, { shootloctaion: unassdiffresults_1[index]?.shootloctaion ? unassdiffresults_1[index]?.shootloctaion : "" });
+        Object.assign(unassdiff, { shootlocation: unassdiffresults_1[index]?.shootloctaion ? unassdiffresults_1[index]?.shootloctaion : "" });
+        // Object.assign(unassdiff, { shootloctaion: unassdiffresults_1[index]?.shootloctaion ? unassdiffresults_1[index]?.shootloctaion : "" });
       });
     });
   }

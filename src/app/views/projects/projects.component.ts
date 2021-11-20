@@ -1,9 +1,12 @@
 import { ProjectdashboardComponent } from './projectdashboard/projectdashboard.component';
 import { Component, OnInit,Input, Output, EventEmitter, Injectable } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { AuthService } from '@app/shared/services/auth.service';
 import { ProjectService } from '@app/shared/services/project.service';
 import { ProjectModalComponent } from './project-modal/project-modal.component';
+import { RemoveProjectComponent } from './remove-project/remove-project.component';
 import { Router, NavigationExtras, ActivatedRoute } from '@angular/router';
+import { ToastrService } from 'ngx-toastr';
 // import {SidebarLargeComponent} from '@app/shared/components/layouts/admin-layout-sidebar-large/sidebar-large/sidebar-large.component.ts';
 import {
   NavigationService,
@@ -11,6 +14,7 @@ import {
   IChildItem
 } from '@app/shared/services/navigation.service';
 import { toUnicode } from 'punycode';
+import { FontDialogService } from '@syncfusion/ej2-angular-documenteditor';
 
 @Component({
   selector: 'app-projects',
@@ -40,15 +44,21 @@ export class ProjectsComponent implements OnInit {
   projects: any[] = [];
   project_id: string = null;
   document_id: string = null;
+  userId: string = null;
 
   constructor(
     private modalService: NgbModal,
+    private authService: AuthService,
     private projectService: ProjectService,
     private router: Router,
     // private SidebarLargeComponent: SidebarLargeComponent,
     private navigationService: NavigationService,
     private Activatedroute:ActivatedRoute,
-  ) { }
+    private toastr: ToastrService
+  ) { 
+    const user = this.authService.userValue;
+    this.userId = user.id;
+  }
 
   ngOnInit(): void {
     localStorage.removeItem('projectId');
@@ -72,7 +82,7 @@ export class ProjectsComponent implements OnInit {
           this.projects = data.response;
         }
         this.moduleInnerLoading = false;
-        console.log(this.projects);
+        console.log("Printing Projects: ", this.projects);
       }
     );
   }
@@ -221,6 +231,29 @@ export class ProjectsComponent implements OnInit {
         }
       }
     );
+  }
+
+  // REMOVE PROJECT WITH OTP
+  removeProject(projectId, projectName) {
+    let ProjectName = projectName.toUpperCase();
+    this.projectService.sendProjectRemoveOTP(projectId, ProjectName, this.userId).
+    subscribe(
+      data => {
+        this.toastr.success('OTP sent to your registered mail...', 'OTP Send success!', { timeOut: 3000, closeButton: true, progressBar: true });
+        
+        const modalRef = this.modalService.open(RemoveProjectComponent, { ariaLabelledBy: 'modal-basic-title', size: 'lg' });
+        modalRef.componentInstance.projectId = projectId;
+        modalRef.result.then((result) => {
+          this.getAllProjects();
+        }, (reason) => {
+          console.log('Err!', reason);
+        });
+        
+      },
+      error => {
+        this.toastr.error('Incorrect Details', 'Oops!', { timeOut: 3000, closeButton: true, progressBar: true });
+        this.loading = false;
+      });
   }
 
 //   handleFileInput(files: FileList) {

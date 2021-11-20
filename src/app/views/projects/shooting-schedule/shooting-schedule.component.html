@@ -347,12 +347,17 @@
         <span *ngIf='customer.sequence == "night"' class="material-icons">nightlight_round</span>
         <!-- midnight  -->
         <span *ngIf='customer.sequence == "midnight"' class="material-icons">nights_stay</span>
-        <label style="padding: 0px 0px 0px 10px;">{{customer.sequence}}</label>
+        <label class="text-capitalize" style="padding: 0px 0px 0px 10px;">{{customer.sequence}}</label>
       </div>
       <div class="col-md-4" style="display: flex; padding-left: 8px;">
         <span class="material-icons">place</span>
-        <div *ngIf='customer.shootloctaion' class="assloc" (click)="openFormModal(customer.sluglineid, weeks, 'unass')">{{customer.shootloctaion}}</div>
-        <div *ngIf='!customer.shootloctaion' class="assloc" (click)="openFormModal(customer.sluglineid, weeks, 'unass')">Assign Location</div>
+        <div *ngIf='customer.shootlocation.length > 0' >
+          <span class="full-width pull-left">{{customer.shootlocation[0]}}</span>
+          <span class="full-width pull-left blue-txt text-xs" *ngIf="customer.shootlocation.length > 1"  matTooltip="{{customer.shootlocation}}">+{{customer.shootlocation.length - 1}} more</span>
+        </div>
+        <div *ngIf='customer.shootlocation.length == 0' >No Location</div>
+        <!-- <div *ngIf='customer.shootlocation' class="assloc" (click)="openFormModal(customer.sluglineid, weeks, 'unass')">{{customer.shootlocation}}</div>
+        <div *ngIf='!customer.shootloctaion' class="assloc" (click)="openFormModal(customer.sluglineid, weeks, 'unass')">Assign Location</div> -->
     </div>
     <div class="col-md-1" (click)="$event.stopPropagation();" style="display: flex; padding: 0px;" *ngIf='customer.sluglineid != ""'>
       <mat-icon title="Clone" (click)="clonesl(i);" style="font-size: 18px !important;  cursor: pointer;">file_copy</mat-icon>
@@ -478,12 +483,17 @@
         <span *ngIf='customer.sequence == "night"' class="material-icons">nightlight_round</span>
         <!-- midnight  -->
         <span *ngIf='customer.sequence == "midnight"' class="material-icons">nights_stay</span>
-        <label style="padding: 0px 0px 0px 10px;">{{customer.sequence}}</label>
+        <label class="text-capitalize" style="padding: 0px 0px 0px 10px;">{{customer.sequence}}</label>
       </div>
       <div class="col-md-5" style="display: flex; padding-left: 8px;">
         <span class="material-icons">place</span>
-        <div *ngIf='customer.shootloctaion' class="assloc" (click)="openFormModal(customer.sluglineid,assignedDays, 'assig')">{{customer.shootloctaion}}</div>
-        <div *ngIf='!customer.shootloctaion' class="assloc" (click)="openFormModal(customer.sluglineid,assignedDays, 'assig')">Assign Location</div>
+        <div *ngIf='customer.shootlocation' >
+          <span class="full-width pull-left">{{customer.shootlocation[0]}}</span>
+          <span class="full-width pull-left blue-txt text-xs" *ngIf="customer.shootlocation.length > 1"  matTooltip="{{customer.shootlocation}}">+{{customer.shootlocation.length - 1}} more</span>
+        </div>
+        <div *ngIf='!customer.shootlocation' >No Location</div>
+        <!-- <div *ngIf='customer.shootloctaion' class="assloc" (click)="openFormModal(customer.sluglineid,assignedDays, 'assig')">{{customer.shootloctaion}}</div>
+        <div *ngIf='!customer.shootloctaion' class="assloc" (click)="openFormModal(customer.sluglineid,assignedDays, 'assig')">Assign Location</div> -->
     </div>
     <div class="col-md-1" (click)="$event.stopPropagation();" style="display: flex; padding: 0px;" *ngIf='customer.sluglinenotes && customer.sluglinenotes != ""'>
       <mat-icon title="Slugline Notes" (click)="displayNotes(content, customer)" style="font-size: 18px !important;  cursor: pointer;">description</mat-icon>

@@ -1,0 +1,38 @@
+<div class="modal-body padding-40">
+    <div class="row">
+        <div class="col-md-7 text-center">
+            <img src="./assets/images/cardimg.png" class="image m-t-30 width-75">
+        </div>
+        <div class="col-md-5 text-center box-shadow padding-20">
+
+            <header class="heading-colour form-header ">
+                <h2 style="color: #0095fc !important;font-size: 18px;">Verify OTP</h2>
+            </header>
+
+            <p class="text-left">Please, enter OTP to remove the Project.</p>
+
+            <form [formGroup]="otpForm" (ngSubmit)="onOTPSubmit()">
+                <div class="form-group">
+                    <input type="number" formControlName="otp" class="form-control" placeholder="Enter OTP"/>  
+                    
+                    <!-- <div *ngIf="otpSubmitted && otpf.otp.errors" class="invalid-feedback">
+                        <div *ngIf="otpf.otp.errors.required">OTP is required</div> 
+                    </div> -->
+                    
+                </div>
+                
+                <div class="form-group">    
+                    <div class="resendbtn m-t-30 font-12">
+                        Don't receive OTP? <a class="m-l-10 blue-text hyperlink">Resend OTP</a>
+                    </div>       
+                    <div class="btnalign m-t-10">
+                        <button class="butcss1" style="width: 60%;">
+                            <!-- <span *ngIf="loading" class="spinner-border spinner-border-sm mr-1"></span> -->
+                            Verify OTP
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

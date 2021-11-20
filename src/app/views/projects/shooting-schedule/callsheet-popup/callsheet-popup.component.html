@@ -129,7 +129,7 @@
                         </mat-tab>
                         <mat-tab label="Pickup Master">
                             
-                            <div *ngFor="let ChrList of CharactersList; index as i">
+                            <div *ngFor="let ChrList of CharactersList; index as i" class="border-bottom-grey">
                                 <div class="row col-md-12 m-t-20" >
                                     <div class="col-md-2">
                                         <label class="full-width text-grey">Cast</label>
@@ -417,7 +417,7 @@
                             <td>{{Shotlist.castid}}</td>
                             <td>Day - 1</td>
                             <td>{{Shotlist.pages}}</td>
-                            <td>The Park</td>
+                            <td>{{Shotlist.shootlocation}}</td>
                         </tr>
                     </tbody>
                 </table>
@@ -730,7 +730,7 @@
                             <td>{{Shotlist.castid}}</td>
                             <td>Day - 1</td>
                             <td>{{Shotlist.pages}}</td>
-                            <td>The Park</td>
+                            <td>{{Shotlist.shootlocation}}</td>
                         </tr>
                     </tbody>
                 </table>
