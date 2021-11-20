@@ -1130,7 +1130,8 @@ export class ShotDivisionsComponent implements OnInit {
           }
         );
     }
-  });
+  }, (reason) => {       
+   });
   }
 
   EditShotDivision(list) {
