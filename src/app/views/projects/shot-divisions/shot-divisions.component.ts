@@ -117,6 +117,7 @@ export class ShotDivisionsComponent implements OnInit {
   totalSluglines: number;
 
   highlightBackground: string[] = ["grey", "water", "waterv2", "beige", "antique-white", "pale-pink", "soap"];
+  shotScript: string;
 
 
   @ViewChild('document_editor')
@@ -865,18 +866,24 @@ export class ShotDivisionsComponent implements OnInit {
         span.setAttribute("id", id);
         var startContainer = range.startContainer;
         var ele = $(span).find("*");
+        let isAppended = false;
         if(ele?.length){
           for(var i = 0; i < ele.length; i++){
             let existing = $(startContainer).find("#" + ele[i].id);
-            if(existing) $(existing).detach();            
+            if(existing && !existing.text().length) $(existing).detach();
+            else {
+              isAppended = true;
+              existing.append(span);
+              break;
+            }         
           }
         }       
-        range.insertNode(span);
+        if(!isAppended) range.insertNode(span);
         var position = this.getPosition(range, text);
         range = this.getRangeFromPosition(position);
         //  this.showSelectedText(null, true);
         labels[0]['startid'] = labels[0]['endid'] = id;     
-        this.createTaggingSelector(text.trim(), range, null, "");
+        this.createTaggingSelector(text.trim(), range);
       }
       return range;
     }
@@ -933,7 +940,7 @@ export class ShotDivisionsComponent implements OnInit {
     };
   }
 
-  createTaggingSelector(range, sceneElement, id, type) {
+  createTaggingSelector(text, range) {
     const user = this.authService.userValue;
     let userId = user.id;
     //console.log(range, sceneElement, id, type);
@@ -952,6 +959,7 @@ export class ShotDivisionsComponent implements OnInit {
           SDlistofslugline: [{
           shotId: shotId,
           shotFrom: 'Script',
+          shotScript: this.EncryptService.set(environment.wpsEncryptKey, text),
           shotType: result[0],
           ShotHighlight: this.Title[0],
         }]
@@ -1246,6 +1254,10 @@ export class ShotDivisionsComponent implements OnInit {
     });
   }
 
+  displayScript(content, shotScript) {
+    this.shotScript = this.EncryptService.get(environment.wpsEncryptKey, shotScript);
+    this.modalService.open(content, { size: 'lg', centered: true });
+  }
   openFormModal(sluglineid) {
    // console.log(this.scenelistarr);
     var index = [];
