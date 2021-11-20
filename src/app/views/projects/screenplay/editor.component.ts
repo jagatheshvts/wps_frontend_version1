@@ -22,6 +22,7 @@ import { StoryeditorComponent } from './storyeditor.component';
 import { exit } from 'process';
 import * as $ from 'jquery';
 import * as uuid from 'uuid';
+import { ShotDivisonService } from '@app/shared/services/shotdivision.service';
 
 declare var $: any;
 
@@ -60,7 +61,8 @@ export class EditorComponent implements OnInit {
     private router: Router,
     private modalService: NgbModal,
     private Activatedroute: ActivatedRoute,
-    private EncryptService: EncrDecrService
+    private EncryptService: EncrDecrService,
+    private shotdivisionsService: ShotDivisonService
     // private mySubscription: Subscription
   ) {
 
@@ -375,6 +377,8 @@ export class EditorComponent implements OnInit {
                 }
                 sluglineObject["slugline_breakdown_htmlcontent"] = sluglineObject['slugline_htmlcontent'];
                 sluglineObject["slugline_shotdivisions_htmlcontent"] = sluglineObject['slugline_htmlcontent'];
+                this.updateScriptToNonscript(this.project_id, this.document_id, sceneId, sluglineObject["slugline_id"]);
+                sluglineObject["shotdivisions_reset"] = "Y";
                 if (sluglineObject["slugline_elements"].length > 0 || sluglineObject["slugline_elements_data"].length > 0) {
                   sluglineObject["breakdown_reset"] = "Y";
                   sluglineObject["slugline_elements"] = [];
@@ -452,6 +456,15 @@ export class EditorComponent implements OnInit {
       }
     });
     return el.innerHTML;
+  }
+
+  
+  /** Updating the shotdivisions script to non-script while editing the script */
+  updateScriptToNonscript(project_id, document_id, scene_id, slugline_id) {  
+    this.shotdivisionsService.updateScriptToNonscript(project_id, document_id, scene_id, slugline_id)
+      .subscribe(data => {
+        console.log("updateScriptToNonscript: ", data);
+      });
   }
 
   ngAfterViewInit() {

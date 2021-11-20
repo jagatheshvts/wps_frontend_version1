@@ -80,7 +80,7 @@
                 (click)="toggleScriptView(true)">Script</button>
                 <button type="button" class="butcss3 " style="margin-right: 7px;"
                 (click)="AddNewShot()">+ New Shot</button>
-                <button type="button" class="butcss3 " (click)="toggleScriptView(false)">List</button>
+                <button type="button" class="butcss3 " (click)="toggleScriptView(false)" [(matBadge)]="listviewlines.length">List</button>
               </div>
               <div class="col-md-1">
                 <!-- <span class="material-icons ">navigate_next</span> -->
@@ -155,7 +155,7 @@
 
 
 
-    <div class="screenplayContentDiv" [hidden]="!ScriptView">
+    <div class="screenplayContentDiv" [hidden]="!ScriptView" (mousedown)="removeHighlight()">
       <div class="SL_heads">
         <div *ngFor="let Title of listviewlines; let i = index">
           <div class='cs_title' *ngIf="Title.shotFrom == 'Script'" (click)='HighlightSD(Title.ShotHighlight,$event)' [ngClass]="{ 'Highlight': i == Highlightindex }">
@@ -173,7 +173,8 @@
       <div class="row listheader">
         <!-- <div class="col-md-1">SCENE</div> -->
         <div class="col-md-1">SHOT</div>
-        <div class="col-md-3">DESCRIPTION</div>
+        <div class="col-md-2">DESCRIPTION</div>
+        <div class="col-md-1">SHOT SCRIPT</div>
         <div class="col-md-2">SHOT SIZE</div>
         <div class="col-md-2">SHOT TYPE</div>
         <div class="col-md-1">MOVEMENT</div>
@@ -193,8 +194,11 @@
               <div class="col-md-1" (click)="EditShotDivision(list)">
                 <label class="listlbl">{{i+1}}</label><span style="display:none">{{list.SLPosition}}</span>
               </div>
-              <div class="col-md-3" (click)="EditShotDivision(list)">
+              <div class="col-md-2" (click)="EditShotDivision(list)">
                 <label class="listlbl SDdesc">{{list.shotType.ShotDescription}}</label>
+              </div>
+              <div class="col-md-1">
+                <button type="button" [hidden]='!list.shotScript ||  list.shotScript == ""' class="butcss3" (click)="displayScript(shotscript, list.shotScript)">VIEW</button>
               </div>
               <div class="col-md-2" (click)="EditShotDivision(list)">
                 <label class="listlbl">
@@ -491,4 +495,17 @@
   <div class="modal-footer">
     <button type="button" class="btn btn-outline-dark btn-rounded" (click)="modal.close('Save click')">Save</button>
   </div>
+</ng-template>
+
+<!-- Shot Script template view -->
+<ng-template #shotscript let-modal>
+  <div class="modal-header">
+    <span class="modal-title">Shot Script</span>
+    <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+  <div class="modal-body">
+    {{shotScript}}
+  </div>  
 </ng-template>

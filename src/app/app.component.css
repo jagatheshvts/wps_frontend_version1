@@ -132,7 +132,7 @@
 :host ::ng-deep .ql-editor .divblottype_5 {
   text-align: right;
 }
-:host ::ng-deep .ql-editor>div {
+:host ::ng-deep .ql-editor>div, :host ::ng-deep .ql-editor>*{
   padding-left: 5px;
   padding-right: 5px;
   border-radius: 4px;

@@ -40,7 +40,7 @@ var classname = [document.getElementsByClassName("cs_title")];
   selector: 'app-shot-divisions',
   templateUrl: './shot-divisions.component.html',
   styleUrls: ['./shot-divisions.component.scss'],
-  encapsulation: ViewEncapsulation.None,
+  encapsulation: ViewEncapsulation.None
 })
 @Injectable({
   providedIn: 'root'
@@ -116,6 +116,8 @@ export class ShotDivisionsComponent implements OnInit {
   slCurrIndex: number;
   totalSluglines: number;
 
+  highlightBackground: string[] = ["grey", "water", "waterv2", "beige", "antique-white", "pale-pink", "soap"];
+  shotScript: string;
 
 
   @ViewChild('document_editor')
@@ -186,7 +188,7 @@ export class ShotDivisionsComponent implements OnInit {
         if (result != 'close') {
           //  console.log('Printing Listview lines: ',index, result, this.listviewlines)    
           let deletedShot = this.listviewlines.splice(index, 1);
-          this.removeTag(deletedShot[0].ShotHighlight.startid);
+          this.removeTag(deletedShot[0]?.ShotHighlight?.startid);
           console.log(this.listviewlines);
 
           let MainData_drag = {
@@ -342,7 +344,7 @@ export class ShotDivisionsComponent implements OnInit {
       .subscribe(
         data => {
           //console.log('GetSceneInfo', data);
-          if (data.success == true) {
+          if (data.success) {
             let count = data.scenesList.length;
             if (count > 0) {
               let dbScenesObject = data.scenesList[count - 1];
@@ -577,9 +579,9 @@ export class ShotDivisionsComponent implements OnInit {
           }
           startid = range.startContainer.parentNode.id; endid = range.endContainer.parentNode.id;
           if (startid == "")
-            startid = range.startContainer.parentNode.offsetParent.id;
+            startid = range.startContainer.parentNode?.offsetParent?.id;
           if (endid == "")
-            endid = range.endContainer.parentNode.offsetParent.id;
+            endid = range.endContainer.parentNode?.offsetParent?.id;
           console.log(`Start ${startid} end ${endid}`);
           if (startid != "" && endid != "") {
             this.getlines.forEach(function (value, index) {
@@ -635,15 +637,27 @@ export class ShotDivisionsComponent implements OnInit {
     $('.ql-editor div').removeClass("highlight");
     $('.ql-editor span').removeClass("highlight");
     $('.cs_title').removeClass('cs_title_Active');
+    if(this.Highlightindex) {
+      let selectedEle =  $("#" + this.Highlightindex.startid);
+      let classAttr = selectedEle.attr("class");
+      if (classAttr) {
+        classAttr.split(" ").forEach(attr => {
+          if(this.highlightBackground.indexOf(attr) > -1) {
+            selectedEle.removeClass(attr);
+          }
+        });
+      }
+    }
   }
 
-  HighlightSD(count, event) {
-    this.Highlightindex = count;
-    this.removeHighlight();
+  HighlightSD(count, event) {   
+    this.removeHighlight(); 
+    this.Highlightindex = count;   
     var element = $(event.target)
     element.addClass('cs_title_Active');
     var startid = count.startid;
     
+    let randomIndex = Math.floor(Math.random() * (this.highlightBackground.length - 0)) + 0;
 
 
     /** Existing code for highlight */
@@ -689,7 +703,8 @@ export class ShotDivisionsComponent implements OnInit {
 
     let selectedEle = document.getElementById(startid);
     if (selectedEle)
-      selectedEle.classList.add('highlight');
+      $("#" + startid).addClass(`highlight ${this.highlightBackground[randomIndex]}`);
+      // selectedEle.classList.add('highlight', this.highlightBackground[randomIndex]);
 
   }
 
@@ -787,13 +802,55 @@ export class ShotDivisionsComponent implements OnInit {
 
     return range;
   }
+
+  getNextNode(node, skipChildren, endNode){
+    //if there are child nodes and we didn't come from a child node
+    if (endNode == node) {
+      return null;
+    }
+    if (node.firstChild && !skipChildren) {
+      return node.firstChild;
+    }
+    if (!node.parentNode){
+      return null;
+    }
+    return node.nextSibling 
+           || this.getNextNode(node.parentNode, true, endNode); 
+  };
+  getNodesInRange(range)
+{
+    var start = range.startContainer;
+    var end = range.endContainer;
+    var commonAncestor = range.commonAncestorContainer;
+    var nodes = [];
+    var node;
+
+    // walk parent nodes from start to common ancestor
+    for (node = start.parentNode; node; node = node.parentNode)
+    {
+        nodes.push(node);
+        if (node == commonAncestor)
+            break;
+    }
+    nodes.reverse();
+
+    // walk children and siblings from start until end is found
+    for (node = start; node; node = this.getNextNode(node, false, end))
+    {
+        nodes.push(node);
+        if (node == end)
+            break;
+    }
+
+    return nodes;
+}
   addTaggingSelector(text, range, sceneElement, content) {
     var id = sceneElement ? (sceneElement.id) : null;
     if (id && $('.scene-wrapper').find('#' + id).length > 0) {
       return;
     }
-    var hasd = content ? false : this.hasDivs(range);
-    if (text !== "" && !hasd) {
+   // var hasd = content ? false : this.hasDivs(range);
+    if (text !== "") {
       var span = document.createElement("span"),
         rangec = range.extractContents();
       $(span).html(content ? content : rangec);
@@ -807,12 +864,26 @@ export class ShotDivisionsComponent implements OnInit {
         id = 'tag_' + uuid.v4();
         span.setAttribute("class", 'new-highlight');
         span.setAttribute("id", id);
-        range.insertNode(span);
+        var startContainer = range.startContainer;
+        var ele = $(span).find("*");
+        let isAppended = false;
+        if(ele?.length){
+          for(var i = 0; i < ele.length; i++){
+            let existing = $(startContainer).find("#" + ele[i].id);
+            if(existing && !existing.text().length) $(existing).detach();
+            else {
+              isAppended = true;
+              existing.append(span);
+              break;
+            }         
+          }
+        }       
+        if(!isAppended) range.insertNode(span);
         var position = this.getPosition(range, text);
         range = this.getRangeFromPosition(position);
         //  this.showSelectedText(null, true);
         labels[0]['startid'] = labels[0]['endid'] = id;     
-        this.createTaggingSelector(text.trim(), range, null, "");
+        this.createTaggingSelector(text.trim(), range);
       }
       return range;
     }
@@ -869,7 +940,7 @@ export class ShotDivisionsComponent implements OnInit {
     };
   }
 
-  createTaggingSelector(range, sceneElement, id, type) {
+  createTaggingSelector(text, range) {
     const user = this.authService.userValue;
     let userId = user.id;
     //console.log(range, sceneElement, id, type);
@@ -888,6 +959,7 @@ export class ShotDivisionsComponent implements OnInit {
           SDlistofslugline: [{
           shotId: shotId,
           shotFrom: 'Script',
+          shotScript: this.EncryptService.set(environment.wpsEncryptKey, text),
           shotType: result[0],
           ShotHighlight: this.Title[0],
         }]
@@ -1058,7 +1130,8 @@ export class ShotDivisionsComponent implements OnInit {
           }
         );
     }
-  });
+  }, (reason) => {       
+   });
   }
 
   EditShotDivision(list) {
@@ -1182,6 +1255,10 @@ export class ShotDivisionsComponent implements OnInit {
     });
   }
 
+  displayScript(content, shotScript) {
+    this.shotScript = this.EncryptService.get(environment.wpsEncryptKey, shotScript);
+    this.modalService.open(content, { size: 'lg', centered: true });
+  }
   openFormModal(sluglineid) {
    // console.log(this.scenelistarr);
     var index = [];

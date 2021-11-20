@@ -10,6 +10,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
+import {MatBadgeModule} from '@angular/material/badge';
 import { ProjectdashboardComponent } from './projectdashboard/projectdashboard.component';
 import { MatIconModule } from '@angular/material/icon';
 import { ProjectModalComponent } from './project-modal/project-modal.component';
@@ -105,6 +106,7 @@ import { RemoveProjectComponent } from './remove-project/remove-project.componen
     MatToolbarModule,
     MatRadioModule,
     MatSlideToggleModule,
+    MatBadgeModule,
     MatIconModule,
     MatStepperModule,
     FormsModule,
