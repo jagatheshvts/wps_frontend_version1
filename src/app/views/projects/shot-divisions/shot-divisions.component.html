@@ -198,7 +198,7 @@
                 <label class="listlbl SDdesc">{{list.shotType.ShotDescription}}</label>
               </div>
               <div class="col-md-1">
-                <button type="button" class="butcss3" (click)="displayScript(shotscript, list.shotScript)">VIEW</button>
+                <button type="button" [hidden]="list.shotFrom == 'Non-Script'" class="butcss3" (click)="displayScript(shotscript, list.shotScript)">VIEW</button>
               </div>
               <div class="col-md-2" (click)="EditShotDivision(list)">
                 <label class="listlbl">
