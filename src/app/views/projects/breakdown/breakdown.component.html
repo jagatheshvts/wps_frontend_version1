@@ -164,11 +164,12 @@
                                         <!--<input type="text" [value]="30" style="width: 27px;
                                                         border-radius: 10px 10px 10px 10px;
                                                         height: 18px;  text-align: center;">-->
-                                        {{cast}}
+                                        {{cast.character}}
                                         <!--<input type="text" [value]="20" style="width: 28px;
                                                          border-radius: 10px 10px 10px 10px;
                                                          height: 18px; margin-left: 62px; text-align: center;">-->
-                                        <span class="material-icons" style="font-size: 18px; padding: 2px 10px 0px 0px; float:right;" (click)="deleteCharacter(cast)">delete</span>
+                                        <span class="material-icons" *ngIf="cast.isBreakdownCharacter" style="font-size: 18px; padding: 2px 10px 0px 0px; float:right;" (click)="deleteCharacter(cast.character)">delete</span>
+                                        <span class="material-icons disabled disabledIcon" *ngIf="!cast.isBreakdownCharacter" matTooltip="Not Allowed for Default Characters!" style="font-size: 18px; padding: 2px 10px 0px 0px; float:right;">delete</span>
                                     </li>
                                 </ul>
                             </mat-tab>

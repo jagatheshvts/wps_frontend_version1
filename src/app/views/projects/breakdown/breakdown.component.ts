@@ -150,11 +150,11 @@ export class BreakdownComponent implements OnInit {
     //     this.document_id = params.get('document_id'); 
     // })
     //this.BreakdownService.FetchSceneNameList("5f70c1a22712e3252e8190be", "5f90df22e208ec2826f14df0", '5f65f1dbd07bec2f09f10ac3')
+    this.fetchCharacters();
     this.check();
     this.GetBreakdownData();
     this.fetchscene();
     this.enableClickForTaggedElements();
-    this.fetchCharacters();
     this.navigationService.publishNavigationChange(this.project_id, this.document_id);
 
     // alert('Onload Works!!');
@@ -318,6 +318,7 @@ export class BreakdownComponent implements OnInit {
     const user = this.authService.userValue;
     let scene_id = this.selectedSceneId;
     this.selectedSluglineSynopsis = '';
+    let allSlugChars = [];
     // if (index != 0) {
     //   this.testindex = index;
     // }
@@ -382,7 +383,8 @@ export class BreakdownComponent implements OnInit {
               //Removing Header div from html content
               this.selectedSluglineContent = this.sanitized.bypassSecurityTrustHtml(this.selectedSluglineContent);
               this.selectedSluglineBreakdownReset = this.selectedSlugline['breakdown_reset'];
-              this.selectedSluglineCharacters = this.selectedSlugline['slugline_characters'];
+              let SluglineCharacters = this.selectedSlugline['slugline_characters'];
+              // this.selectedSluglineCharacters = this.selectedSlugline['slugline_characters'];
               this.selectedSluglineElementsDisp = this.selectedSlugline['slugline_elements_disp'];
               this.selectedSluglineElements = this.selectedSlugline['slugline_elements'];
               this.selectedSluglineElementsData = this.selectedSlugline['slugline_elements_data'];
@@ -397,6 +399,24 @@ export class BreakdownComponent implements OnInit {
               }
               //  console.log(this.lineno)
               // this.getLinesCount();
+
+              
+              this.scenesList.forEach(allScnChars => {
+                SluglineCharacters.forEach(SlugChar => {
+                  var characterDataFound = allScnChars.characters.find(e => e.character === SlugChar);
+                  if(characterDataFound) {
+                    allSlugChars.push({
+                      character: SlugChar,
+                      isBreakdownCharacter: characterDataFound.isBreakdownCharacter
+                    });
+                  }
+                });
+                // console.log("Printing Special scenesList: ", allScnChars.characters);
+                // console.log("Printing Special SlugChar: ", SlugChar);
+                
+              });
+
+              this.selectedSluglineCharacters = allSlugChars;
 
               setTimeout(() => {
                 this.calculateNumberOfLines();
@@ -423,7 +443,6 @@ export class BreakdownComponent implements OnInit {
   deleteCharacter(SelectedChar) {
     // CODE TO REMOVE BOTH CHARACTER AND UPDATE CONTENT OF THE CHARACTER
     let SelectedSlugElmnt = this.selectedSluglineElementsData.filter((SlugElmnt)=>(SlugElmnt.elementName.toLowerCase() == SelectedChar));
-    
     this.selectedTagCategory = SelectedSlugElmnt[0].selectedCategory;
     var position = SelectedSlugElmnt[0].position;
     var range = this.getRangeFromPosition(position);
@@ -862,6 +881,7 @@ export class BreakdownComponent implements OnInit {
             //this.userChanged = false;
             this.toastr.success(data.message, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
             this.fetchCharacters();
+            this.GetSceneInfo(this.slCurrIndex);
           }
         }
       );
