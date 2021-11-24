@@ -126,6 +126,12 @@ export class BreakdownComponent implements OnInit {
 
   popupOpened: boolean = false;
 
+  scenesList: any=[];
+  charactersarr: any=[];
+  Finalcharacter: any=[];
+  characterslist: any=[];
+  Finalcharacters: any=[];
+
   excel=[];
 
   // Scenes: any = [];
@@ -148,6 +154,7 @@ export class BreakdownComponent implements OnInit {
     this.GetBreakdownData();
     this.fetchscene();
     this.enableClickForTaggedElements();
+    this.fetchCharacters();
     this.navigationService.publishNavigationChange(this.project_id, this.document_id);
 
     // alert('Onload Works!!');
@@ -232,6 +239,33 @@ export class BreakdownComponent implements OnInit {
   onload() {
     
     var h = document.getElementById('div_content').offsetHeight;
+  }
+
+  // FETCH ALL CHARACTERS IN THE DOCUMENT
+  fetchCharacters() {
+    this.projectService.fetchDocumentsbyid(this.document_id)
+      .subscribe(
+        data => {
+          this.moduleInnerLoading = false;
+          this.scenesList = data.response.scenesList;
+
+          let allCharacters = [];
+          let allCharArry = [];
+
+          for(let eachScChar of this.scenesList) {
+            allCharacters.push(eachScChar.characters);
+          }
+
+          for(let c=0; c<allCharacters.length; c++) {
+            for(let d=0; d<allCharacters[c].length; d++) {
+              allCharArry.push(allCharacters[c][d]);
+            }
+          }
+          
+          this.Finalcharacter = allCharArry;
+
+        })
+
   }
 
 
@@ -385,6 +419,22 @@ export class BreakdownComponent implements OnInit {
     this.GetSceneInfo(this.slCurrIndex);
   }
 
+  // DELETE CHARACTER FROM ELEMENTS
+  deleteCharacter(SelectedChar) {
+    // CODE TO REMOVE BOTH CHARACTER AND UPDATE CONTENT OF THE CHARACTER
+    let SelectedSlugElmnt = this.selectedSluglineElementsData.filter((SlugElmnt)=>(SlugElmnt.elementName.toLowerCase() == SelectedChar));
+    
+    this.selectedTagCategory = SelectedSlugElmnt[0].selectedCategory;
+    var position = SelectedSlugElmnt[0].position;
+    var range = this.getRangeFromPosition(position);
+
+    // UPDATE BREAKDOWN ELEMENT HTML CONTENT  
+    this.onReloadTagElement(null, { range: range, item: SelectedSlugElmnt[0], type: 'Remove', cancel: false });
+
+    // REMOVES ELEMENT FROM SCENES LIST IN DOCUMENT
+    this.updateSceneLevelElementJson({ range: null, item: SelectedSlugElmnt[0], type: 'Remove' });
+  }
+  
   // DELETE PROP FROM ELEMENTS
   deleteElements(SelectedElement, SelectedProp, indxKey) {
 
@@ -549,7 +599,7 @@ export class BreakdownComponent implements OnInit {
   }
 
   public updateSceneLevelElementJson(selectedJson: any) {
-    debugger
+    
     //foo.results.find(item => item.id === 2)
     var selectedSceneList = this.selectedSceneList;
     var selectedCategoryName = this.selectedTagCategory.name.split(" ").join("").toLowerCase();
@@ -737,11 +787,30 @@ export class BreakdownComponent implements OnInit {
       debugger
       // var checkElementTextExist = selectedSceneList["characters"].includes(selectedElementText);
       var checkElementTextExist = selectedSceneList["characters"].some(scene => scene.character === selectedElementText);
-        if (!checkElementTextExist) {
-          if (selectedActionType == "Create" || selectedActionType == "Edit") {
-            selectedSceneList["characters"].push({"character":selectedElementText});
-          }
+      if (!checkElementTextExist) {
+        if (selectedActionType == "Create") {
+          let DescendingArry = this.Finalcharacter.sort((a, b) => b.castId - a.castId);
+          let LastCastId = DescendingArry[0].castId + 1;
+          selectedSceneList["characters"].push(
+            {
+              "castId": LastCastId, 
+              "isBreakdownCharacter": true, 
+              "character":selectedElementText
+            }
+          );
         }
+        if(selectedActionType == "Edit") {
+          selectedSceneList["characters"].push({"character":selectedElementText});
+        }
+      } else {
+        if (selectedActionType == "Remove") {
+          const FoundIndx = selectedSceneList["characters"].findIndex(x => x.character === selectedElementText);
+          // const index = selectedSceneList["characters"].indexOf(selectedElementText);
+            if (FoundIndx > -1) {
+              selectedSceneList["characters"].splice(FoundIndx, 1);
+            }
+        }
+      }
     }
     else 
     {
@@ -792,6 +861,7 @@ export class BreakdownComponent implements OnInit {
           if (data.success == true) {
             //this.userChanged = false;
             this.toastr.success(data.message, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
+            this.fetchCharacters();
           }
         }
       );
@@ -1018,7 +1088,6 @@ export class BreakdownComponent implements OnInit {
         this.onReloadTagElement(null, { range: range, item: sceneElement, type: 'Edit', cancel: false });
         this.updateSceneLevelElementJson({ range: range, item: sceneElement, type: 'Edit' });
       } else if (result.action == "remove") {
-        debugger
         this.onReloadTagElement(null, { range: range, item: sceneElement, type: 'Remove', cancel: false });
         this.updateSceneLevelElementJson({ range: range, item: sceneElement, type: 'Remove' });
       }
@@ -1124,7 +1193,7 @@ export class BreakdownComponent implements OnInit {
     console.log("Printing This: ",this);
     var parentObject = this;
     $(document).on("click", ".with-highlight", function () {
-      debugger
+      
       var currentElementId = $(this).attr('id');
       
       var selectedSluglineList = parentObject.selectedSlugline;

@@ -103,8 +103,9 @@ export class CharactercastComponent implements OnInit {
             }
           }
           
+          this.Finalcharacter = allCharArry.sort((a, b) => a.castId - b.castId);    // SORTED CHARACTERS
           // this.charactersarr = this.scenesList[0].characters;
-          this.Finalcharacter = allCharArry;
+          // this.Finalcharacter = allCharArry;   // NO SORTING
 
           // this.Finalcharacter.forEach((artist) => {
           //   if(artist.artistdetails) {
