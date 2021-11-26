@@ -763,6 +763,7 @@ export class StoryeditorComponent {
                 sluglineTempObject["shotdivisions_reset"] = "Y";      
                 if (sluglineTempObject["slugline_elements"].length > 0 || sluglineTempObject["slugline_elements_data"].length > 0) {
                   sluglineTempObject["breakdown_reset"] = "Y";                  
+                  sluglineTempObject["slugline_elements_disp"] = [];
                   sluglineTempObject["slugline_elements"] = [];
                   sluglineTempObject["slugline_elements_data"] = [];
                 }                
@@ -848,6 +849,7 @@ export class StoryeditorComponent {
                   sluglineTempObject["shotdivisions_reset"] = "Y";
                   if (sluglineTempObject["slugline_elements"].length > 0 || sluglineTempObject["slugline_elements_data"].length > 0) {
                     sluglineTempObject["breakdown_reset"] = "Y";
+                    sluglineTempObject["slugline_elements_disp"] = [];
                     sluglineTempObject["slugline_elements"] = [];
                     sluglineTempObject["slugline_elements_data"] = [];
                   }

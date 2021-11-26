@@ -20,6 +20,9 @@ export class AuthService {
     ) {
         this.userSubject = new BehaviorSubject<User>(JSON.parse(localStorage.getItem('user')));
         this.user = this.userSubject.asObservable();
+        
+        // AUTO-LOGOUT
+        // this.autoLogout();
     }
 
     public get userValue(): User {
@@ -57,6 +60,12 @@ export class AuthService {
             }
         }));
     }
+
+    // TIME INTERVAL
+    autoLogout(){
+        // console.log("It Works!!");
+    }
+
     logout() {
         // remove user from local storage and set current user to null
         localStorage.removeItem('user');
