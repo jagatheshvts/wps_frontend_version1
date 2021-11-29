@@ -49,6 +49,7 @@ export class EditorComponent implements OnInit {
   popupOpened: boolean = false;
   compscenes: any;
   BindImport: string = "";
+  firstFileImport: boolean = true;
 
   documentData: any = [];
   documentLockStatus: any = "";
@@ -487,76 +488,63 @@ export class EditorComponent implements OnInit {
   fileImportSelected(anyObject: any) {
     this.moduleInnerLoading = true;
   }
-  BindImportData(GetImportData) {
-
-
-    this.moduleInnerLoading = true;
-    var Datas = GetImportData.FinalDraft.Content[0].Paragraph;
-    // console.log("GetImportData", Datas)
-
-    var divID0 = uuid.v4();
-    this.BindImport = '<div class="divblottype_6" data-block="scenetitle" id="ST_'+divID0+'" data-scenetitle="1">Scene Heading 1</div>'
-
-    Datas.forEach((element, index) => {
-
-      var arrrdata = [];
-      arrrdata.push(element);
-      var divID = uuid.v4();
-      let checkKeyPresenceInArray = key => arrrdata.some(obj => Object.keys(obj).includes(key));
-      var isKeyPresent = checkKeyPresenceInArray('Text')
-      // console.log(isKeyPresent);
-      
-
-
-      if (element.$.Type == "Scene Heading") {
-        if (isKeyPresent) {
-          // console.log(element.$.Number);
-          this.BindImport += '<div class="divblottype_0" data-block="slugline" id="SL_' + index + '_' + divID + '" data-sceneslugnumber="1.'+element.$.Number+'" data-slugline="'+element.$.Number+'">' + element.Text[0] + '</div>';
-
-          // this.BindImport += '<div class="divblottype_0" data-block="slugline" id="' + divID + '" data-sceneslugnumber="1.1" data-slugline="1">' + element.Text[0] + '</div>';
-        }
-      }
-
-      // var actionBlockContents = '';
-      if (element.$.Type == "Action") {
-        // debugger
-        if (isKeyPresent) {
-          this.BindImport += '<div class="divblottype_1" data-block="action" id="A_' + index + '_' + divID + '">' + element.Text[0] + '</div>';
-        }
-      }
-      // this.BindImport += actionBlockContents;
-      if (element.$.Type == "Character") {
-        if (isKeyPresent) {
-          this.BindImport += '<div class="divblottype_2" data-block="character" id="C_' + index + '_' + divID + '">' + element.Text[0] + '</div>';
-        }
-      }
-      if (element.$.Type == "Dialogue") {
-        if (isKeyPresent) {
-          this.BindImport += '<div class="divblottype_4" data-block="dialogue" id="D_' + index + '_' + divID + '">' + element.Text[0] + '</div>';
-        }
-      }
-      // if (element.$.Type == "") {
-      //   this.BindImport += '<div class="divblottype_0" data-block="slugline" id="1b35f666-aecc-41a0-aad6-e72ea487614e" data-slugline="1">INT. VIJAY TV SET - DAY</div>';
-      // }
-      // if (element.$.Type == "") {
-      //   this.BindImport += '<div class="divblottype_0" data-block="slugline" id="1b35f666-aecc-41a0-aad6-e72ea487614e" data-slugline="1">INT. VIJAY TV SET - DAY</div>';
-      // }
-      //  if (element.$.Type == "") {
-      //   this.BindImport += '<div class="divblottype_0" data-block="slugline" id="1b35f666-aecc-41a0-aad6-e72ea487614e" data-slugline="1">INT. VIJAY TV SET - DAY</div>';
-      // }
-      // if (element.$.Type == "") {
-      //   this.BindImport += '<div class="divblottype_0" data-block="slugline" id="1b35f666-aecc-41a0-aad6-e72ea487614e" data-slugline="1">INT. VIJAY TV SET - DAY</div>';
-      // }
-    });
-
-    //console.log("Imported HTML -----------> ", this.BindImport);
-    this.editorContent = this.BindImport;
-    this.moduleInnerLoading = false;
-
+  checkKeyPresenceInArray(arrData, key) {
+    return arrData.some(obj => Object.keys(obj).includes(key));
   }
 
-
-
-
-
+  isNullOrUndefined(value) {
+    return (value == null || value == undefined || value == "");
+  }
+  getSluglineImportText(element) {
+    let sluglineImportText = "";
+    if(typeof element.Text[0] == "string") {
+      return element.Text[0];
+    }
+    else if(typeof element.Text[0] == "object" && Object.keys(element.Text).length > 0) { //revisionID processing
+      element.Text.filter((item)=> {
+        if(!this.isNullOrUndefined(item?._))
+          return sluglineImportText += item?._;
+      });
+      return sluglineImportText;
+    }
+    else {
+      return element.Text[0];
+    }
+  }
+  BindImportData(GetImportData) {
+    this.moduleInnerLoading = true;    
+    var importData = GetImportData.FinalDraft.Content[0].Paragraph;
+    this.BindImport = '<div class="divblottype_6" data-block="scenetitle" id="ST_' + uuid.v4() + '" data-scenetitle="1">Scene Heading 1</div>'
+    
+    importData.forEach((element, index) => {
+      var data = [];
+      data.push(element);
+      var divID = uuid.v4();
+      // let checkKeyPresenceInArray = key => arrrdata.some(obj => Object.keys(obj).includes(key));
+     // var isKeyPresent = this.checkKeyPresenceInArray(data, 'Text');
+      if (Object.keys(data[0]).includes("Text")) {
+        let curText = this.getSluglineImportText(element);
+        if (element.$.Type == "Scene Heading") {
+          this.BindImport += '<div class="divblottype_0" data-block="slugline" id="SL_' + index + '_' + divID + '" data-sceneslugnumber="1.' + element.$.Number + '" data-slugline="' + element.$.Number + '">' + curText + '</div>';
+        }
+        else if (element.$.Type == "Action") {
+          this.BindImport += '<div class="divblottype_1" data-block="action" id="A_' + index + '_' + divID + '">' + curText + '</div>';
+        }
+        else if (element.$.Type == "Character") {
+          this.BindImport += '<div class="divblottype_2" data-block="character" id="C_' + index + '_' + divID + '">' + curText + '</div>';
+        }
+        else if (element.$.Type == "Dialogue") {
+          this.BindImport += '<div class="divblottype_4" data-block="dialogue" id="D_' + index + '_' + divID + '">' + curText + '</div>';
+        }
+      }
+    });
+    this.editorContent = this.BindImport;
+    setTimeout(() => { //to display the slugline numbers from the imported file
+      if(!this.firstFileImport) {
+        StoryeditorComponent.checkScriptFormat(this.editorComponentInstance.editorInstance.quillEditor, 'onSelectionChange', true);
+      }
+      this.firstFileImport = false;
+      this.moduleInnerLoading = false;
+    }, 10);   
+  }
 }
