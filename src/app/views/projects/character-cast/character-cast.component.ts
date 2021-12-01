@@ -97,11 +97,21 @@ export class CharactercastComponent implements OnInit {
             allCharacters.push(eachScChar.characters);
           }
 
+          // console.log("Printing All Caharacters: ", allCharacters);
+
+          var TotalCharacters = [];
           for(let c=0; c<allCharacters.length; c++) {
             for(let d=0; d<allCharacters[c].length; d++) {
-              allCharArry.push(allCharacters[c][d]);
+              var characterDataFound = TotalCharacters.find(e => e.character === allCharacters[c][d].character);
+              // console.log("Printing Character Found: ",allCharacters[c][d].character+' @ '+characterDataFound);
+              if(!characterDataFound) {
+                allCharArry.push(allCharacters[c][d]);
+                TotalCharacters.push(allCharacters[c][d]);
+              }
+              // selectedSluglineList["slugline_elements_data"].splice(elementDataIndex, 1);
             }
           }
+          // console.log("Printing Total Characters: ", TotalCharacters);
           
           this.Finalcharacter = allCharArry.sort((a, b) => a.castId - b.castId);    // SORTED CHARACTERS
           // this.charactersarr = this.scenesList[0].characters;

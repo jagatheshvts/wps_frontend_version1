@@ -19,6 +19,12 @@
 .full-width { width: 100%; }
 .width-75 { width: 75%; }
 
+.bckbtn{
+    margin-right: 15px;
+    outline: none !important;
+    border: none !important;
+}
+
 ::ng-deep ngb-modal-backdrop, 
 ::ng-deep ngb-modal-window {
     z-index: 999 !important;

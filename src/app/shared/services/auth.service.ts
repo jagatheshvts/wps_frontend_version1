@@ -4,9 +4,14 @@ import { Location } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
 import { environment } from '@environments/environment';
 import { User } from '../models/user';
+
+const MINUTES_UNITL_AUTO_LOGOUT = 30 // 60 in mins
+const CHECK_INTERVAL = 15000 // in ms
+const STORE_KEY =  'lastAction';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
@@ -16,13 +21,16 @@ export class AuthService {
     constructor(
         private router: Router,
         private http: HttpClient,
-        private location:Location
+        private location:Location,
+        private modalService: NgbModal,
     ) {
         this.userSubject = new BehaviorSubject<User>(JSON.parse(localStorage.getItem('user')));
         this.user = this.userSubject.asObservable();
         
         // AUTO-LOGOUT
         // this.autoLogout();
+        this.initListener();
+        this.initInterval();
     }
 
     public get userValue(): User {
@@ -61,9 +69,42 @@ export class AuthService {
         }));
     }
 
+    public getLastAction() {
+        return parseInt(localStorage.getItem(STORE_KEY));
+    }
+    public setLastAction(lastAction: number) {
+        localStorage.setItem(STORE_KEY, lastAction.toString());
+    }
+    initListener() {
+        document.body.addEventListener('click', () => this.reset());
+        document.body.addEventListener('mouseover',()=> this.reset());
+        document.body.addEventListener('mouseout',() => this.reset());
+        document.body.addEventListener('keydown',() => this.reset());
+        document.body.addEventListener('keyup',() => this.reset());
+        document.body.addEventListener('keypress',() => this.reset());
+    }
+    reset() {
+        this.setLastAction(Date.now());
+    }
+
     // TIME INTERVAL
+    initInterval() {
+        setInterval(() => {
+            // this.autoLogout();
+        }, CHECK_INTERVAL);
+    }
     autoLogout(){
         // console.log("It Works!!");
+        const now = Date.now();
+        const timeleft = this.getLastAction() + MINUTES_UNITL_AUTO_LOGOUT * 60 * 1000;
+        const diff = timeleft - now;
+        const isTimeout = diff < 0;
+        console.log(diff);
+        if(isTimeout){
+            // let StatusMsg = "Auto-Logout Initiated!";
+            // console.log("Auto-Logout Initiated!");
+            // const revmodal = this.modalService.open(StatusMsg);
+        }
     }
 
     logout() {

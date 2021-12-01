@@ -10,9 +10,10 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
-import {MatBadgeModule} from '@angular/material/badge';
+import { MatBadgeModule } from '@angular/material/badge';
 import { ProjectdashboardComponent } from './projectdashboard/projectdashboard.component';
 import { MatIconModule } from '@angular/material/icon';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { ProjectModalComponent } from './project-modal/project-modal.component';
 import { DocumentsComponent } from './documents/documents.component';
 //import { ShotdivisionComponent} from './shotdivision/shotdivision.component';
@@ -67,6 +68,7 @@ import { CallsheetTemplateComponent } from './callsheet/callsheet-template/calls
 import { CallsheetPopupComponent } from './shooting-schedule/callsheet-popup/callsheet-popup.component';
 import { TempcallsheetComponent } from './shooting-schedule/tempcallsheet/tempcallsheet.component';
 import { RemoveProjectComponent } from './remove-project/remove-project.component';
+import { SendOtpComponent } from './send-otp/send-otp.component';
 //import { MatMomentDateModule } from "@angular/material-moment-adapter";
 // import { BreakdownsummaryComponent } from './breakdownsummary/breakdownsummary.component';
 // import { CeilPipe } from '../../../app/ceil.pipe';
@@ -83,7 +85,7 @@ import { RemoveProjectComponent } from './remove-project/remove-project.componen
      ElementsComponent, ProjectModalComponent,
       ProjectdashboardComponent, DocumentsComponent,
       ShotDivisionsComponent, ShotpopupComponent, ElementPopupComponent,
-      BreakdownComponent, ShootingModalComponent, SortPipe, BreakdownsummaryComponent, CrewlistComponent, ShootingPopupComponent, SluglineClonePopupComponent, BudgetPlanningComponent, PlanningPopupComponent, AssignLocationComponent, ShootLocationsComponent, CharactercastComponent, EditCategoryPopoverComponent, ShotlistsummaryComponent, CallsheetComponent, CallsheetTemplateComponent, CallsheetPopupComponent, TempcallsheetComponent, RemoveProjectComponent],
+      BreakdownComponent, ShootingModalComponent, SortPipe, BreakdownsummaryComponent, CrewlistComponent, ShootingPopupComponent, SluglineClonePopupComponent, BudgetPlanningComponent, PlanningPopupComponent, AssignLocationComponent, ShootLocationsComponent, CharactercastComponent, EditCategoryPopoverComponent, ShotlistsummaryComponent, CallsheetComponent, CallsheetTemplateComponent, CallsheetPopupComponent, TempcallsheetComponent, RemoveProjectComponent, SendOtpComponent],
 
 
   // @NgModule({
@@ -108,6 +110,7 @@ import { RemoveProjectComponent } from './remove-project/remove-project.componen
     MatSlideToggleModule,
     MatBadgeModule,
     MatIconModule,
+    MatProgressSpinnerModule,
     MatStepperModule,
     FormsModule,
     DragDropModule,

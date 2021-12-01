@@ -38,11 +38,43 @@
               <mat-icon>upload</mat-icon>
               <span>UPLOAD COVER IMAGE</span>
           </button>
-          <button mat-menu-item class="buttons-2" [disabled]="!project.isActive" (click)="removeProject(project._id, project.projectname)">
+          <button mat-menu-item class="buttons-2" [satPopoverAnchor]="PopoverToSendOTP" (click)="PopoverToSendOTP.open()" [disabled]="!project.isActive" >
               <mat-icon>remove_circle_outline</mat-icon>
               <span>REMOVE PROJECT</span>
           </button>
         </mat-menu>
+
+        <sat-popover #PopoverToSendOTP hasBackdrop [autoFocus]="false">
+          <div class="panel-default">
+            <div class="row">
+              <div class="col-md-12">
+                <h1>Required Authentication!</h1>
+                <h3 class="text-grey-dark">OTP Authentication is Required to Remove Project. Please confirm to receive OTP at your registered email.</h3>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-12 custom-border">
+                <h3 class="m-t-15">Note: Deleting the Project will remove all related Scripts. You may not be able to recover the Scripts and other items related to the Project.</h3>
+                <label class="checkbox checkbox-outline-light">
+                  <input type="checkbox" name="agreeStatus" [(ngModel)]="isAgreed" (click)="agreeTerms(isAgreed)">
+                  <span class="font-12 text-grey-dark">Agree</span>
+                  <span class="checkmark"></span>
+                </label>
+              </div>
+            </div>
+            <div class="row pull-right m-t-20 m-r-0">
+              <button mat-button class="bckbtn" (click)="PopoverToSendOTP.close()">Cancel</button>
+              <button class="butcss1" *ngIf="isAgreed" (click)="removeProject(project._id, project.projectname)">
+                  <!-- <span *ngIf="loading" class="spinner-border spinner-border-sm mr-1"></span> -->
+                  Send OTP 
+              </button>
+              <button class="butcss1 disabled" *ngIf="!isAgreed">
+                  Send OTP 
+              </button>
+            </div>
+          </div>
+        </sat-popover>
+        
       </div>
 
       <div class="avatar box-shadow-1 mb-2" style="border-radius: 50% !important;">

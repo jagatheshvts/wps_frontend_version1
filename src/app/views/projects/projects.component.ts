@@ -1,10 +1,11 @@
 import { ProjectdashboardComponent } from './projectdashboard/projectdashboard.component';
-import { Component, OnInit,Input, Output, EventEmitter, Injectable } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter, Injectable, NgModuleRef, ViewChild } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { AuthService } from '@app/shared/services/auth.service';
 import { ProjectService } from '@app/shared/services/project.service';
 import { ProjectModalComponent } from './project-modal/project-modal.component';
 import { RemoveProjectComponent } from './remove-project/remove-project.component';
+import { SendOtpComponent } from './send-otp/send-otp.component';
 import { Router, NavigationExtras, ActivatedRoute } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 // import {SidebarLargeComponent} from '@app/shared/components/layouts/admin-layout-sidebar-large/sidebar-large/sidebar-large.component.ts';
@@ -45,6 +46,11 @@ export class ProjectsComponent implements OnInit {
   project_id: string = null;
   document_id: string = null;
   userId: string = null;
+
+  sendOTP: boolean = false;
+  isAgreed: boolean = false;
+
+  @ViewChild('PopoverToSendOTP') popover;
 
   constructor(
     private modalService: NgbModal,
@@ -233,8 +239,16 @@ export class ProjectsComponent implements OnInit {
     );
   }
 
+  // AGREE TERMS
+  agreeTerms(isAgreed) {
+    this.isAgreed = isAgreed;
+  }
+
   // REMOVE PROJECT WITH OTP
   removeProject(projectId, projectName) {
+    this.popover.close();
+    
+    // CODE TO SEND OTP TO REGISTERED EMAIL
     let ProjectName = projectName.toUpperCase();
     this.projectService.sendProjectRemoveOTP(projectId, ProjectName, this.userId).
     subscribe(
@@ -243,6 +257,7 @@ export class ProjectsComponent implements OnInit {
         
         const modalRef = this.modalService.open(RemoveProjectComponent, { ariaLabelledBy: 'modal-basic-title', size: 'lg' });
         modalRef.componentInstance.projectId = projectId;
+        modalRef.componentInstance.IsOTPSent = true;
         modalRef.result.then((result) => {
           this.getAllProjects();
         }, (reason) => {
@@ -253,7 +268,25 @@ export class ProjectsComponent implements OnInit {
       error => {
         this.toastr.error('Incorrect Details', 'Oops!', { timeOut: 3000, closeButton: true, progressBar: true });
         this.loading = false;
-      });
+      }
+    );
+
+    // const modalRef = this.modalService.open(SendOtpComponent, { ariaLabelledBy: 'modal-basic-title', size: 'lg' });
+    // modalRef.componentInstance.titleTxt = "Required Authentication!";
+    // modalRef.componentInstance.displayTxt = "OTP Authentication is Required to Remove Project. Please confirm to receive OTP at your registered email.";
+    // modalRef.result.then((result) => {
+    //   if(result){
+    //     console.log(result);
+    //     if(result.SubmitStatus) {
+    //       this.sendOTP = true;
+              // UNABLE TO CALL ANOTHER MODAL POPUP ON CLOSE OF A MODAL POPUP 
+    //     }        
+    //   }
+    // }, (reason) => {
+    //   console.log('Err!', reason);
+    //   this.sendOTP = false;
+    // });
+
   }
 
 //   handleFileInput(files: FileList) {

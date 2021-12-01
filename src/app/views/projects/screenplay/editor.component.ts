@@ -489,7 +489,7 @@ export class EditorComponent implements OnInit {
   }
   BindImportData(GetImportData) {
 
-
+    debugger
     this.moduleInnerLoading = true;
     var Datas = GetImportData.FinalDraft.Content[0].Paragraph;
     // console.log("GetImportData", Datas)

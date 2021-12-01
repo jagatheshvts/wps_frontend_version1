@@ -1118,3 +1118,12 @@ background-color:#ffffff;
 .disabledIcon {
   cursor: no-drop;
 }
+.module-spinner {
+  position: absolute;
+  top: 20%;
+  left: 45%;
+}
+
+// CONTROL SPINNER SIZE
+.mat-spinner,
+.mat-spinner svg { width: 30px !important; height: 30px !important; }

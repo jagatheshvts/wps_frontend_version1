@@ -18,10 +18,13 @@ export class RemoveProjectComponent implements OnInit {
     private toastr: ToastrService
   ) { }
 
+  IsOTPVerified: boolean = false;
+
   otpForm: FormGroup;
   otpSubmitted = false; 
 
   @Input() projectId: any;
+  @Input() IsOTPSent: any;
 
   ngOnInit(): void {
     this.otpForm = this.formBuilder.group({
