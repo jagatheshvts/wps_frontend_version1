@@ -968,7 +968,7 @@ export class StoryeditorComponent {
             if (blockType == "character") {
               let characterName = domNodeObject.innerHTML.replace(/(<([^>]+)>)/gi, "").toLowerCase();
               console.log("Printing CharacterName: ", characterName);
-              if (!characterName.includes('(v.o.)')) { 
+              if (!characterName.toLocaleLowerCase().includes('(v.o.)') && !characterName.toLocaleLowerCase().includes('(vo)')) { 
                 if (sluglineCharacterTempArray.indexOf(characterName) === -1) {
                   sluglineCharacterTempArray.push(characterName);
                 }
@@ -2395,7 +2395,7 @@ export class StoryeditorComponent {
         processSplit(' and ');
       }
       else {
-        if(result.characterAp == "(V.O.)")
+        if(result.characterAp == "(V.O.)" || result.characterAp.toLocaleLowerCase() == "(vo)")
         {
           addChar(c, false);
         }
