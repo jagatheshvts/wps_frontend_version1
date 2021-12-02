@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, AfterViewChecked } from '@angular/core';
 
 import { ProjectService } from '@app/shared/services/project.service';
 
@@ -30,7 +30,7 @@ declare var $: any;
   templateUrl: './editor.component.html',
   styleUrls: ['./editor.component.css']
 })
-export class EditorComponent implements OnInit {
+export class EditorComponent implements OnInit, AfterViewChecked {
 
   @ViewChild(StoryeditorComponent, { static: false }) editorComponentInstance: StoryeditorComponent;
 
@@ -482,6 +482,13 @@ export class EditorComponent implements OnInit {
       parentObject.openrevision(currentElementId, parentSluglineId, parentSceneId, currentElementHTML);
     });
   }
+
+  ngAfterViewChecked() {  
+    if(!this.firstFileImport) {
+      console.log("firstFileImport", this.firstFileImport);
+      StoryeditorComponent.checkScriptFormat(this.editorComponentInstance.editorInstance.quillEditor, 'onSelectionChange', true);
+    }
+  }
   ngOnDestroy() {
     //console.log("ngOnDestroy called");
     $(document).off('click.revisionevent', '#screenPlayEditorDiv div.divblottype_1, #screenPlayEditorDiv div.divblottype_4');
@@ -541,13 +548,10 @@ export class EditorComponent implements OnInit {
       }
     });
     this.editorContent = this.BindImport;
-    setTimeout(() => { //to display the slugline numbers from the imported file
-      if(!this.firstFileImport) {
-        StoryeditorComponent.checkScriptFormat(this.editorComponentInstance.editorInstance.quillEditor, 'onSelectionChange', true);
-      }
+    setTimeout(() => { //to display the slugline numbers from the imported file     
       this.firstFileImport = false;
       this.moduleInnerLoading = false;
-    }, 10);   
+    }, 100);   
   }
 
   // PRINTING SCRIPT

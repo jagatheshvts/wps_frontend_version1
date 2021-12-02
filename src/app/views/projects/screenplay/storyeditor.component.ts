@@ -968,7 +968,7 @@ export class StoryeditorComponent {
             if (blockType == "character") {
               let characterName = domNodeObject.innerHTML.replace(/(<([^>]+)>)/gi, "").toLowerCase();
               console.log("Printing CharacterName: ", characterName);
-              if (!characterName.includes('(v.o.)')) { 
+              if (!characterName.toLocaleLowerCase().includes('(v.o.)') && !characterName.toLocaleLowerCase().includes('(vo)')) { 
                 if (sluglineCharacterTempArray.indexOf(characterName) === -1) {
                   sluglineCharacterTempArray.push(characterName);
                 }
@@ -2241,7 +2241,7 @@ export class StoryeditorComponent {
     //console.log("getSluglineHeadingInfo==>" + name);
     var result = { sluglineScript: "", sluglineType: "", dayTime: "", location: "", exactTime: "" };
     if (name === '') { return result; }
-    var s = name.toLowerCase().trim().replace('\t', '').replace('\n', '').replace('  ', ' ').replace(/â€”/g, '-').replace(/â€“/, '-').replace(/--/, '-').replace(/\t/g, ' ').replace(/\u00A0/g, ' ').replace(/'/g, 'â€™').replace(/\((.*?)\)/, '').trim().replace(/-$/, '').trim();
+    var s = name.toLowerCase().trim().replace('\t', '').replace('\n', '').replace('  ', ' ').replace(/â€”/g, '-').replace(/â€“/, '-').replace(/--/, '-').replace(/\t/g, ' ').replace(/\u00A0/g, ' ').replace(/â€™/g, '\'').replace(/\((.*?)\)/, '').trim().replace(/-$/, '').trim();
     //check if day is sep by ', '
     for (var prop in StoryeditorComponent.ListsDayTime) {
       var l = StoryeditorComponent.ListsDayTime[prop];
@@ -2395,7 +2395,7 @@ export class StoryeditorComponent {
         processSplit(' and ');
       }
       else {
-        if(result.characterAp == "(V.O.)")
+        if(result.characterAp == "(V.O.)" || result.characterAp.toLocaleLowerCase() == "(vo)")
         {
           addChar(c, false);
         }
