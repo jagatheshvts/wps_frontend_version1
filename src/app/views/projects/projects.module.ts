@@ -14,6 +14,7 @@ import { MatBadgeModule } from '@angular/material/badge';
 import { ProjectdashboardComponent } from './projectdashboard/projectdashboard.component';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatDividerModule } from '@angular/material/divider';
 import { ProjectModalComponent } from './project-modal/project-modal.component';
 import { DocumentsComponent } from './documents/documents.component';
 //import { ShotdivisionComponent} from './shotdivision/shotdivision.component';
@@ -69,6 +70,7 @@ import { CallsheetPopupComponent } from './shooting-schedule/callsheet-popup/cal
 import { TempcallsheetComponent } from './shooting-schedule/tempcallsheet/tempcallsheet.component';
 import { RemoveProjectComponent } from './remove-project/remove-project.component';
 import { SendOtpComponent } from './send-otp/send-otp.component';
+import { CloneDocumentComponent } from './documents/clone-document/clone-document.component';
 //import { MatMomentDateModule } from "@angular/material-moment-adapter";
 // import { BreakdownsummaryComponent } from './breakdownsummary/breakdownsummary.component';
 // import { CeilPipe } from '../../../app/ceil.pipe';
@@ -85,7 +87,7 @@ import { SendOtpComponent } from './send-otp/send-otp.component';
      ElementsComponent, ProjectModalComponent,
       ProjectdashboardComponent, DocumentsComponent,
       ShotDivisionsComponent, ShotpopupComponent, ElementPopupComponent,
-      BreakdownComponent, ShootingModalComponent, SortPipe, BreakdownsummaryComponent, CrewlistComponent, ShootingPopupComponent, SluglineClonePopupComponent, BudgetPlanningComponent, PlanningPopupComponent, AssignLocationComponent, ShootLocationsComponent, CharactercastComponent, EditCategoryPopoverComponent, ShotlistsummaryComponent, CallsheetComponent, CallsheetTemplateComponent, CallsheetPopupComponent, TempcallsheetComponent, RemoveProjectComponent, SendOtpComponent],
+      BreakdownComponent, ShootingModalComponent, SortPipe, BreakdownsummaryComponent, CrewlistComponent, ShootingPopupComponent, SluglineClonePopupComponent, BudgetPlanningComponent, PlanningPopupComponent, AssignLocationComponent, ShootLocationsComponent, CharactercastComponent, EditCategoryPopoverComponent, ShotlistsummaryComponent, CallsheetComponent, CallsheetTemplateComponent, CallsheetPopupComponent, TempcallsheetComponent, RemoveProjectComponent, SendOtpComponent, CloneDocumentComponent],
 
 
   // @NgModule({
@@ -111,6 +113,7 @@ import { SendOtpComponent } from './send-otp/send-otp.component';
     MatBadgeModule,
     MatIconModule,
     MatProgressSpinnerModule,
+    MatDividerModule,
     MatStepperModule,
     FormsModule,
     DragDropModule,

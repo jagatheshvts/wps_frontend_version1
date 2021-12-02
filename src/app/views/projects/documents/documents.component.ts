@@ -9,6 +9,7 @@ import { DatePipe } from '@angular/common';
 import { ProjectService } from '@app/shared/services/project.service';
 import { AuthService } from '@app/shared//services/auth.service';
 import * as $ from 'jquery';
+import { CloneDocumentComponent } from './clone-document/clone-document.component';
 import { DocumentEditorComponent, PrintService } from '@syncfusion/ej2-angular-documenteditor';
 import {
   NavigationService,
@@ -305,6 +306,11 @@ fetchDocumentDetails(documentId) {
       }
     }
   );
+}
+
+// CLONE DOCUMENT
+cloneDocument(projectId, documentId) {
+  const cloneModal = this.modalService.open(CloneDocumentComponent, {ariaLabelledBy: 'modal-basic-title', size: 'lg'});
 }
 
 // REMOVE DOCUMENT

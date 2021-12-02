@@ -1,10 +1,12 @@
 ﻿import { Injectable } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { Location } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { SendOtpComponent } from '@app/views/projects/send-otp/send-otp.component';
 
 import { environment } from '@environments/environment';
 import { User } from '../models/user';
@@ -90,7 +92,7 @@ export class AuthService {
     // TIME INTERVAL
     initInterval() {
         setInterval(() => {
-            // this.autoLogout();
+            this.autoLogout();
         }, CHECK_INTERVAL);
     }
     autoLogout(){
@@ -101,9 +103,11 @@ export class AuthService {
         const isTimeout = diff < 0;
         console.log(diff);
         if(isTimeout){
-            // let StatusMsg = "Auto-Logout Initiated!";
-            // console.log("Auto-Logout Initiated!");
-            // const revmodal = this.modalService.open(StatusMsg);
+            this.logout();
+            /* 
+            const removeModal = this.modalService.open(SendOtpComponent, { ariaLabelledBy: 'modal-basic-title', size: 'lg' });
+            removeModal.componentInstance.titleTxt = "Session is about to Expire!";
+            removeModal.componentInstance.displayTxt = "It appears no action performed for last "+MINUTES_UNITL_AUTO_LOGOUT+" mins. Your Session will expire in 60 seconds."; */
         }
     }
 

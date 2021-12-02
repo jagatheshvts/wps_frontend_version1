@@ -186,6 +186,10 @@
                                                 <mat-icon>share</mat-icon>
                                                 <span>SHARE DOCUMENT</span>
                                             </button>
+                                            <button *ngIf="document.documentstatus" mat-menu-item class="buttons-2" (click)="cloneDocument(project_id, document._id)">
+                                                <mat-icon>file_copy</mat-icon>
+                                                <span>CLONE DOCUMENT</span>
+                                            </button>
                                             <button *ngIf="document.documentstatus" mat-menu-item class="buttons-2" (click)="removeDocument(project_id, document._id)">
                                                 <mat-icon>remove_circle_outline</mat-icon>
                                                 <span>REMOVE DOCUMENT</span>
