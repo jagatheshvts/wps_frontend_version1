@@ -181,6 +181,7 @@ export class EditorComponent implements OnInit, AfterViewChecked {
               this.scenesList = scenesList;
               this.compscenes = scenesList;
               //console.log(scenesList);
+              
               this.editorContent = "";
               if (this.scenesList != undefined) {
                 if (this.scenesList.length > 0) {
@@ -234,7 +235,7 @@ export class EditorComponent implements OnInit, AfterViewChecked {
   saveScenes(scenesObject: any) {
     //console.log("saveScenes function in editor comp");
     //console.log(this.compscenes, scenesObject);
-    //debugger
+    debugger
     this.compscenes.forEach((element, index) => {
       //console.log("scenesList :", element.scene_body);
       //console.log("scenesObject :", scenesObject[index].scene_body);

@@ -9,7 +9,7 @@
     <div class="row">
         <div class="col-md-5 text-center">
             <p class="font-12 custom-min-height-70">Copy the Script only and Start Break down your Script, Plan your Shots, Schedule your Shoot. </p>
-            <button class="btncss">
+            <button class="btncss" (click)="cloneDocument('script_only')">
                 <b style="font-size: 18px;">CLONE</b> <br/> <p style="font-size: 14px; color: #ffffffdb; margin-bottom: 0px;">Script Only</p>
             </button>
             <!-- <mat-divider [vertical]="true" class="full-height custom-center-margin"></mat-divider> -->
@@ -19,7 +19,7 @@
         </div>
         <div class="col-md-5 text-center">
             <p class="font-12 custom-min-height-70">Copy the entire document and all related stuffs. Includes Breakdowns, Shot lists, Shooting Schedule, Call Sheets</p>
-            <button class="btncss">
+            <button class="btncss" (click)="cloneDocument('includes_breakdowns')">
                 <b style="font-size: 18px;">CLONE</b> <br/> <p style="font-size: 14px; color: #ffffffdb; margin-bottom: 0px;">with Break downs</p>
             </button>
         </div>

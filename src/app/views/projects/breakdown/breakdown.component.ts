@@ -375,9 +375,11 @@ export class BreakdownComponent implements OnInit {
               //Removing Header div from html content   
               this.selectedSluglineContent = this.removeHeaderDiv(this.selectedSlugline['slugline_breakdown_htmlcontent']);
 
-              if(this.selectedSlugline['slugline_synopsis'].content) {
-                if(this.selectedSlugline['slugline_synopsis'].content.en) {
-                  this.selectedSluglineSynopsis = this.removeHeaderDiv(this.selectedSlugline['slugline_synopsis'].content.en);
+              if(this.selectedSlugline['slugline_synopsis']) {
+                if(this.selectedSlugline['slugline_synopsis'].content) {
+                  if(this.selectedSlugline['slugline_synopsis'].content.en) {
+                    this.selectedSluglineSynopsis = this.removeHeaderDiv(this.selectedSlugline['slugline_synopsis'].content.en);
+                  }
                 }
               } 
       
@@ -388,9 +390,11 @@ export class BreakdownComponent implements OnInit {
               for(var sc = 1; sc <= this.AllSceneCount.length; sc++) {
                 // let SceneNumber = this.AllSceneCount[sc].scene_heading.numbering;
                 for(var sy = 0; sy < SluglineCount; sy++) {
-                  if(Sluglines[sy]['slugline_synopsis'].content) {
-                    if(Sluglines[sy]['slugline_synopsis'].content.en) {
-                      this.sluglinesList[sy].SluglineSynopsis = this.removeHeaderDiv( Sluglines[sy]['slugline_synopsis'].content.en);
+                  if(Sluglines[sy]['slugline_synopsis']) {
+                    if(Sluglines[sy]['slugline_synopsis'].content) {
+                      if(Sluglines[sy]['slugline_synopsis'].content.en) {
+                        this.sluglinesList[sy].SluglineSynopsis = this.removeHeaderDiv( Sluglines[sy]['slugline_synopsis'].content.en);
+                      }
                     }
                   }
                   this.sluglinesList[sy].SceneNumber = sc;
@@ -399,8 +403,6 @@ export class BreakdownComponent implements OnInit {
               console.log("Printing Final List with Synopsis:",this.sluglinesList);
 
 
-
-              debugger
               //Removing Header div from html content
               this.selectedSluglineContent = this.sanitized.bypassSecurityTrustHtml(this.selectedSluglineContent);
               this.selectedSluglineBreakdownReset = this.selectedSlugline['breakdown_reset'];
@@ -597,10 +599,12 @@ export class BreakdownComponent implements OnInit {
         //Removing Header div from html content
         this.selectedSluglineContent = this.removeHeaderDiv(this.selectedSlugline['slugline_breakdown_htmlcontent']);
         
-        if(this.selectedSlugline['slugline_synopsis'].content) {
-          if(this.selectedSlugline['slugline_synopsis'].content.en) {
-            this.selectedSluglineSynopsis = this.removeHeaderDiv(this.selectedSlugline['slugline_synopsis'].content.en);
-          }
+        if(this.selectedSlugline['slugline_synopsis']) {
+          if(this.selectedSlugline['slugline_synopsis'].content) {
+            if(this.selectedSlugline['slugline_synopsis'].content.en) {
+              this.selectedSluglineSynopsis = this.removeHeaderDiv(this.selectedSlugline['slugline_synopsis'].content.en);
+            }
+          } 
         } 
 
         //Removing Header div from html content

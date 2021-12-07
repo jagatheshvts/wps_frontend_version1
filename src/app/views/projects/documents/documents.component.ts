@@ -25,6 +25,7 @@ import {
 export class DocumentsComponent implements OnInit {
   public documentEditor: DocumentEditorComponent;
   documentList : any = [];
+  user_id: string = "";
   project_id: string = "";
   project_name: string = "";
   moduleInnerLoading: boolean = false;
@@ -48,7 +49,8 @@ export class DocumentsComponent implements OnInit {
     private navigationService: NavigationService,
     private Activatedroute:ActivatedRoute,
     ) {
-
+      const user = this.authService.userValue;
+      this.user_id = user.id;
      }
 
 
@@ -263,7 +265,6 @@ export class DocumentsComponent implements OnInit {
 
 onCheck(projectId, documentId)
 {
-  debugger
   if(this.page === "WritePlan")
   {
     this.gotoscreenplay(projectId, documentId);
@@ -311,6 +312,16 @@ fetchDocumentDetails(documentId) {
 // CLONE DOCUMENT
 cloneDocument(projectId, documentId) {
   const cloneModal = this.modalService.open(CloneDocumentComponent, {ariaLabelledBy: 'modal-basic-title', size: 'lg'});
+  cloneModal.componentInstance.projectId = projectId;
+  cloneModal.componentInstance.documentId = documentId;
+  cloneModal.componentInstance.userId = this.user_id;
+  cloneModal.result.then((result) => {
+    if(result == 1) {
+      this.fetchProjectDocuments();
+    }
+  }, (reason) => {
+    console.log('Err!', reason);
+  });
 }
 
 // REMOVE DOCUMENT

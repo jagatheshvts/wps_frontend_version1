@@ -762,7 +762,6 @@ export class StoryeditorComponent {
                 this.updateScriptToNonscript(this.project_id, this.document_id, sceneId, sluglineTempObject["slugline_id"]);
                 sluglineTempObject["shotdivisions_reset"] = "Y";      
                 if (sluglineTempObject["slugline_elements"].length > 0 || sluglineTempObject["slugline_elements_data"].length > 0) {
-                  debugger
                   sluglineTempObject["breakdown_reset"] = "Y";                  
                   sluglineTempObject["slugline_elements_disp"] = [];
                   sluglineTempObject["slugline_elements"] = [];
@@ -849,7 +848,6 @@ export class StoryeditorComponent {
                   this.updateScriptToNonscript(this.project_id, this.document_id, sceneId, sluglineTempObject["slugline_id"]);
                   sluglineTempObject["shotdivisions_reset"] = "Y";
                   if (sluglineTempObject["slugline_elements"].length > 0 || sluglineTempObject["slugline_elements_data"].length > 0) {
-                    debugger
                     sluglineTempObject["breakdown_reset"] = "Y";
                     sluglineTempObject["slugline_elements_disp"] = [];
                     sluglineTempObject["slugline_elements"] = [];
@@ -884,7 +882,7 @@ export class StoryeditorComponent {
             }
             var sluglineScript = StoryeditorComponent.getSluglineHeadingInfo(domNodeObject.innerHTML.replace(/(<([^>]+)>)/gi, ""));
             //console.log(sluglineScript);
-            debugger
+            // debugger
             var tempHeadingTempJson = {
               "div_id": divId,
               "class_name": domNodeObject.className,
@@ -897,8 +895,8 @@ export class StoryeditorComponent {
                 "en": sluglineScript ? sluglineScript.sluglineType : ""
               },
               "setting": {
-                "en": sluglineScript ? sluglineScript.location.replace(/[&\/\\#,Â€™+()$~%.'":*?<>{}]/g, "'") : ""
-                // "en": sluglineScript ? sluglineScript.location : ""
+                // "en": sluglineScript ? sluglineScript.location.replace(/[&\/\\#,Â€™+()$~%.'":*?<>{}]/g, "'") : ""
+                "en": sluglineScript ? sluglineScript.location : ""
               },
               "sequence": {
                 "en": sluglineScript ? sluglineScript.exactTime : ""
@@ -1018,7 +1016,6 @@ export class StoryeditorComponent {
         this.updateScriptToNonscript(this.project_id, this.document_id, sceneId, sluglineTempObject["slugline_id"]);
         sluglineTempObject["shotdivisions_reset"] = "Y";
         if (sluglineTempObject["slugline_elements"].length > 0 || sluglineTempObject["slugline_elements_data"].length > 0) {
-          debugger
           sluglineTempObject["breakdown_reset"] = "Y";
           sluglineTempObject["slugline_elements_disp"] = [];
           sluglineTempObject["slugline_elements"] = [];
@@ -2113,7 +2110,6 @@ export class StoryeditorComponent {
     //console.log(renderList);
     if (popupTypes) {
       if (popupType === StoryeditorComponent.popupTypes.Character.name) {
-        debugger
         popupTypes.values = StoryeditorComponent.getCharacters(quillEditor);
       } else if (popupType === StoryeditorComponent.popupTypes.Location.name) {
         popupTypes.values = StoryeditorComponent.getLocations(quillEditor);
@@ -2125,7 +2121,6 @@ export class StoryeditorComponent {
       //var values = popupTypes.values;
       StoryeditorComponent.popupListData = values;
       //console.log(values);
-
       if (searchTerm && searchTerm.length > 0) {
         searchTerm = searchTerm.trim();
         var matches = [], val, v, match,
@@ -2628,9 +2623,8 @@ export class StoryeditorComponent {
   }
 
   public onFileChange(e: any): void {
-    //debugger
     //this.EditorComponent.fileImportSelected(ImportJson);
-    debugger
+    // debugger
     this.fileImportSelected.emit(e);
     var ImportJson = "";
     if (e.target.files[0]) {

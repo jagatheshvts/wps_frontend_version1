@@ -433,5 +433,26 @@ export class ProjectService {
             // store user details and jwt token in local storage to keep user logged in between page refreshes
         }));
     }
+
+    // CLONE DOCUMENT ONLY
+    cloneDocumentOnly(projectId,documentId,userId, cloneType) {
+        return this.http.post<any>(`${environment.apiUrl}/document/cloneDocumentOnly`, { projectId: projectId, documentId: documentId, userId: userId, cloneType: cloneType })
+        .pipe(map(responseData => {
+            //console.log(responseData);
+            if(responseData.success) {
+                return responseData;
+            }           
+        }));
+    }
     
+    // CLONE SHOOTING SCHEDULE
+    cloneShootingSchedule(projectId,documentId, userId, ClonnedDocId) {
+        return this.http.post<any>(`${environment.apiUrl}/document/cloneShootingSchedule`, { projectId: projectId, documentId: documentId, userId: userId, ClonnedDocId: ClonnedDocId })
+        .pipe(map(responseData => {
+            //console.log(responseData);
+            if(responseData.success) {
+                return responseData;
+            }           
+        }));
+    }
 }
