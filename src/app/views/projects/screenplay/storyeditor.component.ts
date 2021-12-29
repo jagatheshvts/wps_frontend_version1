@@ -1554,7 +1554,14 @@ export class StoryeditorComponent {
       if (offset !== undefined && nextPopup) {
         textAfter = quillEditor.editor.getText(offset, StoryeditorComponent.cursorPos - offset);
         //console.log('show popup ' + nextPopup + ' at ' + offset);
-        StoryeditorComponent.showPopup(quillEditor, StoryeditorComponent.popupTypes[nextPopup], (textAfter ? textAfter : characterText), offset);
+        
+        let isCharAp: boolean = nextPopup === StoryeditorComponent.popupTypes.CharAp.name;       
+        if(isCharAp && textAfter.includes('(')) {
+          StoryeditorComponent.showPopup(quillEditor, StoryeditorComponent.popupTypes[nextPopup], (textAfter ? textAfter : characterText), offset);        
+        }
+        else if(!isCharAp) {
+          StoryeditorComponent.showPopup(quillEditor, StoryeditorComponent.popupTypes[nextPopup], (textAfter ? textAfter : characterText), offset);
+        }
       }
     }
     StoryeditorComponent.isProcessPopup = false;

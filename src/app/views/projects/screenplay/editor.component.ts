@@ -235,7 +235,7 @@ export class EditorComponent implements OnInit, AfterViewChecked {
   saveScenes(scenesObject: any) {
     //console.log("saveScenes function in editor comp");
     //console.log(this.compscenes, scenesObject);
-    debugger
+    
     this.compscenes.forEach((element, index) => {
       //console.log("scenesList :", element.scene_body);
       //console.log("scenesObject :", scenesObject[index].scene_body);
@@ -347,7 +347,7 @@ export class EditorComponent implements OnInit, AfterViewChecked {
       
       //console.log(result, result.divId, result.selectedContent);
       //result.selectedRevision
-      
+      selection.index += result.selectedContent.length - currentElementHTML.length; // update the selection index if the content is changed
       this.popupOpened = false;
       
       //console.log("before updating revision content in json - while close popup", this.scenesList, sceneId, sluglineId, contentId);
@@ -427,13 +427,8 @@ export class EditorComponent implements OnInit, AfterViewChecked {
       //To update revised content in editor
       this.editorComponentInstance.editorInstance.quillEditor.container.firstChild.innerHTML = editorFullHTML;
 
-      // SET CURSOR POSITION TO CURRENT SELECTION & SCROLL TO CURRENT ID
-      setTimeout(x => { 
-        this.editorComponentInstance.editorInstance.quillEditor.setSelection(selection);
-        document.querySelector('#'+contentId).scrollIntoView();
-        // let el = document.getElementById(contentId);
-        // el.scrollIntoView();
-      },100);
+      // SET CURSOR POSITION TO CURRENT SELECTION & SCROLL TO CURRENT ID      
+      this.setCursorPosition(selection, contentId);
       
       
       //this.editorComponentInstance.editorContent = editorFullHTML;
@@ -443,10 +438,20 @@ export class EditorComponent implements OnInit, AfterViewChecked {
 
     }, (reason) => {
       this.popupOpened = false;
+      this.setCursorPosition(selection, contentId);
       //console.log('Err!', reason);
     });
   }
 
+  setCursorPosition(selection, contentId) {
+    setTimeout(x => {
+      this.editorComponentInstance.editorInstance.quillEditor.setSelection(selection);
+        $("#" + contentId)[0].scrollIntoView({
+          behavior: "instant", // or "auto" or "instant"
+          block: "center" // or "end"
+        });      
+    }, 100);
+  }  
   replaceSceneHtmlContent(htmlcontent, replaceHtmlDivId, replaceHtml, addRevision) {
     var parentObject = this;
     var el = document.createElement('div');
