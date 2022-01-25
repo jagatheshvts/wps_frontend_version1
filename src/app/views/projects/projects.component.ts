@@ -50,6 +50,8 @@ export class ProjectsComponent implements OnInit {
   sendOTP: boolean = false;
   isAgreed: boolean = false;
 
+  isRecordFound: boolean = false;
+
   @ViewChild('PopoverToSendOTP') popover;
 
   constructor(
@@ -85,7 +87,10 @@ export class ProjectsComponent implements OnInit {
     .subscribe(
       data => {
         if(data.success == true) {
-          this.projects = data.response;
+          if(data.response.length > 0) {
+            this.projects = data.response;
+            this.isRecordFound = true;
+          }
         }
         this.moduleInnerLoading = false;
         console.log("Printing Projects: ", this.projects);
