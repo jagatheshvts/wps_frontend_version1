@@ -363,9 +363,23 @@ export class StoryeditorComponent {
       },
       backspace: {
         key: StoryeditorComponent.KEYS.backspace,
-        handler: function (range, context) {
+        handler: function(range, context) {
           //Handle backspace key - delete
-          return StoryeditorComponent.onBackspaceKey(range, context, this.quill);
+         StoryeditorComponent.cursorPos = range.index;       
+          if (range.index === 0) return;
+          if (range.length === 0) {
+            //if at the begining of the line dont alllow to backspace into previous block
+            let node = StoryeditorComponent.getCurrentBlot(this.quill, range.index);
+            if (node && !context.prefix) {
+              let prev = node ? node.prev : null;
+              if (prev && (StoryeditorComponent.getBlotType(node.domNode) !== StoryeditorComponent.getBlotType(prev.domNode) || StoryeditorComponent.getBlotType(prev) == StoryeditorComponent.BlotTypes.slugline.value)) {
+                return;
+              }       
+            }
+            this.quill.deleteText(range.index - 1, 1, Quill.sources.USER);
+          } else {
+            this.quill.deleteText(range, Quill.sources.USER);
+          }
         }
       }
     };
@@ -1172,35 +1186,29 @@ export class StoryeditorComponent {
     return selectedRevisionId;
   }
 
-  static onBackspaceKey(range, context, quillEditor) {
-    //if at the begining of the line dont alllow to backspace into previous block
-    let node = StoryeditorComponent.getCurrentBlot(quillEditor, range.index);
-    if (node && !context.prefix && range && range.length === 0) {
-      let prev = node ? node.prev : null;
-      if (prev && (StoryeditorComponent.getBlotType(node.domNode) !== StoryeditorComponent.getBlotType(prev.domNode) || this.getBlotType(prev) == StoryeditorComponent.BlotTypes.slugline.value)) {
-        return false;
-      }
-    }
-    StoryeditorComponent.cursorPos = range.index;
-    return true;
-  }
-
-  static onKeyDown(range, context, quillEditor) {
+  static onKeyDown(range, context, quillEditor) {     
+    return !this.isPopupOpen;
+    /*
     if (StoryeditorComponent.isPopupOpen) {
       //StoryeditorComponent.nextItem(quillEditor);
       return false;
     } else {
       return true;
     }
+    */
   }
 
   static onKeyUp(range, context, quillEditor) {
+  
+    return !this.isPopupOpen;
+    /*
     if (StoryeditorComponent.isPopupOpen) {
       //StoryeditorComponent.prevItem(quillEditor);
       return false;
     } else {
       return true;
     }
+    */
   }
 
   static onKeyTab(range, context, quillEditor) {
@@ -1554,7 +1562,14 @@ export class StoryeditorComponent {
       if (offset !== undefined && nextPopup) {
         textAfter = quillEditor.editor.getText(offset, StoryeditorComponent.cursorPos - offset);
         //console.log('show popup ' + nextPopup + ' at ' + offset);
-        StoryeditorComponent.showPopup(quillEditor, StoryeditorComponent.popupTypes[nextPopup], (textAfter ? textAfter : characterText), offset);
+        
+        let isCharAp: boolean = nextPopup === StoryeditorComponent.popupTypes.CharAp.name;       
+        if(isCharAp && textAfter.includes('(')) {
+          StoryeditorComponent.showPopup(quillEditor, StoryeditorComponent.popupTypes[nextPopup], (textAfter ? textAfter : characterText), offset);        
+        }
+        else if(!isCharAp) {
+          StoryeditorComponent.showPopup(quillEditor, StoryeditorComponent.popupTypes[nextPopup], (textAfter ? textAfter : characterText), offset);
+        }
       }
     }
     StoryeditorComponent.isProcessPopup = false;
