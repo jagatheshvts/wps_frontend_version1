@@ -37,6 +37,14 @@ export class LoginComponent implements OnInit {
     }
 
     ngOnInit() {
+
+        let InpArr = [1, 2, 11, 5, 203, 3, 40, 4, 51, 6, 61, 786, 7];
+        console.log("Printing Array Sort Input:", InpArr);
+
+        let OutRes = InpArr.sort((a, b) => b - a);
+
+        console.log("Printing Array Sort Output:", OutRes);
+
         this.form = this.formBuilder.group({
             username: ['', [Validators.required, Validators.email]],
             //username: ['', [Validators.required]],
@@ -62,7 +70,17 @@ export class LoginComponent implements OnInit {
         if (this.form.invalid) {
             return;
         }
-
+        /* console.log("It Works");
+        this.authService.connection_check()
+            .subscribe(
+                data => {
+                    console.log("Printing MySQL Ret Data:",data);
+                },
+                error => {
+                    alert('Error');
+                    console.log("Printing Error: ", error);
+                });
+        return; */
         this.loading = !isResendOTP;
         this.authService.login(this.f.username.value, this.f.password.value)
             .pipe(first())
