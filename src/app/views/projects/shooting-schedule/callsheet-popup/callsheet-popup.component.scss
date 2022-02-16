@@ -29,9 +29,11 @@
 .padding-15 { padding:5px 15px; }
 .cursor-pointer { cursor: pointer; }
 .border-grey { border: 1px solid #DDD; }
+.border-grey-lt { border: 1px solid #f1f1f1; }
 .border-black { border: 1px solid #000; }
 .border-black-bottom { border-bottom: 1px solid #000; }
 .border-bottom-grey { border-bottom: 1px solid #DDD; }
+.curved-border { border-radius: 10px; }
 .table th, .table td { 
     padding: 0.25em !important;
     font-size: 12px;
@@ -57,4 +59,14 @@
 ::ng-deep ngb-modal-backdrop, 
 ::ng-deep ngb-modal-window {
     z-index: 999 !important;
+}
+
+::ng-deep ngx-mat-timepicker .mat-icon {
+    display: none;
+}
+
+.Custom-TimePicker-Box {
+    float: left;
+    max-height: 80px;
+    margin-top: -45px;
 }

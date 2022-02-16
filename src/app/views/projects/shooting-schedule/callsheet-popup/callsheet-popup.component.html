@@ -56,9 +56,11 @@
                                 <div class="row col-md-12">
                                     <div class="col-md-2">
                                         <label class="full-width text-grey">Shooting Call</label>
-                                        <span class="text-blue">{{ConvertedShootingCallTime | date:'shortTime'}}</span> &nbsp; <mat-icon class="font-18 text-grey cursor-pointer" (click)="editShootingCall()">edit</mat-icon>
+                                        <span class="text-blue">{{ConvertedShootingCallTime | date:'shortTime'}}</span> &nbsp; <mat-icon class="font-18 text-grey cursor-pointer" (click)="IsShooting=!IsShooting">edit</mat-icon>
 
-                                        <ngx-mat-timepicker *ngIf="IsShooting" #picker [enableMeridian]="true" [(ngModel)]="shootingCallTime" ></ngx-mat-timepicker>
+                                        <div class="border-grey-lt width-90 padding-15 curved-border" *ngIf="IsShooting" >
+                                            <ngx-mat-timepicker *ngIf="IsShooting" #picker [enableMeridian]="true" [(ngModel)]="ConvertedShootingCallTime" ></ngx-mat-timepicker>
+                                        </div>
                                         <!-- 
                                         <mat-form-field appearance="outline">
                                             <mat-label>MY FIELD</mat-label>
@@ -80,9 +82,12 @@
                                     </div>
                                     <div class="col-md-2">
                                         <label class="full-width text-grey">Wrap Time</label>
-                                        <span class="text-blue">{{ConvertedWrapTime | date:'shortTime'}}</span> &nbsp; <mat-icon class="font-18 text-grey cursor-pointer" (click)="editWrapTime()">edit</mat-icon>
+                                        <span class="text-blue">{{ConvertedWrapTime | date:'shortTime'}}</span> &nbsp; <mat-icon class="font-18 text-grey cursor-pointer" (click)="IsWrap=!IsWrap">edit</mat-icon>
+                                        <!-- <span class="text-blue">{{ConvertedWrapTime | date:'shortTime'}}</span> &nbsp; <mat-icon class="font-18 text-grey cursor-pointer" (click)="editWrapTime()">edit</mat-icon> -->
 
-                                        <ngx-mat-timepicker *ngIf="IsWrap" #picker [enableMeridian]="true" [(ngModel)]="wrapTime" ></ngx-mat-timepicker>
+                                        <div class="border-grey-lt width-90 padding-15 curved-border" *ngIf="IsWrap" >
+                                            <ngx-mat-timepicker *ngIf="IsWrap" #picker [enableMeridian]="true" [(ngModel)]="ConvertedWrapTime" ></ngx-mat-timepicker>
+                                        </div>
                                         <!-- <mat-form-field class="matinput">
                                             <input #inputStp1Wrap matInput [(ngModel)]="Timings.wrapTime" placeholder="Wrap Time..." autocomplete="off">
                                         </mat-form-field> -->
@@ -90,9 +95,11 @@
                                     <div class="col-md-2"></div>
                                     <div class="col-md-2">
                                         <label class="full-width text-grey">Breakfast</label>
-                                        <span class="text-blue">{{ConvertedBreakfastTime | date:'shortTime'}}</span> &nbsp; <mat-icon class="font-18 text-grey cursor-pointer" (click)="editBreakfast()">edit</mat-icon>
+                                        <span class="text-blue">{{ConvertedBreakfastTime | date:'shortTime'}}</span> &nbsp; <mat-icon class="font-18 text-grey cursor-pointer" (click)="IsBreakfast =! IsBreakfast">edit</mat-icon>
 
-                                        <ngx-mat-timepicker *ngIf="IsBreakfast" #picker [enableMeridian]="true" [(ngModel)]="breakfastTime" ></ngx-mat-timepicker>
+                                        <div class="border-grey-lt width-90 padding-15 curved-border" *ngIf="IsBreakfast" >
+                                            <ngx-mat-timepicker *ngIf="IsBreakfast" #picker [enableMeridian]="true" [(ngModel)]="ConvertedBreakfastTime" ></ngx-mat-timepicker>
+                                        </div>
                                         <!--
                                         <mat-form-field class="matinput">
                                             <input #inputStp1Breakfast matInput [(ngModel)]="Timings.breakfast" placeholder="Breakfast..." autocomplete="off">
@@ -100,18 +107,20 @@
                                     </div>
                                     <div class="col-md-2">
                                         <label class="full-width text-grey">1st Meal</label>
-                                        <span class="text-blue">{{ConvertedFirstMealTime | date:'shortTime'}}</span> &nbsp; <mat-icon class="font-18 text-grey cursor-pointer" (click)="editFirstMeal()">edit</mat-icon>
+                                        <span class="text-blue">{{ConvertedFirstMealTime | date:'shortTime'}}</span> &nbsp; <mat-icon class="font-18 text-grey cursor-pointer" (click)="IsFirstMeal =! IsFirstMeal">edit</mat-icon>
 
-                                        <ngx-mat-timepicker *ngIf="IsFirstMeal" #picker [enableMeridian]="true" [(ngModel)]="firstMealTime" ></ngx-mat-timepicker>
-                                        <!-- <mat-form-field class="matinput">
-                                            <input #inputStp1FirstMeal matInput [(ngModel)]="Timings.firstMeal" placeholder="1st Meal..." autocomplete="off">
-                                        </mat-form-field> -->
+                                        <div class="border-grey-lt width-90 padding-15 curved-border" *ngIf="IsFirstMeal" >
+                                            <ngx-mat-timepicker *ngIf="IsFirstMeal" #picker [enableMeridian]="true" [(ngModel)]="ConvertedFirstMealTime" ></ngx-mat-timepicker>
+                                            <!-- <mat-form-field class="matinput">
+                                                <input #inputStp1FirstMeal matInput [(ngModel)]="Timings.firstMeal" placeholder="1st Meal..." autocomplete="off">
+                                            </mat-form-field> -->
+                                        </div>
                                     </div>
                                     <div class="col-md-2">
                                         <label class="full-width text-grey">2nd Meal</label>
-                                        <span class="text-blue">{{ConvertedSecondMealTime | date:'shortTime'}}</span> &nbsp; <mat-icon class="font-18 text-grey cursor-pointer" (click)="editSecondMeal()">edit</mat-icon>
-                                        <div class="border-grey width-90 padding-15" *ngIf="IsSecondMeal" >
-                                            <ngx-mat-timepicker *ngIf="IsSecondMeal" #picker [enableMeridian]="true" [(ngModel)]="secondMealTime" ></ngx-mat-timepicker>
+                                        <span class="text-blue">{{ConvertedSecondMealTime | date:'shortTime'}}</span> &nbsp; <mat-icon class="font-18 text-grey cursor-pointer" (click)="IsSecondMeal =! IsSecondMeal">edit</mat-icon>
+                                        <div class="border-grey-lt width-90 padding-15 curved-border" *ngIf="IsSecondMeal" >
+                                            <ngx-mat-timepicker *ngIf="IsSecondMeal" #picker [enableMeridian]="true" [(ngModel)]="ConvertedSecondMealTime" ></ngx-mat-timepicker>
                                         </div>
                                         <!-- <mat-form-field class="matinput">
                                             <input #inputStp1SecondMeal matInput [(ngModel)]="Timings.secondMeal" placeholder="2nd Meal..." autocomplete="off">
@@ -128,65 +137,68 @@
                             
                         </mat-tab>
                         <mat-tab label="Pickup Master">
-                            
-                            <div *ngFor="let ChrList of CharactersList; index as i" class="border-bottom-grey">
-                                <div class="row col-md-12 m-t-20" >
-                                    <div class="col-md-2">
-                                        <label class="full-width text-grey">Cast</label>
-                                        <span class="full-width text-uppercase semi-letter-spacing text-blue">{{ChrList.ArtistName}}</span>
+                            <div *ngIf="CharactersList == ''">
+                                <img src="../../../../assets/images/empty.png" alt="Italian Trulli" style="width: 40%; position: relative; left: 30%;">
+                                <h2 style="text-align: center; font-weight:bolder;color:#7c7881;font-size:28px;">NOTHING!</h2>
+                                <div style="text-align: center; color:#7c7881;font-size:18px;text-shadow:1px 1px #7c7881;">Your Character list is empty. Add Characters and Details to enable Pickup Master</div>
+                            </div>
+                            <div *ngIf="CharactersList != ''">
+                                <div *ngFor="let ChrList of CharactersList; index as i" class="border-bottom-grey">
+                                    <div class="row col-md-12 m-t-20" >
+                                        <div class="col-md-2">
+                                            <label class="full-width text-grey">Cast</label>
+                                            <span class="full-width text-uppercase semi-letter-spacing text-blue">{{ChrList.ArtistName}}</span>
+                                        </div>
+                                        <div class="col-md-2">
+                                            <label class="full-width text-grey">Character</label>
+                                            <span class="full-width text-uppercase semi-letter-spacing text-blue">{{ChrList.character}}</span>
+                                        </div>
+                                        <div class="col-md-2">
+                                            <!-- <mat-form-field class="matinput"> -->
+                                                <!-- <input #inputStp2Pickup matInput [(ngModel)]="ChrList.pickupTime" placeholder="Pickup..." autocomplete="off"> -->
+                                            <!-- </mat-form-field> -->
+                                            <label class="full-width text-grey">Pickup</label>
+                                            <ngx-mat-timepicker class="Custom-TimePicker-Box" #picker [enableMeridian]="true" [(ngModel)]="ChrList.pickupTime" ></ngx-mat-timepicker>
+                                        </div>
+                                        <div class="col-md-2">
+                                            <label class="full-width text-grey">Arrive</label>
+                                            <ngx-mat-timepicker class="Custom-TimePicker-Box" #picker [enableMeridian]="true" [(ngModel)]="ChrList.arriveTime" ></ngx-mat-timepicker>
+                                            <!-- <mat-form-field class="matinput">
+                                                <input #inputStp2Arrive matInput [(ngModel)]="ChrList.arriveTime" placeholder="Arrive..." autocomplete="off">
+                                            </mat-form-field> -->
+                                        </div>
+                                        <div class="col-md-2">
+                                            <mat-form-field class="full-width matinput">
+                                                <input #inputStp2Status matInput [(ngModel)]="ChrList.status"  placeholder="Status..." autocomplete="off">
+                                            </mat-form-field>
+                                        </div>
+                                        <div class="col-md-2">
+                                            <mat-form-field class="full-width matinput">
+                                                <input #inputStp2Set matInput [(ngModel)]="ChrList.set" placeholder="Set..." autocomplete="off">
+                                            </mat-form-field>
+                                        </div>
                                     </div>
-                                    <div class="col-md-2">
-                                        <label class="full-width text-grey">Character</label>
-                                        <span class="full-width text-uppercase semi-letter-spacing text-blue">{{ChrList.character}}</span>
-                                    </div>
-                                    <div class="col-md-3">
-                                        <mat-form-field class="matinput">
-                                            <input #inputStp2Status matInput [(ngModel)]="ChrList.status"  placeholder="Status..." autocomplete="off">
-                                        </mat-form-field>
-                                    </div>
-                                    <div class="col-md-3">
-                                        <mat-form-field class="matinput">
-                                            <input #inputStp2Pickup matInput [(ngModel)]="ChrList.pickupTime" placeholder="Pickup..." autocomplete="off">
-                                        </mat-form-field>
-                                    </div>
-                                    <div class="col-md-2">
-                                        <mat-form-field class="matinput">
-                                            <input #inputStp2Arrive matInput [(ngModel)]="ChrList.arriveTime" placeholder="Arrive..." autocomplete="off">
-                                        </mat-form-field>
-                                    </div>
-                                    
-                                </div>
-                                <div class="row col-md-12">
-                                    <div class="col-md-2">
-                                    </div>
-                                    <div class="col-md-2">
-                                    </div>
-                                    <div class="col-md-3">
-                                        <mat-form-field class="matinput">
-                                            <input #inputStp2Block matInput [(ngModel)]="ChrList.block" placeholder="Block..." autocomplete="off">
-                                        </mat-form-field>
-                                    </div>
-                                    <div class="col-md-3">
-                                        <mat-form-field class="matinput">
-                                            <input #inputStp2MUWard matInput [(ngModel)]="ChrList.muWard" placeholder="M/U Ward..." autocomplete="off">
-                                        </mat-form-field>
-                                    </div>
-                                    <div class="col-md-2">
-                                        <mat-form-field class="matinput">
-                                            <input #inputStp2Set matInput [(ngModel)]="ChrList.set" placeholder="Set..." autocomplete="off">
-                                        </mat-form-field>
-                                    </div>
-                                </div>
-                                <div class="row col-md-12">
-                                    <div class="col-md-2">
-                                    </div>
-                                    <div class="col-md-2">
-                                    </div>
-                                    
-                                    <div class="col-md-3">
-                                        <mat-form-field class="matinput">
-                                            <input #inputStp2Remarks matInput [(ngModel)]="ChrList.remarks" placeholder="Remarks..." autocomplete="off">
-                                        </mat-form-field>
+                                    <div class="row col-md-12">
+                                        <div class="col-md-2">
+                                        </div>
+                                        <div class="col-md-2">
+                                        </div>
+                                        <div class="col-md-4">
+                                            <mat-form-field class="full-width matinput">
+                                                <input #inputStp2Remarks matInput [(ngModel)]="ChrList.remarks" placeholder="Remarks..." autocomplete="off">
+                                            </mat-form-field>
+                                        </div>
+                                        <div class="col-md-2">
+                                            <mat-form-field class="full-width matinput">
+                                                <input #inputStp2Block matInput [(ngModel)]="ChrList.block" placeholder="Block..." autocomplete="off">
+                                            </mat-form-field>
+                                        </div>
+                                        <div class="col-md-2">
+                                            <mat-form-field class="full-width matinput">
+                                                <input #inputStp2MUWard matInput [(ngModel)]="ChrList.muWard" placeholder="M/U Ward..." autocomplete="off">
+                                            </mat-form-field>
+                                        </div>
+                                        
                                     </div>
                                 </div>
                             </div>
@@ -201,14 +213,20 @@
                                         </mat-form-field>
                                     </div>
                                     <div class="col-md-3">
+                                        <label class="full-width text-grey">Report Time</label>
+                                        <ngx-mat-timepicker class="Custom-TimePicker-Box" #picker [enableMeridian]="true" [(ngModel)]="BgAtmos.reportTime" ></ngx-mat-timepicker>
+                                        <!-- 
                                         <mat-form-field class="matinput">
                                             <input #inputStp3ReportTime matInput [(ngModel)]="BgAtmos.reportTime" placeholder="Report Time.." autocomplete="off">
-                                        </mat-form-field>
+                                        </mat-form-field> -->
                                     </div>
                                     <div class="col-md-3">
+                                        <label class="full-width text-grey">Report Time</label>
+                                        <ngx-mat-timepicker class="Custom-TimePicker-Box" #picker [enableMeridian]="true" [(ngModel)]="BgAtmos.setCallTime" ></ngx-mat-timepicker>
+                                        <!-- 
                                         <mat-form-field class="matinput">
                                             <input #inputStp3SetCallTime matInput [(ngModel)]="BgAtmos.setCallTime" placeholder="Set Call Time..." autocomplete="off">
-                                        </mat-form-field>
+                                        </mat-form-field> -->
                                     </div>
                                     <div class="col-md-2">
                                         <mat-form-field class="matinput">
@@ -300,7 +318,7 @@
                                     <div class="">Director</div>
                                 </div>
                                 <div class="col-md-6">
-                                    <div class="text-bold">Barath Neelakandan</div>
+                                    <div class="text-bold">{{directorFound}}</div>
                                 </div>
                             </div>
                             <div class="row">
@@ -308,7 +326,7 @@
                                     <div class="">1st AD</div>
                                 </div>
                                 <div class="col-md-6">
-                                    <div class="text-bold">Swathi</div>
+                                    <div class="text-bold">{{firstAdFound}}</div>
                                 </div>
                             </div>
                             <div class="row">
@@ -316,7 +334,7 @@
                                     <div class="">Associate Producer</div>
                                 </div>
                                 <div class="col-md-6">
-                                    <div class="text-bold"></div>
+                                    <div class="text-bold">{{assocProdFound}}</div>
                                 </div>
                             </div>
                             <div class="row">
@@ -324,7 +342,7 @@
                                     <div class="">UPM</div>
                                 </div>
                                 <div class="col-md-6">
-                                    <div class="text-bold"></div>
+                                    <div class="text-bold">{{prodManagerFound}}</div>
                                 </div>
                             </div>
                         </div>
