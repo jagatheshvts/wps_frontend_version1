@@ -75,6 +75,14 @@ fetchDocShootingSchedule(documentId) {
   }));
 }
 
+// FETCH CALL SHEET MASTER
+fetchCallSheetMaster(){
+  return this.http.get<any>(`${environment.apiUrl}/shootingschedule/fetchCallSheetMaster`)
+  .pipe(map(responseData => {
+      return responseData;
+  }));
+}
+
 // FETCH DAY WISE CALL SHEETS
 fetchDaywiseCallSheets(projectId, documentId, userId, dayId){
   return this.http.get<any>(`${environment.apiUrl}/shootingschedule/fetchDayCallSheets?projectId=` + projectId + `&documentId=` + documentId + `&userId=` + userId + `&dayId=` + dayId)
@@ -90,8 +98,8 @@ getCallSheetMaster(projectId, documentId, userId, dayId){
 }
 
 // CREATE CALL SHEET DATA
-createCallSheet(projectId, documentId, userId, dayId, dayDate){
-  return this.http.post<any>(`${environment.apiUrl}/shootingschedule/createCallSheet`, {projectId: projectId, documentId: documentId, userId: userId, dayId: dayId, callSheetDate: dayDate})
+createCallSheet(projectId, documentId, userId, dayId, dayDate, callSheetType){
+  return this.http.post<any>(`${environment.apiUrl}/shootingschedule/createCallSheet`, {projectId: projectId, documentId: documentId, userId: userId, dayId: dayId, callSheetDate: dayDate, callSheetType: callSheetType})
   // return this.http.get<any>(`${environment.apiUrl}/shootingschedule/createCallSheet?projectId=` + projectId + `&documentId=` + documentId + `&userId=` + userId + `&dayId=` + dayId)
   .pipe(map(responseData => {
       return responseData;

@@ -92,7 +92,44 @@ export class CallsheetPopupComponent implements OnInit {
     this.fetchCallSheets();
     this.getCallSheetMaster();
     this.fetchCrewlist();
+    this.characterPickup();
     
+    
+
+    /* 
+    var FinalBreakdownElements = [];
+    this.BreakdownElements.forEach((BrkElm) => {
+      // this.mergeBreakdownElements(BrkElm);
+      if(BrkElm.props) {
+        BrkElm.props.forEach((elmnProps) => {
+          FinalBreakdownElements.push({props:elmnProps});
+        });
+      }
+      if(BrkElm.extras) {
+        BrkElm.extras.forEach((elmnExtras) => {
+          FinalBreakdownElements.push({extras:elmnExtras});
+        });
+      }
+      if(BrkElm.setdressing) {
+        BrkElm.extras.forEach((elmnExtras) => {
+          FinalBreakdownElements.push({extras:elmnExtras});
+        });
+      }
+    }); 
+
+    var FinalProp = [];
+    var FinalExtras = [];
+    FinalBreakdownElements.forEach(propsFound => {
+      if(propsFound.props) FinalProp.push(propsFound.props);
+      if(propsFound.extras) FinalExtras.push(propsFound.extras);
+    });
+    console.log("Printing BreakdownElementsProps", FinalProp);
+    console.log("Printing BreakdownElementsExtras", FinalExtras); */
+    
+  }
+
+  // CHARACTER PICK UP DETAILS
+  characterPickup() {
     // LISTING ALL CHARACTERS RELATED TO SCENES SLUGLINES
     this.ShotlistPerDay = this.AssignedData.shotlist;
     let ScenesList = this.DocShootingSchedule[0].scenesList;
@@ -166,50 +203,29 @@ export class CallsheetPopupComponent implements OnInit {
       
       console.log("Printing Character List: ", this.CharactersList);
       setTimeout(y => { 
+        console.log("Printing PickupDetails: ", this.PickupDetails);
         FinalCharacters.forEach((Chars,index) => {
           let PickupCharFound = this.PickupDetails.find((p)=>(p.character === Chars.character)); 
-          this.CharactersList[index].status = PickupCharFound.status;
-          this.CharactersList[index].pickupTime = PickupCharFound.pickupTime;
-          this.CharactersList[index].arriveTime = PickupCharFound.arriveTime;
-          this.CharactersList[index].block = PickupCharFound.block;
-          this.CharactersList[index].muWard = PickupCharFound.muWard;
-          this.CharactersList[index].set = PickupCharFound.set;
-          this.CharactersList[index].remarks = PickupCharFound.remarks;
+          if(PickupCharFound) {
+            this.CharactersList[index].status = PickupCharFound.status;
+            // this.CharactersList[index].pickupTime = PickupCharFound.pickupTime;
+            // this.CharactersList[index].arriveTime = PickupCharFound.arriveTime;
+            this.CharactersList[index].pickupTime = this.toTime(PickupCharFound.pickupTime);
+            this.CharactersList[index].arriveTime = this.toTime(PickupCharFound.arriveTime);
+            this.CharactersList[index].block = PickupCharFound.block;
+            this.CharactersList[index].muWard = PickupCharFound.muWard;
+            this.CharactersList[index].set = PickupCharFound.set;
+            this.CharactersList[index].remarks = PickupCharFound.remarks;
+          } else {
+            let ConvTimeOneHour = this.datepipe.transform(moment(this.ConvertedShootingCallTime,"hh:mm:ss").subtract(60, 'minutes').format(), 'HH:mm:ss');
+            let ConvTimeThirtyMins = this.datepipe.transform(moment(this.ConvertedShootingCallTime,"hh:mm:ss").subtract(30, 'minutes').format(), 'HH:mm:ss');
+            this.CharactersList[index].pickupTime = this.toTime(ConvTimeOneHour);
+            this.CharactersList[index].arriveTime = this.toTime(ConvTimeThirtyMins);
+          }
         });
       },1000);
       
     });
-
-    /* 
-    var FinalBreakdownElements = [];
-    this.BreakdownElements.forEach((BrkElm) => {
-      // this.mergeBreakdownElements(BrkElm);
-      if(BrkElm.props) {
-        BrkElm.props.forEach((elmnProps) => {
-          FinalBreakdownElements.push({props:elmnProps});
-        });
-      }
-      if(BrkElm.extras) {
-        BrkElm.extras.forEach((elmnExtras) => {
-          FinalBreakdownElements.push({extras:elmnExtras});
-        });
-      }
-      if(BrkElm.setdressing) {
-        BrkElm.extras.forEach((elmnExtras) => {
-          FinalBreakdownElements.push({extras:elmnExtras});
-        });
-      }
-    }); 
-
-    var FinalProp = [];
-    var FinalExtras = [];
-    FinalBreakdownElements.forEach(propsFound => {
-      if(propsFound.props) FinalProp.push(propsFound.props);
-      if(propsFound.extras) FinalExtras.push(propsFound.extras);
-    });
-    console.log("Printing BreakdownElementsProps", FinalProp);
-    console.log("Printing BreakdownElementsExtras", FinalExtras); */
-    
   }
 
   /* mergeBreakdownElements(BrkElm) {
@@ -281,18 +297,23 @@ export class CallsheetPopupComponent implements OnInit {
             // this.BgAtmosphere[1].reportTime = this.toTime(this.CallSheetTimings[0].secondMeal);
             this.SplInstructions = responseData.CallSheetData[0].specialInstruction;
 
+            console.log("Printing this.SplInstructions: ", this.SplInstructions);
+
             this.BgAtmosphere.forEach((BgAtmos,BgIndx) => {
-              this.BgAtmosphere[BgIndx].reportTime = this.toTime(BgAtmos.reportTime);
-              this.BgAtmosphere[BgIndx].setCallTime = this.toTime(BgAtmos.setCallTime);
+              let ConvTimeOneHour = this.datepipe.transform(moment(this.ConvertedShootingCallTime,"hh:mm:ss").subtract(60, 'minutes').format(), 'HH:mm:ss');
+              let ConvTimeThirtyMins = this.datepipe.transform(moment(this.ConvertedShootingCallTime,"hh:mm:ss").subtract(30, 'minutes').format(), 'HH:mm:ss');
+              
+              let BgReportTime = (BgAtmos.reportTime) ?  BgAtmos.reportTime : ConvTimeOneHour;
+              let BgSetCallTime = (BgAtmos.setCallTime) ?  BgAtmos.setCallTime : ConvTimeThirtyMins;
+              
+              this.BgAtmosphere[BgIndx].reportTime = this.toTime(BgReportTime);
+              this.BgAtmosphere[BgIndx].setCallTime = this.toTime(BgSetCallTime);
             });
           } else {
             // CREATE CALL SHEET ENTRY
             this.createCallSheet();
           }
 
-          // var shootingCall = this.CallSheetTimings[0].shootingCall;
-          // shootingCall.setHours(shootingCall.getHours()-4);
-          // shootingCall.setMinutes(shootingCall.getMinutes()-59);
           this.preShootingCall = moment(this.ConvertedShootingCallTime,"hh:mm:ss").subtract(60, 'minutes').format();
           console.log("Printing Set Call Time: ", this.preShootingCall);
           // this.shootingCallDate = shootingCall;
@@ -309,7 +330,7 @@ export class CallsheetPopupComponent implements OnInit {
 
   // CREATE CALL SHEET ENTRY
   createCallSheet() {
-    this.shootingScheduleService.createCallSheet(this.project_id, this.document_id, this.user_id, this.DayId, this.DayDate)
+    this.shootingScheduleService.createCallSheet(this.project_id, this.document_id, this.user_id, this.DayId, this.DayDate,this.AssignedData.callSheetType)
       .subscribe(
         data => {
           console.log("Printing createCallSheet: ", data);
@@ -356,6 +377,10 @@ export class CallsheetPopupComponent implements OnInit {
       secondMeal: secondMeal, 
       // lastMeal: this.lastMealTime,  
     };
+
+    
+
+    
     
     // UPDATE VALUES BASED ON CURRENT TAB
     switch(this.CurrentTab) {
@@ -363,9 +388,25 @@ export class CallsheetPopupComponent implements OnInit {
         this.UpdateCallSheetData(this.CurrentTab, CallSheetTimingArry);
         break;
       case 1: 
+        // CONVERTING PICKUP TIME & ARRIVE TIME [PICKUP MASTER]
+        this.CharactersList.forEach((ChrList,ChrIndx) => {
+          if(ChrList.pickupTime)
+            this.CharactersList[ChrIndx].pickupTime = this.datepipe.transform(ChrList.pickupTime, 'HH:mm:ss');
+
+          if(ChrList.arriveTime)
+            this.CharactersList[ChrIndx].arriveTime = this.datepipe.transform(ChrList.arriveTime, 'HH:mm:ss');
+        });
         this.UpdateCallSheetData(this.CurrentTab, this.CharactersList);
         break;
       case 2:
+        // CONVERTING REPORT TIME & SET CALL TIME [BACKGROUND & ATMOSPHERE]
+        this.BgAtmosphere.forEach((BgAtmos,BgIndx) => {
+          if(BgAtmos.reportTime) 
+            this.BgAtmosphere[BgIndx].reportTime = this.datepipe.transform(BgAtmos.reportTime, 'HH:mm:ss');
+          
+          if(BgAtmos.setCallTime)
+            this.BgAtmosphere[BgIndx].setCallTime = this.datepipe.transform(BgAtmos.setCallTime, 'HH:mm:ss');
+        });
         this.UpdateCallSheetData(this.CurrentTab, this.BgAtmosphere);
         break;
       case 3:
@@ -383,6 +424,7 @@ export class CallsheetPopupComponent implements OnInit {
           console.log("Printing Callsheet Update Status: ", data);
           this.toastr.success(data.msg, 'Update Success!', { timeOut: 3000, closeButton: true, progressBar: true });
           this.fetchCallSheets();
+          this.characterPickup();
           /* 
           if (data.success == true) {
             this.toastr.success(data.msg, 'Update Success!', { timeOut: 3000, closeButton: true, progressBar: true });

@@ -138,13 +138,15 @@ export class ShootingScheduleComponent implements OnInit {
   ];
 
   
+  /* 
   callSheetDetails: object = [
     {value: 'single', viewValue: 'Single Callsheet'},
     {value: 'double', viewValue: 'Double Callsheet'},
     {value: 'special', viewValue: 'Special Callsheet'},
     {value: 'sunday', viewValue: 'Sunday Callsheet'}
-  ];
+  ]; */
 
+  callSheetMasterDetails: any = [];
   callSheetType: string = "";
 
   DocShootingSchedule: any = [];
@@ -421,6 +423,7 @@ export class ShootingScheduleComponent implements OnInit {
     this.check();
 
     this.fetchScenes();
+    this.fetchCallSheetMaster();
     // this.fetchCallSheets();
     //this.loaddata(); 
     // this.sortPipe.transform(this.UnassignedDays, "desc", "numbering");
@@ -489,6 +492,17 @@ export class ShootingScheduleComponent implements OnInit {
     },
   ];
 
+  // FETCHING CALL SHEET MASTER
+  fetchCallSheetMaster() {
+    this.shootingScheduleService.fetchCallSheetMaster()
+      .subscribe(responseData => {
+        this.callSheetMasterDetails = responseData.CallSheetMasterData;
+          console.log("Printing Call Sheet Master Response: ", this.callSheetMasterDetails);
+      });
+    // console.log("Printing Call Sheet: ", "responseData");
+  }
+  
+  /* 
   // FETCHING DAY WISE CALL SHEETS
   fetchCallSheets() {
     const UserId = "603cde7c64100e0a2c3b704f";
@@ -498,7 +512,7 @@ export class ShootingScheduleComponent implements OnInit {
           console.log("Printing Call Sheet: ", responseData);
       });
     // console.log("Printing Call Sheet: ", "responseData");
-  }
+  } */
 
   fetchScenes() {
     this.moduleInnerLoading = true;
@@ -823,6 +837,7 @@ export class ShootingScheduleComponent implements OnInit {
       .subscribe(
         data => {
           console.log("Printing Callsheet Update Status: ", data);
+          this.UpdateshootingSchedule();
           /* 
           if (data.success == true) {
             this.toastr.success(data.msg, 'Update Success!', { timeOut: 3000, closeButton: true, progressBar: true });
@@ -849,18 +864,22 @@ export class ShootingScheduleComponent implements OnInit {
 
   // OPEN CALL SHEET POPUP
   openCallSheet(currentDayData){
-    this.findDocShootingSchedule();
-    this.moduleInnerLoading = true;
-    setTimeout(x => { 
-      const modalRef = this.modalService.open(CallsheetPopupComponent, { ariaLabelledBy: 'modal-basic-title', size: 'xl' })
-      modalRef.componentInstance.DayId = currentDayData.id;
-      modalRef.componentInstance.DayDate = currentDayData.date;
-      modalRef.componentInstance.AssignedData = currentDayData;
-      modalRef.componentInstance.DocShootingSchedule = this.DocShootingSchedule.ShootingScheduleList;
-      modalRef.result.then((result) => {
-      });
-      this.moduleInnerLoading = false;
-    },1000);
+    if(currentDayData.callSheetType) {
+      this.findDocShootingSchedule();
+      this.moduleInnerLoading = true;
+      setTimeout(x => { 
+        const modalRef = this.modalService.open(CallsheetPopupComponent, { ariaLabelledBy: 'modal-basic-title', size: 'xl' })
+        modalRef.componentInstance.DayId = currentDayData.id;
+        modalRef.componentInstance.DayDate = currentDayData.date;
+        modalRef.componentInstance.AssignedData = currentDayData;
+        modalRef.componentInstance.DocShootingSchedule = this.DocShootingSchedule.ShootingScheduleList;
+        modalRef.result.then((result) => {
+        });
+        this.moduleInnerLoading = false;
+      },1000);
+    } else {
+      console.log("CallSheet Type is not available!");
+    }
   }
   
   

@@ -221,7 +221,7 @@
                                         </mat-form-field> -->
                                     </div>
                                     <div class="col-md-3">
-                                        <label class="full-width text-grey">Report Time</label>
+                                        <label class="full-width text-grey">Set Call Time</label>
                                         <ngx-mat-timepicker class="Custom-TimePicker-Box" #picker [enableMeridian]="true" [(ngModel)]="BgAtmos.setCallTime" ></ngx-mat-timepicker>
                                         <!-- 
                                         <mat-form-field class="matinput">
@@ -234,7 +234,7 @@
                                         </mat-form-field>
                                     </div>
                                     <div class="col-md-1">
-                                        <mat-icon class="pull-right m-t-15" (click)="addNewRowBg()">add_circle_outline</mat-icon>
+                                        <mat-icon class="pull-right m-t-15 cursor-pointer" (click)="addNewRowBg()">add_circle_outline</mat-icon>
                                     </div>
                                 </div>
                             </div>
@@ -464,8 +464,8 @@
                             <td class="text-left text-capitalize">{{TodayCharacters.ArtistName}}</td>
                             <td class="text-left text-capitalize">{{TodayCharacters.character}}</td>
                             <td>{{TodayCharacters.status}}</td>
-                            <td>{{TodayCharacters.pickupTime}}</td>
-                            <td>{{TodayCharacters.arriveTime}}</td>
+                            <td>{{TodayCharacters.pickupTime | date:'shortTime'}}</td>
+                            <td>{{TodayCharacters.arriveTime | date:'shortTime'}}</td>
                             <td>{{TodayCharacters.block}}</td>
                             <td>{{TodayCharacters.muWard}}</td>
                             <td>{{TodayCharacters.set}}</td>
@@ -493,8 +493,8 @@
                             <tr *ngFor="let BackgroundData of BgAtmosphere; index as bgIndx">
                                 <td>{{bgIndx + 1}}</td>
                                 <td>{{BackgroundData.description}}</td>
-                                <td>{{BackgroundData.reportTime}}</td>
-                                <td>{{BackgroundData.setCallTime}}</td>
+                                <td>{{BackgroundData.reportTime | date:'shortTime'}}</td>
+                                <td>{{BackgroundData.setCallTime | date:'shortTime'}}</td>
                                 <td>{{BackgroundData.noOfScenes}}</td>
                             </tr>
                         </tbody>
@@ -506,7 +506,7 @@
                             <th colspan="2" class="text-center">Special Instructions</th>
                         </tr>
                     </thead>
-                    <tbody>
+                    <tbody *ngIf="SplInstructions != ''">
                         <tr>
                             <td class="text-left text-bold" style="width:100px;">SET DRESSING: </td>
                             <td>{{SplInstructions[0].setDressing}}</td>
@@ -777,8 +777,8 @@
                             <td class="text-left text-capitalize">{{TodayCharacters.ArtistName}}</td>
                             <td class="text-left text-capitalize">{{TodayCharacters.character}}</td>
                             <td>{{TodayCharacters.status}}</td>
-                            <td>{{TodayCharacters.pickupTime}}</td>
-                            <td>{{TodayCharacters.arriveTime}}</td>
+                            <td>{{TodayCharacters.pickupTime | date:'shortTime'}}</td>
+                            <td>{{TodayCharacters.arriveTime | date:'shortTime'}}</td>
                             <td>{{TodayCharacters.block}}</td>
                             <td>{{TodayCharacters.muWard}}</td>
                             <td>{{TodayCharacters.set}}</td>
@@ -806,8 +806,8 @@
                             <tr *ngFor="let BackgroundData of BgAtmosphere; index as bgIndx">
                                 <td>{{bgIndx + 1}}</td>
                                 <td>{{BackgroundData.description}}</td>
-                                <td>{{BackgroundData.reportTime}}</td>
-                                <td>{{BackgroundData.setCallTime}}</td>
+                                <td>{{BackgroundData.reportTime | date:'shortTime'}}</td>
+                                <td>{{BackgroundData.setCallTime | date:'shortTime'}}</td>
                                 <td>{{BackgroundData.noOfScenes}}</td>
                             </tr>
                         </tbody>
@@ -821,7 +821,7 @@
                                 <th colspan="2" class="text-center">Special Instructions</th>
                             </tr>
                         </thead>
-                        <tbody>
+                        <tbody *ngIf="SplInstructions != ''">
                             <tr>
                                 <td class="text-left text-bold" style="width:100px;">SET DRESSING: </td>
                                 <td>{{SplInstructions[0].setDressing}}</td>
