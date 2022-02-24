@@ -39,6 +39,7 @@ export class AuthService {
         return this.userSubject.value;
     }
 
+    /* 
     connection_check() {
         return this.http.post<any>(`${environment.apiMySqlUrl}/auth/connection_check`, {  })
         .pipe(map(responseData => {
@@ -48,7 +49,7 @@ export class AuthService {
             }                
             // store user details and jwt token in local storage to keep user logged in between page refreshes
         }));
-    }
+    } */
 
     login(email, password) {
         return this.http.post<any>(`${environment.apiUrl}/auth/loginWithOTP`, { email: email, password: password })

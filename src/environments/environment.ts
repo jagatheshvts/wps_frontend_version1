@@ -7,7 +7,7 @@ export const environment = {
   // apiUrl: 'http://localhost:4000/api', 
   wpsEncryptKey: 'wpsang$#@$^@1wps',
   apiUrl: 'https://fishs.in/api',
-  apiMySqlUrl: 'https://fishs.in/api/mysql-api',
+  // apiMySqlUrl: 'https://fishs.in/api/mysql-api',
 };
 
 /*

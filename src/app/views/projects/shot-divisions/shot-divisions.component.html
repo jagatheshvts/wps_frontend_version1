@@ -55,17 +55,17 @@
         <div appsidebarcontainer="" class="card chat-sidebar-container sidebar-container Headercss">
           <div class="border-header">
             <div class="row header-selection-shot" *ngIf="selectedSlugline" >
-              <div class="col-md-1" style="padding-left: 15px;">
+              <div class="col-lg-1 col-md-1 col-sm-1 col-xs-1" style="padding-left: 15px;">
                 <!-- <span class="material-icons ">navigate_before</span> -->
                 <span class="material-icons" *ngIf="slCurrIndex > 0" (click)="prevSlugline()">navigate_before</span>
                 <span class="material-icons disabled" *ngIf="slCurrIndex == 0">navigate_before</span>
               </div>
-              <div class="col-md-5" style="padding: 0px;padding-left: 0px;">
+              <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4" style="padding: 0px;padding-left: 0px;">
                   <!-- <span class="topheadshot headermargin float-left no-margin-top">{{this.sceneposition}}.{{this.sluglineposition}} &nbsp; {{selectedSlugline.slugline_heading.context.en}} &nbsp; {{selectedSlugline.slugline_heading.setting.en}} - {{selectedSlugline.slugline_heading.sequence.en}}</span>                   -->
                   <span class="topheadshot headermargin float-left no-margin-top">{{selectedSceneList.scene_heading.numbering}}.{{selectedSlugline.slugline_heading.numbering}} &nbsp; {{selectedSlugline.slugline_heading.context.en}} &nbsp; {{selectedSlugline.slugline_heading.setting.en}} - {{selectedSlugline.slugline_heading.sequence.en}}</span>                  
                   <span class="text-italic font-12 semi-letter-spacing float-left clear-both text-grey-dark text-truncate" style="max-width: 400px;">{{selectedSluglineSynopsis}}</span>
               </div>
-              <div class="col-md-2" style="display: flex;">
+              <div class="col-lg-2 col-md-2 col-sm-2 col-xs-2" style="display: flex;">
                 <span class="material-icons" style="font-size: 18px; padding-right:5px;">location_on</span>
                 <!-- <h4 *ngIf='selectedSlugline.shootloctaion != ""' class = "hidden-style" (click)="openFormModal(selectedSlugline)">{{selectedSlugline.shootloctaion}}</h4> -->
                 <!-- <h4  class="asslocation topheadshot headermargin" (click)="openFormModal(selectedSlugline)">Assign Location</h4> -->
@@ -75,14 +75,14 @@
                 </div>
                 <span *ngIf='!selectedSlugline.slugline_locations[0]' class="topheadshot default-cursor">No Location</span>
               </div>
-              <div class="col-md-3 text-right" style="margin-top: -4px;">
+              <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4 text-right" style="margin-top: -4px;">
                 <button type="button" class="butcss3 " style="margin-right: 7px;"
                 (click)="toggleScriptView(true)">Script</button>
                 <button type="button" class="butcss3 " style="margin-right: 7px;"
                 (click)="AddNewShot()">+ New Shot</button>
                 <button type="button" class="butcss3 " (click)="toggleScriptView(false)" [(matBadge)]="listviewlines.length">List</button>
               </div>
-              <div class="col-md-1">
+              <div class="col-lg-1 col-md-1 col-sm-1 col-xs-1">
                 <!-- <span class="material-icons ">navigate_next</span> -->
                   <span class="material-icons" *ngIf="totalSluglines > (slCurrIndex+1)" (click)="nextSlugline()">navigate_next</span>
                   <span class="material-icons disabled" *ngIf="(slCurrIndex+1) >= totalSluglines" >navigate_next</span>
