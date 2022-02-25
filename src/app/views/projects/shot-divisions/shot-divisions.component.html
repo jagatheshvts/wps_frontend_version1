@@ -45,7 +45,6 @@
 <div _ngcontent-qyr-c18="" class="separator-breadcrumb border-top">
 </div>
 
-
 <div class="col-md-12 row container-panel">
   <div class="col-md-9">
 
@@ -53,7 +52,7 @@
     <div class="col-md-12 row" style="padding: 0; margin: 0;">
       <div class="main-content">
         <div appsidebarcontainer="" class="card chat-sidebar-container sidebar-container Headercss">
-          <div class="border-header">
+          <div class="border-header" *ngIf="!tabletView">
             <div class="row header-selection-shot" *ngIf="selectedSlugline" >
               <div class="col-lg-1 col-md-1 col-sm-1 col-xs-1" style="padding-left: 15px;">
                 <!-- <span class="material-icons ">navigate_before</span> -->
@@ -81,6 +80,54 @@
                 <button type="button" class="butcss3 " style="margin-right: 7px;"
                 (click)="AddNewShot()">+ New Shot</button>
                 <button type="button" class="butcss3 " (click)="toggleScriptView(false)" [(matBadge)]="listviewlines.length">List</button>
+              </div>
+              <div class="col-lg-1 col-md-1 col-sm-1 col-xs-1">
+                <!-- <span class="material-icons ">navigate_next</span> -->
+                  <span class="material-icons" *ngIf="totalSluglines > (slCurrIndex+1)" (click)="nextSlugline()">navigate_next</span>
+                  <span class="material-icons disabled" *ngIf="(slCurrIndex+1) >= totalSluglines" >navigate_next</span>
+              </div>
+            </div>
+          </div>
+          <div class="border-header" *ngIf="tabletView">
+            <div class="row header-selection-shot" *ngIf="selectedSlugline" >
+              <div class="col-lg-1 col-md-1 col-sm-1 col-xs-1" style="padding-left: 15px;">
+                <!-- <span class="material-icons ">navigate_before</span> -->
+                <span class="material-icons" *ngIf="slCurrIndex > 0" (click)="prevSlugline()">navigate_before</span>
+                <span class="material-icons disabled" *ngIf="slCurrIndex == 0">navigate_before</span>
+              </div>
+              <div class="col-lg-5 col-md-5 col-sm-5 col-xs-5" style="padding: 0px;padding-left: 0px;">
+                  <!-- <span class="topheadshot headermargin float-left no-margin-top">{{this.sceneposition}}.{{this.sluglineposition}} &nbsp; {{selectedSlugline.slugline_heading.context.en}} &nbsp; {{selectedSlugline.slugline_heading.setting.en}} - {{selectedSlugline.slugline_heading.sequence.en}}</span>                   -->
+                  <span class="topheadshot headermargin float-left no-margin-top">{{selectedSceneList.scene_heading.numbering}}.{{selectedSlugline.slugline_heading.numbering}} &nbsp; {{selectedSlugline.slugline_heading.context.en}} &nbsp; {{selectedSlugline.slugline_heading.setting.en}} - {{selectedSlugline.slugline_heading.sequence.en}}</span>                  
+                  <span class="text-italic font-12 semi-letter-spacing float-left clear-both text-grey-dark text-truncate" style="max-width: 400px;">{{selectedSluglineSynopsis}}</span>
+              </div>
+              <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3" style="display: flex;">
+                <span class="material-icons" style="font-size: 18px; padding-right:5px;">location_on</span>
+                <!-- <h4 *ngIf='selectedSlugline.shootloctaion != ""' class = "hidden-style" (click)="openFormModal(selectedSlugline)">{{selectedSlugline.shootloctaion}}</h4> -->
+                <!-- <h4  class="asslocation topheadshot headermargin" (click)="openFormModal(selectedSlugline)">Assign Location</h4> -->
+                <div *ngIf='selectedSlugline.slugline_locations[0]' class=" topheadshot default-cursor">
+                  <span class="full-width pull-left">{{selectedSlugline.slugline_locations[0]}}</span>
+                  <span class="full-width pull-left blue-txt text-xs" *ngIf="selectedSlugline.slugline_locations.length > 1" matTooltip="{{selectedSlugline.slugline_locations}}">+{{selectedSlugline.slugline_locations.length - 1}} more</span>
+                </div>
+                <span *ngIf='!selectedSlugline.slugline_locations[0]' class="topheadshot default-cursor">No Location</span>
+              </div>
+              <div class="col-lg-1 col-md-1 col-sm-1 col-xs-1 text-right" style="margin-top: -4px;">
+                <button mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu" class="menu">
+                  <mat-icon class="pull-top-10">more_vert</mat-icon>
+                </button>
+                <mat-menu #menu="matMenu" >
+                  <button mat-menu-item class="buttons-1" (click)="toggleScriptView(true)">
+                      <mat-icon>description</mat-icon>
+                      <span>Script</span>
+                  </button>
+                  <button mat-menu-item class="buttons-1" (click)="AddNewShot()">
+                    <mat-icon>add</mat-icon>
+                    <span>New Shot</span>
+                  </button>
+                  <button mat-menu-item class="buttons-1" (click)="toggleScriptView(false)" >
+                    <mat-icon>view_list</mat-icon>
+                    <span [matBadge]="listviewlines.length" matBadgeOverlap="false">List</span>
+                  </button>
+                </mat-menu>
               </div>
               <div class="col-lg-1 col-md-1 col-sm-1 col-xs-1">
                 <!-- <span class="material-icons ">navigate_next</span> -->

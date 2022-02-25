@@ -119,6 +119,8 @@ export class ShotDivisionsComponent implements OnInit {
   highlightBackground: string[] = ["grey", "water", "waterv2", "beige", "antique-white", "pale-pink", "soap"];
   shotScript: string;
 
+  tabletView: boolean = false;
+
 
   @ViewChild('document_editor')
   public documentEditor: DocumentEditorComponent;
@@ -145,6 +147,15 @@ export class ShotDivisionsComponent implements OnInit {
   }
 
   ngOnInit(): void {
+
+    // 1024px - iPad Air, 768px iPad Mini
+    if ((window.screen.width <= 1024)) { 
+      this.tabletView = true;
+    }
+    // if (window.screen.width === 360) { // 768px portrait
+    //   this.mobileView = true;
+    // }
+
     // debugger
     this.project_id = localStorage.getItem('projectId');
     this.document_id = localStorage.getItem('documentId');
@@ -733,7 +744,8 @@ export class ShotDivisionsComponent implements OnInit {
     // the array containing our textNodes
     var textNodeList = [];
     //console.log(divNodes);
-    var treeWalker = document.createTreeWalker(divNodes, NodeFilter.SHOW_TEXT, null, false);
+    // var treeWalker = document.createTreeWalker(divNodes, NodeFilter.SHOW_TEXT, null, false);
+    var treeWalker = document.createTreeWalker(divNodes, NodeFilter.SHOW_TEXT, null);
     while (treeWalker.nextNode()) {
       textNodeList.push(treeWalker.currentNode);
     }

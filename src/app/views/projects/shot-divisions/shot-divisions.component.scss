@@ -570,9 +570,10 @@ padding: 0px;
   margin-left: 0px !important;
   padding-top: 14px !important;
   cursor: pointer !important;
-  height: 50px !important;
+  min-height: 50px !important;
   // margin-right: 15px !important;
   margin-bottom: 10px !important;
+  // height: auto;
 }
 
 .scene-selection {
@@ -895,7 +896,8 @@ padding: 0px 0px 0px 10px !important;
 .SL_heads {
   // background-color: green;
   height: 452px;
-  width: 13%;
+  // width: 13%; // Width is set to Auto to fix the issue in Tablet/Mobile View 
+  width: auto;
   float: left;
 }
 
@@ -1020,7 +1022,7 @@ background-color:#ffffff !important;
 }
 .editorDiv {
   width: auto !important;
-  margin-left: 14% !important;
+  // margin-left: 14% !important;
 }
 .example-form {
   min-width: auto !important;
@@ -1236,6 +1238,15 @@ background-color:#ffffff !important;
 .disabled {
   color:#DDD;
 }
-
+.menu{
+  outline: none !important;
+  opacity: 0.5;
+}
+.buttons-1{
+  outline: none !important;
+}
+.pull-top-10 {
+  margin-top: -10px;
+}
 
 
