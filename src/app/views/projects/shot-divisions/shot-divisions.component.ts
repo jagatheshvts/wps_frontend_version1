@@ -873,7 +873,8 @@ export class ShotDivisionsComponent implements OnInit {
         let endText = $(range.endContainer).text();
         let startText = $(range.startContainer).text();
         //Avoid selection of partial texts within two divs to avoid line breaks and unreliable shots
-        let isAppended = false; let isCreateTag = (hasd && text.length > startText.length && text.length > endText.length && (!text.split(text.length - endText.lenght)[0].endsWith(endText) || !text.startsWith(startText))) ? false : true;
+        let isAppended = false; let isCreateTag = (hasd && (!text.split(text.length - endText.lenght)[0].endsWith(endText) || !text.startsWith(startText))) ? false : true;
+        //let isCreateTag = (hasd && text.length > startText.length && text.length > endText.length && (!text.split(text.length - endText.lenght)[0].endsWith(endText) || !text.startsWith(startText))) ? false : true;
         console.log("create shot " + isCreateTag);
         if (isCreateTag) {
           var rangec = range.extractContents();
