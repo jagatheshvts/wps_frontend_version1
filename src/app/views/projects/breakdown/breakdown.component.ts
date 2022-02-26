@@ -1,7 +1,7 @@
-import { OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { OnInit, ChangeDetectionStrategy, TemplateRef } from '@angular/core';
 import { Component, ViewEncapsulation, ViewChild, Injectable, NgModule } from '@angular/core';
 import { DocumentEditorComponent, PrintService } from '@syncfusion/ej2-angular-documenteditor';
-import { NgbModal, ModalDismissReasons } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModal, NgbModalRef, ModalDismissReasons } from '@ng-bootstrap/ng-bootstrap';
 import { ShareService } from '@app/shared/services/share.service';
 import { AuthService } from '@app/shared/services/auth.service';
 import { BreakdownService } from '@app/shared/services/breakdown.service';
@@ -51,6 +51,7 @@ import { textAlign } from 'html2canvas/dist/types/css/property-descriptors/text-
 
 export class BreakdownComponent implements OnInit {
 
+  modalRef: NgbModalRef;
   show: boolean = false;
   @ViewChild('document_editor')
   public documentEditor: DocumentEditorComponent;
@@ -464,6 +465,16 @@ export class BreakdownComponent implements OnInit {
     this.GetSceneInfo(this.slCurrIndex);
   }
 
+  // CONFIRM DIALOG BOX TO DELETE CHARACTER
+  openDeleteDialog(deleteCharacterTemplate: TemplateRef<any>) {
+    this.modalRef = this.modalService.open(deleteCharacterTemplate, {size: 'md'});
+  }
+
+  // DECLINE DELETE CHARACTER
+  declineDelete() {
+    this.modalRef.close();
+  }
+
   // DELETE CHARACTER FROM ELEMENTS
   deleteCharacter(SelectedChar) {
     // CODE TO REMOVE BOTH CHARACTER AND UPDATE CONTENT OF THE CHARACTER
@@ -474,6 +485,8 @@ export class BreakdownComponent implements OnInit {
 
     // UPDATE BREAKDOWN ELEMENT HTML CONTENT  
     this.onReloadTagElement(null, { range: range, item: SelectedSlugElmnt[0], type: 'Remove', cancel: false });
+
+    this.modalRef.close();
 
     // REMOVES ELEMENT FROM SCENES LIST IN DOCUMENT
     this.updateSceneLevelElementJson({ range: null, item: SelectedSlugElmnt[0], type: 'Remove' });
@@ -489,6 +502,8 @@ export class BreakdownComponent implements OnInit {
     this.selectedTagCategory = SelectedSlugElmnt[0].selectedCategory;
     var position = SelectedSlugElmnt[0].position;
     var range = this.getRangeFromPosition(position);
+    
+    this.modalRef.close();
 
     // UPDATE BREAKDOWN ELEMENT HTML CONTENT  
     this.onReloadTagElement(null, { range: range, item: SelectedSlugElmnt[0], type: 'Remove', cancel: false });
@@ -666,6 +681,7 @@ export class BreakdownComponent implements OnInit {
   }
 
   public updateSceneLevelElementJson(selectedJson: any) {
+    this.moduleInnerLoading = true;
     
     //foo.results.find(item => item.id === 2)
     var selectedSceneList = this.selectedSceneList;
@@ -928,6 +944,7 @@ export class BreakdownComponent implements OnInit {
     this.BreakdownService.updateBreakdownChanges(this.document_id, selectedSceneList.scene_id, selectedSceneList)
       .subscribe(
         data => {
+          this.moduleInnerLoading = false;
           console.log('UpdateBreakdownData', data);
           if (data.success == true) {
             //this.userChanged = false;
