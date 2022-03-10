@@ -605,6 +605,14 @@ height: 50px !important;
 margin-bottom: 10px !important;
 }
 
+.container-selection{
+  margin-top: 10px !important;
+  margin-left: 10px !important;
+  padding-top: 14px !important;
+  min-height: 50px !important;
+  margin-bottom: 10px !important;
+}
+
 .asslocation{
   // padding: 5px;
   cursor: pointer;
@@ -1071,6 +1079,9 @@ background-color:#ffffff;
 .text-uppercase {
   text-transform: uppercase;
 }
+.font-21 {
+  font-size: 21px;
+}
 
 //line numbering
 .syniopsis {
@@ -1098,6 +1109,7 @@ background-color:#ffffff;
 .font-12 { font-size: 12px; }
 .text-xs { font-size: 10px; text-transform: lowercase; letter-spacing: 0.5px; }
 .full-width { width: 100%; }
+.full-width-98 { width: 98%; }
 .pull-left { float: left; }
 .pull-right { float: right; }
 .text-italic { font-style: italic; }
@@ -1127,3 +1139,7 @@ background-color:#ffffff;
 // CONTROL SPINNER SIZE
 .mat-spinner,
 .mat-spinner svg { width: 30px !important; height: 30px !important; }
+
+.custom-height-editor {
+  min-height: 110px !important;
+}

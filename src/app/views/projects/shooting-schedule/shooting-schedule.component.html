@@ -419,14 +419,20 @@
         <mat-form-field class="example matinput customQtyInp text-center">
           <!-- <mat-select placeholder="Call Sheet Type..." [(ngModel)]="callSheetType" (selectionChange)="updateCallSheetType($event.value, week.id)"> -->
           <mat-select placeholder="Call Sheet Type..." [(ngModel)]="week.callSheetType" (selectionChange)="updateCallSheetType($event.value, week.id)">
-            <mat-option *ngFor="let callsheet of callSheetDetails" [value]="callsheet.value">
-              {{callsheet.viewValue}}
+            <mat-option *ngFor="let m_callsheet of callSheetMasterDetails" [value]="m_callsheet.M_callSheetType">
+              {{m_callsheet.callSheetName}}
             </mat-option>
           </mat-select>
         </mat-form-field>
       </div>
       <div class="col-md-1" style="padding: 0px;">
-        <mat-icon class="pull-right cursor-pointer" title="Call Sheet" (click)="openCallSheet(week)">featured_play_list</mat-icon>
+        <!-- 
+        <mat-icon *ngIf="week.callSheetType" class="pull-right cursor-pointer" title="Call Sheet" (click)="openCallSheet(week)">featured_play_list</mat-icon>
+        <mat-icon *ngIf="!week.callSheetType" class="pull-right cursor-pointer" title="Disabled Call Sheet" [disabled]="week.callSheetType != true" >featured_play_list</mat-icon> -->
+
+        <span class="material-icons cursor-pointer custom-mat-icon" *ngIf="week.callSheetType" (click)="openCallSheet(week)" matTooltip="Call Sheet">speaker_notes</span>
+        <span class="material-icons custom-mat-icon disabled disabledIcon" *ngIf="!week.callSheetType" matTooltip="Call Sheet Type is required to enable Call Sheets!">speaker_notes_off</span>
+
       </div>
     <!-- <div class="col-md-6" style="padding: 0px 0px 0px 15px; margin-top: -4px;"> -->
       <!-- <div class="col-md-6" style="padding: 0px;">

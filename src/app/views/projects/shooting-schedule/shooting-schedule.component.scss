@@ -587,6 +587,16 @@ font-weight: 800;
 }
 
 .cursor-pointer { cursor: pointer; }
+.disabled {
+  color:#b7b7b7;
+}
+.disabledIcon {
+  cursor: no-drop;
+}
+.custom-mat-icon {
+  font-size: 24px !important; 
+  float:right;
+}
 
 ngb-modal-backdrop, ngb-modal-window, .modal {
   z-index: 999 !important;
