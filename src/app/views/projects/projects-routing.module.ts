@@ -18,7 +18,8 @@ import { CharactercastComponent } from './character-cast/character-cast.componen
 import { ShotlistsummaryComponent } from './shotlist-summary/shotlist-summary.component';
 import { CallsheetComponent } from './callsheet/callsheet.component';
 import { PlanningPopupComponent } from './budget-planning/planning-popup/planning-popup.component';
-
+import { RoleComponent } from './role/role/role.component';
+import { AddroleComponent } from './addrole/addrole.component';
 
 const screenplayModule = () => import('./screenplay/screenplay.module').then(x => x.ScreenplayModule);
 
@@ -91,6 +92,9 @@ const routes: Routes = [
   },
   {
     path: 'callsheet', component: CallsheetComponent
+  },
+  {
+    path: 'addrole', component: AddroleComponent
   }
 ];
 

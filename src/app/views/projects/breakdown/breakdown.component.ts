@@ -163,7 +163,6 @@ export class BreakdownComponent implements OnInit {
     // alert('Onload Works!!');
     // console.log(document.getElementById("0272abdb-463c-4600-80d0-4626a69d3fae"));
 
-
   }
 
   check() {
@@ -173,9 +172,6 @@ export class BreakdownComponent implements OnInit {
       this.router.navigate(['/projects/', this.project_id, 'documents']);
       this.toastr.error("Please Select a Document", '', { timeOut: 3000, closeButton: true, progressBar: true });
     }
-
-
-
   }
 
 
@@ -329,7 +325,6 @@ export class BreakdownComponent implements OnInit {
           }
         }
       );
-
   }
 
   GetSceneInfo(index) {

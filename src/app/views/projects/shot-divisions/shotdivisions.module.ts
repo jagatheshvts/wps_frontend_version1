@@ -22,9 +22,10 @@ import { ShotdivisionsRoutingModule } from './shotdivisions-routing.module';
 import { ShotpopupComponent } from '../shot-divisions/shotpopup/shotpopup.component';
 import { ShotDivisionsComponent } from '../shot-divisions/shot-divisions.component';
 import { ShotConfirmationModalComponent } from './shot-confirmation-modal/shot-confirmation-modal.component';
+import { ShotNotesComponent } from './shot-notes/shot-notes.component';
 
 @NgModule({
-  declarations: [ShotpopupComponent, ShotDivisionsComponent, ShotConfirmationModalComponent],
+  declarations: [ShotpopupComponent, ShotDivisionsComponent, ShotConfirmationModalComponent, ShotNotesComponent],
   imports: [
     CommonModule,
     ShotdivisionsRoutingModule,

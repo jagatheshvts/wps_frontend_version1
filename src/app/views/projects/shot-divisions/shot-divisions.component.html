@@ -174,13 +174,14 @@
         <!-- <div class="col-md-1">SCENE</div> -->
         <div class="col-md-1">SHOT</div>
         <div class="col-md-2">DESCRIPTION</div>
+        <div class="col-md-1">TAKE OVER</div>
         <div class="col-md-1">SHOT SCRIPT</div>
-        <div class="col-md-2">SHOT SIZE</div>
+        <div class="col-md-1">SHOT SIZE</div>
         <div class="col-md-2">SHOT TYPE</div>
         <div class="col-md-1">MOVEMENT</div>
         <div class="col-md-1">PREP(m)</div>
         <div class="col-md-1">SHOT(m)</div>
-        <div class="col-md-1"></div>
+         <div class="col-md-1"></div> 
       </div>
       <div class="card o-hidden" style="width:100%">
         <div id="id0" cdkDropList [cdkDropListData]="listviewlines" class="example-list hi" (cdkDropListDropped)="drop($event)" #div>
@@ -198,9 +199,16 @@
                 <label class="listlbl SDdesc">{{list.shotType.ShotDescription}}</label>
               </div>
               <div class="col-md-1">
+                <button type="button"  class="butcss3" (click)="ViewShotNotes(newshotnotes,list.shotType.ShotDescription,list.shotId,list.shotNotes)"><mat-icon style="font-size: 12px !important;">done</mat-icon></button>
+              </div>
+
+
+              <div class="col-md-1">
                 <button type="button" [hidden]='!list.shotScript ||  list.shotScript == ""' class="butcss3" (click)="displayScript(shotscript, list.shotScript)">VIEW</button>
               </div>
-              <div class="col-md-2" (click)="EditShotDivision(list)">
+
+
+              <div class="col-md-1" (click)="EditShotDivision(list)">
                 <label class="listlbl">
                   {{list.shotType.shotsize.closeups.options[0]}}
                   {{list.shotType.shotsize.longshots.options[0]}}
@@ -369,6 +377,112 @@
   </div>
 </div>
 
+
+<!---->
+<ng-template #newshotnotes let-modal>
+  <div class="modal-header">
+    <h4 class="modal-title" id="modal-basic-title"> SC {{Scene_No}} {{Shot_No}} </h4>
+    <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+
+  <div class="modal-body centering share-modal">
+          <div class="row">
+                  <div class="col-md-6" >
+                    <mat-form-field class="example-full-width matinput" style="width: 100%;">
+                      <mat-select matInput placeholder="TAKE..." (ngModelChange)="onChangeTake($event)"  [(ngModel)]="take" required #name="ngModel" name="take" >
+                          <mat-option *ngFor="let TakeNo of TakeList; let indx = index;"   [value]="TakeNo.value">
+                              {{TakeNo.value}}
+                          </mat-option>
+                        
+                      </mat-select>
+                    </mat-form-field>
+                  </div>
+
+                  <div class="col-md-5" >
+                    <mat-form-field class="example-full-width matinput" style="width: 100%;">
+                      <mat-select matInput placeholder="MEMORY CARD..."  [(ngModel)]="memcard" required #name="ngModel" name="memcard" >
+                          <mat-option *ngFor="let memcard of memorycardList; let indx = index;" [value]="memcard.name">
+                              {{memcard.name}}
+                          </mat-option>
+                        
+                      </mat-select>
+                    </mat-form-field>
+                  </div>
+
+                  <div class="col-md-1" > 
+                    <span class="material-icons" 
+                    style="color: #808080 !important;cursor:pointer" (click)="Addmemorycard(AddMemoryCard)" >
+                    add_box
+                      </span>
+                     </div>
+
+                  <div class="col-md-12" >
+                      <mat-form-field class="example-full-width matinput" style="width: 100%;">
+                        <textarea  class="reference" autocomplete="off" matInput placeholder="REFERENCE..."  name="reference" [(ngModel)]="reference" cols="30" rows="4"  ></textarea>
+                      </mat-form-field> 
+                  </div>
+
+                  <div class="col-md-12">
+                    <button ejs-class="btnclass btn btn-outline-secondary"  style="float:right" tooltip tooltip-placement="bottom" class="butcss1" (click)="saveshotnote()">Save</button>
+                    <!-- <button ejs-class="btnclass btn btn-outline-secondary"  style="float:right" tooltip tooltip-placement="bottom" class="butcss1" (click)="Updateshotnote()">Update</button>
+                -->
+              </div> 
+          </div>
+
+<!-- 
+        <div class="separator-breadcrumb border-top"></div>  -->
+
+          <div class="row">
+            <div class="col-md-12" >
+              <table id="customers">
+                    <thead>
+                      <th>Take</th>
+                      <th>Memory Card</th>
+                      <th>Reference</th>
+                    </thead>
+                    <tbody>
+                              <tr *ngFor="let shotnote of ShotNoteList; let i = index">
+                                <td>  {{shotnote.take}}   </td>
+                                <td>  {{shotnote.memorycard}}   </td>
+                                <td>   {{shotnote.reference}}  </td>
+                              </tr>  
+                    </tbody>
+              </table>
+            </div>
+          </div>
+  </div>
+</ng-template>
+
+<ng-template #AddMemoryCard let-modal>
+  <div class="modal-header">
+    <h4 class="modal-title" id="modal-basic-title"> Add Memory Card Details </h4>
+    <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+
+  <div class="modal-body centering share-modal">
+      <div class="row">
+              <div class="col-md-6" >
+                <mat-form-field class="example-full-width matinput" style="width: 100%;">
+                  <input class="memorycardname" matInput placeholder="Memory Card Name..." name="memorycardname" [(ngModel)]="memorycardname" >
+                </mat-form-field>
+              </div>
+
+              <div class="col-md-6" >
+                <mat-form-field class="example-full-width matinput" style="width: 100%;">
+                  <input class="memorycardsize" matInput placeholder="Memory Card Name..." name="memorycardsize" [(ngModel)]="memorycardsize" >
+                </mat-form-field>
+              </div>
+
+              <div class="col-md-12">
+                <button ejs-class="btnclass btn btn-outline-secondary"  style="float:right" tooltip tooltip-placement="bottom" class="butcss1" (click)="SaveMemmoryCard()">Save</button>
+              </div>
+      </div>
+  </div>
+</ng-template>
 
 
 <ng-template #sharewindow>

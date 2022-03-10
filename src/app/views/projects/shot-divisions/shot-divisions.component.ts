@@ -20,6 +20,7 @@ import { environment } from '../../../../environments/environment';
 import { ProjectService } from '@app/shared/services/project.service';
 // import { AssignlocationService } from '@app/shared/services/assignlocation.service';
 
+import { ShotNotesComponent } from '../shot-divisions/shot-notes/shot-notes.component';
 
 // import * as $ from 'jquery';
 declare var angular: any;
@@ -119,6 +120,17 @@ export class ShotDivisionsComponent implements OnInit {
   highlightBackground: string[] = ["grey", "water", "waterv2", "beige", "antique-white", "pale-pink", "soap"];
   shotScript: string;
 
+  /**shot notes variable declaration */
+  take: any = "";
+  reference: string = "";
+  memcard:any ="";
+  ShotNoteList:any ="";
+  
+  TakeList: any = "";
+  /**end */
+
+  modalReference: any;
+  elementlength: any;
 
   @ViewChild('document_editor')
   public documentEditor: DocumentEditorComponent;
@@ -161,6 +173,15 @@ export class ShotDivisionsComponent implements OnInit {
     //     this.document_id = params.get('document_id');
     // })
     this.navigationService.publishNavigationChange(this.project_id, this.document_id);
+
+
+    let takelist=[];
+    for (let i = 1; i <= 30; i++) {
+      var innerarray={};
+      innerarray['value']="TAKE "+i;
+      takelist.push(innerarray);
+    }
+    this.TakeList=takelist;
 
 
   }
@@ -1134,6 +1155,219 @@ export class ShotDivisionsComponent implements OnInit {
    });
   }
 
+
+  /**shot notes popup start by sindhu */
+
+  closeResult = '';
+
+  Shot_No: string = "";
+  Scene_No:string ="";
+  Shot_Id:string ="";
+  shotnotesave:string ="";
+  shotnoteupdate:string ="";
+
+  memorycardname: string = "";
+  memorycardsize:string ="";
+  memorycardList: any;
+
+  // memorycardList: object = [
+  //   {  value: 'CF Card'},
+  //   {  value: 'SD Card'},
+  //   {  value: 'SDHC'},
+  // ];
+
+
+
+  ViewShotNotes(newshotnotes,shot_id,shotId,ShotNoteList)
+  {
+    this.take="";
+    this.memcard="";
+    this.reference="";
+
+    // this.shotnoteupdate='none';
+    // this.shotnotesave='inline';
+    this.GetMemoryDetails();
+
+    this.ShotNoteList=ShotNoteList;
+    this.Shot_Id=shotId;
+    this.Shot_No=shot_id;
+    var scene_no = shot_id.split(" ");
+    this.Scene_No=scene_no[1].split(".")[0];
+    this.modalReference = this.modalService.open(newshotnotes, {ariaLabelledBy: 'modal-basic-title',size: 'lg'})
+    this.modalReference.result.then((result) => {
+      this.closeResult = `Closed with: ${result}`;
+    }, (reason) => {
+      this.closeResult = `Dismissed ${this.getDismissReason(reason)}`;
+    });
+  }
+
+  
+  Addmemorycard(AddMemoryCard)
+  {
+    this.modalReference = this.modalService.open(AddMemoryCard, {ariaLabelledBy: 'modal-basic-title',size: 'lg'})
+    this.modalReference.result.then((result) => {
+      this.closeResult = `Closed with: ${result}`;
+    }, (reason) => {
+      this.closeResult = `Dismissed ${this.getDismissReason(reason)}`;
+    });
+  }
+
+  private getDismissReason(reason: any): string {
+    if (reason === ModalDismissReasons.ESC) {
+      return 'by pressing ESC';
+    } else if (reason === ModalDismissReasons.BACKDROP_CLICK) {
+      return 'by clicking on a backdrop';
+    } else {
+      return `with: ${reason}`;
+    }
+  }
+
+  saveshotnote()
+  {
+    let shotnotes = 
+      { take:this.take, 
+        memorycard:this.memcard,
+        reference:this.reference
+      };
+      
+    const user = this.authService.userValue;
+    let userId = user.id;
+
+    let MainData = {
+      projectId: this.project_id,
+      documentId: this.document_id,
+      userId: userId,
+      shotId: this.Shot_Id,
+      sceneId: this.sceneId,
+      sluglineId: this.sluglineId,
+      shotnotes: shotnotes
+    }
+
+    this.ShotDivisonService.updateShotNotes(MainData)
+    .subscribe(
+      data => {
+        console.log('resultData', data);
+        this.findShotNotes();
+      }
+    );
+  }
+
+  findShotNotes()
+  {
+    const user = this.authService.userValue;
+    this.ShotDivisonService.findShotNotes(this.project_id, this.document_id, user.id, this.sluglineId, this.sceneId,this.Shot_Id)
+            .subscribe(
+              data => {
+                    this.ShotNoteList = data.shotDivisionList[0].shotList[0].shotNotes;
+                    this.take="";
+                    this.memcard="";
+                    this.reference="";
+                }
+              );
+  }
+
+  GetMemoryDetails()
+  {
+    const user = this.authService.userValue;
+    this.ShotDivisonService.findMemoryDetails(this.project_id, this.document_id, user.id, this.sceneId)
+            .subscribe(
+              data => {
+                     this.memorycardList = data.MemoryCardList;
+                     console.log(this.memorycardList);
+                    // this.take="";
+                    // this.memcard="";
+                    // this.reference="";
+                }
+              );
+  }
+
+  onChangeTake(TakeValue) {
+
+    var TakeValue=TakeValue;
+    var shotnotelist=this.ShotNoteList;
+    if(shotnotelist?.length){
+      for(var i = 0; i < shotnotelist.length; i++){
+         if(shotnotelist[i].take == TakeValue)
+         {
+           this.take=shotnotelist[i].take;
+           this.memcard=shotnotelist[i].memorycard;
+           this.reference=shotnotelist[i].reference;
+          //  this.shotnoteupdate='inline';
+          //  this.shotnotesave='none';
+         }   
+         else{
+          // this.shotnotesave='inline';
+          // this.shotnoteupdate='none';
+         }   
+      }
+    }
+  }
+
+  Updateshotnote()
+  {
+
+    let shotnotes = 
+    { take:this.take, 
+      memorycard:this.memcard,
+      reference:this.reference
+    };
+    
+  const user = this.authService.userValue;
+  let userId = user.id;
+
+
+  let UpdateMainData = {
+    projectId: this.project_id,
+    documentId: this.document_id,
+    userId: userId,
+    shotId: this.Shot_Id,
+    sceneId: this.sceneId,
+    sluglineId: this.sluglineId,
+    shotnotes: shotnotes,
+    takevalue:this.take
+  }
+
+
+  this.ShotDivisonService.FindupdateShotNotes(UpdateMainData)
+  .subscribe(
+    data => {
+      console.log('resultData', data);
+      this.findShotNotes();
+    }
+  );
+  }
+
+
+  SaveMemmoryCard()
+  {
+    let memorycardDetails = 
+      { 
+       name:this.memorycardname, 
+       size:this.memorycardsize
+      };
+      
+    const user = this.authService.userValue;
+    let userId = user.id;
+
+    let MainData = {
+      projectId: this.project_id,
+      documentId: this.document_id,
+      userId: userId,
+      sceneId: this.sceneId,
+      memorycardDetails: memorycardDetails
+    }
+
+    this.ShotDivisonService.updateMemoryCardDetails(MainData)
+    .subscribe(
+      data => {
+        console.log('resultData', data);
+        this.GetMemoryDetails();
+      }
+    );
+  }
+
+  /**shot notes popup end by sindhu  */
+
   EditShotDivision(list) {
     if(list.shotId){
 
@@ -1154,6 +1388,8 @@ export class ShotDivisionsComponent implements OnInit {
           sluglineId: this.sluglineId,
           shotType: result[0]
         }
+
+
         this.ShotDivisonService.updateShotList(MainUpdData)
           .subscribe(
             data => {
@@ -1259,6 +1495,7 @@ export class ShotDivisionsComponent implements OnInit {
     this.shotScript = this.EncryptService.get(environment.wpsEncryptKey, shotScript);
     this.modalService.open(content, { size: 'lg', centered: true });
   }
+
   openFormModal(sluglineid) {
    // console.log(this.scenelistarr);
     var index = [];

@@ -64,8 +64,8 @@ export class NavigationService {
         tooltip: 'Documentation',
         icon: 'i-Safe-Box1',
         state:'/projects/'
-    },
-
+    }
+  
   //   {
   //     name: 'Sessions',
   //     description: 'Lorem ipsum dolor sit amet, consectetur adipisicing elit.',
@@ -105,7 +105,6 @@ export class NavigationService {
       icon: 'i-Safe-Box1',
       state:'/projects/'
     },
-
     {
       name: 'Plan',
       description: 'Plan your script breakdowns',
@@ -145,6 +144,16 @@ export class NavigationService {
           // { icon: 'i-Business-Mens', name: 'Crewlist', state: '/projects/crewlists', type: 'link' },
           { icon: 'i-Business-Mens', name: 'Department', state: '/projects/crewlists', type: 'link' },
           { icon: 'i-Map-Marker', name: 'Shoot Locations', state: '/projects/shoot-locations', type: 'link' },
+        ]
+    },
+    {
+        name: 'User role',
+        description: 'Setting up your role',
+        type: 'dropDown',
+        tooltip: 'Reports',
+        icon: 'i-Add-User',
+        sub: [
+          { icon: 'i-Add-Role', name: 'role', state: '/projects/addrole', type: 'link' }
         ]
     }
   ];

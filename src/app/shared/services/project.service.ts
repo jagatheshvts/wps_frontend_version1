@@ -455,4 +455,25 @@ export class ProjectService {
             }           
         }));
     }
+
+    // CHECK USER MODEL
+    checkUserModel() {
+        return this.http.get<any>(`${environment.apiUrl}/users/checkUserfile`, { })
+        .pipe(map(responseData => {
+            return responseData;
+            //console.log(responseData);
+            // if(responseData.success) {
+            //     return responseData;
+            // }           
+        }));
+    }
+
+    createRole(roleDetails) {
+        return this.http.post<any>(`${environment.apiUrl}/users/saveRole`, {roleDetails: roleDetails})
+        .pipe(map(responseData => {
+            //console.log(responseData);
+            return responseData;
+            }));
+    }
+
 }

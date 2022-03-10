@@ -1,0 +1,240 @@
+<div class="container-fluid">
+
+    <div class="col-md-12 row">
+        <div class="col-md-7 breadcrumb">
+          <i _ngcontent-kox-c126="" class="i-Dollar nav-icon ng-star-inserted font-24 text-bold-md padding-9 border-grey grey-icon"></i> 
+          <ul>
+              <!-- <li><a class="font-16 blue-txt" href="../#/projects">Projects</a></li> -->
+              <li><a class="font-16 blue-txt" href="{{'../../#/projects/' + project_id + '/documents;data=WritePlan'}}">{{project_name}}</a></li>
+              <li><a class="font-16 blue-txt" href="{{'../../#/projects/' + project_id + '/documents/' + document_id + '/screenplay'}}" title="">{{document_name}}</a></li>
+              <li><a class="font-16 ">Add Role</a></li>
+          </ul>
+        </div>
+  
+        <div class="col-md-5 text-right custom-white-space">
+            <button ejs-class="btnclass btn btn-outline-secondary" tooltip tooltip-placement="bottom" class="butcss1" (click)="open(newrole)">+ Add Role</button>
+        </div>
+  
+    </div>
+</div>
+
+<!--DISPLAY ROLE--->
+
+
+<div class="separator-breadcrumb border-top"></div>
+
+<div class="row container-panel m-t-20">
+    <div class="col-md-12">
+      <table id="customers">
+        <thead>
+          <tr>
+            <th>Role Id</th>
+            <th>Department Name</th>
+            <th>Role Name</th>
+            <th>Screen Accessbility</th>
+            <th style="text-align: right;">Action</th>
+          </tr>
+        </thead>
+         <tbody class="rows">
+          <ng-container *ngFor="let role of RoleArray; index as i;">
+            <tr>
+           
+                <td style="text-transform: capitalize;width:8%;">{{i+1}}</td>
+                <td style="text-transform: capitalize;width:22%;">{{role.department}}</td>
+                <td style="text-transform: capitalize;width:22%;">{{role.roleName}}</td>
+                <td style="text-transform: capitalize;width:22%;">
+                    <span class="letter-spacing-md full-width float-left">Script - {{role.screenNames.script}}</span>
+                    <span class="letter-spacing-md full-width float-left">BreakDown - {{role.screenNames.breakDown}}</span>
+                    <span class="letter-spacing-md full-width float-left">BreakDown Summary - {{role.screenNames.breakDowmSummary}}</span>
+                    <span class="letter-spacing-md full-width float-left">ShotList - {{role.screenNames.shotList}}</span>
+                    <span class="letter-spacing-md full-width float-left">ShotListSummary - {{role.screenNames.shotListSummary}}</span>
+                    <span class="letter-spacing-md full-width float-left">ShootingSchedule - {{role.screenNames.shootingSchedule}}</span>
+                    <span class="letter-spacing-md full-width float-left">BudgetPlanning - {{role.screenNames.budgetPlanning}}</span>
+                    <span class="letter-spacing-md full-width float-left">CallSheet - {{role.screenNames.callSheet}}</span>
+                  
+                </td>
+                <td class="text-center" *ngIf="enableEditIndex != i" style="width:12%;">
+                  
+                    <span [satPopoverAnchor]="RolePopover" (click)="RolePopover.open()">
+                      <mat-icon style="color: #0095fc;font-size: 18px !important;margin-top: -10px;cursor: pointer;float: right;margin-right: 2px;">edit</mat-icon>
+                    </span>
+                   
+                    <sat-popover #RolePopover hasBackdrop forceAlignment>
+                      <form class="example-form">
+                        <div class="panel-default" id="popupclose">
+  
+                          <div class="row">
+                            <div class="col-md-12">
+                                <h4 class="text dark-grey-txt font-16">Edit Role</h4>
+                            </div>
+                          </div>
+    
+                          <!-- ARTIST DETAILS -->
+                          <div class="row m-t-12" id="popupcloses">
+                            <div class="col-md-6">
+                                <mat-form-field class="example-full-width matinput" >
+                                    <mat-select placeholder="Department..."  [formControl]="DirectionFormControl" [(ngModel)]="role.department_name" >
+                                        <mat-option *ngFor="let CrewCat of CategoryList; let indx = index;" [value]="CrewCat.Category">
+                                            {{CrewCat.Category}}
+                                        </mat-option>
+                                    </mat-select>
+                                </mat-form-field>
+                            </div>
+                            <div class="col-md-6">
+                              <mat-form-field class="example-full-width matinput" >
+                                <input class="role_id" type="hidden"   [(ngModel)]="role._id" name="roleid"  #roleid>
+                                <input class="role_name" autocomplete="off" matInput placeholder="Role Name..." [(ngModel)]="role.roleName" name="rolename"  #roleName>
+                              </mat-form-field>
+                            </div>
+                          </div>
+
+                          <div class="row m-t-12" >
+                            <!-- <h5 class="m-t-10 blue-txt letter-spacing-md text-semi-bold"> PAYMENT DETAILS</h5> -->
+                            <div class="col-md-4">
+                                <h5 class="m-t-10 blue-txt letter-spacing-md text-semi-bold"> Page Name</h5>
+                            </div>
+
+                            <div class="col-md-4">
+                                <h5 class="m-t-10 blue-txt letter-spacing-md text-semi-bold"> Read Only</h5>
+                            </div>
+
+                            <div class="col-md-4">
+                                <h5 class="m-t-10 blue-txt letter-spacing-md text-semi-bold"> Write Only</h5>
+                            </div>
+                          </div>
+
+                          <div class="row m-t-12" id="popupcloses" *ngFor="let Page of role.page; let i = index;">
+                            <div class="col-md-4">
+                                <span  class="letter-spacing-md full-width float-left">{{Page.page_name}}</span>
+                            </div>
+                            
+                            <div class="col-md-4">
+                                <mat-checkbox class="example-margin " name="read_{{role._id}}_{{Page.page_name}}"   id="read_{{role._id}}_{{Page.page_name}}"   [checked]="true"   #read_only  >
+                                </mat-checkbox>
+                            </div>
+
+                            <div class="col-md-4">
+                                <mat-checkbox class="example-margin " name="write_{{role._id}}_{{Page.page_name}}" id="write_{{role._id}}_{{Page.page_name}}" [checked]="Page.PageWrite == 'true'"  #writeonly   >
+                                </mat-checkbox>
+                            </div>
+                          </div>
+    
+                          
+                        
+                          <div class="col-sm-12">
+                           
+                             
+                              <button type="submit" mat-button class="mat-button-wrapper" (click)="updateRole(role,page)" style="float: right;margin-right: -17px;">Save</button>
+                                <button type="submit" mat-button class="mat-button-wrapper" (click)="RolePopover.close()" style="float: right;">Cancel</button>
+                          </div>
+                        </div>
+                        </form>
+                    </sat-popover>
+                  </td>
+             
+            </tr>
+          </ng-container>
+          </tbody>
+        </table>
+    </div>
+  </div>
+
+
+  <!--UPDATE ROLE - MODAL POPUP -->
+  
+
+
+<!-- CREATE NEW ROLE - MODAL POPUP -->
+<ng-template #newrole>
+    <div class="container-fluid-custom">
+        <div class="row" >
+            <div class="col-sm-2 card-style" >
+                <div class="modal-header-content custom-margin" >
+                    <div class="card-body-content">
+                        <mat-icon class="grey-icon font-xl"> R</mat-icon>
+                        <h4 class="text dark-grey-txt font-16">Create Role</h4>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-sm-10 card-layout-style">
+                <div class="card-content" >
+                    <div class="modal-body">
+                        <div class= "form-wrapper padding-field" >
+                            <form class="role-name">
+                                <div class="row border-grey-top">
+                                    <div class="col-md-6 p-t-10">
+                                        <mat-form-field class="example matinput customQtyInp text-left">
+                                           <mat-select placeholder="Department..."  [formControl]="DirectionFormControl" >
+                                                <mat-option *ngFor="let CrewCat of CategoryList; let indx = index;" [value]="CrewCat.Category">
+                                                    {{CrewCat.Category}}
+                                                </mat-option>
+                                            </mat-select>
+                                        </mat-form-field>
+                                     </div>
+
+                                     <div class="col-md-6 p-t-10">
+                                        <mat-form-field class="example-full-width matinput" >
+                                            <input class="rolename" matInput placeholder="Role Name..." name="RoleName" [formControl]="RoleNameFormControl" >
+                                        </mat-form-field>
+                                    </div>  
+
+                                </div>
+                                
+                                <div class="row ">
+
+                                    <div class="col-md-4 p-t-10">
+                                        <mat-label class="text-uppercase font-12 text-bold semi-letter-spacing">Page Name</mat-label>
+                                    </div>
+                                   
+                                    <div class="col-md-4 p-t-10 text-center">
+                                        <mat-label class="text-uppercase font-12 text-bold semi-letter-spacing">Read Only</mat-label>
+                                    </div>
+
+                                    <div class="col-md-4 p-t-10 text-center">
+                                        <mat-label class="text-uppercase font-12 text-bold semi-letter-spacing">Write Only</mat-label>
+                                    </div>
+                                    
+                                </div>
+
+                                <div class="row " *ngFor="let Page of PageName; let i = index;">
+
+                                    <div class="col-md-4 p-t-10">
+                                        <span  class="letter-spacing-md full-width float-left">{{Page.page_name}}</span>
+                                    </div>
+                                    
+                                    <div class="col-md-4 p-t-10 text-center">
+                                      <mat-checkbox class="example-margin " name="ReadOnly"  (change)="ReadOnly($event.checked,Page.page_name)" #read_only  >
+                                      </mat-checkbox>
+                                    </div>
+
+                                    <div class="col-md-4 p-t-10 text-center">
+                                        <mat-checkbox class="example-margin " name="WriteOnly" (change)="WriteOnly($event.checked,Page.page_name)" #writeonly   >
+                                        </mat-checkbox>
+                                    </div>
+                                </div>
+                                
+                            </form>
+
+                        </div>
+                        <div class="modal-footer">
+                            <div class="col-md-4 p-t-10  float-right">
+                                <button type="button"  class="butcss1-1" (click)="CreateRole()" >
+                                    Create Role
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+            
+                </div>
+            </div>
+        </div>
+    </div>
+</ng-template>
+
+<!-- SEPARATOR -->
+<!-- <div _ngcontent-xjv-c330="" _ngcontent-qyr-c18="" class="separator-breadcrumb border-top"></div> -->
+
+
+

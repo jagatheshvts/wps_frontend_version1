@@ -107,4 +107,51 @@ export class ShotDivisonService {
     }));
 }
 
+
+
+/** SHOT NOTES */
+updateShotNotes(MainData) {
+  return this.http.put<any>(`${environment.apiUrl}/scenes/updateShotNotes`, {MainData: MainData })
+    .pipe(map(responseData => {
+      console.log(responseData);
+      return responseData;
+    }));
+}
+
+findShotNotes(project_id, document_id, userId, sluglineId, sceneId,shotId) {
+  return this.http.get<any>(`${environment.apiUrl}/scenes/findShotNotes?projectId=` + project_id + `&documentId=` + document_id + `&userId=` + userId +
+    `&sluglineId=` + sluglineId + `&sceneId=` + sceneId + `&shotId=` + shotId)
+    .pipe(map(responseData => {
+      console.log(responseData);
+      return responseData;
+    }));
+}
+
+// UPDATE SHOT LIST INSIDE SHOT DIVISION USING FILTER
+FindupdateShotNotes(UpdateMainData) {
+    return this.http.put<any>(`${environment.apiUrl}/scenes/FindupdateShotNotes`, {UpdateMainData: UpdateMainData })
+      .pipe(map(responseData => {
+        console.log(responseData);
+        return responseData;
+      }));
+}
+
+/** MEMORY CARD DETAILS */
+updateMemoryCardDetails(MainData) {
+  return this.http.put<any>(`${environment.apiUrl}/document/updateMemoryCardDetails`, {MainData: MainData })
+    .pipe(map(responseData => {
+      console.log(responseData);
+      return responseData;
+    }));
+}
+
+findMemoryDetails(project_id, document_id, userId, sceneId) {
+  return this.http.get<any>(`${environment.apiUrl}/document/getMemoryDetails?projectId=` + project_id + `&documentId=` + document_id + `&userId=` + userId 
+  + `&sceneId=` + sceneId)
+    .pipe(map(responseData => {
+      console.log(responseData);
+      return responseData;
+    }));
+}
+
 }

@@ -1429,6 +1429,9 @@ export class ShotpopupComponent implements OnInit, AfterViewInit, AfterViewCheck
       }
       this.inputvfx.nativeElement.value = Ipvfx.join(" / ")
     }
+
+    console.log(this.inputvfx.nativeElement.value);
+    
     if (type == 'camera') {
       if (event.checked) { Ipcamera.push(event.value); }
       if (!event.checked) {
