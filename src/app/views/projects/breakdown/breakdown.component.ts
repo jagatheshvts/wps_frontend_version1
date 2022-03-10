@@ -565,6 +565,16 @@ export class BreakdownComponent implements OnInit {
     //Removing Header div from html content
   }
 
+  updateBreakDownNotes(selectedSceneList,selectedSlugline) {
+    this.BreakdownService.updateBreakdownNotes(this.document_id, selectedSceneList.scene_id, selectedSlugline.slugline_id, selectedSlugline.slugline_breakdown_notes)
+      .subscribe(
+        resData => {
+          console.log("Printing Updated Breakdown Notes: ", resData);
+          this.toastr.success(resData.message, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
+        }
+      );
+  }
+
   public onFileOpenClick(): void {
 
     document.getElementById('open_sfdt').click();
@@ -1803,5 +1813,7 @@ export class NgbdModalBasic {
       return `with: ${reason}`;
     }
   }
+
+  
 
 }

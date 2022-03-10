@@ -119,7 +119,7 @@ export class RegisterComponent implements OnInit {
                 },
                 error => {
                     //this.toastr.error('Something went wrong. Try again later', 'Error!', { timeOut: 3000, closeButton: true, progressBar: true });
-                    //this.toastr.error('Username/Mobile is already exists', 'Registration error!', { timeOut: 3000, closeButton: true, progressBar: true });
+                    this.toastr.error('Username/Mobile is already exists', 'Registration error!', { timeOut: 3000, closeButton: true, progressBar: true });
                     this.loading = false;
                 });
     }

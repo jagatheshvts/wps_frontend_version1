@@ -44,6 +44,15 @@ export class BreakdownService {
   }
 
 
+  // UPDATE BREAKDOWN NOTES IN DOCUMENT BASED ON SLUGLINE ID
+  updateBreakdownNotes(documentId, sceneId, sluglineId, sluglineBreakdownNotes) {
+    return this.http.put<any>(`${environment.apiUrl}/scenes/updateBreakdownNotes`, {documentId: documentId, sceneId: sceneId, sluglineId: sluglineId, sluglineBreakdownNotes: sluglineBreakdownNotes})
+    .pipe(map(responseData => {
+        //console.log(responseData);
+        return responseData;
+    }));
+  }
+  
   updateBreakdownChanges(documentId, sceneId, sceneLevelJsonObject) {
     return this.http.put<any>(`${environment.apiUrl}/scenes/updateScenes`, {documentId: documentId, scene_id: sceneId, scene_Update: sceneLevelJsonObject})
     .pipe(map(responseData => {

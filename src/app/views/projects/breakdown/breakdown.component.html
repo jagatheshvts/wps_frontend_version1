@@ -93,13 +93,32 @@
                 </div>
             </div>
         </div>
-        <div class="screenplayContentDiv">
+        <div class="screenplayContentDiv sidebar-container">
             <div class="editorDiv" (mouseup)="showSelectedText($event)">
                 <!--<quill-view-html [content]="selectedSluglineContent" theme="snow"></quill-view-html>-->
-                <div id = "html-content" class="ql-editor sceneTaggingSelector scene-wrapper" [(innerHTML)]="selectedSluglineContent">
+                <div id = "html-content" class="ql-editor custom-height-editor sceneTaggingSelector scene-wrapper" [(innerHTML)]="selectedSluglineContent">
                 </div>
             </div>
         </div>
+        <div class ="col-md-12 row" style="padding: 0; margin: 0;">
+            <div class="main-content">
+                <div class="card chat-sidebar-container sidebar-container Headercss">
+                    <div class="border-header">
+                        <div class="row container-selection">
+                            <div class="col-md-12">
+                                <h2>Breakdown Notes</h2>
+                                <mat-form-field class="full-width-98">
+                                    <!-- <input matInput placeholder="Element..." autocomplete="off"> -->
+                                    <textarea matInput placeholder="Additional Notes for Breakdown.." [(ngModel)]="selectedSlugline.slugline_breakdown_notes"></textarea>
+                                </mat-form-field>
+                                <button type="submit" class="butcss1" (click)="updateBreakDownNotes(selectedSceneList,selectedSlugline)">Update Notes</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
     </div>
     <div class="col-md-3" style="width: 20%; float: right;">
         <div class="row">

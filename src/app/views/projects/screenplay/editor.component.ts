@@ -22,7 +22,12 @@ import { StoryeditorComponent } from './storyeditor.component';
 import { exit } from 'process';
 import * as $ from 'jquery';
 import * as uuid from 'uuid';
+// import * as jspdf from 'jspdf';
+// import html2canvas from 'html2canvas'; 
 import { ShotDivisonService } from '@app/shared/services/shotdivision.service';
+
+import { saveAs } from 'file-saver';
+import { HttpClient } from '@angular/common/http';
 
 declare var $: any;
 
@@ -63,7 +68,8 @@ export class EditorComponent implements OnInit, AfterViewChecked {
     private modalService: NgbModal,
     private Activatedroute: ActivatedRoute,
     private EncryptService: EncrDecrService,
-    private shotdivisionsService: ShotDivisonService
+    private shotdivisionsService: ShotDivisonService,
+    private http: HttpClient
     // private mySubscription: Subscription
   ) {
 
@@ -560,8 +566,39 @@ export class EditorComponent implements OnInit, AfterViewChecked {
     }, 100);   
   }
 
+  /* 
+  downloadPdf() {
+    var data = document.getElementById('contentToConvert');  
+    html2canvas(data).then(canvas => {  
+      // Few necessary setting options  
+      var imgWidth = 208;   
+      var pageHeight = 295;    
+      var imgHeight = canvas.height * imgWidth / canvas.width;  
+      var heightLeft = imgHeight;  
+  
+      const contentDataURL = canvas.toDataURL('image/png')  
+      let pdf = new jspdf('p', 'mm', 'a4'); // A4 size page of PDF  
+      var position = 0;  
+      pdf.addImage(contentDataURL, 'PNG', 0, position, imgWidth, imgHeight)  
+      pdf.save('MYPdf.pdf'); // Generated PDF   
+    });  
+  } */
+
   // PRINTING SCRIPT
-  printToCart(printSectionId: string){
+  printToCart(printSectionId: string, projectName){
+
+    /* let innerContents = document.getElementById(printSectionId).innerHTML;
+    var str = "Name, Price\nApple, 2\nOrange, 3";
+    var uri = 'data:text/pdf;charset=utf-8,' + innerContents;
+
+    var downloadLink = document.createElement("a");
+    downloadLink.href = uri;
+    downloadLink.download = "scriptDownloaded.pdf";
+
+    document.body.appendChild(downloadLink);
+    downloadLink.click();
+    document.body.removeChild(downloadLink); */
+
     // window.print();
     // return false;
     let popupWindow
@@ -577,9 +614,11 @@ export class EditorComponent implements OnInit, AfterViewChecked {
 
     // window.print();
     // return false;
-    popupWindow = window.open('', '_blank', 'height=700,width=900');
+    popupWindow = window.open('','_blank', 'height=700,width=900');
+    // popupWindow.top.document.title('arabictitle.pdf');
+    // popupWindow.document.title('sanceShow.pdf');
     popupWindow.document.open();
-    popupWindow.document.write('<!DOCTYPE html><html><head><link rel="stylesheet" href="node_modules/bootstrap/dist/css/bootstrap.css"><link rel="stylesheet" type="text/css" href="src/assets/css/print.css" /></head><body onload="window.print()">' + innerContents + '</html>');
+    popupWindow.document.write('<!DOCTYPE html><html><head><title>'+projectName+'</title><link rel="stylesheet" href="node_modules/bootstrap/dist/css/bootstrap.css"><link rel="stylesheet" type="text/css" href="src/assets/css/print.css" /></head><body onload="window.print()">' + innerContents + '</html>');
 
     popupWindow.document.write(`<style>
       .screenplayDiv {

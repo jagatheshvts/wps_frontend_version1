@@ -56,11 +56,12 @@
                                 <div class="row col-md-12">
                                     <div class="col-md-2">
                                         <label class="full-width text-grey">Shooting Call</label>
-                                        <span class="text-blue">{{ConvertedShootingCallTime | date:'shortTime'}}</span> &nbsp; <mat-icon class="font-18 text-grey cursor-pointer" (click)="IsShooting=!IsShooting">edit</mat-icon>
+                                        <ngx-mat-timepicker class="Custom-TimePicker-Box-NoHght" #picker [enableMeridian]="true" [(ngModel)]="ConvertedShootingCallTime" ></ngx-mat-timepicker>
+                                        <!-- <span class="text-blue">{{ConvertedShootingCallTime | date:'shortTime'}}</span> &nbsp; <mat-icon class="font-18 text-grey cursor-pointer" (click)="IsShooting=!IsShooting">edit</mat-icon>
 
                                         <div class="border-grey-lt width-90 padding-15 curved-border" *ngIf="IsShooting" >
                                             <ngx-mat-timepicker *ngIf="IsShooting" #picker [enableMeridian]="true" [(ngModel)]="ConvertedShootingCallTime" ></ngx-mat-timepicker>
-                                        </div>
+                                        </div> -->
                                         <!-- 
                                         <mat-form-field appearance="outline">
                                             <mat-label>MY FIELD</mat-label>
@@ -82,12 +83,12 @@
                                     </div>
                                     <div class="col-md-2">
                                         <label class="full-width text-grey">Wrap Time</label>
-                                        <span class="text-blue">{{ConvertedWrapTime | date:'shortTime'}}</span> &nbsp; <mat-icon class="font-18 text-grey cursor-pointer" (click)="IsWrap=!IsWrap">edit</mat-icon>
-                                        <!-- <span class="text-blue">{{ConvertedWrapTime | date:'shortTime'}}</span> &nbsp; <mat-icon class="font-18 text-grey cursor-pointer" (click)="editWrapTime()">edit</mat-icon> -->
+                                        <ngx-mat-timepicker class="Custom-TimePicker-Box-NoHght" #picker [enableMeridian]="true" [(ngModel)]="ConvertedWrapTime" ></ngx-mat-timepicker>
+                                        <!-- <span class="text-blue">{{ConvertedWrapTime | date:'shortTime'}}</span> &nbsp; <mat-icon class="font-18 text-grey cursor-pointer" (click)="IsWrap=!IsWrap">edit</mat-icon>
 
                                         <div class="border-grey-lt width-90 padding-15 curved-border" *ngIf="IsWrap" >
                                             <ngx-mat-timepicker *ngIf="IsWrap" #picker [enableMeridian]="true" [(ngModel)]="ConvertedWrapTime" ></ngx-mat-timepicker>
-                                        </div>
+                                        </div> -->
                                         <!-- <mat-form-field class="matinput">
                                             <input #inputStp1Wrap matInput [(ngModel)]="Timings.wrapTime" placeholder="Wrap Time..." autocomplete="off">
                                         </mat-form-field> -->
@@ -95,11 +96,12 @@
                                     <div class="col-md-2"></div>
                                     <div class="col-md-2">
                                         <label class="full-width text-grey">Breakfast</label>
-                                        <span class="text-blue">{{ConvertedBreakfastTime | date:'shortTime'}}</span> &nbsp; <mat-icon class="font-18 text-grey cursor-pointer" (click)="IsBreakfast =! IsBreakfast">edit</mat-icon>
+                                        <ngx-mat-timepicker class="Custom-TimePicker-Box-NoHght" #picker [enableMeridian]="true" [(ngModel)]="ConvertedBreakfastTime" ></ngx-mat-timepicker>
+                                        <!-- <span class="text-blue">{{ConvertedBreakfastTime | date:'shortTime'}}</span> &nbsp; <mat-icon class="font-18 text-grey cursor-pointer" (click)="IsBreakfast =! IsBreakfast">edit</mat-icon>
 
                                         <div class="border-grey-lt width-90 padding-15 curved-border" *ngIf="IsBreakfast" >
                                             <ngx-mat-timepicker *ngIf="IsBreakfast" #picker [enableMeridian]="true" [(ngModel)]="ConvertedBreakfastTime" ></ngx-mat-timepicker>
-                                        </div>
+                                        </div> -->
                                         <!--
                                         <mat-form-field class="matinput">
                                             <input #inputStp1Breakfast matInput [(ngModel)]="Timings.breakfast" placeholder="Breakfast..." autocomplete="off">
@@ -107,21 +109,20 @@
                                     </div>
                                     <div class="col-md-2">
                                         <label class="full-width text-grey">1st Meal</label>
-                                        <span class="text-blue">{{ConvertedFirstMealTime | date:'shortTime'}}</span> &nbsp; <mat-icon class="font-18 text-grey cursor-pointer" (click)="IsFirstMeal =! IsFirstMeal">edit</mat-icon>
+                                        <ngx-mat-timepicker class="Custom-TimePicker-Box-NoHght" #picker [enableMeridian]="true" [(ngModel)]="ConvertedFirstMealTime" ></ngx-mat-timepicker>
+                                        <!-- <span class="text-blue">{{ConvertedFirstMealTime | date:'shortTime'}}</span> &nbsp; <mat-icon class="font-18 text-grey cursor-pointer" (click)="IsFirstMeal =! IsFirstMeal">edit</mat-icon>
 
                                         <div class="border-grey-lt width-90 padding-15 curved-border" *ngIf="IsFirstMeal" >
                                             <ngx-mat-timepicker *ngIf="IsFirstMeal" #picker [enableMeridian]="true" [(ngModel)]="ConvertedFirstMealTime" ></ngx-mat-timepicker>
-                                            <!-- <mat-form-field class="matinput">
-                                                <input #inputStp1FirstMeal matInput [(ngModel)]="Timings.firstMeal" placeholder="1st Meal..." autocomplete="off">
-                                            </mat-form-field> -->
-                                        </div>
+                                        </div> -->
                                     </div>
                                     <div class="col-md-2">
                                         <label class="full-width text-grey">2nd Meal</label>
-                                        <span class="text-blue">{{ConvertedSecondMealTime | date:'shortTime'}}</span> &nbsp; <mat-icon class="font-18 text-grey cursor-pointer" (click)="IsSecondMeal =! IsSecondMeal">edit</mat-icon>
+                                        <ngx-mat-timepicker class="Custom-TimePicker-Box-NoHght" #picker [enableMeridian]="true" [(ngModel)]="ConvertedSecondMealTime" ></ngx-mat-timepicker>
+                                        <!-- <span class="text-blue">{{ConvertedSecondMealTime | date:'shortTime'}}</span> &nbsp; <mat-icon class="font-18 text-grey cursor-pointer" (click)="IsSecondMeal =! IsSecondMeal">edit</mat-icon>
                                         <div class="border-grey-lt width-90 padding-15 curved-border" *ngIf="IsSecondMeal" >
                                             <ngx-mat-timepicker *ngIf="IsSecondMeal" #picker [enableMeridian]="true" [(ngModel)]="ConvertedSecondMealTime" ></ngx-mat-timepicker>
-                                        </div>
+                                        </div> -->
                                         <!-- <mat-form-field class="matinput">
                                             <input #inputStp1SecondMeal matInput [(ngModel)]="Timings.secondMeal" placeholder="2nd Meal..." autocomplete="off">
                                         </mat-form-field> -->
@@ -207,12 +208,12 @@
                         <mat-tab label="Background & Atmosphere">
                             <div *ngFor="let BgAtmos of BgAtmosphere; index as i">
                                 <div class="row col-md-12 m-t-20">
-                                    <div class="col-md-3">
-                                        <mat-form-field class="matinput">
+                                    <div class="col-md-5">
+                                        <mat-form-field class="matinput full-width">
                                             <input #inputStp3Description matInput [(ngModel)]="BgAtmos.description" placeholder="Description..." autocomplete="off">
                                         </mat-form-field>
                                     </div>
-                                    <div class="col-md-3">
+                                    <div class="col-md-2">
                                         <label class="full-width text-grey">Report Time</label>
                                         <ngx-mat-timepicker class="Custom-TimePicker-Box" #picker [enableMeridian]="true" [(ngModel)]="BgAtmos.reportTime" ></ngx-mat-timepicker>
                                         <!-- 
@@ -220,7 +221,7 @@
                                             <input #inputStp3ReportTime matInput [(ngModel)]="BgAtmos.reportTime" placeholder="Report Time.." autocomplete="off">
                                         </mat-form-field> -->
                                     </div>
-                                    <div class="col-md-3">
+                                    <div class="col-md-2">
                                         <label class="full-width text-grey">Set Call Time</label>
                                         <ngx-mat-timepicker class="Custom-TimePicker-Box" #picker [enableMeridian]="true" [(ngModel)]="BgAtmos.setCallTime" ></ngx-mat-timepicker>
                                         <!-- 
@@ -229,7 +230,7 @@
                                         </mat-form-field> -->
                                     </div>
                                     <div class="col-md-2">
-                                        <mat-form-field class="matinput">
+                                        <mat-form-field class="matinput full-width">
                                             <input #inputStp3Scenes matInput type="number" [(ngModel)]="BgAtmos.noOfScenes" placeholder="No. of Scenes..." autocomplete="off">
                                         </mat-form-field>
                                     </div>

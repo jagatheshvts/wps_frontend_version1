@@ -159,14 +159,24 @@
                         </div>
                         <div class="row slugline-info" *ngIf="notes">
                             <div class="col-md-12 custom-margin no-padding indent-both">
+                                <h4 class="font-14 semibold m-b-5 custom-padding semi-letter-spacing border-bottom-grey text-uppercase">Breakdown Notes</h4>
+                                <span *ngIf="slugline.slugline_breakdown_notes" class="font-14 semi-letter-spacing custom-padding full-width pull-left">{{slugline.slugline_breakdown_notes}}</span>
+                                <!-- 
+                                <div  *ngFor="let divbody of slugline.slugline_body;">
+                                    <div *ngIf="divbody.type == 'note'">
+                                        <span class="font-14 semi-letter-spacing custom-padding full-width pull-left">{{slugline.Notes}}</span>
+                                    </div>    
+                                </div>     -->
+                            </div>
+                            <!-- 
+                            <div class="col-md-12 custom-margin no-padding indent-both">
                                 <h4 class="font-14 semibold m-b-5 custom-padding semi-letter-spacing border-bottom-grey text-uppercase">Scene Notes</h4>
                                 <div  *ngFor="let divbody of slugline.slugline_body;">
                                     <div *ngIf="divbody.type == 'note'">
-                                        <!-- <span class="font-14 semi-letter-spacing custom-padding full-width pull-left">{{divbody.content.en}}</span> -->
                                         <span class="font-14 semi-letter-spacing custom-padding full-width pull-left">{{slugline.Notes}}</span>
                                     </div>    
                                 </div>    
-                            </div>
+                            </div> -->
                         </div> 
                         <!--
                         <div class="row slugline-info" *ngIf="notes">
