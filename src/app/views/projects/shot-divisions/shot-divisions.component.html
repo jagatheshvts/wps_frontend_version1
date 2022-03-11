@@ -459,7 +459,7 @@
                   </div>
 
                   <div class="col-md-1" > 
-                    <span class="material-icons" 
+                    <span class="material-icons"  placement="top" ngbTooltip="Add Memord Card"
                     style="color: #808080 !important;cursor:pointer" (click)="Addmemorycard(AddMemoryCard)" >
                     add_box
                       </span>
@@ -472,16 +472,15 @@
                   </div>
 
                   <div class="col-md-12">
-                    <button ejs-class="btnclass btn btn-outline-secondary"  style="float:right" tooltip tooltip-placement="bottom" class="butcss1" (click)="saveshotnote()">Save</button>
-                    <!-- <button ejs-class="btnclass btn btn-outline-secondary"  style="float:right" tooltip tooltip-placement="bottom" class="butcss1" (click)="Updateshotnote()">Update</button>
-                -->
+                    <button ejs-class="btnclass btn btn-outline-secondary" [hidden]="!SaveTakeClick"   style="float:right" tooltip tooltip-placement="bottom" class="butcss1" (click)="saveshotnote()">Save</button>
+                    <button ejs-class="btnclass btn btn-outline-secondary" [hidden]="!UpdateTakeClick "  style="float:right" tooltip tooltip-placement="bottom" class="butcss1" (click)="Updateshotnote()">Update</button>
               </div> 
           </div>
 
 <!-- 
         <div class="separator-breadcrumb border-top"></div>  -->
 
-          <div class="row">
+          <div class="row shotnotes">
             <div class="col-md-12" >
               <table id="customers">
                     <thead>
@@ -502,10 +501,10 @@
   </div>
 </ng-template>
 
-<ng-template #AddMemoryCard let-modal>
+<ng-template #AddMemoryCard let-modal [hidden]="IsmemorymodelShow">
   <div class="modal-header">
     <h4 class="modal-title" id="modal-basic-title"> Add Memory Card Details </h4>
-    <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
+    <button type="button" class="close" aria-label="Close" (click)="CloseMemoryCard()">
       <span aria-hidden="true">&times;</span>
     </button>
   </div>
@@ -525,7 +524,7 @@
               </div>
 
               <div class="col-md-12">
-                <button ejs-class="btnclass btn btn-outline-secondary"  style="float:right" tooltip tooltip-placement="bottom" class="butcss1" (click)="SaveMemmoryCard()">Save</button>
+                <button ejs-class="btnclass btn btn-outline-secondary"  style="float:right" tooltip tooltip-placement="bottom" class="butcss1" (click)="SaveMemoryCard()">Save</button>
               </div>
       </div>
   </div>

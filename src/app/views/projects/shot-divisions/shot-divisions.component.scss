@@ -1245,6 +1245,16 @@ background-color:#ffffff !important;
   }
 }
 
+.shotnotes {
+
+  max-height: 400px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  width: 100%;
+  padding: 0px;
+  }
+
+
 .menu{
   outline: none !important;
   opacity: 0.5;

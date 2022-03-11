@@ -145,8 +145,8 @@ updateMemoryCardDetails(MainData) {
     }));
 }
 
-findMemoryDetails(project_id, document_id, userId, sceneId) {
-  return this.http.get<any>(`${environment.apiUrl}/document/getMemoryDetails?projectId=` + project_id + `&documentId=` + document_id + `&userId=` + userId 
+findMemoryDetails(project_id, document_id, sceneId) {
+  return this.http.get<any>(`${environment.apiUrl}/document/getMemoryDetails?projectId=` + project_id + `&documentId=` + document_id 
   + `&sceneId=` + sceneId)
     .pipe(map(responseData => {
       console.log(responseData);

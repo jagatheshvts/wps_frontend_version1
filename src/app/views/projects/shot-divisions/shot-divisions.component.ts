@@ -127,12 +127,20 @@ export class ShotDivisionsComponent implements OnInit {
   ShotNoteList:any ="";
   
   TakeList: any = "";
-  /**end */
+
+  SaveTakeClick = true;
+  UpdateTakeClick = false;
 
   modalReference: any;
+  modalReference1: any;
+  /**end */
+
+  
   elementlength: any;
   tabletView: boolean = false;
 
+
+  @ViewChild('newshotnotes', { static: false }) private newshotnotes;
 
   @ViewChild('document_editor')
   public documentEditor: DocumentEditorComponent;
@@ -1194,12 +1202,9 @@ export class ShotDivisionsComponent implements OnInit {
   memorycardsize:string ="";
   memorycardList: any;
 
-  // memorycardList: object = [
-  //   {  value: 'CF Card'},
-  //   {  value: 'SD Card'},
-  //   {  value: 'SDHC'},
-  // ];
+  IsmemorymodelShow: any;
 
+  take_id: any;
 
 
   ViewShotNotes(newshotnotes,shot_id,shotId,ShotNoteList)
@@ -1207,9 +1212,6 @@ export class ShotDivisionsComponent implements OnInit {
     this.take="";
     this.memcard="";
     this.reference="";
-
-    // this.shotnoteupdate='none';
-    // this.shotnotesave='inline';
     this.GetMemoryDetails();
 
     this.ShotNoteList=ShotNoteList;
@@ -1225,11 +1227,19 @@ export class ShotDivisionsComponent implements OnInit {
     });
   }
 
+
+CloseMemoryCard()
+{
+  this.modalReference1.close(); 
+  this.ViewShotNotes(this.newshotnotes,this.Shot_No,this.Shot_Id,this.ShotNoteList);
+}
+
   
   Addmemorycard(AddMemoryCard)
   {
-    this.modalReference = this.modalService.open(AddMemoryCard, {ariaLabelledBy: 'modal-basic-title',size: 'lg'})
-    this.modalReference.result.then((result) => {
+    this.modalReference1 = this.modalService.open(AddMemoryCard, {ariaLabelledBy: 'modal-basic-title',size: 'lg'});
+    this.modalReference.close();
+    this.modalReference1.result.then((result) => {
       this.closeResult = `Closed with: ${result}`;
     }, (reason) => {
       this.closeResult = `Dismissed ${this.getDismissReason(reason)}`;
@@ -1248,11 +1258,20 @@ export class ShotDivisionsComponent implements OnInit {
 
   saveshotnote()
   {
-    let shotnotes = 
-      { take:this.take, 
-        memorycard:this.memcard,
-        reference:this.reference
-      };
+
+          var randomChars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*_-';
+          var result = '';
+          for ( var i = 0; i < 50; i++ ) {
+              result += randomChars.charAt(Math.floor(Math.random() * randomChars.length));
+          }
+
+        let shotnotes = 
+          { 
+            take_id:result,
+            take:this.take, 
+            memorycard:this.memcard,
+            reference:this.reference
+          };
       
     const user = this.authService.userValue;
     let userId = user.id;
@@ -1283,6 +1302,7 @@ export class ShotDivisionsComponent implements OnInit {
             .subscribe(
               data => {
                     this.ShotNoteList = data.shotDivisionList[0].shotList[0].shotNotes;
+                    this.take_id="";
                     this.take="";
                     this.memcard="";
                     this.reference="";
@@ -1292,15 +1312,10 @@ export class ShotDivisionsComponent implements OnInit {
 
   GetMemoryDetails()
   {
-    const user = this.authService.userValue;
-    this.ShotDivisonService.findMemoryDetails(this.project_id, this.document_id, user.id, this.sceneId)
+    this.ShotDivisonService.findMemoryDetails(this.project_id, this.document_id,this.sceneId)
             .subscribe(
               data => {
                      this.memorycardList = data.MemoryCardList;
-                     console.log(this.memorycardList);
-                    // this.take="";
-                    // this.memcard="";
-                    // this.reference="";
                 }
               );
   }
@@ -1308,22 +1323,40 @@ export class ShotDivisionsComponent implements OnInit {
   onChangeTake(TakeValue) {
 
     var TakeValue=TakeValue;
+    this.take_id="";
     var shotnotelist=this.ShotNoteList;
     if(shotnotelist?.length){
-      for(var i = 0; i < shotnotelist.length; i++){
-         if(shotnotelist[i].take == TakeValue)
-         {
-           this.take=shotnotelist[i].take;
-           this.memcard=shotnotelist[i].memorycard;
-           this.reference=shotnotelist[i].reference;
-          //  this.shotnoteupdate='inline';
-          //  this.shotnotesave='none';
-         }   
-         else{
-          // this.shotnotesave='inline';
-          // this.shotnoteupdate='none';
-         }   
+
+      var keepGoing = true;
+      var i = 0;
+     
+      while( keepGoing && i < shotnotelist.length ) {
+        if( shotnotelist[i].take === TakeValue ) {
+          this.take_id=shotnotelist[i].take_id;
+          this.take=shotnotelist[i].take;
+          this.memcard=shotnotelist[i].memorycard;
+          this.reference=shotnotelist[i].reference;
+          this.SaveTakeClick = false;
+          this.UpdateTakeClick = true;
+          keepGoing = false;
+        } else {
+            i++;
+        }
       }
+
+      console.log('take id',this.take_id);
+      if(this.take_id == "" || this.take_id == undefined)
+      {
+            this.take_id="";
+            this.take="";
+            this.memcard="";
+            this.reference="";
+            this.SaveTakeClick = true;
+            this.UpdateTakeClick = false;
+      }
+
+
+
     }
   }
 
@@ -1331,38 +1364,41 @@ export class ShotDivisionsComponent implements OnInit {
   {
 
     let shotnotes = 
-    { take:this.take, 
+    { 
+      take_id:this.take_id,
+      take:this.take, 
       memorycard:this.memcard,
       reference:this.reference
     };
-    
-  const user = this.authService.userValue;
-  let userId = user.id;
 
-
-  let UpdateMainData = {
-    projectId: this.project_id,
-    documentId: this.document_id,
-    userId: userId,
-    shotId: this.Shot_Id,
-    sceneId: this.sceneId,
-    sluglineId: this.sluglineId,
-    shotnotes: shotnotes,
-    takevalue:this.take
-  }
+    let UpdateMainData = {
+      documentId: this.document_id,
+      shotId: this.Shot_Id,
+      sceneId: this.sceneId,
+      sluglineId: this.sluglineId,
+      shotnotes: shotnotes,
+      takeid: this.take_id
+    }
 
 
   this.ShotDivisonService.FindupdateShotNotes(UpdateMainData)
   .subscribe(
     data => {
-      console.log('resultData', data);
-      this.findShotNotes();
+     
+            this.take_id="";
+            this.take="";
+            this.memcard="";
+            this.reference="";
+            this.SaveTakeClick = true;
+            this.UpdateTakeClick = false;
+
+            this.findShotNotes();
     }
   );
   }
 
 
-  SaveMemmoryCard()
+  SaveMemoryCard()
   {
     let memorycardDetails = 
       { 
@@ -1374,9 +1410,7 @@ export class ShotDivisionsComponent implements OnInit {
     let userId = user.id;
 
     let MainData = {
-      projectId: this.project_id,
       documentId: this.document_id,
-      userId: userId,
       sceneId: this.sceneId,
       memorycardDetails: memorycardDetails
     }
@@ -1386,9 +1420,12 @@ export class ShotDivisionsComponent implements OnInit {
       data => {
         console.log('resultData', data);
         this.GetMemoryDetails();
+        this.modalReference1.close();
+        this.ViewShotNotes(this.newshotnotes,this.Shot_No,this.Shot_Id,this.ShotNoteList);
       }
     );
   }
+
 
   /**shot notes popup end by sindhu  */
 
