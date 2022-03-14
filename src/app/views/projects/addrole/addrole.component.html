@@ -53,12 +53,12 @@
                     <span class="letter-spacing-md full-width float-left">CallSheet - {{role.screenNames.callSheet}}</span>
                   
                 </td>
-                <td class="text-center" *ngIf="enableEditIndex != i" style="width:12%;">
+                <!-- <td class="text-center" *ngIf="enableEditIndex != i" style="width:12%;">
                   
-                    <!-- 
+                    
                     <span [satPopoverAnchor]="RolePopover" (click)="RolePopover.open()">
                       <mat-icon style="color: #0095fc;font-size: 18px !important;margin-top: -10px;cursor: pointer;float: right;margin-right: 2px;">edit</mat-icon>
-                    </span> -->
+                    </span>
                    
                     <sat-popover #RolePopover hasBackdrop forceAlignment>
                       <form class="example-form">
@@ -70,7 +70,6 @@
                             </div>
                           </div>
     
-                          <!-- ARTIST DETAILS -->
                           <div class="row m-t-12" id="popupcloses">
                             <div class="col-md-6">
                                 <mat-form-field class="example-full-width matinput" >
@@ -90,7 +89,6 @@
                           </div>
 
                           <div class="row m-t-12" >
-                            <!-- <h5 class="m-t-10 blue-txt letter-spacing-md text-semi-bold"> PAYMENT DETAILS</h5> -->
                             <div class="col-md-4">
                                 <h5 class="m-t-10 blue-txt letter-spacing-md text-semi-bold"> Page Name</h5>
                             </div>
@@ -131,7 +129,7 @@
                         </div>
                         </form>
                     </sat-popover>
-                  </td>
+                  </td> -->
              
             </tr>
           </ng-container>
