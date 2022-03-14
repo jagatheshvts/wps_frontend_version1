@@ -28,6 +28,37 @@
             <div class="row ">
                 <div class="col-md-12 semi-letter-spacing">
                     <mat-tab-group animationDuration="0ms" mat-align-tabs="left" (selectedTabChange)="ShowCurrentTab($event)">
+
+                        <mat-tab label="Production Office Details">
+                            <div *ngFor="let productiondtls of ProductionOfficeDetails; index as prodIndx">
+                                <div class="row col-md-12 m-t-20">
+                                    <div class="col-md-3">
+                                        <mat-form-field class="matinput">
+                                            <input #inputStp4SetDress matInput  [(ngModel)]="productiondtls.DirectorName" placeholder="Director name..." autocomplete="off">
+                                        </mat-form-field>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <mat-form-field class="matinput">
+                                            <input #inputStp4Props matInput [(ngModel)]="productiondtls.firstAssistantDirectorName" placeholder="1st Assistant Director Name.." autocomplete="off">
+                                        </mat-form-field>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <mat-form-field class="matinput">
+                                            <input #inputStp4Makeup matInput [(ngModel)]="productiondtls.AssociateProducerName" placeholder="Associate Producer Name..." autocomplete="off">
+                                        </mat-form-field>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <mat-form-field class="matinput">
+                                            <input #inputStp4Costumes matInput [(ngModel)]="productiondtls.ProductionManagerName" placeholder="Production Manager Name..." autocomplete="off">
+                                        </mat-form-field>
+                                    </div>
+                                </div>
+                               
+                              
+                            </div>
+
+                        </mat-tab>
+
                         <mat-tab label="Call Sheet - Timings" class="overflow-hidden">
                             <div *ngFor="let Timings of CallSheetTimings; index as timeIndx">
                                 <div class="row col-md-12 m-t-20">

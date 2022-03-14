@@ -43,6 +43,8 @@ export class CallsheetPopupComponent implements OnInit {
   SplInstructions: any = [];
   shootingCallDate: Date;
 
+  ProductionOfficeDetails: any = [];
+
   IsBreakfast: boolean = false;
   IsShooting: boolean = false;
   IsWrap: boolean = false;
@@ -91,7 +93,7 @@ export class CallsheetPopupComponent implements OnInit {
 
     this.fetchCallSheets();
     this.getCallSheetMaster();
-    this.fetchCrewlist();
+   // this.fetchCrewlist();
     this.characterPickup();
     
     
@@ -296,8 +298,24 @@ export class CallsheetPopupComponent implements OnInit {
             this.BgAtmosphere = responseData.CallSheetData[0].backgroudAtmosphere;
             // this.BgAtmosphere[1].reportTime = this.toTime(this.CallSheetTimings[0].secondMeal);
             this.SplInstructions = responseData.CallSheetData[0].specialInstruction;
-
+            
             console.log("Printing this.SplInstructions: ", this.SplInstructions);
+
+            this.ProductionOfficeDetails = responseData.CallSheetData[0].productionOfficeDetails;
+
+            if(this.ProductionOfficeDetails[0].DirectorName != '')
+            this.directorFound = this.ProductionOfficeDetails[0].DirectorName;
+
+            if(this.ProductionOfficeDetails[0].DirectorName != '')
+            this.firstAdFound = this.ProductionOfficeDetails[0].firstAssistantDirectorName;
+
+            if(this.ProductionOfficeDetails[0].DirectorName != '')
+            this.assocProdFound = this.ProductionOfficeDetails[0].AssociateProducerName;
+
+            if(this.ProductionOfficeDetails[0].DirectorName != '')
+            this.prodManagerFound = this.ProductionOfficeDetails[0].ProductionManagerName;
+
+            console.log("Printing this.ProductionOfficeDetails: ", this.ProductionOfficeDetails);
 
             this.BgAtmosphere.forEach((BgAtmos,BgIndx) => {
               let ConvTimeOneHour = this.datepipe.transform(moment(this.ConvertedShootingCallTime,"hh:mm:ss").subtract(60, 'minutes').format(), 'HH:mm:ss');
@@ -381,13 +399,15 @@ export class CallsheetPopupComponent implements OnInit {
     
 
     
-    
     // UPDATE VALUES BASED ON CURRENT TAB
     switch(this.CurrentTab) {
-      case 0: 
-        this.UpdateCallSheetData(this.CurrentTab, CallSheetTimingArry);
+      case 0:
+        this.UpdateCallSheetData(this.CurrentTab, this.ProductionOfficeDetails);
         break;
       case 1: 
+        this.UpdateCallSheetData(this.CurrentTab, CallSheetTimingArry);
+        break;
+      case 2: 
         // CONVERTING PICKUP TIME & ARRIVE TIME [PICKUP MASTER]
         this.CharactersList.forEach((ChrList,ChrIndx) => {
           if(ChrList.pickupTime)
@@ -398,7 +418,7 @@ export class CallsheetPopupComponent implements OnInit {
         });
         this.UpdateCallSheetData(this.CurrentTab, this.CharactersList);
         break;
-      case 2:
+      case 3:
         // CONVERTING REPORT TIME & SET CALL TIME [BACKGROUND & ATMOSPHERE]
         this.BgAtmosphere.forEach((BgAtmos,BgIndx) => {
           if(BgAtmos.reportTime) 
@@ -409,7 +429,7 @@ export class CallsheetPopupComponent implements OnInit {
         });
         this.UpdateCallSheetData(this.CurrentTab, this.BgAtmosphere);
         break;
-      case 3:
+      case 4:
         this.UpdateCallSheetData(this.CurrentTab, this.SplInstructions);
         break;
     }
