@@ -30,31 +30,33 @@
                     <mat-tab-group animationDuration="0ms" mat-align-tabs="left" (selectedTabChange)="ShowCurrentTab($event)">
 
                         <mat-tab label="Production Office Details">
-                            <div *ngFor="let productiondtls of ProductionOfficeDetails; index as prodIndx">
+                            <div *ngFor="let productiondtls of ProductionOfficeDetails; index as i" >
                                 <div class="row col-md-12 m-t-20">
-                                    <div class="col-md-3">
-                                        <mat-form-field class="matinput">
-                                            <input #inputStp4SetDress matInput  [(ngModel)]="productiondtls.DirectorName" placeholder="Director name..." autocomplete="off">
+                                    <div class="col-md-5">
+
+                                        <mat-form-field class="example matinput customQtyInp text-left" style="width:100%">
+                                            <mat-select placeholder="Category..."  [(ngModel)]="productiondtls.Category">
+                                                 <mat-option *ngFor="let Cat_list of category_list; let indx = index;" [value]="Cat_list.Category">
+                                                     {{Cat_list.Category}}
+                                                 </mat-option>
+                                             </mat-select>
+                                         </mat-form-field>
+
+                                        <!-- <mat-form-field class="matinput full-width">
+                                            <input #inputStp3Description matInput [(ngModel)]="productiondtls.DirectorName" placeholder="Category..." autocomplete="off">
+                                        </mat-form-field> -->
+                                    </div>
+                                    
+                                    <div class="col-md-5">
+                                        <mat-form-field class="matinput full-width">
+                                            <input #inputStp3Scenes matInput  [(ngModel)]="productiondtls.ArtistName" placeholder="{{productiondtls.Category}}..." autocomplete="off">
                                         </mat-form-field>
                                     </div>
-                                    <div class="col-md-3">
-                                        <mat-form-field class="matinput">
-                                            <input #inputStp4Props matInput [(ngModel)]="productiondtls.firstAssistantDirectorName" placeholder="1st Assistant Director Name.." autocomplete="off">
-                                        </mat-form-field>
-                                    </div>
-                                    <div class="col-md-3">
-                                        <mat-form-field class="matinput">
-                                            <input #inputStp4Makeup matInput [(ngModel)]="productiondtls.AssociateProducerName" placeholder="Associate Producer Name..." autocomplete="off">
-                                        </mat-form-field>
-                                    </div>
-                                    <div class="col-md-3">
-                                        <mat-form-field class="matinput">
-                                            <input #inputStp4Costumes matInput [(ngModel)]="productiondtls.ProductionManagerName" placeholder="Production Manager Name..." autocomplete="off">
-                                        </mat-form-field>
+
+                                    <div class="col-md-2">
+                                        <mat-icon class="pull-right m-t-15 cursor-pointer" (click)="addNewRowProdOffice()">add_circle_outline</mat-icon>
                                     </div>
                                 </div>
-                               
-                              
                             </div>
 
                         </mat-tab>
@@ -174,7 +176,7 @@
                                 <h2 style="text-align: center; font-weight:bolder;color:#7c7881;font-size:28px;">NOTHING!</h2>
                                 <div style="text-align: center; color:#7c7881;font-size:18px;text-shadow:1px 1px #7c7881;">Your Character list is empty. Add Characters and Details to enable Pickup Master</div>
                             </div>
-                            <div *ngIf="CharactersList != ''">
+                            <div *ngIf="CharactersList != ''" >
                                 <div *ngFor="let ChrList of CharactersList; index as i" class="border-bottom-grey">
                                     <div class="row col-md-12 m-t-20" >
                                         <div class="col-md-2">
@@ -237,7 +239,7 @@
 
                         </mat-tab>
                         <mat-tab label="Background & Atmosphere">
-                            <div *ngFor="let BgAtmos of BgAtmosphere; index as i">
+                            <div *ngFor="let BgAtmos of BgAtmosphere; index as i" >
                                 <div class="row col-md-12 m-t-20">
                                     <div class="col-md-5">
                                         <mat-form-field class="matinput full-width">
@@ -272,7 +274,7 @@
                             </div>
                         </mat-tab>
                         <mat-tab label="Special Instructions">
-                            <div *ngFor="let SplInst of SplInstructions; index as splIndx">
+                            <div *ngFor="let SplInst of SplInstructions; index as splIndx" >
                                 <div class="row col-md-12 m-t-20">
                                     <div class="col-md-3">
                                         <mat-form-field class="matinput">
@@ -604,19 +606,19 @@
                             </tr>
                             <tr>
                                 <td>Director</td>
-                                <td>Bharath Neelakandan</td>
+                                <td>{{directorFound}}</td>
                             </tr>
                             <tr>
                                 <td>1st AD</td>
-                                <td>Swathi</td>
+                                <td>{{firstAdFound}}</td>
                             </tr>
                             <tr>
-                                <td>Associate</td>
+                                <td>Associate Producer</td>
+                                <td>{{assocProdFound}}</td>
+                            </tr>
+                            <tr>
                                 <td>UPM</td>
-                            </tr>
-                            <tr>
-                                <td>Producer</td>
-                                <td></td>
+                                <td>{{prodManagerFound}}</td>
                             </tr>
                         </tbody>
                     </table>

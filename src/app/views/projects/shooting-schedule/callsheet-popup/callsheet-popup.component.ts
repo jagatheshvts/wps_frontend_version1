@@ -59,6 +59,9 @@ export class CallsheetPopupComponent implements OnInit {
   ConvertedFirstMealTime: any;
   ConvertedSecondMealTime: any;
 
+  category_list: any;
+  
+
   constructor(
     private authService: AuthService,
     private projectService: ProjectService,
@@ -91,9 +94,11 @@ export class CallsheetPopupComponent implements OnInit {
       this.project_name = localStorage.getItem('projectName'); 
     },100);
 
+ 
+
     this.fetchCallSheets();
     this.getCallSheetMaster();
-   // this.fetchCrewlist();
+    this.fetchCrewlist();
     this.characterPickup();
     
     
@@ -235,6 +240,7 @@ export class CallsheetPopupComponent implements OnInit {
     console.log("Printing BreakdownElements", index);
   } */
 
+  
   // FETCHING DEPARTMENT [CREWLIST] FOR DIRECTOR & PRODUCER
   fetchCrewlist() {
     this.projectService.fetchDocumentsbyid(this.document_id)
@@ -257,10 +263,26 @@ export class CallsheetPopupComponent implements OnInit {
         let assocProdFound = FinalCrewListArry['Production'].find(assocProd => assocProd.Category == 'Associate Producer');
         let prodManagerFound = FinalCrewListArry['Production'].find(prodMngr => prodMngr.Category == 'Production Manager');
         
-        if(firstADFound) this.firstAdFound = firstADFound.ArtistName;
-        if(directorFound) this.directorFound = directorFound.ArtistName;
-        if(assocProdFound) this.assocProdFound = assocProdFound.ArtistName;
-        if(prodManagerFound) this.prodManagerFound = prodManagerFound.ArtistName;
+       
+        var category_list=[];
+        for(let i=0;i<FinalCrewListArry['Production'].length;i++)
+        {
+          category_list.push(FinalCrewListArry['Production'][i]);
+        }
+
+        for(let i=0;i<FinalCrewListArry['Direction'].length;i++)
+        {
+          category_list.push(FinalCrewListArry['Direction'][i]);
+        }
+        // var alphaNumeric = FinalCrewListArry['Production']+FinalCrewListArry['Direction']; 
+        
+        this.category_list=category_list;
+
+
+        // if(firstADFound) this.firstAdFound = firstADFound.ArtistName;
+        // if(directorFound) this.directorFound = directorFound.ArtistName;
+        // if(assocProdFound) this.assocProdFound = assocProdFound.ArtistName;
+        // if(prodManagerFound) this.prodManagerFound = prodManagerFound.ArtistName;
 
         function groupBy(list, keyGetter) {
           const map = new Map();
@@ -301,21 +323,47 @@ export class CallsheetPopupComponent implements OnInit {
             
             console.log("Printing this.SplInstructions: ", this.SplInstructions);
 
-            this.ProductionOfficeDetails = responseData.CallSheetData[0].productionOfficeDetails;
+            let ProductionOfficeDetails = responseData.CallSheetData[0].productionOfficeDetails;
 
-            if(this.ProductionOfficeDetails[0].DirectorName != '')
-            this.directorFound = this.ProductionOfficeDetails[0].DirectorName;
+            var Production_Array=[];
 
-            if(this.ProductionOfficeDetails[0].DirectorName != '')
-            this.firstAdFound = this.ProductionOfficeDetails[0].firstAssistantDirectorName;
+            if(ProductionOfficeDetails.length != '0')
+            {
+              for(let i=0;i<ProductionOfficeDetails.length;i++)
+              {
+                for(const [key1, value1] of Object.entries(ProductionOfficeDetails[i])) {
+                  Production_Array.push(
+                    {
+                      Category: key1,
+                      ArtistName: value1,
+                    }
+                  );
 
-            if(this.ProductionOfficeDetails[0].DirectorName != '')
-            this.assocProdFound = this.ProductionOfficeDetails[0].AssociateProducerName;
+                  if(key1 == 'Director')
+                  this.directorFound = value1;
+      
+                  if(key1 == '1st Assistant Director')
+                  this.firstAdFound = value1;
+      
+                  if(key1 == 'Associate Producer')
+                  this.assocProdFound = value1;
+      
+                  if(key1 == 'Production Manager')
+                  this.prodManagerFound = value1;
+                }
+              }
+            }else{
+              Production_Array.push(
+                {
+                  Category: "",
+                  ArtistName: "",
+                }
+              );
+            }
 
-            if(this.ProductionOfficeDetails[0].DirectorName != '')
-            this.prodManagerFound = this.ProductionOfficeDetails[0].ProductionManagerName;
+            this.ProductionOfficeDetails=Production_Array;
 
-            console.log("Printing this.ProductionOfficeDetails: ", this.ProductionOfficeDetails);
+            console.log("Printing this.ProductionOfficeDetails: ", ProductionOfficeDetails);
 
             this.BgAtmosphere.forEach((BgAtmos,BgIndx) => {
               let ConvTimeOneHour = this.datepipe.transform(moment(this.ConvertedShootingCallTime,"hh:mm:ss").subtract(60, 'minutes').format(), 'HH:mm:ss');
@@ -373,6 +421,8 @@ export class CallsheetPopupComponent implements OnInit {
   }
 
   // UPDATE CALL SHEET DETAILS
+
+
   UpdateCallSheet() {
     let inp_ShootingCallTime = this.datepipe.transform(this.ConvertedShootingCallTime, 'HH:mm:ss');
     let inp_WrapTime = this.datepipe.transform(this.ConvertedWrapTime, 'HH:mm:ss');
@@ -397,12 +447,16 @@ export class CallsheetPopupComponent implements OnInit {
     };
 
     
+      var ProdOfcObj: any= {};
+      for(let i=0;i<this.ProductionOfficeDetails.length;i++){
+        ProdOfcObj[this.ProductionOfficeDetails[i].Category]=this.ProductionOfficeDetails[i].ArtistName;
+      }
 
     
     // UPDATE VALUES BASED ON CURRENT TAB
     switch(this.CurrentTab) {
       case 0:
-        this.UpdateCallSheetData(this.CurrentTab, this.ProductionOfficeDetails);
+        this.UpdateCallSheetData(this.CurrentTab, ProdOfcObj);
         break;
       case 1: 
         this.UpdateCallSheetData(this.CurrentTab, CallSheetTimingArry);
@@ -485,6 +539,16 @@ export class CallsheetPopupComponent implements OnInit {
         reportTime: "",
         setCallTime: "",
         noOfScenes: ""
+      }
+    );
+  }
+
+   // ADD NEW ROW IN PRODUCTION OFFICE TAB
+   addNewRowProdOffice() {
+    this.ProductionOfficeDetails.push(
+      {
+        Category: "",
+        ArtistName: "",
       }
     );
   }
