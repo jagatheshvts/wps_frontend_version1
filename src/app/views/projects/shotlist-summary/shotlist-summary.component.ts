@@ -57,6 +57,7 @@ export class ShotlistsummaryComponent implements OnInit {
   sluglinePageBreak: boolean=false
   elements: boolean=false
   sceneInfo: boolean=false
+  shottakes_: boolean=false
   notes: boolean=false
   elm_extras: boolean=true
   elm_stunts: boolean=true
@@ -114,6 +115,7 @@ export class ShotlistsummaryComponent implements OnInit {
   ChkScNts: any;
   ChkScBrk: any;
   ChkSlBrk: any;
+  ChkShtTk: any;
   ShotDivisionlisttotal: any = [];
 
 
@@ -164,6 +166,8 @@ export class ShotlistsummaryComponent implements OnInit {
     this.ChkScNts = true;
     this.ChkScBrk = true;
     this.ChkSlBrk = true;
+    this.ChkShtTk = true;
+    this.ShotTask();
     this.sceneDetails();
     this.sceneElements();
     this.sceneNotes();
@@ -199,6 +203,10 @@ export class ShotlistsummaryComponent implements OnInit {
     sceneDetails()
     {
       this.sceneInfo=!this.sceneInfo;
+    }
+    ShotTask()
+    {
+      this.shottakes_=!this.shottakes_;
     }
     sceneNotes()
     {

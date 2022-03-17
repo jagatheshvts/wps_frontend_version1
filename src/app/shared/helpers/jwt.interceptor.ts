@@ -10,6 +10,7 @@ export class JwtInterceptor implements HttpInterceptor {
     constructor(private authService: AuthService) { }
 
     intercept(request: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
+        console.log("Printing inside Interceptor");
         // add auth header with jwt if user is logged in and request is to the api url
         const user = this.authService.userValue;
         const isLoggedIn = user && user.token;

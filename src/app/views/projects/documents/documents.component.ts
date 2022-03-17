@@ -82,6 +82,9 @@ export class DocumentsComponent implements OnInit {
 
   fetchProjectDocuments() {
     this.moduleInnerLoading = true;
+
+
+    console.log("This is ROuter",this.project_id);
     let projectId = this.project_id ;
     this.projectService.fetchDocumentNames(projectId)
     .subscribe(

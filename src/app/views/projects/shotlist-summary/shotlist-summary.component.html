@@ -15,6 +15,7 @@
         <button class="butcss1" [matMenuTriggerFor]="filter">Filters</button>
         <mat-menu #filter="matMenu">
             <section class="example-section">
+                <mat-checkbox class="example-margin" [(ngModel)]="ChkShtTk" (change)="ShotTask()">Shot Takes</mat-checkbox><br>
                 <mat-checkbox class="example-margin" [(ngModel)]="ChkScDtl" (change)="sceneDetails()">Shot Details</mat-checkbox><br>
                 <mat-checkbox class="example-margin" [(ngModel)]="ChkScNts" (change)="sceneNotes()">Shot Notes</mat-checkbox><br>
                 <mat-checkbox class="example-margin" [(ngModel)]="ChkCstMem" (change)="sceneElements()">Elements</mat-checkbox><br>
@@ -128,7 +129,30 @@
 
                     <!-- DISPLAY SHOTS FROM SHOT DIVISIONS -->
                     <div *ngIf="slugline.ShotList != ''">
-                        <div class="row slugline-info" *ngFor="let list of slugline.ShotList.shotList; let sht = index;">                            
+                        <div class="row slugline-info" *ngFor="let list of slugline.ShotList.shotList; let sht = index;"> 
+                            
+                            <div class="col-md-12 custom-margin no-padding indent-both">
+                                <h4 class="font-14 semibold m-b-5 custom-padding semi-letter-spacing border-bottom-grey text-uppercase">
+                                <b>SHOT TAKES</b></h4>
+                            </div>
+                            <div class="row slugline-info"  *ngFor="let take of list.shotNotes" style="padding: 0px 15px;width: 100%;">
+                                <div class="row" *ngIf="shottakes_">
+                                <div class="col-md-1" *ngIf="take.take" style="padding: 15px 11px 0px 50px;">
+                                    <mat-icon class="mat_icon_done">done</mat-icon>
+                                </div>
+                                <div class="col-md-9 col-print-4 custom-margin min-height-50" *ngIf="take.take">
+                                    <h4 class="font-14 semibold m-b-5 custom-padding semi-letter-spacing text-uppercase"> 
+                                        <b>{{take.take}}</b> [{{take.memorycard}}]
+                                    </h4>
+                                        <div >
+                                            <span class="font-14 semi-letter-spacing custom-padding full-width pull-left text-capitalize ">
+                                            <label class="listlbl ">{{take.reference}}
+                                            </label>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                             
                             <div class="col-md-12 custom-margin no-padding indent-both">
                                 <h4 class="font-14 semibold m-b-5 custom-padding semi-letter-spacing border-bottom-grey text-uppercase">

@@ -52,6 +52,7 @@ export class AuthService {
     } */
 
     login(email, password) {
+        console.log("this is user value from velu",this.userSubject.value);
         return this.http.post<any>(`${environment.apiUrl}/auth/loginWithOTP`, { email: email, password: password })
             .pipe(map(responseData => {
                 //console.log(responseData);
@@ -76,8 +77,10 @@ export class AuthService {
                     token: responseData.token,
                     account_type: responseData.user.account_type
                 };
+
                 localStorage.setItem('user', JSON.stringify(sessionUser));
                 this.userSubject.next(sessionUser);
+                console.log("this is user value from velu",this.userSubject.value);
                 return responseData;
             }
         }));

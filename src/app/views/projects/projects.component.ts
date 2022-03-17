@@ -69,6 +69,7 @@ export class ProjectsComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    // console.log("Printing Local Storage Data:", localStorage.getItem('user'));
     localStorage.removeItem('projectId');
     localStorage.removeItem('documentId');
     this.Activatedroute.paramMap.subscribe(params => { 
