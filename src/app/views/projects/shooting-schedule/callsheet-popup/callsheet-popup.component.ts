@@ -258,23 +258,24 @@ export class CallsheetPopupComponent implements OnInit {
         // this.CrewlistData = CrewlistArry;
         // this.DepartmentData = FinalCrewListArry;
         
-        let firstADFound = FinalCrewListArry['Direction'].find(firstAd => firstAd.Category == '1st Assistant Director');
-        let directorFound = FinalCrewListArry['Direction'].find(director => director.Category == 'Director');
-        let assocProdFound = FinalCrewListArry['Production'].find(assocProd => assocProd.Category == 'Associate Producer');
-        let prodManagerFound = FinalCrewListArry['Production'].find(prodMngr => prodMngr.Category == 'Production Manager');
+        // let firstADFound = FinalCrewListArry['Direction'].find(firstAd => firstAd.Category == '1st Assistant Director');
+        // let directorFound = FinalCrewListArry['Direction'].find(director => director.Category == 'Director');
+        // let assocProdFound = FinalCrewListArry['Production'].find(assocProd => assocProd.Category == 'Associate Producer');
+        // let prodManagerFound = FinalCrewListArry['Production'].find(prodMngr => prodMngr.Category == 'Production Manager');
         
        
         var category_list=[];
-        for(let i=0;i<FinalCrewListArry['Production'].length;i++)
-        {
-          category_list.push(FinalCrewListArry['Production'][i]);
-        }
+       
 
         for(let i=0;i<FinalCrewListArry['Direction'].length;i++)
         {
           category_list.push(FinalCrewListArry['Direction'][i]);
         }
-        // var alphaNumeric = FinalCrewListArry['Production']+FinalCrewListArry['Direction']; 
+
+        for(let i=0;i<FinalCrewListArry['Production'].length;i++)
+        {
+          category_list.push(FinalCrewListArry['Production'][i]);
+        }
         
         this.category_list=category_list;
 
@@ -552,6 +553,12 @@ export class CallsheetPopupComponent implements OnInit {
       }
     );
   }
+
+  // REMOVE ROW IN PRODUCTION OFFICE TAB
+
+  removeProdOffice(i: number) {
+    this.ProductionOfficeDetails.splice(i, 1);
+ }
 
   // PRINT CALL SHEET
   PrintCallSheet(printSectionId: string) {

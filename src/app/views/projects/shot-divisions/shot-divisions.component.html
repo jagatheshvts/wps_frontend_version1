@@ -246,7 +246,7 @@
                 <label class="listlbl SDdesc">{{list.shotType.ShotDescription}}</label>
               </div>
               <div class="col-md-1">
-                <button type="button"  class="butcss3" (click)="ViewShotNotes(newshotnotes,list.shotType.ShotDescription,list.shotId,list.shotNotes)"><mat-icon style="font-size: 12px !important;">done</mat-icon></button>
+                <button type="button"  class="butcss3" (click)="ViewShotNotes(newshotnotes,i+1,list.shotId,list.shotNotes)"><mat-icon style="font-size: 12px !important;">done</mat-icon></button>
               </div>
 
 
@@ -428,7 +428,7 @@
 <!---->
 <ng-template #newshotnotes let-modal>
   <div class="modal-header">
-    <h4 class="modal-title" id="modal-basic-title"> SC {{Scene_No}} {{Shot_No}} </h4>
+    <h4 class="modal-title" id="modal-basic-title"> SC {{selectedSceneList.scene_heading.numbering}}.{{selectedSlugline.slugline_heading.numbering}} &nbsp; --Shot {{Shot_No}} </h4>
     <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
       <span aria-hidden="true">&times;</span>
     </button>
@@ -513,13 +513,13 @@
       <div class="row">
               <div class="col-md-6" >
                 <mat-form-field class="example-full-width matinput" style="width: 100%;">
-                  <input class="memorycardname" matInput placeholder="Memory Card Name..." name="memorycardname" [(ngModel)]="memorycardname" >
+                  <input class="memorycardname" matInput placeholder="Memory Card Name..." required name="memorycardname" [(ngModel)]="memorycardname" >
                 </mat-form-field>
               </div>
 
               <div class="col-md-6" >
                 <mat-form-field class="example-full-width matinput" style="width: 100%;">
-                  <input class="memorycardsize" matInput placeholder="Memory Card Name..." name="memorycardsize" [(ngModel)]="memorycardsize" >
+                  <input class="memorycardsize" matInput placeholder="Memory Card Name..." required name="memorycardsize" [(ngModel)]="memorycardsize" >
                 </mat-form-field>
               </div>
 
