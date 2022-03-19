@@ -27,7 +27,7 @@
         <div class="container-fluid">
             <div class="row ">
                 <div class="col-md-12 semi-letter-spacing">
-                    <mat-tab-group animationDuration="0ms" mat-align-tabs="left" (selectedTabChange)="ShowCurrentTab($event)" style="height: 369px;overflow-y: auto;">
+                    <mat-tab-group animationDuration="0ms" mat-align-tabs="left" (selectedTabChange)="ShowCurrentTab($event)" style="height: 425px;overflow-y: auto;">
 
                         <mat-tab label="Production Office Details">
                             <div *ngFor="let productiondtls of ProductionOfficeDetails; index as i" >
@@ -35,7 +35,7 @@
                                     <div class="col-md-5">
 
                                         <mat-form-field class="example matinput customQtyInp text-left" style="width:100%">
-                                            <mat-select placeholder="Category..."  [(ngModel)]="productiondtls.Category">
+                                            <mat-select placeholder="Category..."   [(ngModel)]="productiondtls.Category">
                                                  <mat-option *ngFor="let Cat_list of category_list; let indx = index;" [value]="Cat_list.Category">
                                                      {{Cat_list.Category}}
                                                  </mat-option>
@@ -53,16 +53,31 @@
                                         </mat-form-field>
                                     </div>
 
-                                    <div class="col-md-2" *ngIf="i==0">
-                                        <mat-icon class="pull-right m-t-15 cursor-pointer" (click)="addNewRowProdOffice()">add_circle_outline</mat-icon>
+                                    <div class="col-md-1" style="margin-top: 23px;">
+                                        <mat-checkbox class="example-margin " name="displaycallsheet" placement="top" ngbTooltip="Display call sheet"  [(ngModel)]="productiondtls.IsDisplayCallsheet"  #displaycallsheet  >
+                                        </mat-checkbox>
                                     </div>
 
-                                    <div class="col-md-2" *ngIf="i != 0">
+                                    <!-- <div class="col-md-2" *ngIf="i==0">
+                                        <mat-icon class="pull-right m-t-15 cursor-pointer" (click)="addNewRowProdOffice()">add_circle_outline</mat-icon>
+                                    </div> -->
+
+                                    <div class="col-md-1" >
                                         <mat-icon class="pull-right m-t-15 cursor-pointer" (click)="removeProdOffice(i)">remove_circle_outline</mat-icon>
                                     </div>
                                 </div>
                             </div>
-
+                            <div class="row col-md-12 m-t-20" >
+                                <div class="col-md-5"></div>
+                                <div class="col-md-2">
+                                    <button aria-haspopup="true"   class="mat-menu-trigger butcss1 letter-spacing-full" (click)="addNewRowProdOffice()">
+                                        <!-- <i class="i-Receipt-4 iconcss"></i> --> 
+                                        Add More  
+                                        <!-- <mat-icon class="pull-right m-t-15 cursor-pointer " (click)="addNewRowProdOffice(i)">add_circle_outline</mat-icon> -->
+                                    </button>
+                                </div>
+                                <div class="col-md-5"></div>
+                             </div>
                         </mat-tab>
 
                         <mat-tab label="Call Sheet - Timings" class="overflow-hidden">
@@ -351,15 +366,17 @@
                     <div class="row border-black">
                         <div class="col-md-12 border-black-bottom">Phone: </div>  
                         <div class="col-md-12">
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <div class="">Director</div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="text-bold">{{directorFound}}</div>
-                                </div>
+                            <div class="row" *ngFor="let prod_details of ProductionOfficeDetails; let i = index;" >
+                               
+                                    <div class="col-md-6" *ngIf="prod_details.IsDisplayCallsheet == true">
+                                        <div class="">{{prod_details.Category}}</div>
+                                    </div>
+                                    <div class="col-md-6" *ngIf="prod_details.IsDisplayCallsheet == true">
+                                        <div class="text-bold">{{prod_details.ArtistName}}</div>
+                                    </div>
+                               
                             </div>
-                            <div class="row">
+                            <!-- <div class="row">
                                 <div class="col-md-6">
                                     <div class="">1st AD</div>
                                 </div>
@@ -382,7 +399,7 @@
                                 <div class="col-md-6">
                                     <div class="text-bold">{{prodManagerFound}}</div>
                                 </div>
-                            </div>
+                            </div> -->
                         </div>
                     </div>
     
@@ -608,11 +625,11 @@
                                 <td>Phone</td>
                                 <td></td>
                             </tr>
-                            <tr>
-                                <td>Director</td>
-                                <td>{{directorFound}}</td>
+                            <tr *ngFor="let prod_details of ProductionOfficeDetails; let i = index;">
+                                <td *ngIf="prod_details.IsDisplayCallsheet == true">{{prod_details.Category}}</td>
+                                <td *ngIf="prod_details.IsDisplayCallsheet == true">{{prod_details.ArtistName}}</td>
                             </tr>
-                            <tr>
+                            <!-- <tr>
                                 <td>1st AD</td>
                                 <td>{{firstAdFound}}</td>
                             </tr>
@@ -623,7 +640,7 @@
                             <tr>
                                 <td>UPM</td>
                                 <td>{{prodManagerFound}}</td>
-                            </tr>
+                            </tr> -->
                         </tbody>
                     </table>
                     <!-- <h4 class="text-bold-md text-center" >Production Office</h4> -->

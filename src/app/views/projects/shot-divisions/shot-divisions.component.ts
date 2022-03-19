@@ -1195,6 +1195,7 @@ export class ShotDivisionsComponent implements OnInit {
   Shot_No: string = "";
   Scene_No:string ="";
   Shot_Id:string ="";
+  shot_Description:string="";
   shotnotesave:string ="";
   shotnoteupdate:string ="";
 
@@ -1207,19 +1208,21 @@ export class ShotDivisionsComponent implements OnInit {
   take_id: any;
 
 
-  ViewShotNotes(newshotnotes,shot_id,shotId,ShotNoteList)
+  ViewShotNotes(newshotnotes,shot_id,shotId,shotNotes,shotlistdescription)
   {
-
-
     this.take="";
     this.memcard="";
     this.reference="";
-    this.GetMemoryDetails();
 
-    this.ShotNoteList=ShotNoteList;
+    this.ShotNoteList=shotNotes;
     this.Shot_Id=shotId;
     this.Shot_No=shot_id;
-   // var scene_no = shot_id.split(" ");
+    this.Shot_No=shot_id;
+    this.shot_Description=shotlistdescription;
+
+    this.findShotNotes();
+    this.GetMemoryDetails();
+
     this.Scene_No= this.selectedSceneId;
     this.modalReference = this.modalService.open(newshotnotes, {ariaLabelledBy: 'modal-basic-title',size: 'lg'})
     this.modalReference.result.then((result) => {
@@ -1233,7 +1236,7 @@ export class ShotDivisionsComponent implements OnInit {
 CloseMemoryCard()
 {
   this.modalReference1.close(); 
-  this.ViewShotNotes(this.newshotnotes,this.Shot_No,this.Shot_Id,this.ShotNoteList);
+  this.ViewShotNotes(this.newshotnotes,this.Shot_No,this.Shot_Id,this.ShotNoteList,this.shot_Description);
 }
 
   
@@ -1291,7 +1294,6 @@ CloseMemoryCard()
     this.ShotDivisonService.updateShotNotes(MainData)
     .subscribe(
       data => {
-        console.log('resultData', data);
         this.findShotNotes();
       }
     );
@@ -1303,11 +1305,19 @@ CloseMemoryCard()
     this.ShotDivisonService.findShotNotes(this.project_id, this.document_id, user.id, this.sluglineId, this.sceneId,this.Shot_Id)
             .subscribe(
               data => {
-                    this.ShotNoteList = data.shotDivisionList[0].shotList[0].shotNotes;
-                    this.take_id="";
-                    this.take="";
-                    this.memcard="";
-                    this.reference="";
+            
+                  if( data.shotDivisionList[0].shotList[0].shotNotes != undefined)
+                  {
+                    console.log('find shot takes');
+                      this.ShotNoteList = data.shotDivisionList[0].shotList[0].shotNotes;
+                      this.take_id="";
+                      this.take="";
+                      this.memcard="";
+                      this.reference="";
+                  }else{
+                    console.log('no shot takes');
+                    this.ShotNoteList ="";
+                  }
                 }
               );
   }
@@ -1347,7 +1357,6 @@ CloseMemoryCard()
         }
       }
 
-      console.log('take id',this.take_id);
       if(this.take_id == "" || this.take_id == undefined)
       {
             this.take_id="";
@@ -1357,9 +1366,6 @@ CloseMemoryCard()
             this.SaveTakeClick = true;
             this.UpdateTakeClick = false;
       }
-
-
-
     }
   }
 
@@ -1421,10 +1427,10 @@ CloseMemoryCard()
     this.ShotDivisonService.updateMemoryCardDetails(MainData)
     .subscribe(
       data => {
-        console.log('resultData', data);
+       
         this.GetMemoryDetails();
         this.modalReference1.close();
-        this.ViewShotNotes(this.newshotnotes,this.Shot_No,this.Shot_Id,this.ShotNoteList);
+        this.ViewShotNotes(this.newshotnotes,this.Shot_No,this.Shot_Id,this.ShotNoteList,this.shot_Description);
       }
     );
   }

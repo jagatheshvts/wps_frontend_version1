@@ -246,7 +246,7 @@
                 <label class="listlbl SDdesc">{{list.shotType.ShotDescription}}</label>
               </div>
               <div class="col-md-1">
-                <button type="button"  class="butcss3" (click)="ViewShotNotes(newshotnotes,i+1,list.shotId,list.shotNotes)"><mat-icon style="font-size: 12px !important;">done</mat-icon></button>
+                <button type="button"  class="butcss3" (click)="ViewShotNotes(newshotnotes,i+1,list.shotId,list.shotNotes,list.shotType.ShotDescription)"><mat-icon style="font-size: 12px !important;">done</mat-icon></button>
               </div>
 
 
@@ -428,7 +428,7 @@
 <!---->
 <ng-template #newshotnotes let-modal>
   <div class="modal-header">
-    <h4 class="modal-title" id="modal-basic-title"> SC {{selectedSceneList.scene_heading.numbering}}.{{selectedSlugline.slugline_heading.numbering}} &nbsp; --Shot {{Shot_No}} </h4>
+    <h4 class="modal-title" id="modal-basic-title">  <b> SC {{selectedSceneList.scene_heading.numbering}}.{{selectedSlugline.slugline_heading.numbering}} &nbsp; --Shot {{Shot_No}} &nbsp; {{shot_Description}}</b> </h4>
     <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
       <span aria-hidden="true">&times;</span>
     </button>
@@ -489,11 +489,19 @@
                       <th>Reference</th>
                     </thead>
                     <tbody>
-                              <tr *ngFor="let shotnote of ShotNoteList; let i = index">
+                           
+                              <tr  *ngFor="let shotnote of ShotNoteList; let i = index">
                                 <td>  {{shotnote.take}}   </td>
                                 <td>  {{shotnote.memorycard}}   </td>
                                 <td>   {{shotnote.reference}}  </td>
                               </tr>  
+                           
+                              <tr *ngIf="ShotNoteList == ''">
+                                <td colspan="3">  <img src="../../../../assets/images/empty.png" alt="Italian Trulli" style="width: 40%; position: relative; left: 30%;">
+                                  <h2 style="text-align: center; font-weight:bolder;color:#7c7881;font-size:28px;">NOTHING!</h2>
+                                  <div style="text-align: center; color:#7c7881;font-size:18px;text-shadow:1px 1px #7c7881;">Your Shot take list is empty. Add Shot take and Details to enable Pickup Master</div>
+                                </td>
+                              </tr>
                     </tbody>
               </table>
             </div>
@@ -519,7 +527,7 @@
 
               <div class="col-md-6" >
                 <mat-form-field class="example-full-width matinput" style="width: 100%;">
-                  <input class="memorycardsize" matInput placeholder="Memory Card Name..." required name="memorycardsize" [(ngModel)]="memorycardsize" >
+                  <input class="memorycardsize" matInput placeholder="Memory Card Size..." required name="memorycardsize" [(ngModel)]="memorycardsize" >
                 </mat-form-field>
               </div>
 
