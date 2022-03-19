@@ -1209,6 +1209,8 @@ export class ShotDivisionsComponent implements OnInit {
 
   ViewShotNotes(newshotnotes,shot_id,shotId,ShotNoteList)
   {
+
+
     this.take="";
     this.memcard="";
     this.reference="";
@@ -1217,8 +1219,8 @@ export class ShotDivisionsComponent implements OnInit {
     this.ShotNoteList=ShotNoteList;
     this.Shot_Id=shotId;
     this.Shot_No=shot_id;
-    var scene_no = shot_id.split(" ");
-    this.Scene_No=scene_no[1].split(".")[0];
+   // var scene_no = shot_id.split(" ");
+    this.Scene_No= this.selectedSceneId;
     this.modalReference = this.modalService.open(newshotnotes, {ariaLabelledBy: 'modal-basic-title',size: 'lg'})
     this.modalReference.result.then((result) => {
       this.closeResult = `Closed with: ${result}`;
@@ -1315,6 +1317,7 @@ CloseMemoryCard()
     this.ShotDivisonService.findMemoryDetails(this.project_id, this.document_id,this.sceneId)
             .subscribe(
               data => {
+                console.log('get memory list');
                      this.memorycardList = data.MemoryCardList;
                 }
               );
