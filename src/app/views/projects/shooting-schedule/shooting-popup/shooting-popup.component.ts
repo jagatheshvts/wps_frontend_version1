@@ -217,10 +217,12 @@ findShotDivision() {
   this.ShotDivisonService.findShotDivision(this.project_id, this.document_id, user.id, this.slugline_id, this.scene_id)
     .subscribe(
       data => {
-        //console.log('Get_SD_Info', data.shotDivisionList[0].shotList);
-        console.log(this.slugline_id,this.scene_id)
+        // console.log('Get_SD_Info', data);
+        // console.log(this.slugline_id,this.scene_id)
         // if (data.shotDivisionList[0].shotList) {
           this.listviewlines = data.shotDivisionList[0].shotList;
+
+          // console.log('Get_SD_Info', this.listviewlines);
           //this.len = this.listviewlines.length;
         // }
         //this.newShotCount = data.shotDivisionList[0];

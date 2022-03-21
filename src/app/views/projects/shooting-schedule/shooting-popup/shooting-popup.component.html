@@ -56,7 +56,12 @@
                 <!-- <mat-tab-group animationDuration="2000ms" mat-align-tabs="center"> -->
                 <mat-tab-group mat-align-tabs="center">
                     <mat-tab label="BreakDown">
-                            <div class="fancy-scrollbar elementlist">
+                      <div *ngIf="selectedSluglineElements == ''">
+                        <img src="../../../../assets/images/empty.png" alt="Italian Trulli" style="width: 40%; position: relative; left: 30%;">
+                        <h2 style="text-align: center; font-weight:bolder;color:#7c7881;font-size:28px;">NOTHING!</h2>
+                        <div style="text-align: center; color:#7c7881;font-size:18px;text-shadow:1px 1px #7c7881;">Your BreakDown list is empty. Add BreakDown list and Details to enable BreakDown</div>
+                    </div>
+                            <div class="fancy-scrollbar elementlist" *ngIf="selectedSluglineElements != ''" >
                             <mat-accordion *ngFor= "let elementsList of selectedSluglineElements"  >
                                 <mat-expansion-panel *ngFor= "let taggedList of elementsList | keyvalue">
                                         <mat-expansion-panel-header  >
@@ -77,7 +82,12 @@
                             </div>
                     </mat-tab>
                     <mat-tab label="ShotList">
-                      <div class="col-xs-6 col-md-offset-3">
+                      <div *ngIf="!listviewlines">
+                        <img src="../../../../assets/images/empty.png" alt="Italian Trulli" style="width: 40%; position: relative; left: 30%;">
+                        <h2 style="text-align: center; font-weight:bolder;color:#7c7881;font-size:28px;">NOTHING!</h2>
+                        <div style="text-align: center; color:#7c7881;font-size:18px;text-shadow:1px 1px #7c7881;">Your ShotList list is empty. Add ShotList and Details to enable ShotList</div>
+                    </div>
+                      <div class="col-xs-6 col-md-offset-3" *ngIf="listviewlines">
                         <div class="row listheader">
                           <!-- <div class="col-md-1">SCENE</div> -->
                           <div class="col-md-1">SHOT</div>
