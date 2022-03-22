@@ -758,7 +758,7 @@ export class ShootingScheduleComponent implements OnInit {
 
   public clonesl(i,Sluglin,Location) {
 
-    console.log("This is Popup");
+    // console.log("This is Popup");
     
     const modalRef = this.modalService.open(SluglineClonePopupComponent, { ariaLabelledBy: 'modal-basic-title', size: 'lg', centered: true });
     modalRef.componentInstance.document_id = this.document_id;
@@ -766,8 +766,8 @@ export class ShootingScheduleComponent implements OnInit {
     modalRef.componentInstance.unassignedDays = this.UnassignedDays;
     modalRef.componentInstance.weeks = this.weeks;
     modalRef.componentInstance.index = i;
-    modalRef.componentInstance.Sluglin_ = Sluglin;
-    modalRef.componentInstance.Location_ = Location;
+    modalRef.componentInstance.SluglinName = Sluglin;
+    modalRef.componentInstance.LocationName = Location;
     modalRef.result.then((result) => {
     });   
   }

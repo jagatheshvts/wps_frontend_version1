@@ -16,7 +16,9 @@ export class SluglineClonePopupComponent implements OnInit {
   @Input() document_id: string;
   @Input() weeks: any;
   @Input() index: any;
-
+  @Input() SluglinName: any;
+  @Input() LocationName: any;
+  
   submitted: boolean = false;
   mapshot: any;
   cloneshot: any;
