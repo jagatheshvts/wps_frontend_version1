@@ -757,6 +757,8 @@ export class ShootingScheduleComponent implements OnInit {
   }
 
   public clonesl(i,Sluglin,Location) {
+
+    console.log("This is Popup");
     
     const modalRef = this.modalService.open(SluglineClonePopupComponent, { ariaLabelledBy: 'modal-basic-title', size: 'lg', centered: true });
     modalRef.componentInstance.document_id = this.document_id;
