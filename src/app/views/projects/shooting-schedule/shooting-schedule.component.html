@@ -16,11 +16,11 @@
         <input id="open_sfdt" #open_sfdt class="btn btn-outline-secondary m-1"
         style="position:fixed; left:-100em" type="file" (change)="onFileChange($event)" accept=".sfdt"/>
 
-        <button  ejs-button (click)="onFileOpenClick()" ejs-class="btn btn-outline-secondary m-1"
+        <!-- <button  ejs-button (click)="onFileOpenClick()" ejs-class="btn btn-outline-secondary m-1"
         tooltip tooltip-placement="bottom" class="butcss1 with-marigin-left">Import script</button>
 
         <button type="button" class="butcss1"  ngbPopover="comments"
-        triggers="mouseenter:mouseleave"><i class="i-Speach-Bubbles"></i></button>
+        triggers="mouseenter:mouseleave"><i class="i-Speach-Bubbles"></i></button> -->
 
         <button type="button" class="butcss1" ngbPopover="Day Break" [matMenuTriggerFor]="Sortmenu"
           triggers="mouseenter:mouseleave"><i class="i-Receipt-4 iconcss"></i></button>
@@ -360,7 +360,7 @@
         <div *ngIf='!customer.shootloctaion' class="assloc" (click)="openFormModal(customer.sluglineid, weeks, 'unass')">Assign Location</div> -->
     </div>
     <div class="col-md-1" (click)="$event.stopPropagation();" style="display: flex; padding: 0px;" *ngIf='customer.sluglineid != ""'>
-      <mat-icon title="Clone" (click)="clonesl(i);" style="font-size: 18px !important;  cursor: pointer;">file_copy</mat-icon>
+      <mat-icon title="Clone" (click)="clonesl(i,customer.numbering,customer.setting);" style="font-size: 18px !important;  cursor: pointer;">file_copy</mat-icon>
       <!-- <span class="material-icons ext" matTooltip="Shot List" (click)="open(shotlist)">support</span>
       <span class="material-icons ext" matTooltip="Breakdown" (click)="open(breakdown)">layers</span> -->
         <!-- <span class="material-icons ext" style="font-size: 24px !important; margin-bottom: 0px !important;" 
@@ -372,6 +372,11 @@
     <div class="col-md-1" (click)="$event.stopPropagation();" style="display: flex; padding: 0px;" *ngIf='customer.iscloned'>
       <mat-icon title="Cloned Slugline" style="font-size: 18px !important;cursor: default;">beenhere</mat-icon>
     </div>
+    </div>
+
+    <div class="col-md-12 row" style="width: 100%;" *ngIf="customer.sluglinenotes">
+      <div class="col-md-3" style="font-size: 12px;">{{customer.sluglinenotesref}}</div>
+      <div class="col-md-3" style="padding: 0px;font-size: 12px;">{{customer.sluglinenotes}}</div>
     </div>
   </div>
 </div>
