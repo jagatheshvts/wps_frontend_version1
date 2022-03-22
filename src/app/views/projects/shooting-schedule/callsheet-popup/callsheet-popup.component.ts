@@ -279,6 +279,7 @@ export class CallsheetPopupComponent implements OnInit {
         
         this.category_list=category_list;
 
+        console.log(this.category_list);
 
         // if(firstADFound) this.firstAdFound = firstADFound.ArtistName;
         // if(directorFound) this.directorFound = directorFound.ArtistName;
@@ -330,34 +331,27 @@ export class CallsheetPopupComponent implements OnInit {
 
             if(ProductionOfficeDetails.length != '0')
             {
-              for(let i=0;i<ProductionOfficeDetails.length;i++)
-              {
-                for(const [key1, value1] of Object.entries(ProductionOfficeDetails[i])) {
-                  Production_Array.push(
-                    {
-                      Category: key1,
-                      ArtistName: value1,
-                    }
-                  );
-
-                  if(key1 == 'Director')
-                  this.directorFound = value1;
-      
-                  if(key1 == '1st Assistant Director')
-                  this.firstAdFound = value1;
-      
-                  if(key1 == 'Associate Producer')
-                  this.assocProdFound = value1;
-      
-                  if(key1 == 'Production Manager')
-                  this.prodManagerFound = value1;
-                }
-              }
+              Production_Array=ProductionOfficeDetails;
             }else{
               Production_Array.push(
                 {
-                  Category: "",
+                  Category: "Director",
                   ArtistName: "",
+                  IsDisplayCallsheet:true
+                },
+                {
+                  Category: "1st Assistant Director",
+                  ArtistName: "",
+                  IsDisplayCallsheet:true
+                },
+                {
+                  Category: "Associate Producer",
+                  ArtistName: "",
+                  IsDisplayCallsheet:true
+                },{
+                  Category: "Production Manager",
+                  ArtistName: "",
+                  IsDisplayCallsheet:true
                 }
               );
             }
@@ -448,16 +442,25 @@ export class CallsheetPopupComponent implements OnInit {
     };
 
     
-      var ProdOfcObj: any= {};
+      var ProdOfcArray: any= [];
       for(let i=0;i<this.ProductionOfficeDetails.length;i++){
-        ProdOfcObj[this.ProductionOfficeDetails[i].Category]=this.ProductionOfficeDetails[i].ArtistName;
+      var ProdOfcObj: any= {};
+       // ProdOfcObj[this.ProductionOfficeDetails[i].Category]=this.ProductionOfficeDetails[i].ArtistName;
+       ProdOfcObj['Category']=this.ProductionOfficeDetails[i].Category;
+       ProdOfcObj['ArtistName']=this.ProductionOfficeDetails[i].ArtistName;
+       if(this.ProductionOfficeDetails[i].IsDisplayCallsheet == undefined)
+       {
+        this.ProductionOfficeDetails[i].IsDisplayCallsheet=false;
+       }
+       ProdOfcObj['IsDisplayCallsheet']=this.ProductionOfficeDetails[i].IsDisplayCallsheet;
+       ProdOfcArray.push(ProdOfcObj);
       }
 
     
     // UPDATE VALUES BASED ON CURRENT TAB
     switch(this.CurrentTab) {
       case 0:
-        this.UpdateCallSheetData(this.CurrentTab, ProdOfcObj);
+        this.UpdateCallSheetData(this.CurrentTab, ProdOfcArray);
         break;
       case 1: 
         this.UpdateCallSheetData(this.CurrentTab, CallSheetTimingArry);

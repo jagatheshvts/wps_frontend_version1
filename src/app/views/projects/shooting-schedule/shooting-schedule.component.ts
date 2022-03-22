@@ -764,13 +764,18 @@ export class ShootingScheduleComponent implements OnInit {
 
   }
 
-  public clonesl(i) {
+  public clonesl(i,Sluglin,Location) {
+
+    // console.log("This is Popup");
+    
     const modalRef = this.modalService.open(SluglineClonePopupComponent, { ariaLabelledBy: 'modal-basic-title', size: 'lg', centered: true });
     modalRef.componentInstance.document_id = this.document_id;
     modalRef.componentInstance.assignedDays = this.assignedDays;
     modalRef.componentInstance.unassignedDays = this.UnassignedDays;
     modalRef.componentInstance.weeks = this.weeks;
     modalRef.componentInstance.index = i;
+    modalRef.componentInstance.SluglinName = Sluglin;
+    modalRef.componentInstance.LocationName = Location;
     modalRef.result.then((result) => {
     });   
   }

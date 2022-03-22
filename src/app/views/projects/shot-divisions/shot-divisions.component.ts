@@ -122,8 +122,8 @@ export class ShotDivisionsComponent implements OnInit {
 
   /**shot notes variable declaration */
   take: any = "";
-  reference: string = "";
-  memcard:any ="";
+  // reference: string = "";
+  // memcard:any ="";
   ShotNoteList:any ="";
   
   TakeList: any = "";
@@ -133,6 +133,9 @@ export class ShotDivisionsComponent implements OnInit {
 
   modalReference: any;
   modalReference1: any;
+
+  public TakeForm: FormGroup;
+  public MemoryForm: FormGroup;
   /**end */
 
   
@@ -160,13 +163,27 @@ export class ShotDivisionsComponent implements OnInit {
     private EncryptService: EncrDecrService,
     private projectService: ProjectService,
     // private AssignlocationService:AssignlocationService,
-
+    private fb: FormBuilder
 
   ) {
 
   }
 
   ngOnInit(): void {
+
+
+    this.TakeForm = new FormGroup({
+      takecontroller: new FormControl('', [Validators.required]),
+      memorycontroller: new FormControl('', [Validators.required]),
+      referencecontroller: new FormControl('', [Validators.required])
+    });
+
+    this.MemoryForm = new FormGroup({
+      memorycardname: new FormControl('', [Validators.required]),
+      memorycardsize: new FormControl('', [Validators.required])
+    });
+    
+
     // 1024px - iPad Air, 768px iPad Mini
     if ((window.screen.width <= 1024)) { 
       this.tabletView = true;
@@ -218,6 +235,10 @@ export class ShotDivisionsComponent implements OnInit {
       }
     }
   }
+
+  // public hasError = (controlName: string, errorName: string) =>{
+  //   return this.TakeForm.controls[controlName].hasError(errorName);
+  // }
 
   removeDocumentSelection() {
     if (window.getSelection) {
@@ -1195,6 +1216,7 @@ export class ShotDivisionsComponent implements OnInit {
   Shot_No: string = "";
   Scene_No:string ="";
   Shot_Id:string ="";
+  shot_Description:string="";
   shotnotesave:string ="";
   shotnoteupdate:string ="";
 
@@ -1207,19 +1229,27 @@ export class ShotDivisionsComponent implements OnInit {
   take_id: any;
 
 
-  ViewShotNotes(newshotnotes,shot_id,shotId,ShotNoteList)
+  ViewShotNotes(newshotnotes,shot_id,shotId,shotNotes,shotlistdescription)
   {
-
-
+    this.take_id="";
     this.take="";
-    this.memcard="";
-    this.reference="";
-    this.GetMemoryDetails();
+    this.TakeForm.setValue({
+      takecontroller: " ",
+      memorycontroller: " ",
+      referencecontroller: " "
+    }) 
+    this.SaveTakeClick = true;
+    this.UpdateTakeClick = false;
 
-    this.ShotNoteList=ShotNoteList;
+    this.ShotNoteList=shotNotes;
     this.Shot_Id=shotId;
     this.Shot_No=shot_id;
-   // var scene_no = shot_id.split(" ");
+    this.Shot_No=shot_id;
+    this.shot_Description=shotlistdescription;
+
+    this.findShotNotes();
+    this.GetMemoryDetails();
+
     this.Scene_No= this.selectedSceneId;
     this.modalReference = this.modalService.open(newshotnotes, {ariaLabelledBy: 'modal-basic-title',size: 'lg'})
     this.modalReference.result.then((result) => {
@@ -1233,7 +1263,7 @@ export class ShotDivisionsComponent implements OnInit {
 CloseMemoryCard()
 {
   this.modalReference1.close(); 
-  this.ViewShotNotes(this.newshotnotes,this.Shot_No,this.Shot_Id,this.ShotNoteList);
+  this.ViewShotNotes(this.newshotnotes,this.Shot_No,this.Shot_Id,this.ShotNoteList,this.shot_Description);
 }
 
   
@@ -1261,6 +1291,7 @@ CloseMemoryCard()
   saveshotnote()
   {
 
+    if (this.TakeForm.valid) {
           var randomChars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*_-';
           var result = '';
           for ( var i = 0; i < 50; i++ ) {
@@ -1270,31 +1301,32 @@ CloseMemoryCard()
         let shotnotes = 
           { 
             take_id:result,
-            take:this.take, 
-            memorycard:this.memcard,
-            reference:this.reference
+            take: this.TakeForm.value.takecontroller, 
+            memorycard: this.TakeForm.value.memorycontroller,
+            reference: this.TakeForm.value.referencecontroller
           };
+
       
-    const user = this.authService.userValue;
-    let userId = user.id;
+        const user = this.authService.userValue;
+        let userId = user.id;
 
-    let MainData = {
-      projectId: this.project_id,
-      documentId: this.document_id,
-      userId: userId,
-      shotId: this.Shot_Id,
-      sceneId: this.sceneId,
-      sluglineId: this.sluglineId,
-      shotnotes: shotnotes
+        let MainData = {
+          projectId: this.project_id,
+          documentId: this.document_id,
+          userId: userId,
+          shotId: this.Shot_Id,
+          sceneId: this.sceneId,
+          sluglineId: this.sluglineId,
+          shotnotes: shotnotes
+        }
+
+        this.ShotDivisonService.updateShotNotes(MainData)
+        .subscribe(
+          data => {
+            this.findShotNotes();
+          }
+        );
     }
-
-    this.ShotDivisonService.updateShotNotes(MainData)
-    .subscribe(
-      data => {
-        console.log('resultData', data);
-        this.findShotNotes();
-      }
-    );
   }
 
   findShotNotes()
@@ -1303,11 +1335,16 @@ CloseMemoryCard()
     this.ShotDivisonService.findShotNotes(this.project_id, this.document_id, user.id, this.sluglineId, this.sceneId,this.Shot_Id)
             .subscribe(
               data => {
-                    this.ShotNoteList = data.shotDivisionList[0].shotList[0].shotNotes;
-                    this.take_id="";
-                    this.take="";
-                    this.memcard="";
-                    this.reference="";
+                  if( data.shotDivisionList[0].shotList[0].shotNotes != undefined)
+                  {
+                    console.log('find shot takes');
+                      this.ShotNoteList = data.shotDivisionList[0].shotList[0].shotNotes;
+  
+                  }else{
+                    console.log('no shot takes');
+                    this.ShotNoteList ="";
+                   
+                  }
                 }
               );
   }
@@ -1324,54 +1361,59 @@ CloseMemoryCard()
   }
 
   onChangeTake(TakeValue) {
+    if(TakeValue != '' && this.take != TakeValue )
+    {
+        var TakeValue=TakeValue;
+        this.take_id="";
+        var shotnotelist=this.ShotNoteList;
+        if(shotnotelist?.length){
+          var keepGoing = true;
+          var i = 0;
+        
+          while( keepGoing && i < shotnotelist.length ) {
+            if( shotnotelist[i].take === TakeValue ) {
+              this.take_id=shotnotelist[i].take_id;
+              this.take = shotnotelist[i].take;
 
-    var TakeValue=TakeValue;
-    this.take_id="";
-    var shotnotelist=this.ShotNoteList;
-    if(shotnotelist?.length){
+              this.TakeForm.setValue({
+                takecontroller: shotnotelist[i].take,
+                memorycontroller: shotnotelist[i].memorycard,
+                referencecontroller: shotnotelist[i].reference
+              }) 
 
-      var keepGoing = true;
-      var i = 0;
-     
-      while( keepGoing && i < shotnotelist.length ) {
-        if( shotnotelist[i].take === TakeValue ) {
-          this.take_id=shotnotelist[i].take_id;
-          this.take=shotnotelist[i].take;
-          this.memcard=shotnotelist[i].memorycard;
-          this.reference=shotnotelist[i].reference;
-          this.SaveTakeClick = false;
-          this.UpdateTakeClick = true;
-          keepGoing = false;
-        } else {
-            i++;
+              this.SaveTakeClick = false;
+              this.UpdateTakeClick = true;
+              keepGoing = false;
+            } else {
+                i++;
+            }
+          }
+
+          if(this.take_id == "" || this.take_id == undefined)
+          {
+                this.take_id="";
+                this.take =TakeValue;
+                this.TakeForm.setValue({
+                  takecontroller: TakeValue,
+                  memorycontroller: " ",
+                  referencecontroller: " "
+                }) 
+                this.SaveTakeClick = true;
+                this.UpdateTakeClick = false;
+          }
         }
-      }
-
-      console.log('take id',this.take_id);
-      if(this.take_id == "" || this.take_id == undefined)
-      {
-            this.take_id="";
-            this.take="";
-            this.memcard="";
-            this.reference="";
-            this.SaveTakeClick = true;
-            this.UpdateTakeClick = false;
-      }
-
-
-
     }
   }
 
   Updateshotnote()
   {
-
+    if (this.TakeForm.valid) {
     let shotnotes = 
     { 
       take_id:this.take_id,
-      take:this.take, 
-      memorycard:this.memcard,
-      reference:this.reference
+      take: this.TakeForm.value.takecontroller, 
+      memorycard: this.TakeForm.value.memorycontroller,
+      reference: this.TakeForm.value.referencecontroller
     };
 
     let UpdateMainData = {
@@ -1390,43 +1432,51 @@ CloseMemoryCard()
      
             this.take_id="";
             this.take="";
-            this.memcard="";
-            this.reference="";
+            this.TakeForm.setValue({
+              takecontroller: " ",
+              memorycontroller: " ",
+              referencecontroller: " "
+            }) 
+            // this.memcard="";
+            // this.reference="";
             this.SaveTakeClick = true;
             this.UpdateTakeClick = false;
 
             this.findShotNotes();
     }
   );
+    }
   }
 
 
   SaveMemoryCard()
   {
-    let memorycardDetails = 
-      { 
-       name:this.memorycardname, 
-       size:this.memorycardsize
-      };
-      
-    const user = this.authService.userValue;
-    let userId = user.id;
+    if (this.MemoryForm.valid) {
+        let memorycardDetails = 
+          { 
+          name:this.MemoryForm.value.memorycardname, 
+          size:this.MemoryForm.value.memorycardsize, 
+          };
+          
+        const user = this.authService.userValue;
+        let userId = user.id;
 
-    let MainData = {
-      documentId: this.document_id,
-      sceneId: this.sceneId,
-      memorycardDetails: memorycardDetails
+        let MainData = {
+          documentId: this.document_id,
+          sceneId: this.sceneId,
+          memorycardDetails: memorycardDetails
+        }
+
+        this.ShotDivisonService.updateMemoryCardDetails(MainData)
+        .subscribe(
+          data => {
+          
+            this.GetMemoryDetails();
+            this.modalReference1.close();
+            this.ViewShotNotes(this.newshotnotes,this.Shot_No,this.Shot_Id,this.ShotNoteList,this.shot_Description);
+          }
+        );
     }
-
-    this.ShotDivisonService.updateMemoryCardDetails(MainData)
-    .subscribe(
-      data => {
-        console.log('resultData', data);
-        this.GetMemoryDetails();
-        this.modalReference1.close();
-        this.ViewShotNotes(this.newshotnotes,this.Shot_No,this.Shot_Id,this.ShotNoteList);
-      }
-    );
   }
 
 
