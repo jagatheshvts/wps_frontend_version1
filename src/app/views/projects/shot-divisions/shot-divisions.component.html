@@ -428,34 +428,38 @@
 <!---->
 <ng-template #newshotnotes let-modal>
   <div class="modal-header">
-    <h4 class="modal-title" id="modal-basic-title">  <b> SC {{selectedSceneList.scene_heading.numbering}}.{{selectedSlugline.slugline_heading.numbering}} &nbsp; --Shot {{Shot_No}} &nbsp; {{shot_Description}}</b> </h4>
+    <h4 class="modal-title" id="modal-basic-title">  <b> SC {{selectedSceneList.scene_heading.numbering}}.{{selectedSlugline.slugline_heading.numbering}} &nbsp; --Shot {{Shot_No}} &nbsp;-- {{shot_Description}}</b> </h4>
     <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
       <span aria-hidden="true">&times;</span>
     </button>
   </div>
 
   <div class="modal-body centering share-modal">
+    <form  [formGroup]="TakeForm" novalidate class="css-form">
           <div class="row">
                   <div class="col-md-6" >
                     <mat-form-field class="example-full-width matinput" style="width: 100%;">
-                      <mat-select matInput placeholder="TAKE..." (ngModelChange)="onChangeTake($event)"  [(ngModel)]="take" required #name="ngModel" name="take" >
+                      <mat-select matInput placeholder="TAKE..." (ngModelChange)="onChangeTake($event)"  formControlName="takecontroller" ng-required="true"   name="take" >
                           <mat-option *ngFor="let TakeNo of TakeList; let indx = index;"   [value]="TakeNo.value">
                               {{TakeNo.value}}
                           </mat-option>
                         
                       </mat-select>
+                      <!-- <mat-error *ngIf="hasError('takecontroller', 'required')">Take is required</mat-error> -->
                     </mat-form-field>
                   </div>
 
                   <div class="col-md-5" >
                     <mat-form-field class="example-full-width matinput" style="width: 100%;">
-                      <mat-select matInput placeholder="MEMORY CARD..."  [(ngModel)]="memcard" required #name="ngModel" name="memcard" >
+                      <mat-select matInput placeholder="MEMORY CARD..."   formControlName="memorycontroller" ng-required="true"  name="memcard"  >
                           <mat-option *ngFor="let memcard of memorycardList; let indx = index;" [value]="memcard.name">
                               {{memcard.name}}
                           </mat-option>
                         
                       </mat-select>
+                      <!-- <mat-error *ngIf="hasError('memorycontroller', 'required')">Memorycard is required</mat-error> -->
                     </mat-form-field>
+                
                   </div>
 
                   <div class="col-md-1" > 
@@ -467,22 +471,24 @@
 
                   <div class="col-md-12" >
                       <mat-form-field class="example-full-width matinput" style="width: 100%;">
-                        <textarea  class="reference" autocomplete="off" matInput placeholder="REFERENCE..."  name="reference" [(ngModel)]="reference" cols="30" rows="4"  ></textarea>
+                        <textarea  class="reference" autocomplete="off" formControlName="referencecontroller"   matInput placeholder="REFERENCE..." ng-required="true" name="reference"  cols="30" rows="4"  ></textarea>
+                        <!-- <mat-error *ngIf="hasError('referencecontroller', 'required')">Reference is required</mat-error> -->
                       </mat-form-field> 
+                     
                   </div>
 
                   <div class="col-md-12">
                     <button ejs-class="btnclass btn btn-outline-secondary" [hidden]="!SaveTakeClick"   style="float:right" tooltip tooltip-placement="bottom" class="butcss1" (click)="saveshotnote()">Save</button>
-                    <button ejs-class="btnclass btn btn-outline-secondary" [hidden]="!UpdateTakeClick "  style="float:right" tooltip tooltip-placement="bottom" class="butcss1" (click)="Updateshotnote()">Update</button>
+                    <button ejs-class="btnclass btn btn-outline-secondary"  [hidden]="!UpdateTakeClick "  style="float:right" tooltip tooltip-placement="bottom" class="butcss1" (click)="Updateshotnote()">Update</button>
               </div> 
           </div>
-
+        </form>
 <!-- 
         <div class="separator-breadcrumb border-top"></div>  -->
 
           <div class="row shotnotes">
             <div class="col-md-12" >
-              <table id="customers">
+              <table id="customers"  *ngIf="ShotNoteList != ''">
                     <thead>
                       <th>Take</th>
                       <th>Memory Card</th>
@@ -495,15 +501,14 @@
                                 <td>  {{shotnote.memorycard}}   </td>
                                 <td>   {{shotnote.reference}}  </td>
                               </tr>  
-                           
-                              <tr *ngIf="ShotNoteList == ''">
-                                <td colspan="3">  <img src="../../../../assets/images/empty.png" alt="Italian Trulli" style="width: 40%; position: relative; left: 30%;">
-                                  <h2 style="text-align: center; font-weight:bolder;color:#7c7881;font-size:28px;">NOTHING!</h2>
-                                  <div style="text-align: center; color:#7c7881;font-size:18px;text-shadow:1px 1px #7c7881;">Your Shot take list is empty. Add Shot take and Details to enable Pickup Master</div>
-                                </td>
-                              </tr>
                     </tbody>
               </table>
+
+              <div *ngIf="ShotNoteList == ''">
+                <img src="../../../../assets/images/empty.png" alt="Italian Trulli" style="width: 40%; position: relative; left: 30%;">
+                  <h2 style="text-align: center; font-weight:bolder;color:#7c7881;font-size:28px;">NOTHING!</h2>
+                  <div style="text-align: center; color:#7c7881;font-size:18px;text-shadow:1px 1px #7c7881;">Your Shot take list is empty. Add Shot take and Details to enable Pickup Master</div>
+              </div>
             </div>
           </div>
   </div>
@@ -518,16 +523,17 @@
   </div>
 
   <div class="modal-body centering share-modal">
+    <form  [formGroup]="MemoryForm" novalidate class="css-form">
       <div class="row">
               <div class="col-md-6" >
                 <mat-form-field class="example-full-width matinput" style="width: 100%;">
-                  <input class="memorycardname" matInput placeholder="Memory Card Name..." required name="memorycardname" [(ngModel)]="memorycardname" >
+                  <input class="memorycardname" matInput placeholder="Memory Card Name..." required name="memorycardname" formControlName="memorycardname"  >
                 </mat-form-field>
               </div>
 
               <div class="col-md-6" >
                 <mat-form-field class="example-full-width matinput" style="width: 100%;">
-                  <input class="memorycardsize" matInput placeholder="Memory Card Size..." required name="memorycardsize" [(ngModel)]="memorycardsize" >
+                  <input class="memorycardsize" matInput placeholder="Memory Card Size..." formControlName="memorycardsize"  required name="memorycardsize"  >
                 </mat-form-field>
               </div>
 
@@ -535,6 +541,7 @@
                 <button ejs-class="btnclass btn btn-outline-secondary"  style="float:right" tooltip tooltip-placement="bottom" class="butcss1" (click)="SaveMemoryCard()">Save</button>
               </div>
       </div>
+    </form>
   </div>
 </ng-template>
 
