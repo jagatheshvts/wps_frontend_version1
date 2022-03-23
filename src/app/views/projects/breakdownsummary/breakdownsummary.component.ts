@@ -353,8 +353,17 @@ export class BreakdownsummaryComponent implements OnInit {
   // DOWNLOAD EXCEL FILE
   // exportAsXLSX():void {  
   exportAsXLSX() {  
+    // console.log(this.scenesList[0].scene_body);
+    // let CurrentDateTime = new  Date();
+    
     
     var AllSluglineDetails = [];
+
+    console.log("THios os Breakdown Pages",this.scenesList);
+
+    // return false;
+    
+
     for(var s=0; s<this.scenesList.length; s++){
 
       var SceneNum = this.scenesList[s].scene_heading.numbering;
