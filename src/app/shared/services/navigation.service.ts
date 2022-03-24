@@ -64,7 +64,16 @@ export class NavigationService {
         tooltip: 'Documentation',
         icon: 'i-Safe-Box1',
         state:'/projects/'
-    }
+    },
+    {
+      name: 'Bussiness Settings',
+      type: 'link',
+      tooltip: 'Settings',
+      // icon: 'i-File-Clipboard-Text--Image',
+      icon: 'i-Shutter',
+      // icon: 'i-Data-Settings',
+      state:'/BusinessSettings/'
+  }
   
   //   {
   //     name: 'Sessions',
