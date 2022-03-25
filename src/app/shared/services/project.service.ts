@@ -39,7 +39,7 @@ export class ProjectService {
     this.currentDayData = undefined;
   }
 
-  /* End of budget planning module day data **/
+  /* End of budget planning module  day data **/
     public get userValue(): User {
         return this.userSubject.value;
     }
@@ -79,6 +79,55 @@ export class ProjectService {
             return responseData;
         }));
     }
+      //GET PROJECT FOR THIS USER ONLY
+      getMyProjectsThisUser() {
+        return this.http.post<any>(`${environment.apiUrl}/project/getMyProjectsThisUser`,{})
+        .pipe(map(responseData => {
+            return responseData;
+        }));
+    }
+
+    //GET PROJECT ACCES USERS
+    getMyProjectUsers(curUserId){
+        // alert("service")
+            return this.http.post<any>(`${environment.apiUrl}/users/getMyProjectUsers`,{curUserId:curUserId})
+            .pipe(map(responseData =>{
+                // alert();
+                // console.log("repons from hari",responseData);
+                return responseData;
+            }));
+        }
+    
+    //GET PROJECT ACCES ONLY ACTIVE USERS
+    getAllMyProjectUsersActive(user_email){
+        // alert("service")
+            return this.http.post<any>(`${environment.apiUrl}/users/getAllMyProjectUsersActive`,{user_email:user_email})
+            .pipe(map(responseData =>{
+                // alert();
+                // console.log("repons from hari",responseData);
+                return responseData;
+            }));
+        }
+    //IINVITING USER
+    InvitingNewUser(userId,user_details,savedDetails,requestDetails){
+        console.log("this is userdetailssss",user_details)
+        return this.http.post<any>(`${environment.apiUrl}/users/InvitingNewUser`, {userId : userId ,user_details:user_details,savedDetails:savedDetails,requestDetails:requestDetails})
+        .pipe(map(responseData => {
+            //console.log(responseData);
+            return responseData;
+        }));
+
+    }
+
+
+    //GET CURRENT USER
+    getThisUser(usermail){
+        return this.http.post<any>(`${environment.apiUrl}/users/getThisUser`,{usermail:usermail})
+        .pipe(map(responseData =>{
+            return responseData
+        }));
+    }
+
 
     fetchDocumentNames(projectId) {
         const user = this.userValue;

@@ -46,6 +46,7 @@ export class ProjectsComponent implements OnInit {
   project_id: string = null;
   document_id: string = null;
   userId: string = null;
+  userDetails: any = [];
 
   sendOTP: boolean = false;
   isAgreed: boolean = false;
@@ -69,6 +70,8 @@ export class ProjectsComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    let UserData = localStorage.getItem('user');
+    this.userDetails = JSON.parse(UserData);
     // console.log("Printing Local Storage Data:", localStorage.getItem('user'));
     localStorage.removeItem('projectId');
     localStorage.removeItem('documentId');
@@ -88,10 +91,16 @@ export class ProjectsComponent implements OnInit {
     .subscribe(
       data => {
         if(data.success == true) {
-          if(data.response.length > 0) {
-            this.projects = data.response;
-            this.isRecordFound = true;
-          }
+          this.projects = data.response;
+          this.isRecordFound=true;
+          this.projects.forEach((Projs,Indx) => {
+            let userFound = Projs.invited_users.find((x) => x == this.userDetails.id);
+            // console.log("this is user found",userFound)
+            if(userFound) {
+              Projs.isShared = true;
+            }
+          });
+
         }
         this.moduleInnerLoading = false;
         console.log("Printing Projects: ", this.projects);

@@ -1,0 +1,350 @@
+<div class="container-fluid">
+
+    <div class="col-md-12 row">
+        <div class="col-md-7 breadcrumb">
+          <i _ngcontent-kox-c126="" class="i-Safe-Box1 nav-icon ng-star-inserted font-24 text-bold-md padding-9 border-grey grey-icon"></i> 
+          <ul>
+              <!-- <li><a class="font-16 blue-txt" href="../#/projects">Projects</a></li> -->
+              <li><a class="font-16 ">Users</a></li>
+          </ul>
+        </div>
+  
+        <div class="col-md-5 text-right custom-white-space">
+          <button class="butcss1" style="outline: none; box-shadow: none;" (click)="openUserModal(AddUser)">Invite
+            User</button>
+        </div>
+  
+    </div>
+</div>
+  
+<div class="separator-breadcrumb border-top"></div>
+
+<!-- ADD USER MODAL TEMPLATE -- POPUP -->
+
+
+
+
+
+
+
+
+
+
+
+<ng-template #AddUser   >
+    <div class="row" >
+        <div class="col-sm-5 " style="border-right: 0.5px solid #dadada;" >
+
+            <div class="" style="margin-top: 75px;" >
+                <div class="card-body-content-image" style="margin-left: 60px;" >
+
+                    <i class="i-File-Word"></i>
+
+                </div>
+
+                <div class="card-body-content-text" style="margin-left: 15px;"> 
+
+                    <h3 class="text heading lefhead">Add Project Acces</h3>
+
+                </div>
+                <!-- <div *ngFor="let user of users">{user.first_name}</div> -->
+            </div>
+        </div>
+
+        <div class="col-sm-7 ">
+            <div class="" >
+                <div class="card-body input-fileds" style="padding: 46px 11px 13px 0px !important">
+                    <div class= "form-wrapper padding-field" >
+
+                       
+                        <form [formGroup]="inviteUserDetails"  >
+
+                            <!-- // var input_values={
+                                //   email:this.inviteUserDetails.value.email,
+                                //   username:this.inviteUserDetails.value.userName,
+                                //   lastname:this.inviteUserDetails.value.lastname,
+                                //   userMobile:this.inviteUserDetails.value.userMobile,
+                                //   selectedProjects:this.inviteUserDetails.value.selected_projects
+                                // } -->
+                            <div>
+                                <!-- <form> -->
+                                    <mat-form-field class="full-width">
+                                        <input matInput class="search" formControlName="email" ng-required="true" type="email" name="Email" placeholder="Email" style="width: 90%;" (blur)="getvalues()">
+                                    </mat-form-field>
+                                    <span *ngIf="email" style="font-size: x-small;color: red;">Email is Required </span> 
+                                <!-- </form> -->
+                            </div>
+
+                            <div>
+                                <!-- <form> -->
+                                    <mat-form-field class="full-width">
+                                        
+                                        <input  matInput class="search" formControlName="userName" ng-required="true" type="text" placeholder="User Name" name="user_name" style="width: 90%;">
+                                    </mat-form-field>
+                                    <span *ngIf="userName" style="font-size: x-small;color: red;">Username is Required </span> 
+                                <!-- </form> -->
+                            </div>
+
+                            <div>
+                                <!-- <form> -->
+                                    <mat-form-field class="full-width">
+                                        
+                                        <input matInput class="search" formControlName="lastname" ng-required="true" type="text" placeholder="Last Name" name="lastname" style="width: 90%;">
+                                    </mat-form-field>
+                                    <span *ngIf="lastname" style="font-size: x-small;color: red;">Lastname is Required </span> 
+                                <!-- </form> -->
+                            </div>
+
+                            <div>
+                                <!-- <form> -->
+                                    <mat-form-field class="full-width">
+                                        <input matInput class="search" formControlName="userMobile" ng-required="true" type="text" name="user_mobile" placeholder="Mobile"  style="width: 90%;">
+                                    </mat-form-field>
+                                    <span *ngIf="userMobile" style="font-size: x-small;color: red;">Mobile is Required </span> 
+                                <!-- </form> -->
+                            </div>   
+                            
+                            <div>
+                                <div style="border: 0.5px solid #dadada; padding: 9px;margin: 53px 0px -20px 0px;">
+                                    <section class="example-section"  >
+                                        <mat-checkbox class="example-margin" style="margin: 7px;">All Projects</mat-checkbox>
+                                    </section>
+                                    <div style="margin: 7px;">
+                                        <span style="font-size: small;color: #8080808f;">Choose to provide access to all projects.</span>
+                                    </div>
+                                </div><br><br>
+                            </div>
+
+                            <div>
+                                <!-- <form> -->
+                                    <mat-form-field  class="full-width" appearance="fill">
+                                        <mat-label>Projects</mat-label>
+                                        <mat-select   formControlName="selected_projects" ng-required="true" name="selected_projects"  multiple >
+                                        
+                                        <div>
+                                        <mat-option  *ngFor="let project of currentUserProjects" value="{{project._id}}" >{{project.projectname}}</mat-option>
+                                        </div>
+                                        </mat-select>
+                                    </mat-form-field>
+                                    <span *ngIf="selected_projects" style="font-size: x-small;color: red;">Projects is Required </span> 
+                                <!-- </form> -->
+                                <!-- </form> -->
+                            </div>
+                    
+
+                            <div class="btnalign" >
+                                <div class="">
+                                    <button type="submit" class="butcss1" (click)="createUser()"  style="margin-bottom:-17px;">Invite & Allow Project Acces</button>
+                                    <!-- <button type="button" class="butcss1" >Create New User</button> -->
+                                </div>
+                            </div>
+                        </form>
+
+                      
+                    </div>
+                </div>
+
+             </div>
+
+        </div>
+    </div>
+
+</ng-template>
+
+
+
+
+
+
+<div class="main-content disp container-panel">
+    
+    <div appsidebarcontainer="" class="card chat-sidebar-container sidebar-container">
+        <div class="border-bottom">
+            <div class="row header">
+                <!-- <div class="col-md-1">
+                </div> -->
+                <div class="col-md-4">
+                    <h4 class="name" style="padding: 0px 0px 0px 60px !important;">Name</h4>
+                </div>
+
+                <div class="col-md-4">
+                    <h4 style="padding: 0px 0px 0px 5px !important;">Email</h4>
+                </div>
+
+                <!-- <div class="col-md-2">
+                </div> -->
+
+                <div class="col-md-4">
+                    <h4 style="padding: 0px 0px 0px 5px !important;">Linked Projects</h4>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ROWS -->
+    <div class="ng-tns-c23-1"  *ngFor="let users of getAllMyProjectUsersOnly" >
+        <div >
+            <div class="pr-3 pt-2 pb-2 o-hidden box-shadow-1 chat-topbar documentBorder">
+                <div class="row" style="cursor: pointer;">
+                    <div class="col-md-4">
+                        <div class="row">
+                            <div class="col-md-2"> <i class="i-Folder i0"></i></div>
+                            <div class="col-md-10">
+                                <p class="m-1 text-title text-16 flex-grow-1 doctext">{{users.user_details.first_name}}{{users.user_details.last_name}}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <p class="m-1 text-title text-16 flex-grow-1 doctext">{{users.user_details.email}}</p>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="row">
+                            <div class="col-md-5"> <p class="m-1 text-title text-16 flex-grow-1 doctext">1 member</p>
+                            </div>
+                            <!-- <div class="col-md-5"> -->
+                                <!-- <mat-slide-toggle class="example-margin"> -->
+                                    <!-- <span class="m-1 text-title text-16 flex-grow-1 doctext">Unlock Script</span> -->
+                                    <!-- <span class="m-1 text-title text-16 flex-grow-1 doctext" *ngIf="!document.checked">Lock Script</span> -->
+                                    <!-- Lock {{document.checked}} -->
+                                <!-- </mat-slide-toggle> -->
+                            <!-- </div> -->
+                            <div class="col-md-7">
+                                <button mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu" class="menu">
+                                    <mat-icon>more_vert</mat-icon>
+                                </button>
+                                <form>
+                                    <mat-menu #menu="matMenu" >
+                                        <button mat-menu-item class="buttons-1"  value="{{users.user_details.email}}"  (click)="openPopup(ViewSharedProjects,users.selcted_projects.project_list)">
+                                            <mat-icon>security</mat-icon>
+                                            <span>Shared Projects</span>
+                                        </button>
+                                    </mat-menu>
+                                </form>
+                            </div>
+                            <!-- <ng-template #ViewSharedProjects> -->
+                                <ng-template #ViewSharedProjects   >
+                                    <div class="row" >
+                                       
+                                        <div class="col-sm-12 ">
+                                            <div class="" >
+                                                <div class="card-body input-fileds" style="padding: 46px 11px 13px 0px !important">
+                                                    <div class= "form-wrapper padding-field" >
+                                                        <span>{{users.user_details.email}}</span>
+                                                    <form *ngFor="let project of curselectpro_unic" >
+                                                            <!-- <div>
+                                                                <mat-form-field  class="full-width" appearance="fill">
+                                                                    <mat-label>Projects</mat-label>
+                                                                    <mat-select    name="selected_projects" multiple >
+                                                                    
+                                                                    <div>
+                                                                    <mat-option  *ngFor="let project of currentUserProjects" value=" {{project._id}} " >{{project.projectname}}</mat-option>
+                                                                    </div>
+                                                                    </mat-select>
+                                                                </mat-form-field>
+                                                            </div> -->
+                                                            <mat-checkbox class="example-margin" value="{{project.projectname}}"  [checked]="project.isSelected" >{{project.projectname}}</mat-checkbox>
+                                                            <!-- <mat-checkbox class="example-margin">Check me!</mat-checkbox>
+                                                                <mat-checkbox class="example-margin">Check me!</mat-checkbox> -->
+                                                            </form>
+                                                            <button type="submit" class="butcss1" (click)="click()"  style="margin-bottom:-17px;">Invite & Allow Project Acces</button>
+                                                      
+                                                    </div>
+                                                </div>
+                                
+                                             </div>
+                                
+                                        </div>
+                                    </div>
+                                
+                                </ng-template>
+
+                            <sat-popover #CharacterCastPopover >
+                                <form class="example-form">
+                                  <div class="panel-default" id="popupclose">
+                                    <div class="row border-grey-top">
+                                      <div class="col-md-12">
+                                        <h5 class="m-t-10 blue-txt letter-spacing-md text-semi-bold">ACCES YOUR PROJECTS</h5>
+                                      </div>
+                        
+
+                                        <!-- 
+                                        <mat-form-field [formControl]="toppings" class="full-width" appearance="fill">
+                                            <mat-label>Projects</mat-label>
+                                            <mat-select    [(ngModel)]="invite.selected_projects" name="selected_projects" (click)="dropdown()" multiple >
+                                            
+                                            <div>
+                                            <mat-option  *ngFor="let project of thisUserProjects" value=" {{project._id}} " >{{project.projectname}}</mat-option>
+                                            </div>
+                                            </mat-select>
+                                        </mat-form-field> 
+                                          <mat-form-field>
+                                            <mat-label>Projects</mat-label>
+                                            <mat-select    [(ngModel)]="invite.selected_projects" name="selected_projects" (click)="dropdown()" multiple >
+                                            
+                                            <div>
+                                            <mat-select *ngFor="let project of thisUserProject">
+                                                    <mat-option [checked]="true" >{{project.projectname}}</mat-option>
+                                                    </div>
+                                            </mat-select>
+
+                                            </mat-select>
+                                        </mat-form-field>
+                                    
+                                    
+                                    
+                                    -->
+
+                                        
+
+                                      <!-- 
+                                        <div class="col-md-12 p-t-10"  [formGroup]="UserProjectAcces"   *ngFor="let users1 of users.selcted_projects" >
+                                        
+                                        <mat-checkbox class="example-margin"  *ngFor="let users2 of users.thisUserProjects" formControlName="projects_name" name="InpIsFxdPymnt" #fxd_pmnt >
+                                            <mat-option    value="{{users1}}" >{{users1}}</mat-option>
+                                           
+                                        </mat-checkbox>
+                                      </div> -->
+                                     
+                                    </div> 
+                                    
+                                    <div class="col-md-10" *ngFor="let project of currentUserProjects">
+                                        <mat-checkbox [checked]="project.isSelected" class="example-margin full-width">{{project.projectname}}</mat-checkbox>
+                                    </div>
+
+                                    <div class="col-sm-12" >
+                                        <button type="submit" mat-button class="mat-button-wrapper"  style="float: right;margin-right: -17px;" (click)="accesprojects()">Save</button>
+                                        <!-- <button type="submit" mat-button class="mat-button-wrapper" (click)="editactorartist(actor)" style="float: right;margin-right: -17px;">Save</button> -->
+                                        <button type="submit" mat-button class="mat-button-wrapper"  style="float: right;" (click)="CharacterCastPopover.close()">Cancel</button>
+                                    </div>
+                                  </div>
+                                  </form>
+                              </sat-popover>
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+
+
+<div>
+
+
+
+    
+
+
+
+
+
+
+</div>
+
+

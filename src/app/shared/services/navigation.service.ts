@@ -64,7 +64,19 @@ export class NavigationService {
         tooltip: 'Documentation',
         icon: 'i-Safe-Box1',
         state:'/projects/'
+    },
+    {
+      name: 'Users',
+      description: 'User Master',
+      type: 'dropDown',
+      tooltip: 'Users',
+      icon: 'i-Add-User',
+      sub: [
+        // { icon: 'i-Add-File', name: 'Shot Lists & Storyboards', state: '/Shotlist', type: 'link' },
+        { icon: 'i-File-Edit', name: 'Invite User', state: '../projects/invite-user', type: 'link' }
+      ]
     }
+    
   
   //   {
   //     name: 'Sessions',
@@ -155,6 +167,17 @@ export class NavigationService {
         sub: [
           { icon: 'i-Add-Role', name: 'role', state: '/projects/addrole', type: 'link' }
         ]
+    },
+    {
+      name: 'Users',
+      description: 'User Master',
+      type: 'dropDown',
+      tooltip: 'Users',
+      icon: 'i-Add-User',
+      sub: [
+        // { icon: 'i-Add-File', name: 'Shot Lists & Storyboards', state: '/Shotlist', type: 'link' },
+        { icon: 'i-Conference', name: 'Invite User', state: '../projects/invite-user', type: 'link' }
+      ]
     }
   ];
 
