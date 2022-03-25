@@ -66,13 +66,25 @@ export class NavigationService {
         state:'/projects/'
     },
     {
+      name: 'Users',
+      description: 'User Master',
+      type: 'dropDown',
+      tooltip: 'Users',
+      icon: 'i-Add-User',
+      sub: [
+        // { icon: 'i-Add-File', name: 'Shot Lists & Storyboards', state: '/Shotlist', type: 'link' },
+        { icon: 'i-File-Edit', name: 'Invite User', state: '../projects/invite-user', type: 'link' }
+      ]
+    },
+    {
+    
       name: 'Bussiness Settings',
       type: 'link',
       tooltip: 'Settings',
       // icon: 'i-File-Clipboard-Text--Image',
       icon: 'i-Shutter',
       // icon: 'i-Data-Settings',
-      state:'/BusinessSettings/'
+      state:'/BusinessSetting/'
   }
   
   //   {
@@ -130,6 +142,7 @@ export class NavigationService {
         // { icon: 'i-Business-Mens', name: 'Crewlist', state: '/projects/crewlists', type: 'link' },
         { icon: 'i-Shuffle-2', name: 'shooting-schedule', state: '/projects/shooting-schedule', type: 'link' },
         { icon: 'i-Dollar', name: 'Budget Planning', state: '/projects/budget-planning', type: 'link' },
+        { icon: 'i-Book', name: 'Take Notes', state: '/projects/takenotes', type: 'link' },
       ]
     },
     {
@@ -164,6 +177,17 @@ export class NavigationService {
         sub: [
           { icon: 'i-Add-Role', name: 'role', state: '/projects/addrole', type: 'link' }
         ]
+    },
+    {
+      name: 'Users',
+      description: 'User Master',
+      type: 'dropDown',
+      tooltip: 'Users',
+      icon: 'i-Add-User',
+      sub: [
+        // { icon: 'i-Add-File', name: 'Shot Lists & Storyboards', state: '/Shotlist', type: 'link' },
+        { icon: 'i-Conference', name: 'Invite User', state: '../projects/invite-user', type: 'link' }
+      ]
     }
   ];
 

@@ -22,7 +22,7 @@ const ShootlocationsModule = () => import('./views/shootlocations/shootlocations
 // const BreakdownsummaryModule =() => import('./views/breakdownsummary/breakdownsummary.module').then(x => x.BreakdownsummaryModule)
 
 const sessionRoutes: Routes = [
-    { path: 'BusinessSettings', component: BusinessSettingsComponent},
+    { path: 'BusinessSetting', component: BusinessSettingsComponent},
    // { path: 'users', loadChildren: usersModule },
     //{ path: 'screenplay/:project_id', loadChildren: screenplayModule },//screenplay moved inside projects
     { path: 'Shotlist', loadChildren: ShotlistRoutingModule },

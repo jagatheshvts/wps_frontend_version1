@@ -1,0 +1,327 @@
+<div class="module-loader" *ngIf="spinnerLoading">
+    <div class="spinner spinner-bubble spinner-bubble-primary mr-3"></div>
+  </div>
+  <div id="myModal" style="display:none">
+      <div class="modal-header planning-header">
+          <div class="container-fluid" >
+            <div class="col-md-12 row" *ngFor="let ShotSlugline of ShotLists; let i = index">
+              <div class="col-md-2" >
+                <span  class="material-icons font-12 text-bold-md">multiple_stop</span>
+                <label class="font-12 text-bold-md text-uppercase" style="padding: 0px 0px 0px 10px;">{{ShotSlugline.context}}</label>
+              </div>
+              <div class="col-md-1" >
+                <label class="font-12 text-bold-md text-uppercase">{{ShotSlugline.sceneno}}</label>
+              </div>
+              <div class="col-md-1" >
+                <label class="font-12 text-bold-md text-uppercase">{{ShotSlugline.numbering}}</label>
+              </div>
+              <div class="col-md-3" >
+                <label class="font-12 text-bold-md text-uppercase">{{ShotSlugline.setting}}</label>
+              </div>
+              <div class="col-md-2" >
+                <span class="material-icons font-12 text-bold-md">wb_sunny</span>
+                <label class="font-12 text-bold-md text-uppercase" style="padding: 0px 0px 0px 10px;">{{ShotSlugline.sequence}}</label>
+              </div>
+              <div class="col-md-3" >
+                <span class="material-icons font-12 text-bold-md">place</span>
+                <label class="font-12 text-bold-md text-uppercase" style="padding: 0px 0px 0px 10px;">ASSIGN LOCATION</label>
+              </div>
+            </div>          
+          </div>        
+      </div>
+    </div>
+
+    <div class="container-fluid">
+        <div class="col-md-12 row">
+          <div class="col-md-7 breadcrumb">
+             <i _ngcontent-kox-c126="" class="i-Blinklist nav-icon ng-star-inserted font-24 text-bold-md padding-9 border-grey grey-icon"></i>
+            <ul>
+                <!-- <li><a class="font-16 blue-txt" href="../#/projects">Projects</a></li> -->
+                <li><a class="font-16 blue-txt" href="{{'../../#/projects/' + project_id + '/documents;data=WritePlan'}}">{{project_name}}</a></li>
+                <!-- <li><a href="{{'../../#/projects/' + project_id + '/documents/' + document_id + '/screenplay'}}" title="">Document</a></li> -->
+                <li><a class="font-16 blue-txt" href="{{'../../#/projects/' + project_id + '/documents/' + document_id + '/screenplay'}}" title="">{{document_name}}</a></li>
+                <li><a class="font-16 ">Shot List</a></li>
+            </ul>
+          </div>
+        </div>
+    </div>
+          <div _ngcontent-qyr-c18="" class="separator-breadcrumb border-top">
+            </div>
+
+        <table mat-table [dataSource]="ShotLists" multiTemplateDataRows>
+      
+          <ng-container matColumnDef="context">
+            <td mat-cell *matCellDef="let element">  <span  class="material-icons font-12 text-bold-md">multiple_stop</span> {{element.context}} </td>
+          </ng-container>
+      
+      
+          <ng-container matColumnDef="sceneno">
+            <td mat-cell *matCellDef="let element"> {{element.sceneno}} </td>
+          </ng-container>
+      
+          <ng-container matColumnDef="numbering">
+            <td mat-cell *matCellDef="let element"> {{element.numbering}} </td>
+          </ng-container>
+      
+      
+          <ng-container matColumnDef="setting">
+            <td mat-cell *matCellDef="let element"> {{element.setting}} </td>
+          </ng-container>
+
+          <ng-container matColumnDef="location">
+            <td mat-cell *matCellDef="let element"> {{element.setting}} </td>
+          </ng-container>
+      
+      
+          <ng-container matColumnDef="actions">
+            <td mat-cell *matCellDef="let element">
+            <a mat-button  (click)="element.isExpanded = !element.isExpanded">View
+                    Shot List</a>
+           
+            </td>
+          </ng-container>
+          <!-- <tr mat-header-row *matHeaderRowDef="displayedStudentsColumnsList;sticky: true"></tr> -->
+          <tr mat-row *matRowDef="let element; columns: displayedStudentsColumnsList;" class="student-element-row"
+            [class.student-expanded-row]="element.isExpanded"></tr>
+      
+          <!-- Extra row to show detail content column -->
+          <tr mat-row *matRowDef="let row; columns: ['expandedDetail']" class="student-detail-row"></tr>
+         <!-- Template for details row -->
+         <ng-container matColumnDef="expandedDetail">
+          <td mat-cell *matCellDef="let element" [attr.colspan]="displayedStudentsColumnsList.length">
+            <div class="row student-element-detail" [@detailExpand]="element.isExpanded ? 'expanded' : 'collapsed'">
+             
+                <!-- <div mat-subheader>Subjects of {{element.name}}</div>
+                <mat-list-item *ngFor="let subject of element.subjects">
+                  <div mat-line>{{subject.name}}</div>
+                  <div mat-line> {{subject.type}} | Grade: {{subject.grade}}</div>
+                </mat-list-item> -->
+
+                <div class="col-lg-12 col-md-offset-12" >
+                    <div class="row listheader">
+                      <!-- <div class="col-md-1">SCENE</div> -->
+                      <div class="col-md-1">SHOT</div>
+                      <div class="col-md-2">DESCRIPTION</div>
+                      
+                      <div class="col-md-1">SHOT SCRIPT</div>
+                      <div class="col-md-1">SHOT SIZE</div>
+                      <div class="col-md-2">SHOT TYPE</div>
+                      <div class="col-md-1">MOVEMENT</div>
+                      <div class="col-md-1">PREP(m)</div>
+                      <div class="col-md-1">SHOT(m)</div>
+                      <div class="col-md-1">TAKE OVER</div>
+                    </div>
+                    <div class="card o-hidden" style="width:100%">
+                      <div id="id0" cdkDropList [cdkDropListData]="listviewlines" class="example-list hi" (cdkDropListDropped)="drop($event)" #div>
+                        <!-- <div [ngClass]="{ 'shotlist0': movie.Shot == 'Note', 'shotlist1': movie.Shot == 'Camera'}" -->
+                        <div class="example-box" [ngClass]="{ 'nonscript': list.shotFrom == 'Non-Script'}"
+                         *ngFor="let list of  element.shotlist;  let i = index" cdkDrag >
+              
+                          <div class="row" style="width: 100%;margin: 0px;">
+                            <!-- <div *ngIf="movie.Shot ==='Shot'" class="col-md-2">{{movie.Scene}}</div> -->
+              
+                            <div class="col-md-1" (click)="EditShotDivision(list,element.sluglineid,element.scene_id)">
+                              <label class="listlbl">{{i+1}}</label><span style="display:none">{{list.SLPosition}}</span>
+                            </div>
+                            <div class="col-md-2" (click)="EditShotDivision(list,element.sluglineid,element.scene_id)">
+                              <label class="listlbl SDdesc">{{list.shotType.ShotDescription}}</label>
+                            </div>
+                          
+              
+              
+                            <div class="col-md-1">
+                              <button type="button" [hidden]='!list.shotScript ||  list.shotScript == ""' class="butcss3" (click)="displayScript(shotscript, list.shotScript)">VIEW</button>
+                            </div>
+              
+              
+                            <div class="col-md-1" (click)="EditShotDivision(list,element.sluglineid,element.scene_id)">
+                              <label class="listlbl">
+                                {{list.shotType.shotsize.closeups.options[0]}}
+                                {{list.shotType.shotsize.longshots.options[0]}}
+                                {{list.shotType.shotsize.mediumshots.options[0]}}
+                              </label>
+                            </div>
+                            <div class="col-md-2" (click)="EditShotDivision(list,element.sluglineid,element.scene_id)">
+                              <label style="margin: 0px;" *ngFor="let camheg of list.shotType.shottype.cameraheight.options[0]; let i = index"
+                                class="listlbl">
+                                <span><span>- </span>{{camheg}}</span>
+                              </label>
+                              <label style="margin: 0px;"  *ngFor="let dutchangle of list.shotType.shottype.dutchangle.options[0]; let i = index"
+                                class="listlbl">
+                                <span><span>- </span>{{dutchangle}}</span>
+                              </label>
+                              <label style="margin: 0px;"  *ngFor="let focus_dof of list.shotType.shottype.focus_dof.options[0]; let i = index"
+                                class="listlbl">
+                                <span><span>- </span>{{focus_dof}}</span>
+                              </label>
+                              <label style="margin: 0px;"  *ngFor="let framing of list.shotType.shottype.framing.options[0]; let i = index" class="listlbl">
+                                <span><span>- </span>{{framing}}</span>
+                              </label>
+                              <label *ngIf="list.shotType.shottype.cameraheight.options[0] && list.shotType.shottype.dutchangle.options[0]
+                              && list.shotType.shottype.focus_dof.options[0] && list.shotType.shottype.framing.options[0] === ''">-</label>
+                            </div>
+                            <div class="col-md-1" (click)="EditShotDivision(list,element.sluglineid,element.scene_id)">
+                              <label class="listlbl"
+                                *ngIf="list.shotType.movement.cameramovement.options[0] === ''">-</label>
+                              <label class="listlbl"
+                                *ngIf="list.shotType.movement.cameramovement.options[0] !== ''">{{list.shotType.movement.cameramovement.options[0]}}</label>
+                            </div>
+                            <div class="col-md-1" (click)="EditShotDivision(list,element.sluglineid,element.scene_id)">
+                              <label class="listlbl"
+                              *ngIf="list.shotType.preptime === ''">-</label>
+                            <label class="listlbl"
+                              *ngIf="list.shotType.preptime !== ''">{{list.shotType.preptime}}(m)</label>
+                            </div>
+                            <div class="col-md-1" (click)="EditShotDivision(list,element.sluglineid,element.scene_id)">
+                              <label class="listlbl"
+                              *ngIf="list.shotType.shottime === ''">-</label>
+                            <label class="listlbl"
+                              *ngIf="list.shotType.shottime !== ''">{{list.shotType.shottime}}(m)</label>
+                            </div>
+                            <div class="col-md-1">
+                                <button type="button"  class="butcss3" (click)="ViewShotNotes(newshotnotes,i+1,list.shotId,list.shotNotes,list.shotType.ShotDescription,element.sluglineid,element.scene_id)"><mat-icon style="font-size: 12px !important;">done</mat-icon></button>
+                              </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+             
+            </div>
+          </td>
+        </ng-container>
+        </table>
+  
+
+        <ng-template #newshotnotes let-modal>
+            <div class="modal-header">
+              <!-- <h4 class="modal-title" id="modal-basic-title">  <b> SC {{selectedSceneList.scene_heading.numbering}}.{{selectedSlugline.slugline_heading.numbering}} &nbsp; --Shot {{Shot_No}} &nbsp;-- {{shot_Description}}</b> </h4>-->
+              <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')"> 
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+          
+            <div class="modal-body centering share-modal">
+              <form  [formGroup]="TakeForm" novalidate class="css-form">
+                    <div class="row">
+                            <div class="col-md-6" >
+                              <mat-form-field class="example-full-width matinput" style="width: 100%;">
+                                <mat-select matInput placeholder="TAKE..." (ngModelChange)="onChangeTake($event)"  formControlName="takecontroller" ng-required="true"   name="take" >
+                                    <mat-option *ngFor="let TakeNo of TakeList; let indx = index;"   [value]="TakeNo.value">
+                                        {{TakeNo.value}}
+                                    </mat-option>
+                                  
+                                </mat-select>
+                                <mat-error *ngIf="hasError('takecontroller', 'required')"></mat-error>
+                              </mat-form-field>
+                            </div>
+          
+                            <div class="col-md-5" >
+                              <mat-form-field class="example-full-width matinput" style="width: 100%;">
+                                <mat-select matInput placeholder="MEMORY CARD..."   formControlName="memorycontroller" ng-required="true"  name="memcard"  >
+                                    <mat-option *ngFor="let memcard of memorycardList; let indx = index;" [value]="memcard.name">
+                                        {{memcard.name}}
+                                    </mat-option>
+                                  
+                                </mat-select>
+                                <mat-error *ngIf="hasError('memorycontroller', 'required')"></mat-error>
+                              </mat-form-field>
+                          
+                            </div>
+          
+                            <div class="col-md-1" > 
+                              <span class="material-icons"  placement="top" ngbTooltip="Add Memord Card"
+                              style="color: #808080 !important;cursor:pointer" (click)="Addmemorycard(AddMemoryCard)" >
+                              add_box
+                                </span>
+                               </div>
+          
+                            <div class="col-md-12" >
+                                <mat-form-field class="example-full-width matinput" style="width: 100%;">
+                                  <textarea  class="reference" autocomplete="off" formControlName="referencecontroller"   matInput placeholder="REFERENCE..." ng-required="true" name="reference"  cols="30" rows="4"  ></textarea>
+                                  <mat-error *ngIf="hasError('referencecontroller', 'required')"></mat-error>
+                                </mat-form-field> 
+                               
+                            </div>
+          
+                            <div class="col-md-12">
+                              <button ejs-class="btnclass btn btn-outline-secondary" [hidden]="!SaveTakeClick"   style="float:right" tooltip tooltip-placement="bottom" class="butcss1" (click)="saveshotnote()">Save</button>
+                              <button ejs-class="btnclass btn btn-outline-secondary"  [hidden]="!UpdateTakeClick "  style="float:right" tooltip tooltip-placement="bottom" class="butcss1" (click)="Updateshotnote()">Update</button>
+                        </div> 
+                    </div>
+                  </form>
+          <!-- 
+                  <div class="separator-breadcrumb border-top"></div>  -->
+          
+                    <div class="row shotnotes">
+                      <div class="col-md-12" >
+                        <table id="customers"  *ngIf="ShotNoteList != ''">
+                              <thead>
+                                <th>Take</th>
+                                <th>Memory Card</th>
+                                <th>Reference</th>
+                              </thead>
+                              <tbody>
+                                     
+                                        <tr  *ngFor="let shotnote of ShotNoteList; let i = index">
+                                          <td>  {{shotnote.take}}   </td>
+                                          <td>  {{shotnote.memorycard}}   </td>
+                                          <td>   {{shotnote.reference}}  </td>
+                                        </tr>  
+                              </tbody>
+                        </table>
+          
+                        <div *ngIf="ShotNoteList == ''">
+                          <img src="../../../../assets/images/empty.png" alt="Italian Trulli" style="width: 40%; position: relative; left: 30%;">
+                            <h2 style="text-align: center; font-weight:bolder;color:#7c7881;font-size:28px;">NOTHING!</h2>
+                            <div style="text-align: center; color:#7c7881;font-size:18px;text-shadow:1px 1px #7c7881;">Your Shot take list is empty. Add Shot take and Details to enable Pickup Master</div>
+                        </div>
+                      </div>
+                    </div>
+            </div>
+          </ng-template>
+          
+          <ng-template #AddMemoryCard let-modal [hidden]="IsmemorymodelShow">
+            <div class="modal-header">
+              <h4 class="modal-title" id="modal-basic-title"> Add Memory Card Details </h4>
+              <button type="button" class="close" aria-label="Close" (click)="CloseMemoryCard()">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+          
+            <div class="modal-body centering share-modal">
+              <form  [formGroup]="MemoryForm" novalidate class="css-form">
+                <div class="row">
+                        <div class="col-md-6" >
+                          <mat-form-field class="example-full-width matinput" style="width: 100%;">
+                            <input class="memorycardname" matInput placeholder="Memory Card Name..." required name="memorycardname" formControlName="memorycardname"  >
+                          </mat-form-field>
+                        </div>
+          
+                        <div class="col-md-6" >
+                          <mat-form-field class="example-full-width matinput" style="width: 100%;">
+                            <input class="memorycardsize" matInput placeholder="Memory Card Size..." formControlName="memorycardsize"  required name="memorycardsize"  >
+                          </mat-form-field>
+                        </div>
+          
+                        <div class="col-md-12">
+                          <button ejs-class="btnclass btn btn-outline-secondary"  style="float:right" tooltip tooltip-placement="bottom" class="butcss1" (click)="SaveMemoryCard()">Save</button>
+                        </div>
+                </div>
+              </form>
+            </div>
+          </ng-template>
+
+          <!-- Shot Script template view -->
+            <ng-template #shotscript let-modal>
+                <div class="modal-header">
+                <span class="modal-title">Shot Script</span>
+                <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                </div>
+                <div class="modal-body">
+                {{shotScript}}
+                </div>  
+            </ng-template>
