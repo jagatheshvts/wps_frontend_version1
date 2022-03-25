@@ -75,8 +75,16 @@ export class NavigationService {
         // { icon: 'i-Add-File', name: 'Shot Lists & Storyboards', state: '/Shotlist', type: 'link' },
         { icon: 'i-File-Edit', name: 'Invite User', state: '../projects/invite-user', type: 'link' }
       ]
-    }
+    },{
     
+      name: 'Bussiness Settings',
+      type: 'link',
+      tooltip: 'Settings',
+      // icon: 'i-File-Clipboard-Text--Image',
+      icon: 'i-Shutter',
+      // icon: 'i-Data-Settings',
+      state:'/BusinessSettings/'
+  }
   
   //   {
   //     name: 'Sessions',

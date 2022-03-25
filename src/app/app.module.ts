@@ -1,5 +1,5 @@
 import { BrowserModule } from '@angular/platform-browser';
-import { NgModule } from '@angular/core';
+import { NgModule,CUSTOM_ELEMENTS_SCHEMA} from '@angular/core';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { FormsModule,ReactiveFormsModule } from '@angular/forms';
 import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
@@ -25,11 +25,13 @@ import {
 // import {SidebarLargeComponent} from '@app/shared/components/layouts/admin-layout-sidebar-large/sidebar-large/sidebar-large.component.ts';
 import { SatPopoverModule } from '@ncstate/sat-popover';
 import { CallsheetComponent } from './callsheet.component';
+import { BusinessSettingsComponent } from './views/business-settings/business-settings.component';
 
 @NgModule({
   declarations: [
     AppComponent,
     CallsheetComponent,
+    BusinessSettingsComponent,
   ],
   imports: [
     BrowserModule,
@@ -51,6 +53,8 @@ import { CallsheetComponent } from './callsheet.component';
     }),
     SatPopoverModule
   ],
+  
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
   providers: [
     DatePipe,
     // SidebarLargeComponent,

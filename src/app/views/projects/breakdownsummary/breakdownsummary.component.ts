@@ -358,6 +358,12 @@ export class BreakdownsummaryComponent implements OnInit {
     
     
     var AllSluglineDetails = [];
+
+    console.log("THios os Breakdown Pages",this.scenesList);
+
+    // return false;
+    
+
     for(var s=0; s<this.scenesList.length; s++){
 
       var SceneNum = this.scenesList[s].scene_heading.numbering;
