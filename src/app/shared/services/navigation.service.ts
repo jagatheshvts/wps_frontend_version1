@@ -121,6 +121,7 @@ export class NavigationService {
         // { icon: 'i-Business-Mens', name: 'Crewlist', state: '/projects/crewlists', type: 'link' },
         { icon: 'i-Shuffle-2', name: 'shooting-schedule', state: '/projects/shooting-schedule', type: 'link' },
         { icon: 'i-Dollar', name: 'Budget Planning', state: '/projects/budget-planning', type: 'link' },
+        { icon: 'i-Book', name: 'Take Notes', state: '/projects/takenotes', type: 'link' },
       ]
     },
     {

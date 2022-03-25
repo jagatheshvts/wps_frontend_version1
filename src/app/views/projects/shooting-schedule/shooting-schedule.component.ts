@@ -657,6 +657,7 @@ export class ShootingScheduleComponent implements OnInit {
               });
 
               // element.callSheetType = "single";
+              console.log('shooting elements',element);
               this.assignedDays.push(element);
             });
 

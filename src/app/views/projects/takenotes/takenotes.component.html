@@ -1,0 +1,53 @@
+<div class="container-fluid">
+
+    <div class="col-md-12 row">
+        <div class="col-md-7 breadcrumb">
+          <i _ngcontent-kox-c126="" class="i-Dollar nav-icon ng-star-inserted font-24 text-bold-md padding-9 border-grey grey-icon"></i> 
+          <ul>
+              <!-- <li><a class="font-16 blue-txt" href="../#/projects">Projects</a></li> -->
+              <li><a class="font-16 blue-txt" href="{{'../../#/projects/' + project_id + '/documents;data=WritePlan'}}">{{project_name}}</a></li>
+              <li><a class="font-16 blue-txt" href="{{'../../#/projects/' + project_id + '/documents/' + document_id + '/screenplay'}}" title="">{{document_name}}</a></li>
+              <li><a class="font-16 ">Shot Take Notes</a></li>
+          </ul>
+        </div>
+  
+        <div class="col-md-5 text-right custom-white-space">
+  
+         
+        </div>
+  
+    </div>
+</div>
+
+
+
+<div class="separator-breadcrumb border-top">
+</div>
+
+<div _ngcontent-qyr-c18="" class="row col-md-12">
+  <div _ngcontent-qyr-c18="" *ngFor="let week of assignedDays" class="col-lg-3 col-md-6 col-sm-6"  >
+      <div _ngcontent-qyr-c18="" class="card card-icon-bg card-icon-bg-primary o-hidden mb-4" (click)="openpopup(week)">
+          <div _ngcontent-qyr-c18="" class="card-body text-center">
+              <div class="img-col" >
+                  <div class="stretchy-wrapper  imageRatio-0" >
+                      <mat-icon> category</mat-icon>
+                  </div>
+              </div>
+              <div _ngcontent-qyr-c18="" class="content">
+                  <p _ngcontent-qyr-c18="" class="text-muted mt-2 mb-0 font-16 text-bold-500 letter-spacing">
+                      <strong>
+                          <a >{{week.id}}  </a>
+                      </strong>
+                  </p>
+
+                    <!-- <p _ngcontent-qyr-c18="" class="text-muted mt-2 mb-0 font-16 text-bold-500 letter-spacing">
+                        <strong>
+                            <a > {{ week.date  }}  </a>
+                        </strong>
+                    </p> -->
+              </div>
+          </div>
+      </div>
+  </div>
+
+</div>
