@@ -23,6 +23,7 @@ import { AddroleComponent } from './addrole/addrole.component';
 import { TakenotesComponent } from './takenotes/takenotes.component';
 import { TakenotesPopupComponent } from './takenotes/takenotes-popup/takenotes-popup.component';
 import { InviteUserComponent } from './invite-user/invite-user.component';
+import { BusinessSettingsComponent } from './business-settings/business-settings.component';
 
 const screenplayModule = () => import('./screenplay/screenplay.module').then(x => x.ScreenplayModule);
 
@@ -107,6 +108,9 @@ const routes: Routes = [
   },
   {
     path: 'invite-user', component: InviteUserComponent
+  },
+  {
+    path: 'BusinessSettings', component: BusinessSettingsComponent
   }
 ];
 

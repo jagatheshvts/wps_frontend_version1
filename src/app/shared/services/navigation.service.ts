@@ -84,7 +84,7 @@ export class NavigationService {
       // icon: 'i-File-Clipboard-Text--Image',
       icon: 'i-Shutter',
       // icon: 'i-Data-Settings',
-      state:'/BusinessSetting/'
+      state:'/../projects/BusinessSettings/'
   }
   
   //   {
@@ -173,7 +173,7 @@ export class NavigationService {
         description: 'Setting up your role',
         type: 'dropDown',
         tooltip: 'Reports',
-        icon: 'i-Add-User',
+        icon: 'i-Data-Settings',
         sub: [
           { icon: 'i-Add-Role', name: 'role', state: '/projects/addrole', type: 'link' }
         ]
@@ -188,7 +188,17 @@ export class NavigationService {
         // { icon: 'i-Add-File', name: 'Shot Lists & Storyboards', state: '/Shotlist', type: 'link' },
         { icon: 'i-Conference', name: 'Invite User', state: '../projects/invite-user', type: 'link' }
       ]
-    }
+    },
+    {
+    
+      name: 'Bussiness Settings',
+      type: 'link',
+      tooltip: 'Settings',
+      // icon: 'i-File-Clipboard-Text--Image',
+      icon: 'i-Shutter',
+      // icon: 'i-Data-Settings',
+      state:'../projects/BusinessSettings/'
+  }
   ];
 
 
