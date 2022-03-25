@@ -238,6 +238,26 @@ export class ShotDivisionsComponent implements OnInit {
   public hasError = (controlName: string, errorName: string) =>{
     return this.TakeForm.controls[controlName].hasError(errorName);
   }
+  exportAsXLSX() {  
+
+    var AllShotdivisionDetails = [];
+
+    for(var s=0; s<this.ShotNoteList.length; s++){
+
+      var Shottakes = this.ShotNoteList[s].take;
+      var ShotMemorycard = this.ShotNoteList[s].memorycard;
+      var ShotReference = this.ShotNoteList[s].reference;
+      
+      var SlugArray = {
+        "Take": Shottakes,
+        "MemoryCard": ShotMemorycard,
+        "ReferenceNo": ShotReference,
+      };
+
+      AllShotdivisionDetails.push(SlugArray);
+    }
+    this.BreakdownService.exportAsExcelFile_task(AllShotdivisionDetails, this.document_name);
+  }
 
   removeDocumentSelection() {
     if (window.getSelection) {

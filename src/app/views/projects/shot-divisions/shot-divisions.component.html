@@ -429,6 +429,13 @@
 <ng-template #newshotnotes let-modal>
   <div class="modal-header">
     <h4 class="modal-title" id="modal-basic-title">  <b> SC {{selectedSceneList.scene_heading.numbering}}.{{selectedSlugline.slugline_heading.numbering}} &nbsp; --Shot {{Shot_No}} &nbsp;-- {{shot_Description}}</b> </h4>
+    <button class="btn dots dots_excel" title="Download Excel" style="box-shadow: none;" [matMenuTriggerFor]="menu">ooo</button>
+      <mat-menu #menu="matMenu">
+          <button mat-menu-item style="outline: none;" (click)="exportAsXLSX()">
+              <mat-icon>download</mat-icon>
+              <span>DOWNLOAD EXCEL</span>
+          </button>
+      </mat-menu>
     <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
       <span aria-hidden="true">&times;</span>
     </button>

@@ -365,17 +365,21 @@ export class ShootingScheduleComponent implements OnInit {
         event.previousIndex,
         event.currentIndex);
     }
-    console.log(this.weeks);
+    console.log("this is data from shooting scedule",this.weeks);
 
     let dragSchedule = [{
       assigned: this.assignedDays,
       unassigned: this.UnassignedDays,
     }];
-
+    console.log("this is Assingned",this.assignedDays)
+    console.log("this is Unassingned",this.assignedDays)
+    //ASINGNED UPDATE SHOOTING SCEDULE
     this.shootingScheduleService.updateshootingscheduleById(this.document_id, dragSchedule)
       .subscribe(
         data => {
           //console.log(data);
+          
+          // alert("this is sooting scedule reference");
           if (data.success == true) {
             this.toastr.success(data.msg, 'Update Success!', { timeOut: 3000, closeButton: true, progressBar: true });
             //this.loaddata();
@@ -521,7 +525,7 @@ export class ShootingScheduleComponent implements OnInit {
     this.projectService.fetchScenes(this.project_id, this.document_id)
       .subscribe(
         data => {
-          console.log(data);
+          console.log("this is shooting schedule reference",data);
           if (data.success == true) {
             let count = data.scenesList.length;
             if (count > 0) {
@@ -635,7 +639,7 @@ export class ShootingScheduleComponent implements OnInit {
           this.loading = false;
         }); 
   }
-
+  
   findShootingSchedule() {
     // console.log("Printing Unassigned: ", this.weeks);
     this.moduleInnerLoading = true;
@@ -647,7 +651,8 @@ export class ShootingScheduleComponent implements OnInit {
             this.fetchScenes();
           }
           else {
-            console.log("Found Data :", data);
+            console.log("this is document id",this.document_id)
+            console.log("Found Data form shooting schedule reference frrom hari :", data);
 
             data.response.assigned.forEach(element => {
               this.shootingScheduleService.fetchDaywiseCallSheets(this.project_id, this.document_id, this.user_id, element.id)
@@ -658,6 +663,7 @@ export class ShootingScheduleComponent implements OnInit {
 
               // element.callSheetType = "single";
               console.log('shooting elements',element);
+              console.log("this is assigned reference",element);
               this.assignedDays.push(element);
             });
 
@@ -745,6 +751,8 @@ export class ShootingScheduleComponent implements OnInit {
         data => {
           //console.log(data);
           if (data.success == true) {
+            
+            // console.log("this is sooting scedule reference")
             this.toastr.success(data.msg, 'Update Success!', { timeOut: 3000, closeButton: true, progressBar: true });
             //this.loaddata();
           }

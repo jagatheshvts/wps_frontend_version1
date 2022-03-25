@@ -22,6 +22,7 @@ import { RoleComponent } from './role/role/role.component';
 import { AddroleComponent } from './addrole/addrole.component';
 import { TakenotesComponent } from './takenotes/takenotes.component';
 import { TakenotesPopupComponent } from './takenotes/takenotes-popup/takenotes-popup.component';
+import { InviteUserComponent } from './invite-user/invite-user.component';
 
 const screenplayModule = () => import('./screenplay/screenplay.module').then(x => x.ScreenplayModule);
 
@@ -103,6 +104,9 @@ const routes: Routes = [
   },
   {
     path: 'takenotes/:id', component: TakenotesPopupComponent
+  },
+  {
+    path: 'invite-user', component: InviteUserComponent
   }
 ];
 
