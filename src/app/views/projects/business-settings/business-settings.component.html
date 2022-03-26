@@ -21,7 +21,7 @@
 <!-- IF LOCATIONS AVAILABLE -->
 <div class="main-content disp container-panel">
     <div class="container-fluid-custom box-panel">
-        <mat-tab-group mat-align-tabs="end" animationDuration="0ms">
+        <mat-tab-group mat-align-tabs="start" animationDuration="0ms">
             <mat-tab> 
                 <ng-template mat-tab-label>
                     <mat-icon class="example-tab-icon">location_city</mat-icon>
@@ -30,32 +30,38 @@
                         BUSINESS SETTINGS
                     </span>
                 </ng-template>
+                <form [formGroup]="form"  (ngSubmit)="onSubmit_ApiKey()">
                 <div class="row col-md-12 m-t-20">
-                    <!-- <div class="col-lg-3 col-md-6 col-sm-6" *ngFor="let ShootLocation of LocationList" >  -->
-                    <div class="col-lg-3 col-md-6 col-sm-6"> 
-                        <div style="border: 1px solid #d0d0d0;border-radius: 5px;height: 58px;">
+                    <div class="col-lg-2 col-md-6 col-sm-6"></div>
+                        <div class="col-lg-3 col-md-6 col-sm-6"> 
+                            <div class=""> <!--border-input-->
+                                <div class="col-lg-12 col-md-6" style="margin: 10px 0px 10px 0px;">
+                                    <input class="form-control inproj" [ngClass]="{ 'is-invalid': submitted && Businees_settings.Business_Email_Id.errors }" formControlName="Business_Email_Id" type="text" placeholder="Email Id">
+                                    <ion-label class="error_msg" *ngIf="submitted && Businees_settings.Business_Email_Id.errors?.required">Email is required</ion-label>
+                                </div>
+                                <div class="col-lg-12 col-md-6" style="margin: 10px 0px 10px 0px;">
+                                    <input class="form-control inproj" [ngClass]="{ 'is-invalid': submitted && Businees_settings.Business_APIKEY.errors }" formControlName="Business_APIKEY" type="text" placeholder="API Key">
+                                    <ion-label class="error_msg" *ngIf="submitted && Businees_settings.Business_APIKEY.errors?.required">APIKey is required</ion-label>
+                                </div>
+                            </div>
+                            <div class="row col-md-12">
+                                <div class="col-md-4"></div>
+                                <div class="col-md-4"></div>
+                                <div class="col-md-3" style="margin-top: 10px;">
 
-                            <div class="col-lg-12 col-md-6" style="margin: 10px 0px 10px 0px;">
-                                <input class="form-control inproj" type="file" placeholder="Project Name">
+                                    <button mat-button class="butcss1">Save</button>
+                                </div>
                             </div>
                         </div>
-                        <div class="row col-md-12">
-                            <div class="col-md-4"></div>
-                            <div class="col-md-4"></div>
-                            <div class="col-md-3" style="margin-top: 10px;">
-
-                                <button mat-button class="butcss1">Upload Image</button>
-                            </div>
-                        </div>
+                        
+                        <!-- <div class="col-lg-12 imgdisp">
+                            <img src="../../../../assets/images/empty.png" alt="Italian Trulli" width="500" >
+                            <h2 style="font-weight:bolder;color:#7c7881;font-size:40px;">NOTHING!!!</h2>
+                            <div style="color:#7c7881;font-size:24px;text-shadow:1px 1px #7c7881;">Your collection list is empty.</div>
+                        </div> -->
+                        
                     </div>
-
-                    <!-- <div class="col-lg-12 imgdisp">
-                        <img src="../../../../assets/images/empty.png" alt="Italian Trulli" width="500" >
-                        <h2 style="font-weight:bolder;color:#7c7881;font-size:40px;">NOTHING!!!</h2>
-                        <div style="color:#7c7881;font-size:24px;text-shadow:1px 1px #7c7881;">Your collection list is empty.</div>
-                    </div> -->
-                    
-                </div>
+                </form>
             </mat-tab>
             <mat-tab> 
                 <ng-template mat-tab-label>

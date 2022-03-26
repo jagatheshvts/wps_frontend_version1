@@ -29,6 +29,15 @@ export class ProjectService {
     this.currentDayData = data;
   }
 
+  
+updatebusiness_settings(MainData) {
+    return this.http.put<any>(`${environment.apiUrl}/project/updatebusiness_settings`, {MainData: MainData })
+      .pipe(map(responseData => {
+        console.log(responseData);
+        return responseData;
+      }));
+  }
+
   public getCurrentDayData(){
     let temp = this.currentDayData;
     this.clearCurrentDayData();
