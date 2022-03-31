@@ -84,8 +84,8 @@ export class NavigationService {
       // icon: 'i-File-Clipboard-Text--Image',
       icon: 'i-Shutter',
       // icon: 'i-Data-Settings',
-      state:'/BusinessSetting/'
-    }
+      state:'/../projects/BusinessSettings/'
+  }
   
   //   {
   //     name: 'Sessions',
@@ -188,7 +188,17 @@ export class NavigationService {
         // { icon: 'i-Add-File', name: 'Shot Lists & Storyboards', state: '/Shotlist', type: 'link' },
         { icon: 'i-Conference', name: 'Invite User', state: '../projects/invite-user', type: 'link' }
       ]
-    }
+    },
+    {
+    
+      name: 'Bussiness Settings',
+      type: 'link',
+      tooltip: 'Settings',
+      // icon: 'i-File-Clipboard-Text--Image',
+      icon: 'i-Shutter',
+      // icon: 'i-Data-Settings',
+      state:'../projects/BusinessSettings/'
+  }
   ];
 
 

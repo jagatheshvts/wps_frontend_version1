@@ -1,0 +1,146 @@
+<div class="container-fluid">
+
+    <div class="col-md-12 row">
+        <div class="col-md-7 breadcrumb">
+          <i _ngcontent-kox-c126="" class="i-Safe-Box1 nav-icon ng-star-inserted font-24 text-bold-md padding-9 border-grey grey-icon"></i> 
+          <ul>
+              <!-- <li><a class="font-16 blue-txt" href="../#/projects">Projects</a></li> -->
+              <!-- <li><a class="font-16 blue-txt" href="{{'../../#/projects/' + project_id + '/documents;data=WritePlan'}}">{{project_name}}</a></li>
+              <li><a class="font-16 blue-txt" href="{{'../../#/projects/' + project_id + '/documents/' + document_id + '/screenplay'}}" title="">{{document_name}}</a></li> -->
+              <li><a class="font-16 ">Business Settings</a></li>
+          </ul>
+        </div>
+  
+        <div class="col-md-5 text-right custom-white-space">
+            <!-- <button ejs-class="btnclass btn btn-outline-secondary" tooltip tooltip-placement="bottom" class="butcss1" (click)="open(newshootlocation)">+ New Shoot Location</button> -->
+        </div>
+  
+    </div>
+</div>
+
+<!-- IF LOCATIONS AVAILABLE -->
+<div class="main-content disp container-panel">
+    <div class="container-fluid-custom box-panel">
+        <mat-tab-group mat-align-tabs="start" animationDuration="0ms">
+            <mat-tab> 
+                <ng-template mat-tab-label>
+                    <mat-icon class="example-tab-icon">location_city</mat-icon>
+                    <!-- <span (click)="showLocationByType('Public')"> -->
+                    <span>
+                        BUSINESS SETTINGS
+                    </span>
+                </ng-template>
+                <form [formGroup]="form"  (ngSubmit)="onSubmit_ApiKey()">
+                <div class="row col-md-12 m-t-20">
+                    <div class="col-lg-2 col-md-6 col-sm-6"></div>
+                        <div class="col-lg-3 col-md-6 col-sm-6"> 
+                            <div class=""> <!--border-input-->
+                                <div class="col-lg-12 col-md-6" style="margin: 10px 0px 10px 0px;">
+                                    <input class="form-control inproj" [ngClass]="{ 'is-invalid': submitted && Businees_settings.Business_Email_Id.errors }" formControlName="Business_Email_Id" type="text" placeholder="Email Id">
+                                    <ion-label class="error_msg" *ngIf="submitted && Businees_settings.Business_Email_Id.errors?.required">Email is required</ion-label>
+                                </div>
+                                <div class="col-lg-12 col-md-6" style="margin: 10px 0px 10px 0px;">
+                                    <input class="form-control inproj" [ngClass]="{ 'is-invalid': submitted && Businees_settings.Business_APIKEY.errors }" formControlName="Business_APIKEY" type="text" placeholder="API Key">
+                                    <ion-label class="error_msg" *ngIf="submitted && Businees_settings.Business_APIKEY.errors?.required">APIKey is required</ion-label>
+                                </div>
+                            </div>
+                            <div class="row col-md-12">
+                                <div class="col-md-4"></div>
+                                <div class="col-md-4"></div>
+                                <div class="col-md-3" style="margin-top: 10px;">
+
+                                    <button mat-button class="butcss1">Save</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- <div class="col-lg-12 imgdisp">
+                            <img src="../../../../assets/images/empty.png" alt="Italian Trulli" width="500" >
+                            <h2 style="font-weight:bolder;color:#7c7881;font-size:40px;">NOTHING!!!</h2>
+                            <div style="color:#7c7881;font-size:24px;text-shadow:1px 1px #7c7881;">Your collection list is empty.</div>
+                        </div> -->
+                        
+                    </div>
+                </form>
+            </mat-tab>
+            <mat-tab> 
+                <ng-template mat-tab-label>
+                    <mat-icon class="example-tab-icon">domain</mat-icon>
+                    <!-- <span (click)="showLocationByType('Private')"> -->
+                    <span>
+                        PRIVATE
+                    </span>
+                </ng-template>
+                <div class="row col-md-12 m-t-20">
+                    <!-- <div class="col-lg-3 col-md-6 col-sm-6" *ngFor="let ShootLocation of LocationList" > 
+                        <div class="card card-icon-bg card-icon-bg-primary o-hidden mb-4">
+                            <div  class="card-body text-center">
+                                <div class="img-col">
+                                    <div class="stretchy-wrapper  imageRatio-0" >
+                                        <mat-icon class="custom-mat-icon-div">place</mat-icon>
+                                        <a class="card-link">View Map</a>
+                                    </div>
+                                </div>
+                                <div class="custom-content semi-letter-spacing">
+                                    <h4 class="text-uppercase dark-grey-txt font-12 text-bold semi-letter-spacing">ShootLocationlocation</h4>
+                                    <span class="dark-grey-txt font-12">ShootLocation_address</span>
+                                    <span class="font-11 grey-text">ShootLocation_landmark</span>
+                                    <span class="text-italic font-11 m-t-10">ShootLocation_notes</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div> -->
+
+                    <div class="col-lg-12 imgdisp">
+                        <img src="../../../../assets/images/empty.png" alt="Italian Trulli" width="500" >
+                        <h2 style="font-weight:bolder;color:#7c7881;font-size:40px;">NOTHING!!!</h2>
+                        <div style="color:#7c7881;font-size:24px;text-shadow:1px 1px #7c7881;">Your collection list is empty.</div>
+                    </div>
+                </div>
+            </mat-tab>
+            <mat-tab> 
+                <ng-template mat-tab-label>
+                    <mat-icon class="example-tab-icon">store</mat-icon>
+                    <!-- <span (click)="showLocationByType('Studio')"> -->
+                    <span>
+                        STUDIO
+                    </span>
+                </ng-template>
+                <div class="row col-md-12 m-t-20">
+                    <!-- <div class="col-lg-3 col-md-6 col-sm-6" *ngFor="let ShootLocation of LocationList" >
+                        <div class="card card-icon-bg card-icon-bg-primary o-hidden mb-4">
+                            <div  class="card-body text-center">
+                                <div class="img-col">
+                                    <div class="stretchy-wrapper  imageRatio-0" >
+                                        <mat-icon class="custom-mat-icon-div">place</mat-icon>
+                                        <a class="card-link">View Map</a>
+                                    </div>
+                                </div>
+                                <div class="custom-content semi-letter-spacing">
+                                    <h4 class="text-uppercase dark-grey-txt font-12 text-bold semi-letter-spacing">MEdavakkam</h4>
+                                    <span class="dark-grey-txt font-12">2/310 Mgr</span>
+                                    <span class="font-11 grey-text">Tea shop</span>
+                                    <span class="text-italic font-11 m-t-10">Collection table</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div> -->
+
+                    <div class="col-lg-12 imgdisp">
+                        <img src="../../../../assets/images/empty.png" alt="Italian Trulli" width="500" >
+                        <h2 style="font-weight:bolder;color:#7c7881;font-size:40px;">NOTHING!!!</h2>
+                        <div style="color:#7c7881;font-size:24px;text-shadow:1px 1px #7c7881;">Your collection list is empty.</div>
+                    </div>
+
+                    <!-- IF NO RECORDS FOUND -->
+                    <!-- <div *ngIf="LocationList == '0'" class="col-lg-12 imgdisp">
+                        <img src="../../../../assets/images/empty.png" alt="Italian Trulli" width="500" >
+                        <h2 style="font-weight:bolder;color:#7c7881;font-size:40px;">NOTHING!!!</h2>
+                        <div style="color:#7c7881;font-size:24px;text-shadow:1px 1px #7c7881;">Your collection list is empty.</div>
+                    </div> -->
+                </div>
+            </mat-tab>
+        </mat-tab-group>
+    </div>
+</div>
+

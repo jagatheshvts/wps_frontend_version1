@@ -4,7 +4,6 @@ import { Routes, RouterModule } from '@angular/router';
 import { AuthGuard } from './shared/helpers';
 import { AuthLayoutComponent } from './shared/components/layouts/auth-layout/auth-layout.component';
 import { BlankLayoutComponent } from './shared/components/layouts/blank-layout/blank-layout.component';
-import { BusinessSettingsComponent } from './views/business-settings/business-settings.component';
 //import { AdminLayoutSidebarCompactComponent } from './shared/components/layouts/admin-layout-sidebar-compact/admin-layout-sidebar-compact.component';
 import { AdminLayoutSidebarLargeComponent } from './shared/components/layouts/admin-layout-sidebar-large/admin-layout-sidebar-large.component';
 //import{HeaderSidebarLargeComponent} from './shared/components/layouts/admin-layout-sidebar-large/header-sidebar-large/header-sidebar-large.component'
@@ -22,7 +21,7 @@ const ShootlocationsModule = () => import('./views/shootlocations/shootlocations
 // const BreakdownsummaryModule =() => import('./views/breakdownsummary/breakdownsummary.module').then(x => x.BreakdownsummaryModule)
 
 const sessionRoutes: Routes = [
-    { path: 'BusinessSetting', component: BusinessSettingsComponent},
+    // { path: 'BusinessSetting', component: BusinessSettingsComponent},
    // { path: 'users', loadChildren: usersModule },
     //{ path: 'screenplay/:project_id', loadChildren: screenplayModule },//screenplay moved inside projects
     { path: 'Shotlist', loadChildren: ShotlistRoutingModule },

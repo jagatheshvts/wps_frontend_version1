@@ -25,13 +25,11 @@ import {
 // import {SidebarLargeComponent} from '@app/shared/components/layouts/admin-layout-sidebar-large/sidebar-large/sidebar-large.component.ts';
 import { SatPopoverModule } from '@ncstate/sat-popover';
 import { CallsheetComponent } from './callsheet.component';
-import { BusinessSettingsComponent } from './views/business-settings/business-settings.component';
 
 @NgModule({
   declarations: [
     AppComponent,
     CallsheetComponent,
-    BusinessSettingsComponent,
   ],
   imports: [
     BrowserModule,
