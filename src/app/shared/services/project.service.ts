@@ -90,7 +90,7 @@ export class ProjectService {
     //GET PROJECT ACCES USERS
     getMyProjectUsers(curUserId){
         // alert("service")
-            return this.http.post<any>(`${environment.apiUrl}/users/getMyProjectUsers`,{curUserId:curUserId})
+            return this.http.post<any>(`${environment.apiUrl}/project/getMyProjectUsers`,{curUserId:curUserId})
             .pipe(map(responseData =>{
                 // alert();
                 // console.log("repons from hari",responseData);
@@ -101,7 +101,7 @@ export class ProjectService {
     //GET PROJECT ACCES ONLY ACTIVE USERS
     getAllMyProjectUsersActive(user_email){
         // alert("service")
-            return this.http.post<any>(`${environment.apiUrl}/users/getAllMyProjectUsersActive`,{user_email:user_email})
+            return this.http.post<any>(`${environment.apiUrl}/project/getAllMyProjectUsersActive`,{user_email:user_email})
             .pipe(map(responseData =>{
                 // alert();
                 // console.log("repons from hari",responseData);
@@ -111,7 +111,7 @@ export class ProjectService {
     //IINVITING USER
     InvitingNewUser(userId,user_details,savedDetails,requestDetails){
         console.log("this is userdetailssss",user_details)
-        return this.http.post<any>(`${environment.apiUrl}/users/InvitingNewUser`, {userId : userId ,user_details:user_details,savedDetails:savedDetails,requestDetails:requestDetails})
+        return this.http.post<any>(`${environment.apiUrl}/project/InvitingNewUser`, {userId : userId ,user_details:user_details,savedDetails:savedDetails,requestDetails:requestDetails})
         .pipe(map(responseData => {
             //console.log(responseData);
             return responseData;
@@ -122,7 +122,7 @@ export class ProjectService {
 
     //GET CURRENT USER
     getThisUser(usermail){
-        return this.http.post<any>(`${environment.apiUrl}/users/getThisUser`,{usermail:usermail})
+        return this.http.post<any>(`${environment.apiUrl}/project/getThisUser`,{usermail:usermail})
         .pipe(map(responseData =>{
             return responseData
         }));

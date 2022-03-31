@@ -232,6 +232,8 @@ export class EditorComponent implements OnInit, AfterViewChecked {
           this.moduleInnerLoading = false;
         }
       );
+
+     // console.log('editer content',this.editorContent);
   }
   updateUserChanged(userChangedContent: boolean) {
     //console.log("updateUserChanged called");
@@ -603,6 +605,8 @@ export class EditorComponent implements OnInit, AfterViewChecked {
     // return false;
     let popupWindow
     let innerContents = document.getElementById(printSectionId).innerHTML;
+
+ 
     // popupWinindow = window.open('', '_blank', 'width=600,height=700,scrollbars=no,menubar=no,toolbar=no,location=no,status=no,titlebar=no');
 
     // var tab = document.getElementById(printSectionId);

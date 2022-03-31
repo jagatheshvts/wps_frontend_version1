@@ -39,15 +39,24 @@
         <i class="i-Camera"></i>
       </button>
 
+  
+
       <input id="open_FDX" #open_FDX class="btn btn-outline-secondary m-1" style="position:fixed; left:-100em"
         type="file" (change)="onFileChange($event)" accept=".FDX" />
 
       <button class="ql-save-script buttonCustomClass pull-right" matTooltip="Save Script" matTooltipClass="ttcls" (click)="saveScenes()">
         <i class="blue-txt i-Folder-Cloud"></i>
       </button>
+
+      <button class="ql-import-script buttonCustomClass pull-right" matTooltip="Export Script" matTooltipClass="ttcls" (click)="exportscenes()">
+        <i class="blue-txt i-Data-Download"></i>
+      </button>
+
       <button class="ql-import-script buttonCustomClass pull-right border-left-grey" matTooltip="Import Script" matTooltipClass="ttcls" (click)="onFileOpenClick()">
         <i class="blue-txt i-Upload"></i>
       </button>
+
+    
 
       <!-- <button class="butcss1 sn" (click)="saveScenes()">Save Script</button> -->
       <!-- <button style="margin-right: 15px;" ejs-button (click)="onFileOpenClick()"

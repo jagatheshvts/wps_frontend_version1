@@ -85,7 +85,7 @@ export class NavigationService {
       icon: 'i-Shutter',
       // icon: 'i-Data-Settings',
       state:'/BusinessSetting/'
-  }
+    }
   
   //   {
   //     name: 'Sessions',
@@ -168,16 +168,16 @@ export class NavigationService {
           { icon: 'i-Map-Marker', name: 'Shoot Locations', state: '/projects/shoot-locations', type: 'link' },
         ]
     },
-    {
-        name: 'User role',
-        description: 'Setting up your role',
-        type: 'dropDown',
-        tooltip: 'Reports',
-        icon: 'i-Add-User',
-        sub: [
-          { icon: 'i-Add-Role', name: 'role', state: '/projects/addrole', type: 'link' }
-        ]
-    },
+    // {
+    //     name: 'User role',
+    //     description: 'Setting up your role',
+    //     type: 'dropDown',
+    //     tooltip: 'Reports',
+    //     icon: 'i-Add-User',
+    //     sub: [
+    //       { icon: 'i-Add-Role', name: 'role', state: '/projects/addrole', type: 'link' }
+    //     ]
+    // },
     {
       name: 'Users',
       description: 'User Master',
