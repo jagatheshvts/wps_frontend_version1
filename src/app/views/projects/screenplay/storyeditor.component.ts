@@ -2666,9 +2666,6 @@ export class StoryeditorComponent {
           });
           this.EditorComponent.BindImportData(ImportJson);
         };
-
-
-
       }
       else {
         alert("please select .fdx format only");
@@ -2681,6 +2678,44 @@ export class StoryeditorComponent {
    // close the popup when click on the outside the popup
    closePopup($event){
     StoryeditorComponent.closePopupList();   
+  }
+
+  exportscenes() {  
+
+    var xmltext = '<?xml version="1.0" encoding="UTF-8"?><FinalDraft DocumentType="Script" Template="No" Version="1">\n';
+    xmltext +='<Content>\n';
+    xmltext +='<Paragraph Type="Scene Heading" Number="1">\n';
+    xmltext +='<SceneProperties Length="2/8" Page="1" Title=""/>\n';
+    xmltext +='<Text>INT / EXT. CAR - NIGHT</Text>\n';
+    xmltext +='</Paragraph>\n';
+    xmltext +='</Content>\n';
+    xmltext +='</FinalDraft>\n';
+
+
+    var filename = "file.fdx";
+    var pom = document.createElement('a');
+    var bb = new Blob([xmltext], {type: 'text/plain'});
+    
+    pom.setAttribute('href', window.URL.createObjectURL(bb));
+    pom.setAttribute('download', filename);
+    
+    pom.dataset.downloadurl = ['text/plain', pom.download, pom.href].join(':');
+    pom.draggable = true; 
+    pom.classList.add('dragout');
+    
+    pom.click();
+    // this.projectService.expotDocument(this.document_id,this.projectId)
+    // .subscribe(
+    //   data => {
+    //     console.log('test');
+    //       // this.documentData = data.response;
+    //       // this.documentLockStatus = data.response.lockstatus;
+    //       //console.log("Printing Document Data: ",data.response);
+    //   },
+    //   error => {
+    //   }
+    // );
+   // this.BreakdownService.exportAsExcelFile_task(AllShotdivisionDetails, this.document_name);
   }
 
 }

@@ -20,7 +20,6 @@ import { environment } from '../../../../environments/environment';
 import { ProjectService } from '@app/shared/services/project.service';
 // import { AssignlocationService } from '@app/shared/services/assignlocation.service';
 
-import { ShotNotesComponent } from '../shot-divisions/shot-notes/shot-notes.component';
 
 // import * as $ from 'jquery';
 declare var angular: any;
@@ -236,6 +235,9 @@ export class ShotDivisionsComponent implements OnInit {
     }
   }
 
+  public hasError = (controlName: string, errorName: string) =>{
+    return this.TakeForm.controls[controlName].hasError(errorName);
+  }
   exportAsXLSX() {  
 
     var AllShotdivisionDetails = [];
@@ -1341,6 +1343,13 @@ CloseMemoryCard()
         .subscribe(
           data => {
             this.findShotNotes();
+            this.take_id="";
+            this.take="";
+            this.TakeForm.setValue({
+              takecontroller: "",
+              memorycontroller: "",
+              referencecontroller: ""
+            }) 
           }
         );
     }

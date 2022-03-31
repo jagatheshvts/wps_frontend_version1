@@ -321,6 +321,36 @@ display: contents !important;
     float: left;
 }
 
+.border-input{
+    border: 1px solid #d0d0d0;
+    border-radius: 5px;
+    height: auto;
+    background: #d6d6d64d;
+}
+
+.error_msg{
+    float: left;
+    margin-left: 12px;
+    letter-spacing: 0.05em;
+    color: #ff4040;
+    font-size: smaller;
+    font-style: revert;
+  }
+
 // :host ::ng-deep .mat-tab-header {
 //     position: fixed;
 // }
+
+.demo-tab-group {
+    border: 1px solid #e8e8e8;
+  }
+  
+  .demo-tab-content {
+    padding: 16px;
+  }
+  
+  .mat-tab-label-active{
+    background-color: red ;
+    opacity: 1 !important;
+  }
+  

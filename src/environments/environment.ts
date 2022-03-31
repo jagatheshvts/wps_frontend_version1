@@ -4,14 +4,14 @@
 
 export const environment = {
   production: false,
-  // apiUrl: 'http://localhost:4000/api', 
+  apiUrl: 'http://localhost:4000/api', 
   wpsEncryptKey: 'wpsang$#@$^@1wps',
-  apiUrl: 'https://fishs.in/api',
+  // apiUrl: 'https://fishs.in/api',
   // apiMySqlUrl: 'https://fishs.in/api/mysql-api',
 };
 
 /*
- * For easier debugging in development mode, have you can import the following file
+ * For easier debugging in development mode, you can import the following file
  * to ignore zone related error stack frames such as `zone.run`, `zoneDelegate.invokeTask`.
  *
  * This import should be commented out in production mode because it will have a negative impact
