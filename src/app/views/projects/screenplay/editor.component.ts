@@ -589,6 +589,35 @@ export class EditorComponent implements OnInit, AfterViewChecked {
     });  
   } */
 
+
+  exportDocument(project_id)
+  {
+    console.log('this is a project id',project_id);
+    console.log('this is also document id',this.document_id);
+
+    var data = '<?xml version="1.0" encoding="UTF-8"?><FinalDraft DocumentType="Script" Template="No" Version="1">\n';
+    data +='<Content>\n';
+    data +='<Paragraph Type="Scene Heading" Number="1">\n';
+    data +='<SceneProperties Length="2/8" Page="1" Title=""/>\n';
+    data +='<Text>INT / EXT. CAR - NIGHT</Text>\n';
+    data +='</Paragraph>\n';
+    data +='</Content>\n';
+    data +='</FinalDraft>\n';
+
+    var filename = "file.fdx";
+    
+    var a = document.createElement("a");
+    document.body.appendChild(a);
+
+    let blob = new Blob([data], { type: "octet/stream" }),
+        url = window.URL.createObjectURL(blob);
+    a.href = url;
+    a.download = filename;
+    a.click();
+    window.URL.revokeObjectURL(url);
+
+  }
+
   // PRINTING SCRIPT
   printToCart(printSectionId: string, projectName){
 
