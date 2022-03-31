@@ -186,6 +186,9 @@ export class EditorComponent implements OnInit, AfterViewChecked {
               this.dbScenesObject = dbScenesObject;
               this.scenesList = scenesList;
               this.compscenes = scenesList;
+              console.log('scene list',scenesList);
+              console.log('dbScenesObject list',dbScenesObject);
+              console.log('dbScenesObject list',this.script_created_at);
               //console.log(scenesList);
               
               this.editorContent = "";
@@ -199,7 +202,7 @@ export class EditorComponent implements OnInit, AfterViewChecked {
                       } else {
                         this.editorContent += sceneObject['htmlcontent'];
                       }
-                      //console.log(this.editorContent);
+                    //  console.log(this.editorContent);
                       //  this.editorContent = '<div class="divblottype_6" data-block="scenetitle" id="1b35f666-aecc-41a0-aad6-e72ea4986547e" data-scenetitle="1">Bigg Boss Season 4 - Week 1</div><div class="divblottype_0" data-block="slugline" id="1b35f666-aecc-41a0-aad6-e72ea487614e" data-slugline="1">INT. VIJAY TV SET - DAY</div><div class="divblottype_1" data-block="action" data-revision="Y" id="4ba7d2fe-311b-415c-8b08-815f43209b52">Introduction of all celebrities participating in the show <span class="with-highlight" id="el5f85bab008c336472a7e88da" data-color="#007ACC" style="color: rgb(0, 122, 204); cursor: pointer;">empty chairs</span></div><div class="divblottype_2" data-block="character" id="6f430772-25a8-4b05-a947-f01022b88439">KAMAL HAASAN</div><div class="divblottype_4" data-block="dialogue" id="a7d88723-44c3-4ae5-94f2-616a2b6eef0a">Welcome back to Bigg Boss - Season 4</div><div class="divblottype_1" data-block="action" id="9189b4ea-9257-4d82-b5c7-c9f6b9df5a81"><br></div><div class="divblottype_0" data-block="slugline" id="4ef6e268-a919-4272-9326-d1c3b435bb63" data-slugline="2">INT. VIJAY TV SET - AFTERNOON</div><div class="divblottype_1" data-block="action" id="4ba7d2fe-311b-415c-8b08-8fdghjjh52">2nd SL Introduction of all celebrities participating in the show</div><div class="divblottype_6" data-block="scenetitle" id="1bdfgr66-aecc-41a0-aad6-e72ea4986547e" data-scenetitle="2">Bigg Boss Season 4 - Week 2</div><div class="divblottype_0" data-block="slugline" id="1b387996-aecc-41a0-aad6-e72ea487614e" data-slugline="3">INT. VIJAY TV SET - NIGHT</div><div class="divblottype_1" data-block="action" id="4ba7d2fe-311b-415c-8b08-815f423efr552">Dance program of all celebrities participating in the show</div>';
                       //console.log("Fetch scenes Editor Content==>", '0');
                     }
@@ -871,5 +874,94 @@ export class EditorComponent implements OnInit, AfterViewChecked {
 
 
     popupWindow.document.close();
+  }
+
+
+  //downloading script
+
+  
+  exportDocument()
+  {
+    //console.log('this is fetch scenes from sinthu and hari',this.compscenes);
+    // console.log('this is also document id',this.document_id);
+
+    let scenelist=this.compscenes ;
+    let count = scenelist.length;
+
+    var data = '<?xml version="1.0" encoding="UTF-8"?><FinalDraft DocumentType="Script" Template="No" Version="1">\n';
+    data +='<Content>\n';
+
+    for (let [key, sceneObject] of Object.entries(scenelist)) {
+
+     
+
+        for (let [keySlugline, sluglineObject] of Object.entries(sceneObject['scene_heading'])) {
+        //  console.log("heading name",sluglineObject['en']);
+
+        }
+          for (let [keyDiv, sluglineHeadObject] of Object.entries(sceneObject['scene_body'])) {
+          //  console.log("slugline heading  name",sluglineHeadObject['slugline_heading']['content']['en']);
+            data +='<Paragraph Type="Scene Heading" Number="1">\n';
+            data +='<SceneProperties Length="2/8" Page="1" Title=""/>\n';
+            data +='<Text>'+sluglineHeadObject['slugline_heading']['content']['en']+'</Text>\n';
+            data +='</Paragraph>\n';
+
+                for (let [keyDiv, sluglineBodyObject] of Object.entries(sluglineHeadObject['slugline_body'])) {
+
+                  // console.log('slugline type', sluglineBodyObject['type']);
+                  data +=' <Paragraph Type="'+sluglineBodyObject['type']+'">';
+                  if (sluglineBodyObject['content'] != undefined) {
+                    // console.log(this.EncryptService.get(environment.wpsEncryptKey,sluglineBodyObject['content']['en']));
+
+                    let slugline_content=this.EncryptService.get(environment.wpsEncryptKey,sluglineBodyObject['content']['en']);
+                    data +=' <Text>'+slugline_content+'</Text>';
+                     
+                    }
+                    data +='</Paragraph>';
+                }
+
+          }
+
+      
+          data +='</Content>\n';
+          data +='</FinalDraft>\n';
+      //     if (sluglineObject['slugline_id'] == sluglineId) {
+      //       //console.log("rev slugline id matched");
+      //       for (let [keyDiv, sluglineBodyObject] of Object.entries(sluglineObject['slugline_body'])) {
+      //         if (sluglineBodyObject['div_id'] == contentId) {
+      //           //console.log("rev div id matched");
+      //           selectedRevisionId = sluglineBodyObject['revision'];
+      //           break;
+      //         }
+      //       }
+      //       break;
+      //     }
+      //   }
+      //   break;
+      // }
+    }
+
+
+
+    console.log(data);
+
+    return false;
+    
+
+
+
+
+    var filename = "file.fdx";
+    
+    var a = document.createElement("a");
+    document.body.appendChild(a);
+
+    let blob = new Blob([data], { type: "octet/stream" }),
+        url = window.URL.createObjectURL(blob);
+    a.href = url;
+    a.download = filename;
+    a.click();
+    window.URL.revokeObjectURL(url);
+
   }
 }
