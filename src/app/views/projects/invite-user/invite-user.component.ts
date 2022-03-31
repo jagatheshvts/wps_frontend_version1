@@ -14,6 +14,7 @@ export class InviteUserComponent implements OnInit {
 
   // toppings = new FormControl();
   inviteUserDetails:FormGroup;
+  accessProjects:FormGroup;
 
   // toppingList: string[] = ['Extra cheese', 'Mushroom', 'Onion', 'Pepperoni', 'Sausage', 'Tomato'];
 
@@ -56,6 +57,7 @@ export class InviteUserComponent implements OnInit {
   lastname:boolean=false;
   userMobile:boolean=false;
   selected_projects:boolean=false;
+  alreadyUser:boolean=false;
 
   constructor(
     private modalService: NgbModal,
@@ -74,20 +76,21 @@ export class InviteUserComponent implements OnInit {
       selected_projects: new FormControl('', [Validators.required])
 
     });
-
+    
     let UserData = localStorage.getItem('user');
     this.userDetails = JSON.parse(UserData);
-
-   
+    
+    
     this.getAllProjects();
     this.getAllMyProjectUsers();
     this.getMyProjectsThisUser();
+    
+        this.accessProjects=new FormGroup({
+          selectAccessProjects : new FormControl([])
+        })
   }
     
-  public ngAfterViewInit() {
-    // this.value = false;
-    // this.testValue.value = false;
-  }
+  
 
   // GET ALL PROJECTS
   getAllProjects() {
@@ -147,15 +150,12 @@ getAllMyProjectUsers() {
   // OPEN USER MODAL POPUP
   openUserModal(TemplateName) {
     this.modalReference=this.modalService.open(TemplateName);
-    // this.inviteUserDetails.setValue({
-    //   userName:'',
-    //   userMobile:'',
-    //   lastname:'', 
-    //   email:'',
-    //   selected_projects:''
-
-    // })
+    
   }
+  // click(){
+  //   console.log("this is access projects from invite user",this.accessProjects.value.selectAccessProjects)
+  // }
+
   openPopup(TemplateName,projectList) {
    this.modalReference=this.modalService.open(TemplateName);
     this.projectService.getMyProjectsThisUser()
@@ -177,9 +177,31 @@ getAllMyProjectUsers() {
   }
   // CREATE NEW USER
   createUser() {
+      // if(this.inviteUserDetails.valid.email)
+       if(this.inviteUserDetails.value.email==''){
+            this.email=true;
+          }
+          if(this.inviteUserDetails.value.userName==''){
+            this.userName=true;
+          }
+          if(this.inviteUserDetails.value.lastname==''){
+            this.lastname=true;
+          }
+          if(this.inviteUserDetails.value.userMobile==''){
+            this.userMobile=true;
+          }
+          if(this.inviteUserDetails.value.selected_projects==''){
+            this.selected_projects=true;
+          }
             
         if(this.inviteUserDetails.valid)
-        {
+        {   
+          this.email=false;
+          this.userName=false;
+          this.lastname=false;
+          this.userMobile=false;
+          this.selected_projects=false;
+
             var input_values={
               email:this.inviteUserDetails.value.email,
               username:this.inviteUserDetails.value.userName,
@@ -236,7 +258,34 @@ getAllMyProjectUsers() {
 
   }
 getvalues(){
-  this.projectService.getThisUser(this.inviteUserDetails.value.email)
+  
+  let alreadyUser=false;
+  this.getAllMyProjectUsersOnly.forEach(element => {
+    if(element.user_details.email == this.inviteUserDetails.value.email){
+      
+      console.log("this is ",element.user_details.email)
+      console.log("this is cur value",this.inviteUserDetails.value.email)
+          console.log("thisis reference")
+         alreadyUser=true;
+         this.alreadyUser=true;
+        
+    }
+  });
+  if(alreadyUser){
+    console.log("this is inside a set value 1")
+    this.inviteUserDetails.setValue({
+      userName:'',
+      userMobile:'',
+      lastname:'',
+      email:this.inviteUserDetails.value.email,
+      selected_projects:''
+    })
+  }
+  
+  
+  if(!alreadyUser){
+    console.log("this is inside a set value 2")
+    this.projectService.getThisUser(this.inviteUserDetails.value.email)
     .subscribe(
         responseData => {
               if(responseData)
@@ -250,11 +299,12 @@ getvalues(){
                 selected_projects:''
 
               })
-             
+            
             }
+            this.alreadyUser=false;
         },
         error => {
-             // console.log("this is blur error",error)
+            // console.log("this is blur error",error)
               this.inviteUserDetails.setValue({
                 userName:'',
                 userMobile:'',
@@ -263,9 +313,12 @@ getvalues(){
                 selected_projects:''
 
               })
- 
-        }); 
+              this.alreadyUser=false;
 
+        }); 
+  }
+  // return false;
+ 
 }
 
 }
