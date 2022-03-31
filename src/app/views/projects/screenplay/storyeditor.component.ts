@@ -2681,6 +2681,14 @@ export class StoryeditorComponent {
   }
 
   exportscenes() {  
+    this.EditorComponent.exportDocument(this.projectId);
+    // this._reportService.getReport().subscribe(data => this.downloadFile(data)),//console.log(data),
+    // error => console.log('Error downloading the file.'),
+    // () => console.info('OK');
+
+  }
+
+  exportscene() {  
 
     var xmltext = '<?xml version="1.0" encoding="UTF-8"?><FinalDraft DocumentType="Script" Template="No" Version="1">\n';
     xmltext +='<Content>\n';
