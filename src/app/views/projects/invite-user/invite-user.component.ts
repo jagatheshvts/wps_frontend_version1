@@ -257,8 +257,8 @@ getAllMyProjectUsers() {
 
 
   }
-getvalues(){
-  
+getvalues(evenet){
+    console.log("this is evenet",evenet)
   let alreadyUser=false;
   this.getAllMyProjectUsersOnly.forEach(element => {
     if(element.user_details.email == this.inviteUserDetails.value.email){

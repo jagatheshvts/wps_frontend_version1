@@ -590,6 +590,7 @@ export class EditorComponent implements OnInit, AfterViewChecked {
   } */
 
 
+ 
 
   // PRINTING SCRIPT
   printToCart(printSectionId: string, projectName){
@@ -937,13 +938,16 @@ export class EditorComponent implements OnInit, AfterViewChecked {
 
     // console.log(data);
 
+
+    console.log(data);
+
     // return false;
     
 
 
 
 
-    var filename = "file.fdx";
+    var filename =this.project_name+'-'+this.document_name+".fdx";
     
     var a = document.createElement("a");
     document.body.appendChild(a);
