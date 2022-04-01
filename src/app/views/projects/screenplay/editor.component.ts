@@ -853,7 +853,96 @@ export class EditorComponent implements OnInit, AfterViewChecked {
 
   //downloading script
 
+  lineno: any[] = [];
+  linelength: number;
+  lines: number;
+  rounding_value: number;
+  roundval: number;
+  linescountroundvalue: number;
+  linessum: number;
+  linedena: number;
+  charcter: any[]=[];
+  sluglinelocations: any[]=[];
+  sluglineTimesOfDay: any[]=[];
+
+
+  calculateNumberOfLines(obj) {
+  this.lineno = [];  // emptying ines array
+  for (var k = 0; k < obj.length; k++) {
+
+    let Divid = obj[k].div_id;
+    this.lineno.push({ id: Divid, content: obj[k].content.en });
+    // console.log(this.lineno[k])
+  }
+
+  //var count = 0;
+  this.linelength = this.lineno.length;
+  this.lines = 0;
+
+  for (var j = 0; j < this.linelength; j++) {
+    //  console.log(document.getElementById(this.lineno[j].id).offsetHeight);
+    if(document.getElementById(this.lineno[j].id) !== null)
+    {
+      var c = document.getElementById(this.lineno[j].id).offsetHeight;
+
+      this.lineno[j].lengths = c;
+      this.lines = this.lines + c;
+
+      if (document.getElementById(this.lineno[j].id).className === "divblottype_2") {
+        this.lines = this.lines + 16;
+      }
+
+      if (document.getElementById(this.lineno[j].id).className === "divblottype_7") {
+        this.lines = this.lines + 16;
+      }
+
+      if (document.getElementById(this.lineno[j].id).className === "divblottype_8") {
+        this.lines = this.lines + 16;
+      }
+    }
+  }
+
+  this.lines = this.lines / 16;
+  // console.log(this.lines);    
+  var value = 0;
+  value = this.lines / 7;
+  // console.log("rounding"+ Math.ceil(value));
+  this.rounding_value = Math.ceil(value);
+  this.roundval = 0;
+
+  this.roundval = this.rounding_value / 8;
+  // console.log("roundval:- "+ Math.round(this.roundval));
+  this.linescountroundvalue = Math.round(this.roundval);
+  this.linessum = 0;
+  const sum = this.linescountroundvalue * 8;
+  this.linessum = this.rounding_value - sum;
+  this.linedena = 8;
+
+  return (this.linessum+'/'+this.linedena);
+       console.log('line numbering using line no',this.linescountroundvalue +'-'+this.linessum+'/'+this.linedena);
+       console.log('testing');
+}
+
+
+findSluglineCharcter(obj)
+{
+  for(var k=0;k<obj.length;k++)
+  {
+    this.charcter.push(obj[k]);
+  }
   
+}
+
+
+findSluglineLocations(obj)
+{
+  for(var k=0;k<obj.length;k++)
+  {
+    this.sluglinelocations.push(obj[k]);
+  }
+}
+
+
   exportDocument()
   {
     //console.log('this is fetch scenes from sinthu and hari',this.compscenes);
@@ -874,30 +963,45 @@ export class EditorComponent implements OnInit, AfterViewChecked {
 
         }
           for (let [keyDiv, sluglineHeadObject] of Object.entries(sceneObject['scene_body'])) {
-          //  console.log("slugline heading  name",sluglineHeadObject['slugline_heading']['content']['en']);
-            data +='<Paragraph Type="Scene Heading" Number="1">\n';
-            data +='<SceneProperties Length="2/8" Page="1" Title=""/>\n';
+
+            let slugline_length= this.calculateNumberOfLines(sluglineHeadObject['slugline_body']);
+
+            let slugline_numbering=sluglineHeadObject['slugline_heading']['numbering'];
+
+           // console.log('tseting',sluglineHeadObject['slugline_characters']);
+
+            let slugline_charcter= this.findSluglineCharcter(sluglineHeadObject['slugline_characters']);
+
+            let slugline_location= this.findSluglineLocations(sluglineHeadObject['slugline_locations']);
+
+
+            data +='<Paragraph Type="Scene Heading" Number="'+slugline_numbering+'">\n';
+            data +='<SceneProperties Length="'+slugline_length+'" Page="1" Title=""/>\n';
             data +='<Text>'+sluglineHeadObject['slugline_heading']['content']['en']+'</Text>\n';
             data +='</Paragraph>\n';
 
+                this.sluglineTimesOfDay.push(sluglineHeadObject['slugline_heading']['sequence']['en'].toUpperCase());
+
                 for (let [keyDiv, sluglineBodyObject] of Object.entries(sluglineHeadObject['slugline_body'])) {
 
-                  // console.log('slugline type', sluglineBodyObject['type']);
+                 
                   let type:string = sluglineBodyObject['type'];
                   type = type[0].toUpperCase() + type.slice(1);
-                  data +=' <Paragraph Type="'+type+'">';
-                  if (sluglineBodyObject['content'] != undefined) {
-                    // console.log(this.EncryptService.get(environment.wpsEncryptKey,sluglineBodyObject['content']['en']));
 
-                    let slugline_content=this.EncryptService.get(environment.wpsEncryptKey,sluglineBodyObject['content']['en']);
-                    data +=' <Text>'+slugline_content+'</Text>';
-                     
-                    }
-                    data +='</Paragraph>';
+                  data +=' <Paragraph Type="'+type+'">';
+
+                  if (sluglineBodyObject['content'] != undefined) {
+                        let slugline_content=this.EncryptService.get(environment.wpsEncryptKey,sluglineBodyObject['content']['en']);
+                        data +=' <Text>'+slugline_content+'</Text>';
+                  }
+                  
+                  data +='</Paragraph>';
+
                 }
 
           }
 
+          //console.log('chater total values',this.charcter);
       
           data +='</Content>\n';
 
@@ -917,31 +1021,90 @@ export class EditorComponent implements OnInit, AfterViewChecked {
 
           data +=' <ElementSettings Type="Parenthetical"> <FontSpec AdornmentStyle="0" Background="#FFFFFFFFFFFF" Color="#000000000000" RevisionID="0" Font="Courier Final Draft" Size="12" Style=""/> <ParagraphSpec FirstIndent="-0.10" Leading="Regular" Alignment="Left" LeftIndent="3.25" RightIndent="5.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Behavior PaginateAs="Parenthetical" ReturnKey="Dialogue" Shortcut="4"/> </ElementSettings>';
 
+          data +='<TitlePage>';
+          data +=' <HeaderAndFooter FooterFirstPage="Yes" FooterVisible="No" HeaderFirstPage="No" HeaderVisible="Yes" StartingPage="1"> <Header> <Paragraph Alignment="Right" FirstIndent="0.00" Leading="Regular" LeftIndent="1.25" RightIndent="-1.25" SpaceBefore="0" Spacing="1" StartsNewPage="No"> <DynamicLabel Type="Page #"/> <Text AdornmentStyle="0" Background="#FFFFFFFFFFFF" Color="#000000000000" Font="Courier Final Draft" RevisionID="0" Size="12" Style="">.</Text> </Paragraph> </Header> <Footer> <Paragraph Alignment="Right" FirstIndent="0.00" Leading="Regular" LeftIndent="1.25" RightIndent="-1.25" SpaceBefore="0" Spacing="1" StartsNewPage="No"> <Text AdornmentStyle="0" Background="#FFFFFFFFFFFF" Color="#000000000000" Font="Courier Final Draft" RevisionID="0" Size="12" Style=""/> </Paragraph> </Footer> </HeaderAndFooter>';
+
+          data +='<Content>';
+          data +=' <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No" Alignment="Center">';
+
+
+          data +='<Text Style="Underline">TITLE</Text></Paragraph>';
+
+          data +='<Paragraph Type="General" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No" Alignment="Center"/> <Paragraph Type="General" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No" Alignment="Center"/> <Paragraph Type="General" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No" Alignment="Center"/> <Paragraph Type="General" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No" Alignment="Center"> <Text>Written by</Text> </Paragraph>';
+
+          data +="<Paragraph Type='General' LeftIndent='1.25' RightIndent='7.25' SpaceBefore='0' Spacing='1.0' StartsNewPage='No' Alignment='Center'/> <Paragraph Type='General' LeftIndent='1.25' RightIndent='7.25' SpaceBefore='0' Spacing='1.0' StartsNewPage='No' Alignment='Center'> <Text>Author's Name</Text> </Paragraph>";
+
+          data +='<Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/>';
+
+          data +='<Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"> <Text>Copyright (c) 2021</Text> </Paragraph>';
+
+          data +=' <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"> <Text>Draftinformation</Text> </Paragraph> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"> <Text>Contactinformation</Text> </Paragraph>';
+
+
+          data +=' </Content> </TitlePage>';
+
+          data +=' <ScriptNoteDefinitions Active="1"> <ScriptNoteDefinition Color="#000000000000" ID="1" Marker="!" Name="Important"/> <ScriptNoteDefinition Color="#000000000000" ID="2" Marker="?" Name="Information"/> <ScriptNoteDefinition Color="#000000000000" ID="3" Marker="*" Name="Suggestion"/> </ScriptNoteDefinitions>';
+
+
+          data +='<SmartType><Characters>';
+
+          this.charcter.forEach(element => {
+            data +='<Character>'+element+'</Character>';
+          });
+
+          data +='</Characters>';
+          data +='<Extensions>';
+          data +=' <Extension>(V.O.)</Extension>';
+          data +=' <Extension>(O.S.)</Extension>';
+          data +='<Extension>(O.C.)</Extension>';
+          data +='<Extension>(SUBTITLE)</Extension>';
+          data +='<Extensions>';
+
+          data +=' <SceneIntros Separator=". ">';
+          data +=' <SceneIntro>INT</SceneIntro>';
+          data +=' <SceneIntro>EXT</SceneIntro>';
+          data +=' <SceneIntro>INT./EXT</SceneIntro>';
+          data +=' </SceneIntros>';
+
+          data += '<Locations>';
+
+          this.sluglinelocations.forEach(element => {
+            data +='<Location>'+element+'</Location>';
+          });
+
+          data += '</Locations>';
+
+         let TimesOfDay= this.sluglineTimesOfDay.filter(function(elem, index, self) {
+            return index === self.indexOf(elem);
+          })
+
+          data += '<TimesOfDay Separator=" - ">';
+          this.sluglinelocations.forEach(element => {
+            data +='<TimeOfDay>'+TimesOfDay+'</TimeOfDay>';
+          });
+          data += ' </TimesOfDay>';
+
+          data += ' <Transitions> <Transition>CUT TO:</Transition> <Transition>FADE IN:</Transition> <Transition>FADE OUT</Transition> <Transition>FADE TO:</Transition> <Transition>DISSOLVE TO:</Transition> <Transition>BACK TO:</Transition> <Transition>MATCH CUT TO:</Transition> <Transition>JUMP CUT TO:</Transition> <Transition>FADE TO BLACK</Transition> </Transitions>';
+
+          data +='</SmartType>';
+
+          /**hari please type here start*/
+
+
           data +='';
 
+
+        /**hari please type here end */
+
+
+
           data +='</FinalDraft>\n';
-      //     if (sluglineObject['slugline_id'] == sluglineId) {
-      //       //console.log("rev slugline id matched");
-      //       for (let [keyDiv, sluglineBodyObject] of Object.entries(sluglineObject['slugline_body'])) {
-      //         if (sluglineBodyObject['div_id'] == contentId) {
-      //           //console.log("rev div id matched");
-      //           selectedRevisionId = sluglineBodyObject['revision'];
-      //           break;
-      //         }
-      //       }
-      //       break;
-      //     }
-      //   }
-      //   break;
-      // }
+
     }
-
-    // console.log(data);
-
 
     console.log(data);
 
-    // return false;
+      return false;
     
 
 
