@@ -52,7 +52,7 @@
                             <div>
                                 <!-- <form> -->
                                     <mat-form-field class="full-width">
-                                        <input matInput class="search" formControlName="email" ng-required="true" type="email" name="Email" placeholder="Email" style="width: 90%;" (ngModelChange)="getvalues($event)">
+                                        <input matInput class="search" formControlName="email" ng-required="true" type="email" name="Email" placeholder="Email" style="width: 90%;" (blur)="getvalues()">
                                     </mat-form-field>
                                     <span *ngIf="email" style="font-size: x-small;color: red;">Email is Required </span> 
                                     <span *ngIf="alreadyUser" style="font-size: x-small;color: red;">Already Shared This User</span> 
@@ -63,7 +63,7 @@
                                 <!-- <form> -->
                                     <mat-form-field class="full-width">
                                         
-                                        <input  matInput class="search" formControlName="userName" ng-required="true" type="text" placeholder="User Name" name="user_name" style="width: 90%;">
+                                        <input  matInput class="search" formControlName="userName" ng-required="true" type="text" placeholder="User Name" name="user_name" (ngModelChange)="usernameChaned($event)" style="width: 90%;">
                                     </mat-form-field>
                                     <span *ngIf="userName" style="font-size: x-small;color: red;">Username is Required </span> 
                                 <!-- </form> -->

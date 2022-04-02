@@ -178,21 +178,21 @@ getAllMyProjectUsers() {
   // CREATE NEW USER
   createUser() {
       // if(this.inviteUserDetails.valid.email)
-       if(this.inviteUserDetails.value.email==''){
-            this.email=true;
-          }
-          if(this.inviteUserDetails.value.userName==''){
-            this.userName=true;
-          }
-          if(this.inviteUserDetails.value.lastname==''){
-            this.lastname=true;
-          }
-          if(this.inviteUserDetails.value.userMobile==''){
-            this.userMobile=true;
-          }
-          if(this.inviteUserDetails.value.selected_projects==''){
-            this.selected_projects=true;
-          }
+      //  if(this.inviteUserDetails.value.email==''){
+      //       this.email=true;
+      //     }
+      //     if(this.inviteUserDetails.value.userName==''){
+      //       this.userName=true;
+      //     }
+      //     if(this.inviteUserDetails.value.lastname==''){
+      //       this.lastname=true;
+      //     }
+      //     if(this.inviteUserDetails.value.userMobile==''){
+      //       this.userMobile=true;
+      //     }
+      //     if(this.inviteUserDetails.value.selected_projects==''){
+      //       this.selected_projects=true;
+      //     }
             
         if(this.inviteUserDetails.valid)
         {   
@@ -257,8 +257,8 @@ getAllMyProjectUsers() {
 
 
   }
-getvalues(evenet){
-    console.log("this is evenet",evenet)
+getvalues(){
+    // console.log("this is evenet",evenet)
   let alreadyUser=false;
   this.getAllMyProjectUsersOnly.forEach(element => {
     if(element.user_details.email == this.inviteUserDetails.value.email){
@@ -319,6 +319,18 @@ getvalues(evenet){
   }
   // return false;
  
+}
+
+usernameChaned(evenet){
+  console.log("events",evenet)
+  if(evenet != ''){
+    // this.email=false;
+    this.userName=false;
+  }
+  if(this.inviteUserDetails.value.userName == ''){
+    this.userName=true;
+
+  }
 }
 
 }
