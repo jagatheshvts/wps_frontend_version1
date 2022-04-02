@@ -955,7 +955,7 @@ findSluglineLocations(obj)
     data +='<Content>\n';
 
     for (let [key, sceneObject] of Object.entries(scenelist)) {
-
+      
      
 
         for (let [keySlugline, sluglineObject] of Object.entries(sceneObject['scene_heading'])) {
@@ -1000,31 +1000,32 @@ findSluglineLocations(obj)
                 }
 
           }
-
+          
+        }
           //console.log('chater total values',this.charcter);
-      
           data +='</Content>\n';
+        
 
-          data +=' <HeaderAndFooter FooterFirstPage="Yes" FooterVisible="No" HeaderFirstPage="No" HeaderVisible="Yes" StartingPage="1"> <Header> <Paragraph Alignment="Right" FirstIndent="0.00" Leading="Regular" LeftIndent="1.25" RightIndent="-1.00" SpaceBefore="0" Spacing="1" StartsNewPage="No"> <Text AdornmentStyle="0" Background="#FFFFFFFFFFFF" Color="#000000000000" Font="Courier Final Draft" RevisionID="0" Size="12" Style=""/> <DynamicLabel Type="Last Revised"/> <Text AdornmentStyle="0" Background="#FFFFFFFFFFFF" Color="#000000000000" Font="Courier Final Draft" RevisionID="0" Size="12" Style=""/> <DynamicLabel Type="Page #"/> <Text AdornmentStyle="0" Background="#FFFFFFFFFFFF" Color="#000000000000" Font="Courier Final Draft" RevisionID="0" Size="12" Style="">.</Text> <Tabstops> <Tabstop Position="4.50" Type="Center"/> <Tabstop Position="7.25" Type="Right"/> </Tabstops> </Paragraph> </Header> <Footer> <Paragraph Alignment="Right" FirstIndent="0.00" Leading="Regular" LeftIndent="1.25" RightIndent="-1.25" SpaceBefore="0" Spacing="1" StartsNewPage="No"> <Text AdornmentStyle="0" Background="#FFFFFFFFFFFF" Color="#000000000000" Font="Courier Final Draft" RevisionID="0" Size="12" Style=""/> </Paragraph> </Footer> </HeaderAndFooter>';
+          data +=' <HeaderAndFooter FooterFirstPage="Yes" FooterVisible="No" HeaderFirstPage="No" HeaderVisible="Yes" StartingPage="1"> <Header> <Paragraph Alignment="Right" FirstIndent="0.00" Leading="Regular" LeftIndent="1.25" RightIndent="-1.00" SpaceBefore="0" Spacing="1" StartsNewPage="No"> <Text AdornmentStyle="0" Background="#FFFFFFFFFFFF" Color="#000000000000" Font="Courier Final Draft" RevisionID="0" Size="12" Style=""/> <DynamicLabel Type="Last Revised"/> <Text AdornmentStyle="0" Background="#FFFFFFFFFFFF" Color="#000000000000" Font="Courier Final Draft" RevisionID="0" Size="12" Style=""/> <DynamicLabel Type="Page #"/> <Text AdornmentStyle="0" Background="#FFFFFFFFFFFF" Color="#000000000000" Font="Courier Final Draft" RevisionID="0" Size="12" Style="">.</Text> <Tabstops> <Tabstop Position="4.50" Type="Center"/> <Tabstop Position="7.25" Type="Right"/> </Tabstops> </Paragraph> </Header> <Footer> <Paragraph Alignment="Right" FirstIndent="0.00" Leading="Regular" LeftIndent="1.25" RightIndent="-1.25" SpaceBefore="0" Spacing="1" StartsNewPage="No"> <Text AdornmentStyle="0" Background="#FFFFFFFFFFFF" Color="#000000000000" Font="Courier Final Draft" RevisionID="0" Size="12" Style=""/> </Paragraph> </Footer> </HeaderAndFooter>\n';
 
-          data += '<SpellCheckIgnoreLists><IgnoredRanges/><IgnoredWords/></SpellCheckIgnoreLists>';
+          data += '<SpellCheckIgnoreLists><IgnoredRanges/><IgnoredWords/></SpellCheckIgnoreLists>\n';
 
-          data += ' <PageLayout BackgroundColor="#FFFFFFFFFFFF" DocumentLeading="Normal" FooterMargin="36" ForegroundColor="#000000000000" HeaderMargin="36" InvisiblesColor="#808080808080" TopMargin="90" BottomMargin="62" BreakDialogueAndActionAtSentences="True" UsesSmartQuotes="No"> <AutoCastList AddParentheses="Yes" AutomaticallyGenerate="No" CastListElement="Cast List"/> </PageLayout>';
+          data += ' <PageLayout BackgroundColor="#FFFFFFFFFFFF" DocumentLeading="Normal" FooterMargin="36" ForegroundColor="#000000000000" HeaderMargin="36" InvisiblesColor="#808080808080" TopMargin="90" BottomMargin="62" BreakDialogueAndActionAtSentences="True" UsesSmartQuotes="No"> <AutoCastList AddParentheses="Yes" AutomaticallyGenerate="No" CastListElement="Cast List"/> </PageLayout>\n';
 
-          data += '<ElementSettings Type="General"> <FontSpec AdornmentStyle="0" Background="#FFFFFFFFFFFF" Color="#000000000000" RevisionID="0" Font="Courier Final Draft" Size="12" Style=""/> <ParagraphSpec FirstIndent="0.00" Leading="Regular" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Behavior PaginateAs="General" ReturnKey="General" Shortcut="0"/> </ElementSettings>';
+          data += '<ElementSettings Type="General"> <FontSpec AdornmentStyle="0" Background="#FFFFFFFFFFFF" Color="#000000000000" RevisionID="0" Font="Courier Final Draft" Size="12" Style=""/> <ParagraphSpec FirstIndent="0.00" Leading="Regular" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Behavior PaginateAs="General" ReturnKey="General" Shortcut="0"/> </ElementSettings>\n';
 
-          data +='<ElementSettings Type="Scene Heading"> <FontSpec AdornmentStyle="0" Background="#FFFFFFFFFFFF" Color="#000000000000" RevisionID="0" Font="Courier Final Draft" Size="12" Style="Bold+AllCaps"/> <ParagraphSpec FirstIndent="0.00" Leading="Regular" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="24" Spacing="1.0" StartsNewPage="No"/> <Behavior PaginateAs="Scene Heading" ReturnKey="Action" Shortcut="1"/> </ElementSettings>';
+          data +='<ElementSettings Type="Scene Heading"> <FontSpec AdornmentStyle="0" Background="#FFFFFFFFFFFF" Color="#000000000000" RevisionID="0" Font="Courier Final Draft" Size="12" Style="Bold+AllCaps"/> <ParagraphSpec FirstIndent="0.00" Leading="Regular" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="24" Spacing="1.0" StartsNewPage="No"/> <Behavior PaginateAs="Scene Heading" ReturnKey="Action" Shortcut="1"/> </ElementSettings>\n';
 
-          data +='<ElementSettings Type="Action"> <FontSpec AdornmentStyle="0" Background="#FFFFFFFFFFFF" Color="#000000000000" RevisionID="0" Font="Courier Final Draft" Size="12" Style=""/> <ParagraphSpec FirstIndent="0.00" Leading="Regular" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="12" Spacing="1.0" StartsNewPage="No"/> <Behavior PaginateAs="Action" ReturnKey="Action" Shortcut="2"/> </ElementSettings>';
+          data +='<ElementSettings Type="Action"> <FontSpec AdornmentStyle="0" Background="#FFFFFFFFFFFF" Color="#000000000000" RevisionID="0" Font="Courier Final Draft" Size="12" Style=""/> <ParagraphSpec FirstIndent="0.00" Leading="Regular" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="12" Spacing="1.0" StartsNewPage="No"/> <Behavior PaginateAs="Action" ReturnKey="Action" Shortcut="2"/> </ElementSettings>\n';
 
-          data +='<ElementSettings Type="Character"> <FontSpec AdornmentStyle="0" Background="#FFFFFFFFFFFF" Color="#000000000000" RevisionID="0" Font="Courier Final Draft" Size="12" Style="AllCaps"/> <ParagraphSpec FirstIndent="0.00" Leading="Regular" Alignment="Left" LeftIndent="3.75" RightIndent="7.25" SpaceBefore="12" Spacing="1.0" StartsNewPage="No"/> <Behavior PaginateAs="Character" ReturnKey="Dialogue" Shortcut="3"/> </ElementSettings>';
+          data +='<ElementSettings Type="Character"> <FontSpec AdornmentStyle="0" Background="#FFFFFFFFFFFF" Color="#000000000000" RevisionID="0" Font="Courier Final Draft" Size="12" Style="AllCaps"/> <ParagraphSpec FirstIndent="0.00" Leading="Regular" Alignment="Left" LeftIndent="3.75" RightIndent="7.25" SpaceBefore="12" Spacing="1.0" StartsNewPage="No"/> <Behavior PaginateAs="Character" ReturnKey="Dialogue" Shortcut="3"/> </ElementSettings>\n';
 
-          data +=' <ElementSettings Type="Parenthetical"> <FontSpec AdornmentStyle="0" Background="#FFFFFFFFFFFF" Color="#000000000000" RevisionID="0" Font="Courier Final Draft" Size="12" Style=""/> <ParagraphSpec FirstIndent="-0.10" Leading="Regular" Alignment="Left" LeftIndent="3.25" RightIndent="5.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Behavior PaginateAs="Parenthetical" ReturnKey="Dialogue" Shortcut="4"/> </ElementSettings>';
+          data +=' <ElementSettings Type="Parenthetical"> <FontSpec AdornmentStyle="0" Background="#FFFFFFFFFFFF" Color="#000000000000" RevisionID="0" Font="Courier Final Draft" Size="12" Style=""/> <ParagraphSpec FirstIndent="-0.10" Leading="Regular" Alignment="Left" LeftIndent="3.25" RightIndent="5.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Behavior PaginateAs="Parenthetical" ReturnKey="Dialogue" Shortcut="4"/> </ElementSettings>\n';
 
-          data +='<TitlePage>';
-          data +=' <HeaderAndFooter FooterFirstPage="Yes" FooterVisible="No" HeaderFirstPage="No" HeaderVisible="Yes" StartingPage="1"> <Header> <Paragraph Alignment="Right" FirstIndent="0.00" Leading="Regular" LeftIndent="1.25" RightIndent="-1.25" SpaceBefore="0" Spacing="1" StartsNewPage="No"> <DynamicLabel Type="Page #"/> <Text AdornmentStyle="0" Background="#FFFFFFFFFFFF" Color="#000000000000" Font="Courier Final Draft" RevisionID="0" Size="12" Style="">.</Text> </Paragraph> </Header> <Footer> <Paragraph Alignment="Right" FirstIndent="0.00" Leading="Regular" LeftIndent="1.25" RightIndent="-1.25" SpaceBefore="0" Spacing="1" StartsNewPage="No"> <Text AdornmentStyle="0" Background="#FFFFFFFFFFFF" Color="#000000000000" Font="Courier Final Draft" RevisionID="0" Size="12" Style=""/> </Paragraph> </Footer> </HeaderAndFooter>';
+          data +='<TitlePage>\n';
+          data +=' <HeaderAndFooter FooterFirstPage="Yes" FooterVisible="No" HeaderFirstPage="No" HeaderVisible="Yes" StartingPage="1"> <Header> <Paragraph Alignment="Right" FirstIndent="0.00" Leading="Regular" LeftIndent="1.25" RightIndent="-1.25" SpaceBefore="0" Spacing="1" StartsNewPage="No"> <DynamicLabel Type="Page #"/> <Text AdornmentStyle="0" Background="#FFFFFFFFFFFF" Color="#000000000000" Font="Courier Final Draft" RevisionID="0" Size="12" Style="">.</Text> </Paragraph> </Header> <Footer> <Paragraph Alignment="Right" FirstIndent="0.00" Leading="Regular" LeftIndent="1.25" RightIndent="-1.25" SpaceBefore="0" Spacing="1" StartsNewPage="No"> <Text AdornmentStyle="0" Background="#FFFFFFFFFFFF" Color="#000000000000" Font="Courier Final Draft" RevisionID="0" Size="12" Style=""/> </Paragraph> </Footer> </HeaderAndFooter>\n';
 
-          data +='<Content>';
+          data +='<Content>\n';
           data +=' <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No" Alignment="Center">';
 
 
@@ -1042,9 +1043,12 @@ findSluglineLocations(obj)
 
 
           data +=' </Content> </TitlePage>';
+        
 
           data +=' <ScriptNoteDefinitions Active="1"> <ScriptNoteDefinition Color="#000000000000" ID="1" Marker="!" Name="Important"/> <ScriptNoteDefinition Color="#000000000000" ID="2" Marker="?" Name="Information"/> <ScriptNoteDefinition Color="#000000000000" ID="3" Marker="*" Name="Suggestion"/> </ScriptNoteDefinitions>';
 
+
+          
 
           data +='<SmartType><Characters>';
 
@@ -1053,18 +1057,24 @@ findSluglineLocations(obj)
           });
 
           data +='</Characters>';
-          data +='<Extensions>';
-          data +=' <Extension>(V.O.)</Extension>';
-          data +=' <Extension>(O.S.)</Extension>';
-          data +='<Extension>(O.C.)</Extension>';
-          data +='<Extension>(SUBTITLE)</Extension>';
-          data +='<Extensions>';
+         
+
+          data +=' <Extensions> <Extension>(V.O.)</Extension> <Extension>(O.S.)</Extension> <Extension>(O.C.)</Extension> <Extension>(SUBTITLE)</Extension> </Extensions>';
+          // data +=' <Extension>(V.O.)</Extension>';
+          // data +=' <Extension>(O.S.)</Extension>';
+          // data +='<Extension>(O.C.)</Extension>';
+          // data +='<Extension>(SUBTITLE)</Extension>';
+          // data +='<Extensions>';
+
+       
 
           data +=' <SceneIntros Separator=". ">';
           data +=' <SceneIntro>INT</SceneIntro>';
           data +=' <SceneIntro>EXT</SceneIntro>';
           data +=' <SceneIntro>INT./EXT</SceneIntro>';
           data +=' </SceneIntros>';
+
+        
 
           data += '<Locations>';
 
@@ -1073,6 +1083,8 @@ findSluglineLocations(obj)
           });
 
           data += '</Locations>';
+
+       
 
          let TimesOfDay= this.sluglineTimesOfDay.filter(function(elem, index, self) {
             return index === self.indexOf(elem);
@@ -1084,14 +1096,22 @@ findSluglineLocations(obj)
           });
           data += ' </TimesOfDay>';
 
+
           data += ' <Transitions> <Transition>CUT TO:</Transition> <Transition>FADE IN:</Transition> <Transition>FADE OUT</Transition> <Transition>FADE TO:</Transition> <Transition>DISSOLVE TO:</Transition> <Transition>BACK TO:</Transition> <Transition>MATCH CUT TO:</Transition> <Transition>JUMP CUT TO:</Transition> <Transition>FADE TO BLACK</Transition> </Transitions>';
 
-          data +='</SmartType>';
+        
+        data +='</SmartType>';
 
-          /**hari please type here start*/
+     
+
+        //   /**hari please type here start*/
 
 
-          data +="<MoresAndContinueds> <FontSpec AdornmentStyle='0' Background='#FFFFFFFFFFFF' Color='#000000000000' Font='Courier Final Draft' RevisionID='0' Size='12' Style=''/> <DialogueBreaks AutomaticCharacterContinueds='Yes' BottomOfPage='Yes' TopOfNext='Yes' DialogueBottom='(MORE)' DialogueTop='(cont'd)'/> <SceneBreaks ContinuedNumber='No' SceneBottomOfPage='No' SceneTopOfNext='No' SceneBottom='(CONTINUED)' SceneTop='CONTINUED:'/> </MoresAndContinueds>";
+          data +='<MoresAndContinueds> <FontSpec AdornmentStyle="0" Background="#FFFFFFFFFFFF" Color="#000000000000" Font="Courier Final Draft" RevisionID="0" Size="12" Style=""/>';
+
+          data +='<DialogueBreaks AutomaticCharacterContinueds="Yes" BottomOfPage="Yes" TopOfNext="Yes" DialogueBottom="(MORE)" DialogueTop="(cont\'d)"/>';
+
+          data +="<SceneBreaks ContinuedNumber='No' SceneBottomOfPage='No' SceneTopOfNext='No' SceneBottom='(CONTINUED)' SceneTop='CONTINUED:'/> </MoresAndContinueds>";
           
 
           data +='<LockedPages/>';
@@ -1103,18 +1123,58 @@ findSluglineLocations(obj)
 
           data +='<SplitState ActivePanel="1" SplitMode="None" SplitterPosition="637"> <ScriptPanel DisplayMode="Page"> <FontSpec AdornmentStyle="0" Background="#FFFFFFFFFFFF" Color="#000000000000" Font="Verdana" RevisionID="0" Size="9" Style=""/> </ScriptPanel> </SplitState>';
 
-          data +='<Macros> <Macro Element="Scene Heading" Name="INT" Shortcut="Ctrl+Alt+1" Text="INT. " Transition="None"> <Alias Confirm="No" MatchCase="No" SmartReplace="Yes" Text="" WordOnly="No"> <ActivateIn Element="General"/> <ActivateIn Element="Scene Heading"/> <ActivateIn Element="Action"/> <ActivateIn Element="Character"/> <ActivateIn Element="Parenthetical"/> <ActivateIn Element="Dialogue"/> <ActivateIn Element="Transition"/> <ActivateIn Element="Shot"/> </Alias> </Macro> <Macro Element="Scene Heading" Name="EXT" Shortcut="Ctrl+Alt+2" Text="EXT. " Transition="None"> <Alias Confirm="No" MatchCase="No" SmartReplace="Yes" Text="" WordOnly="No"> <ActivateIn Element="General"/> <ActivateIn Element="Scene Heading"/> <ActivateIn Element="Action"/> <ActivateIn Element="Character"/> <ActivateIn Element="Parenthetical"/> <ActivateIn Element="Dialogue"/> <ActivateIn Element="Transition"/> <ActivateIn Element="Shot"/> </Alias> </Macro> <Macro Element="Scene Heading" Name="I/E" Shortcut="Ctrl+Alt+3" Text="I/E " Transition="None"> <Alias Confirm="No" MatchCase="No" SmartReplace="Yes" Text="" WordOnly="No"> <ActivateIn Element="General"/> <ActivateIn Element="Scene Heading"/> <ActivateIn Element="Action"/> <ActivateIn Element="Character"/> <ActivateIn Element="Parenthetical"/> <ActivateIn Element="Dialogue"/> <ActivateIn Element="Transition"/> <ActivateIn Element="Shot"/> </Alias> </Macro> <Macro Element="Scene Heading" Name="DAY" Shortcut="Ctrl+Alt+4" Text=" - DAY" Transition="Action"> <Alias Confirm="No" MatchCase="No" SmartReplace="Yes" Text="" WordOnly="No"> <ActivateIn Element="General"/> <ActivateIn Element="Scene Heading"/> <ActivateIn Element="Action"/> <ActivateIn Element="Character"/> <ActivateIn Element="Parenthetical"/> <ActivateIn Element="Dialogue"/> <ActivateIn Element="Transition"/> <ActivateIn Element="Shot"/> </Alias> </Macro> <Macro Element="Scene Heading" Name="NIGHT" Shortcut="Ctrl+Alt+5" Text=" - NIGHT" Transition="Action"> <Alias Confirm="No" MatchCase="No" SmartReplace="Yes" Text="" WordOnly="No"> <ActivateIn Element="General"/> <ActivateIn Element="Scene Heading"/> <ActivateIn Element="Action"/> <ActivateIn Element="Character"/> <ActivateIn Element="Parenthetical"/> <ActivateIn Element="Dialogue"/> <ActivateIn Element="Transition"/> <ActivateIn Element="Shot"/> </Alias> </Macro> <Macro Element="Scene Heading" Name="SUNRISE" Shortcut="Ctrl+Alt+6" Text=" - SUNRISE" Transition="Action"> <Alias Confirm="No" MatchCase="No" SmartReplace="Yes" Text="" WordOnly="No"> <ActivateIn Element="General"/> <ActivateIn Element="Scene Heading"/> <ActivateIn Element="Action"/> <ActivateIn Element="Character"/> <ActivateIn Element="Parenthetical"/> <ActivateIn Element="Dialogue"/> <ActivateIn Element="Transition"/> <ActivateIn Element="Shot"/> </Alias> </Macro> <Macro Element="Scene Heading" Name="MAGIC" Shortcut="Ctrl+Alt+7" Text=" - MAGIC" Transition="Action"> <Alias Confirm="No" MatchCase="No" SmartReplace="Yes" Text="" WordOnly="No"> <ActivateIn Element="General"/> <ActivateIn Element="Scene Heading"/> <ActivateIn Element="Action"/> <ActivateIn Element="Character"/> <ActivateIn Element="Parenthetical"/> <ActivateIn Element="Dialogue"/> <ActivateIn Element="Transition"/> <ActivateIn Element="Shot"/> </Alias> </Macro> <Macro Element="Parenthetical" Name="CONT" Shortcut="Ctrl+Alt+8" Text="continuing" Transition="Dialogue"> <Alias Confirm="No" MatchCase="No" SmartReplace="Yes" Text="" WordOnly="No"> <ActivateIn Element="General"/> <ActivateIn Element="Scene Heading"/> <ActivateIn Element="Action"/> <ActivateIn Element="Character"/> <ActivateIn Element="Parenthetical"/> <ActivateIn Element="Dialogue"/> <ActivateIn Element="Transition"/> <ActivateIn Element="Shot"/> </Alias> </Macro> <Macro Element="Parenthetical" Name="INTER" Shortcut="Ctrl+Alt+9" Text="interrupting" Transition="Dialogue"> <Alias Confirm="No" MatchCase="No" SmartReplace="Yes" Text="" WordOnly="No"> <ActivateIn Element="General"/> <ActivateIn Element="Scene Heading"/> <ActivateIn Element="Action"/> <ActivateIn Element="Character"/> <ActivateIn Element="Parenthetical"/> <ActivateIn Element="Dialogue"/> <ActivateIn Element="Transition"/> <ActivateIn Element="Shot"/> </Alias> </Macro> <Macro Element="None" Name="" Shortcut="Ctrl+Alt+0" Text="" Transition="None"> <Alias Confirm="No" MatchCase="No" SmartReplace="Yes" Text="" WordOnly="No"> <ActivateIn Element="General"/> <ActivateIn Element="Scene Heading"/> <ActivateIn Element="Action"/> <ActivateIn Element="Character"/> <ActivateIn Element="Parenthetical"/> <ActivateIn Element="Dialogue"/> <ActivateIn Element="Transition"/> <ActivateIn Element="Shot"/> </Alias> </Macro> <Macro Element="Transition" Name="CUTTO" Shortcut="Ctrl+Shift+Alt+1" Text="CUT TO:" Transition="Scene Heading"> <Alias Confirm="No" MatchCase="No" SmartReplace="Yes" Text="" WordOnly="No"> <ActivateIn Element="General"/> <ActivateIn Element="Scene Heading"/> <ActivateIn Element="Action"/> <ActivateIn Element="Character"/> <ActivateIn Element="Parenthetical"/> <ActivateIn Element="Dialogue"/> <ActivateIn Element="Transition"/> <ActivateIn Element="Shot"/> </Alias> </Macro> <Macro Element="Action" Name="FADEIN" Shortcut="Ctrl+Shift+Alt+2" Text="FADE IN:" Transition="Scene Heading"> <Alias Confirm="No" MatchCase="No" SmartReplace="Yes" Text="" WordOnly="No"> <ActivateIn Element="General"/> <ActivateIn Element="Scene Heading"/> <ActivateIn Element="Action"/> <ActivateIn Element="Character"/> <ActivateIn Element="Parenthetical"/> <ActivateIn Element="Dialogue"/> <ActivateIn Element="Transition"/> <ActivateIn Element="Shot"/> </Alias> </Macro> <Macro Element="Transition" Name="FADEOUT" Shortcut="Ctrl+Shift+Alt+3" Text="FADE OUT." Transition="Scene Heading"> <Alias Confirm="No" MatchCase="No" SmartReplace="Yes" Text="" WordOnly="No"> <ActivateIn Element="General"/> <ActivateIn Element="Scene Heading"/> <ActivateIn Element="Action"/> <ActivateIn Element="Character"/> <ActivateIn Element="Parenthetical"/> <ActivateIn Element="Dialogue"/> <ActivateIn Element="Transition"/> <ActivateIn Element="Shot"/> </Alias> </Macro> <Macro Element="Transition" Name="FADETO" Shortcut="Ctrl+Shift+Alt+4" Text="FADE TO:" Transition="Scene Heading"> <Alias Confirm="No" MatchCase="No" SmartReplace="Yes" Text="" WordOnly="No"> <ActivateIn Element="General"/> <ActivateIn Element="Scene Heading"/> <ActivateIn Element="Action"/> <ActivateIn Element="Character"/> <ActivateIn Element="Parenthetical"/> <ActivateIn Element="Dialogue"/> <ActivateIn Element="Transition"/> <ActivateIn Element="Shot"/> </Alias> </Macro> <Macro Element="Transition" Name="DISSLV" Shortcut="Ctrl+Shift+Alt+5" Text="DISSOLVE TO:" Transition="Scene Heading"> <Alias Confirm="No" MatchCase="No" SmartReplace="Yes" Text="" WordOnly="No"> <ActivateIn Element="General"/> <ActivateIn Element="Scene Heading"/> <ActivateIn Element="Action"/> <ActivateIn Element="Character"/> <ActivateIn Element="Parenthetical"/> <ActivateIn Element="Dialogue"/> <ActivateIn Element="Transition"/> <ActivateIn Element="Shot"/> </Alias> </Macro> <Macro Element="Transition" Name="BACKTO" Shortcut="Ctrl+Shift+Alt+6" Text="BACK TO:" Transition="Scene Heading"> <Alias Confirm="No" MatchCase="No" SmartReplace="Yes" Text="" WordOnly="No"> <ActivateIn Element="General"/> <ActivateIn Element="Scene Heading"/> <ActivateIn Element="Action"/> <ActivateIn Element="Character"/> <ActivateIn Element="Parenthetical"/> <ActivateIn Element="Dialogue"/> <ActivateIn Element="Transition"/> <ActivateIn Element="Shot"/> </Alias> </Macro> <Macro Element="Transition" Name="MATCHCUT" Shortcut="Ctrl+Shift+Alt+7" Text="MATCH CUT TO:" Transition="Scene Heading"> <Alias Confirm="No" MatchCase="No" SmartReplace="Yes" Text="" WordOnly="No"> <ActivateIn Element="General"/> <ActivateIn Element="Scene Heading"/> <ActivateIn Element="Action"/> <ActivateIn Element="Character"/> <ActivateIn Element="Parenthetical"/> <ActivateIn Element="Dialogue"/> <ActivateIn Element="Transition"/> <ActivateIn Element="Shot"/> </Alias> </Macro> <Macro Element="Transition" Name="JUMPCUT" Shortcut="Ctrl+Shift+Alt+8" Text="JUMP CUT TO:" Transition="Scene Heading"> <Alias Confirm="No" MatchCase="No" SmartReplace="Yes" Text="" WordOnly="No"> <ActivateIn Element="General"/> <ActivateIn Element="Scene Heading"/> <ActivateIn Element="Action"/> <ActivateIn Element="Character"/> <ActivateIn Element="Parenthetical"/> <ActivateIn Element="Dialogue"/> <ActivateIn Element="Transition"/> <ActivateIn Element="Shot"/> </Alias> </Macro> <Macro Element="Transition" Name="FBLACK" Shortcut="Ctrl+Shift+Alt+9" Text="FADE TO BLACK." Transition="None"> <Alias Confirm="No" MatchCase="No" SmartReplace="Yes" Text="" WordOnly="No"> <ActivateIn Element="General"/> <ActivateIn Element="Scene Heading"/> <ActivateIn Element="Action"/> <ActivateIn Element="Character"/> <ActivateIn Element="Parenthetical"/> <ActivateIn Element="Dialogue"/> <ActivateIn Element="Transition"/> <ActivateIn Element="Shot"/> </Alias> </Macro> <Macro Element="None" Name="" Shortcut="E" Text="" Transition="None"> <Alias Confirm="No" MatchCase="No" SmartReplace="Yes" Text="" WordOnly="No"> <ActivateIn Element="General"/> <ActivateIn Element="Scene Heading"/> <ActivateIn Element="Action"/> <ActivateIn Element="Character"/> <ActivateIn Element="Parenthetical"/> <ActivateIn Element="Dialogue"/> <ActivateIn Element="Transition"/> <ActivateIn Element="Shot"/> </Alias> </Macro> </Macros>';
+          data += '<Macros>';
 
-          data +=' <Actors> <Actor MacVoice="" Name="Man 1" Pitch="Normal" Speed="Medium" WinVoice=""/> <Actor MacVoice="" Name="Man 2" Pitch="Normal" Speed="Medium" WinVoice=""/> <Actor MacVoice="" Name="Woman 1" Pitch="Normal" Speed="Medium" WinVoice=""/> <Actor MacVoice="" Name="Woman 2" Pitch="Normal" Speed="Medium" WinVoice=""/> <Actor MacVoice="" Name="Boy 1" Pitch="Normal" Speed="Medium" WinVoice=""/> <Actor MacVoice="" Name="Boy 2" Pitch="Normal" Speed="Medium" WinVoice=""/> <Actor MacVoice="" Name="Girl 1" Pitch="Normal" Speed="Medium" WinVoice=""/> <Actor MacVoice="" Name="Girl 2" Pitch="Normal" Speed="Medium" WinVoice=""/> <Actor MacVoice="" Name="Old Man" Pitch="Normal" Speed="Medium" WinVoice=""/> <Actor MacVoice="" Name="Old Woman" Pitch="Normal" Speed="Medium" WinVoice=""/> </Actors>';
+          data += '<Macro Element="Scene Heading" Name="INT" Shortcut="Ctrl+Alt+1" Text="INT. " Transition="None"> <Alias Confirm="No" MatchCase="No" SmartReplace="Yes" Text="" WordOnly="No"> <ActivateIn Element="General"/> <ActivateIn Element="Scene Heading"/> <ActivateIn Element="Action"/> <ActivateIn Element="Character"/> <ActivateIn Element="Parenthetical"/> <ActivateIn Element="Dialogue"/> <ActivateIn Element="Transition"/> <ActivateIn Element="Shot"/> </Alias> </Macro>';
 
-          // data +="<Cast> <Narrator Actor="Man 1"> <Element Type="Character"/> <Element Type="Dialogue"/> </Narrator> <Member Actor="Man 1" Character="Madhi"/> <Member Actor="Man 1" Character="Shyam"/> <Member Actor="Man 1" Character="VATSAN"/> <Member Actor="Man 1" Character="Woman"/> <Member Actor="Man 1" Character="Pub-Girl"/> <Member Actor="Man 1" Character="Malar"/> <Member Actor="Man 1" Character="DJ"/> <Member Actor="Man 1" Character="40+ mAN"/> <Member Actor="Man 1" Character="Carpenter"/> <Member Actor="Man 1" Character="POLICE"/> <Member Actor="Man 1" Character="Neighbour-lady 1"/> <Member Actor="Man 1" Character="Courier Boy"/> <Member Actor="Man 1" Character="Young Man"/> <Member Actor="Man 1" Character="Thilak"/> <Member Actor="Man 1" Character="PRODUCER"/> <Member Actor="Man 1" Character="Paapa"/> <Member Actor="Man 1" Character="NithyA"/> <Member Actor="Man 1" Character="Paapaa"/> <Member Actor="Man 1" Character="monisha"/> <Member Actor="Man 1" Character="Pub stag 1"/> <Member Actor="Man 1" Character="Bouncer 1"/> <Member Actor="Man 1" Character="Girl 1"/> <Member Actor="Man 1" Character="PUB STAG 2"/> <Member Actor="Man 1" Character="Carpenter 1"/> <Member Actor="Man 1" Character="Apartment resident 1"/> <Member Actor="Man 1" Character="Children"/> <Member Actor="Man 1" Character="constable 1"/> <Member Actor="Man 1" Character="APARTMENT RESIDENT 2"/> <Member Actor="Man 1" Character="CONSTABLE 2"/> <Member Actor="Man 1" Character="Crowd"/> <Member Actor="Man 1" Character="APARTMENT RESIDENT 3"/> <Member Actor="Man 1" Character="13th Flr Woman 1"/> <Member Actor="Man 1" Character="APARTMENT Girl"/> <Member Actor="Man 1" Character="pavithra"/> <Member Actor="Man 1" Character="Madhi's Mother"/> <Member Actor="Man 1" Character="Terrace-girl"/> <Member Actor="Man 1" Character="Maid 1"/> <Member Actor="Man 1" Character="Maid 2"/> <Member Actor="Man 1" Character="Terrace-Young Man"/> <Member Actor="Man 1" Character="Mathi"/> <Member Actor="Man 1" Character=""/> <Member Actor="Man 1" Character="Vijay"/> <Member Actor="Man 1" Character="MALAR(VO)"/> <Member Actor="Man 1" Character="Psychiatrist"/> <Member Actor="Man 1" Character="Front Office Lady"/> <Member Actor="Man 1" Character="Audience 1"/> <Member Actor="Man 1" Character="Interviewer"/> <Member Actor="Man 1" Character="AUDIENCE 2"/> <Member Actor="Man 1" Character="RANDOM VOICE 1"/> <Member Actor="Man 1" Character="Random Voice"/> <Member Actor="Man 1" Character="AD 1"/> <Member Actor="Man 1" Character="AD 2"/> <Member Actor="Man 1" Character="Dhilip"/> <Member Actor="Man 1" Character="Namrata"/> <Member Actor="Man 1" Character="EP-ABC Pics"/> <Member Actor="Man 1" Character="Police 3"/> <Member Actor="Man 1" Character="The End"/> </Cast>"
+          data += ' <Macro Element="Scene Heading" Name="EXT" Shortcut="Ctrl+Alt+2" Text="EXT. " Transition="None"> <Alias Confirm="No" MatchCase="No" SmartReplace="Yes" Text="" WordOnly="No"> <ActivateIn Element="General"/> <ActivateIn Element="Scene Heading"/> <ActivateIn Element="Action"/> <ActivateIn Element="Character"/> <ActivateIn Element="Parenthetical"/> <ActivateIn Element="Dialogue"/> <ActivateIn Element="Transition"/> <ActivateIn Element="Shot"/> </Alias> </Macro>';
+
+          data += ' <Macro Element="Scene Heading" Name="I/E" Shortcut="Ctrl+Alt+3" Text="I/E " Transition="None"> <Alias Confirm="No" MatchCase="No" SmartReplace="Yes" Text="" WordOnly="No"> <ActivateIn Element="General"/> <ActivateIn Element="Scene Heading"/> <ActivateIn Element="Action"/> <ActivateIn Element="Character"/> <ActivateIn Element="Parenthetical"/> <ActivateIn Element="Dialogue"/> <ActivateIn Element="Transition"/> <ActivateIn Element="Shot"/> </Alias> </Macro>';
+
+          data += '<Macro Element="Scene Heading" Name="DAY" Shortcut="Ctrl+Alt+4" Text=" - DAY" Transition="Action"> <Alias Confirm="No" MatchCase="No" SmartReplace="Yes" Text="" WordOnly="No"> <ActivateIn Element="General"/> <ActivateIn Element="Scene Heading"/> <ActivateIn Element="Action"/> <ActivateIn Element="Character"/> <ActivateIn Element="Parenthetical"/> <ActivateIn Element="Dialogue"/> <ActivateIn Element="Transition"/> <ActivateIn Element="Shot"/> </Alias> </Macro>';
+
+          data += ' <Macro Element="Scene Heading" Name="NIGHT" Shortcut="Ctrl+Alt+5" Text=" - NIGHT" Transition="Action"> <Alias Confirm="No" MatchCase="No" SmartReplace="Yes" Text="" WordOnly="No"> <ActivateIn Element="General"/> <ActivateIn Element="Scene Heading"/> <ActivateIn Element="Action"/> <ActivateIn Element="Character"/> <ActivateIn Element="Parenthetical"/> <ActivateIn Element="Dialogue"/> <ActivateIn Element="Transition"/> <ActivateIn Element="Shot"/> </Alias> </Macro>';
+
+          data += '<Macro Element="Scene Heading" Name="SUNRISE" Shortcut="Ctrl+Alt+6" Text=" - SUNRISE" Transition="Action"> <Alias Confirm="No" MatchCase="No" SmartReplace="Yes" Text="" WordOnly="No"> <ActivateIn Element="General"/> <ActivateIn Element="Scene Heading"/> <ActivateIn Element="Action"/> <ActivateIn Element="Character"/> <ActivateIn Element="Parenthetical"/> <ActivateIn Element="Dialogue"/> <ActivateIn Element="Transition"/> <ActivateIn Element="Shot"/> </Alias> </Macro>';
+
+          data += ' <Macro Element="Scene Heading" Name="MAGIC" Shortcut="Ctrl+Alt+7" Text=" - MAGIC" Transition="Action"> <Alias Confirm="No" MatchCase="No" SmartReplace="Yes" Text="" WordOnly="No"> <ActivateIn Element="General"/> <ActivateIn Element="Scene Heading"/> <ActivateIn Element="Action"/> <ActivateIn Element="Character"/> <ActivateIn Element="Parenthetical"/> <ActivateIn Element="Dialogue"/> <ActivateIn Element="Transition"/> <ActivateIn Element="Shot"/> </Alias> </Macro>';
+
+          data += ' <Macro Element="Parenthetical" Name="CONT" Shortcut="Ctrl+Alt+8" Text="continuing" Transition="Dialogue"> <Alias Confirm="No" MatchCase="No" SmartReplace="Yes" Text="" WordOnly="No"> <ActivateIn Element="General"/> <ActivateIn Element="Scene Heading"/> <ActivateIn Element="Action"/> <ActivateIn Element="Character"/> <ActivateIn Element="Parenthetical"/> <ActivateIn Element="Dialogue"/> <ActivateIn Element="Transition"/> <ActivateIn Element="Shot"/> </Alias> </Macro>';
+
+          data += ' <Macro Element="Parenthetical" Name="INTER" Shortcut="Ctrl+Alt+9" Text="interrupting" Transition="Dialogue"> <Alias Confirm="No" MatchCase="No" SmartReplace="Yes" Text="" WordOnly="No"> <ActivateIn Element="General"/> <ActivateIn Element="Scene Heading"/> <ActivateIn Element="Action"/> <ActivateIn Element="Character"/> <ActivateIn Element="Parenthetical"/> <ActivateIn Element="Dialogue"/> <ActivateIn Element="Transition"/> <ActivateIn Element="Shot"/> </Alias> </Macro>';
+
+          data += ' <Macro Element="None" Name="" Shortcut="Ctrl+Alt+0" Text="" Transition="None"> <Alias Confirm="No" MatchCase="No" SmartReplace="Yes" Text="" WordOnly="No"> <ActivateIn Element="General"/> <ActivateIn Element="Scene Heading"/> <ActivateIn Element="Action"/> <ActivateIn Element="Character"/> <ActivateIn Element="Parenthetical"/> <ActivateIn Element="Dialogue"/> <ActivateIn Element="Transition"/> <ActivateIn Element="Shot"/> </Alias> </Macro>';
+
+          data += '<Macro Element="Transition" Name="CUTTO" Shortcut="Ctrl+Shift+Alt+1" Text="CUT TO:" Transition="Scene Heading"> <Alias Confirm="No" MatchCase="No" SmartReplace="Yes" Text="" WordOnly="No"> <ActivateIn Element="General"/> <ActivateIn Element="Scene Heading"/> <ActivateIn Element="Action"/> <ActivateIn Element="Character"/> <ActivateIn Element="Parenthetical"/> <ActivateIn Element="Dialogue"/> <ActivateIn Element="Transition"/> <ActivateIn Element="Shot"/> </Alias> </Macro>';
+
+          data += '<Macro Element="Action" Name="FADEIN" Shortcut="Ctrl+Shift+Alt+2" Text="FADE IN:" Transition="Scene Heading"> <Alias Confirm="No" MatchCase="No" SmartReplace="Yes" Text="" WordOnly="No"> <ActivateIn Element="General"/> <ActivateIn Element="Scene Heading"/> <ActivateIn Element="Action"/> <ActivateIn Element="Character"/> <ActivateIn Element="Parenthetical"/> <ActivateIn Element="Dialogue"/> <ActivateIn Element="Transition"/> <ActivateIn Element="Shot"/> </Alias> </Macro>';
+
+          data += ' <Macro Element="Transition" Name="FADEOUT" Shortcut="Ctrl+Shift+Alt+3" Text="FADE OUT." Transition="Scene Heading"> <Alias Confirm="No" MatchCase="No" SmartReplace="Yes" Text="" WordOnly="No"> <ActivateIn Element="General"/> <ActivateIn Element="Scene Heading"/> <ActivateIn Element="Action"/> <ActivateIn Element="Character"/> <ActivateIn Element="Parenthetical"/> <ActivateIn Element="Dialogue"/> <ActivateIn Element="Transition"/> <ActivateIn Element="Shot"/> </Alias> </Macro>';
+
+          data += ' <Macro Element="Transition" Name="FADETO" Shortcut="Ctrl+Shift+Alt+4" Text="FADE TO:" Transition="Scene Heading"> <Alias Confirm="No" MatchCase="No" SmartReplace="Yes" Text="" WordOnly="No"> <ActivateIn Element="General"/> <ActivateIn Element="Scene Heading"/> <ActivateIn Element="Action"/> <ActivateIn Element="Character"/> <ActivateIn Element="Parenthetical"/> <ActivateIn Element="Dialogue"/> <ActivateIn Element="Transition"/> <ActivateIn Element="Shot"/> </Alias> </Macro>';
+
+          data += '<Macro Element="Transition" Name="DISSLV" Shortcut="Ctrl+Shift+Alt+5" Text="DISSOLVE TO:" Transition="Scene Heading"> <Alias Confirm="No" MatchCase="No" SmartReplace="Yes" Text="" WordOnly="No"> <ActivateIn Element="General"/> <ActivateIn Element="Scene Heading"/> <ActivateIn Element="Action"/> <ActivateIn Element="Character"/> <ActivateIn Element="Parenthetical"/> <ActivateIn Element="Dialogue"/> <ActivateIn Element="Transition"/> <ActivateIn Element="Shot"/> </Alias> </Macro>';
+
+          data += ' <Macro Element="Transition" Name="BACKTO" Shortcut="Ctrl+Shift+Alt+6" Text="BACK TO:" Transition="Scene Heading"> <Alias Confirm="No" MatchCase="No" SmartReplace="Yes" Text="" WordOnly="No"> <ActivateIn Element="General"/> <ActivateIn Element="Scene Heading"/> <ActivateIn Element="Action"/> <ActivateIn Element="Character"/> <ActivateIn Element="Parenthetical"/> <ActivateIn Element="Dialogue"/> <ActivateIn Element="Transition"/> <ActivateIn Element="Shot"/> </Alias> </Macro>';
+
+          data += '<Macro Element="Transition" Name="MATCHCUT" Shortcut="Ctrl+Shift+Alt+7" Text="MATCH CUT TO:" Transition="Scene Heading"> <Alias Confirm="No" MatchCase="No" SmartReplace="Yes" Text="" WordOnly="No"> <ActivateIn Element="General"/> <ActivateIn Element="Scene Heading"/> <ActivateIn Element="Action"/> <ActivateIn Element="Character"/> <ActivateIn Element="Parenthetical"/> <ActivateIn Element="Dialogue"/> <ActivateIn Element="Transition"/> <ActivateIn Element="Shot"/> </Alias> </Macro>';
+
+          data += '<Macro Element="Transition" Name="JUMPCUT" Shortcut="Ctrl+Shift+Alt+8" Text="JUMP CUT TO:" Transition="Scene Heading"> <Alias Confirm="No" MatchCase="No" SmartReplace="Yes" Text="" WordOnly="No"> <ActivateIn Element="General"/> <ActivateIn Element="Scene Heading"/> <ActivateIn Element="Action"/> <ActivateIn Element="Character"/> <ActivateIn Element="Parenthetical"/> <ActivateIn Element="Dialogue"/> <ActivateIn Element="Transition"/> <ActivateIn Element="Shot"/> </Alias> </Macro>';
+
+          data += ' <Macro Element="Transition" Name="FBLACK" Shortcut="Ctrl+Shift+Alt+9" Text="FADE TO BLACK." Transition="None"> <Alias Confirm="No" MatchCase="No" SmartReplace="Yes" Text="" WordOnly="No"> <ActivateIn Element="General"/> <ActivateIn Element="Scene Heading"/> <ActivateIn Element="Action"/> <ActivateIn Element="Character"/> <ActivateIn Element="Parenthetical"/> <ActivateIn Element="Dialogue"/> <ActivateIn Element="Transition"/> <ActivateIn Element="Shot"/> </Alias> </Macro>';
+
+          data += '<Macro Element="None" Name="" Shortcut="E" Text="" Transition="None"> <Alias Confirm="No" MatchCase="No" SmartReplace="Yes" Text="" WordOnly="No"> <ActivateIn Element="General"/> <ActivateIn Element="Scene Heading"/> <ActivateIn Element="Action"/> <ActivateIn Element="Character"/> <ActivateIn Element="Parenthetical"/> <ActivateIn Element="Dialogue"/> <ActivateIn Element="Transition"/> <ActivateIn Element="Shot"/> </Alias> </Macro>';
+
+          data += '</Macros>';
+
+      
+
+          
         /**hari please type here end */
 
-
-
-          data +='</FinalDraft>\n';
-
-    }
+      
+        data +='</FinalDraft>\n';
+       
 
     console.log(data);
 
@@ -1123,18 +1183,20 @@ findSluglineLocations(obj)
 
 
 
-
     var filename =this.project_name+'-'+this.document_name+".fdx";
     
     var a = document.createElement("a");
     document.body.appendChild(a);
 
-    let blob = new Blob([data], { type: "octet/stream" }),
+    setTimeout(() => {
+      let blob = new Blob([data], { type: "octet/stream" }),
         url = window.URL.createObjectURL(blob);
-    a.href = url;
-    a.download = filename;
-    a.click();
-    window.URL.revokeObjectURL(url);
+      a.href = url;
+      a.download = filename;
+      a.click();
+      window.URL.revokeObjectURL(url);
+    }, 1000);
+
 
   }
 }
