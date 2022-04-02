@@ -233,6 +233,8 @@ export class EditorComponent implements OnInit, AfterViewChecked {
           //this.editorContent = '<div class="divblottype_6" data-block="scenetitle" id="1b35f666-aecc-41a0-aad6-e72ea4986547e" data-scenetitle="1">Bigg Boss Season 4 - Week 1</div><div class="divblottype_0" data-block="slugline" id="1b35f666-aecc-41a0-aad6-e72ea487614e" data-slugline="1">INT. VIJAY TV SET - DAY</div><div class="divblottype_1" data-block="action" data-revision="Y" id="4ba7d2fe-311b-415c-8b08-815f43209b52">Introduction of all celebrities participating in the show <span class="with-highlight" id="el5f85bab008c336472a7e88da" data-color="#007ACC" style="color: rgb(0, 122, 204); cursor: pointer;">empty chairs</span></div><div class="divblottype_2" data-block="character" id="6f430772-25a8-4b05-a947-f01022b88439">KAMAL HAASAN</div><div class="divblottype_4" data-block="dialogue" id="a7d88723-44c3-4ae5-94f2-616a2b6eef0a">Welcome back to Bigg Boss - Season 4</div><div class="divblottype_1" data-block="action" id="9189b4ea-9257-4d82-b5c7-c9f6b9df5a81"><br></div><div class="divblottype_0" data-block="slugline" id="4ef6e268-a919-4272-9326-d1c3b435bb63" data-slugline="2">INT. VIJAY TV SET - AFTERNOON</div><div class="divblottype_1" data-block="action" id="4ba7d2fe-311b-415c-8b08-8fdghjjh52">2nd SL Introduction of all celebrities participating in the show</div><div class="divblottype_6" data-block="scenetitle" id="1bdfgr66-aecc-41a0-aad6-e72ea4986547e" data-scenetitle="2">Bigg Boss Season 4 - Week 2</div><div class="divblottype_0" data-block="slugline" id="1b387996-aecc-41a0-aad6-e72ea487614e" data-slugline="3">INT. VIJAY TV SET - NIGHT</div><div class="divblottype_1" data-block="action" id="4ba7d2fe-311b-415c-8b08-815f423efr552">Dance program of all celebrities participating in the show</div>';
           this.loadEditor = true;
           this.moduleInnerLoading = false;
+
+          this.fdx_export_formatting();
         }
       );
 
@@ -539,6 +541,8 @@ export class EditorComponent implements OnInit, AfterViewChecked {
   }
   BindImportData(GetImportData) {
     this.moduleInnerLoading = true;    
+
+    console.log('document import sample',GetImportData);
     var importData = GetImportData.FinalDraft.Content[0].Paragraph;
     this.BindImport = '<div class="divblottype_6" data-block="scenetitle" id="ST_' + uuid.v4() + '" data-scenetitle="1">Scene Heading 1</div>'
     
@@ -864,7 +868,7 @@ export class EditorComponent implements OnInit, AfterViewChecked {
   charcter: any[]=[];
   sluglinelocations: any[]=[];
   sluglineTimesOfDay: any[]=[];
-
+  fdx_format :any;
 
   calculateNumberOfLines(obj) {
   this.lineno = [];  // emptying ines array
@@ -943,25 +947,19 @@ findSluglineLocations(obj)
 }
 
 
-  exportDocument()
-  {
-    //console.log('this is fetch scenes from sinthu and hari',this.compscenes);
-    // console.log('this is also document id',this.document_id);
 
+
+fdx_export_formatting()
+  {
+ 
     let scenelist=this.compscenes ;
     let count = scenelist.length;
 
     var data = '<?xml version="1.0" encoding="UTF-8"?><FinalDraft DocumentType="Script" Template="No" Version="1">\n';
-    data +='<Content>\n';
+        data +='<Content>\n';
 
     for (let [key, sceneObject] of Object.entries(scenelist)) {
-      
-     
 
-        for (let [keySlugline, sluglineObject] of Object.entries(sceneObject['scene_heading'])) {
-        //  console.log("heading name",sluglineObject['en']);
-
-        }
           for (let [keyDiv, sluglineHeadObject] of Object.entries(sceneObject['scene_body'])) {
 
             let slugline_length= this.calculateNumberOfLines(sluglineHeadObject['slugline_body']);
@@ -983,10 +981,14 @@ findSluglineLocations(obj)
                 this.sluglineTimesOfDay.push(sluglineHeadObject['slugline_heading']['sequence']['en'].toUpperCase());
 
                 for (let [keyDiv, sluglineBodyObject] of Object.entries(sluglineHeadObject['slugline_body'])) {
-
-                 
-                  let type:string = sluglineBodyObject['type'];
-                  type = type[0].toUpperCase() + type.slice(1);
+                  let type:string ;
+                  if(sluglineBodyObject['type'] != undefined)
+                  {
+                    type= sluglineBodyObject['type'];
+                    type = type[0].toUpperCase() + type.slice(1);
+                  }else{
+                    type="";
+                  }
 
                   data +=' <Paragraph Type="'+type+'">';
 
@@ -998,11 +1000,8 @@ findSluglineLocations(obj)
                   data +='</Paragraph>';
 
                 }
-
           }
-          
         }
-          //console.log('chater total values',this.charcter);
           data +='</Content>\n';
         
 
@@ -1060,21 +1059,13 @@ findSluglineLocations(obj)
          
 
           data +=' <Extensions> <Extension>(V.O.)</Extension> <Extension>(O.S.)</Extension> <Extension>(O.C.)</Extension> <Extension>(SUBTITLE)</Extension> </Extensions>';
-          // data +=' <Extension>(V.O.)</Extension>';
-          // data +=' <Extension>(O.S.)</Extension>';
-          // data +='<Extension>(O.C.)</Extension>';
-          // data +='<Extension>(SUBTITLE)</Extension>';
-          // data +='<Extensions>';
-
-       
 
           data +=' <SceneIntros Separator=". ">';
           data +=' <SceneIntro>INT</SceneIntro>';
           data +=' <SceneIntro>EXT</SceneIntro>';
           data +=' <SceneIntro>INT./EXT</SceneIntro>';
+          data +=' <SceneIntro>EXT./INT</SceneIntro>';
           data +=' </SceneIntros>';
-
-        
 
           data += '<Locations>';
 
@@ -1083,8 +1074,6 @@ findSluglineLocations(obj)
           });
 
           data += '</Locations>';
-
-       
 
          let TimesOfDay= this.sluglineTimesOfDay.filter(function(elem, index, self) {
             return index === self.indexOf(elem);
@@ -1167,36 +1156,89 @@ findSluglineLocations(obj)
 
           data += '</Macros>';
 
-      
+          data += ' <Actors>';
+          data += '<Actor MacVoice="" Name="Man 1" Pitch="Normal" Speed="Medium" WinVoice=""/>';
+          data += ' <Actor MacVoice="" Name="Man 2" Pitch="Normal" Speed="Medium" WinVoice=""/>';
+          data += '  <Actor MacVoice="" Name="Woman 1" Pitch="Normal" Speed="Medium" WinVoice=""/>';
+          data += ' <Actor MacVoice="" Name="Woman 2" Pitch="Normal" Speed="Medium" WinVoice=""/>';
+          data += ' <Actor MacVoice="" Name="Boy 1" Pitch="Normal" Speed="Medium" WinVoice=""/>';
+          data += ' <Actor MacVoice="" Name="Boy 2" Pitch="Normal" Speed="Medium" WinVoice=""/>';
+          data += ' <Actor MacVoice="" Name="Girl 1" Pitch="Normal" Speed="Medium" WinVoice=""/>';
+          data += ' <Actor MacVoice="" Name="Girl 2" Pitch="Normal" Speed="Medium" WinVoice=""/>';
+          data += '<Actor MacVoice="" Name="Old Man" Pitch="Normal" Speed="Medium" WinVoice=""/>';
+          data += ' <Actor MacVoice="" Name="Old Woman" Pitch="Normal" Speed="Medium" WinVoice=""/>';
+          data += ' </Actors>';
 
+          data += '<Cast>';
+          data += '<Narrator Actor="Man 1">';
+          data += ' <Element Type="Character"/>';
+          data += '  <Element Type="Dialogue"/>';
+          data += ' </Narrator>';
           
-        /**hari please type here end */
+          this.charcter.forEach(element => {
+            console.log(element);
+            data +='<Member Actor="Man 1" Character="'+element+'"/>';
+          });
 
+          data += '</Cast>';
+
+          data += '<SceneNumberOptions LeftLocation="0.75" RightLocation="7.38" ShowNumbersOnLeft="Yes" ShowNumbersOnRight="Yes"> <FontSpec AdornmentStyle="0" Background="#FFFFFFFFFFFF" Color="#000000000000" Font="Courier Final Draft" RevisionID="0" Size="12" Style=""/> </SceneNumberOptions>';
+          
+          data += '<TagData><TagCategories>';   
+
+          data += ' <TagCategory Color="#00000000FFFF" Id="01fc9642-84ff-4366-b37c-a3068dee57e8" Name="Cast" Number="1" Style="Bold"/>';
+          data += '<TagCategory Color="#0000BFBFFFFF" Id="028a4e2b-b507-4d09-88ab-90e3edae9071" Name="Background Actors" Number="2" Style="Bold"/>';
+          data += '<TagCategory Color="#FFFFA5A50000" Id="0377dbe6-77a3-41af-bda8-86eb2468fdbf" Name="Stunts" Number="3" Style="Bold"/>';
+          data += '<TagCategory Color="#8B8B00000000" Id="04721a56-f54b-49c8-80ad-d53887d6b851" Name="Vehicles" Number="4" Style="Bold"/>';
+          data += '<TagCategory Color="#FFFF00000000" Id="05c556eb-6bc1-4a3a-b09f-f8b5ba1b6afa" Name="Props" Number="5" Style="Bold"/>';
+          data += '<TagCategory Color="#CCCCFFFF0000" Id="47b02ff1-5161-4137-b736-f36eebba7643" Name="Camera" Number="6" Style="Bold"/>';
+          data += '<TagCategory Color="#1E1E9090FFFF" Id="069e18b8-2109-4f3d-94e7-d802027a60a8" Name="Special Effects" Number="7" Style="Bold"/>';
+          data += '<TagCategory Color="#808000008080" Id="0726fa85-1e65-4ab8-87de-bf21d09b01f0" Name="Wardrobe" Number="8" Style="Bold"/>';
+          data += ' <TagCategory Color="#93937070DBDB" Id="08ae1eef-32ce-415f-9a9b-0982d2453ec4" Name="Makeup/Hair" Number="9" Style="Bold"/>';
+          data += '<TagCategory Color="#CDCD85853F3F" Id="09cb0d1c-ce01-4f22-bb64-b5f2e6c491c6" Name="Animals" Number="10" Style="Bold"/>';
+          data += '<TagCategory Color="#8B8B45451313" Id="0ae40617-cc7c-48e6-ae2b-5aaecc09986f" Name="Animal Handler" Number="11" Style="Bold"/>';
+          data += '<TagCategory Color="#2020B2B2AAAA" Id="0b0b44c9-aa4b-4c40-88b1-d94472ad7a26" Name="Music" Number="12" Style="Bold"/>';
+          data += '<TagCategory Color="#000080808080" Id="0ce7d308-096d-4603-8fe8-349f72cd89ff" Name="Sound" Number="13" Style="Bold"/>';
+          data += '<TagCategory Color="#BABA5555D3D3" Id="0debb71b-5743-4c53-80cc-e17e841ce645" Name="Set Dressing" Number="14" Style="Bold"/>';
+          data += '<TagCategory Color="#000080800000" Id="0e7a8fc5-5441-4bad-a9bf-5ddd3fe51c69" Name="Greenery" Number="15" Style="Bold"/>';
+          data += '<TagCategory Color="#BDBDB7B76B6B" Id="0ff5cda4-4d43-4cfe-940f-91380c46fdad" Name="Special Equipment" Number="16" Style="Bold"/>';
+          data += '<TagCategory Color="#DADAA5A52020" Id="109d0eaa-0334-4823-ac0c-b44d3f209dc4" Name="Security" Number="17" Style="Bold"/>';
+          data += '<TagCategory Color="#B8B886860B0B" Id="1179a4b1-70ee-4011-b4a2-809a0af09e92" Name="Additional Labor" Number="18" Style="Bold"/>';
+          data += '<TagCategory Color="#3232CDCD3232" Id="12ab0932-e3b9-4b4a-bcd0-3da1b4e61d5e" Name="Visual Effects" Number="19" Style="Bold"/>';
+          data += '<TagCategory Color="#B2B222222222" Id="135cc9d1-c4d5-4d00-83d9-571f584ea9cd" Name="Mechanical Effects" Number="20" Style="Bold"/>';
+          data += '<TagCategory Color="#707080809090" Id="148267ae-50ae-4746-8202-659fb7447b55" Name="Miscellaneous" Number="21" Style="Bold"/>';
+          data += '<TagCategory Color="#FFFFD7D70000" Id="15b6f4fd-4e74-4ad8-9971-b239d88c2997" Name="Notes" Number="22" Style="Bold"/>';
+          
+          data += ' </TagCategories><TagDefinitions/> <Tags/></TagData>';   
+
+        /**hari please type here end */
       
         data +='</FinalDraft>\n';
        
+        console.log(data);
 
-    console.log(data);
+        this.fdx_format=data;
 
       // return false;
-    
-
-
-
-    var filename =this.project_name+'-'+this.document_name+".fdx";
-    
-    var a = document.createElement("a");
-    document.body.appendChild(a);
-
-    setTimeout(() => {
-      let blob = new Blob([data], { type: "octet/stream" }),
-        url = window.URL.createObjectURL(blob);
-      a.href = url;
-      a.download = filename;
-      a.click();
-      window.URL.revokeObjectURL(url);
-    }, 1000);
-
-
   }
+
+exportDocument()
+{
+  
+
+  var filename =this.project_name+'-'+this.document_name+".fdx";
+    
+  var a = document.createElement("a");
+  document.body.appendChild(a);
+
+  //setTimeout(() => {
+    let blob = new Blob([this.fdx_format], { type: "octet/stream" }),
+      url = window.URL.createObjectURL(blob);
+    a.href = url;
+    a.download = filename;
+    a.click();
+    window.URL.revokeObjectURL(url);
+ // }, 500);
+  
+}
 }
