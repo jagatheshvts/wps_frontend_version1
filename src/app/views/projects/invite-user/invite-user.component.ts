@@ -317,20 +317,38 @@ getvalues(){
 
         }); 
   }
-  // return false;
- 
 }
 
-usernameChaned(evenet){
-  console.log("events",evenet)
-  if(evenet != ''){
-    // this.email=false;
-    this.userName=false;
+  usernameChanged(evenet){
+      if(evenet != ''){ 
+        this.userName=false;
+      }else{
+        this.userName=true;
+      }
+  }    
+                                                       
+  lastnameChanged(evenet){
+    if(evenet != ''){ 
+      this.lastname=false;
+    }else{
+      this.lastname=true;
+    }
   }
-  if(this.inviteUserDetails.value.userName == ''){
-    this.userName=true;
 
+  userMobileChanged(evenet){
+    if(evenet != ''){
+      this.userMobile=false;
+    }else{
+      this.userMobile=true;
+    }
   }
-}
+
+  selected_projectsChanged(evenet){
+    if(evenet != ''){
+      this.selected_projects=false;
+    }else{
+      this.selected_projects=true;
+    }
+  }
 
 }

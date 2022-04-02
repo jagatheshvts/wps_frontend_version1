@@ -60,20 +60,20 @@
                             </div>
 
                             <div>
-                                <!-- <form> -->
+                
                                     <mat-form-field class="full-width">
                                         
-                                        <input  matInput class="search" formControlName="userName" ng-required="true" type="text" placeholder="User Name" name="user_name" (ngModelChange)="usernameChaned($event)" style="width: 90%;">
+                                        <input  matInput class="search" formControlName="userName" ng-required="true" type="text" placeholder="User Name" name="user_name" (ngModelChange)="usernameChanged($event)" style="width: 90%;">
                                     </mat-form-field>
                                     <span *ngIf="userName" style="font-size: x-small;color: red;">Username is Required </span> 
-                                <!-- </form> -->
+                                
                             </div>
 
                             <div>
                                 <!-- <form> -->
                                     <mat-form-field class="full-width">
                                         
-                                        <input matInput class="search" formControlName="lastname" ng-required="true" type="text" placeholder="Last Name" name="lastname" style="width: 90%;">
+                                        <input matInput class="search" formControlName="lastname" ng-required="true" type="text" placeholder="Last Name" name="lastname" (ngModelChange)="lastnameChanged($event)" style="width: 90%;">
                                     </mat-form-field>
                                     <span *ngIf="lastname" style="font-size: x-small;color: red;">Lastname is Required </span> 
                                 <!-- </form> -->
@@ -82,7 +82,7 @@
                             <div>
                                 <!-- <form> -->
                                     <mat-form-field class="full-width">
-                                        <input matInput class="search" formControlName="userMobile" ng-required="true" type="text" name="user_mobile" placeholder="Mobile"  style="width: 90%;">
+                                        <input matInput class="search" formControlName="userMobile" ng-required="true" type="text" name="user_mobile" placeholder="Mobile" (ngModelChange)="userMobileChanged($event)"  style="width: 90%;">
                                     </mat-form-field>
                                     <span *ngIf="userMobile" style="font-size: x-small;color: red;">Mobile is Required </span> 
                                 <!-- </form> -->
@@ -103,10 +103,10 @@
                                 <!-- <form> -->
                                     <mat-form-field  class="full-width" appearance="fill">
                                         <mat-label>Projects</mat-label>
-                                        <mat-select   formControlName="selected_projects" ng-required="true" name="selected_projects"  multiple >
+                                        <mat-select (ngModelChange)="selected_projectsChanged($event)"   formControlName="selected_projects" ng-required="true" name="selected_projects"  multiple >
                                         
                                         <div>
-                                        <mat-option  *ngFor="let project of currentUserProjects" value="{{project._id}}" >{{project.projectname}}</mat-option>
+                                        <mat-option  *ngFor="let project of currentUserProjects"  value="{{project._id}}" >{{project.projectname}}</mat-option>
                                         </div>
                                         </mat-select>
                                     </mat-form-field>
