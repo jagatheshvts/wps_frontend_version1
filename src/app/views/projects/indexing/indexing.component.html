@@ -1,0 +1,64 @@
+<!-- <div cdkDropList class="example-list" cdkDropListOrientation="horizontal" (cdkDropListDropped)="drop($event)">
+    <div class="example-box" *ngFor="let movie of names" cdkDrag>{{movie.name}}</div>
+</div> -->
+
+
+<!-- <div cdkDropList cdkDropListOrientation="horizontal" class="example-list" (cdkDropListDropped)="drop($event)">
+    <div class="example-box" *ngFor="let timePeriod of names" cdkDrag>{{timePeriod.name}}</div>
+  </div> -->
+  
+
+<!--THIS IS OLD CODE FOR DEFINITION-->
+<!-- <div  *ngFor="let movie of names;let indexvalue=index">
+    <div class="col-md-3">
+       <p> {{movie.name}} </p>
+    </div>
+    <div class="col-md-3">
+        <p *ngIf="indexvalue==1"> {{movie.name}} </p>
+    </div>
+    <div class="col-md-3">
+        <p *ngIf="indexvalue==2"> {{movie.name}} </p>
+    </div>
+    <div class="col-md-3">
+        <p *ngIf="indexvalue==3"> {{movie.name}} </p>
+    </div>
+</div> -->
+<!-- OLD CODE ENDING -->
+
+
+
+
+<!-- THIS IS COL CLASS CODE NOT WORKING FOR ME -->
+<!-- <div class="col">
+    <div class="col-md-3">this is first div</div>
+    <div class="col-md-3">this is second div</div>
+    <div class="col-md-3">this is third div</div>
+    <div class="col-md-3">this is fourth div</div>
+</div> -->
+<!-- THIS IS COL CODE ENDING -->
+
+
+<div _ngcontent-qyr-c18="" class="separator-breadcrumb border-top"> </div>
+<div cdkDropList style="min-height:210px;" class="flex-wrap" (cdkDropListDropped)="drop($event)">
+	<div _ngcontent-qyr-c18="" class="row col-md-12">
+		<div cdkDrag _ngcontent-qyr-c18="" class="col-lg-3 col-md-6 col-sm-6" *ngFor="let ell of sluglinesList;  let i = index">
+			<div _ngcontent-qyr-c18="" class="card card-icon-bg card-icon-bg-primary o-hidden mb-4">
+				<div _ngcontent-qyr-c18="" class="card-body text-center">
+					<!-- <div class="img-col">
+						<div class="stretchy-wrapper  imageRatio-0">
+							<mat-icon> category</mat-icon>
+						</div>
+					</div> -->
+					<div _ngcontent-qyr-c18="" class="content">
+						<p _ngcontent-qyr-c18="" class="text-muted mt-2 mb-0"> <strong>
+                            <a cdkDrag> SL.NO.{{ell.slugline_heading.numbering}}</a>
+                        </strong> </p>
+						<br>
+						<h5>49 Elements</h5>
+						<!-- <p>{{ell.elementlist.list}}</p> -->
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
