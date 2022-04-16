@@ -123,6 +123,14 @@ export class TakenotesPopupComponent implements OnInit {
     if (this.DayId) {
       this.fetchdeptdetails();
     }
+
+    let takelist=[];
+    for (let i = 1; i <= 30; i++) {
+      var innerarray={};
+      innerarray['value']="TAKE "+i;
+      takelist.push(innerarray);
+    }
+    this.TakeList=takelist;
   }
 
 
@@ -133,49 +141,49 @@ export class TakenotesPopupComponent implements OnInit {
       .subscribe(
         data => {
           console.log("Printing AssignedData:", this.AssignedData);
-          this.ShotLists = this.AssignedData.shotlist;
+          //this.ShotLists = this.AssignedData.shotlist;
+          let ShotLists = this.AssignedData.shotlist;
+
 
           console.log("Printing ShotLIsts: ", this.ShotLists);
 
            const user = this.authService.userValue;
-          if (this.ShotLists.length != '0') {
-            for (let i=0;i<this.ShotLists.length;i++) {
-              console.log('scene_id number',this.ShotLists[i].scene_id);
-              console.log('slugline number',this.ShotLists[i].sluglineid);
-              this.ShotDivisonService.findShotDivision(this.project_id, this.document_id, user.id, this.ShotLists[i].sluglineid, this.ShotLists[i].scene_id)
+          if (ShotLists.length != '0') {
+            for (let i=0;i<ShotLists.length;i++) {
+              // console.log('scene_id number',ShotLists[i].scene_id);
+              // console.log('slugline number',ShotLists[i].sluglineid);
+              this.ShotDivisonService.findShotDivision(this.project_id, this.document_id, user.id, ShotLists[i].sluglineid, ShotLists[i].scene_id)
               .subscribe(
                 data => {
 
                   if (data.shotDivisionList[0]?.shotList) {
 
-                    this.ShotLists[i].shotlist = data.shotDivisionList[0].shotList;
-                    this.ShotLists[i].isExpanded = false;
-
+                    ShotLists[i].shotlist = data.shotDivisionList[0].shotList;
+                    ShotLists[i].isExpanded = false;
                     console.log('Get_SD_Info', data.shotDivisionList[0].shotList);
-  
                   }
                 });
 
 
-                // this.BreakdownService.FetchSceneInfobySceneId(this.project_id, this.document_id, this.ShotLists[i].scene_id)
-                // .subscribe(
-                //   data => {
-                //     console.log("shooting scedule",data);
-                //     // if (data.shotDivisionList[0]?.shotList) {
+                this.ShotDivisonService.findShotlocation(this.project_id, this.document_id, user.id, ShotLists[i].sluglineid, ShotLists[i].scene_id)
+                .subscribe(
+                  data => {
+                    console.log('return find location',data.response[0].scenesList.scene_body.slugline_locations);
+                    ShotLists[i].location = data.response[0].scenesList.scene_body.slugline_locations;
+                    // if (data.shotDivisionList[0]?.shotList) {
   
-                //     //   this.ShotLists[i].shotlist = data.shotDivisionList[0].shotList;
-                //     //  // this.ShotLists[i].isExpanded = false;
-  
-                //     //   console.log('Get_SD_Info', data.shotDivisionList[0].shotList);
-    
-                //     // }
-                //   });
+                    //   ShotLists[i].shotlist = data.shotDivisionList[0].shotList;
+                    //   ShotLists[i].isExpanded = false;
+                    //   console.log('Get_SD_Info', data.shotDivisionList[0].shotList);
+                    // }
 
+                  });
           }
           console.log('final shot list array',this.ShotLists);
           }
 
-      
+          this.ShotLists = ShotLists;
+          console.log(this.ShotLists);
           this.spinnerLoading = false;
         },
         error => {
@@ -200,6 +208,7 @@ export class TakenotesPopupComponent implements OnInit {
   {
 
     this.sceneId=scene_id;
+    this.GetMemoryDetails();
     this.sluglineId=slugline_id;
 
     this.take_id="";
@@ -219,7 +228,7 @@ export class TakenotesPopupComponent implements OnInit {
     this.shot_Description=shotlistdescription;
 
     this.findShotNotes();
-    this.GetMemoryDetails();
+   
 
     this.Scene_No= this.selectedSceneId;
     this.modalReference = this.modalService.open(newshotnotes, {ariaLabelledBy: 'modal-basic-title',size: 'lg'})
@@ -337,6 +346,7 @@ export class TakenotesPopupComponent implements OnInit {
               data => {
                 console.log('get memory list');
                      this.memorycardList = data.MemoryCardList;
+                     console.log(this.memorycardList);
                 }
               );
   }

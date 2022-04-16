@@ -59,6 +59,8 @@ export class EditorComponent implements OnInit, AfterViewChecked {
   documentData: any = [];
   documentLockStatus: any = "";
 
+  characterList: any=[];
+
   constructor(
     private datePipe: DatePipe,
     private projectService: ProjectService,
@@ -88,6 +90,7 @@ export class EditorComponent implements OnInit, AfterViewChecked {
       // },1000);
 
       this.fetchScenes();
+      
       
     });
     // this.mySubscription = Observable.interval(10000)
@@ -157,11 +160,14 @@ export class EditorComponent implements OnInit, AfterViewChecked {
 
           this.document_name = localStorage.getItem('documentName');
           this.project_name = localStorage.getItem('projectName'); 
+
+       
       },
       error => {
       }
     );
   }
+
 
   fetchScenes() {
     this.moduleInnerLoading = true;
@@ -234,6 +240,27 @@ export class EditorComponent implements OnInit, AfterViewChecked {
           this.loadEditor = true;
           this.moduleInnerLoading = false;
 
+
+          let allCharacters = [];
+          let allCharArry = [];
+
+          for(let eachScChar of this.scenesList) {
+            allCharacters.push(eachScChar.characters);
+          }
+          
+          
+          var TotalCharacters = [];
+          for(let c=0; c<allCharacters.length; c++) {
+            for(let d=0; d<allCharacters[c].length; d++) {
+              var characterDataFound = TotalCharacters.find(e => e.character === allCharacters[c][d].character);
+              if(!characterDataFound) {
+                allCharArry.push(allCharacters[c][d]);
+                TotalCharacters.push(allCharacters[c][d]);
+              }
+            }
+          }
+          
+          this.charcter = allCharArry.sort((a, b) => a.castId - b.castId);    // SORTED CHARACTERS
           this.fdx_export_formatting();
         }
       );
@@ -934,7 +961,8 @@ findSluglineCharcter(obj)
   {
     this.charcter.push(obj[k]);
   }
-  
+  this.charcter = this.charcter.filter((v, i, a) => a.indexOf(v) === i);
+  //console.log(this.charcter);
 }
 
 
@@ -944,6 +972,7 @@ findSluglineLocations(obj)
   {
     this.sluglinelocations.push(obj[k]);
   }
+  this.sluglinelocations = this.sluglinelocations.filter((v, i, a) => a.indexOf(v) === i);
 }
 
 
@@ -968,7 +997,7 @@ fdx_export_formatting()
 
            // console.log('tseting',sluglineHeadObject['slugline_characters']);
 
-            let slugline_charcter= this.findSluglineCharcter(sluglineHeadObject['slugline_characters']);
+           // let slugline_charcter= this.findSluglineCharcter(sluglineHeadObject['slugline_characters']);
 
             let slugline_location= this.findSluglineLocations(sluglineHeadObject['slugline_locations']);
 
@@ -1052,7 +1081,7 @@ fdx_export_formatting()
           data +='<SmartType><Characters>';
 
           this.charcter.forEach(element => {
-            data +='<Character>'+element+'</Character>';
+            data +='<Character>'+element.character+'</Character>';
           });
 
           data +='</Characters>';
@@ -1176,7 +1205,7 @@ fdx_export_formatting()
           data += ' </Narrator>';
           
           this.charcter.forEach(element => {
-            console.log(element);
+           // console.log(element);
             data +='<Member Actor="Man 1" Character="'+element+'"/>';
           });
 
@@ -1215,7 +1244,7 @@ fdx_export_formatting()
       
         data +='</FinalDraft>\n';
        
-        console.log(data);
+        //console.log(data);
 
         this.fdx_format=data;
 

@@ -154,4 +154,15 @@ findMemoryDetails(project_id, document_id, sceneId) {
     }));
 }
 
+findShotlocation(project_id, document_id, userId, sluglineId, sceneId) {
+    
+  return this.http.get<any>(`${environment.apiUrl}/scenes/findShotlocation?projectId=` + project_id + `&documentId=` + document_id + `&userId=` + userId +
+    `&sluglineId=` + sluglineId + `&sceneId=` + sceneId)
+    .pipe(map(responseData => {
+      console.log(responseData);
+      return responseData;
+    }));
+}
+
+
 }
