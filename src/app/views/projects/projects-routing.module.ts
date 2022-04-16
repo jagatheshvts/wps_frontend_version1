@@ -24,6 +24,7 @@ import { TakenotesComponent } from './takenotes/takenotes.component';
 import { TakenotesPopupComponent } from './takenotes/takenotes-popup/takenotes-popup.component';
 import { InviteUserComponent } from './invite-user/invite-user.component';
 import { BusinessSettingsComponent } from './business-settings/business-settings.component';
+import { IndexingComponent } from './indexing/indexing.component';
 
 const screenplayModule = () => import('./screenplay/screenplay.module').then(x => x.ScreenplayModule);
 
@@ -111,6 +112,9 @@ const routes: Routes = [
   },
   {
     path: 'BusinessSettings', component: BusinessSettingsComponent
+  },
+  {
+    path: 'indexing', component: IndexingComponent
   }
 ];
 

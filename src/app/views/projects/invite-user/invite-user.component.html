@@ -91,7 +91,7 @@
                             <div>
                                 <div style="border: 0.5px solid #dadada; padding: 9px;margin: 53px 0px -20px 0px;">
                                     <section class="example-section"  >
-                                        <mat-checkbox class="example-margin" style="margin: 7px;">All Projects</mat-checkbox>
+                                        <mat-checkbox (change)="selectAllOption($event.checked)" class="example-margin" style="margin: 7px;">All Projects</mat-checkbox>
                                     </section>
                                     <div style="margin: 7px;">
                                         <span style="font-size: small;color: #8080808f;">Choose to provide access to all projects.</span>
@@ -103,11 +103,11 @@
                                 <!-- <form> -->
                                     <mat-form-field  class="full-width" appearance="fill">
                                         <mat-label>Projects</mat-label>
-                                        <mat-select (ngModelChange)="selected_projectsChanged($event)"   formControlName="selected_projects" ng-required="true" name="selected_projects"  multiple >
+                                        <mat-select (ngModelChange)="selected_projectsChanged($event)"   formControlName="selected_projects"  ng-required="true" name="selected_projects"  multiple >
                                         
-                                        <div>
-                                        <mat-option  *ngFor="let project of currentUserProjects"  value="{{project._id}}" >{{project.projectname}}</mat-option>
-                                        </div>
+                                        <!-- <div> -->
+                                        <mat-option   *ngFor="let project of currentUserProjects"   value="{{project._id}}" [checked]="true" >{{project.projectname}}</mat-option>
+                                        <!-- </div> -->
                                         </mat-select>
                                     </mat-form-field>
                                     <span *ngIf="selected_projects" style="font-size: x-small;color: red;">Projects is Required </span> 

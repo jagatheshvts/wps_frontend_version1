@@ -412,7 +412,7 @@ export class ShootingScheduleComponent implements OnInit {
     // };
     this.UnassignedDays[0].shotlist = this.sortPipe.transform(this.UnassignedDays[0].shotlist, "desc", sortby);
 
-    console.log(this.UnassignedDays[0].shotlist);
+    console.log('this is shotlist reference',this.UnassignedDays[0].shotlist);
   }
 
   ngOnInit() {

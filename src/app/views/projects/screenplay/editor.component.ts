@@ -151,7 +151,9 @@ export class EditorComponent implements OnInit, AfterViewChecked {
     this.projectService.fetchDocumentsbyid(this.document_id)
     .subscribe(
       data => {
+        // alert();
           this.documentData = data.response;
+          console.log("this is slugline list",this.documentData)
           this.documentLockStatus = data.response.lockstatus;
           console.log(this.documentData);
           let documentName = data.response.documentname;

@@ -75,18 +75,20 @@ export class NavigationService {
         // { icon: 'i-Add-File', name: 'Shot Lists & Storyboards', state: '/Shotlist', type: 'link' },
         { icon: 'i-File-Edit', name: 'Invite User', state: '../projects/invite-user', type: 'link' }
       ]
+    },
+    {
+      name: 'Bussiness Settings',
+      description: 'User Master',
+      type: 'dropDown',
+      tooltip: 'Users',
+      icon: 'i-Shutter',
+      sub: [
+        // { icon: 'i-Add-File', name: 'Shot Lists & Storyboards', state: '/Shotlist', type: 'link' },
+        // { icon: 'i-File-Edit', name: 'Settings', state: '../projects/invite-user', type: 'link' }
+        { icon: 'i-Data-Settings', name: 'Settings', state: '../projects/BusinessSettings', type: 'link' }
+      ]
     }
-    // ,
-  //   {
     
-  //     name: 'Bussiness Settings',
-  //     type: 'link',
-  //     tooltip: 'Settings',
-  //     // icon: 'i-File-Clipboard-Text--Image',
-  //     icon: 'i-Shutter',
-  //     // icon: 'i-Data-Settings',
-  //     state:'/BusinessSetting/'
-  // }
   
   //   {
   //     name: 'Sessions',
@@ -144,6 +146,7 @@ export class NavigationService {
         { icon: 'i-Shuffle-2', name: 'shooting-schedule', state: '/projects/shooting-schedule', type: 'link' },
         { icon: 'i-Dollar', name: 'Budget Planning', state: '/projects/budget-planning', type: 'link' },
         { icon: 'i-Book', name: 'Take Notes', state: '/projects/takenotes', type: 'link' },
+        { icon: 'i-Facebook', name: 'Indexing', state: '/projects/indexing', type: 'link' },
       ]
     },
     {
@@ -191,15 +194,17 @@ export class NavigationService {
       ]
     },
     {
-    
       name: 'Bussiness Settings',
-      type: 'link',
-      tooltip: 'Settings',
-      // icon: 'i-File-Clipboard-Text--Image',
+      description: 'User Master',
+      type: 'dropDown',
+      tooltip: 'Users',
       icon: 'i-Shutter',
-      // icon: 'i-Data-Settings',
-      state:'../projects/BusinessSettings/'
-  }
+      sub: [
+        // { icon: 'i-Add-File', name: 'Shot Lists & Storyboards', state: '/Shotlist', type: 'link' },
+        // { icon: 'i-File-Edit', name: 'Settings', state: '../projects/invite-user', type: 'link' }
+        { icon: 'i-Data-Settings', name: 'Settings', state: '../projects/BusinessSettings', type: 'link' }
+      ]
+    }
   ];
 
 
