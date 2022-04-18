@@ -60,7 +60,7 @@ export class EditorComponent implements OnInit, AfterViewChecked {
   documentLockStatus: any = "";
 
   characterList: any=[];
-
+  alllocationArry = [];
   constructor(
     private datePipe: DatePipe,
     private projectService: ProjectService,
@@ -263,6 +263,18 @@ export class EditorComponent implements OnInit, AfterViewChecked {
           }
           
           this.charcter = allCharArry.sort((a, b) => a.castId - b.castId);    // SORTED CHARACTERS
+
+        
+
+          for(let eachScLocation of this.scenesList) {
+            for(let element of eachScLocation.locations)
+            {
+            this.alllocationArry.push(element);
+            }
+          }
+
+          this.sluglinelocations = this.alllocationArry.filter((v, i, a) => a.indexOf(v) === i);
+
           this.fdx_export_formatting();
         }
       );
@@ -975,6 +987,7 @@ findSluglineLocations(obj)
     this.sluglinelocations.push(obj[k]);
   }
   this.sluglinelocations = this.sluglinelocations.filter((v, i, a) => a.indexOf(v) === i);
+  //console.log(this.sluglinelocations);
 }
 
 
@@ -1001,7 +1014,7 @@ fdx_export_formatting()
 
            // let slugline_charcter= this.findSluglineCharcter(sluglineHeadObject['slugline_characters']);
 
-            let slugline_location= this.findSluglineLocations(sluglineHeadObject['slugline_locations']);
+            //let slugline_location= this.findSluglineLocations(sluglineHeadObject['slugline_locations']);
 
 
             data +='<Paragraph Type="Scene Heading" Number="'+slugline_numbering+'">\n';
@@ -1100,6 +1113,7 @@ fdx_export_formatting()
 
           data += '<Locations>';
 
+          console.log(this.sluglinelocations);
           this.sluglinelocations.forEach(element => {
             data +='<Location>'+element+'</Location>';
           });
@@ -1111,16 +1125,17 @@ fdx_export_formatting()
           })
 
           data += '<TimesOfDay Separator=" - ">';
-          this.sluglinelocations.forEach(element => {
-            data +='<TimeOfDay>'+TimesOfDay+'</TimeOfDay>';
+          TimesOfDay.forEach(element => {
+            data +='<TimeOfDay>'+element+'</TimeOfDay>';
           });
+
           data += ' </TimesOfDay>';
 
 
           data += ' <Transitions> <Transition>CUT TO:</Transition> <Transition>FADE IN:</Transition> <Transition>FADE OUT</Transition> <Transition>FADE TO:</Transition> <Transition>DISSOLVE TO:</Transition> <Transition>BACK TO:</Transition> <Transition>MATCH CUT TO:</Transition> <Transition>JUMP CUT TO:</Transition> <Transition>FADE TO BLACK</Transition> </Transitions>';
 
         
-        data +='</SmartType>';
+         data +='</SmartType>';
 
      
 
@@ -1208,8 +1223,9 @@ fdx_export_formatting()
           
           this.charcter.forEach(element => {
            // console.log(element);
-            data +='<Member Actor="Man 1" Character="'+element+'"/>';
+            data +='<Member Actor="Man 1" Character="'+element.character+'"/>';
           });
+
 
           data += '</Cast>';
 
