@@ -25,8 +25,11 @@ import { TakenotesPopupComponent } from './takenotes/takenotes-popup/takenotes-p
 import { InviteUserComponent } from './invite-user/invite-user.component';
 import { BusinessSettingsComponent } from './business-settings/business-settings.component';
 import { IndexingComponent } from './indexing/indexing.component';
+import { SluglineStoryeditorComponent } from './slugline-screenplay/slugline-storyeditor.component';
 
 const screenplayModule = () => import('./screenplay/screenplay.module').then(x => x.ScreenplayModule);
+
+const sluglinescreenplayModule = () => import('./slugline-screenplay/slugline-screenplay.module').then(x => x.SluglineScreenplayModule);
 
 const routes: Routes = [
   {
@@ -115,6 +118,9 @@ const routes: Routes = [
   },
   {
     path: 'indexing', component: IndexingComponent
+  },
+  {
+    path: 'addsluglinescreen', loadChildren: sluglinescreenplayModule
   }
 ];
 
