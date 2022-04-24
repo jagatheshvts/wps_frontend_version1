@@ -840,7 +840,7 @@ export class ShotDivisionsComponent implements OnInit {
     }
   }
 
-  HighlightSD(count, event, t) {
+  HighlightSD(count, text, event) {
     // console.log("this is count event",count);
     this.removeHighlight();
     var mani=$("#" + count.startid).removeClass(`highlight`);
@@ -908,7 +908,7 @@ export class ShotDivisionsComponent implements OnInit {
       );
     }
     console.log("this is selected file reference",this.highlightBackground[randomIndex]);
-    this.displayShotContent(this.shotContentDlg, t);
+    this.displayShotContent(this.shotContentDlg, text);
     // console.log("this is starting Id",startid)
     // console.log("this is background",this.highlightBackground[randomIndex])
     // selectedEle.classList.add('highlight', this.highlightBackground[randomIndex]);
@@ -1849,10 +1849,10 @@ export class ShotDivisionsComponent implements OnInit {
     this.modalService.open(content, { size: "lg", centered: true });
   }
 
-  displayShotContent(content, shots) {
+  displayShotContent(content, shotsText) {
     this.shotContent = this.EncryptService.get(
       environment.wpsEncryptKey,
-      shots.shotScript
+      shotsText      
     );
     this.modalService.open(content, { size: "lg", centered: true, windowClass: 'shot-content-modal' });
   }

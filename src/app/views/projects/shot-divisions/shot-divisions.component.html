@@ -205,7 +205,7 @@
     <div class="screenplayContentDiv" [hidden]="!ScriptView" (mousedown)="removeHighlight()">
       <div class="SL_heads">
         <div *ngFor="let Title of listviewlines; let i = index">
-          <div class='cs_title' *ngIf="Title.shotFrom == 'Script'" (click)='HighlightSD(Title.ShotHighlight,$event, Title)' [ngClass]="{ 'Highlight': i == Highlightindex }">
+          <div class='cs_title' *ngIf="Title.shotFrom == 'Script'" (click)='HighlightSD(Title.ShotHighlight, Title.shotScript, $event)' [ngClass]="{ 'Highlight': i == Highlightindex }">
             {{Title.ShotHighlight.SD_title}}
           </div>
         </div>
