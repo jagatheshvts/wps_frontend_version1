@@ -69,7 +69,7 @@
           </ng-container>
 
           <ng-container matColumnDef="location">
-            <td mat-cell *matCellDef="let element"> {{element.setting}} </td>
+            <td mat-cell *matCellDef="let element"><span class="material-icons" style="font-size: 18px; padding: 2px 4px 0px 0px;">location_on</span> {{element.location}} </td>
           </ng-container>
       
       
@@ -179,15 +179,16 @@
                               *ngIf="list.shotType.shottime !== ''">{{list.shotType.shottime}}(m)</label>
                             </div>
                             <div class="col-md-1">
-                                <button type="button"  class="butcss3" (click)="ViewShotNotes(newshotnotes,i+1,list.shotId,list.shotNotes,list.shotType.ShotDescription,element.sluglineid,element.scene_id)"><mat-icon style="font-size: 12px !important;">done</mat-icon></button>
+                                <button type="button"  class="butcss3" (click)="ViewShotNotes(newshotnotes,i+1,list.shotId,list.shotNotes,list.shotType.ShotDescription,element.sluglineid,element.scene_id,list.sluglineNumber)"><mat-icon style="font-size: 12px !important;">done</mat-icon></button>
                               </div>
                           </div>
                         </div>
+
+                        
+
                       </div>
                     </div>
                   </div>
-
-             
             </div>
           </td>
         </ng-container>
@@ -197,6 +198,7 @@
         <ng-template #newshotnotes let-modal>
             <div class="modal-header">
               <!-- <h4 class="modal-title" id="modal-basic-title">  <b> SC {{selectedSceneList.scene_heading.numbering}}.{{selectedSlugline.slugline_heading.numbering}} &nbsp; --Shot {{Shot_No}} &nbsp;-- {{shot_Description}}</b> </h4>-->
+                <h4 class="modal-title" id="modal-basic-title">  <b> SC  {{sluglineNumber}}  --Shot {{Shot_No}} &nbsp;-- {{shot_Description}}</b> </h4>
               <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')"> 
                 <span aria-hidden="true">&times;</span>
               </button>

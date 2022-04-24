@@ -2688,6 +2688,17 @@ export class StoryeditorComponent {
 
   }
 
+  addextra_slugline()
+  {
+    this.goto_extrasluglinescreen(this.project_id, this.document_id);
+  }
+
+  goto_extrasluglinescreen(projectId, documentId) {
+    this.router.navigate(['/projects/addsluglinescreen']);
+    localStorage.setItem('documentId', documentId);
+  }
+
+
   // exportscenes() {  
 
   //   var xmltext = '<?xml version="1.0" encoding="UTF-8"?><FinalDraft DocumentType="Script" Template="No" Version="1">\n';

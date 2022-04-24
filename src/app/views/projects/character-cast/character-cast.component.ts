@@ -96,7 +96,6 @@ export class CharactercastComponent implements OnInit {
           for(let eachScChar of this.scenesList) {
             allCharacters.push(eachScChar.characters);
           }
-
           // console.log("Printing All Caharacters: ", allCharacters);
 
           var TotalCharacters = [];

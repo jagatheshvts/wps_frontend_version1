@@ -59,6 +59,8 @@ export class EditorComponent implements OnInit, AfterViewChecked {
   documentData: any = [];
   documentLockStatus: any = "";
 
+  characterList: any=[];
+  alllocationArry = [];
   constructor(
     private datePipe: DatePipe,
     private projectService: ProjectService,
@@ -88,6 +90,7 @@ export class EditorComponent implements OnInit, AfterViewChecked {
       // },1000);
 
       this.fetchScenes();
+      
       
     });
     // this.mySubscription = Observable.interval(10000)
@@ -159,11 +162,14 @@ export class EditorComponent implements OnInit, AfterViewChecked {
 
           this.document_name = localStorage.getItem('documentName');
           this.project_name = localStorage.getItem('projectName'); 
+
+       
       },
       error => {
       }
     );
   }
+
 
   fetchScenes() {
     this.moduleInnerLoading = true;
@@ -235,6 +241,39 @@ export class EditorComponent implements OnInit, AfterViewChecked {
           //this.editorContent = '<div class="divblottype_6" data-block="scenetitle" id="1b35f666-aecc-41a0-aad6-e72ea4986547e" data-scenetitle="1">Bigg Boss Season 4 - Week 1</div><div class="divblottype_0" data-block="slugline" id="1b35f666-aecc-41a0-aad6-e72ea487614e" data-slugline="1">INT. VIJAY TV SET - DAY</div><div class="divblottype_1" data-block="action" data-revision="Y" id="4ba7d2fe-311b-415c-8b08-815f43209b52">Introduction of all celebrities participating in the show <span class="with-highlight" id="el5f85bab008c336472a7e88da" data-color="#007ACC" style="color: rgb(0, 122, 204); cursor: pointer;">empty chairs</span></div><div class="divblottype_2" data-block="character" id="6f430772-25a8-4b05-a947-f01022b88439">KAMAL HAASAN</div><div class="divblottype_4" data-block="dialogue" id="a7d88723-44c3-4ae5-94f2-616a2b6eef0a">Welcome back to Bigg Boss - Season 4</div><div class="divblottype_1" data-block="action" id="9189b4ea-9257-4d82-b5c7-c9f6b9df5a81"><br></div><div class="divblottype_0" data-block="slugline" id="4ef6e268-a919-4272-9326-d1c3b435bb63" data-slugline="2">INT. VIJAY TV SET - AFTERNOON</div><div class="divblottype_1" data-block="action" id="4ba7d2fe-311b-415c-8b08-8fdghjjh52">2nd SL Introduction of all celebrities participating in the show</div><div class="divblottype_6" data-block="scenetitle" id="1bdfgr66-aecc-41a0-aad6-e72ea4986547e" data-scenetitle="2">Bigg Boss Season 4 - Week 2</div><div class="divblottype_0" data-block="slugline" id="1b387996-aecc-41a0-aad6-e72ea487614e" data-slugline="3">INT. VIJAY TV SET - NIGHT</div><div class="divblottype_1" data-block="action" id="4ba7d2fe-311b-415c-8b08-815f423efr552">Dance program of all celebrities participating in the show</div>';
           this.loadEditor = true;
           this.moduleInnerLoading = false;
+
+
+          let allCharacters = [];
+          let allCharArry = [];
+
+          for(let eachScChar of this.scenesList) {
+            allCharacters.push(eachScChar.characters);
+          }
+          
+          
+          var TotalCharacters = [];
+          for(let c=0; c<allCharacters.length; c++) {
+            for(let d=0; d<allCharacters[c].length; d++) {
+              var characterDataFound = TotalCharacters.find(e => e.character === allCharacters[c][d].character);
+              if(!characterDataFound) {
+                allCharArry.push(allCharacters[c][d]);
+                TotalCharacters.push(allCharacters[c][d]);
+              }
+            }
+          }
+          
+          this.charcter = allCharArry.sort((a, b) => a.castId - b.castId);    // SORTED CHARACTERS
+
+        
+
+          for(let eachScLocation of this.scenesList) {
+            for(let element of eachScLocation.locations)
+            {
+            this.alllocationArry.push(element);
+            }
+          }
+
+          this.sluglinelocations = this.alllocationArry.filter((v, i, a) => a.indexOf(v) === i);
 
           this.fdx_export_formatting();
         }
@@ -936,7 +975,8 @@ findSluglineCharcter(obj)
   {
     this.charcter.push(obj[k]);
   }
-  
+  this.charcter = this.charcter.filter((v, i, a) => a.indexOf(v) === i);
+  //console.log(this.charcter);
 }
 
 
@@ -946,6 +986,8 @@ findSluglineLocations(obj)
   {
     this.sluglinelocations.push(obj[k]);
   }
+  this.sluglinelocations = this.sluglinelocations.filter((v, i, a) => a.indexOf(v) === i);
+  //console.log(this.sluglinelocations);
 }
 
 
@@ -970,9 +1012,9 @@ fdx_export_formatting()
 
            // console.log('tseting',sluglineHeadObject['slugline_characters']);
 
-            let slugline_charcter= this.findSluglineCharcter(sluglineHeadObject['slugline_characters']);
+           // let slugline_charcter= this.findSluglineCharcter(sluglineHeadObject['slugline_characters']);
 
-            let slugline_location= this.findSluglineLocations(sluglineHeadObject['slugline_locations']);
+            //let slugline_location= this.findSluglineLocations(sluglineHeadObject['slugline_locations']);
 
 
             data +='<Paragraph Type="Scene Heading" Number="'+slugline_numbering+'">\n';
@@ -1054,7 +1096,7 @@ fdx_export_formatting()
           data +='<SmartType><Characters>';
 
           this.charcter.forEach(element => {
-            data +='<Character>'+element+'</Character>';
+            data +='<Character>'+element.character+'</Character>';
           });
 
           data +='</Characters>';
@@ -1071,6 +1113,7 @@ fdx_export_formatting()
 
           data += '<Locations>';
 
+          console.log(this.sluglinelocations);
           this.sluglinelocations.forEach(element => {
             data +='<Location>'+element+'</Location>';
           });
@@ -1082,16 +1125,17 @@ fdx_export_formatting()
           })
 
           data += '<TimesOfDay Separator=" - ">';
-          this.sluglinelocations.forEach(element => {
-            data +='<TimeOfDay>'+TimesOfDay+'</TimeOfDay>';
+          TimesOfDay.forEach(element => {
+            data +='<TimeOfDay>'+element+'</TimeOfDay>';
           });
+
           data += ' </TimesOfDay>';
 
 
           data += ' <Transitions> <Transition>CUT TO:</Transition> <Transition>FADE IN:</Transition> <Transition>FADE OUT</Transition> <Transition>FADE TO:</Transition> <Transition>DISSOLVE TO:</Transition> <Transition>BACK TO:</Transition> <Transition>MATCH CUT TO:</Transition> <Transition>JUMP CUT TO:</Transition> <Transition>FADE TO BLACK</Transition> </Transitions>';
 
         
-        data +='</SmartType>';
+         data +='</SmartType>';
 
      
 
@@ -1178,9 +1222,10 @@ fdx_export_formatting()
           data += ' </Narrator>';
           
           this.charcter.forEach(element => {
-            console.log(element);
-            data +='<Member Actor="Man 1" Character="'+element+'"/>';
+           // console.log(element);
+            data +='<Member Actor="Man 1" Character="'+element.character+'"/>';
           });
+
 
           data += '</Cast>';
 
@@ -1217,7 +1262,7 @@ fdx_export_formatting()
       
         data +='</FinalDraft>\n';
        
-        console.log(data);
+        //console.log(data);
 
         this.fdx_format=data;
 
