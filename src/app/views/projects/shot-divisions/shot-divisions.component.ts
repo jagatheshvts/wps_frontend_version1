@@ -141,6 +141,9 @@ export class ShotDivisionsComponent implements OnInit {
     "soap",
   ];
   shotScript: string;
+  shotContent: string;
+
+  @ViewChild('shotcontentdlg', { static: false }) private shotContentDlg;
 
   /**shot notes variable declaration */
   take: any = "";
@@ -583,7 +586,7 @@ export class ShotDivisionsComponent implements OnInit {
       }
     });
 
-    /* 
+    /*
     //Removing Header div from html content
     var el = document.createElement('div');
     el.innerHTML = this.EncryptService.get(environment.wpsEncryptKey, this.selectedSlugline['slugline_htmlcontent']);
@@ -837,12 +840,14 @@ export class ShotDivisionsComponent implements OnInit {
     }
   }
 
-  HighlightSD(count, event) {
+  HighlightSD(count, event, t) {
     // console.log("this is count event",count);
     this.removeHighlight();
     var mani=$("#" + count.startid).removeClass(`highlight`);
     var mani=$("#" + count.endid).removeClass(`highlight`);
     // console.log('this is rctifying the overlapping',mani)
+
+
 
     this.Highlightindex = count;
     // console.log("this is hari reference ",event);
@@ -858,7 +863,7 @@ export class ShotDivisionsComponent implements OnInit {
 
     /** Existing code for highlight */
 
-    /*  
+    /*
     var endid = count.endid;
      //var i = 0;
      var startcount = 0;
@@ -867,7 +872,7 @@ export class ShotDivisionsComponent implements OnInit {
      var title = "";
     this.getlines = this.selectedSlugline['slugline_body'];
      // console.log('Printing Each Sluglines: ',this.getlines)
- 
+
        this.getlines.forEach(function (value, index) {
          // console.log(startid,endid,value.div_id, value.offset_height);
          if (startid == value.div_id) {
@@ -882,7 +887,7 @@ export class ShotDivisionsComponent implements OnInit {
          // if (endid == value.div_id) {
          //     endcount = index;
          //   }
- 
+
        }); */
 
     /* for (var i = startcount; i <= endcount; i++) {
@@ -903,6 +908,7 @@ export class ShotDivisionsComponent implements OnInit {
       );
     }
     console.log("this is selected file reference",this.highlightBackground[randomIndex]);
+    this.displayShotContent(this.shotContentDlg, t);
     // console.log("this is starting Id",startid)
     // console.log("this is background",this.highlightBackground[randomIndex])
     // selectedEle.classList.add('highlight', this.highlightBackground[randomIndex]);
@@ -1814,7 +1820,7 @@ export class ShotDivisionsComponent implements OnInit {
             // debugger
             this.findShotDivision();
           });
-        /* 
+        /*
       let MainData = {
         // project_id: this.project_id,
         // document_id: this.document_id,
@@ -1841,6 +1847,14 @@ export class ShotDivisionsComponent implements OnInit {
       shotScript
     );
     this.modalService.open(content, { size: "lg", centered: true });
+  }
+
+  displayShotContent(content, shots) {
+    this.shotContent = this.EncryptService.get(
+      environment.wpsEncryptKey,
+      shots.shotScript
+    );
+    this.modalService.open(content, { size: "lg", centered: true, windowClass: 'shot-content-modal' });
   }
 
   openFormModal(sluglineid) {

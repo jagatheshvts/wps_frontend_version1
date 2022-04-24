@@ -30,7 +30,7 @@
           class="i-Share"></i>
       </button> -->
 
-      <!--       
+      <!--
       <button class="butcss1 cls" [matMenuTriggerFor]="menu">ooo</button>
       <mat-menu #menu="matMenu">
         <button mat-menu-item style="outline: none;" onclick="window.print()">print</button>
@@ -48,7 +48,7 @@
 <div class="col-md-12 row container-panel">
   <div class="col-md-9">
 
-    
+
     <div class="col-md-12 row" style="padding: 0; margin: 0;">
       <div class="main-content">
         <div appsidebarcontainer="" class="card chat-sidebar-container sidebar-container Headercss">
@@ -61,7 +61,7 @@
               </div>
               <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4" style="padding: 0px;padding-left: 0px;">
                   <!-- <span class="topheadshot headermargin float-left no-margin-top">{{this.sceneposition}}.{{this.sluglineposition}} &nbsp; {{selectedSlugline.slugline_heading.context.en}} &nbsp; {{selectedSlugline.slugline_heading.setting.en}} - {{selectedSlugline.slugline_heading.sequence.en}}</span>                   -->
-                  <span class="topheadshot headermargin float-left no-margin-top">{{selectedSceneList.scene_heading.numbering}}.{{selectedSlugline.slugline_heading.numbering}} &nbsp; {{selectedSlugline.slugline_heading.context.en}} &nbsp; {{selectedSlugline.slugline_heading.setting.en}} - {{selectedSlugline.slugline_heading.sequence.en}}</span>                  
+                  <span class="topheadshot headermargin float-left no-margin-top">{{selectedSceneList.scene_heading.numbering}}.{{selectedSlugline.slugline_heading.numbering}} &nbsp; {{selectedSlugline.slugline_heading.context.en}} &nbsp; {{selectedSlugline.slugline_heading.setting.en}} - {{selectedSlugline.slugline_heading.sequence.en}}</span>
                   <span class="text-italic font-12 semi-letter-spacing float-left clear-both text-grey-dark text-truncate" style="max-width: 400px;">{{selectedSluglineSynopsis}}</span>
               </div>
               <div class="col-lg-2 col-md-2 col-sm-2 col-xs-2" style="display: flex;">
@@ -97,7 +97,7 @@
               </div>
               <div class="col-lg-5 col-md-5 col-sm-5 col-xs-5" style="padding: 0px;padding-left: 0px;">
                   <!-- <span class="topheadshot headermargin float-left no-margin-top">{{this.sceneposition}}.{{this.sluglineposition}} &nbsp; {{selectedSlugline.slugline_heading.context.en}} &nbsp; {{selectedSlugline.slugline_heading.setting.en}} - {{selectedSlugline.slugline_heading.sequence.en}}</span>                   -->
-                  <span class="topheadshot headermargin float-left no-margin-top">{{selectedSceneList.scene_heading.numbering}}.{{selectedSlugline.slugline_heading.numbering}} &nbsp; {{selectedSlugline.slugline_heading.context.en}} &nbsp; {{selectedSlugline.slugline_heading.setting.en}} - {{selectedSlugline.slugline_heading.sequence.en}}</span>                  
+                  <span class="topheadshot headermargin float-left no-margin-top">{{selectedSceneList.scene_heading.numbering}}.{{selectedSlugline.slugline_heading.numbering}} &nbsp; {{selectedSlugline.slugline_heading.context.en}} &nbsp; {{selectedSlugline.slugline_heading.setting.en}} - {{selectedSlugline.slugline_heading.sequence.en}}</span>
                   <span class="text-italic font-12 semi-letter-spacing float-left clear-both text-grey-dark text-truncate" style="max-width: 400px;">{{selectedSluglineSynopsis}}</span>
               </div>
               <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3" style="display: flex;">
@@ -134,12 +134,12 @@
                   <span class="material-icons" *ngIf="totalSluglines > (slCurrIndex+1)" (click)="nextSlugline()">navigate_next</span>
                   <span class="material-icons disabled" *ngIf="(slCurrIndex+1) >= totalSluglines" >navigate_next</span>
               </div>
-                  
-              
-              
-              
 
-              
+
+
+
+
+
             </div>
           </div>
         </div>
@@ -148,7 +148,7 @@
 
 
 
-<!-- 
+<!--
     <div class="col-md-12 row" style="padding: 0; margin: 0;">
       <div class="main-content">
         <div appsidebarcontainer="" class="card chat-sidebar-container sidebar-container Headercss">
@@ -205,7 +205,7 @@
     <div class="screenplayContentDiv" [hidden]="!ScriptView" (mousedown)="removeHighlight()">
       <div class="SL_heads">
         <div *ngFor="let Title of listviewlines; let i = index">
-          <div class='cs_title' *ngIf="Title.shotFrom == 'Script'" (click)='HighlightSD(Title.ShotHighlight,$event)' [ngClass]="{ 'Highlight': i == Highlightindex }">
+          <div class='cs_title' *ngIf="Title.shotFrom == 'Script'" (click)='HighlightSD(Title.ShotHighlight,$event, Title)' [ngClass]="{ 'Highlight': i == Highlightindex }">
             {{Title.ShotHighlight.SD_title}}
           </div>
         </div>
@@ -228,7 +228,7 @@
         <div class="col-md-1">MOVEMENT</div>
         <div class="col-md-1">PREP(m)</div>
         <div class="col-md-1">SHOT(m)</div>
-         <div class="col-md-1"></div> 
+         <div class="col-md-1"></div>
       </div>
       <div class="card o-hidden" style="width:100%">
         <div id="id0" cdkDropList [cdkDropListData]="listviewlines" class="example-list hi" (cdkDropListDropped)="drop($event)" #div>
@@ -300,7 +300,7 @@
                 *ngIf="list.shotType.shottime !== ''">{{list.shotType.shottime}}(m)</label>
               </div>
               <div class="col-md-1" style="text-align: end;">
-                <span class="material-icons" ngbPopover="Delete" triggers="mouseenter:mouseleave" 
+                <span class="material-icons" ngbPopover="Delete" triggers="mouseenter:mouseleave"
                 style="color: #808080 !important;" (click)="openshotModal(i)">
                   delete_forever
                   </span>
@@ -450,7 +450,7 @@
                           <mat-option *ngFor="let TakeNo of TakeList; let indx = index;"   [value]="TakeNo.value">
                               {{TakeNo.value}}
                           </mat-option>
-                        
+
                       </mat-select>
                       <mat-error *ngIf="hasError('takecontroller', 'required')"></mat-error>
                     </mat-form-field>
@@ -462,14 +462,14 @@
                           <mat-option *ngFor="let memcard of memorycardList; let indx = index;" [value]="memcard.name">
                               {{memcard.name}}
                           </mat-option>
-                        
+
                       </mat-select>
                       <mat-error *ngIf="hasError('memorycontroller', 'required')"></mat-error>
                     </mat-form-field>
-                
+
                   </div>
 
-                  <div class="col-md-1" > 
+                  <div class="col-md-1" >
                     <span class="material-icons"  placement="top" ngbTooltip="Add Memord Card"
                     style="color: #808080 !important;cursor:pointer" (click)="Addmemorycard(AddMemoryCard)" >
                     add_box
@@ -480,17 +480,17 @@
                       <mat-form-field class="example-full-width matinput" style="width: 100%;">
                         <textarea  class="reference" autocomplete="off" formControlName="referencecontroller"   matInput placeholder="REFERENCE..." ng-required="true" name="reference"  cols="30" rows="4"  ></textarea>
                         <mat-error *ngIf="hasError('referencecontroller', 'required')"></mat-error>
-                      </mat-form-field> 
-                     
+                      </mat-form-field>
+
                   </div>
 
                   <div class="col-md-12">
                     <button ejs-class="btnclass btn btn-outline-secondary" [hidden]="!SaveTakeClick"   style="float:right" tooltip tooltip-placement="bottom" class="butcss1" (click)="saveshotnote()">Save</button>
                     <button ejs-class="btnclass btn btn-outline-secondary"  [hidden]="!UpdateTakeClick "  style="float:right" tooltip tooltip-placement="bottom" class="butcss1" (click)="Updateshotnote()">Update</button>
-              </div> 
+              </div>
           </div>
         </form>
-<!-- 
+<!--
         <div class="separator-breadcrumb border-top"></div>  -->
 
           <div class="row shotnotes">
@@ -502,12 +502,12 @@
                       <th>Reference</th>
                     </thead>
                     <tbody>
-                           
+
                               <tr  *ngFor="let shotnote of ShotNoteList; let i = index">
                                 <td>  {{shotnote.take}}   </td>
                                 <td>  {{shotnote.memorycard}}   </td>
                                 <td>   {{shotnote.reference}}  </td>
-                              </tr>  
+                              </tr>
                     </tbody>
               </table>
 
@@ -671,7 +671,7 @@
         </div>
       </div>
     </div>
-    
+
 
   </div>
   <div class="modal-footer">
@@ -689,5 +689,18 @@
   </div>
   <div class="modal-body">
     {{shotScript}}
-  </div>  
+  </div>
+</ng-template>
+
+<!-- Shot Script template view -->
+<ng-template #shotcontentdlg let-modal>
+  <div class="modal-header">
+    <span class="modal-title">Shot Script</span>
+    <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+  <div class="modal-body">
+    {{shotContent}}
+  </div>
 </ng-template>
