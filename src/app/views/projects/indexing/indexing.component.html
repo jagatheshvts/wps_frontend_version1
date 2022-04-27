@@ -1,64 +1,165 @@
-<!-- <div cdkDropList class="example-list" cdkDropListOrientation="horizontal" (cdkDropListDropped)="drop($event)">
-    <div class="example-box" *ngFor="let movie of names" cdkDrag>{{movie.name}}</div>
-</div> -->
+<div class="container-fluid">
+	<div class="col-md-12 row" >
+		<div class="col-md-7 breadcrumb">
+		 
+		  <i _ngcontent-kox-c126="" class="i-Computer-Secure nav-icon font-24 text-bold-md padding-9 border-grey grey-icon"></i>
+		  <ul>
+			
+			<li><a class="font-16 ">Slugline Indexing</a></li>
+		  </ul>
+		</div>
+		<div class="col-md-5 text-right custom-white-space" >
+			<button  style="    margin-right: 12px;" ejs-class="btnclass btn btn-outline-secondary" tooltip tooltip-placement="bottom" class="butcss1"
+			(click)="openPopupSave(Save)" >
+				Save
+			</button>
+			<button  ejs-class="btnclass btn btn-outline-secondary" (click)="openPopupReset(Reset)" tooltip tooltip-placement="bottom" class="butcss1"
+			 >
+				Reset
+			</button>
+		</div>
+	</div>
+</div>
 
 
-<!-- <div cdkDropList cdkDropListOrientation="horizontal" class="example-list" (cdkDropListDropped)="drop($event)">
-    <div class="example-box" *ngFor="let timePeriod of names" cdkDrag>{{timePeriod.name}}</div>
-  </div> -->
-  
+<!-- SCENE NOT CONSIDER CODE STARTING -->
 
-<!--THIS IS OLD CODE FOR DEFINITION-->
-<!-- <div  *ngFor="let movie of names;let indexvalue=index">
-    <div class="col-md-3">
-       <p> {{movie.name}} </p>
-    </div>
-    <div class="col-md-3">
-        <p *ngIf="indexvalue==1"> {{movie.name}} </p>
-    </div>
-    <div class="col-md-3">
-        <p *ngIf="indexvalue==2"> {{movie.name}} </p>
-    </div>
-    <div class="col-md-3">
-        <p *ngIf="indexvalue==3"> {{movie.name}} </p>
-    </div>
-</div> -->
-<!-- OLD CODE ENDING -->
-
-
-
-
-<!-- THIS IS COL CLASS CODE NOT WORKING FOR ME -->
-<!-- <div class="col">
-    <div class="col-md-3">this is first div</div>
-    <div class="col-md-3">this is second div</div>
-    <div class="col-md-3">this is third div</div>
-    <div class="col-md-3">this is fourth div</div>
-</div> -->
-<!-- THIS IS COL CODE ENDING -->
-
-
-<div _ngcontent-qyr-c18="" class="separator-breadcrumb border-top"> </div>
-<div cdkDropList style="min-height:210px;" class="flex-wrap" (cdkDropListDropped)="drop($event)">
-	<div _ngcontent-qyr-c18="" class="row col-md-12">
-		<div cdkDrag _ngcontent-qyr-c18="" class="col-lg-3 col-md-6 col-sm-6" *ngFor="let ell of sluglinesList;  let i = index">
-			<div _ngcontent-qyr-c18="" class="card card-icon-bg card-icon-bg-primary o-hidden mb-4">
-				<div _ngcontent-qyr-c18="" class="card-body text-center">
-					<!-- <div class="img-col">
-						<div class="stretchy-wrapper  imageRatio-0">
-							<mat-icon> category</mat-icon>
+<!-- <div cdkDropListGroup *ngFor="let sluglinesList of documentData"> -->
+	<!-- <div>
+		<h2>Sc.NO.{{sluglinesList.scene_heading.numbering}}</h2>
+			<div class=" example-container" >
+				<div cdkDropList [cdkDropListEnterPredicate]="dropListEnterPredicate" (cdkDropListDropped)="dropListDropped()"></div>
+			
+					<div cdkDropList *ngFor="let ell of done" [cdkDropListEnterPredicate]="dropListEnterPredicate" (cdkDropListDropped)="dropListDropped()">
+						<div cdkDrag class="example-box" (cdkDragMoved)="dragMoved($event)" >
+							<div class="col-md-12">
+								<p>SceneNo: {{ell}}</p>
+								<p style="font-weight: bold;" >SL.NO.{{ell.slugline_heading.numbering}}</p>
+							</div>
 						</div>
-					</div> -->
-					<div _ngcontent-qyr-c18="" class="content">
-						<p _ngcontent-qyr-c18="" class="text-muted mt-2 mb-0"> <strong>
-                            <a cdkDrag> SL.NO.{{ell.slugline_heading.numbering}}</a>
-                        </strong> </p>
-						<br>
-						<h5>49 Elements</h5>
-						<!-- <p>{{ell.elementlist.list}}</p> -->
 					</div>
+			
+			</div>
+			
+</div> -->
+
+ <!-- CODE ENDING -->
+
+<!-- <div cdkDropListGroup >
+	<div>
+		<h2>Sc.NO.1</h2>
+			<div class=" example-container" >
+				<div cdkDropList [cdkDropListEnterPredicate]="dropListEnterPredicate" (cdkDropListDropped)="dropListDropped()"></div>
+			
+					<div cdkDropList       [cdkDropListData]="todo"
+					*ngFor="let ell of todo" [cdkDropListEnterPredicate]="dropListEnterPredicate" (cdkDropListDropped)="dropListDropped()">
+						<div cdkDrag class="example-box" (cdkDragMoved)="dragMoved($event)" >
+							<div class="col-md-12">
+								<p>SceneNo: {{ell}}</p>
+								<p style="font-weight: bold;" >SL.NO.{{ell.slugline_heading.numbering}}</p>
+							</div>
+						</div>
+					</div>
+			
+			</div>
+			
+</div> -->
+
+<!-- MUTIPLE ARRAY DRAG AND DROP CODE STARING -->
+<!-- <div cdkDropListGroup class="">
+	<div *ngFor="let sluglinesList of documentData" class="example-container">
+	  <h2>SC.NO.{{sluglinesList.scene_heading.numbering}}</h2>
+  
+	  <div
+		cdkDropList
+		[cdkDropListData]="sluglinesList.scene_body"
+		class="example-list"
+		(cdkDropListDropped)="drop($event)">
+		<div class="example-box" *ngFor="let ell of sluglinesList.scene_body" cdkDrag>
+			<div class="container" >
+				<div class="col-lg-12">
+					<p style="font-size: smaller;">SL.NO.{{ell.slugline_heading.numbering}}</p>
+				</div> 
+			</div>
+		</div> 
+	  </div>
+	</div>
+  </div> -->
+<!-- MUTIPLE ARRAY DRAG AND DROP CODE ENDING -->
+<!-- <div > -->
+
+    <!-- <div class="example-container" cdkDropListGroup >
+        <div cdkDropList [cdkDropListEnterPredicate]="dropListEnterPredicate" (cdkDropListDropped)="dropListDropped()"></div>
+        <div cdkDropList *ngFor="let item of sluglinesList" [cdkDropListEnterPredicate]="dropListEnterPredicate" (cdkDropListDropped)="dropListDropped()">
+            <div cdkDrag class="example-box" (cdkDragMoved)="dragMoved($event)" (click)="onClick($event)"> {{ item.slugline_heading.numbering}} </div>
+        </div>
+    </div> -->
+
+
+<div #tableElement cdkDropListGroup>
+  <!-- Based on the width of template reference #tableElement' and item box width,
+       columns per row can be calculated and a items table matrix is initialized-->
+       
+  <div
+    fxLayout="row"
+    *ngFor="let itemsRow of getItemsTable(tableElement)"
+    cdkDropList
+    cdkDropListOrientation="horizontal"
+    [cdkDropListData]="itemsRow"
+    (cdkDropListDropped)="reorderDroppedItem($event)"
+  >
+    <!-- Component.reorderDroppedItem():
+         reorders table/view model, update input model, and resize table matrix-->
+    <div *ngFor="let item of itemsRow" cdkDrag>
+      <div class="drag-placeholder" *cdkDragPlaceholder></div>
+      <div fxLayoutAlign="center center" class="item-box">{{ item }}</div>
+    </div>
+  </div>
+</div>
+
+<!-- 
+    <div class="example-container" cdkDropListGroup>
+        <div *ngFor="let scene_num of scenesCountIndynamicData" >
+            <div cdkDropList [cdkDropListEnterPredicate]="dropListEnterPredicate" (cdkDropListDropped)="dropListDropped()"></div>
+            <div  *ngFor="let item of sluglinesList">
+                <div *ngIf="scene_num==item.sceneNo"     cdkDropList  [cdkDropListEnterPredicate]="dropListEnterPredicate" (cdkDropListDropped)="dropListDropped()">
+                    <div cdkDrag class="example-box" (cdkDragMoved)="dragMoved($event)" (click)="onClick($event)"> {{ item.slugline_heading.numbering}} </div>
+                </div>
+            </div>
+         </div>
+    </div> -->
+
+<!-- </div> -->
+
+
+<ng-template #Save   >
+	<div class="container"> 
+		<div  class="modal-header" style="border-bottom: none;">
+			<p class="psave">Sure! Do You Want Change Slugline Numbers && Save The Slugline Numbers ?</p>
+		</div>
+		<div>
+			<div class="row " >
+				<div class="col-sm-12 " >
+					
+					<button (click)="save()" class="butcss1 Okbutton">Ok</button>
+					<button (click)="Cancel()" class="butcss1 Cancelbutton">Cancel</button>
 				</div>
 			</div>
 		</div>
 	</div>
-</div>
+</ng-template>
+
+<ng-template #Reset   >
+	<div class="container">	
+		<div  class="modal-header" style="border-bottom: none;">
+			<p class="psave">Sure! Do You Want Reset?</p>
+		</div>
+		<div class="row " >
+			<div class="col-sm-12 " >
+				
+				<button (click)="reset()" class="butcss1 Okbutton">Ok</button>
+				<button (click)="Cancel()" class="butcss1 Cancelbutton">Cancel</button>
+			</div>
+		</div>
+	</div>
+</ng-template>
