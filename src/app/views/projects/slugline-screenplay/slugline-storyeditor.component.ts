@@ -9,9 +9,10 @@ import Quill from 'quill/dist/quill';
 import * as uuid from 'uuid';
 import * as $ from 'jquery';
 import 'quill-mention';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
- import { SluglineRevisionModalComponent } from './slugline-revision-modal/slugline-revision-modal.component';
+import { NgbModal,ModalDismissReasons } from '@ng-bootstrap/ng-bootstrap';
+import { SluglineRevisionModalComponent } from './slugline-revision-modal/slugline-revision-modal.component';
 import { SluglineEditorComponent } from './slugline-editor.component';
+import { BreakdownService } from '@app/shared/services/breakdown.service';
 
 // import { Observable } from 'rxjs/Observable';
 import { interval } from 'rxjs';
@@ -22,6 +23,7 @@ import {
   IChildItem
 } from '@app/shared/services/navigation.service';
 import { ShotDivisonService } from '@app/shared/services/shotdivision.service';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
 
 
 var Keyboard = Quill.import('modules/keyboard');
@@ -136,6 +138,29 @@ export class SluglineStoryeditorComponent {
   document_id: string = "";
   project_name: string = "";
   document_name: string = "";
+  CreateSluglineForm: FormGroup;
+  
+  modalReference1: any;
+  closeResult = "";
+  AllSceneCount: any = [];
+  allScenesList: any = [];
+  selectedSceneId:any;
+  isSubmitBtnDisabled: boolean= false;
+
+  selectedscene:any;
+  selectedslugline:any;
+
+selectedSceneDetails: any;
+selectedSceneList: any;
+sluglinesList: any;
+AllSluglineCharacters: any;
+selectedSlugline: any;
+
+testindex: 0;
+compscenes:any;
+dbScenesObject:any;
+scenesList:any;
+static viewscenenum: any;
 
   static cursorPos = 0;
   static isProcessPopup = false;
@@ -218,7 +243,6 @@ export class SluglineStoryeditorComponent {
     this.fetchDocumentById();
 
     this.navigationService.publishNavigationChange(this.project_id, this.document_id);
-
     /*var encrypted = this.EncryptService.set(environment.wpsEncryptKey, 'password@123456');
     var decrypted = this.EncryptService.get(environment.wpsEncryptKey, encrypted);
 
@@ -228,6 +252,17 @@ export class SluglineStoryeditorComponent {
     // interval(30000).subscribe(x => {
       // this.saveScenes();
     // }); 
+
+
+    this.GetBreakdownData();
+
+    this.fetchScenes();
+
+    this.CreateSluglineForm=new FormGroup({
+      GetSceneId: new FormControl('',[Validators.required]),
+      GetSluglineId:new FormControl('',[Validators.required])
+    });
+
   }
 
   fetchDocumentById() {
@@ -254,7 +289,8 @@ export class SluglineStoryeditorComponent {
     private navigationService: NavigationService,
     private EncryptService: EncrDecrService,
     private SluglineEditorComponent: SluglineEditorComponent,
-    private shotdivisionsService: ShotDivisonService
+    private shotdivisionsService: ShotDivisonService,
+    private BreakdownService: BreakdownService
   ) {
 
     SluglineStoryeditorComponent.BlotTypes = {
@@ -514,8 +550,9 @@ export class SluglineStoryeditorComponent {
     this.focused = false
     this.blured = true
   }
-
+  quillediter:any;
   editorCreated(quill) {
+    this.quillediter=quill;
     // tslint:disable-next-line:no-console
     // console.log('editor-created', quill);
     // console.log("Printing Sceenes Objects: ",this.scenesObject);
@@ -531,6 +568,8 @@ export class SluglineStoryeditorComponent {
         this.scriptEditable = true;
       //}
       this.moduleInnerLoading = false;
+      
+    //  this.HideShowEditer();
     },1000);
 
     
@@ -1297,10 +1336,10 @@ export class SluglineStoryeditorComponent {
         } else {
           switch (currentBlot) {
 
-            // case SluglineStoryeditorComponent.BlotTypes.scenetitle.name:
-            //   nextBlot = SluglineStoryeditorComponent.BlotTypes.slugline.name;
-            //   popupType = SluglineStoryeditorComponent.popupTypes.SluglineType.name;
-            //   break;
+            case SluglineStoryeditorComponent.BlotTypes.scenetitle.name:
+              nextBlot = SluglineStoryeditorComponent.BlotTypes.slugline.name;
+              popupType = SluglineStoryeditorComponent.popupTypes.SluglineType.name;
+              break;
 
             case SluglineStoryeditorComponent.BlotTypes.note.name:
               nextBlot = SluglineStoryeditorComponent.BlotTypes.slugline.name;
@@ -1662,7 +1701,7 @@ export class SluglineStoryeditorComponent {
     _this.setCursorPosition(quillEditor, true, index);
   }
   static autosetSluglineNumbers = function (quillEditor, renumber = '') {
-    //console.log('ScriptingModule.prototype.autosetSluglineNumbers');
+    console.log('ScriptingModule.prototype.autosetSluglineNumbers');
     var _this = SluglineStoryeditorComponent;
     var isLocked, isLockedFirst;
     if (renumber) {//sort based on numbers
@@ -1682,7 +1721,7 @@ export class SluglineStoryeditorComponent {
   };
 
   static setNumericalSluglineNumbers = function (quillEditor) {
-    //console.log('setNumericalSluglineNumbers');
+   
     /*if (_this.isScriptLockedFirst) {
         return;
     }*/
@@ -1823,8 +1862,9 @@ export class SluglineStoryeditorComponent {
   }
 
   static processEmptySluglineNumber = function (_this, next) {
-    //console.log("processEmptySluglineNumber function called==>");
-    var node, i = 0, j = 0, k = 0,
+   
+    var k=SluglineStoryeditorComponent.viewscenenum-1;
+    var node, i = 0, j = 0,
       ch = _this.editor.scroll.children,
       l = ch && ch.length > 0 ? ch.length : 0;
     var parentSceneNumber;
@@ -1833,30 +1873,32 @@ export class SluglineStoryeditorComponent {
         if (!node) {
           break;
         }
-        //console.log(node);
-        // if (SluglineStoryeditorComponent.getBlotType(node) === SluglineStoryeditorComponent.BlotTypes.slugline.value && parentSceneNumber != "" && parentSceneNumber != undefined) {
-        //   var s = SluglineStoryeditorComponent.getSluglineNumber(node.domNode, node), sn;
-        //   sn = j + 1;
-        //   //console.log("Parent Scene Numbering==>", parentSceneNumber, "Slugline Numbering==>", sn);
-        //   node.domNode.setAttribute("data-sceneslugnumber", parentSceneNumber + "." + sn);//scene slugline number - 1.1,2.2 - concat scene number and slugline number
-        //   node.domNode.removeAttribute("data-scenetitle");
-        //   node.domNode.dataset.sceneslugnumber = parentSceneNumber + "." + sn;
-        //   if (next(node, s, sn)) {
-        //     break;
-        //   }
-        //   j++;
-        // } else
+     
+        if (SluglineStoryeditorComponent.getBlotType(node) === SluglineStoryeditorComponent.BlotTypes.slugline.value && parentSceneNumber != "" && parentSceneNumber != undefined) {
+         console.log('test');
+          var s = SluglineStoryeditorComponent.getSluglineNumber(node.domNode, node), sn;
+          sn = j + 1;
+          console.log("Parent Scene Numbering==>", parentSceneNumber, "Slugline Numbering==>", sn);
+          node.domNode.setAttribute("data-sceneslugnumber", parentSceneNumber + "." + sn);//scene slugline number - 1.1,2.2 - concat scene number and slugline number
+          node.domNode.removeAttribute("data-scenetitle");
+          node.domNode.dataset.sceneslugnumber = parentSceneNumber + "." + sn;
+          if (next(node, s, sn)) {
+            break;
+          }
+          j++;
+        } else
          if (SluglineStoryeditorComponent.getBlotType(node) === SluglineStoryeditorComponent.BlotTypes.scenetitle.value) {
+          console.log(k);
           var s = SluglineStoryeditorComponent.getSluglineNumber(node.domNode, node), sn;
           sn = k + 1;
           parentSceneNumber = sn;
-          //console.log("Parent Scene Numbering==>", parentSceneNumber, "Slugline Numbering==>", sn);
+          console.log("Parent Scene Numbering==>", parentSceneNumber, "Slugline Numbering==>", sn);
           node.domNode.removeAttribute("data-sceneslugnumber");
           node.domNode.removeAttribute("data-slugline");
           if (next(node, s, sn)) {
             break;
           }
-          k++;
+           k++;
         } else {
           node.domNode.removeAttribute("data-scenetitle");
           node.domNode.removeAttribute("data-sceneslugnumber");
@@ -2693,12 +2735,182 @@ export class SluglineStoryeditorComponent {
     // () => console.info('OK');
 
   }
-
-  create_slugline()
+  
+  create_slugline(CreateNewSlugline)
   {
-    this.SluglineEditorComponent.CreateSluglinePopup();   
+    this.selectedscene="";
+    this.selectedslugline="";
+
+    this.modalReference1 = this.modalService.open(CreateNewSlugline, {
+      ariaLabelledBy: "modal-basic-title",
+      size: "lg",
+    });
+    this.modalReference1.result.then(
+      (result) => {
+        this.closeResult = `Closed with: ${result}`;
+      },
+      (reason) => {
+        this.closeResult = `Dismissed ${this.getDismissReason(reason)}`;
+      }
+    );
   }
 
+
+
+  private getDismissReason(reason: any): string {
+    if (reason === ModalDismissReasons.ESC) {
+      return "by pressing ESC";
+    } else if (reason === ModalDismissReasons.BACKDROP_CLICK) {
+      return "by clicking on a backdrop";
+    } else {
+      return `with: ${reason}`;
+    }
+  }
+
+  HideShowEditer(obj)
+  {
+    SluglineStoryeditorComponent.viewscenenum=obj;
+    console.log(SluglineStoryeditorComponent.viewscenenum);
+
+    // if((this.selectedscene == "" && this.selectedslugline == "") || (this.selectedscene == undefined && this.selectedslugline == undefined))
+    // {
+    //   console.log('disable');
+    //    this.quillediter.disable(); /* DISABLE ENTIRE EDITOR - RESTRICT TO MAKE CHANGES IF THE SCRIPT IS LOCKED */
+    //    this.scriptEditable = false;
+    //   //  this.isSubmitBtnDisabled = true;
+    // }else{
+      console.log('focus');
+     // this.quillediter.classList.remove('ql-disabled'); 
+      this.quillediter.focus();
+      this.scriptEditable = true;
+    //}
+  }
+
+  
+GetBreakdownData() {
+  const user = this.authService.userValue;
+  let businessId = user.id;
+  // let businessId ='5f65f1dbd07bec2f09f10ac3';  
+  console.log(businessId);
+  //let businessId ='Test17Oct2020';
+  //"5f70c1a22712e3252e8190be", "5f7acfd016b3442212751351"
+  //this.BreakdownService.FetchSceneNameList("5f70c1a22712e3252e8190be", "5f90df22e208ec2826f14df0", businessId)
+  this.BreakdownService.FetchSceneNameList(this.project_id, this.document_id)
+    // this.BreakdownService.FetchSceneNameList("5f72d12c758caa01ed17a35e", "5f87eaf8ae92932dd807e7e7", businessId)
+    .subscribe(
+      data => {
+        console.log('GetBreakdownData', data);
+        if (data.success == true) {
+          let count = data.scenesList.length;
+          if (count > 0) {
+            let dbScenesObject = data.scenesList[count - 1];
+            var allScenesList;
+            try {
+              allScenesList = JSON.parse(dbScenesObject.scenesNameList);
+            } catch (e) {
+              allScenesList = dbScenesObject.scenesNameList;
+            }
+
+            // console.log('all scene list',allScenesList);
+            this.AllSceneCount = allScenesList;
+
+
+            // for (let [key, sceneObject] of Object.entries(allScenesList)) {
+            //   this.allScenesList.push({ value: sceneObject['sceneId'], viewValue: sceneObject['sceneName'] });
+            //   if (!this.selectedSceneId) {
+            //     this.selectedSceneId = sceneObject['sceneId'];
+            //     //To-do: call API to get scene details
+            //     console.log('selctetd scene id',this.selectedSceneId);
+            //   }
+            // }
+          }
+
+        }
+      }
+    );
+}
+
+
+Closesluglinepopup() {
+  console.log('tseting',SluglineStoryeditorComponent.viewscenenum);
+  this.modalReference1.close();
+}
+
+public sceneChange(selectedSceneId: any) {
+  //console.log("Scene changed==>", selectedSceneId);
+  this.selectedSceneId = selectedSceneId;
+  // console.log(this.selectedSceneId);
+ // this.moduleInnerLoading = true;
+  //To-do: call API to get scene details
+  this.GetSceneInfo(0);
+}
+
+
+
+
+GetSceneInfo(index) {
+            if (this.scenesList != undefined) {
+              if (this.scenesList.length > 0) {
+                for (let [key, sceneObject] of Object.entries(this.scenesList)) {
+                  if(sceneObject['scene_id']==this.selectedSceneId)
+                  {
+                    //console.log(sceneObject['scene_body']);
+                    this.selectedSceneList = sceneObject;
+                    this.sluglinesList = sceneObject['scene_body'];
+                  }
+                }
+              }
+            } 
+
+}
+
+
+fetchScenes() {
+  this.moduleInnerLoading = true;
+  const user = this.authService.userValue;
+  let businessId = user.id;
+  this.projectService.fetchScenes(this.project_id, this.document_id)
+    .subscribe(
+      data => {
+        //console.log("test:", data);
+        if (data.success == true) {
+          let count = data.scenesList.length;
+          this.compscenes = data.scenesList;
+          if (count > 0) {
+            let dbScenesObject = data.scenesList[count - 1];
+            let scenesList;
+         
+            try {
+              scenesList = JSON.parse(dbScenesObject.scenesList);
+            } catch (e) {
+              scenesList = dbScenesObject.scenesList;
+            }
+            this.dbScenesObject = dbScenesObject;
+            this.scenesList = scenesList;
+            this.compscenes = scenesList;
+          }
+        }
+        this.moduleInnerLoading = false;
+      });
+}
+
+
+
+CreateNewSluglineID = () =>{
+ // console.log("scene id and slugline id for create new slugline",this.CreateSluglineForm.value);
+  this.selectedscene=this.selectedSceneList.scene_heading.numbering;
+  SluglineStoryeditorComponent.viewscenenum=this.selectedSceneList.scene_heading.numbering;
+
+  var scene_head=this.selectedSceneList.scene_heading.content.en;
+  this.selectedslugline=this.CreateSluglineForm.value.GetSluglineId;
+
+  var scene_div_id=this.selectedSceneList.scene_heading.div_id;
+ 
+
+  this.Closesluglinepopup();
+  this.SluglineEditorComponent.CreateScene(this.selectedscene,this.selectedslugline,scene_head,scene_div_id);
+  this.HideShowEditer(this.selectedSceneList.scene_heading.numbering);
+}
 
   // exportscenes() {  
 
