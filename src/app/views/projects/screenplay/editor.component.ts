@@ -81,7 +81,7 @@ export class EditorComponent implements OnInit, AfterViewChecked {
     this.Activatedroute.paramMap.subscribe(params => {
       this.project_id = params.get('project_id');
       this.document_id = params.get('document_id');      
-      
+      // alert("this is ngoninit first page")
       this.fetchDocumentById();
       
       // setTimeout(x => { 
@@ -152,6 +152,7 @@ export class EditorComponent implements OnInit, AfterViewChecked {
     .subscribe(
       data => {
         // alert();
+        // alert("this is ngoninit first function")
           this.documentData = data.response;
           console.log("this is slugline list",this.documentData)
           this.documentLockStatus = data.response.lockstatus;
@@ -179,6 +180,7 @@ export class EditorComponent implements OnInit, AfterViewChecked {
       .subscribe(
         data => {
           //console.log("test:", data);
+          // alert("this is ngoninit second function")
           if (data.success == true) {
             let count = data.scenesList.length;
             this.compscenes = data.scenesList;

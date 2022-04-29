@@ -94,12 +94,9 @@
             <div cdkDrag class="example-box" (cdkDragMoved)="dragMoved($event)" (click)="onClick($event)"> {{ item.slugline_heading.numbering}} </div>
         </div>
     </div> -->
+<!-- SINDHUJA WORKING CODE START -->
 
-
-<div #tableElement cdkDropListGroup>
-  <!-- Based on the width of template reference #tableElement' and item box width,
-       columns per row can be calculated and a items table matrix is initialized-->
-       
+<!-- <div #tableElement cdkDropListGroup>
   <div
     fxLayout="row"
     *ngFor="let itemsRow of getItemsTable(tableElement)"
@@ -108,30 +105,32 @@
     [cdkDropListData]="itemsRow"
     (cdkDropListDropped)="reorderDroppedItem($event)"
   >
-    <!-- Component.reorderDroppedItem():
-         reorders table/view model, update input model, and resize table matrix-->
+   
     <div *ngFor="let item of itemsRow" cdkDrag>
       <div class="drag-placeholder" *cdkDragPlaceholder></div>
       <div fxLayoutAlign="center center" class="item-box">{{ item }}</div>
     </div>
   </div>
+</div> -->
+<!-- SINDHUJA WORKING CODE END -->
+
+
+    
+<div class="example-container" cdkDropListGroup>
+	<div cdkDropList [cdkDropListEnterPredicate]="dropListEnterPredicate" (cdkDropListDropped)="dropListDropped(LastIndexChange)"></div>
+	<div cdkDropList *ngFor="let item of sluglinesList" [cdkDropListEnterPredicate]="dropListEnterPredicate" (cdkDropListDropped)="dropListDropped(LastIndexChange)">
+		<div cdkDrag class="example-box" (cdkDragMoved)="dragMoved($event)" (click)="onClick($event)"> 
+            <div class="col-md-12">
+                <p>SC.NO.{{item.sceneNo}}</p>
+                <p>SL.NO{{item.slugline_heading.numbering}}</p>
+            </div>
+
+        </div>
+	</div>
 </div>
 
-<!-- 
-    <div class="example-container" cdkDropListGroup>
-        <div *ngFor="let scene_num of scenesCountIndynamicData" >
-            <div cdkDropList [cdkDropListEnterPredicate]="dropListEnterPredicate" (cdkDropListDropped)="dropListDropped()"></div>
-            <div  *ngFor="let item of sluglinesList">
-                <div *ngIf="scene_num==item.sceneNo"     cdkDropList  [cdkDropListEnterPredicate]="dropListEnterPredicate" (cdkDropListDropped)="dropListDropped()">
-                    <div cdkDrag class="example-box" (cdkDragMoved)="dragMoved($event)" (click)="onClick($event)"> {{ item.slugline_heading.numbering}} </div>
-                </div>
-            </div>
-         </div>
-    </div> -->
 
-<!-- </div> -->
-
-
+<!-- SLUGLINE NUMBER SAVE POPUP -->
 <ng-template #Save   >
 	<div class="container"> 
 		<div  class="modal-header" style="border-bottom: none;">
@@ -148,6 +147,7 @@
 		</div>
 	</div>
 </ng-template>
+<!-- SLUGLINE AND SCENE NUMBER RESET POPUP -->
 
 <ng-template #Reset   >
 	<div class="container">	
@@ -163,3 +163,26 @@
 		</div>
 	</div>
 </ng-template>
+
+<!-- SCENE LAST INDEX OR FIRST INDEX SUFFLE POPUP -->
+
+<ng-template #LastIndexChange>
+	<div class="container">	
+		<div  class="modal-header" style="border-bottom: none;">
+			<p class="psave">Which Scene You Want To Add This Slugline</p>
+		</div>
+		<div class="row " >
+			<div class="col-sm-12 " >
+				<div *ngIf="nextButton">
+					<button (click)="nextScene()" class="butcss1 Cancelbutton">next</button>
+					<button (click)="currentScene()" class="butcss1 Okbutton">Current</button>
+				</div>
+				<div *ngIf="cancelButton">
+					<button (click)="currentScene()" class="butcss1 Cancelbutton">Current</button>
+					<button (click)="previousScene()" class="butcss1 Okbutton">Previous</button>
+				</div>
+			</div>
+		</div>
+	</div>
+</ng-template>
+

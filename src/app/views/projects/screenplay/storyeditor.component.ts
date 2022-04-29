@@ -979,7 +979,7 @@ export class StoryeditorComponent {
             sluglineBodyTempArray.push(tempBodyTypeJson); //start
             if (blockType == "character") {
               let characterName = domNodeObject.innerHTML.replace(/(<([^>]+)>)/gi, "").toLowerCase();
-              console.log("Printing CharacterName: ", characterName);
+              // console.log("Printing CharacterName: ", characterName);
               if (!characterName.toLocaleLowerCase().includes('(v.o.)') && !characterName.toLocaleLowerCase().includes('(vo)')) { 
                 if (sluglineCharacterTempArray.indexOf(characterName) === -1) {
                   sluglineCharacterTempArray.push(characterName);
@@ -1082,6 +1082,7 @@ export class StoryeditorComponent {
   }
   saveScenes() {
     const quill = this.editorInstance.quillEditor;
+    console.log('this is quill editor',quill)
     this.generateJsonObject(quill, this.EncryptService);
     //console.log("DB Scene Object", this.scenesObject);
     //console.log("Generated Scene Object", this.generatedSceneJsonObject);

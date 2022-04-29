@@ -533,5 +533,12 @@ updatebusiness_settings(MainData) {
             return responseData;
             }));
     }
+    updateSluglineNumbersIndexing(documentId,documentDetails){
+        console.log('enter project service')
+        return this.http.put<any>(`${environment.apiUrl}/document/updateSluglineNumbersIndexing`,{documentId:documentId,documentDetails:documentDetails})
+        .pipe(map(responsedata =>{
+            return responsedata;
+        }))
+    }
 
 }
