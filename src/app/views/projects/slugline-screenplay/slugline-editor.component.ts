@@ -1,21 +1,16 @@
 import { Component, OnInit, ViewChild, AfterViewChecked } from '@angular/core';
-
 import { ProjectService } from '@app/shared/services/project.service';
-
 import { AuthService } from '@app/shared//services/auth.service';
-
 import { ToastrService } from 'ngx-toastr';
-
 import { EncrDecrService } from '@app/shared/services/encrypt.service';
 import { Router, ActivatedRoute } from '@angular/router';
 import { environment } from '../../../../environments/environment';
 import { DatePipe } from '@angular/common';
-
 import { ComponentCanDeactivate } from '@app/shared/helpers/pending-changes.guard';
 import { HostListener } from '@angular/core';
 import { Observable } from 'rxjs/Observable';
 import { interval } from 'rxjs';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModal,ModalDismissReasons } from '@ng-bootstrap/ng-bootstrap';
 import { exit } from 'process';
 import * as $ from 'jquery';
 import * as uuid from 'uuid';
@@ -23,12 +18,13 @@ import * as uuid from 'uuid';
 // import html2canvas from 'html2canvas'; 
 import { ShotDivisonService } from '@app/shared/services/shotdivision.service';
 
-
 import { saveAs } from 'file-saver';
 import { HttpClient } from '@angular/common/http';
-
 import { SluglineStoryeditorComponent } from './slugline-storyeditor.component';
 import { SluglineRevisionModalComponent } from './slugline-revision-modal/slugline-revision-modal.component';
+import { FormControl,Validators } from '@angular/forms';
+import { NavigationService, IMenuItem, IChildItem } from '@app/shared/services/navigation.service';
+
 
 declare var $: any;
 
@@ -60,6 +56,7 @@ export class SluglineEditorComponent implements OnInit,AfterViewChecked {
   BindImport: string = "";
   firstFileImport: boolean = true;
 
+
   documentData: any = [];
   documentLockStatus: any = "";
 
@@ -75,7 +72,9 @@ export class SluglineEditorComponent implements OnInit,AfterViewChecked {
     private Activatedroute: ActivatedRoute,
     private EncryptService: EncrDecrService,
     private shotdivisionsService: ShotDivisonService,
-    private http: HttpClient
+    private http: HttpClient,
+  
+    private navigationService: NavigationService,
     // private mySubscription: Subscription
   ) {
 
@@ -92,7 +91,8 @@ export class SluglineEditorComponent implements OnInit,AfterViewChecked {
       
     this.fetchDocumentById();
 
-    this.fetchScenes();
+    //this.fetchScenes();
+    this.OpenSluglineEditor();
   }
 
 
@@ -162,6 +162,29 @@ export class SluglineEditorComponent implements OnInit,AfterViewChecked {
     );
   }
 
+  OpenSluglineEditor()
+  {
+    this.moduleInnerLoading = true;
+    var divID = uuid.v4();
+    //console.log("Fetch scenes Editor Content==>", '3');
+
+    // this.editorContent = '<div class="divblottype_6" id="' + divID + '" data-block="scenetitle" data-scenetitle="1"><br></div>';
+    // console.log(this.editorContent);
+    this.loadEditor = true;
+    this.moduleInnerLoading = false;
+
+  }
+
+
+  CreateScene(scene_id,slugline_id,scene_head,scene_div_id)
+  {
+    // alert(scene_id);
+    // alert(slugline_id);
+    // alert(scene_head);
+    // var divID = uuid.v4();
+    this.editorContent = '<div class="divblottype_6" id="' + scene_div_id + '" data-block="scenetitle" data-scenetitle="'+scene_id+'">'+scene_head+'<br></div><br>';
+    console.log(this.editorContent);
+  }
 
   fetchScenes() {
     this.moduleInnerLoading = true;
@@ -214,7 +237,8 @@ export class SluglineEditorComponent implements OnInit,AfterViewChecked {
                   this.editorContent = '<div class="divblottype_6" id="' + divID + '" data-block="scenetitle" data-scenetitle="1"><br></div>';
                 }
 
-              } else {
+              } else
+               {
                 var divID = uuid.v4();
                 //console.log("Fetch scenes Editor Content==>", '2');
 
@@ -608,10 +632,9 @@ export class SluglineEditorComponent implements OnInit,AfterViewChecked {
     }, 100);   
   }
 
-  CreateSluglinePopup()
-  {
-    alert('open popup');
-  }
+
+
+  
 
   /* 
   downloadPdf() {

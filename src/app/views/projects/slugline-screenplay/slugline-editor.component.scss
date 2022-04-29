@@ -1,2 +1,11 @@
 .custom-padding { padding: 1rem 1rem; }
 .hidden { display: none; }
+
+::ng-deep { .cdk-global-overlay-wrapper, .cdk-overlay-container { 
+    z-index: 99999!important; 
+  }
+ }
+
+  .cdk-global-overlay-wrapper, .cdk-overlay-container {
+    z-index: 99999 !important;
+  }

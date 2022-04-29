@@ -9,6 +9,18 @@
   :host ::ng-deep #toolbar .buttonCustomClass:hover {
   border-bottom: 4px solid #0095fc;
   }
+
+  :host ::ng-deep #toolbar .buttonCustomClass1 {
+    height: auto;
+    width: 8%;
+    outline: none;
+    box-shadow: none;
+    font-size: 22px;
+    padding: 5px 0px;
+  }
+  :host ::ng-deep #toolbar .buttonCustomClass1:hover {
+  border-bottom: 4px solid #0095fc;
+  }
   
   :host ::ng-deep #toolbar .ql-active {
       border-bottom: 4px solid #0095fc;
@@ -149,12 +161,12 @@
   
   .close {
     padding: 6px 13px 6px 13px !important;
-    background-color: #0095fc !important;
+    // background-color: #0095fc !important;
     outline: none !important;
     border: none !important;
     border-radius: 4px !important;
     width: max-content !important;
-    color: white !important;
+    // color: white !important;
     outline: none !important;
    border: none !important;
    float: none !important;
