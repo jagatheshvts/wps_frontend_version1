@@ -697,7 +697,7 @@ export class ShotDivisionsComponent implements OnInit {
   }
 
   showSelectedText(event: MouseEvent | TouchEvent, isReCalculate?: boolean) {
-    console.log("this is hari reference");
+    console.log("Event checking",event);
     this.removeHighlight();
     getlabelarr = {};
     labels = [];
@@ -714,6 +714,7 @@ export class ShotDivisionsComponent implements OnInit {
     var totalcount = 0;
 
     var target = $(".ql-editor");
+    console.log("this is target",target)
     var taggingClass = ".sceneTaggingSelector";
     this.sceneWrapper = target.find(".scene-wrapper");
     //if is click inside an tagging-selector popover or on a span that is already element return
@@ -833,7 +834,7 @@ export class ShotDivisionsComponent implements OnInit {
         classAttr.split(" ").forEach((attr) => {
           if (this.highlightBackground.indexOf(attr) > -1) {
             selectedEle.removeClass(attr);
-            console.log("this is selected file",attr)
+            // console.log("this is selected file",attr)
           }
         });
       }
@@ -1181,7 +1182,7 @@ export class ShotDivisionsComponent implements OnInit {
   }
 
   createTaggingSelector(text, range) {
-    console.log("this is hari finding");
+    console.log("this is finding from popup in shot list schedule");
     const user = this.authService.userValue;
     let userId = user.id;
     //console.log(range, sceneElement, id, type);

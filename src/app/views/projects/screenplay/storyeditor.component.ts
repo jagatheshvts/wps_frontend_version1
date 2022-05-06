@@ -745,7 +745,7 @@ export class StoryeditorComponent {
     var sceneId, sluglineId;
 
     ch.forEach((node)=> {
-      //console.log(node);
+      // console.log('this is reference quil editoer',node);
       var domNodeObject = node.domNode;
       //console.log(domNodeObject);
       if (domNodeObject) {
@@ -1012,6 +1012,7 @@ export class StoryeditorComponent {
           sluglineHTMLTempString += domNodeObject.outerHTML;
         }
         sceneTitleHTMLTempString += domNodeObject.outerHTML;
+        console.log('this is scene html cotent',sceneTitleHTMLTempString)
       }
     });
     sluglineTempObject["slugline_body"] = sluglineBodyTempArray;
@@ -1082,7 +1083,6 @@ export class StoryeditorComponent {
   }
   saveScenes() {
     const quill = this.editorInstance.quillEditor;
-    console.log('this is quill editor',quill)
     this.generateJsonObject(quill, this.EncryptService);
     //console.log("DB Scene Object", this.scenesObject);
     //console.log("Generated Scene Object", this.generatedSceneJsonObject);

@@ -1,10 +1,16 @@
+<div class="module-loader" *ngIf="moduleInnerLoading">
+	<div class="spinner spinner-bubble spinner-bubble-primary mr-3"></div>
+  </div>
+
+
 <div class="container-fluid">
 	<div class="col-md-12 row" >
 		<div class="col-md-7 breadcrumb">
 		 
 		  <i _ngcontent-kox-c126="" class="i-Computer-Secure nav-icon font-24 text-bold-md padding-9 border-grey grey-icon"></i>
 		  <ul>
-			
+			<li><a class="font-16 blue-txt" href="{{'../../#/projects/' + project_id + '/documents;data=WritePlan'}}">{{project_name}}</a></li>
+			<li><a class="font-16 blue-txt" href="{{'../../#/projects/' + project_id + '/documents/' + document_id + '/screenplay'}}" title="">{{document_name}}</a></li>
 			<li><a class="font-16 ">Slugline Indexing</a></li>
 		  </ul>
 		</div>
@@ -17,112 +23,21 @@
 			 >
 				Reset
 			</button>
+			
 		</div>
 	</div>
 </div>
 
 
-<!-- SCENE NOT CONSIDER CODE STARTING -->
 
-<!-- <div cdkDropListGroup *ngFor="let sluglinesList of documentData"> -->
-	<!-- <div>
-		<h2>Sc.NO.{{sluglinesList.scene_heading.numbering}}</h2>
-			<div class=" example-container" >
-				<div cdkDropList [cdkDropListEnterPredicate]="dropListEnterPredicate" (cdkDropListDropped)="dropListDropped()"></div>
-			
-					<div cdkDropList *ngFor="let ell of done" [cdkDropListEnterPredicate]="dropListEnterPredicate" (cdkDropListDropped)="dropListDropped()">
-						<div cdkDrag class="example-box" (cdkDragMoved)="dragMoved($event)" >
-							<div class="col-md-12">
-								<p>SceneNo: {{ell}}</p>
-								<p style="font-weight: bold;" >SL.NO.{{ell.slugline_heading.numbering}}</p>
-							</div>
-						</div>
-					</div>
-			
-			</div>
-			
-</div> -->
-
- <!-- CODE ENDING -->
-
-<!-- <div cdkDropListGroup >
-	<div>
-		<h2>Sc.NO.1</h2>
-			<div class=" example-container" >
-				<div cdkDropList [cdkDropListEnterPredicate]="dropListEnterPredicate" (cdkDropListDropped)="dropListDropped()"></div>
-			
-					<div cdkDropList       [cdkDropListData]="todo"
-					*ngFor="let ell of todo" [cdkDropListEnterPredicate]="dropListEnterPredicate" (cdkDropListDropped)="dropListDropped()">
-						<div cdkDrag class="example-box" (cdkDragMoved)="dragMoved($event)" >
-							<div class="col-md-12">
-								<p>SceneNo: {{ell}}</p>
-								<p style="font-weight: bold;" >SL.NO.{{ell.slugline_heading.numbering}}</p>
-							</div>
-						</div>
-					</div>
-			
-			</div>
-			
-</div> -->
-
-<!-- MUTIPLE ARRAY DRAG AND DROP CODE STARING -->
-<!-- <div cdkDropListGroup class="">
-	<div *ngFor="let sluglinesList of documentData" class="example-container">
-	  <h2>SC.NO.{{sluglinesList.scene_heading.numbering}}</h2>
-  
-	  <div
-		cdkDropList
-		[cdkDropListData]="sluglinesList.scene_body"
-		class="example-list"
-		(cdkDropListDropped)="drop($event)">
-		<div class="example-box" *ngFor="let ell of sluglinesList.scene_body" cdkDrag>
-			<div class="container" >
-				<div class="col-lg-12">
-					<p style="font-size: smaller;">SL.NO.{{ell.slugline_heading.numbering}}</p>
-				</div> 
-			</div>
-		</div> 
-	  </div>
-	</div>
-  </div> -->
-<!-- MUTIPLE ARRAY DRAG AND DROP CODE ENDING -->
-<!-- <div > -->
-
-    <!-- <div class="example-container" cdkDropListGroup >
-        <div cdkDropList [cdkDropListEnterPredicate]="dropListEnterPredicate" (cdkDropListDropped)="dropListDropped()"></div>
-        <div cdkDropList *ngFor="let item of sluglinesList" [cdkDropListEnterPredicate]="dropListEnterPredicate" (cdkDropListDropped)="dropListDropped()">
-            <div cdkDrag class="example-box" (cdkDragMoved)="dragMoved($event)" (click)="onClick($event)"> {{ item.slugline_heading.numbering}} </div>
-        </div>
-    </div> -->
-<!-- SINDHUJA WORKING CODE START -->
-
-<!-- <div #tableElement cdkDropListGroup>
-  <div
-    fxLayout="row"
-    *ngFor="let itemsRow of getItemsTable(tableElement)"
-    cdkDropList
-    cdkDropListOrientation="horizontal"
-    [cdkDropListData]="itemsRow"
-    (cdkDropListDropped)="reorderDroppedItem($event)"
-  >
-   
-    <div *ngFor="let item of itemsRow" cdkDrag>
-      <div class="drag-placeholder" *cdkDragPlaceholder></div>
-      <div fxLayoutAlign="center center" class="item-box">{{ item }}</div>
-    </div>
-  </div>
-</div> -->
-<!-- SINDHUJA WORKING CODE END -->
-
-
-    
 <div class="example-container" cdkDropListGroup>
-	<div cdkDropList [cdkDropListEnterPredicate]="dropListEnterPredicate" (cdkDropListDropped)="dropListDropped(LastIndexChange)"></div>
-	<div cdkDropList *ngFor="let item of sluglinesList" [cdkDropListEnterPredicate]="dropListEnterPredicate" (cdkDropListDropped)="dropListDropped(LastIndexChange)">
-		<div cdkDrag class="example-box" (cdkDragMoved)="dragMoved($event)" (click)="onClick($event)"> 
+	<div cdkDropList [cdkDropListEnterPredicate]="dropListEnterPredicate" (cdkDropListDropped)="dropListDropped()"></div>
+	<div cdkDropList *ngFor="let item of sluglinesList" [cdkDropListEnterPredicate]="dropListEnterPredicate" (cdkDropListDropped)="dropListDropped()">
+		<div cdkDrag class="example-box" (cdkDragMoved)="dragMoved($event)" (click)="getSluglineContent(item.slugline_heading.numbering)" > 
             <div class="col-md-12">
                 <p>SC.NO.{{item.sceneNo}}</p>
                 <p>SL.NO{{item.slugline_heading.numbering}}</p>
+				<!-- <p>SY : {{item.slugline_synopsis.content.en}} </p> -->
             </div>
 
         </div>
@@ -135,6 +50,9 @@
 	<div class="container"> 
 		<div  class="modal-header" style="border-bottom: none;">
 			<p class="psave">Sure! Do You Want Change Slugline Numbers && Save The Slugline Numbers ?</p>
+			<button type="button" class="close" aria-label="Close" (click)="popupAll()">
+				<span aria-hidden="true">&times;</span>
+			</button>
 		</div>
 		<div>
 			<div class="row " >
@@ -153,6 +71,9 @@
 	<div class="container">	
 		<div  class="modal-header" style="border-bottom: none;">
 			<p class="psave">Sure! Do You Want Reset?</p>
+			<button type="button" class="close" aria-label="Close" (click)="popupAll()">
+				<span aria-hidden="true">&times;</span>
+			</button>
 		</div>
 		<div class="row " >
 			<div class="col-sm-12 " >
@@ -170,19 +91,38 @@
 	<div class="container">	
 		<div  class="modal-header" style="border-bottom: none;">
 			<p class="psave">Which Scene You Want To Add This Slugline</p>
+			<button type="button" class="close" aria-label="Close" (click)="popupAll()">
+				<span aria-hidden="true">&times;</span>
+			</button>
 		</div>
 		<div class="row " >
-			<div class="col-sm-12 " >
-				<div *ngIf="nextButton">
-					<button (click)="nextScene()" class="butcss1 Cancelbutton">next</button>
-					<button (click)="currentScene()" class="butcss1 Okbutton">Current</button>
+			<div class="col-sm-12 mb-3" >
+				<div *ngIf="nextButton" >
+					<button mat-fab (click)="nextScene()" style="background-color: white;float: left;color: #0095fc;border: 1px solid #0095fc;" class="Cancelbutton"><span style="font-size: x-small;text-align: center;">SC.NO.{{targetSc}}</span ></button>
+
+					<button mat-fab (click)="currentScene()" style="background-color: white;color: #0095fc;border: 1px solid #0095fc;float: right;" class=" Okbutton"><span style="font-size: x-small;text-align: center;">SC.NO.{{nextSc}}</span> </button>
 				</div>
 				<div *ngIf="cancelButton">
-					<button (click)="currentScene()" class="butcss1 Cancelbutton">Current</button>
-					<button (click)="previousScene()" class="butcss1 Okbutton">Previous</button>
+					<button mat-fab (click)="currentScene()" style="color: #0095fc;background-color: white;border: 1px solid #0095fc;float: right;" class=" Cancelbutton"><span style="font-size: x-small;text-align: center;">SC.NO.{{targetSc}}</span></button>
+
+					<button mat-fab (click)="previousScene()" style="color: #0095fc;background-color: white; float: left;border: 1px solid #0095fc" class=" Okbutton"><span style="font-size: x-small;text-align: center;">SC.NO.{{previousSc}}</span></button>
 				</div>
 			</div>
 		</div>
 	</div>
 </ng-template>
 
+<!-- QUIL EDITOR POPUP -->
+<ng-template #sluglineContentView   >
+	<div style="overflow:hidden;" class="editorDiv">
+		<div  class="modal-header" style="border-bottom: none;">
+			<div>
+				<span><b>SL.NO.{{currentSluglineNumber}}</b> </span>
+			</div>
+			<button type="button" class="close" aria-label="Close" (click)="popupAll()">
+				<span aria-hidden="true">&times;</span>
+			</button>
+		</div>
+        <div style="overflow-y:scroll; " class="ql-editor sceneTaggingSelector scene-wrapper" [(innerHTML)]="sluglineContent"></div>
+    </div>
+</ng-template>

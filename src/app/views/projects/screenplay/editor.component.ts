@@ -81,7 +81,7 @@ export class EditorComponent implements OnInit, AfterViewChecked {
     this.Activatedroute.paramMap.subscribe(params => {
       this.project_id = params.get('project_id');
       this.document_id = params.get('document_id');      
-      // alert("this is ngoninit first page")
+      
       this.fetchDocumentById();
       
       // setTimeout(x => { 
@@ -152,7 +152,6 @@ export class EditorComponent implements OnInit, AfterViewChecked {
     .subscribe(
       data => {
         // alert();
-        // alert("this is ngoninit first function")
           this.documentData = data.response;
           console.log("this is slugline list",this.documentData)
           this.documentLockStatus = data.response.lockstatus;
@@ -179,8 +178,7 @@ export class EditorComponent implements OnInit, AfterViewChecked {
     this.projectService.fetchScenes(this.project_id, this.document_id)
       .subscribe(
         data => {
-          //console.log("test:", data);
-          // alert("this is ngoninit second function")
+          console.log("test:", data);
           if (data.success == true) {
             let count = data.scenesList.length;
             this.compscenes = data.scenesList;
@@ -190,6 +188,7 @@ export class EditorComponent implements OnInit, AfterViewChecked {
               this.script_created_at = dbScenesObject.script_created_at;//document table - script_created_at column
               try {
                 scenesList = JSON.parse(dbScenesObject.scenesList);
+                console.log('this is scenes list',scenesList)
               } catch (e) {
                 scenesList = dbScenesObject.scenesList;
               }
