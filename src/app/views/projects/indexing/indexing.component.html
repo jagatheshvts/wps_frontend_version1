@@ -37,7 +37,7 @@
             <div class="col-md-12">
                 <p>SC.NO.{{item.sceneNo}}</p>
                 <p>SL.NO{{item.slugline_heading.numbering}}</p>
-				<!-- <p>SY : {{item.slugline_synopsis.content.en}} </p> -->
+				<!-- <p *ngIf="item.slugline_heading.numbering==5">SY : {{item.slugline_synopsis.content.en}} </p> -->
             </div>
 
         </div>
@@ -98,10 +98,12 @@
 		<div class="row " >
 			<div class="col-sm-12 mb-3" >
 				<div *ngIf="nextButton" >
-					<button mat-fab (click)="nextScene()" style="background-color: white;float: left;color: #0095fc;border: 1px solid #0095fc;" class="Cancelbutton"><span style="font-size: x-small;text-align: center;">SC.NO.{{targetSc}}</span ></button>
+				
+					<button mat-fab (click)="currentScene()" style="background-color: white;float: left;color: #0095fc;border: 1px solid #0095fc;" class="Cancelbutton"><span style="font-size: x-small;text-align: center;">SC.NO.{{targetSc}}</span ></button>
 
-					<button mat-fab (click)="currentScene()" style="background-color: white;color: #0095fc;border: 1px solid #0095fc;float: right;" class=" Okbutton"><span style="font-size: x-small;text-align: center;">SC.NO.{{nextSc}}</span> </button>
+					<button mat-fab (click)="nextScene()" style="background-color: white;color: #0095fc;border: 1px solid #0095fc;float: right;" class=" Okbutton"><span style="font-size: x-small;text-align: center;">SC.NO.{{nextSc}}</span> </button>
 				</div>
+
 				<div *ngIf="cancelButton">
 					<button mat-fab (click)="currentScene()" style="color: #0095fc;background-color: white;border: 1px solid #0095fc;float: right;" class=" Cancelbutton"><span style="font-size: x-small;text-align: center;">SC.NO.{{targetSc}}</span></button>
 

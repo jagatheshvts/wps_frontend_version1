@@ -50,6 +50,7 @@ import {
   IChildItem,
 } from "@app/shared/services/navigation.service";
 import { ShootingScheduleService } from "@app/shared/services/shooting-schedule.service";
+import { ConditionalExpr } from "@angular/compiler";
 
 var classname = [document.getElementsByClassName("cs_title")];
 
@@ -697,7 +698,7 @@ export class ShotDivisionsComponent implements OnInit {
   }
 
   showSelectedText(event: MouseEvent | TouchEvent, isReCalculate?: boolean) {
-    console.log("Event checking",event);
+  //  console.log("Event checking",event);
     this.removeHighlight();
     getlabelarr = {};
     labels = [];
@@ -713,10 +714,14 @@ export class ShotDivisionsComponent implements OnInit {
     var endcount = 0;
     var totalcount = 0;
 
+   
+
     var target = $(".ql-editor");
-    console.log("this is target",target)
+    //console.log("this is target",target)
     var taggingClass = ".sceneTaggingSelector";
+    // console.log("this is tagging class Length ",target.parents(taggingClass).length)
     this.sceneWrapper = target.find(".scene-wrapper");
+
     //if is click inside an tagging-selector popover or on a span that is already element return
     // if (target.parents(taggingClass).length === 0 && !target.hasClass('with-highlight')) {
     if (target.parents(taggingClass).length === 0) {
@@ -725,12 +730,17 @@ export class ShotDivisionsComponent implements OnInit {
         range;
       selection = window.getSelection();
       console.log("this is selection", selection);
+      console.log("this is Range Count", selection.rangeCount);
       if (selection) {
         if (selection.rangeCount > 0) {
           range = selection.getRangeAt(0);
+          console.log("this is range Value",range)
+          // console.log("this is begin end id",range.endContainer.parentNode?.offsetParent?.id)
+          // console.log("this is Start id",range.startContainer.parentNode?.offsetParent?.id)
           let regex = /\b/g,
             changedLeft,
             changedRight;
+            // console.log("this is regex",range.toString()[0].match(regex))
           if (range && !range.collapsed) {
             while (
               range.startOffset > 0 &&
@@ -738,7 +748,9 @@ export class ShotDivisionsComponent implements OnInit {
               range.toString().length > 0 &&
               range.toString()[0].match(regex)
             ) {
+              // console.log("this is toString",range.toString())
               range.setStart(range.startContainer, range.startOffset - 1);
+              // console.log('this is ser start ',range.setStart(range.startContainer, range.startOffset - 1))
               changedLeft = true;
             }
             if (changedLeft) {
@@ -757,13 +769,18 @@ export class ShotDivisionsComponent implements OnInit {
               range.setEnd(range.endContainer, range.endOffset - 1);
             }
           }
+
+        
           startid = range.startContainer.parentNode.id;
           endid = range.endContainer.parentNode.id;
           if (startid == "")
             startid = range.startContainer.parentNode?.offsetParent?.id;
+            //console.log("this is Start id",startid)
           if (endid == "")
             endid = range.endContainer.parentNode?.offsetParent?.id;
-          console.log(`Start ${startid} end ${endid}`);
+          //   console.log("this is end id",endid)
+          // console.log(`Start ${startid} end ${endid}`);
+          // console.log("this is get lines",this.getlines)
           if (startid != "" && endid != "") {
             this.getlines.forEach(function (value, index) {
               if (startid == value.div_id) {
@@ -781,7 +798,7 @@ export class ShotDivisionsComponent implements OnInit {
               totalcount += this.getlines[i].offset_height;
             }
             this.len = this.listviewlines ? this.listviewlines.length + 1 : 1;
-
+         
             getlabelarr = {
               SD_title:
                 "SHOTDIV_" +
@@ -798,8 +815,13 @@ export class ShotDivisionsComponent implements OnInit {
             console.log("this is", this.listviewlines);
             console.log("labels" + labels);
           }
+
+          
+
           text = range.toString();
+          console.log("this is text range",text)
         }
+     
       } else {
         selection = document.getSelection();
         if (selection && selection.type === "Text") {
@@ -808,9 +830,11 @@ export class ShotDivisionsComponent implements OnInit {
           text = range.text;
         }
       }
+    
       if (isReCalculate) return;
       if (text && text !== "" && event instanceof MouseEvent) {
         this.addTaggingSelector(text.trim(), range, null, "");
+        console.log("text trim",text.trim())
       } else if (text && text !== "") {
         // this is for touch events
         return { text: text.trim(), range: range };
@@ -1063,10 +1087,17 @@ export class ShotDivisionsComponent implements OnInit {
   }
   addTaggingSelector(text, range, sceneElement, content) {
     var id = sceneElement ? sceneElement.id : null;
+    // console.log("this is Id ",sceneElement.id)
+    // console.log("this is text",text)
+    // console.log("this is range",range)
+    console.log("this is sceneElement",sceneElement)
+    // console.log("this is content",content)
     if (id && $(".scene-wrapper").find("#" + id).length > 0) {
       return;
     }
+    console.log('range',range);
     var hasd = content ? false : this.hasDivs(range);
+    console.log('hasd',hasd);
     if (text !== "") {
       var span = document.createElement("span");
       if (sceneElement) {
@@ -1078,6 +1109,9 @@ export class ShotDivisionsComponent implements OnInit {
       } else {
         let endText = $(range.endContainer).text();
         let startText = $(range.startContainer).text();
+
+        console.log('endText',endText);
+        console.log('startText',startText);
         //Avoid selection of partial texts within two divs to avoid line breaks and unreliable shots
         let isAppended = false;
         let isCreateTag =
@@ -1090,30 +1124,51 @@ export class ShotDivisionsComponent implements OnInit {
         console.log("create shot " + isCreateTag);
         if (isCreateTag) {
           var rangec = range.extractContents();
+          console.log('rangec',rangec);
+          console.log('content',content);
           $(span).html(content ? content : rangec);
           id = "tag_" + uuid.v4();
+          console.log("this is tag id",id)
+          // console.log("this is id for developer reference", uuid)
           span.setAttribute("class", "new-highlight");
           span.setAttribute("id", id);
           var startContainer = range.startContainer;
           var ele = $(span).find("*");
+          // console.log("this is error reference in that devloper reference",startContainer)
+          console.log("this is  ele from shot list inside the documents",ele)
+          
           if (ele?.length) {
             for (var i = 0; i < ele.length; i++) {
               let existing = $(startContainer).find("#" + ele[i].id);
-              if (existing && !existing.text().length) $(existing).detach();
+              console.log("this is id reference",existing)
+              console.log("this from the length",existing.text().length)
+              console.log("this is detach reference", $(existing).detach())
+              
+              if (existing && !existing.text().length)
+              {
+              console.log('test');
+                 $(existing).detach();
+              }
               else {
+                 console.log("success")
                 isAppended = true;
                 existing.append(span);
+                console.log("this is span console",existing.append(span))
               }
               break;
             }
           }
-          if (!isAppended) {
+        
+            if (!isAppended) {
             range.insertNode(span);
           }
+
+          return false;
+          
           var position = this.getPosition(range, text);
           range = this.getRangeFromPosition(position);
           labels[0]["startid"] = labels[0]["endid"] = id;
-          this.createTaggingSelector(text.trim(), range);
+          // this.createTaggingSelector(text.trim(), range);
         } else {
           this.toastr.error("Invalid shot selection.", "Error!", {
             timeOut: 3000,
@@ -1326,10 +1381,10 @@ export class ShotDivisionsComponent implements OnInit {
       this.sceneId
     ).subscribe((data) => {
       if (data.shotDivisionList[0]?.shotList) {
-        console.log("Get_SD_Info", data.shotDivisionList[0].shotList);
-        console.log(this.sluglineId, this.sceneId);
+       // console.log("Get_SD_Info", data.shotDivisionList[0].shotList);
+       // console.log(this.sluglineId, this.sceneId);
         this.listviewlines = data.shotDivisionList[0].shotList;
-        console.log("this is list views listener", this.listviewlines);
+       // console.log("this is list views listener", this.listviewlines);
         this.len = this.listviewlines.length;
         this.newShotCount = data.shotDivisionList[0];
         this.listviewlines.forEach((element) => {
