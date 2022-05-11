@@ -833,7 +833,7 @@ export class ShotDivisionsComponent implements OnInit {
     
       if (isReCalculate) return;
       if (text && text !== "" && event instanceof MouseEvent) {
-        this.addTaggingSelector(text.trim(), range, null, "");
+        this.addTaggingSelector(text.trim(), range, null, "",startid,endid);
         console.log("text trim",text.trim())
       } else if (text && text !== "") {
         // this is for touch events
@@ -1085,19 +1085,13 @@ export class ShotDivisionsComponent implements OnInit {
 
     return nodes;
   }
-  addTaggingSelector(text, range, sceneElement, content) {
+  addTaggingSelector(text, range, sceneElement, content,startid,endid) {
     var id = sceneElement ? sceneElement.id : null;
-    // console.log("this is Id ",sceneElement.id)
-    // console.log("this is text",text)
-    // console.log("this is range",range)
-    console.log("this is sceneElement",sceneElement)
-    // console.log("this is content",content)
     if (id && $(".scene-wrapper").find("#" + id).length > 0) {
       return;
     }
-    console.log('range',range);
     var hasd = content ? false : this.hasDivs(range);
-    console.log('hasd',hasd);
+    
     if (text !== "") {
       var span = document.createElement("span");
       if (sceneElement) {
@@ -1109,9 +1103,9 @@ export class ShotDivisionsComponent implements OnInit {
       } else {
         let endText = $(range.endContainer).text();
         let startText = $(range.startContainer).text();
-
-        console.log('endText',endText);
-        console.log('startText',startText);
+        console.log(endText);
+        console.log(startText);
+       // console.log()
         //Avoid selection of partial texts within two divs to avoid line breaks and unreliable shots
         let isAppended = false;
         let isCreateTag =
@@ -1125,46 +1119,109 @@ export class ShotDivisionsComponent implements OnInit {
         if (isCreateTag) {
           var rangec = range.extractContents();
           console.log('rangec',rangec);
-          console.log('content',content);
           $(span).html(content ? content : rangec);
           id = "tag_" + uuid.v4();
-          console.log("this is tag id",id)
-          // console.log("this is id for developer reference", uuid)
           span.setAttribute("class", "new-highlight");
           span.setAttribute("id", id);
+         
           var startContainer = range.startContainer;
+          console.log(startContainer);
           var ele = $(span).find("*");
-          // console.log("this is error reference in that devloper reference",startContainer)
-          console.log("this is  ele from shot list inside the documents",ele)
-          
           if (ele?.length) {
             for (var i = 0; i < ele.length; i++) {
               let existing = $(startContainer).find("#" + ele[i].id);
-              console.log("this is id reference",existing)
-              console.log("this from the length",existing.text().length)
-              console.log("this is detach reference", $(existing).detach())
-              
-              if (existing && !existing.text().length)
-              {
-              console.log('test');
-                 $(existing).detach();
-              }
+              if (existing && !existing.text().length) $(existing).detach();
               else {
-                 console.log("success")
                 isAppended = true;
                 existing.append(span);
-                console.log("this is span console",existing.append(span))
               }
               break;
             }
           }
+
+          console.log(startContainer);
+
+          console.log('endid',endid);
+
+          console.log('startid',startid);
+
+          // if(endid != '')
+          // {
+            // var ids = [];
+
+          // $(startContainer).find(".divblottype_1" ).each(function()
+          // {
+                // console.log('.............');
+                // console.log(this.id);
+                // console.log($(startContainer).find('span'));
+
+              
+
+
+                // return false;
+                $(startContainer).find("div").each(function () {
+                  console.log("this is first  value",this)
+
+                  var i = $(this).attr('id');
+                  // console.log(i);
+                  var value =$(startContainer).find("#" +i).text();
+                  // console.log("this is remove ",value)
+                  var value1=$(this).find("span").remove();
+                  console.log("this is Span",value1)
+                    
+
+                    $(value1[0]).find("span").remove();
+
+
+
+                    if(value==''){
+
+                      $(startContainer).find("#" + i).remove();
+
+                    }
+
+                });
+
+
+                // var value1=$(startContainer).find("div");
+                // console.log("this is value1s",value1)
+                // $(value1).find("span").each(function () {
+
+                //   console.log("span reference",this)
+
+
+                // });
+               
+               console.log('.............');
+                // let endText1 = $(startContainer).find("#" +this.id).text();
+                // console.log('end Text1',endText1);
+                // console.log('.............');
+                // if(endText1 == "")
+                // {
+                //   // console.log('end Text1');
+                //   // console.log(this.id);
+                //    $(startContainer).find("#" + this.id).remove();
+                // }
+
+                // range.insertNode(span);
+
+              //   if (this.id && this.id !== '') {
+              //     if (ids[this.id]) {
+              //       console.log('this id',this.id);
+              //         $(this).remove();
+              //     } else {
+              //         ids[this.id] = this.id
+              //     }
+              // }
+
+          //})
+
+    
+
         
             if (!isAppended) {
             range.insertNode(span);
           }
-
-          return false;
-          
           var position = this.getPosition(range, text);
           range = this.getRangeFromPosition(position);
           labels[0]["startid"] = labels[0]["endid"] = id;
@@ -1403,7 +1460,7 @@ export class ShotDivisionsComponent implements OnInit {
   AddNewShot() {
     let data = this.showSelectedText(null); // get the selection text if add through touch events
     if (data && data.text && data.range) {
-      this.addTaggingSelector(data.text, data.range, null, "");
+      this.addTaggingSelector(data.text, data.range, null, "","","");
       return;
     }
     const user = this.authService.userValue;
