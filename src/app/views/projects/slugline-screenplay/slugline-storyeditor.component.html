@@ -60,9 +60,9 @@
           <i class="i-Landscape"></i>Create Slugline
         </button> -->
 
-        <button class="ql-import-script buttonCustomClass1 pull-right border-left-grey" matTooltip="Create Slugline" matTooltipClass="ttcls" (click)="create_slugline(CreateNewSlugline);"> <i class="i-Add-File"></i></button>
+        <button class="ql-import-script buttonCustomClass1 pull-right border-left-grey" matTooltip="Create Slugline" matTooltipClass="ttcls" id="create_slugline"   (click)="create_slugline(CreateNewSlugline);"> <i class="i-Add-File"></i></button>
   
-        <!-- <button class="butcss1 sn" (click)="saveScenes()">Save Script</button> -->
+        <button class="butcss1 sn" (click)="saveExtraSlugline()">Save Script</button>
         <!-- <button style="margin-right: 15px;" ejs-button (click)="onFileOpenClick()"
           ejs-class="btn btn-outline-secondary m-1" tooltip tooltip-placement="bottom" class="butcss1 sn">Import
           script</button> -->
@@ -136,7 +136,7 @@
         
                 <div class="col-md-5" >
                     <mat-form-field class="example-full-width matinput" style="width: 100%;">
-                        <mat-select matInput placeholder="Slugline Number..."   ng-required="true" formControlName="GetSluglineId" >
+                        <mat-select matInput placeholder="Slugline Number..."   ng-required="true" formControlName="GetSluglineId" [(value)]= "selectedSluglineId"  >
                             <mat-option value="null" disabled selected>Select Slugline</mat-option>
                             <mat-option *ngFor= "let slugline of sluglinesList" value="{{slugline.slugline_heading.numbering}}">
                               {{selectedSceneList.scene_heading.numbering}}.{{slugline.slugline_heading.numbering}} &nbsp; {{slugline.slugline_heading.content.en}}

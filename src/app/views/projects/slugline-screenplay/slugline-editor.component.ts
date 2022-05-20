@@ -178,12 +178,10 @@ export class SluglineEditorComponent implements OnInit,AfterViewChecked {
 
   CreateScene(scene_id,slugline_id,scene_head,scene_div_id)
   {
-    // alert(scene_id);
     // alert(slugline_id);
     // alert(scene_head);
     // var divID = uuid.v4();
-    this.editorContent = '<div class="divblottype_6" id="' + scene_div_id + '" data-block="scenetitle" data-scenetitle="'+scene_id+'">'+scene_head+'<br></div><br>';
-    console.log(this.editorContent);
+    this.editorContent = '<div class="divblottype_6" id="' + scene_div_id + '" data-block="scenetitle" data-scenetitle="'+scene_id+'">'+scene_head+'<br></div>';
   }
 
   fetchScenes() {
