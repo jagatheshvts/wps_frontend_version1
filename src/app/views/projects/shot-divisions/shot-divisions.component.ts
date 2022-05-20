@@ -868,8 +868,8 @@ export class ShotDivisionsComponent implements OnInit {
   HighlightSD(count, text, event) {
     // console.log("this is count event",count);
     this.removeHighlight();
-    var mani=$("#" + count.startid).removeClass(`highlight`);
-    var mani=$("#" + count.endid).removeClass(`highlight`);
+    $("#" + count.startid).removeClass(`highlight`);
+    $("#" + count.endid).removeClass(`highlight`);
     // console.log('this is rctifying the overlapping',mani)
 
 
@@ -1134,7 +1134,7 @@ export class ShotDivisionsComponent implements OnInit {
           span.setAttribute("id", id);
           var startContainer = range.startContainer;
           var ele = $(span).find("*");
-          // console.log("this is error reference in that devloper reference",startContainer)
+          console.log("this is error reference in that devloper reference",startContainer)
           console.log("this is  ele from shot list inside the documents",ele)
           
           if (ele?.length) {
