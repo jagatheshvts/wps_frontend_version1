@@ -210,6 +210,35 @@ export class NavigationService {
 
 
 
+  //ADMIN LOGIN LAYOUT 
+
+  adminMenu:IMenuItem[]=[
+    {
+      name: 'Project',
+      type: 'link',
+      tooltip: 'Admin',
+      icon: 'i-Safe-Box1',
+      state:'/adminLogin/'
+    },
+    {
+      name: 'Masters',
+      description: 'Plan your Masters',
+      type: 'dropDown',
+      icon: 'i-Shutter',
+      tooltip:'Masters',
+      sub: [
+        // { icon: 'i-Add-File', name: 'Shot Lists & Storyboards', state: '/Shotlist', type: 'link' },
+        { icon: 'i-Conference', name: 'Mster Location', state: 'adminLogin/masterlocation', type: 'link' }
+        // { icon: 'i-Conference', name: 'Invite User', state: '../', type: 'link' }
+      ]
+    }
+  ]
+
+
+
+
+
+
   // sets iconMenu as default;
    menuItems = new BehaviorSubject<IMenuItem[]>(this.defaultMenu);
   // menudefault = new BehaviorSubject<IMenuItem[]>(this.defaultMenu);
@@ -219,6 +248,16 @@ export class NavigationService {
 
   // You can customize this method to supply different menu for
   // different user type.
+
+
+  //ADMIN LOGIN FUNCTION
+
+  adminNavigation(){
+    this.menuItems.next(this.adminMenu);
+  }
+
+  
+
   publishNavigationChange(projectId , documentId) {
     //console.log(menuType)
     // switch (userType) {

@@ -7,6 +7,8 @@ import { QuillEditorComponent } from 'ngx-quill';
 import { filter } from 'rxjs/operators';
 import { EncrDecrService } from '@app/shared/services/encrypt.service';
 import { environment } from '@environments/environment';
+import { NavigationService } from '@app/shared/services/navigation.service';
+import { ToastrService } from 'ngx-toastr';
 // import { StoryeditorComponent } from '../screenplay/storyeditor.component';
 
 @Component({
@@ -59,7 +61,9 @@ export class IndexingComponent implements OnInit {
     private viewportRuler: ViewportRuler,
     private projectService:ProjectService,
     private ngModel :NgbModal,
-    private encrypted:EncrDecrService
+    private encrypted:EncrDecrService,
+    private navigationService:NavigationService,
+    private toastr:ToastrService
     
     ) {
     this.target = null;
@@ -71,7 +75,9 @@ export class IndexingComponent implements OnInit {
     this.document_id=localStorage.getItem('documentId');
     this.project_name = localStorage.getItem('projectName'); 
     this.document_name = localStorage.getItem('documentName');
+    this.navigationService.publishNavigationChange(this.project_id, this.document_id);
     this.fetchDocumentById();
+    this.getAllUsersFromAdminLogin();
   }
 
 
@@ -136,6 +142,39 @@ export class IndexingComponent implements OnInit {
       windowClass:'popup',
       size: "sm",
     });
+  }
+
+
+  getAllUsersFromAdminLogin(){
+    this.projectService.getAllUsersFromAdminLogin()
+    // .subscribe(
+    //   data =>{
+    //     console.log("this is get all users from admin login",data)
+    //   },
+    //   err =>{
+    //     console.log("this is error",err)
+    //   }
+    // )
+    .toPromise().then(res=>{
+      console.log("this is promise",res.response)
+    })
+    .catch(err=>{
+      console.log("this is err",err)
+    })
+    .finally(()=>{
+      console.log("finaly key word")
+    })
+
+
+    this.projectService.getAllUsersFromAdminLogin()
+    .subscribe(
+      data =>{
+        console.log("this is get all users from admin login",data.response)
+      },
+      err =>{
+        console.log("this is error",err)
+      }
+    )
   }
 
 
@@ -284,18 +323,21 @@ export class IndexingComponent implements OnInit {
   nextScene=()=>{
    
     this.sluglinesList[this.targetIndex].sceneNo = this.Global_nextIndexSceneNumber;
+    this.toastr.success("Success",'Update Success',{timeOut : 3000, closeButton: true, progressBar: true})
     this.modalReference1.close();
 
   }
   currentScene=()=>{
     
   this.sluglinesList[this.targetIndex].sceneNo = this.Global_targetIndexSceneNumber;
+  this.toastr.success("Success",'Update Success',{timeOut : 3000, closeButton: true, progressBar: true})
   this.modalReference1.close();
 
   }
   previousScene=()=>{
     
   this.sluglinesList[this.targetIndex].sceneNo = this.Global_previousIndexSceneNumber;
+  this.toastr.success("Success",'Update Success',{timeOut : 3000, closeButton: true, progressBar: true})
   this.modalReference1.close();
 
   }
@@ -381,15 +423,12 @@ export class IndexingComponent implements OnInit {
       finalIndex++;
     }
     let finalSluglinesChange=this.encryptSliglines(this.documentData);
-    // setTimeout(() => {
-      
       this.projectService.updateSluglineNumbersIndexing(this.document_id,finalSluglinesChange)
       .subscribe(data =>{
         console.log(data);
+        this.toastr.success('Success','Saved Successfully',{timeOut: 3000, closeButton: true, progressBar: true})
         this.moduleInnerLoading = false;
       })
-    // }, 10);
-
     console.log("this is loaded document data",finalSluglinesChange)
     this.modalReference1.close();
   }
@@ -398,6 +437,7 @@ export class IndexingComponent implements OnInit {
 
   reset(){
     this.fetchDocumentById();
+    this.toastr.success('Success','Reset Slugline Numbers',{timeOut: 3000,closeButton: true,progressBar:true})
     this.modalReference1.close();
   }
  
@@ -438,14 +478,6 @@ export class IndexingComponent implements OnInit {
     // this.modalReference2.close();
     
   }
-
-
-
-
-
-
-
-
 
 }
 
