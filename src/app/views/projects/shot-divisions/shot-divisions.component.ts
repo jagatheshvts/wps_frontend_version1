@@ -163,6 +163,8 @@ export class ShotDivisionsComponent implements OnInit {
   public MemoryForm: FormGroup;
   /**end */
 
+  div_ids :any= [];
+
   elementlength: any;
   tabletView: boolean = false;
 
@@ -501,6 +503,9 @@ export class ShotDivisionsComponent implements OnInit {
           this.selectedSluglineContent = this.removeHeaderDiv(
             this.selectedSlugline["slugline_shotdivisions_htmlcontent"]
           );
+
+          this.get_div_ids(this.selectedSluglineContent);
+
           if (this.selectedSlugline["slugline_synopsis"].content) {
             if (this.selectedSlugline["slugline_synopsis"].content.en) {
               this.selectedSluglineSynopsis = this.removeHeaderDiv(
@@ -531,6 +536,11 @@ export class ShotDivisionsComponent implements OnInit {
             this.selectedSluglineContent
           );
           //Removing Header div from html content
+          // setTimeout(() => {
+           
+          // }, 200);
+                  
+
           this.selectedSluglineCharacters =
             this.selectedSlugline["slugline_characters"];
           this.selectedSluglineElements =
@@ -620,6 +630,10 @@ export class ShotDivisionsComponent implements OnInit {
         this.selectedSluglineContent = this.removeHeaderDiv(
           this.selectedSlugline["slugline_shotdivisions_htmlcontent"]
         );
+
+        this.get_div_ids(this.selectedSluglineContent);
+
+  
         if (this.selectedSlugline["slugline_synopsis"].content) {
           if (this.selectedSlugline["slugline_synopsis"].content.en) {
             this.selectedSluglineSynopsis = this.removeHeaderDiv(
@@ -637,6 +651,10 @@ export class ShotDivisionsComponent implements OnInit {
           this.selectedSluglineContent
         );
         //Removing Header div from html content
+
+        // setTimeout(() => {
+    
+        // }, 200);
 
         this.moduleInnerLoading = false;
         this.sluglineId = this.selectedSlugline["slugline_id"];
@@ -696,8 +714,22 @@ export class ShotDivisionsComponent implements OnInit {
       );
   }
 
+get_div_ids(obj)
+{
+
+  let content=$('<div>').append(obj).find('div');
+  var array=[];
+  $(content).each(function(i,e){
+    var div_id_assign=$(this).attr('id');
+    array.push(div_id_assign);
+  });
+
+  this.div_ids=array.filter((v, i, a) => a.indexOf(v) === i);
+
+}
+
   showSelectedText(event: MouseEvent | TouchEvent, isReCalculate?: boolean) {
-    console.log("this is hari reference");
+   // console.log("this is hari reference");
     this.removeHighlight();
     getlabelarr = {};
     labels = [];
@@ -713,6 +745,8 @@ export class ShotDivisionsComponent implements OnInit {
     var endcount = 0;
     var totalcount = 0;
 
+    // this.div_ids =[];
+
     var target = $(".ql-editor");
     var taggingClass = ".sceneTaggingSelector";
     this.sceneWrapper = target.find(".scene-wrapper");
@@ -724,9 +758,11 @@ export class ShotDivisionsComponent implements OnInit {
         range;
       selection = window.getSelection();
       console.log("this is selection", selection);
+      // return false;
       if (selection) {
         if (selection.rangeCount > 0) {
           range = selection.getRangeAt(0);
+          console.log('range',range);
           let regex = /\b/g,
             changedLeft,
             changedRight;
@@ -758,6 +794,9 @@ export class ShotDivisionsComponent implements OnInit {
           }
           startid = range.startContainer.parentNode.id;
           endid = range.endContainer.parentNode.id;
+
+
+          
           if (startid == "")
             startid = range.startContainer.parentNode?.offsetParent?.id;
           if (endid == "")
@@ -771,12 +810,14 @@ export class ShotDivisionsComponent implements OnInit {
               if (endid == value.div_id) {
                 endcount = index;
               }
+              // console.log('div ids',value.div_id);
+             
             });
             for (i = startcount; i <= endcount; i++) {
-              console.log(
-                this.getlines[i].div_id,
-                this.getlines[i].offset_height
-              );
+              // console.log('test',
+              //   this.getlines[i].div_id,
+              //   this.getlines[i].offset_height
+              // );
               totalcount += this.getlines[i].offset_height;
             }
             this.len = this.listviewlines ? this.listviewlines.length + 1 : 1;
@@ -794,8 +835,8 @@ export class ShotDivisionsComponent implements OnInit {
               totalcount: totalcount,
             };
             labels.push(getlabelarr);
-            console.log("this is", this.listviewlines);
-            console.log("labels" + labels);
+            // console.log("this is", this.len);
+            // console.log("labels" + labels);
           }
           text = range.toString();
         }
@@ -807,9 +848,13 @@ export class ShotDivisionsComponent implements OnInit {
           text = range.text;
         }
       }
+
+      console.log('start container',range.startContainer);
+    
+     
       if (isReCalculate) return;
       if (text && text !== "" && event instanceof MouseEvent) {
-        this.addTaggingSelector(text.trim(), range, null, "");
+        this.addTaggingSelector(text.trim(), range, null, "",startid,endid);
       } else if (text && text !== "") {
         // this is for touch events
         return { text: text.trim(), range: range };
@@ -826,39 +871,38 @@ export class ShotDivisionsComponent implements OnInit {
     $(".cs_title").removeClass("cs_title_Active");
     // $("#" + this.Highlightindex.startid).removeClass(`highlight`);
     if (this.Highlightindex) {
-      let selectedEle = $("#" + this.Highlightindex.startid);
-      let classAttr = selectedEle.attr("class");
-      // console.log('this is class atr reference',classAttr)
-      if (classAttr) {
-        classAttr.split(" ").forEach((attr) => {
-          if (this.highlightBackground.indexOf(attr) > -1) {
-            selectedEle.removeClass(attr);
-            console.log("this is selected file",attr)
+
+      for(var j=0;j<this.Highlightindex.length;j++)
+      {
+          let selectedEle = $("#" + this.Highlightindex[j]);
+          let classAttr = selectedEle.attr("class");
+          // console.log('this is class atr reference',classAttr)
+          if (classAttr) {
+            classAttr.split(" ").forEach((attr) => {
+              if (this.highlightBackground.indexOf(attr) > -1) {
+                selectedEle.removeClass(attr);
+              }
+            });
           }
-        });
       }
+ 
     }
   }
 
+
   HighlightSD(count, text, event) {
-    // console.log("this is count event",count);
+
+    this.Highlightindex = count.SelectedDivId;
+  
     this.removeHighlight();
-    var mani=$("#" + count.startid).removeClass(`highlight`);
-    var mani=$("#" + count.endid).removeClass(`highlight`);
-    // console.log('this is rctifying the overlapping',mani)
 
+    $("#" + count.startid).removeClass(`highlight`);
+    $("#" + count.endid).removeClass(`highlight`);
 
-
-    this.Highlightindex = count;
-    // console.log("this is hari reference ",event);
     var element = $(event.target);
-    console.log("this is element reference", element);
-    // console.log("this is element reference",element);
     element.addClass("cs_title_Active");
     var startid = count.startid;
-    console.log("this is staring id from reference", count.startid);
-    let randomIndex =
-      Math.floor(Math.random() * (this.highlightBackground.length - 0)) + 0;
+    let randomIndex =Math.floor(Math.random() * (this.highlightBackground.length - 0)) + 0;
     // console.log("this is highlight background",this.highlightBackground);
 
     /** Existing code for highlight */
@@ -900,14 +944,37 @@ export class ShotDivisionsComponent implements OnInit {
 
     /** End of existing code */
 
-    let selectedEle = document.getElementById(startid);
-    console.log("this is selected file", selectedEle);
-    if (selectedEle) {
-      $("#" + startid).addClass(
+    /**code hiding incorrect shot slection */
+
+    // let selectedEle = document.getElementById(startid);
+    // console.log("this is selected file", selectedEle);
+    // if (selectedEle) {
+    //   $("#" + startid).addClass(
+    //     `highlight ${this.highlightBackground[randomIndex]}`
+    //   );
+    // }
+
+    /**code end */
+
+
+    /**new code started*/
+
+    let selectedEle = count.SelectedDivId;
+
+    for(var j=0;j<selectedEle.length;j++)
+    {
+         $("#" + selectedEle[j]).addClass(
         `highlight ${this.highlightBackground[randomIndex]}`
       );
     }
-    console.log("this is selected file reference",this.highlightBackground[randomIndex]);
+    // if (selectedEle) {
+    //   $("#" + startid).addClass(
+    //     `highlight ${this.highlightBackground[randomIndex]}`
+    //   );
+    // }
+
+    /**new code ended*/
+
     this.displayShotContent(this.shotContentDlg, text);
     // console.log("this is starting Id",startid)
     // console.log("this is background",this.highlightBackground[randomIndex])
@@ -1060,23 +1127,27 @@ export class ShotDivisionsComponent implements OnInit {
 
     return nodes;
   }
-  addTaggingSelector(text, range, sceneElement, content) {
+
+
+  addTaggingSelector(text, range, sceneElement, content,startid,endid) {
     var id = sceneElement ? sceneElement.id : null;
     if (id && $(".scene-wrapper").find("#" + id).length > 0) {
       return;
     }
     var hasd = content ? false : this.hasDivs(range);
+
     if (text !== "") {
-      var span = document.createElement("span");
+      // var span = document.createElement("span");
       if (sceneElement) {
         var rangec = range.extractContents();
-        $(span).html(content ? content : rangec);
-        span.setAttribute("class", "with-highlight");
-        span.setAttribute("id", id);
-        range.insertNode(span);
+        // $(span).html(content ? content : rangec);
+        // span.setAttribute("class", "with-highlight");
+        // span.setAttribute("id", id);
+        // range.insertNode(span);
       } else {
         let endText = $(range.endContainer).text();
         let startText = $(range.startContainer).text();
+
         //Avoid selection of partial texts within two divs to avoid line breaks and unreliable shots
         let isAppended = false;
         let isCreateTag =
@@ -1086,33 +1157,67 @@ export class ShotDivisionsComponent implements OnInit {
             ? false
             : true;
         //let isCreateTag = (hasd && text.length > startText.length && text.length > endText.length && (!text.split(text.length - endText.lenght)[0].endsWith(endText) || !text.startsWith(startText))) ? false : true;
-        console.log("create shot " + isCreateTag);
+
+     
         if (isCreateTag) {
-          var rangec = range.extractContents();
-          $(span).html(content ? content : rangec);
-          id = "tag_" + uuid.v4();
-          span.setAttribute("class", "new-highlight");
-          span.setAttribute("id", id);
+        
+        //  var rangec = range.extractContents();
+        //  var startContainer = range.startContainer.parentNode;
+        //  var EndContainer = range.endContainer.parentNode;
+
+          //  $(span).html(content ? content : rangec);
+          // id = "tag_" + uuid.v4();
+          // span.setAttribute("class", "new-highlight");
+          // span.setAttribute("id", id);
+        
           var startContainer = range.startContainer;
-          var ele = $(span).find("*");
-          if (ele?.length) {
-            for (var i = 0; i < ele.length; i++) {
-              let existing = $(startContainer).find("#" + ele[i].id);
-              if (existing && !existing.text().length) $(existing).detach();
-              else {
-                isAppended = true;
-                existing.append(span);
-              }
-              break;
+          console.log(startContainer);
+
+          // var ele = $(span).find("*");
+          // if (ele?.length) {
+          //   for (var i = 0; i < ele.length; i++) {
+          //     let existing = $(startContainer).find("#" + ele[i].id);
+          //     if (existing && !existing.text().length)
+          //       $(existing).detach();
+          //     else {
+          //       isAppended = true;
+          //       existing.append(span);
+          //     }
+          //     break;
+          //   }
+          // }
+
+          $(startContainer).find("div:visible").each(function(i,e){
+            var text_content= $(this).text();
+            if(text_content.length == '')
+            {
+              $(this).remove();
             }
-          }
+          });
+
           if (!isAppended) {
-            range.insertNode(span);
+           // range.insertNode(span);
           }
+
+
+          var status;
+          var selected_div_id=[];
+          for(var i=0;i<this.div_ids.length;i++)
+          {
+            if(startid==this.div_ids[i])
+               status=true;
+            if(status)
+              selected_div_id.push(this.div_ids[i]);
+            if(endid==this.div_ids[i])
+              status=false;
+          }
+
           var position = this.getPosition(range, text);
           range = this.getRangeFromPosition(position);
           labels[0]["startid"] = labels[0]["endid"] = id;
-          this.createTaggingSelector(text.trim(), range);
+          labels[0]["SelectedDivId"] = selected_div_id;
+          this.createTaggingSelector(text.trim(), range );
+
         } else {
           this.toastr.error("Invalid shot selection.", "Error!", {
             timeOut: 3000,
@@ -1180,8 +1285,8 @@ export class ShotDivisionsComponent implements OnInit {
     };
   }
 
-  createTaggingSelector(text, range) {
-    console.log("this is hari finding");
+  createTaggingSelector(text, range ) {
+
     const user = this.authService.userValue;
     let userId = user.id;
     //console.log(range, sceneElement, id, type);
@@ -1199,6 +1304,7 @@ export class ShotDivisionsComponent implements OnInit {
       (result) => {
         let shotId = this.uuidv4();
         this.Title = labels;
+        // this.Title.ShotDivIds=selected_div_id;
         let SD_data = [
           {
             slugline_id: this.sluglineId,
@@ -1211,7 +1317,7 @@ export class ShotDivisionsComponent implements OnInit {
                   text
                 ),
                 shotType: result[0],
-                ShotHighlight: this.Title[0],
+                ShotHighlight: this.Title[0]
               },
             ],
           },
@@ -1347,7 +1453,7 @@ export class ShotDivisionsComponent implements OnInit {
   AddNewShot() {
     let data = this.showSelectedText(null); // get the selection text if add through touch events
     if (data && data.text && data.range) {
-      this.addTaggingSelector(data.text, data.range, null, "");
+      this.addTaggingSelector(data.text, data.range, null, "","","");
       return;
     }
     const user = this.authService.userValue;

@@ -161,6 +161,8 @@ compscenes:any;
 dbScenesObject:any;
 scenesList:any;
 static viewscenenum: any;
+static viewsluglinenum: any;
+
 
   static cursorPos = 0;
   static isProcessPopup = false;
@@ -318,7 +320,7 @@ static viewscenenum: any;
     };
 
     SluglineStoryeditorComponent.PopupBlotTypes = [
-      { id: 6, value: 'SceneTitle' },
+      // { id: 6, value: 'SceneTitle' },
       { id: 0, value: 'Slugline' },
       { id: 1, value: 'Action' },
       { id: 2, value: 'Character' },
@@ -510,8 +512,8 @@ static viewscenenum: any;
           formats[blotName] = CustomScriptBlot.formats(this.domNode);
           return SluglineStoryeditorComponent.hasBlockFormat(formats, blotName);
         }
-
       }
+      //console.log(CustomScriptBlot);
       return CustomScriptBlot;
     }
   }
@@ -568,8 +570,12 @@ static viewscenenum: any;
         this.scriptEditable = true;
       //}
       this.moduleInnerLoading = false;
-      
+
+      let create_slugline =document.getElementById('create_slugline');
+      create_slugline.click();
     //  this.HideShowEditer();
+
+
     },1000);
 
     
@@ -578,7 +584,7 @@ static viewscenenum: any;
       //console.log(node);
       // console.log('Printing node: ', node);
       // console.log('Printing delta: ', delta);
-      //console.log('pasted content');
+    
       delta.ops.forEach(function (match) {
         //console.log(match);
         var attrs = match.attributes;
@@ -885,8 +891,15 @@ static viewscenenum: any;
           var isSlugline = domNodeObject.dataset.slugline;
           if (isSlugline) {
             currentSluglineNumber = domNodeObject.dataset.slugline;
+            var SluglineNumber = domNodeObject.dataset.slugline;
           }
-          //console.log("currentSluglineNumber==>" + currentSluglineNumber);
+
+          let split_slugline= currentSluglineNumber.split(".");
+          if(split_slugline.length == '2')
+          {
+          currentSluglineNumber=split_slugline[0];
+          }
+        
           if (prevSluglineNumber != currentSluglineNumber) {
             if (currentSluglineNumber > 1 && prevSluglineNumber) {
               sluglineTempObject["slugline_body"] = sluglineBodyTempArray;
@@ -945,7 +958,7 @@ static viewscenenum: any;
               "div_id": divId,
               "class_name": domNodeObject.className,
               "offset_height": parseInt(domNodeObject.offsetHeight) + parseInt(marginHeight),
-              "numbering": currentSluglineNumber,
+              "numbering": SluglineNumber,
               "content": {
                 "en": domNodeObject.innerHTML.replace(/(<([^>]+)>)/gi, "")
               },
@@ -1112,6 +1125,7 @@ static viewscenenum: any;
     //console.log(tempArray);
     finalJsonObject = tempArray;
     //this.scenesObject = finalJsonObject;
+
     this.generatedSceneJsonObject = finalJsonObject;
     //var currentHTMLString = quill.editor.root.innerHTML;
     //console.log(currentHTMLString);
@@ -1124,7 +1138,7 @@ static viewscenenum: any;
         console.log("updateScriptToNonscript: ", data);
       });
   }
-  saveScenes() {
+  saveExtraSlugline() {
     const quill = this.editorInstance.quillEditor;
     this.generateJsonObject(quill, this.EncryptService);
     //console.log("DB Scene Object", this.scenesObject);
@@ -1661,6 +1675,8 @@ static viewscenenum: any;
     //this.popupContainer.style.display = 'none';
     //this.setIsOpen(false);
   };
+
+
   static insertEmbed = function (quillEditor, node, format, removeExtraPar) {
     var _this = SluglineStoryeditorComponent;
     //console.log("Insert Embed function()==>" + format);
@@ -1700,6 +1716,8 @@ static viewscenenum: any;
     _this.setSelection(quillEditor, index);
     _this.setCursorPosition(quillEditor, true, index);
   }
+
+
   static autosetSluglineNumbers = function (quillEditor, renumber = '') {
     console.log('ScriptingModule.prototype.autosetSluglineNumbers');
     var _this = SluglineStoryeditorComponent;
@@ -1864,6 +1882,7 @@ static viewscenenum: any;
   static processEmptySluglineNumber = function (_this, next) {
    
     var k=SluglineStoryeditorComponent.viewscenenum-1;
+    var q=SluglineStoryeditorComponent.viewsluglinenum;
     var node, i = 0, j = 0,
       ch = _this.editor.scroll.children,
       l = ch && ch.length > 0 ? ch.length : 0;
@@ -1875,13 +1894,16 @@ static viewscenenum: any;
         }
      
         if (SluglineStoryeditorComponent.getBlotType(node) === SluglineStoryeditorComponent.BlotTypes.slugline.value && parentSceneNumber != "" && parentSceneNumber != undefined) {
-         console.log('test');
+         console.log(SluglineStoryeditorComponent.viewsluglinenum);
           var s = SluglineStoryeditorComponent.getSluglineNumber(node.domNode, node), sn;
+        
           sn = j + 1;
+          var character = String.fromCharCode(64 + sn);
+          // sn = m + "." +character;
           console.log("Parent Scene Numbering==>", parentSceneNumber, "Slugline Numbering==>", sn);
-          node.domNode.setAttribute("data-sceneslugnumber", parentSceneNumber + "." + sn);//scene slugline number - 1.1,2.2 - concat scene number and slugline number
+          node.domNode.setAttribute("data-sceneslugnumber", parentSceneNumber + "." + q + "." + character);//scene slugline number - 1.1,2.2 - concat scene number and slugline number
           node.domNode.removeAttribute("data-scenetitle");
-          node.domNode.dataset.sceneslugnumber = parentSceneNumber + "." + sn;
+          node.domNode.dataset.sceneslugnumber = parentSceneNumber + "." + q + "." + character;
           if (next(node, s, sn)) {
             break;
           }
@@ -1946,6 +1968,7 @@ static viewscenenum: any;
   }
 
   static setSlugline = function (node, value) {
+
     var name;
     if (SluglineStoryeditorComponent.getBlotType(node) === SluglineStoryeditorComponent.BlotTypes.slugline.value) {
       name = 'data-slugline';
@@ -1955,11 +1978,15 @@ static viewscenenum: any;
     var prop = value ? value : node.getAttribute(name),
       pl = prop ? prop.toString().toLowerCase() : null;
 
+   
+     
     if (SluglineStoryeditorComponent.getBlotType(node) === SluglineStoryeditorComponent.BlotTypes.slugline.value) {
       //if (pl && pl !== '' && pl !== 'null' && SluglineStoryeditorComponent.currentBlot === SluglineStoryeditorComponent.BlotTypes.slugline.value) {
       if (pl && pl !== '' && pl !== 'null') {
-        node.domNode.setAttribute(name, prop);
-        node.domNode.dataset.slugline = prop;
+        var character = String.fromCharCode(64 + prop);
+        var prop1=prop +'.'+character;
+        node.domNode.setAttribute(name, prop1);
+        node.domNode.dataset.slugline = prop1;
       } else {
         node.domNode.removeAttribute(name);
         delete node.domNode.dataset.slugline;
@@ -2744,6 +2771,8 @@ static viewscenenum: any;
     this.modalReference1 = this.modalService.open(CreateNewSlugline, {
       ariaLabelledBy: "modal-basic-title",
       size: "lg",
+      backdrop: 'static',
+       keyboard: false
     });
     this.modalReference1.result.then(
       (result) => {
@@ -2861,8 +2890,12 @@ GetSceneInfo(index) {
                 }
               }
             } 
-
 }
+
+slugline_Div_id:any;
+
+
+
 
 
 fetchScenes() {
@@ -2905,8 +2938,9 @@ CreateNewSluglineID = () =>{
   this.selectedslugline=this.CreateSluglineForm.value.GetSluglineId;
 
   var scene_div_id=this.selectedSceneList.scene_heading.div_id;
- 
 
+  SluglineStoryeditorComponent.viewsluglinenum=this.CreateSluglineForm.value.GetSluglineId;
+  
   this.Closesluglinepopup();
   this.SluglineEditorComponent.CreateScene(this.selectedscene,this.selectedslugline,scene_head,scene_div_id);
   this.HideShowEditer(this.selectedSceneList.scene_heading.numbering);
