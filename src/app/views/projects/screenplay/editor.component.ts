@@ -178,7 +178,7 @@ export class EditorComponent implements OnInit, AfterViewChecked {
     this.projectService.fetchScenes(this.project_id, this.document_id)
       .subscribe(
         data => {
-          //console.log("test:", data);
+          console.log("test:", data);
           if (data.success == true) {
             let count = data.scenesList.length;
             this.compscenes = data.scenesList;
@@ -188,6 +188,7 @@ export class EditorComponent implements OnInit, AfterViewChecked {
               this.script_created_at = dbScenesObject.script_created_at;//document table - script_created_at column
               try {
                 scenesList = JSON.parse(dbScenesObject.scenesList);
+                console.log('this is scenes list',scenesList)
               } catch (e) {
                 scenesList = dbScenesObject.scenesList;
               }

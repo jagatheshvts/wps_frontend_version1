@@ -745,7 +745,7 @@ export class StoryeditorComponent {
     var sceneId, sluglineId;
 
     ch.forEach((node)=> {
-      //console.log(node);
+      // console.log('this is reference quil editoer',node);
       var domNodeObject = node.domNode;
       //console.log(domNodeObject);
       if (domNodeObject) {
@@ -979,7 +979,7 @@ export class StoryeditorComponent {
             sluglineBodyTempArray.push(tempBodyTypeJson); //start
             if (blockType == "character") {
               let characterName = domNodeObject.innerHTML.replace(/(<([^>]+)>)/gi, "").toLowerCase();
-              console.log("Printing CharacterName: ", characterName);
+              // console.log("Printing CharacterName: ", characterName);
               if (!characterName.toLocaleLowerCase().includes('(v.o.)') && !characterName.toLocaleLowerCase().includes('(vo)')) { 
                 if (sluglineCharacterTempArray.indexOf(characterName) === -1) {
                   sluglineCharacterTempArray.push(characterName);
@@ -1012,6 +1012,7 @@ export class StoryeditorComponent {
           sluglineHTMLTempString += domNodeObject.outerHTML;
         }
         sceneTitleHTMLTempString += domNodeObject.outerHTML;
+        console.log('this is scene html cotent',sceneTitleHTMLTempString)
       }
     });
     sluglineTempObject["slugline_body"] = sluglineBodyTempArray;

@@ -50,6 +50,7 @@ import {
   IChildItem,
 } from "@app/shared/services/navigation.service";
 import { ShootingScheduleService } from "@app/shared/services/shooting-schedule.service";
+import { ConditionalExpr } from "@angular/compiler";
 
 var classname = [document.getElementsByClassName("cs_title")];
 
@@ -748,8 +749,11 @@ get_div_ids(obj)
     // this.div_ids =[];
 
     var target = $(".ql-editor");
+    //console.log("this is target",target)
     var taggingClass = ".sceneTaggingSelector";
+    // console.log("this is tagging class Length ",target.parents(taggingClass).length)
     this.sceneWrapper = target.find(".scene-wrapper");
+
     //if is click inside an tagging-selector popover or on a span that is already element return
     // if (target.parents(taggingClass).length === 0 && !target.hasClass('with-highlight')) {
     if (target.parents(taggingClass).length === 0) {
@@ -766,6 +770,7 @@ get_div_ids(obj)
           let regex = /\b/g,
             changedLeft,
             changedRight;
+            // console.log("this is regex",range.toString()[0].match(regex))
           if (range && !range.collapsed) {
             while (
               range.startOffset > 0 &&
@@ -773,7 +778,9 @@ get_div_ids(obj)
               range.toString().length > 0 &&
               range.toString()[0].match(regex)
             ) {
+              // console.log("this is toString",range.toString())
               range.setStart(range.startContainer, range.startOffset - 1);
+              // console.log('this is ser start ',range.setStart(range.startContainer, range.startOffset - 1))
               changedLeft = true;
             }
             if (changedLeft) {
@@ -792,6 +799,8 @@ get_div_ids(obj)
               range.setEnd(range.endContainer, range.endOffset - 1);
             }
           }
+
+        
           startid = range.startContainer.parentNode.id;
           endid = range.endContainer.parentNode.id;
 
@@ -799,9 +808,12 @@ get_div_ids(obj)
           
           if (startid == "")
             startid = range.startContainer.parentNode?.offsetParent?.id;
+            //console.log("this is Start id",startid)
           if (endid == "")
             endid = range.endContainer.parentNode?.offsetParent?.id;
-          console.log(`Start ${startid} end ${endid}`);
+          //   console.log("this is end id",endid)
+          // console.log(`Start ${startid} end ${endid}`);
+          // console.log("this is get lines",this.getlines)
           if (startid != "" && endid != "") {
             this.getlines.forEach(function (value, index) {
               if (startid == value.div_id) {
@@ -821,7 +833,7 @@ get_div_ids(obj)
               totalcount += this.getlines[i].offset_height;
             }
             this.len = this.listviewlines ? this.listviewlines.length + 1 : 1;
-
+         
             getlabelarr = {
               SD_title:
                 "SHOTDIV_" +
@@ -838,8 +850,13 @@ get_div_ids(obj)
             // console.log("this is", this.len);
             // console.log("labels" + labels);
           }
+
+          
+
           text = range.toString();
+          console.log("this is text range",text)
         }
+     
       } else {
         selection = document.getSelection();
         if (selection && selection.type === "Text") {
@@ -1136,6 +1153,7 @@ get_div_ids(obj)
     }
     var hasd = content ? false : this.hasDivs(range);
 
+    
     if (text !== "") {
       // var span = document.createElement("span");
       if (sceneElement) {
@@ -1148,6 +1166,9 @@ get_div_ids(obj)
         let endText = $(range.endContainer).text();
         let startText = $(range.startContainer).text();
 
+        console.log(endText);
+        console.log(startText);
+       // console.log()
         //Avoid selection of partial texts within two divs to avoid line breaks and unreliable shots
         let isAppended = false;
         let isCreateTag =
@@ -1431,10 +1452,10 @@ get_div_ids(obj)
       this.sceneId
     ).subscribe((data) => {
       if (data.shotDivisionList[0]?.shotList) {
-        console.log("Get_SD_Info", data.shotDivisionList[0].shotList);
-        console.log(this.sluglineId, this.sceneId);
+       // console.log("Get_SD_Info", data.shotDivisionList[0].shotList);
+       // console.log(this.sluglineId, this.sceneId);
         this.listviewlines = data.shotDivisionList[0].shotList;
-        console.log("this is list views listener", this.listviewlines);
+       // console.log("this is list views listener", this.listviewlines);
         this.len = this.listviewlines.length;
         this.newShotCount = data.shotDivisionList[0];
         this.listviewlines.forEach((element) => {

@@ -1,9 +1,13 @@
 import { CdkDrag, CdkDragDrop, CdkDragEnd, CdkDragMove, CdkDropList, CdkDropListGroup, moveItemInArray, transferArrayItem } from '@angular/cdk/drag-drop';
 import { ViewportRuler } from '@angular/cdk/overlay';
-import { Component, OnInit, ViewChild,ViewEncapsulation } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild,ViewEncapsulation } from '@angular/core';
 import { ProjectService } from '@app/shared/services/project.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { QuillEditorComponent } from 'ngx-quill';
 import { filter } from 'rxjs/operators';
+import { EncrDecrService } from '@app/shared/services/encrypt.service';
+import { environment } from '@environments/environment';
+// import { StoryeditorComponent } from '../screenplay/storyeditor.component';
 
 @Component({
   selector: 'app-indexing',
@@ -12,6 +16,10 @@ import { filter } from 'rxjs/operators';
   encapsulation: ViewEncapsulation.None
 })
 export class IndexingComponent implements OnInit {
+
+  @ViewChild('LastIndexChange') LastIndexChange:ElementRef
+  @ViewChild('sluglineContentView') sluglineContentView:ElementRef
+
   document_id:any;
   documentData:any;
   sluglinesList:any=[];
@@ -23,48 +31,48 @@ export class IndexingComponent implements OnInit {
   sluglineCount:any;
   sceneLength:any=[];
   
-
+  
+  moduleInnerLoading: boolean = false;
   reArrangeSluglineScenewise:any=[];
   scenesCountIndynamicData: any=[];
   tempSceneCountData:any=[];
-  // scenSlugline:any=[];
-  // viewportRuler: any;
 
-  // todo = ['Get to work', 'Pick up groceries', 'Go home', 'Fall asleep','Get up', 'Brush teeth', 'Take a shower', 'Check e-mail', 'Walk dog'];
-
-  done = ['Get up', 'Brush teeth', 'Take a shower', 'Check e-mail', 'Walk dog'];
-
-
-  items: Array<number> = Array.from({ length: 21 }, (v, k) => k + 1);
-  // two dimensional table matrix representing view model
-  itemsTable: Array<number[]>;
-
-  // fix column width as defined in CSS (150px + 5px margin)
-  boxWidth = 155;
-  // calculated based on dynamic row width
-  columnSize: number;
-
+  GlobaltargetIndexSceneNumber: any;
+  GlobalnextIndexSceneNumber: any;
+  Global_targetIndexSceneNumber: any;
+  Global_nextIndexSceneNumber: any;
+  Global_previousIndexSceneNumber: any;
+  nextButton: boolean;
+  cancelButton: boolean;
+  updateScenesAndSluglines: any;
+  divdivitions: string;
+  sluglineHtmlContent: any;
+  targetSc: any;
+  previousSc: any;
+  nextSc: string;
+  project_id: string;
+  document_name: string;
+  sluglineContent: any;
+  currentSluglineNumber: any;
+  sluglineContentEn: string;
   constructor(
     private viewportRuler: ViewportRuler,
     private projectService:ProjectService,
-    private ngModel :NgbModal
+    private ngModel :NgbModal,
+    private encrypted:EncrDecrService
+    
     ) {
     this.target = null;
     this.source = null;
   }
 
   ngOnInit(): void {
+    this.project_id = localStorage.getItem('projectId');
     this.document_id=localStorage.getItem('documentId');
     this.project_name = localStorage.getItem('projectName'); 
-    // this.documentId =localStorage.getItem('documentId')
+    this.document_name = localStorage.getItem('documentName');
     this.fetchDocumentById();
   }
-  // drop(event: CdkDragDrop<string[]>) {
-    
-  //   moveItemInArray(this.sluglinesList, event.previousIndex, event.currentIndex);
-  //  console.log("this previous index",event.previousIndex)
-  //  console.log("this currentIndex index",event.currentIndex)
-  // }
 
 
   fetchDocumentById() {
@@ -79,25 +87,39 @@ export class IndexingComponent implements OnInit {
           console.log("this is slugline list",this.documentData)
           var ArrayLength;
           ArrayLength=this.documentData.length;
-          // if(ArrayLength != 0 )
-          // {
            this.singleArrayConvert(this.documentData);
-          // }
-          
-          // if(ArrayLength==1){
-          //   this.sluglineCount=0;
-          //   console.log('this is slugline',this.documentData[0])
-          //   this.documentData[0].scene_body.forEach(element => {
-          //     this.sluglinesList.push(element)
-          //     this.sluglineCount++;
-          //   });
-          //   console.log('this is slugline count',this.sluglineCount)
-          // }
+         
          
       },
       error => {
       }
     );
+  }
+  encryptSliglines(sceneList){
+
+    sceneList.forEach(element1 => {
+      this.sluglineHtmlContent="";
+      var sluglineEncryptedTemp;
+
+      sluglineEncryptedTemp='<div class="divblottype_6" id="'+element1.scene_id+'" data-block="scenetitle" data-scenetitle="'+element1.scene_heading.numbering+'">'+element1.scene_heading.content.en+'</div>';
+
+       this.sluglineHtmlContent = this.divdivitions;
+        element1.scene_body.forEach(element2 => {
+            if(element2 != ''){
+              let travel=this.encrypted.get(environment.wpsEncryptKey,element2.slugline_htmlcontent)
+              sluglineEncryptedTemp += travel;
+            }
+
+        });
+
+        let encrypted = this.encrypted.set(environment.wpsEncryptKey,sluglineEncryptedTemp);
+        element1.htmlcontent=encrypted;
+
+      });
+      
+   return sceneList;
+
+
   }
 
   openPopupSave = (TemplateName) =>{
@@ -145,20 +167,13 @@ export class IndexingComponent implements OnInit {
     console.log('this is scene count in array',this.scenesCountIndynamicData)
     console.log('this is scene length arry',this.sceneLength)
     console.log("this is pushed array",this.sluglinesList)
-    // console.log('this is slugline count',this.sluglineCount)
-    // this.scenesCountIndynamicData.forEach(element => {
-    //   var sceneAndSlugline={
-    //     sceneNo:element,
-    //     Sluglines:this.sluglinesList
-    //   }
-    //   this.tempSceneCountData.push(sceneAndSlugline);
-    // });
     console.log('this is scene and slugline counts',this.tempSceneCountData);
   }
   @ViewChild(CdkDropListGroup) listGroup: CdkDropListGroup<CdkDropList>;
   @ViewChild(CdkDropList) placeholder: CdkDropList;
-
-  // public items: Array<number> = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+  @ViewChild(QuillEditorComponent, { static: true }) editorInstance: QuillEditorComponent
+ 
+  public items: Array<number> = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
 
   public target: CdkDropList;
   public targetIndex: number;
@@ -166,11 +181,6 @@ export class IndexingComponent implements OnInit {
   public sourceIndex: number;
   public dragIndex: number;
   public activeContainer;
-
-  // constructor(private viewportRuler: ViewportRuler) {
-  //   this.target = null;
-  //   this.source = null;
-  // }
 
   ngAfterViewInit() {
     let phElement = this.placeholder.element.nativeElement;
@@ -200,72 +210,6 @@ export class IndexingComponent implements OnInit {
     });
   }
 
-
-  getItemsTable(tableElement: Element): number[][] {
-    // calculate column size per row
-    const { width } = tableElement.getBoundingClientRect();
-    const columnSize = Math.round(width / this.boxWidth);
-    // view has been resized? => update table with new column size
-    if (columnSize != this.columnSize) {
-      this.columnSize = columnSize;
-      this.initTable();
-    }
-    return this.itemsTable;
-  }
-
-  initTable() {
-    // create table rows based on input list
-    // example: [1,2,3,4,5,6] => [ [1,2,3], [4,5,6] ]
-    this.itemsTable = this.items
-      .filter((_, outerIndex) => outerIndex % this.columnSize == 0) // create outter list of rows
-      .map((
-        _,
-        rowIndex // fill each row from...
-      ) =>
-        this.items.slice(
-          rowIndex * this.columnSize, // ... row start and
-          rowIndex * this.columnSize + this.columnSize // ...row end
-        )
-      );
-  }
-
-  reorderDroppedItem(event: CdkDragDrop<number[]>) {
-    // same row/container? => move item in same row
-    if (event.previousContainer === event.container) {
-      moveItemInArray(
-        event.container.data,
-        event.previousIndex,
-        event.currentIndex
-      );
-    } else {
-      // different rows? => transfer item from one to another list
-      transferArrayItem(
-        event.previousContainer.data,
-        event.container.data,
-        event.previousIndex,
-        event.currentIndex
-      );
-    }
-
-    console.log( event.container.data);
-    console.log(event.previousIndex);
-    console.log( event.currentIndex);
-    console.log(event.previousContainer.data);
-    console.log(event.container.data);
-    
-
-    // update items after drop: flatten matrix into list
-    // example: [ [1,2,3], [4,5,6] ] => [1,2,3,4,5,6]
-    this.items = this.itemsTable.reduce(
-      (previous, current) => previous.concat(current),
-      []
-    );
-
-    // re-initialize table - makes sure each row has same numbers of entries
-    // example: [ [1,2], [3,4,5,6] ] => [ [1,2,3], [4,5,6] ]
-    this.initTable();
-  }
-
   dropListDropped() {
     if (!this.target) return;
 
@@ -286,7 +230,74 @@ export class IndexingComponent implements OnInit {
 
     if (this.sourceIndex != this.targetIndex)
       moveItemInArray(this.sluglinesList, this.sourceIndex, this.targetIndex);
-    console.log("save here!", this.items);
+    console.log('this is next index',this.targetIndex+1)
+    console.log('this is slugline list length',this.sluglinesList.length)
+    if(this.targetIndex-1 == -1){
+
+      this.sluglinesList[this.targetIndex].sceneNo=this.sluglinesList[this.targetIndex+1].sceneNo;
+
+    }else if(this.sluglinesList.length == this.targetIndex+1){
+
+    }
+    else {
+    this.Global_previousIndexSceneNumber=this.sluglinesList[this.targetIndex-1].sceneNo;
+    this.Global_nextIndexSceneNumber=this.sluglinesList[this.targetIndex+1].sceneNo;
+    this.Global_targetIndexSceneNumber=this.sluglinesList[this.targetIndex].sceneNo;
+    
+    var previousIndexSceneNumber=this.sluglinesList[this.targetIndex-1].sceneNo;
+    var nextIndexSceneNumber=this.sluglinesList[this.targetIndex+1].sceneNo;
+    var targetIndexSceneNumber=this.sluglinesList[this.targetIndex].sceneNo;
+
+        if(this.sourceIndex!=this.targetIndex){
+            if(previousIndexSceneNumber==nextIndexSceneNumber){
+              this.sluglinesList[this.targetIndex].sceneNo=this.sluglinesList[this.targetIndex-1].sceneNo;
+            }else{
+                if(targetIndexSceneNumber==previousIndexSceneNumber){
+                  this.targetSc='';
+                  this.previousSc='';
+                  this.nextSc='';
+                  this.nextSc=nextIndexSceneNumber;
+                  this.targetSc=targetIndexSceneNumber;
+                  this.previousSc=previousIndexSceneNumber;
+                  this.cancelButton=false;
+                  this.nextButton=true;
+                }else{
+                  this.targetSc='';
+                  this.previousSc='';
+                  this.nextSc='';
+                  this.nextSc=nextIndexSceneNumber;
+                  this.targetSc=targetIndexSceneNumber;
+                  this.previousSc=previousIndexSceneNumber;
+                  this.nextButton=false;
+                  this.cancelButton=true;
+                }
+                this.modalReference1 =this.ngModel.open(this.LastIndexChange,{
+                  ariaLabelledBy: "modal-basic-title",
+                  windowClass:'popup',
+                  size: "sm",
+                });
+            }
+        }
+    }
+    
+  }
+  nextScene=()=>{
+   
+    this.sluglinesList[this.targetIndex].sceneNo = this.Global_nextIndexSceneNumber;
+    this.modalReference1.close();
+
+  }
+  currentScene=()=>{
+    
+  this.sluglinesList[this.targetIndex].sceneNo = this.Global_targetIndexSceneNumber;
+  this.modalReference1.close();
+
+  }
+  previousScene=()=>{
+    
+  this.sluglinesList[this.targetIndex].sceneNo = this.Global_previousIndexSceneNumber;
+  this.modalReference1.close();
+
   }
 
   dropListEnterPredicate = (drag: CdkDrag, drop: CdkDropList) => {
@@ -322,12 +333,6 @@ export class IndexingComponent implements OnInit {
       phElement,
       dropIndex > dragIndex ? dropElement.nextSibling : dropElement
     );
-
-    // this.placeholder.enter(
-    //   drag,
-    //   drag.element.nativeElement.offsetLeft,
-    //   drag.element.nativeElement.offsetTop
-    // );
     this.placeholder._dropListRef.enter(
       drag._dragRef,
       drag.element.nativeElement.offsetLeft,
@@ -351,96 +356,43 @@ export class IndexingComponent implements OnInit {
     };
   }
 
-  onClick(event) {
-    console.log(event);
-    alert("click!");
-  }
+ 
 
 
   save(){
-    // alert("this is alert box");
-    return false;
+    this.moduleInnerLoading = true;
     console.log("this is loaded document data",this.documentData)
     this.sluglinesListTemp=[];
     var i=1;
     this.sluglinesList.forEach(element => {
       element.slugline_heading.numbering=i;
-     
-      // console.log('this is increment',i)
-      this.sluglinesListTemp.push(element)
       i++;
     });
-    console.log('this is slugline list renumbering',this.sluglinesListTemp)
-    console.log('this is before slugline change',this.documentData)
-    var original_data=[];
-    original_data=this.documentData;
-    var dummy_data=[];
-    dummy_data=original_data;
-    original_data.forEach(element1 => {
+    var finalIndex=0;
+    for(let i=1;i<this.documentData.length;i++){
+      var differentSceneSplit=[];
 
-      element1.scene_body.forEach(element => {
-        // elementconosole
-        // console.log("this is slugline datas",element.slugline_heading.numbering)
-        element.slugline_heading.numbering=i;
-        i++;
+      this.sluglinesList.forEach(element => {
+        if(element.sceneNo==i){
+          differentSceneSplit.push(element);
+        }
       });
+      this.documentData[finalIndex].scene_body = differentSceneSplit;
+      finalIndex++;
+    }
+    let finalSluglinesChange=this.encryptSliglines(this.documentData);
+    // setTimeout(() => {
+      
+      this.projectService.updateSluglineNumbersIndexing(this.document_id,finalSluglinesChange)
+      .subscribe(data =>{
+        console.log(data);
+        this.moduleInnerLoading = false;
+      })
+    // }, 10);
 
-    });
-    console.log('this is document data fromre nummbering',original_data)
-    console.log("this is loaded document data",this.documentData)
-    return false;
-    console.log('this is documnet id',this.sluglinesListTemp)
-    // this.projectService.updateSluglineNumbersIndexing(this.document_id,this.documentData)
-    // .subscribe(data =>{
-    //   console.log(data.message);
-    // })
-
-
-    // console.log('this is output numbering values',this.sluglinesListTemp)
+    console.log("this is loaded document data",finalSluglinesChange)
     this.modalReference1.close();
   }
-
-  // sluglineOrederedByScenes(sluglinesListTemp){
-  //   let previous_length=0;
-  //   var scene_body=[];
-  //   let i=0;
-  //   this.reArrangeSluglineScenewise=[];
-  //   var j=1;
-
-  //   this.sceneLength.forEach(element => {
-  //     var scene_body=[];
-
-  //     for( i=previous_length;i<element+previous_length;i++){
-        
-  //       sluglinesListTemp[i].sceneNo=j;
-  //       scene_body.push(sluglinesListTemp[i])
-
-  //     }
-
-  //     this.reArrangeSluglineScenewise.push(scene_body);
-  //     previous_length=element+previous_length;
-  //     j++;
-
-  //   });
-  //   // console.log('this is reArrange sluglines',this.reArrangeSluglineScenewise)
-  //   // console.log('this is loded document data',this.documentData)
-  //   for(let k=0;k<this.reArrangeSluglineScenewise.length;k++){
-
-  //     for(let m=0;m<this.documentData.length;m++){
-
-  //       if(k==m){
-  //         this.documentData[k].scene_body=this.reArrangeSluglineScenewise[k]
-  //         // console.log("this is splited document data",this.documentData[k].scene_body)
-  //         // console.log('this is rearrange document data',this.reArrangeSluglineScenewise[k])
-  //       }
-
-  //     }
-
-  //   }
-  //   console.log('this is document data',this.documentData)
-  //   return this.documentData;
-  // }
-
 
 
 
@@ -453,6 +405,48 @@ export class IndexingComponent implements OnInit {
   Cancel = () =>{
     this.modalReference1.close();
   }
+
+  getSluglineContent=(sluglineNumber)=>{
+    // console.log("this is gtSluglineContent From Hari",sluglineNumber)
+    // this.documentData
+    // console.log("this is do ument data",this.documentData)
+    
+    this.documentData.forEach(element1 => {
+      
+      element1.scene_body.forEach(element2 => {
+       
+          if(element2.slugline_heading.numbering==sluglineNumber){
+            
+            this.sluglineContent= this.encrypted.get(environment.wpsEncryptKey,element2.slugline_htmlcontent)
+            this.currentSluglineNumber=sluglineNumber;
+            console.log("this is slugline content",this.sluglineContent);
+
+          }
+
+
+      });
+    });
+
+    this.modalReference1 =this.ngModel.open(this.sluglineContentView,{
+      ariaLabelledBy: "modal-basic-title",
+      size: "lg",
+    });
+  }
+
+  popupAll(){
+    this.modalReference1.close();
+    // this.modalReference2.close();
+    
+  }
+
+
+
+
+
+
+
+
+
 }
 
 function __indexOf(collection, node) {
