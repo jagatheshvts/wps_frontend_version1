@@ -105,10 +105,21 @@ export class LoginComponent implements OnInit {
             .pipe(first())
             .subscribe(
                 data => {
-                    this.toastr.success('Successfully Logging...', 'Login success!', { timeOut: 3000, closeButton: true, progressBar: true });
-                    // this.router.navigate([this.returnUrl]);
-                    this.router.navigateByUrl(this.returnUrl);
-                    this.loading = false;
+                    // console.log("this is my reference",data)
+                    if(data.user.account_type=='individual'){
+                        this.toastr.success('Successfully Logging...', 'Login success!', { timeOut: 3000, closeButton: true, progressBar: true });
+                        // this.router.navigate([this.returnUrl]);
+                        console.log("this is URL",this.returnUrl)
+                        // return false;
+                        this.router.navigateByUrl(this.returnUrl);
+                        this.loading = false;
+                    }
+                    if(data.user.account_type=='admin'){
+                        this.toastr.success('Successfully Logging...', 'Login success!', { timeOut: 3000, closeButton: true, progressBar: true });
+                        var adminUrl='adminLogin';
+                        this.router.navigateByUrl(adminUrl);
+                        this.loading = false;
+                    }
                 },
                 error => {
                     this.toastr.error('Invalid OTP!', 'Login error!', { timeOut: 3000, closeButton: true, progressBar: true });

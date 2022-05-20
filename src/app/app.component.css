@@ -52,7 +52,7 @@
   text-align: left;
 }
 :host ::ng-deep .ql-editor .divblottype_0::before, :host ::ng-deep .ql-editor .divblottype_0::after {
-  width: calc(16px*2.5);
+  width: calc(16px*3.5);
   content: attr(data-sceneslugnumber);
   position: absolute;
 }

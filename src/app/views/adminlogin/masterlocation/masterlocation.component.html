@@ -1,0 +1,147 @@
+<div class="container-fluid">
+
+    <div class="col-md-12 row">
+        <div class="col-md-7 breadcrumb">
+          <i _ngcontent-kox-c126="" class="i-Safe-Box1 nav-icon ng-star-inserted font-24 text-bold-md padding-9 border-grey grey-icon"></i> 
+          <ul>
+              <!-- <li><a class="font-16 blue-txt" href="../#/projects">Projects</a></li> -->
+              <li><a class="font-16 ">Master Location</a></li>
+          </ul>
+        </div>
+        <div class="col-md-5 text-right custom-white-space">
+          <button class="butcss1" style="outline: none; box-shadow: none;" (click)="openAddShootLocation(newshootlocation)">+ New
+            Shoot Location</button>
+        </div>
+    </div>
+  </div>
+
+
+  <!-- <table class="table table-bordered">
+      <thead>
+          <tr>
+              <th>Location</th>
+              <th>Landmark</th>
+              <th>Address</th>
+              <th>Type</th>
+          </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let location of masterShootLocations">
+            <td> {{location.location}} </td>
+            <td> {{location.landmark}} </td>
+            <td> {{location.address}} </td>
+            <td> {{location.type}} </td>
+        </tr>
+      </tbody>
+  </table> -->
+
+  <div class="container">
+        <mat-form-field appearance="standard">
+            <mat-label>Filter</mat-label>
+            <input matInput class="under-line" (keyup)="applyFilter($event)" placeholder="Ex. ium" #input>
+        </mat-form-field>
+        
+        <table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
+        
+            <!-- Position Column -->
+            <ng-container matColumnDef="Location">
+            <th mat-header-cell *matHeaderCellDef> Location </th>
+            <td mat-cell *matCellDef="let element"> {{element.location}} </td>
+            </ng-container>
+        
+            <!-- Name Column -->
+            <ng-container matColumnDef="LandMark">
+            <th mat-header-cell *matHeaderCellDef> LandMark </th>
+            <td mat-cell *matCellDef="let element"> {{element.landmark}} </td>
+            </ng-container>
+        
+            <!-- Weight Column -->
+            <ng-container matColumnDef="Address">
+            <th mat-header-cell *matHeaderCellDef> Address </th>
+            <td mat-cell *matCellDef="let element"> {{element.address}} </td>
+            </ng-container>
+        
+            <!-- Symbol Column -->
+            <ng-container matColumnDef="Type">
+            <th mat-header-cell *matHeaderCellDef> Type </th>
+            <td mat-cell *matCellDef="let element"> {{element.type}} </td>
+            </ng-container>
+        
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        
+            <!-- Row shown when there is no matching data. -->
+            <tr class="mat-row" *matNoDataRow>
+            <td class="mat-cell" colspan="4">No data matching the filter "{{input.value}}"</td>
+            </tr>
+        </table>
+  </div>
+
+  <ng-template #newshootlocation>
+    <div class="container-fluid-custom center" >
+        <div class="row" >
+            <div class="col-sm-4 card-style" >
+
+                <div class="modal-header-content custom-margin" >
+                    <div class="card-body-content">
+                        <!-- <img src="./assets/images/checklist.png" class="image-style"> -->
+                        <mat-icon class="grey-icon font-xl padding-12" > place</mat-icon>
+                        <h4 class="text dark-grey-txt font-16">Create New <br/> Shoot Location</h4>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-sm-8 card-layout-style">
+                <div class="card-content" >
+                    <div class="modal-body">
+                        <form [formGroup]="masterLocationDetails" >
+                            <div class= "form-wrapper padding-field" >
+
+                                <!-- <form class="crew-name"> -->
+                                    <div class="category-full-width m-b-20">
+                                        <mat-icon class="icon-sm dark-grey-txt icon-top-1">title</mat-icon>
+                                        <mat-label class="text-uppercase dark-grey-txt font-12 text-bold semi-letter-spacing">Location</mat-label>
+                                        <input class="catnam" formControlName="locationName"  placeholder="Location" required >                                  
+                                    </div>
+                                    <div class="category-full-width m-t-30 m-b-20">
+                                        <!-- <mat-icon class="icon-sm dark-grey-txt icon-top-2">place</mat-icon> -->
+                                        <mat-radio-group formControlName="locationType" >
+                                            <mat-radio-button class="text-uppercase dark-grey-txt font-12 semi-letter-spacing" style="width: 35%;" name="LocationType" value="Public">Public</mat-radio-button>                                  
+                                            <mat-radio-button class="text-uppercase dark-grey-txt font-12 semi-letter-spacing" style="width: 36%;" name="LocationType" value="Private">Private</mat-radio-button>                                  
+                                            <mat-radio-button class="text-uppercase dark-grey-txt font-12 semi-letter-spacing" name="LocationType" value="Studio">Studio</mat-radio-button>                                  
+                                        </mat-radio-group>
+                                    </div>
+                                    <div class="category-full-width m-t-10 m-b-20">
+                                        <mat-icon class="icon-sm dark-grey-txt icon-top-3">place</mat-icon>
+                                        <mat-label class="text-uppercase dark-grey-txt font-12 text-bold semi-letter-spacing">Address</mat-label>
+                                        <input class="catnam" formControlName="address" placeholder="Address" required >                        
+                                    </div>
+                                    <div class="category-full-width m-t-10 m-b-20">
+                                        <mat-icon class="icon-sm dark-grey-txt icon-top-4">pin_drop</mat-icon>
+                                        <mat-label class="text-uppercase dark-grey-txt font-12 text-bold semi-letter-spacing">Landmark</mat-label>
+                                        <input class="catnam" formControlName="landMark"  placeholder="Landmark" required >                                  
+                                    </div>
+                                    <div class="category-full-width m-t-10 m-b-20">
+                                        <mat-icon class="icon-sm dark-grey-txt icon-top-5">notes</mat-icon>
+                                        <mat-label class="text-uppercase dark-grey-txt font-12 text-bold semi-letter-spacing">Notes</mat-label>
+                                        <input class="catnam" formControlName="notes"  placeholder="Additional Notes" required >                                  
+                                    </div>
+                                <!-- </form> -->
+
+                            </div>
+                            <div class="modal-footer">
+
+                                <button type="submit"  class="butcss1-1" (click)="createshootlocation()" >
+                                    Create Shoot Location
+                                </button>
+
+                            </div>
+                        </form>
+
+                    </div>
+            
+                </div>
+            </div>
+        </div>
+    </div>
+</ng-template>

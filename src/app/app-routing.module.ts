@@ -16,6 +16,11 @@ const homeModule = () => import('./views/home/home.module').then(x => x.HomeModu
 const ShotlistRoutingModule = () => import('./views/shotlist/shotlist.module').then(x => x.ShotlistModule);
 //const BreakdownModule = () => import('./views/Breakdown/Breakdown.module').then(x => x.BreakdownModule);
 const projectsModule = () => import('./views/projects/projects.module').then(x => x.ProjectsModule);
+
+//ADMIN LOGIN
+
+const AdminloginModule = () => import('./views/adminlogin/adminlogin.module').then(x=>x.AdminloginModule);
+
 // const ShootlocationsModule = () => import('./views/shootlocations/shootlocations.module').then(x => x.ShootlocationsModule)
 const ShootlocationsModule = () => import('./views/shootlocations/shootlocations.module').then(x => x.ShootlocationsModule)
 // const BreakdownsummaryModule =() => import('./views/breakdownsummary/breakdownsummary.module').then(x => x.BreakdownsummaryModule)
@@ -28,6 +33,11 @@ const sessionRoutes: Routes = [
     //{ path: 'Breakdown', loadChildren: BreakdownModule },
     { path: 'projects', loadChildren: projectsModule },
     { path: 'shootlocations', loadChildren: ShootlocationsModule},
+
+    //ADMIN LOGIN DECLARATION
+
+    {path: 'adminLogin',loadChildren:AdminloginModule}
+    
     // { path: 'breakdownsummary', loadChildren: BreakdownsummaryModule}
 
     // { path: 'shootlocations', loadChildren: ShootlocationsModule}
@@ -53,6 +63,7 @@ const routes: Routes = [
     { path: '', component: AdminLayoutSidebarLargeComponent, canActivate: [AuthGuard], children: sessionRoutes  },
     //{ path: '', component: AdminLayoutSidebarLargeComponent, children: sessionRoutes  },
     { path: '**', redirectTo: 'others/404' },
+    { path: 'adminlogin', loadChildren: () => import('./views/adminlogin/adminlogin.module').then(m => m.AdminloginModule) },
     // otherwise redirect to home
     { path: '**', redirectTo: '' }
 ];

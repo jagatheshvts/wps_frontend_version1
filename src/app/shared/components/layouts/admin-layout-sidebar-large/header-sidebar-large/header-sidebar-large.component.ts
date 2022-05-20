@@ -72,6 +72,7 @@ export class HeaderSidebarLargeComponent implements OnInit {
 
     toggelSidebar() {
       const state = this.navService.sidebarState;
+      console.log("this is nav bat=r status",state)
       if (state.childnavOpen && state.sidenavOpen) {
         return state.childnavOpen = false;
       }
