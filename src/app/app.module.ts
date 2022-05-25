@@ -24,12 +24,11 @@ import {
 } from '@angular-material-components/datetime-picker';
 // import {SidebarLargeComponent} from '@app/shared/components/layouts/admin-layout-sidebar-large/sidebar-large/sidebar-large.component.ts';
 import { SatPopoverModule } from '@ncstate/sat-popover';
-import { CallsheetComponent } from './callsheet.component';
+// import { CallsheetComponent } from './callsheet.component';
 
 @NgModule({
   declarations: [
-    AppComponent,
-    CallsheetComponent,
+    AppComponent
   ],
   imports: [
     BrowserModule,

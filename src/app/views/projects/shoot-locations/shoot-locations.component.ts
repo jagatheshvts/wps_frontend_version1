@@ -61,7 +61,10 @@ export class ShootLocationsComponent implements OnInit {
   createshootlocation() {
     
     // ARRAY SORT
+    console.log("Sorting Before",this.LatestLocations)
     var SortedLocation = this.LatestLocations.sort((n1,n2) => {
+      // console.log("this is sorting 1",n1)
+      // console.log("this is sorting 2",n2)
       if (n1.id > n2.id) {
           return -1;      // DESCENDING
           // return 1;    // ASCENDING
@@ -80,7 +83,10 @@ export class ShootLocationsComponent implements OnInit {
     } else {
       var nextId = 1;
     }
-
+    // setTimeout(() => {
+      
+    //   console.log("After Sorting",SortedLocation)
+    // }, 3000);
     this.LocationDetails.push({
       id: nextId,
       location: this.LocationName.value,
@@ -89,7 +95,7 @@ export class ShootLocationsComponent implements OnInit {
       landmark: this.LocationLandmark.value,
       notes: this.LocationNotes.value
     });
-
+    // return false;
     this.projectService.updateProjectLocations(this.project_id, this.LocationDetails)
     .subscribe(
         data => {
@@ -150,6 +156,7 @@ export class ShootLocationsComponent implements OnInit {
     .subscribe(
         data => {
             this.LatestLocations = data.response[0].shootlocations;
+            console.log("this is latestLoctions",this.LatestLocations)
         },
         error => {
             // this.loading = false;

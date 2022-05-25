@@ -96,6 +96,7 @@ export class ProjectsComponent implements OnInit {
           this.projects.forEach((Projs,Indx) => {
             let userFound = Projs.invited_users.find((x) => x == this.userDetails.id);
             // console.log("this is user found",userFound)
+            // console.log(Projs.userId.first_name)
             if(userFound) {
               Projs.isShared = true;
             }

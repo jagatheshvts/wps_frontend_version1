@@ -541,4 +541,28 @@ updatebusiness_settings(MainData) {
         }))
     }
 
+
+    //GET ALL USERS FROM ADMIN LOGIN
+    getAllUsersFromAdminLogin(){
+        return this.http.post<any>(`${environment.apiUrl}/document/getAllUsersFromAdminLogin`,{})
+        .pipe(map(responsedata =>{
+            return responsedata;
+        }))
+    }
+
+
+    insertMasterLocation(locationDetails){
+        return this.http.post<any>(`${environment.apiUrl}/project/insertMasterLocation`,{locationDetails:locationDetails})
+        .pipe(map(response =>{
+            return response;
+        }))
+    }
+    // getMasterLocation
+
+    getMasterLocation(){
+        return this.http.get<any>(`${environment.apiUrl}/project/getMasterLocation`)
+        .pipe(map(response=>{
+            return response;
+        }))
+    }
 }
