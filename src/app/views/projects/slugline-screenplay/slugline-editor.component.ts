@@ -62,6 +62,7 @@ export class SluglineEditorComponent implements OnInit,AfterViewChecked {
 
   characterList: any=[];
   alllocationArry = [];
+  afterHtmlContent: string;
   constructor(
     private datePipe: DatePipe,
     private projectService: ProjectService,
@@ -181,7 +182,13 @@ export class SluglineEditorComponent implements OnInit,AfterViewChecked {
     // alert(slugline_id);
     // alert(scene_head);
     // var divID = uuid.v4();
+    this.editorContent = '<div class="divblottype_6" id="' + scene_div_id + '" data-block="scenetitle" data-scenetitle="'+scene_id+'">'+scene_head+'<br></div>';
+  }
+
+  CreateSceneAfter = (scene_id,slugline_id,scene_head,scene_div_id) =>{
+
     this.editorContent += '<div class="divblottype_6" id="' + scene_div_id + '" data-block="scenetitle" data-scenetitle="'+scene_id+'">'+scene_head+'<br></div>';
+
   }
 
   fetchScenes() {
@@ -303,66 +310,90 @@ export class SluglineEditorComponent implements OnInit,AfterViewChecked {
   saveScenes(scenesObject: any) {
     //console.log("saveScenes function in editor comp");
     //console.log(this.compscenes, scenesObject);
-    console.log("this is save scenes",scenesObject)
-    return false;
-    this.compscenes.forEach((element, index) => {
-      //console.log("scenesList :", element.scene_body);
-      //console.log("scenesObject :", scenesObject[index].scene_body);
+    // console.log("this is save scenes",scenesObject)
+    // // this.editorContent=''
+    // console.log("this is editor content",this.editorContent)
+    var localHtmlContent='';
+    var second='';
+    // scenesObject.forEach(element => {
+    //   if(element.scene_id){
+    //     second=this.EncryptService.get(environment.wpsEncryptKey,element.htmlcontent);
+    //     console.log("this is final element",second)
+    //     localHtmlContent += element.htmlcontent
+    //   }
+    // });
 
-      element.scene_body.forEach((element_1, index_1) => {
-
-        //console.log(element_1.slugline_id,"=============",scenesObject[index].scene_body[index_1].slugline_id)
-        if (element_1.slugline_id == scenesObject[index]?.scene_body[index_1]?.slugline_id) {
-          Object.assign(scenesObject[index].scene_body[index_1], { slugline_locations: element_1.slugline_locations });
-        }
-        else {
-          //console.log("SLid doesnt match");
-        }
-      });
-
-      //console.log(scenesObject);
-
-    });
-
-    //   this.scenesList = scenesObject;
-    const user = this.authService.userValue;
-    let projectId = this.project_id;
-    let documentId = this.document_id;
-    let script_created_at = this.script_created_at;
-    let businessId = user.id;
-    var date = new Date();
-    let createdDate = this.datePipe.transform(date, "yyyy-MM-dd");
-    this.moduleInnerLoading = true;
-
-    if (script_created_at == "" || script_created_at == undefined) {
-      this.projectService.insertScripts(projectId, documentId, createdDate, scenesObject)
-        .subscribe(
-          data => {
-            //console.log(data);
-            if (data.success == true) {
-              this.userChanged = false;
-              this.script_created_at = data.createdDate;//Assign document script created date
-              this.toastr.success(data.message, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
-            }
-            this.moduleInnerLoading = false;
-            this.fetchScenes();
-          }
-        );
-    } else {
-      this.projectService.updateScripts(projectId, documentId, scenesObject)
-        .subscribe(
-          data => {
-            //console.log(data);
-            if (data.success == true) {
-              this.userChanged = false;
-              this.toastr.success(data.message, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
-            }
-            this.moduleInnerLoading = false;
-            this.fetchScenes();
-          }
-        );
+    for(let i=0;i<scenesObject.length-1;i++){
+      if(scenesObject[i].scene_id){
+        second=this.EncryptService.get(environment.wpsEncryptKey,scenesObject[i].htmlcontent);
+     //   console.log("this is final element",second)
+        localHtmlContent += scenesObject[i].htmlcontent
+      }
     }
-    this.scenesList = scenesObject;//After saving assign the object to the variable - breakdown reset issue
+
+    this.editorContent=this.EncryptService.get(environment.wpsEncryptKey,localHtmlContent);
+    console.log("this is final out put",this.editorContent)
+
+   // this.editorContent += this.afterHtmlContent;
+    // return false;
+    // this.compscenes.forEach((element, index) => {
+    //   //console.log("scenesList :", element.scene_body);
+    //   //console.log("scenesObject :", scenesObject[index].scene_body);
+
+    //   element.scene_body.forEach((element_1, index_1) => {
+
+    //     //console.log(element_1.slugline_id,"=============",scenesObject[index].scene_body[index_1].slugline_id)
+    //     if (element_1.slugline_id == scenesObject[index]?.scene_body[index_1]?.slugline_id) {
+    //       Object.assign(scenesObject[index].scene_body[index_1], { slugline_locations: element_1.slugline_locations });
+    //     }
+    //     else {
+    //       //console.log("SLid doesnt match");
+    //     }
+    //   });
+
+    //   //console.log(scenesObject);
+
+    // });
+
+    // //   this.scenesList = scenesObject;
+    // const user = this.authService.userValue;
+    // let projectId = this.project_id;
+    // let documentId = this.document_id;
+    // let script_created_at = this.script_created_at;
+    // let businessId = user.id;
+    // var date = new Date();
+    // let createdDate = this.datePipe.transform(date, "yyyy-MM-dd");
+    // this.moduleInnerLoading = true;
+
+    // if (script_created_at == "" || script_created_at == undefined) {
+    //   this.projectService.insertScripts(projectId, documentId, createdDate, scenesObject)
+    //     .subscribe(
+    //       data => {
+    //         //console.log(data);
+    //         if (data.success == true) {
+    //           this.userChanged = false;
+    //           this.script_created_at = data.createdDate;//Assign document script created date
+    //           this.toastr.success(data.message, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
+    //         }
+    //         this.moduleInnerLoading = false;
+    //         this.fetchScenes();
+    //       }
+    //     );
+    // } else {
+    //   this.projectService.updateScripts(projectId, documentId, scenesObject)
+    //     .subscribe(
+    //       data => {
+    //         //console.log(data);
+    //         if (data.success == true) {
+    //           this.userChanged = false;
+    //           this.toastr.success(data.message, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
+    //         }
+    //         this.moduleInnerLoading = false;
+    //         this.fetchScenes();
+    //       }
+    //     );
+    // }
+    // this.scenesList = scenesObject;//After saving assign the object to the variable - breakdown reset issue
   }
 
   openrevision(contentId: any, sluglineId: any, sceneId: any, currentElementHTML: string) {

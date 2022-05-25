@@ -234,6 +234,7 @@ static static_scene_value=0;
   editorStyle = {
 
   }
+  static popupShowVariable: boolean;
 
   ngOnInit() {
     //this.project_id = localStorage.getItem('projectId');
@@ -2663,8 +2664,10 @@ static static_scene_value=0;
      
       if(SluglineStoryeditorComponent.static_scene_value != 0)
       {
+        SluglineStoryeditorComponent.popupShowVariable=true;
         let create_slugline =document.getElementById('create_slugline');
         create_slugline.click();
+       
       }
       SluglineStoryeditorComponent.static_scene_value++;
     }
@@ -3022,12 +3025,20 @@ CreateNewSluglineID = () =>{
   var scene_div_id=this.selectedSceneList.scene_heading.div_id;
 
   SluglineStoryeditorComponent.viewsluglinenum=this.CreateSluglineForm.value.GetSluglineId;
-  
+  console.log("this is popup save function")
   //SluglineStoryeditorComponent.static_scene_value++;
-
   this.Closesluglinepopup();
-  this.SluglineEditorComponent.CreateScene(this.selectedscene,this.selectedslugline,scene_head,scene_div_id);
+  if( !SluglineStoryeditorComponent.popupShowVariable){
+    console.log("this is first condition")
+    this.SluglineEditorComponent.CreateScene(this.selectedscene,this.selectedslugline,scene_head,scene_div_id);
+   
+  }
   this.HideShowEditer(this.selectedSceneList.scene_heading.numbering);
+  if( SluglineStoryeditorComponent.popupShowVariable){
+    
+    this.saveExtraSlugline();
+    this.SluglineEditorComponent.CreateSceneAfter(this.selectedscene,this.selectedslugline,scene_head,scene_div_id);
+  }
 }
 
   // exportscenes() {  
