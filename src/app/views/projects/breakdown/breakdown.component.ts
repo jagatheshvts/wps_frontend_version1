@@ -55,6 +55,7 @@ export class BreakdownComponent implements OnInit {
   show: boolean = false;
   @ViewChild('document_editor')
   public documentEditor: DocumentEditorComponent;
+  masterShootLocations: any;
   constructor(private modalService: NgbModal,
     private share: ShareService,
     private authService: AuthService,
@@ -154,17 +155,23 @@ export class BreakdownComponent implements OnInit {
     //     this.document_id = params.get('document_id'); 
     // })
     //this.BreakdownService.FetchSceneNameList("5f70c1a22712e3252e8190be", "5f90df22e208ec2826f14df0", '5f65f1dbd07bec2f09f10ac3')
+    this.GetBreakdownData();
     this.fetchCharacters();
     this.check();
-    this.GetBreakdownData();
     this.fetchscene();
     this.enableClickForTaggedElements();
     this.navigationService.publishNavigationChange(this.project_id, this.document_id);
+    
 
     // alert('Onload Works!!');
     // console.log(document.getElementById("0272abdb-463c-4600-80d0-4626a69d3fae"));
 
   }
+
+
+
+
+
 
   check() {
     if (this.project_id == null && this.document_id == null) {
@@ -361,6 +368,7 @@ export class BreakdownComponent implements OnInit {
               } 
               
               this.selectedSlugline = this.sluglinesList[this.selectedSluglineIndex];//Assign first slugline
+              console.log("this is locations adding",this.selectedSlugline)
               this.slCurrIndex = this.selectedSluglineIndex;
               this.totalSluglines = this.sluglinesList.length;
 

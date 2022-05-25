@@ -217,7 +217,7 @@ export class ShotDivisionsComponent implements OnInit {
     setTimeout((x) => {
       this.document_name = localStorage.getItem("documentName");
       this.project_name = localStorage.getItem("projectName");
-    }, 100);
+    }, 10);
     this.navigationService.publishNavigationChange(
       this.project_id,
       this.document_id

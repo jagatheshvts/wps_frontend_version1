@@ -303,7 +303,8 @@ export class SluglineEditorComponent implements OnInit,AfterViewChecked {
   saveScenes(scenesObject: any) {
     //console.log("saveScenes function in editor comp");
     //console.log(this.compscenes, scenesObject);
-    
+    console.log("this is save scenes",scenesObject)
+    return false;
     this.compscenes.forEach((element, index) => {
       //console.log("scenesList :", element.scene_body);
       //console.log("scenesObject :", scenesObject[index].scene_body);

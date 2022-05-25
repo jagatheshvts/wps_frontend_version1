@@ -26,6 +26,8 @@ export class AssignLocationComponent implements OnInit {
 
   LocationBtn = true;
   CreateLocationDiv = false;
+  masterShootLocations: any;
+  selectedLocations2: any[];
 
   constructor(
     private activeModal: NgbActiveModal, 
@@ -39,13 +41,29 @@ export class AssignLocationComponent implements OnInit {
 
   ngOnInit(): void {
     this.project_id = localStorage.getItem('projectId');
+    console.log("project Id",this.project_id)
     this.document_id = localStorage.getItem('documentId');
     setTimeout(x => { 
       this.document_name = localStorage.getItem('documentName');
     },100);
 
-    this.fetchAllLocations();
     this.fetchLatestLocations();
+    this.getMasterLocation();
+
+    setTimeout(() => {
+      this.fetchAllLocations();
+    }, 100);
+
+  }
+
+
+  
+  getMasterLocation = () =>{
+    this.projectService.getMasterLocation()
+    .subscribe(data =>{
+      console.log("this is final output",data.response[0].M_ShootLocations)
+      this.masterShootLocations=data.response[0].M_ShootLocations;
+    })
   }
 
   LocationName = new FormControl('', [Validators.required]);
@@ -60,6 +78,7 @@ export class AssignLocationComponent implements OnInit {
     .subscribe(
         data => {
             this.ShootLocations = data.response[0].shootlocations;
+            console.log("this is locationssss",this.ShootLocations)
             var SluglineLocations = this.SluglineData.slugline_locations;
 
             // console.log('Printing ShootLocations', this.ShootLocations);
@@ -73,6 +92,17 @@ export class AssignLocationComponent implements OnInit {
                 console.log("Location Not found!!"+Location.location);
               }
 
+            });
+
+            this.masterShootLocations.forEach(element => {
+
+              let Found = SluglineLocations.find((datas)=>(datas == element.location))
+              if(Found){
+                element.checked = true;
+              }else{
+                console.log("err Found")
+              }
+              
             });
 
             
@@ -96,30 +126,50 @@ export class AssignLocationComponent implements OnInit {
   }
 
   clicked() {
+    console.log("this is shoot locations",this.ShootLocations)
+    console.log("this is Master shoot locations",this.masterShootLocations)
 
     setTimeout(() => {
       var selectedLocationData = [];
       var selectedLocations = [];
-      this.ShootLocations.forEach(function (value) {
+      this.selectedLocations2=[];
+      
+      var globalShootLocations=[];
+      
+      this.ShootLocations.forEach(element => {
+        globalShootLocations.push(element);
+      });
+
+
+      this.masterShootLocations.forEach(element => {
+        globalShootLocations.push(element);
+      });
+
+
+      // console.log("this is global solutions",globalShootLocations)
+      // return false;
+
+      globalShootLocations.forEach(function (value) {
         if(value.checked){
           // console.log('Printing Checked items for ',value);
 
-
+          console.log("this is checked value",value)
           selectedLocationData.push(value);
           selectedLocations.push(value.location);
 
 
         } else {
-          // console.log('UnChecked items for ',value);
+
         }
       });
-      // console.log(selectedLocations);
-
+      console.log("this is update works",selectedLocations)
       this.assignLocation(selectedLocations);
     },100);
 
   }
+ 
 
+  
   assignLocation(selectedLocations) {
     const sceneId = this.SceneId;
     const sluglineId = this.SluglineData.slugline_id;
@@ -127,9 +177,6 @@ export class AssignLocationComponent implements OnInit {
     this.projectService.assignShootLocation(this.project_id, this.document_id, selectedLocations, sceneId, sluglineId)
     .subscribe(data => {
         console.log('Printing Response: ', data);
-        // return data;
-
-        // this.loading = false;
     },
     error => {
         // this.loading = false;

@@ -340,6 +340,9 @@ export class StoryeditorComponent {
         key: StoryeditorComponent.KEYS.enter,
         handler: function (range, context) {
           // Handle enter button
+          console.log("this is quill editor",this.quill)
+          console.log("this is context range",context)
+          console.log("this is range",range)
           StoryeditorComponent.onKeyEnter(range, context, this.quill);
         }
       },
@@ -425,6 +428,7 @@ export class StoryeditorComponent {
     //console.log(StoryeditorComponent.BlotTypes);
     for (var prop in StoryeditorComponent.BlotTypes) {
       var type = StoryeditorComponent.BlotTypes[prop];
+      console.log("this is class value",type)
       registerCustomBlotBlock(type.name, type.value);
     }
 
@@ -531,7 +535,7 @@ export class StoryeditorComponent {
     },1000);
 
     
-    
+    console.log("this is editor created",quill.clipboard)
     quill.clipboard.addMatcher(Node.ELEMENT_NODE, function (node, delta) {//paste content event
       //console.log(node);
       // console.log('Printing node: ', node);
@@ -621,7 +625,9 @@ export class StoryeditorComponent {
   changedEditor(quill: EditorChangeContent | EditorChangeSelection) {
     // tslint:disable-next-line:no-console
     //console.log('editor-change', quill);
+    console.log("this is wuil editor",quill)
     var thisEditor = quill;
+    // console.log("this is quill editor",Quill.sources)
     if (thisEditor.source === Quill.sources.USER) {
 
       //console.log(thisEditor.event);
@@ -1658,6 +1664,7 @@ export class StoryeditorComponent {
     _this.setCursorPosition(quillEditor, true, index);
   }
   static autosetSluglineNumbers = function (quillEditor, renumber = '') {
+    
     //console.log('ScriptingModule.prototype.autosetSluglineNumbers');
     var _this = StoryeditorComponent;
     var isLocked, isLockedFirst;
@@ -1931,7 +1938,8 @@ export class StoryeditorComponent {
   static getItemData = function () {
     return StoryeditorComponent.popupListData[StoryeditorComponent.popupInfo.itemIndex];
   };
-  static selectItem = function (quillEditor, value) {
+  static selectItem = function (quillEditor, value) { 
+    console.log("this is scene finding")
     var _this = StoryeditorComponent;
     //console.log('selectItem function ()==>' + value);
     //console.log('current cursorPos==>' + _this.cursorPos);
@@ -2514,9 +2522,11 @@ export class StoryeditorComponent {
 
 
   static changeScriptFormat = function (quillEditor, format, source = '') {
+    console.log("getting scene titile")
     //console.log('changeScriptFormat: ' + format);
     quillEditor.format(format, true, source ? source : Quill.sources.USER);
     StoryeditorComponent.autosetSluglineNumbers(quillEditor);
+    console.log("cuureent scene posotion",StoryeditorComponent.cursorPos)
     StoryeditorComponent.setSelection(quillEditor, StoryeditorComponent.cursorPos);
     return StoryeditorComponent.getCurrentBlot(quillEditor, StoryeditorComponent.cursorPos);
   };
@@ -2536,6 +2546,7 @@ export class StoryeditorComponent {
   };
 
   static setSelection(quillEditor, index) {
+    console.log("getting scene nuber thirds fun()")
     quillEditor.setSelection(index, 0, Quill.sources.API);
     StoryeditorComponent.cursorPos = index;
     quillEditor.scrollIntoView();

@@ -694,11 +694,13 @@ static viewsluglinenum: any;
         var type = 'onTextChange';
         if (thisEditor.delta && thisEditor.delta.ops) {
           if (thisEditor.delta.ops.length >= 2 && thisEditor.delta.ops[1].delete && thisEditor.delta.ops[1].delete > 0) {
+            
             //update slugline numbers after delete
             SluglineStoryeditorComponent.autosetSluglineNumbers(quill.editor);
           } else if (SluglineStoryeditorComponent.pastedItems === true) {
             SluglineStoryeditorComponent.pastedItems = false;
             //SluglineStoryeditorComponent.autosetSceneTitleNumbers(quill.editor);
+            
             SluglineStoryeditorComponent.autosetSluglineNumbers(quill.editor);
           }
         }
@@ -713,6 +715,7 @@ static viewsluglinenum: any;
         if (thisEditor.source === Quill.sources.USER && thisEditor.range) {
           //console.log("checkScriptFormat called in selection change event");
           SluglineStoryeditorComponent.checkScriptFormat(quill.editor, 'onSelectionChange', true);
+          console.log("this is auto set slugline numbers")
           SluglineStoryeditorComponent.autosetSluglineNumbers(quill.editor);
           SluglineStoryeditorComponent.setCursorPosition(quill.editor, true);
         }
@@ -735,12 +738,14 @@ static viewsluglinenum: any;
           //console.log('cursorPos = ' + _this.cursorPos);
         } else {
           //SluglineStoryeditorComponent.autosetSceneTitleNumbers(quill.editor);
+          console.log("this is auto set slugline numbers 234")
           SluglineStoryeditorComponent.autosetSluglineNumbers(quill.editor);
         }
       }
       SluglineStoryeditorComponent.isFirstTextChange++;
     }
     //this.generateJsonObject(quill);
+    // this.saveExtraSlugline();
   }
   calculatePageLines(totalOffsetHeight) {
     var totalOffsetHeight;
@@ -1318,6 +1323,7 @@ static viewsluglinenum: any;
   static onKeyEnter(range, context, quillEditor) {
     if (SluglineStoryeditorComponent.isPopupOpen) {
       //SluglineStoryeditorComponent.selectItem(quillEditor);
+      // console.log("first Condition")
       return false;
     }
     else {
@@ -1328,23 +1334,28 @@ static viewsluglinenum: any;
         nextBlot = null,
         removeExtraPar = !suffix || suffix && suffix.trim() === '',
         popupType;
-
+      console.log("this is current blot",currentBlot)
       //console.log(range);
       //console.log(context);
       if (isEmpty) {
+        console.log("Emty condition")
         //nextBlot = SluglineStoryeditorComponent.BlotTypes.slugline.name;
         SluglineStoryeditorComponent.showPopup(quillEditor, SluglineStoryeditorComponent.popupTypes.BlotTypes);
+        console.log("this is emty value text",SluglineStoryeditorComponent.popupTypes.BlotTypes)
       } else {
+        console.log("value condition")
         var node = SluglineStoryeditorComponent.getCurrentBlot(quillEditor, range.index);
         //console.log("node==>");
         //console.log(node);
         if (currentBlot === SluglineStoryeditorComponent.BlotTypes.slugline.name) {
+          console.log("this is nested if condition")
           var nextPopup = SluglineStoryeditorComponent.getNextPopup(quillEditor, node);
           if (nextPopup) {
             SluglineStoryeditorComponent.showPopup(quillEditor, SluglineStoryeditorComponent.popupTypes[nextPopup]);
           } else {
             nextBlot = SluglineStoryeditorComponent.BlotTypes.action.name;
             SluglineStoryeditorComponent.currentBlot = currentBlot;
+            console.log("auto set slugline numbers")
             SluglineStoryeditorComponent.insertEmbed(quillEditor, node, currentBlot, true);
           }
         } else {
@@ -1385,6 +1396,7 @@ static viewsluglinenum: any;
             case SluglineStoryeditorComponent.BlotTypes.action.name:
               var prefix = context.prefix;
               if (SluglineStoryeditorComponent.isTransition(prefix)) {
+                console.log("check Script")
                 SluglineStoryeditorComponent.changeScriptFormat(quillEditor, SluglineStoryeditorComponent.BlotTypes.transition.name);
                 if (prefix.match(/fade out/gi)) {
                   nextBlot = SluglineStoryeditorComponent.BlotTypes.action.name;
@@ -1406,6 +1418,7 @@ static viewsluglinenum: any;
           //console.log("Next==>" + nextBlot);
           //console.log("popupType==>" + popupType);
           SluglineStoryeditorComponent.currentBlot = nextBlot;
+          console.log("this is second condition53 ")
           SluglineStoryeditorComponent.insertEmbed(quillEditor, node, nextBlot, true);
           if (popupType) {
             //console.log("Enter showPopup==>" + SluglineStoryeditorComponent.popupTypes[popupType]);
@@ -1426,6 +1439,7 @@ static viewsluglinenum: any;
     //console.log("isPopupOpen==>" + SluglineStoryeditorComponent.isPopupOpen);
     //console.log("popupType==>" + SluglineStoryeditorComponent.popupInfo.popupType);
     if (!SluglineStoryeditorComponent.isPopupOpen || SluglineStoryeditorComponent.isPopupOpen && SluglineStoryeditorComponent.popupInfo.popupType !== popupType) {
+      console.log("this is popup show place")
       SluglineStoryeditorComponent.popupInfo.startPos = (startPos !== undefined && startPos != "") ? startPos : SluglineStoryeditorComponent.cursorPos;
       SluglineStoryeditorComponent.popupInfo.popupType = popupType;
       SluglineStoryeditorComponent.popupSource(quillEditor, searchTerm ? searchTerm : '', popupType);
@@ -1702,6 +1716,7 @@ static viewsluglinenum: any;
     index = index + 1;
 
     if (format === SluglineStoryeditorComponent.BlotTypes.slugline.name) {
+      console.log("enter Key Hari")
       _this.autosetSluglineNumbers(quillEditor);
     }
 
@@ -2192,6 +2207,7 @@ static viewsluglinenum: any;
   };
 
   static popupSource(quillEditor, searchTerm, popupType) {
+    console.log("enyter second call back function")
     var popupTypes = SluglineStoryeditorComponent.popupTypes[popupType];
     /*//console.log("popupType==>" + popupType);
     //console.log(SluglineStoryeditorComponent.popupTypes);
@@ -2200,8 +2216,10 @@ static viewsluglinenum: any;
     //console.log(renderList);
     if (popupTypes) {
       if (popupType === SluglineStoryeditorComponent.popupTypes.Character.name) {
+        console.log("this is condition 11")
         popupTypes.values = SluglineStoryeditorComponent.getCharacters(quillEditor);
       } else if (popupType === SluglineStoryeditorComponent.popupTypes.Location.name) {
+        console.log("this is condition 12")
         popupTypes.values = SluglineStoryeditorComponent.getLocations(quillEditor);
       }
       var values = popupTypes.values ? popupTypes.values.map(function (val) {
@@ -2588,6 +2606,7 @@ static viewsluglinenum: any;
 
 
   static changeScriptFormat = function (quillEditor, format, source = '') {
+    console.log("this is second popup")
     //console.log('changeScriptFormat: ' + format);
     quillEditor.format(format, true, source ? source : Quill.sources.USER);
     SluglineStoryeditorComponent.autosetSluglineNumbers(quillEditor);
