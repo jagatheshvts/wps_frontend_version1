@@ -15,7 +15,7 @@
   max-width: 900px; */
 }
 
-.example-box {
+.example-box123 {
   margin-top: 20px;
   margin-left: 50px;
   width: 250px;
@@ -38,7 +38,7 @@
     0 1px 5px 0 rgba(0, 0, 0, 0.12);
 }
 
-.example-box:active {
+.example-box123:active {
   box-shadow: 0 5px 5px -3px rgba(0, 0, 0, 0.2),
     0 8px 10px 1px rgba(0, 0, 0, 0.14), 0 3px 14px 2px rgba(0, 0, 0, 0.12);
   opacity: 0.6;
@@ -49,11 +49,11 @@
 .ql-editor {
   min-height:none !important;
 }
-.cdk-drop-list {
-  display: flex;
-  padding-right: 10px;
-  padding-bottom: 10px;
-}
+// .cdk_1 {
+//   display: flex;
+//   padding-right: 10px;
+//   padding-bottom: 10px;
+// }
 .ql-editor .divblottype_0,
 .ql-editor .divblottype_1,
 .ql-editor .divblottype_2,
@@ -68,14 +68,14 @@
 .psave{
   text-align: center;
   font-size: large;
-  padding: 30px;
+  // padding: 30px;
 }
-.Okbutton{
+.Okbutton_1{
   float: right;
   padding: 5px 12px 5px 12px;
   margin-bottom: 10px;
 }
-.Cancelbutton{
+.Cancelbutton_1{
 float: right ; 
 padding: 5px 12px 5px 12px ;
 margin-bottom: 10px ;
@@ -105,6 +105,19 @@ background-color: #0095fc;
   transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
 }
 
-button {
+.bhn-popup {
   margin-right: 4px;
+}
+.mn_clr{
+ border: 2px solid #0095fc;
+  background-color: white;
+  border: 1px solid #0095fc;
+}
+.sp-clr{
+  color: #0095fc;
+  font-size: x-small;
+}
+.flow_y{
+  height: 350px;
+  overflow-y:scroll;
 }
