@@ -57,6 +57,7 @@ export class IndexingComponent implements OnInit {
   sluglineContent: any;
   currentSluglineNumber: any;
   sluglineContentEn: string;
+  currentsceneNumber: any;
   constructor(
     private viewportRuler: ViewportRuler,
     private projectService:ProjectService,
@@ -446,11 +447,10 @@ export class IndexingComponent implements OnInit {
     this.modalReference1.close();
   }
 
-  getSluglineContent=(sluglineNumber)=>{
-    // console.log("this is gtSluglineContent From Hari",sluglineNumber)
-    // this.documentData
-    // console.log("this is do ument data",this.documentData)
-    
+  getSluglineContent=(sluglineNumber,sceneNo)=>{
+    console.log("click ebvent",this.documentData);
+    console.log("click ebvent23",this.sluglinesList);
+
     this.documentData.forEach(element1 => {
       
       element1.scene_body.forEach(element2 => {
@@ -459,8 +459,7 @@ export class IndexingComponent implements OnInit {
             
             this.sluglineContent= this.encrypted.get(environment.wpsEncryptKey,element2.slugline_htmlcontent)
             this.currentSluglineNumber=sluglineNumber;
-            console.log("this is slugline content",this.sluglineContent);
-
+            this.currentsceneNumber=sceneNo;
           }
 
 

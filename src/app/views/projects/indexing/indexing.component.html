@@ -31,9 +31,9 @@
 
 
 <div class="example-container" cdkDropListGroup>
-	<div cdkDropList [cdkDropListEnterPredicate]="dropListEnterPredicate" (cdkDropListDropped)="dropListDropped()"></div>
+	<div cdkDropList class="cdk_1" [cdkDropListEnterPredicate]="dropListEnterPredicate" (cdkDropListDropped)="dropListDropped()"></div>
 	<div cdkDropList *ngFor="let item of sluglinesList" [cdkDropListEnterPredicate]="dropListEnterPredicate" (cdkDropListDropped)="dropListDropped()">
-		<div cdkDrag class="example-box" (cdkDragMoved)="dragMoved($event)" (click)="getSluglineContent(item.slugline_heading.numbering)" > 
+		<div cdkDrag class="example-box123" (cdkDragMoved)="dragMoved($event)" (click)="getSluglineContent(item.slugline_heading.numbering,item.sceneNo)" > 
             <div class="col-md-12">
                 <p>SC.NO.{{item.sceneNo}}</p>
                 <p>SL.NO{{item.slugline_heading.numbering}}</p>
@@ -47,39 +47,46 @@
 
 <!-- SLUGLINE NUMBER SAVE POPUP -->
 <ng-template #Save   >
-	<div class="container"> 
+	<!-- <div class="container">  -->
 		<div  class="modal-header" style="border-bottom: none;">
-			<p class="psave">Sure! Do You Want Change Slugline Numbers && Save The Slugline Numbers ?</p>
+			
 			<button type="button" class="close" aria-label="Close" (click)="popupAll()">
 				<span aria-hidden="true">&times;</span>
 			</button>
 		</div>
+
+		<div class="">
+			<p class="psave">Sure! Do You Want Change Slugline Numbers && Save The Slugline Numbers ?</p>
+		</div>
 		<div>
-			<div class="row " >
+			<div class="row" >
 				<div class="col-sm-12 " >
-					
-					<button (click)="save()" class="butcss1 Okbutton">Ok</button>
-					<button (click)="Cancel()" class="butcss1 Cancelbutton">Cancel</button>
+					<button (click)="save()" class="bhn-popup butcss1 Okbutton_1">Ok</button>
+					<button (click)="Cancel()" class="bhn-popup butcss1 Cancelbutton_1">Cancel</button>
 				</div>
 			</div>
 		</div>
-	</div>
+	<!-- </div> -->
 </ng-template>
 <!-- SLUGLINE AND SCENE NUMBER RESET POPUP -->
 
 <ng-template #Reset   >
 	<div class="container">	
 		<div  class="modal-header" style="border-bottom: none;">
-			<p class="psave">Sure! Do You Want Reset?</p>
 			<button type="button" class="close" aria-label="Close" (click)="popupAll()">
 				<span aria-hidden="true">&times;</span>
 			</button>
 		</div>
-		<div class="row " >
+
+		<div>
+			<p class="psave">Sure! Do You Want Reset?</p>
+		</div>
+
+		<div class="row" >
 			<div class="col-sm-12 " >
 				
-				<button (click)="reset()" class="butcss1 Okbutton">Ok</button>
-				<button (click)="Cancel()" class="butcss1 Cancelbutton">Cancel</button>
+				<button (click)="reset()" class="bhn-popup butcss1 Okbutton_1">Ok</button>
+				<button (click)="Cancel()" class="bhn-popup butcss1 Cancelbutton_1">Cancel</button>
 			</div>
 		</div>
 	</div>
@@ -90,24 +97,28 @@
 <ng-template #LastIndexChange>
 	<div class="container">	
 		<div  class="modal-header" style="border-bottom: none;">
-			<p class="psave">Which Scene You Want To Add This Slugline</p>
 			<button type="button" class="close" aria-label="Close" (click)="popupAll()">
 				<span aria-hidden="true">&times;</span>
 			</button>
 		</div>
+		
+		<div>
+			<p class="psave">Which Scene You Want To Add This Slugline</p>
+		</div>
+
 		<div class="row " >
 			<div class="col-sm-12 mb-3" >
 				<div *ngIf="nextButton" >
 				
-					<button mat-fab (click)="currentScene()" style="background-color: white;float: left;color: #0095fc;border: 1px solid #0095fc;" class="Cancelbutton"><span style="font-size: x-small;text-align: center;">SC.NO.{{targetSc}}</span ></button>
+					<button mat-fab (click)="currentScene()" class="bhn-popup mn_clr Cancelbutton_1" style="float: left;background-color: white;border: 1px solid #0095fc;" ><span class="sp-clr" >SC.NO.{{targetSc}}</span ></button>
 
-					<button mat-fab (click)="nextScene()" style="background-color: white;color: #0095fc;border: 1px solid #0095fc;float: right;" class=" Okbutton"><span style="font-size: x-small;text-align: center;">SC.NO.{{nextSc}}</span> </button>
+					<button mat-fab (click)="nextScene()" class="bhn-popup mn_clr Okbutton_1" style="float: right;background-color: white;border: 1px solid #0095fc;" ><span class="sp-clr">SC.NO.{{nextSc}}</span> </button>
 				</div>
 
 				<div *ngIf="cancelButton">
-					<button mat-fab (click)="currentScene()" style="color: #0095fc;background-color: white;border: 1px solid #0095fc;float: right;" class=" Cancelbutton"><span style="font-size: x-small;text-align: center;">SC.NO.{{targetSc}}</span></button>
+					<button mat-fab (click)="currentScene()" class="bhn-popup mn_clr Cancelbutton_1" style="float: right;background-color: white;border: 1px solid #0095fc;" ><span class="sp-clr" >SC.NO.{{targetSc}}</span></button>
 
-					<button mat-fab (click)="previousScene()" style="color: #0095fc;background-color: white; float: left;border: 1px solid #0095fc" class=" Okbutton"><span style="font-size: x-small;text-align: center;">SC.NO.{{previousSc}}</span></button>
+					<button mat-fab (click)="previousScene()" class="bhn-popup mn_clr Okbutton_1" style="float: left;background-color: white;border: 1px solid #0095fc;" ><span class="sp-clr">SC.NO.{{previousSc}}</span></button>
 				</div>
 			</div>
 		</div>
@@ -119,12 +130,15 @@
 	<div style="overflow:hidden;" class="editorDiv">
 		<div  class="modal-header" style="border-bottom: none;">
 			<div>
-				<span><b>SL.NO.{{currentSluglineNumber}}</b> </span>
+				<span><b>SL.{{currentsceneNumber}}.{{currentSluglineNumber}}</b> </span>
 			</div>
 			<button type="button" class="close" aria-label="Close" (click)="popupAll()">
 				<span aria-hidden="true">&times;</span>
 			</button>
 		</div>
-        <div style="overflow-y:scroll; " class="ql-editor sceneTaggingSelector scene-wrapper" [(innerHTML)]="sluglineContent"></div>
+		<div  >
+			<div  class="flow_y ql-editor sceneTaggingSelector scene-wrapper" [(innerHTML)]="sluglineContent">
+			</div>
+		</div>
     </div>
 </ng-template>

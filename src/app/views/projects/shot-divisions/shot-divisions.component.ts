@@ -394,6 +394,7 @@ export class ShotDivisionsComponent implements OnInit {
   }
 
   check() {
+    console.log("check function");
     if (this.project_id == null && this.document_id == null) {
       this.router.navigate(["/projects/"]);
     } else if (this.document_id == null) {
@@ -406,6 +407,7 @@ export class ShotDivisionsComponent implements OnInit {
     }
   }
   GetBreakdownData() {
+    console.log("2 function");
     const user = this.authService.userValue;
     let userId = user.id;
     //let userId = '5f65f1dbd07bec2f09f10ac3';
@@ -453,6 +455,7 @@ export class ShotDivisionsComponent implements OnInit {
   }
 
   fetchscene() {
+    console.log("3")
     this.projectService
       .fetchScenes(this.project_id, this.document_id)
       .subscribe((data) => {
