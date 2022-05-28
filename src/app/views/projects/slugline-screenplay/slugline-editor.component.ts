@@ -63,6 +63,7 @@ export class SluglineEditorComponent implements OnInit,AfterViewChecked {
   characterList: any=[];
   alllocationArry = [];
   afterHtmlContent: string;
+  final_scene_no=[];
   constructor(
     private datePipe: DatePipe,
     private projectService: ProjectService,
@@ -177,17 +178,28 @@ export class SluglineEditorComponent implements OnInit,AfterViewChecked {
   }
 
 
-  CreateScene(scene_id,slugline_id,scene_head,scene_div_id)
+  CreateScene(scene_id,slugline_id,scene_head,scene_div_id,sluglineNo)
   {
+
+    // var final_scene_no=[];
+    this.final_scene_no.push(sluglineNo)
+    
+
     // alert(slugline_id);
     // alert(scene_head);
     // var divID = uuid.v4();
+    console.log("sc ccccc",scene_head)
     this.editorContent = '<div class="divblottype_6" id="' + scene_div_id + '" data-block="scenetitle" data-scenetitle="'+scene_id+'">'+scene_head+'<br></div>';
+    return this.final_scene_no;
   }
 
-  CreateSceneAfter = (scene_id,slugline_id,scene_head,scene_div_id) =>{
-
+  CreateSceneAfter = (scene_id,slugline_id,scene_head,scene_div_id,sluglineNo) =>{
+    // var final_scene_no=[];
+    this.final_scene_no.push(sluglineNo)
+    
     this.editorContent += '<div class="divblottype_6" id="' + scene_div_id + '" data-block="scenetitle" data-scenetitle="'+scene_id+'">'+scene_head+'<br></div>';
+    console.log("this is quil editor code",this.editorContent)
+    return this.final_scene_no;
 
   }
 
@@ -317,24 +329,28 @@ export class SluglineEditorComponent implements OnInit,AfterViewChecked {
     var second='';
     // scenesObject.forEach(element => {
     //   if(element.scene_id){
+    //     console.log("this is element1",element.htmlcontent)
     //     second=this.EncryptService.get(environment.wpsEncryptKey,element.htmlcontent);
     //     console.log("this is final element",second)
-    //     localHtmlContent += element.htmlcontent
+    //     localHtmlContent += second;
     //   }
     // });
 
     for(let i=0;i<scenesObject.length-1;i++){
-      if(scenesObject[i].scene_id){
+      if(scenesObject[i].scene_id != ''){
+        console.log("this is element1",scenesObject[i].htmlcontent)
         second=this.EncryptService.get(environment.wpsEncryptKey,scenesObject[i].htmlcontent);
         console.log("this is final element",second)
-        localHtmlContent += scenesObject[i].htmlcontent
+        localHtmlContent += second;
       }
     }
 
-    this.editorContent=this.EncryptService.get(environment.wpsEncryptKey,localHtmlContent);
-    console.log("this is final out put",this.editorContent)
+    console.log("this is encrypt data",localHtmlContent)
 
-    // this.editorContent += this.afterHtmlContent;
+    // this.editorContent=this.EncryptService.get(environment.wpsEncryptKey,localHtmlContent);
+    // console.log("this is final out put",this.editorContent)
+
+    this.editorContent = localHtmlContent;
     return false;
     this.compscenes.forEach((element, index) => {
       //console.log("scenesList :", element.scene_body);

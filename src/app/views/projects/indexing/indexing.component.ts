@@ -77,8 +77,9 @@ export class IndexingComponent implements OnInit {
     this.project_name = localStorage.getItem('projectName'); 
     this.document_name = localStorage.getItem('documentName');
     this.navigationService.publishNavigationChange(this.project_id, this.document_id);
+    this.moduleInnerLoading = true;
     this.fetchDocumentById();
-    this.getAllUsersFromAdminLogin();
+    // this.getAllUsersFromAdminLogin();
   }
 
 
@@ -200,7 +201,7 @@ export class IndexingComponent implements OnInit {
           console.log('this is scene nos',element1.scene_heading.numbering)
           this.sluglineCount++;
         });
-
+        this.moduleInnerLoading = false;
         scenesCount++;
       
     });
