@@ -677,6 +677,8 @@ static static_scene_value=0;
     });
   }
   changedEditor(quill: EditorChangeContent | EditorChangeSelection) {
+
+   // return false;
     // tslint:disable-next-line:no-console
     //console.log('editor-change', quill);
     var thisEditor = quill;
@@ -684,6 +686,7 @@ static static_scene_value=0;
 
       //console.log(thisEditor.event);
       if (thisEditor.event == "text-change") {
+        console.log('text-change');
         //console.log(thisEditor.content.ops);
         //console.log(JSON.stringify(thisEditor.content.ops));
         //console.log(thisEditor.editor.root.innerHTML);
@@ -720,19 +723,23 @@ static static_scene_value=0;
         this.userChangedContent.emit(this.userChanged);
         SluglineStoryeditorComponent.setCursorPosition(quill.editor, true);
       } else if (thisEditor.event == "selection-change") {
+
+        console.log('selection-change');
         //console.log(thisEditor);
         //console.log(thisEditor.editor.root.innerHTML);
-        if (thisEditor.source === Quill.sources.USER && thisEditor.range) {
-          //console.log("checkScriptFormat called in selection change event");
-          SluglineStoryeditorComponent.checkScriptFormat(quill.editor, 'onSelectionChange', true);
-          console.log("this is auto set slugline numbers")
-          SluglineStoryeditorComponent.autosetSluglineNumbers(quill.editor);
-          console.log('auto proceed 5');
-          SluglineStoryeditorComponent.setCursorPosition(quill.editor, true);
-        }
+        // if (thisEditor.source === Quill.sources.USER && thisEditor.range) {
+        //   //console.log("checkScriptFormat called in selection change event");
+        //   SluglineStoryeditorComponent.checkScriptFormat(quill.editor, 'onSelectionChange', true);
+        //   console.log("this is auto set slugline numbers")
+        //   SluglineStoryeditorComponent.autosetSluglineNumbers(quill.editor);
+        //   console.log('auto proceed 5');
+        //   SluglineStoryeditorComponent.setCursorPosition(quill.editor, true);
+        // }
       }
       
     } else if (thisEditor.source === Quill.sources.API) {
+
+      console.log('API-change');
       //console.log(thisEditor.event);
       if (SluglineStoryeditorComponent.isFirstTextChange === 0) {
         SluglineStoryeditorComponent.cursorPos = 1;
@@ -1146,6 +1153,8 @@ static static_scene_value=0;
     //this.scenesObject = finalJsonObject;
 
     this.generatedSceneJsonObject = finalJsonObject;
+
+    console.log('finalJsonObject',finalJsonObject);
     //var currentHTMLString = quill.editor.root.innerHTML;
     //console.log(currentHTMLString);
   }
