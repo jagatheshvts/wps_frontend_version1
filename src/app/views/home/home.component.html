@@ -13,21 +13,64 @@
       </label>
     </div>
 
-    <nav id="nav-menu-container">
-      <ul class="nav-menu">
+    <nav >
+      <ul id="nav-menu-container" class="nav-menu">
+        <!-- <i class="bi bi-list mobile-nav-toggle"></i> -->
+        <li><a class="nav-link scrollto" href="#">Home</a></li>
         <li><a class="nav-link scrollto" href="#features">Features</a></li>
+        <li><a class="nav-link scrollto" href="#About-Mobile">Mobile</a></li>
         <li><a routerLink="/account/login">SignIn</a></li>
         <li><a routerLink="/account/register">SignUp</a></li>
       </ul>
+      <i  id="iconsId" class="bi bi-list" (click)="showPages()"></i>
 
     </nav>
   </div>
 </header><!-- End Header -->
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <!-- ======= Hero Section ======= -->
 <section id="hero">
-  <div class="hero-container " data-aos="fade-in">
-    <img class="img_Style" src="./assets/images/f4.jpg" alt="Hero Imgs" data-aos="zoom-out" data-aos-delay="100">
+  <div class="hero-container" data-aos="fade-in">
+    <!-- <img class="img_Style" src="./assets/images/f4.jpg" alt="Hero Imgs" data-aos="zoom-out" data-aos-delay="100"> -->
+    <div class="row">
+      <div class="col-md-12">
+        <form [formGroup]="get_Login">
+
+            <div class="vtn_btn"> 
+              <input  class="vtn_btn2" formControlName="home_Email"   type="email"  placeholder="Email" style="width: 90%;" autocomplete="off" >
+
+              
+              <button type="submit" class="butcss1 vtn_btn3" (click)="sign_In()" ><span>Sign In</span></button>
+            </div>
+
+
+        </form>
+      </div>
+
+    </div>
+    <!-- <p>Welcome To WPS </p> -->
+
+
   </div>
 </section><!-- End Hero Section -->
 
@@ -35,7 +78,7 @@
 
  
   <!-- ======= Features Section ======= -->
-  <section id="features" class=" features padd-section text-center">
+  <section id="features"  class=" features padd-section text-center">
 
     <div class="container" data-aos="fade-up">
       <div class="section-title text-center">
@@ -115,7 +158,7 @@
 
 
   <!-- ======= About Us Section ======= -->
-  <section id="about-us" class="about-us padd-section">
+  <section id="About-Mobile" class="about-us padd-section">
     <div class="container" data-aos="fade-up">
       <div class="row justify-content-center">
 
@@ -140,14 +183,6 @@
               <li><i class="fa fa-angle-right"></i>Budget Planning</li>
               <li><i class="fa fa-angle-right"></i>Call Sheet</li>
             </ul>
-
-
-
-  
-Shoot
-Schedule your shoot
-
-Call Sheet
 
           </div>
         </div>

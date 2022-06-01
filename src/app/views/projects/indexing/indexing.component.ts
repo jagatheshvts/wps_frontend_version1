@@ -186,6 +186,8 @@ export class IndexingComponent implements OnInit {
     let scenesCount=1;
     this.sceneLength=[];
     documentData.forEach(element1 => {
+      var e2 = this.encrypted.get(environment.wpsEncryptKey,element1.htmlcontent)
+      console.log("this is decrypt",e2)
       this.sceneLength.push(element1.scene_body.length);
       // this.scenSlugline.push(element1);
       var sceneAndSlugline={
@@ -425,11 +427,15 @@ export class IndexingComponent implements OnInit {
       finalIndex++;
     }
     let finalSluglinesChange=this.encryptSliglines(this.documentData);
+    console.log("loaded document data",this.documentData)
+    console.log("This is final output",finalSluglinesChange)
+    // return false;
       this.projectService.updateSluglineNumbersIndexing(this.document_id,finalSluglinesChange)
       .subscribe(data =>{
         console.log(data);
         this.toastr.success('Success','Saved Successfully',{timeOut: 3000, closeButton: true, progressBar: true})
         this.moduleInnerLoading = false;
+        this.fetchDocumentById();
       })
     console.log("this is loaded document data",finalSluglinesChange)
     this.modalReference1.close();

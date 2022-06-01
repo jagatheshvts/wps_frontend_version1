@@ -60,6 +60,7 @@ export class InviteUserComponent implements OnInit {
   userMobile:boolean=false;
   selected_projects:boolean=false;
   alreadyUser:boolean=false;
+  sharedUsersVals: boolean=false;
 
   constructor(
     private modalService: NgbModal,
@@ -124,7 +125,7 @@ getAllMyProjectUsers() {
         .subscribe(
           data => {
             this.sharedUsers = data.response;     
-            console.log("Printing User sharedUsers: ", this.sharedUsers.invited_users);
+            // console.log("Printing User sharedUsers: ", this.sharedUsers.invited_users);
             this.sharedUsers.invited_users.forEach(
                (currentValue, userIndx) => {
                     this.projectService.getAllMyProjectUsersActive(currentValue.email)
@@ -136,7 +137,8 @@ getAllMyProjectUsers() {
                                 selcted_projects:currentValue,
                               }
                               this.getAllMyProjectUsersOnly.push(setOfUserData);
-                              console.log("pushed",this.getAllMyProjectUsersOnly);
+                              this.sharedUsersVals=true;
+                              // console.log("pushed",this.getAllMyProjectUsersOnly);
                             }
                           }
                     );
@@ -144,7 +146,7 @@ getAllMyProjectUsers() {
               );
               
               
-           console.log("Printing Selected Projects: ", this.getAllMyProjectUsersOnly);
+          //  console.log("Printing Selected Projects: ", this.getAllMyProjectUsersOnly);
           }
         
       );
@@ -194,7 +196,7 @@ getAllMyProjectUsers() {
               userMobile:this.inviteUserDetails.value.userMobile,
               selectedProjects:this.inviteUserDetails.value.selected_projects
             }
-            console.log("this is form value",input_values)
+            // console.log("this is form value",input_values)
             var savedDetails = {
             
               userName:this.inviteUserDetails.value.userName,
@@ -204,7 +206,7 @@ getAllMyProjectUsers() {
               project_list:this.inviteUserDetails.value.selected_projects
 
             }
-            console.log("manida",savedDetails);
+            // console.log("manida",savedDetails);
             
             var requestDetails={
               first_name:this.inviteUserDetails.value.userName,
@@ -216,11 +218,11 @@ getAllMyProjectUsers() {
             this.projectService.InvitingNewUser(this.userDetails.id,input_values,savedDetails,requestDetails)
             .subscribe(
                 response => {
-                    console.log(response.response);
+                    // console.log(response.response);
                     this.modalReference.close("add");
                 },
                 error => {
-                  console.log("Error: from hari works ", error);
+                  // console.log("Error: from hari works ", error);
                 }); 
         }else{
           this.afterButtonClickCreateUserValidation=true;
@@ -249,16 +251,16 @@ getvalues(){
   this.getAllMyProjectUsersOnly.forEach(element => {
     if(element.user_details.email == this.inviteUserDetails.value.email){
       
-      console.log("this is ",element.user_details.email)
-      console.log("this is cur value",this.inviteUserDetails.value.email)
-          console.log("thisis reference")
+      // console.log("this is ",element.user_details.email)
+      // console.log("this is cur value",this.inviteUserDetails.value.email)
+      //     console.log("thisis reference")
          alreadyUser=true;
          this.alreadyUser=true;
         
     }
   });
   if(alreadyUser){
-    console.log("this is inside a set value 1")
+    // console.log("this is inside a set value 1")
     this.inviteUserDetails.setValue({
       userName:'',
       userMobile:'',
@@ -270,13 +272,13 @@ getvalues(){
   
   
   if(!alreadyUser){
-    console.log("this is inside a set value 2")
+    // console.log("this is inside a set value 2")
     this.projectService.getThisUser(this.inviteUserDetails.value.email)
     .subscribe(
         responseData => {
               if(responseData)
             {
-              console.log("first_name",responseData.response);
+              // console.log("first_name",responseData.response);
               this.inviteUserDetails.setValue({
                 userName:responseData.response.first_name,
                 userMobile:responseData.response.mobile,
@@ -346,10 +348,10 @@ getvalues(){
   }
   selectAllOption(selectallproject){
     if(selectallproject){
-      console.log("this is checked from all acces projects true");
+      // console.log("this is checked from all acces projects true");
       this.selectedAllProjects=true;
     }else{
-    console.log("this is checked from all acces projects false");
+    // console.log("this is checked from all acces projects false");
     this.selectedAllProjects=false;
     }
   }

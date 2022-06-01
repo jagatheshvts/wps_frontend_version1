@@ -51,17 +51,17 @@
 
                             <div>
                                 <!-- <form> -->
-                                    <mat-form-field class="full-width">
+                                    <mat-form-field class="full-width frm_hiht">
                                         <input matInput class="search" formControlName="email" ng-required="true" type="email" name="Email" placeholder="Email" style="width: 90%;" (blur)="getvalues()">
                                     </mat-form-field>
-                                    <span *ngIf="email" style="font-size: x-small;color: red;">Email is Required </span> 
-                                    <span *ngIf="alreadyUser" style="font-size: x-small;color: red;">Already Shared This User</span> 
+                                    <span *ngIf="email" class="err_msg">Email is Required </span> 
+                                    <span *ngIf="alreadyUser" class="err_msg">Already Shared This User</span> 
                                 <!-- </form> -->
                             </div>
 
                             <div>
                 
-                                    <mat-form-field class="full-width">
+                                    <mat-form-field class="full-width frm_hiht">
                                         
                                         <input  matInput class="search" formControlName="userName" ng-required="true" type="text" placeholder="User Name" name="user_name" (ngModelChange)="usernameChanged($event)" style="width: 90%;">
                                     </mat-form-field>
@@ -71,7 +71,7 @@
 
                             <div>
                                 <!-- <form> -->
-                                    <mat-form-field class="full-width">
+                                    <mat-form-field class="full-width frm_hiht">
                                         
                                         <input matInput class="search" formControlName="lastname" ng-required="true" type="text" placeholder="Last Name" name="lastname" (ngModelChange)="lastnameChanged($event)" style="width: 90%;">
                                     </mat-form-field>
@@ -81,7 +81,7 @@
 
                             <div>
                                 <!-- <form> -->
-                                    <mat-form-field class="full-width">
+                                    <mat-form-field class="full-width frm_hiht">
                                         <input matInput class="search" formControlName="userMobile" ng-required="true" type="text" name="user_mobile" placeholder="Mobile" (ngModelChange)="userMobileChanged($event)"  style="width: 90%;">
                                     </mat-form-field>
                                     <span *ngIf="userMobile" style="font-size: x-small;color: red;">Mobile is Required </span> 
@@ -101,7 +101,7 @@
 
                             <div>
                                 <!-- <form> -->
-                                    <mat-form-field  class="full-width" appearance="fill">
+                                    <mat-form-field  class="full-width frm_hiht" appearance="fill">
                                         <mat-label>Projects</mat-label>
                                         <mat-select (ngModelChange)="selected_projectsChanged($event)"   formControlName="selected_projects"  ng-required="true" name="selected_projects"  multiple >
                                         
@@ -140,10 +140,10 @@
 
 
 
-<div class="main-content disp container-panel">
+<div *ngIf="sharedUsersVals" class="main-content disp container-panel">
     
     <div appsidebarcontainer="" class="card chat-sidebar-container sidebar-container">
-        <div class="border-bottom">
+        <div class="border-bottom frm_hiht">
             <div class="row header">
                 <!-- <div class="col-md-1">
                 </div> -->

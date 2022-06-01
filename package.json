@@ -41,6 +41,7 @@
     "jquery": "^3.5.1",
     "jspdf": "^2.1.1",
     "ladda": "^2.0.1",
+    "ngx-bootstrap-icons": "^1.8.4",
     "ngx-chips": "^2.1.0",
     "ngx-color-picker": "^10.1.0",
     "ngx-custom-validators": "^9.1.0",

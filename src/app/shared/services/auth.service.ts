@@ -116,7 +116,7 @@ export class AuthService {
         const timeleft = this.getLastAction() + MINUTES_UNITL_AUTO_LOGOUT * 60 * 1000;
         const diff = timeleft - now;
         const isTimeout = diff < 0;
-        console.log(diff);
+        // console.log(diff);
         if(isTimeout){
             this.logout();
             /* 

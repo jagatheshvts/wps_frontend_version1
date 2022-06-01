@@ -18,6 +18,7 @@ export class LoginComponent implements OnInit {
     otpSubmitted = false;
     returnUrl: string;
     hideOTP: boolean = true;
+    login_Email: string;
 
     constructor(
         private formBuilder: FormBuilder,
@@ -42,7 +43,7 @@ export class LoginComponent implements OnInit {
         console.log("Printing Array Sort Input:", InpArr);
 
         let OutRes = InpArr.sort((a, b) => b - a);
-
+        this.login_Email=localStorage.getItem('Login_Email')
         console.log("Printing Array Sort Output:", OutRes);
 
         this.form = this.formBuilder.group({
@@ -53,7 +54,13 @@ export class LoginComponent implements OnInit {
         this.otpForm = this.formBuilder.group({
             otp: ['', Validators.required]
         });
+        if(this.login_Email != undefined){
+            this.form.setValue({
+                username:this.login_Email,
+                password:''
 
+            })
+        }
         // get return url from route parameters or default to '/'
         this.returnUrl = this.route.snapshot.queryParams['returnUrl'] || 'projects';
     }

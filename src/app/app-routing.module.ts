@@ -62,7 +62,7 @@ const routes: Routes = [
     },
     { path: '', component: AdminLayoutSidebarLargeComponent, canActivate: [AuthGuard], children: sessionRoutes  },
     //{ path: '', component: AdminLayoutSidebarLargeComponent, children: sessionRoutes  },
-    { path: '**', redirectTo: 'others/404' },
+    // { path: '**', redirectTo: 'others/404' },
     { path: 'adminlogin', loadChildren: () => import('./views/adminlogin/adminlogin.module').then(m => m.AdminloginModule) },
     // otherwise redirect to home
     { path: '**', redirectTo: '' }
