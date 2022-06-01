@@ -68,6 +68,23 @@ section {
   border: 2px solid #0095fc;
 }
 
+@media (max-width:768px) {
+  .vtn_btn{
+  
+    max-width: 100%;
+    width: 332px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    margin-bottom: 10px;
+    border-radius: 6px 6px 6px 6px;
+    overflow: hidden;
+    border: 1px solid #0095fc;
+    height: 36px;
+  }
+}
+
 .vtn_btn3{
   margin: 0;
   // text-align: left;
@@ -119,9 +136,15 @@ section {
 
 #iconsId{
   display: none;
+  color: red;
 }
 
 
 
 
-
+.rt_res{
+  transform: rotate3d(0, 0, 1, 90deg);
+}
+.cl_Link{
+  color: red;
+}
