@@ -277,11 +277,233 @@ export class ShotDivisionsComponent implements OnInit {
 
       AllShotdivisionDetails.push(SlugArray);
     }
+
+
     this.BreakdownService.exportAsExcelFile_task(
       AllShotdivisionDetails,
       this.document_name
     );
   }
+  downloadShotExcel(Scno,Slugno) {
+    console.log("scene No",Scno)
+    console.log("Slugline No",Slugno)
+    var AllShotdivisionDetails = [];
+    var Sno=1;
+    for (var s = 0; s < this.listviewlines.length; s++) {
+
+      if(this.listviewlines[s].shotType.Lighting != '' && this.listviewlines[s].shotType.Lighting != null &&this.listviewlines[s].shotType.Lighting != undefined){
+
+        var Lighting = this.listviewlines[s].shotType.Lighting;
+
+      }
+
+
+      if(this.listviewlines[s].shotType.ShotDescription != '' && this.listviewlines[s].shotType.ShotDescription != null &&this.listviewlines[s].shotType.ShotDescription != undefined){
+
+        var ShotDescription= this.listviewlines[s].shotType.ShotDescription;
+
+      }
+
+
+      if(this.listviewlines[s].shotType.Sound != '' && this.listviewlines[s].shotType.Sound != null &&this.listviewlines[s].shotType.Sound != undefined){
+
+        var Sound= this.listviewlines[s].shotType.Sound;
+
+      }
+
+
+      var camara=''; 
+
+      this.listviewlines[s].shotType.camera.camera.options.forEach(element1 => {
+        element1.forEach(element2 => {
+          camara += element2;
+          camara += '/'
+        });
+      });
+      
+
+      var equipments='';
+       this.listviewlines[s].shotType.equipments.direction.options.forEach(element1 => {
+        element1.forEach(element2 => {
+          if(element2 != '' && element2 != null &&element2 != undefined){
+            equipments += element2;
+            equipments += '/';
+          }
+        });
+      });
+
+       this.listviewlines[s].shotType.equipments.mechanism.options.forEach(element1 => {
+        element1.forEach(element2 => {
+          if(element2 != '' && element2 != null &&element2 != undefined){
+            equipments += element2;
+            equipments += '/';
+          }
+        });
+      });
+
+       this.listviewlines[s].shotType.equipments.tracks.options.forEach(element1 => {
+        element1.forEach(element2 => {
+          if(element2 != '' && element2 != null &&element2 != undefined){
+            equipments += element2;
+            equipments += '/';
+          }
+        });
+      });
+
+      var framerate=''; 
+      this.listviewlines[s].shotType.framerate.framerate.options.forEach(element => {
+        if(element != '' && element != null && element != undefined){
+          framerate +=  element;
+          framerate += '/';
+        }
+      });
+
+      var lens= '';
+      this.listviewlines[s].shotType.lens.angleofview.options.forEach(element => {
+        element.forEach(element2 => {
+          if(element2 != '' && element2 != null && element2 != undefined){
+            lens += element;
+            lens += '/';
+          }
+        });
+      });
+
+      this.listviewlines[s].shotType.lens.primes.options.forEach(element => {
+        element.forEach(element2 => {
+          if(element2 != '' && element2 != null && element2 != undefined){
+            lens += element;
+            lens += '/';
+          }
+        });
+      });
+
+      var cameramovement= '';
+      this.listviewlines[s].shotType.movement.cameramovement.options.forEach(element => {
+        if(element != '' && element != null && element != undefined){
+          cameramovement += element;
+          cameramovement += '/';
+        }
+      });
+
+      var shotsize= '';
+      this.listviewlines[s].shotType.shotsize.closeups.options.forEach(element => {
+        if(element != '' && element != null && element != undefined){
+          shotsize += element;
+          shotsize += '/';
+        }
+      });
+
+      this.listviewlines[s].shotType.shotsize.longshots.options.forEach(element => {
+        if(element != '' && element != null && element != undefined){
+          shotsize += element;
+          shotsize += '/';
+        }
+      });
+      
+      this.listviewlines[s].shotType.shotsize.mediumshots.options.forEach(element => {
+        if(element != '' && element != null && element != undefined){
+          shotsize += element;
+          shotsize += '/';
+        }
+      });
+
+
+      var shottype=''; 
+      this.listviewlines[s].shotType.shottype.cameraheight.options.forEach(element1 => {
+        element1.forEach(element => {
+          if(element != '' && element != null && element != undefined){
+            shottype += element;
+            shottype += '/';
+          }
+        });
+      });
+
+      this.listviewlines[s].shotType.shottype.dutchangle.options.forEach(element1 => {
+        element1.forEach(element => {
+          if(element != '' && element != null && element != undefined){
+            shottype += element;
+            shottype += '/';
+          }
+        });
+
+      });
+
+      this.listviewlines[s].shotType.shottype.focus_dof.options.forEach(element1 => {
+        element1.forEach(element => {
+          if(element != '' && element != null && element != undefined){
+            shottype += element;
+            shottype += '/';
+          }
+        });
+      });
+
+      this.listviewlines[s].shotType.shottype.framing.options.forEach(element1 => {
+        element1.forEach(element => {
+          if(element != '' && element != null && element != undefined){
+            shottype += element;
+            shottype += '/';
+          }
+        });
+      });
+
+
+      var specialequipments= '';
+      this.listviewlines[s].shotType.specialequipments.options.forEach(element1 => {
+        element1.forEach(element => {
+          if(element != '' && element != null && element != undefined){
+            specialequipments += element;
+            specialequipments += '/';
+          }
+        });
+      });
+      
+
+      var vfx=''; 
+      this.listviewlines[s].shotType.vfx.vfx.options.forEach(element1 => {
+        element1.forEach(element => {
+          vfx +=   element;
+          vfx +=   '/';
+        });
+      });
+
+
+      var shotScript ='';
+      shotScript=this.EncryptService.get(environment.wpsEncryptKey,this.listviewlines[s].shotScript);
+      
+      var SceneNumber =Number(Scno)
+      var SluglineNumber = Number(Slugno)
+      var SlugArray = {
+        SNO:Sno,
+        SceneNO:SceneNumber,
+        SluglineNo:SluglineNumber,
+        Lighting:Lighting,
+        ShotDescription:ShotDescription,
+        Sound:Sound,
+        Camara:camara,
+        Equipments:equipments,
+        Framerate:framerate,
+        Lens:lens,
+        Cameramovement:cameramovement,
+        Shotsize:shotsize,
+        Shottype:shottype,
+        Specialequipments:specialequipments,
+        Vfx:vfx,
+        ShotScript:shotScript
+      };
+
+      AllShotdivisionDetails.push(SlugArray);
+      Sno++;
+    }
+
+console.log("this is slugarra",AllShotdivisionDetails)
+// return false;
+    this.BreakdownService.exportAsExcelFileShotList(
+      AllShotdivisionDetails,
+      this.document_name
+    );
+  }
+
+
 
   removeDocumentSelection() {
     if (window.getSelection) {

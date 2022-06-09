@@ -75,11 +75,18 @@
                 <span *ngIf='!selectedSlugline.slugline_locations[0]' class="topheadshot default-cursor">No Location</span>
               </div>
               <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4 text-right" style="margin-top: -4px;">
-                <button type="button" class="butcss3 " style="margin-right: 7px;"
+                <button type="button"  class="butcss3 but_css4 " 
                 (click)="toggleScriptView(true)">Script</button>
-                <button type="button" class="butcss3 " style="margin-right: 7px;"
+               
+
+                <button type="button" class="butcss3 but_css4" 
                 (click)="AddNewShot()">+ New Shot</button>
-                <button type="button" class="butcss3 " (click)="toggleScriptView(false)" [(matBadge)]="listviewlines.length">List</button>
+
+                <button type="button" class="butcss3 but_cs" (click)="toggleScriptView(false)" [(matBadge)]="listviewlines.length" >List</button>
+
+                <button  *ngIf=" listviewlines != '' " type="button" class="butcss45 but_csd" 
+                (click)="downloadShotExcel(selectedSceneList.scene_heading.numbering,selectedSlugline.slugline_heading.numbering)"><mat-icon class="f_size" >get_app</mat-icon></button>
+
               </div>
               <div class="col-lg-1 col-md-1 col-sm-1 col-xs-1">
                 <!-- <span class="material-icons ">navigate_next</span> -->
@@ -228,7 +235,6 @@
         <div class="col-md-1">MOVEMENT</div>
         <div class="col-md-1">PREP(m)</div>
         <div class="col-md-1">SHOT(m)</div>
-         <div class="col-md-1"></div>
       </div>
       <div class="card o-hidden" style="width:100%">
         <div id="id0" cdkDropList [cdkDropListData]="listviewlines" class="example-list hi" (cdkDropListDropped)="drop($event)" #div>

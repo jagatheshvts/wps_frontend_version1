@@ -195,6 +195,7 @@ export class SluglineEditorComponent implements OnInit,AfterViewChecked {
 
   CreateSceneAfter = (scene_id,slugline_id,scene_head,scene_div_id,sluglineNo) =>{
     // var final_scene_no=[];
+    console.log("this is quil editor before",this.editorContent)
     this.final_scene_no.push(sluglineNo)
     
     this.editorContent += '<div class="divblottype_6" id="' + scene_div_id + '" data-block="scenetitle" data-scenetitle="'+scene_id+'">'+scene_head+'<br></div>';
@@ -311,7 +312,7 @@ export class SluglineEditorComponent implements OnInit,AfterViewChecked {
           
         }
       );
-
+        console.log("this is multiple times working")
      // console.log('editer content',this.editorContent);
   }
   updateUserChanged(userChangedContent: boolean) {
@@ -328,7 +329,7 @@ export class SluglineEditorComponent implements OnInit,AfterViewChecked {
     var localHtmlContent='';
     var second='';
     // scenesObject.forEach(element => {
-    //   if(element.scene_id){
+    //   if(element.scene_id != ''){
     //     console.log("this is element1",element.htmlcontent)
     //     second=this.EncryptService.get(environment.wpsEncryptKey,element.htmlcontent);
     //     console.log("this is final element",second)
@@ -336,7 +337,8 @@ export class SluglineEditorComponent implements OnInit,AfterViewChecked {
     //   }
     // });
 
-    for(let i=0;i<scenesObject.length-1;i++){
+    for(var i=0;i<scenesObject.length;i++){
+      console.log("first entry")
       if(scenesObject[i].scene_id != ''){
         console.log("this is element1",scenesObject[i].htmlcontent)
         second=this.EncryptService.get(environment.wpsEncryptKey,scenesObject[i].htmlcontent);
@@ -351,6 +353,7 @@ export class SluglineEditorComponent implements OnInit,AfterViewChecked {
     // console.log("this is final out put",this.editorContent)
 
     this.editorContent = localHtmlContent;
+    console.log("this is element first save scenec",this.editorContent)
     return false;
     this.compscenes.forEach((element, index) => {
       //console.log("scenesList :", element.scene_body);

@@ -17,6 +17,7 @@ export class RegisterComponent implements OnInit {
     returnUrl: string;
     showBusinessName = true;
     account_type = "B";
+    login_Email: string;
     // formdiv = false;
 
     constructor(
@@ -78,6 +79,8 @@ export class RegisterComponent implements OnInit {
     }
 
     ngOnInit() {
+
+        this.login_Email=localStorage.getItem('Login_Email')
         this.form = this.formBuilder.group({
             business_name: ['', [Validators.required, Validators.maxLength(100)]],
             first_name: ['', [Validators.required, Validators.maxLength(50)]],
@@ -88,7 +91,16 @@ export class RegisterComponent implements OnInit {
             // password: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(20)]],
             // confirm_password: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(20)]]
         });
-
+        if(this.login_Email != undefined ){
+            this.form.setValue({
+                business_name:'',
+                first_name:'',
+                last_name:'',
+                email:this.login_Email,
+                mobile:'',
+                account_type:''
+            })
+        }
         // get return url from route parameters or default to '/'
         this.returnUrl = this.route.snapshot.queryParams['returnUrl'] || '';
     }

@@ -74,23 +74,28 @@ export class HeaderSidebarLargeComponent implements OnInit {
       const state = this.navService.sidebarState;
       console.log("this is nav bat=r status",state)
       if (state.childnavOpen && state.sidenavOpen) {
+        console.log("condition1")
         return state.childnavOpen = false;
       }
       if (!state.childnavOpen && state.sidenavOpen) {
+        console.log("condition2")
         return state.sidenavOpen = false;
       }
       // item has child items
       if (!state.sidenavOpen && !state.childnavOpen
         && this.navService.selectedItem.type === 'dropDown') {
+          console.log("condition3")
           state.sidenavOpen = true;
           setTimeout(() => {
-              state.childnavOpen = true;
+            state.childnavOpen = true;
           }, 50);
-      }
-      // item has no child items
-      if (!state.sidenavOpen && !state.childnavOpen) {
+        }
+        // item has no child items
+        if (state.sidenavOpen== false && !state.childnavOpen==false) {
+        console.log("condition4")
         state.sidenavOpen = true;
       }
+      // console.log("this is nav bat=r status",state)
     }
 
     signout() {

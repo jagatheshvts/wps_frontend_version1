@@ -280,7 +280,7 @@ export class EditorComponent implements OnInit, AfterViewChecked {
         }
       );
 
-     // console.log('editer content',this.editorContent);
+     console.log('editer content',this.editorContent);
   }
   updateUserChanged(userChangedContent: boolean) {
     //console.log("updateUserChanged called");

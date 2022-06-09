@@ -7,6 +7,13 @@
 !(function($) {
   "use strict";
 
+
+   on('click', '.mobile-nav-toggle', function(e) {
+      select('#navbar').classList.toggle('navbar-mobile')
+      this.classList.toggle('bi-list')
+      this.classList.toggle('bi-x')
+    })
+
   // Header scroll class
   $(window).scroll(function() {
     if ($(this).scrollTop() > 100) {
@@ -34,6 +41,13 @@
     }, 1500, 'easeInOutExpo');
     return false;
   });
+
+
+  on('click', '.mobile-nav-toggle', function(e) {
+    select('#navbar').classList.toggle('navbar-mobile')
+    this.classList.toggle('bi-list')
+    this.classList.toggle('bi-x')
+  })
 
   $('.back-to-top').click(function() {});
 
@@ -73,6 +87,9 @@
       $('#mobile-nav-toggle i').toggleClass('fa-times fa-bars');
       $('#mobile-body-overly').toggle();
     });
+    $('.bi').click(function(){
+      $('#navbar').addClass('navbar navbar-mobile')
+    });
 
     $(document).click(function(e) {
       var container = $("#mobile-nav, #mobile-nav-toggle");
@@ -87,7 +104,7 @@
   } else if ($("#mobile-nav, #mobile-nav-toggle").length) {
     $("#mobile-nav, #mobile-nav-toggle").hide();
   }
-
+  
   // Smooth scroll for the menu and links with .scrollto classes
   var scrolltoOffset = $('#header').outerHeight() - 21;
   $('.nav-menu a, #mobile-nav a, .scrollto').on('click', function(e) {
@@ -205,3 +222,4 @@
   });
 
 })(jQuery);
+

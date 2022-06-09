@@ -35,17 +35,36 @@ export class BreakdownService {
   }
   
   // ShotDivision DOWNLOAD EXCEL
+
   public exportAsExcelFile_task(json: any[], excelFileName: string): void {  
     const worksheet: XLSX.WorkSheet = XLSX.utils.json_to_sheet(json);  
     const workbook: XLSX.WorkBook = { Sheets: { 'Shotdivision': worksheet }, SheetNames: ['Shotdivision'] };  
     const excelBuffer: any = XLSX.write(workbook, { bookType: 'xlsx', type: 'array' });  
     this.saveAsExcelFile_task(excelBuffer, excelFileName);  
-  }  
+  } 
+  
+
   private saveAsExcelFile_task(buffer: any, fileName: string): void {  
+    const data: Blob = new Blob([buffer], {type: EXCEL_TYPE});  
+    const Today = new Date();
+    let CurrentDateTime =this.datepipe.transform(Today, 'ddMMyyyy_hhmms');
+    FileSaver.saveAs(data, fileName + '_ShotDivision_' + CurrentDateTime + EXCEL_EXTENSION); 
+ }
+  //SHOT LIST DOWNLOAD ON EXCEL
+
+  public exportAsExcelFileShotList(json: any[], excelFileName: string): void {  
+    const worksheet: XLSX.WorkSheet = XLSX.utils.json_to_sheet(json);  
+    const workbook: XLSX.WorkBook = { Sheets: { 'ShotList': worksheet }, SheetNames: ['ShotList'] };  
+    const excelBuffer: any = XLSX.write(workbook, { bookType: 'xlsx', type: 'array' });  
+    this.saveAsExcelFileShotList(excelBuffer, excelFileName);  
+  }  
+
+
+ 
+  private saveAsExcelFileShotList(buffer: any, fileName: string): void {  
      const data: Blob = new Blob([buffer], {type: EXCEL_TYPE});  
      const Today = new Date();
-     let CurrentDateTime =this.datepipe.transform(Today, 'ddMMyyyy_hhmms');
-     FileSaver.saveAs(data, fileName + '_ShotDivision_' + CurrentDateTime + EXCEL_EXTENSION); 
+     FileSaver.saveAs(data, fileName + '_ShotList'  + EXCEL_EXTENSION); 
   }
 
   FetchSceneInfobySceneId(projectId, documentId, sceneId) {

@@ -76,18 +76,18 @@ export class NavigationService {
         { icon: 'i-File-Edit', name: 'Invite User', state: '../projects/invite-user', type: 'link' }
       ]
     },
-    {
-      name: 'Bussiness Settings',
-      description: 'User Master',
-      type: 'dropDown',
-      tooltip: 'Users',
-      icon: 'i-Shutter',
-      sub: [
-        // { icon: 'i-Add-File', name: 'Shot Lists & Storyboards', state: '/Shotlist', type: 'link' },
-        // { icon: 'i-File-Edit', name: 'Settings', state: '../projects/invite-user', type: 'link' }
-        { icon: 'i-Data-Settings', name: 'Settings', state: '../projects/BusinessSettings', type: 'link' }
-      ]
-    }
+    // {
+    //   name: 'Bussiness Settings',
+    //   description: 'User Master',
+    //   type: 'dropDown',
+    //   tooltip: 'Users',
+    //   icon: 'i-Shutter',
+    //   sub: [
+    //     // { icon: 'i-Add-File', name: 'Shot Lists & Storyboards', state: '/Shotlist', type: 'link' },
+    //     // { icon: 'i-File-Edit', name: 'Settings', state: '../projects/invite-user', type: 'link' }
+    //     { icon: 'i-Data-Settings', name: 'Settings', state: '../projects/BusinessSettings', type: 'link' }
+    //   ]
+    // }
     
   
   //   {
@@ -224,7 +224,7 @@ export class NavigationService {
       name: 'Masters',
       description: 'Plan your Masters',
       type: 'dropDown',
-      icon: 'i-Shutter',
+      icon: '  ',
       tooltip:'Masters',
       sub: [
         // { icon: 'i-Add-File', name: 'Shot Lists & Storyboards', state: '/Shotlist', type: 'link' },

@@ -225,7 +225,15 @@ export class StoryeditorComponent {
     // interval(30000).subscribe(x => {
       // this.saveScenes();
     // }); 
+    // console.log("this is hari finding qill editpor",this.quillediter)
+   
   }
+  ngAfterViewInit(){
+    
+    var editors=this.editorInstance.quillEditor
+    this.changedEditor(editors);
+    console.log("this is editor content",editors)
+}
 
   fetchDocumentById() {
     this.projectService.fetchDocumentsbyid(this.document_id)
@@ -234,6 +242,8 @@ export class StoryeditorComponent {
           this.documentData = data.response;
           this.documentLockStatus = data.response.lockstatus;
           //console.log("Printing Document Data: ",data.response);
+          // var editors=this.editorInstance.quillEditor
+          // this.changedEditor(editors);
       },
       error => {
       }
@@ -241,7 +251,6 @@ export class StoryeditorComponent {
   }
 
   StoryeditorComponent = StoryeditorComponent;
-
   constructor(
     private authService: AuthService,
     private projectService: ProjectService,
@@ -625,6 +634,7 @@ export class StoryeditorComponent {
   changedEditor(quill: EditorChangeContent | EditorChangeSelection) {
     // tslint:disable-next-line:no-console
     //console.log('editor-change', quill);
+    console.log("First time enter")
     console.log("this is wuil editor",quill)
     var thisEditor = quill;
     // console.log("this is quill editor",Quill.sources)
@@ -676,6 +686,7 @@ export class StoryeditorComponent {
       
     } else if (thisEditor.source === Quill.sources.API) {
       //console.log(thisEditor.event);
+      StoryeditorComponent.autosetSluglineNumbers(quill.editor);
       if (StoryeditorComponent.isFirstTextChange === 0) {
         StoryeditorComponent.cursorPos = 1;
         var node = StoryeditorComponent.setCursorPosition(quill.editor, true);
