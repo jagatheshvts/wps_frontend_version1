@@ -565,4 +565,25 @@ updatebusiness_settings(MainData) {
             return response;
         }))
     }
+    //ADD EXTRA SLUGLINE SAVE FUNCTION
+    saveExtraSlugline(extraSlugline,document_id){
+        return this.http.post<any>(`${environment.apiUrl}/document/saveExtraSlugline`,{extraSlugline:extraSlugline,document_id:document_id})
+        .pipe(map(
+            response=>{
+                return response;
+            }
+        ))
+    }
+
+
+    //FETCH EXTRA SLUGLINES
+
+    fetchExtraSlugline(document_id){
+        return this.http.get<any>(`${environment.apiUrl}/document/fetchExtraSlugline?document_id`+document_id)
+        .pipe(map(
+            response =>{
+                return response;
+            }
+        ))
+    }
 }

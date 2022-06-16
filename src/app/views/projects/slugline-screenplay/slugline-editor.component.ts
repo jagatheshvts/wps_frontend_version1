@@ -37,6 +37,142 @@ declare var $: any;
 
 export class SluglineEditorComponent implements OnInit,AfterViewChecked {
   
+
+
+  // variables =[
+    // variables =[]
+    //   "09.00": {
+    //     "resource allocation": {
+    //         "88": "0",
+    //         "87": "0",
+    //         "93": "0",
+    //         "90": "0",
+    //         "85": "12379392-CR"
+    //     },
+    //     "maxcapacity_count": 5,
+    //     "CNR": "0",
+    //     "CR": 1,
+    //     "total": 1
+    // },
+    // "09.15": {
+    //     "resource allocation": {
+    //         "88": "0",
+    //         "87": "0",
+    //         "93": "0",
+    //         "90": "0",
+    //         "85": "12379392-CR"
+    //     },
+    //     "maxcapacity_count": 5,
+    //     "CNR": "0",
+    //     "CR": 1,
+    //     "total": 1
+    // },
+    // "09.30": {
+    //     "resource allocation": {
+    //         "88": "12379393-SQ",
+    //         "87": "12379394-SQ",
+    //         "93": "12379395-SQ",
+    //         "90": "0",
+    //         "85": "12379392-CR"
+    //     },
+    //     "maxcapacity_count": 5,
+    //     "CNR": 3,
+    //     "CR": 1,
+    //     "total": 4
+    // },
+    // "09.45": {
+    //     "resource allocation": {
+    //         "88": "12379393-SQ",
+    //         "87": "12379394-SQ",
+    //         "93": "12379395-SQ",
+    //         "90": "0",
+    //         "85": "12379392-CR"
+    //     },
+    //     "maxcapacity_count": 5,
+    //     "CNR": 3,
+    //     "CR": 1,
+    //     "total": 4
+    // },
+    // "10.00": {
+    //     "resource allocation": {
+    //         "88": "12379393-SQ",
+    //         "87": "12379394-SQ",
+    //         "93": "12379395-SQ",
+    //         "90": "0",
+    //         "85": "0"
+    //     },
+    //     "maxcapacity_count": 5,
+    //     "CNR": 3,
+    //     "CR": "0",
+    //     "total": 3
+    // },
+    // "10.15": {
+    //     "resource allocation": {
+    //         "88": "12379393-SQ",
+    //         "87": "12379394-SQ",
+    //         "93": "12379395-SQ",
+    //         "90": "0",
+    //         "85": "0"
+    //     },
+    //     "maxcapacity_count": 5,
+    //     "CNR": 3,
+    //     "CR": "0",
+    //     "total": 3
+    // },
+    // "10.30": {
+    //     "resource allocation": {
+    //         "88": "0",
+    //         "87": "0",
+    //         "93": "0",
+    //         "90": "0",
+    //         "85": "0"
+    //     },
+    //     "maxcapacity_count": 5,
+    //     "CNR": "0",
+    //     "CR": "0",
+    //     "total": "0"
+    // },
+    // "10.45": {
+    //     "resource allocation": {
+    //         "88": "0",
+    //         "87": "0",
+    //         "93": "0",
+    //         "90": "0",
+    //         "85": "0"
+    //     },
+    //     "maxcapacity_count": 5,
+    //     "CNR": "0",
+    //     "CR": "0",
+    //     "total": "0"
+    // },
+    // "11.00": {
+    //     "resource allocation": {
+    //         "88": "0",
+    //         "87": "0",
+    //         "93": "0",
+    //         "90": "0",
+    //         "85": "0"
+    //     },
+    //     "maxcapacity_count": 5,
+    //     "CNR": "0",
+    //     "CR": "0",
+    //     "total": "0"
+    // },
+    // }
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
   @ViewChild(SluglineStoryeditorComponent, { static: false }) editorComponentInstance: SluglineStoryeditorComponent;
 
   title = 'story-writing';
@@ -64,6 +200,7 @@ export class SluglineEditorComponent implements OnInit,AfterViewChecked {
   alllocationArry = [];
   afterHtmlContent: string;
   final_scene_no=[];
+  editorContentStatus=true;
   constructor(
     private datePipe: DatePipe,
     private projectService: ProjectService,
@@ -83,7 +220,14 @@ export class SluglineEditorComponent implements OnInit,AfterViewChecked {
   }
 
   ngOnInit(): void {
+    // console.log("variables",this.variables)
 
+    // for(var i=0; i<this.variables['09.00']length;i++)
+
+
+    // this.variables.forEach(element => {
+      
+    // });
     this.project_id = localStorage.getItem('projectId');
     this.document_id = localStorage.getItem('documentId');
     setTimeout(x => { 
@@ -95,8 +239,25 @@ export class SluglineEditorComponent implements OnInit,AfterViewChecked {
 
     //this.fetchScenes();
     this.OpenSluglineEditor();
-  }
+    // this.fetchOldExtraSluglines();
+    console.log("this is ngoninit entry")
 
+  }
+  fetchOldExtraSluglines(){
+    console.log("this is document id",this.document_id)
+    this.projectService.fetchExtraSlugline(this.document_id)
+    .subscribe(
+      data => {
+        console.log("this is second condtion",data)
+        if(data.response){
+          console.log("this is already inside a extra sluglines",data.response)
+        }
+      },
+      err =>{
+        // console.log("this is err",err)
+      }
+    )
+  }
 
   everyTwoMinute() {
     setTimeout(() => {
@@ -146,6 +307,7 @@ export class SluglineEditorComponent implements OnInit,AfterViewChecked {
     .subscribe(
       data => {
         // alert();
+        this.final_scene_no=[];
           this.documentData = data.response;
           console.log("this is slugline list",this.documentData)
           this.documentLockStatus = data.response.lockstatus;
@@ -153,6 +315,28 @@ export class SluglineEditorComponent implements OnInit,AfterViewChecked {
           let documentName = data.response.documentname;
           localStorage.setItem('documentName', documentName);
           //console.log("Printing Document Data: ",data.response);
+          var htmlElement='';
+            if(data.response.extra_sluglines != ''){  
+              this.editorContentStatus=false;
+              console.log("this is response data",data.response.extra_sluglines)
+              var sceneNo ;
+              data.response.extra_sluglines.forEach(element => {
+                  htmlElement += this.EncryptService.get(environment.wpsEncryptKey,element.htmlcontent);
+                  console.log("decrypting code ",htmlElement)
+                  sceneNo={
+                    sceneNumber:element.extraSluglineSceneNumber,
+                    sluglineNumber:element.extraSluglineSluglineNumber
+                  }
+                  this.final_scene_no.push(sceneNo);
+              });
+              console.log("this is scene number after save1",this.final_scene_no)
+              console.log("this is final html element",htmlElement);
+              this.editorContent=htmlElement;
+              // var editorContentStatus = this.editorContentStatus
+              // localStorage.setItem('editorContentStatus',editorContentStatus);
+
+
+            }
 
           this.document_name = localStorage.getItem('documentName');
           this.project_name = localStorage.getItem('projectName'); 
@@ -190,6 +374,7 @@ export class SluglineEditorComponent implements OnInit,AfterViewChecked {
     // var divID = uuid.v4();
     console.log("sc ccccc",scene_head)
     this.editorContent = '<div class="divblottype_6" id="' + scene_div_id + '" data-block="scenetitle" data-scenetitle="'+scene_id+'">'+scene_head+'<br></div>';
+    console.log("this is first entry div",this.editorContent)
     return this.final_scene_no;
   }
 
@@ -319,15 +504,73 @@ export class SluglineEditorComponent implements OnInit,AfterViewChecked {
     //console.log("updateUserChanged called");
     this.userChanged = userChangedContent;
   }
+  saveScenesScript = (scenesObject :any) =>{
+    this.moduleInnerLoading =true;
+   
+    var localHtmlContent='';
+    var second='';
+    var final_Objects=[];
 
+    // scenesObject.forEach(element => {
+      //   if(element.scene_id != ''){
+    //     console.log("this is element1",element.htmlcontent)
+    //     second=this.EncryptService.get(environment.wpsEncryptKey,element.htmlcontent);
+    //     console.log("this is final element",second)
+    //     localHtmlContent += second;
+    //   }
+    // });
+    console.log("this is scene number slugkine number",this.final_scene_no)
+    var q=0;
+    for(var i=0;i<scenesObject.length;i++){
+      console.log("first entry")
+      if(scenesObject[i].scene_id != ''){
+        console.log("this is element1",scenesObject[i].htmlcontent)
+        second=this.EncryptService.get(environment.wpsEncryptKey,scenesObject[i].htmlcontent);
+        console.log("this is final element",second)
+        localHtmlContent += second;
+          console.log("tis is length",this.final_scene_no.length)
+
+
+          for(var h=0;h<this.final_scene_no.length;h++){
+            if(q==h){
+              scenesObject[i].extraSluglineSceneNumber=this.final_scene_no[h].sceneNumber
+              scenesObject[i].extraSluglineSluglineNumber=this.final_scene_no[h].sluglineNumber
+              console.log("enter")
+            }
+            console.log("enyterd",this.final_scene_no[h])
+          }
+          final_Objects.push(scenesObject[i])
+          console.log("this is save function intermediate",final_Objects)
+        q=q+1;
+      }
+    }
+    // console.log("second function created",final_Objects)
+    // return false;
+    this.projectService.saveExtraSlugline(final_Objects,this.document_id)
+    .subscribe(
+      data =>{
+        console.log(data.message);
+        this.moduleInnerLoading =false;
+        this.toastr.success('Success','Saved Successfully',{timeOut: 3000, closeButton: true, progressBar: true})
+        this.fetchDocumentById();
+      },
+      err =>{
+        
+      }
+      )
+    }
   saveScenes(scenesObject: any) {
+    // alert();
     //console.log("saveScenes function in editor comp");
     //console.log(this.compscenes, scenesObject);
+    console.log("this is editorcontent",this.editorContent)
     console.log("this is save scenes",scenesObject)
+    console.log("this is scene number after save",this.final_scene_no)
     // this.editorContent=''
     console.log("this is editor content",this.editorContent)
     var localHtmlContent='';
     var second='';
+    var final_Objects=[];
     // scenesObject.forEach(element => {
     //   if(element.scene_id != ''){
     //     console.log("this is element1",element.htmlcontent)
@@ -340,6 +583,7 @@ export class SluglineEditorComponent implements OnInit,AfterViewChecked {
     for(var i=0;i<scenesObject.length;i++){
       console.log("first entry")
       if(scenesObject[i].scene_id != ''){
+        final_Objects.push(scenesObject[i])
         console.log("this is element1",scenesObject[i].htmlcontent)
         second=this.EncryptService.get(environment.wpsEncryptKey,scenesObject[i].htmlcontent);
         console.log("this is final element",second)
@@ -348,12 +592,13 @@ export class SluglineEditorComponent implements OnInit,AfterViewChecked {
     }
 
     console.log("this is encrypt data",localHtmlContent)
-
+    console.log("this is finaly objects created",final_Objects)
     // this.editorContent=this.EncryptService.get(environment.wpsEncryptKey,localHtmlContent);
     // console.log("this is final out put",this.editorContent)
 
     this.editorContent = localHtmlContent;
-    console.log("this is element first save scenec",this.editorContent)
+    // console.log("this is element first save scenec",this.editorContent)
+    // console.log("this is entry of finsl output",this.compscenes[0])
     return false;
     this.compscenes.forEach((element, index) => {
       //console.log("scenesList :", element.scene_body);

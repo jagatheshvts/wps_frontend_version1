@@ -49,7 +49,7 @@
 
 <div class="p-4 screenplayDiv" >
     <div class="container" (window:beforeunload)="doBeforeUnload()">
-        <app-storyeditor *ngIf="loadEditor" [scenesObject]="scenesList" [projectId]="project_id" [documentId]="document_id" [screenplayId]="screenplay_id" [editorContent]="editorContent" (userChangedContent)="updateUserChanged($event)" (contentChanged)="saveScenes($event)" (fileImportSelected)="fileImportSelected($event)" (revisionclicked)="openrevision($event)"></app-storyeditor>
+        <app-storyeditor *ngIf="loadEditor" [final_scene_no]="final_scene_no" [editorContentStatus]="editorContentStatus" [scenesObject]="scenesList" [projectId]="project_id" [documentId]="document_id" [screenplayId]="screenplay_id" [editorContent]="editorContent" (userChangedContent)="updateUserChanged($event)" (contentChanged)="saveScenes($event)" (fileImportSelected)="fileImportSelected($event)" (revisionclicked)="openrevision($event)" (contentChangedScript)="saveScenesScript($event)"></app-storyeditor>
     </div>
     <div id="print_script" class="hidden">
         <div class="ql-editor" [(innerHTML)]="editorContent" >

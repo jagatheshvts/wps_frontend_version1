@@ -138,7 +138,6 @@ getAllMyProjectUsers() {
                               }
                               this.getAllMyProjectUsersOnly.push(setOfUserData);
                               this.sharedUsersVals=true;
-                              // console.log("pushed",this.getAllMyProjectUsersOnly);
                             }
                           }
                     );

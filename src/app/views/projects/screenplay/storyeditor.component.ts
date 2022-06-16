@@ -685,9 +685,10 @@ export class StoryeditorComponent {
       }
       
     } else if (thisEditor.source === Quill.sources.API) {
+   
       //console.log(thisEditor.event);
-      StoryeditorComponent.autosetSluglineNumbers(quill.editor);
       if (StoryeditorComponent.isFirstTextChange === 0) {
+        
         StoryeditorComponent.cursorPos = 1;
         var node = StoryeditorComponent.setCursorPosition(quill.editor, true);
         if (!StoryeditorComponent.getContentLength(quill.editor)) { //is empty
@@ -704,6 +705,11 @@ export class StoryeditorComponent {
           //StoryeditorComponent.autosetSceneTitleNumbers(quill.editor);
           StoryeditorComponent.autosetSluglineNumbers(quill.editor);
         }
+      }else{
+        console.log("API CHANGE")
+        StoryeditorComponent.autosetSluglineNumbers(quill.editor);
+        // this.saveScenes();
+        console.log("finished the insert query")
       }
       StoryeditorComponent.isFirstTextChange++;
     }

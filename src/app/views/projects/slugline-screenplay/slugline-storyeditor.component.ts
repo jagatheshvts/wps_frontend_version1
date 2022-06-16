@@ -101,6 +101,10 @@ export class SluglineStoryeditorComponent {
 
   @Input() scenesObject: any;
 
+  @Input() editorContentStatus: any;
+
+  @Input() final_scene_no: any;
+
   generatedSceneJsonObject: any;
 
   @Input() editorContent: string;
@@ -113,9 +117,143 @@ export class SluglineStoryeditorComponent {
 
   @Output() contentChanged: EventEmitter<any> = new EventEmitter();
 
+  @Output() contentChangedScript: EventEmitter<any> = new EventEmitter();
+
   @Output() userChangedContent: EventEmitter<any> = new EventEmitter();
 
   @Output() fileImportSelected: EventEmitter<any> = new EventEmitter();
+
+
+  variables =[
+    {
+      "09.00": {
+        "resource allocation": {
+            "88": "0",
+            "87": "0",
+            "93": "0",
+            "90": "0",
+            "85": "12379392-CR"
+        },
+        "maxcapacity_count": 5,
+        "CNR": "0",
+        "CR": 1,
+        "total": 1
+    },
+    "09.15": {
+        "resource allocation": {
+            "88": "0",
+            "87": "0",
+            "93": "0",
+            "90": "0",
+            "85": "12379392-CR"
+        },
+        "maxcapacity_count": 5,
+        "CNR": "0",
+        "CR": 1,
+        "total": 1
+    },
+    "09.30": {
+        "resource allocation": {
+            "88": "12379393-SQ",
+            "87": "12379394-SQ",
+            "93": "12379395-SQ",
+            "90": "0",
+            "85": "12379392-CR"
+        },
+        "maxcapacity_count": 5,
+        "CNR": 3,
+        "CR": 1,
+        "total": 4
+    },
+    "09.45": {
+        "resource allocation": {
+            "88": "12379393-SQ",
+            "87": "12379394-SQ",
+            "93": "12379395-SQ",
+            "90": "0",
+            "85": "12379392-CR"
+        },
+        "maxcapacity_count": 5,
+        "CNR": 3,
+        "CR": 1,
+        "total": 4
+    },
+    "10.00": {
+        "resource allocation": {
+            "88": "12379393-SQ",
+            "87": "12379394-SQ",
+            "93": "12379395-SQ",
+            "90": "0",
+            "85": "0"
+        },
+        "maxcapacity_count": 5,
+        "CNR": 3,
+        "CR": "0",
+        "total": 3
+    },
+    "10.15": {
+        "resource allocation": {
+            "88": "12379393-SQ",
+            "87": "12379394-SQ",
+            "93": "12379395-SQ",
+            "90": "0",
+            "85": "0"
+        },
+        "maxcapacity_count": 5,
+        "CNR": 3,
+        "CR": "0",
+        "total": 3
+    },
+    "10.30": {
+        "resource allocation": {
+            "88": "0",
+            "87": "0",
+            "93": "0",
+            "90": "0",
+            "85": "0"
+        },
+        "maxcapacity_count": 5,
+        "CNR": "0",
+        "CR": "0",
+        "total": "0"
+    },
+    "10.45": {
+        "resource allocation": {
+            "88": "0",
+            "87": "0",
+            "93": "0",
+            "90": "0",
+            "85": "0"
+        },
+        "maxcapacity_count": 5,
+        "CNR": "0",
+        "CR": "0",
+        "total": "0"
+    },
+    "11.00": {
+        "resource allocation": {
+            "88": "0",
+            "87": "0",
+            "93": "0",
+            "90": "0",
+            "85": "0"
+        },
+        "maxcapacity_count": 5,
+        "CNR": "0",
+        "CR": "0",
+        "total": "0"
+    },
+    }
+  ]
+
+
+
+
+
+
+
+
+
 
   arrayBuffer: any;
   filelist: any;
@@ -239,9 +377,15 @@ static static_scene_value=0;
   static final_view_scene_slugline=[];
 
   ngOnInit() {
+
+    setTimeout(() => {
+      // this is story editor compoenet
+      SluglineStoryeditorComponent.final_view_scene_slugline=this.final_scene_no;
+      console.log("this is story editor compoenet", SluglineStoryeditorComponent.final_view_scene_slugline)
+    }, 1000);
     //this.project_id = localStorage.getItem('projectId');
     //this.document_id = localStorage.getItem('documentId');
-
+    console.log("varibles",this.variables)
     this.project_id = localStorage.getItem('projectId');
       this.document_id = localStorage.getItem('documentId');
       this.document_name = localStorage.getItem('documentName');
@@ -262,7 +406,7 @@ static static_scene_value=0;
       // this.saveScenes();
     // }); 
 
-
+      console.log("this is child parent relationship",this.editorContentStatus)
     this.GetBreakdownData();
 
     this.fetchScenes();
@@ -581,11 +725,18 @@ static static_scene_value=0;
       this.moduleInnerLoading = false;
 
       let create_slugline =document.getElementById('create_slugline');
-      create_slugline.click();
+      if(this.editorContentStatus){
+
+        create_slugline.click();
+      }else{
+        SluglineStoryeditorComponent.static_scene_value++;
+
+      }
+      console.log("this is inside a set time out" ,this.editorContentStatus)
     //  this.HideShowEditer();
 
 
-    },1000);
+    },1300);
 
     
     
@@ -683,6 +834,7 @@ static static_scene_value=0;
     // tslint:disable-next-line:no-console
     //console.log('editor-change', quill);
     var thisEditor = quill;
+    console.log("this is editor source",thisEditor.source)
     if (thisEditor.source === Quill.sources.USER) {
 
       //console.log(thisEditor.event);
@@ -821,12 +973,22 @@ static static_scene_value=0;
     var sluglineHTMLTempString = "";
     var initialSluglineObject = "";
     var sceneId, sluglineId;
-
+    var loopVal=1;
+    console.log("Length of ch mode ",ch.length)
+    ch.forEach(element => {
+        console.log("this is one time element",element)
+    });
     ch.forEach((node)=> {
-
-      if(node.next != null){
+      console.log("this is hari finding",node )
+      console.log("this is inside looping",loopVal)
+        console.log("Definition",node.domNode.dataset.scenetitle)
+      if((loopVal != ch.length &&  ('scenetitle' in node.domNode.dataset == false || 'scenetitle' in node.domNode.dataset == true)) || (loopVal == ch.length && 'scenetitle' in node.domNode.dataset == false)) {
+        console.log("second If condition")
+        
+      }
+      if((loopVal != ch.length &&  ('scenetitle' in node.domNode.dataset == false || 'scenetitle' in node.domNode.dataset == true)) || (loopVal == ch.length && 'scenetitle' in node.domNode.dataset == false)){
         //console.log(node);
-        console.log("this is hari finding",node )
+        // console.log("this is hari finding",node )
         var domNodeObject = node.domNode;
         //console.log(domNodeObject);
         if (domNodeObject) {
@@ -840,11 +1002,11 @@ static static_scene_value=0;
 
           
           if (prevSceneTitleNumber != currentSceneTitleNumber) {
-            if (currentSceneTitleNumber > 1) {
+            // if (currentSceneTitleNumber > 1) {
               sluglineTempObject["slugline_body"] = sluglineBodyTempArray;
               if (initialSluglineObject) {
                 //console.log(initialSluglineObject['slugline_htmlcontent'].replace(/<[^>]*>/g, ''));
-                //console.log(sluglineHTMLTempString.replace(/<[^>]*>/g, ''));
+                // console.log("is Empty",sluglineHTMLTempString.replace(/<[^>]*>/g, ''));
                 //Strip html tags and check string
                 initialSluglineObject['slugline_htmlcontent'] = encryptServiceObject.get(environment.wpsEncryptKey, initialSluglineObject['slugline_htmlcontent']);
                 //console.log(initialSluglineObject['slugline_htmlcontent'].replace(/<[^>]*>/g, ''));
@@ -900,7 +1062,7 @@ static static_scene_value=0;
               sceneTitleHTMLTempString = "";
               sceneTempLocationArray = [], sceneTempCharacterArray = []
               sceneTitleTempObject = { "scene_id": "", "locations": [], "characters": [], "elements": [], "scene_heading": {}, "scene_body": [], "htmlcontent": "", "encrypted": "Y" };
-            }
+            // }
             var tempSceneHeadingTempJson = {
               "div_id": divId,
               "class_name": domNodeObject.className,
@@ -1102,6 +1264,7 @@ static static_scene_value=0;
           sceneTitleHTMLTempString += domNodeObject.outerHTML;
         }
       }
+      loopVal = loopVal+1;
     });
     sluglineTempObject["slugline_body"] = sluglineBodyTempArray;
     if (initialSluglineObject) {
@@ -1161,6 +1324,7 @@ static static_scene_value=0;
     this.generatedSceneJsonObject = finalJsonObject;
 
     console.log('finalJsonObject',finalJsonObject);
+    console.log("this is final quil editor values",this.generatedSceneJsonObject)
     //var currentHTMLString = quill.editor.root.innerHTML;
     //console.log(currentHTMLString);
   }
@@ -1178,7 +1342,17 @@ static static_scene_value=0;
     //console.log("DB Scene Object", this.scenesObject);
     //console.log("Generated Scene Object", this.generatedSceneJsonObject);
     //console.log(JSON.stringify(this.generatedSceneJsonObject));
+    // return false;
     this.contentChanged.emit(this.generatedSceneJsonObject);
+  }
+  saveExtraSluglineInScript() {
+    const quill = this.editorInstance.quillEditor;
+    this.generateJsonObject(quill, this.EncryptService);
+    //console.log("DB Scene Object", this.scenesObject);
+    //console.log("Generated Scene Object", this.generatedSceneJsonObject);
+    //console.log(JSON.stringify(this.generatedSceneJsonObject));
+    // return false;
+    this.contentChangedScript.emit(this.generatedSceneJsonObject);
   }
 
   checkSceneElementsList(sceneId) {
@@ -2134,6 +2308,7 @@ static static_scene_value=0;
     return SluglineStoryeditorComponent.popupListData[SluglineStoryeditorComponent.popupInfo.itemIndex];
   };
   static selectItem = function (quillEditor, value) {
+    console.log("this is editor first")
     var _this = SluglineStoryeditorComponent;
     //console.log('selectItem function ()==>' + value);
     //console.log('current cursorPos==>' + _this.cursorPos);
@@ -2152,9 +2327,12 @@ static static_scene_value=0;
     if (l) {
       var node = _this.getCurrentBlot(quillEditor, _this.cursorPos);
       //console.log(node);
+      console.log("firest1")
       if (!node) {
+        console.log("firest2")
         _this.hidePopupList();
       } else {
+        console.log("firest3")
         //console.log(node);
         //console.log(node.length());
         //console.log("startBlot==>" + quillEditor.getIndex(node) + "<==popupInfo.startPos=>" + _this.popupInfo.startPos + "<==cursorPos=>" + _this.cursorPos);
@@ -2170,22 +2348,28 @@ static static_scene_value=0;
 
         switch (_this.popupInfo.popupType) {
           case _this.popupTypes.SluglineType.name:
+            console.log("ceeee1")
             _this.setSluglineHeader(quillEditor, node, (textBeforePopup ? (textBeforePopup + ' ') : '') + value + ' ' + textAfterPopup);
             break;
-          case _this.popupTypes.Location.name:
+            case _this.popupTypes.Location.name:
+            console.log("ceeee2")
             _this.setSluglineHeader(quillEditor, node, textBeforePopup + SluglineStoryeditorComponent.LineSep + value + SluglineStoryeditorComponent.LineSep + textAfterPopup);
             break;
-          case _this.popupTypes.DayTime.name:
+            case _this.popupTypes.DayTime.name:
+            console.log("ceeee3")
             _this.setSluglineHeader(quillEditor, node, textBeforePopup + SluglineStoryeditorComponent.LineSep + value);
             _this.insertEmbed(quillEditor, node, SluglineStoryeditorComponent.BlotTypes.action.name, true);//create next blot
             break;
-          case _this.popupTypes.Character.name:
+            case _this.popupTypes.Character.name:
+            console.log("ceeee4")
             _this.setCharactersLine(quillEditor, node, value);
             break;
-          case _this.popupTypes.CharAp.name:
+            case _this.popupTypes.CharAp.name:
+            console.log("ceeee5")
             _this.setCharactersLine(quillEditor, node, textBeforePopup + ' ' + value + (textAfterPopup ? (' ' + textAfterPopup) : ''));
             break;
-          case _this.popupTypes.Transition.name:
+            case _this.popupTypes.Transition.name:
+            console.log("ceeee6")
             _this.setNodeValue(quillEditor, node, value);
             _this.hidePopupList();
             if (nextBlot === null) {
@@ -2196,12 +2380,14 @@ static static_scene_value=0;
               }
             }
             break;
-          case _this.popupTypes.BlotTypes.name:
+            case _this.popupTypes.BlotTypes.name:
+            console.log("ceeee7")
             _this.hidePopupList();
             if (!item) {
+              console.log("ceeee7.1")
               /*console.log(_this.popupInfo.popupType);
-             //console.log(_this.popupTypes);
-             //console.log(value);*/
+              //console.log(_this.popupTypes);
+              //console.log(value);*/
               var blotTypeArray = _this.popupTypes[_this.popupInfo.popupType].values;
               Object.keys(blotTypeArray).forEach(key => {
                 if (blotTypeArray[key].value === value) {
@@ -2210,6 +2396,7 @@ static static_scene_value=0;
               });
             }
             if (item) {
+              console.log("ceeee7.2")
               node = _this.changeScriptFormat(quillEditor, item.value.toLowerCase());
               console.log('test 1');
             }
@@ -2719,10 +2906,10 @@ static static_scene_value=0;
 
 
   static changeScriptFormat = function (quillEditor, format, source = '') {
-   
+    console.log("this is popup open script formet",format)
     if(format == 'scenetitle')
     {
-
+      console.log("inside a static titile value",SluglineStoryeditorComponent.static_scene_value)
      
       if(SluglineStoryeditorComponent.static_scene_value != 0)
       {
@@ -3079,10 +3266,13 @@ fetchScenes() {
 
 CreateNewSluglineID = () =>{
  // console.log("scene id and slugline id for create new slugline",this.CreateSluglineForm.value);
+ this.selectedscene='';
+ SluglineStoryeditorComponent.viewscenenum='';
   this.selectedscene=this.selectedSceneList.scene_heading.numbering;
   SluglineStoryeditorComponent.viewscenenum=this.selectedSceneList.scene_heading.numbering;
 
-  var scene_head=this.selectedSceneList.scene_heading.content.en;
+  var scene_head='';
+  scene_head=this.selectedSceneList.scene_heading.content.en;
   this.selectedslugline=this.CreateSluglineForm.value.GetSluglineId;
 
   var scene_div_id=this.selectedSceneList.scene_heading.div_id;

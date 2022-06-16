@@ -72,6 +72,7 @@ export class IndexingComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    console.log("Enter in Oninit function")
     this.project_id = localStorage.getItem('projectId');
     this.document_id=localStorage.getItem('documentId');
     this.project_name = localStorage.getItem('projectName'); 
