@@ -519,6 +519,7 @@ export class SluglineEditorComponent implements OnInit,AfterViewChecked {
     //     localHtmlContent += second;
     //   }
     // });
+    console.log("Objects",scenesObject)
     console.log("this is scene number slugkine number",this.final_scene_no)
     var q=0;
     for(var i=0;i<scenesObject.length;i++){

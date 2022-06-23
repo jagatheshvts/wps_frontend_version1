@@ -231,7 +231,7 @@ export class EditorComponent implements OnInit, AfterViewChecked {
               }
               // console.log("Fetch scenes Editor Content==>", this.editorContent);
               //console.log(this.editorContent);
-            } else {
+            } else {  
               var divID = uuid.v4();
               //console.log("Fetch scenes Editor Content==>", '3');
 
@@ -279,8 +279,10 @@ export class EditorComponent implements OnInit, AfterViewChecked {
           this.fdx_export_formatting();
         }
       );
+      setTimeout(() => {
+        console.log('editer content review inside a editor page',this.editorContent);
+      }, 200);
 
-     console.log('editer content',this.editorContent);
   }
   updateUserChanged(userChangedContent: boolean) {
     //console.log("updateUserChanged called");
@@ -545,8 +547,9 @@ export class EditorComponent implements OnInit, AfterViewChecked {
   }
 
   ngAfterViewChecked() {  
+    // console.log("this is checked")
     if(!this.firstFileImport) {
-      console.log("firstFileImport", this.firstFileImport);
+      // console.log("firstFileImport", this.firstFileImport);
       StoryeditorComponent.checkScriptFormat(this.editorComponentInstance.editorInstance.quillEditor, 'onSelectionChange', true);
     }
   }
@@ -1002,7 +1005,7 @@ fdx_export_formatting()
 
     var data = '<?xml version="1.0" encoding="UTF-8"?><FinalDraft DocumentType="Script" Template="No" Version="1">\n';
         data +='<Content>\n';
-
+    console.log("this is save scenes",scenelist)
     for (let [key, sceneObject] of Object.entries(scenelist)) {
 
           for (let [keyDiv, sluglineHeadObject] of Object.entries(sceneObject['scene_body'])) {

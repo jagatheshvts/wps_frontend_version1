@@ -71,6 +71,63 @@
 :host ::ng-deep .ql-editor .divblottype_0 {
   font-weight: 600;
 }
+
+
+
+/* WELCOEM */
+
+
+:host ::ng-deep .ql-editor .divblottype_9::after {
+  left: 100%;
+  top: 0;
+  text-align: left;
+}
+:host ::ng-deep .ql-editor .divblottype_9::before {
+  right: 100%;
+  text-align: left;
+}
+:host ::ng-deep .ql-editor .divblottype_9::before, :host ::ng-deep .ql-editor .divblottype_9::after {
+  width: calc(16px*3.5);
+  content: attr(data-sceneslugnumber);
+  position: absolute;
+}
+:host ::ng-deep .ql-editor .divblottype_9, :host ::ng-deep .ql-editor .divblottype_1, :host ::ng-deep .ql-editor .divblottype_2, :host ::ng-deep .ql-editor .divblottype_6, :host ::ng-deep .ql-editor .divblottype_7, :host ::ng-deep .ql-editor .divblottype_8, :host ::ng-deep .ql-editor .divblottype_9, :host ::ng-deep .ql-editor .divblottype_10 {
+  margin-top: 16px;
+}
+:host ::ng-deep .ql-editor .divblottype_9, :host ::ng-deep .ql-editor .divblottype_6 {
+  margin-top: 32px;
+}
+:host ::ng-deep .ql-editor .divblottype_9, :host ::ng-deep .ql-editor .divblottype_2, :host ::ng-deep .ql-editor .divblottype_5, :host ::ng-deep .ql-editor .divblottype_6 {
+  text-transform: uppercase;
+}
+:host ::ng-deep .ql-editor .divblottype_9, :host ::ng-deep .ql-editor .divblottype_1, :host ::ng-deep .ql-editor .divblottype_2, :host ::ng-deep .ql-editor .divblottype_3, :host ::ng-deep .ql-editor .divblottype_4, :host ::ng-deep .ql-editor .divblottype_5 :host ::ng-deep .ql-editor .divblottype_6, :host ::ng-deep .ql-editor .divblottype_7, :host ::ng-deep .ql-editor .divblottype_8, :host ::ng-deep .ql-editor .divblottype_9, :host ::ng-deep .ql-editor .divblottype_10 {
+  white-space: pre-wrap;
+}
+:host ::ng-deep .ql-editor .divblottype_9 {
+  font-weight: 600;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 :host ::ng-deep .ql-editor .divblottype_6::after {
   left: 100%;
   top: 0;
