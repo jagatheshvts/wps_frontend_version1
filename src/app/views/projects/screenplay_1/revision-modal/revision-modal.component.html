@@ -1,0 +1,38 @@
+<!-- <div class="modal fade" id="modalConfirm" role="dialog">
+    <div class="modal-dialog"> -->
+        <div class="modal-content">
+            <div class="modal-body" style="margin: 0px 0px -15px 0px !important;">
+                <p class="cardHead">Revision</p>
+                <div style="margin-top: 2%; margin-bottom: 4%;">
+                    <textarea [(ngModel)]="selectedcontent" class="textcont" placeholder="Input text here...">
+                        {{revisionContent[selectedindex]}}
+                    </textarea>
+                    <span (click)="clearText()" style="color: blue; float: right; cursor: pointer;">Clear Text</span>
+                </div>
+                <div style="overflow-y: scroll; height:200px;">
+                    <div class="card col-md-12 cardbody" *ngFor="let revisionlist of revisionContent  let i = index"
+                        (click)="enableDisableRule($event,i)">
+                        <div class="col-md-10">
+                            <label style="cursor: pointer;">{{revisionlist.revisionContent}}</label>
+                        </div>
+                        <div class="col-md-2">
+                            <div *ngIf="selectedindex == i">
+                                <span type="radio" class="material-icons checkicon">
+                                    check_circle</span>
+                            </div>
+                            <div *ngIf="selectedindex != i">
+                                <span type="radio" class="material-icons uncheckicon">
+                                    check_circle</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="close" data-dismiss="modal" (click)="updateRevision()">Add as New Revision</button>
+                <button type="button" class="close" data-dismiss="modal" (click)="updateText()">Update Text</button>
+                <button type="button" class="close" data-dismiss="modal" (click)="closeRevision()">Close</button>
+            </div>
+        </div>
+    <!-- </div>
+</div> -->

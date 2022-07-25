@@ -21,7 +21,7 @@
 
 <div class="separator-breadcrumb border-top"></div>
 
-<div *ngIf="isRecordFound">
+<div *ngIf="isRecordFound" >
   <!-- <p>hi</p> -->
   <div *ngIf="projectDIV" class="container-panel"> 
     <div *ngFor="let project of projects ; index as i" class="card card-ecommerce-3 o-hidden mb-10 col-md-12 container row" style="margin-bottom: 2% !important;display: -webkit-box;height: 210px;">
@@ -75,8 +75,8 @@
             </div>
           </sat-popover>
         </div>
-
-        <div class="avatar box-shadow-1 mb-2" style="border-radius: 50% !important;">
+        <!-- ims -->
+        <div class="avatar box-shadow-1 mb-2" (click)="fileInput.click()" style="border-radius: 50% !important;">
           <!-- <img src="../../../assets/images/project_logo/joker.png" (change)="onSelectFile($event)"
           style="padding: 20px 15px 0px 20px; cursor: pointer; "> -->
 
@@ -104,7 +104,7 @@
         </div>
         <div class="flex-grow-1 p-4">
           <h4 class="m-0 ">{{project.projectname}}</h4>
-          <p class="m-0 text-small text-muted ">by {{project.userId.first_name}}</p>
+          <p class="m-0 text-small text-muted ">  by {{project.userId.first_name}}</p>
         </div>
       </div>
       

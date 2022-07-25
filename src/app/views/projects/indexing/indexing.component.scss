@@ -7,14 +7,54 @@
   display: table-cell;
   padding: 4px;
 }
+  span{
 
+  }
 .example-container {
   display: flex;
   flex-wrap: wrap;
   /* min-width: 600px;
   max-width: 900px; */
 }
+.text-truncate {
+  display: inline-block;
+  max-width: 400px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.syniopsis {
+  text-transform: capitalize;
+  font-style: italic;
+  width: 100%;
+  color: #a7a6a6;
+}
+.cls_icon{
+  font-size: 18px;
+}
+.bld{
+  // font-weight:;
+  font-weight:700;
+}
+.fnt-size{
+  font-size: 14px;
+}
+.fnt-size_bottom{
+  font-size: 10px;
 
+  padding: 5px 0px 0px 0px;
+  // margin-top: 12px;
+}
+.fnt-fly{
+  font-family: sans-serif;
+  color: #70657B;
+}
+
+.btm-brdr{
+  border-bottom: 0.5px solid #dadada;
+}
+.bdr_script{
+  border: solid 0.5px #dadada;}
 .example-box123 {
   margin-top: 20px;
   margin-left: 50px;

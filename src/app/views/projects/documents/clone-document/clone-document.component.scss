@@ -10,3 +10,12 @@
 .custom-center-margin { margin: 0 45px; }
 .custom-min-height-70 { min-height: 70px; }
 .full-height { height: 100%; }
+
+::ng-deep { .cdk-global-overlay-wrapper, .cdk-overlay-container { 
+    z-index: 99999!important; 
+  } }
+  ::ng-deep .cdk-overlay-container {
+    /* Do you changes here */
+    // position: fixed; 
+    // z-index: 1000;
+  }

@@ -245,14 +245,9 @@ getAllMyProjectUsers() {
 
   }
 getvalues(){
-    // console.log("this is evenet",evenet)
   let alreadyUser=false;
   this.getAllMyProjectUsersOnly.forEach(element => {
     if(element.user_details.email == this.inviteUserDetails.value.email){
-      
-      // console.log("this is ",element.user_details.email)
-      // console.log("this is cur value",this.inviteUserDetails.value.email)
-      //     console.log("thisis reference")
          alreadyUser=true;
          this.alreadyUser=true;
         

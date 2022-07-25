@@ -283,11 +283,22 @@ updatebusiness_settings(MainData) {
         const user = this.userValue;
         formData.append('fileKey', fileToUpload, fileToUpload.name);
         formData.append('projectId', projectId );
+        console.log("this is reference in that soace",formData)
         return this.http.post<any>(`${environment.apiUrl}/uploads`, formData)
         .pipe(map(responseData => {
-            console.log(responseData);
+            console.log('responseData',responseData);
             return responseData;
         }));
+    }
+
+
+    getFile(url){
+        console.log("this is url",url)
+        return this.http.post<any>(`${environment.apiUrl}/document/getFile` ,{url:url})
+        .pipe(map(response =>{
+            console.log("this is responces")
+            return response;
+        }))
     }
 
     saveRevision(projectId, documentId, slugline_id, div_id, sluglineDivList) {
@@ -504,8 +515,9 @@ updatebusiness_settings(MainData) {
     }
     
     // CLONE SHOOTING SCHEDULE
-    cloneShootingSchedule(projectId,documentId, userId, ClonnedDocId) {
-        return this.http.post<any>(`${environment.apiUrl}/document/cloneShootingSchedule`, { projectId: projectId, documentId: documentId, userId: userId, ClonnedDocId: ClonnedDocId })
+    cloneShootingSchedule(projectId,documentId, userId, ClonnedDocId,selectAppearence,breakdown_delete) {
+        console.log("this is appearence",selectAppearence)
+        return this.http.post<any>(`${environment.apiUrl}/document/cloneShootingSchedule`, { projectId: projectId, documentId: documentId, userId: userId, ClonnedDocId: ClonnedDocId,selectAppearence:selectAppearence,scenesList:breakdown_delete })
         .pipe(map(responseData => {
             //console.log(responseData);
             if(responseData.success) {

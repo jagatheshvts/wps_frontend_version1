@@ -40,8 +40,12 @@
             </div>
             <div class="col-md-6" style="display: flex; padding-left: 20px;">
               <span class="material-icons">place</span>
-              <div *ngIf='SLdata.shootloctaion' class="assloc" >{{SLdata.shootloctaion}}</div>
-              <div *ngIf='!SLdata.shootloctaion' class="assloc" >Assign Location</div>
+              <!-- <div *ngIf='SLdata.shootlocation' class="assloc" >{{SLdata.shootloctaion[0]}}</div> -->
+              <div *ngIf='SLdata.shootlocation.length > 0' >
+                <span class="full-width pull-left">{{SLdata.shootlocation[0]}}</span>
+                <span class="full-width pull-left blue-txt text-xs" *ngIf="SLdata.shootlocation.length > 1"  matTooltip="{{SLdata.shootlocation}}">+{{SLdata.shootlocation.length - 1}} more</span>
+              </div>
+              <div *ngIf='SLdata.shootlocation.length == 0' class="assloc" >Assign Location</div>
           </div>
 
           </div>

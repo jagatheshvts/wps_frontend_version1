@@ -12,24 +12,27 @@
         </ul>
       </div>
       <div class="col-md-5 text-right custom-white-space">
-        <button class="butcss1" [matMenuTriggerFor]="filter">Filters</button>
-        <mat-menu #filter="matMenu">
+        <button class="butcss1" [matMenuTriggerFor]="filter"  >Filters</button>
+        <mat-menu  #filter="matMenu" >
             <section class="example-section">
-                <mat-checkbox class="example-margin" [(ngModel)]="ChkCstMem" (change)="sceneElements()">Elements</mat-checkbox><br>
-                <mat-checkbox class="example-margin" [(ngModel)]="ChkScNts" (change)="sceneNotes()">Notes</mat-checkbox><br>
-                <mat-checkbox class="example-margin" [(ngModel)]="ChkSlScrp" (change)="sluglineScripts()">Script</mat-checkbox><br>
-                <mat-checkbox class="example-margin" [(ngModel)]="ChkSlBrk" (change)="sluglineBreak()">Slugline Break</mat-checkbox><br>
+                <mat-checkbox class="example-margin" [(ngModel)]="ChkCstMem" (click)="$event.stopPropagation();"  (change)="sceneElements1()">Elements</mat-checkbox><br>
+                <mat-checkbox class="example-margin" [(ngModel)]="ChkScNts" (click)="$event.stopPropagation();" (change)="sceneNotes()">Notes</mat-checkbox><br>
+                <mat-checkbox class="example-margin" [(ngModel)]="ChkSlScrp" (click)="$event.stopPropagation();" (change)="sluglineScripts()">Script</mat-checkbox><br>
+                <mat-checkbox class="example-margin" [(ngModel)]="ChkSlBrk" (click)="$event.stopPropagation();" (change)="sluglineBreak()">Slugline Break</mat-checkbox><br>
 
             </section>
         </mat-menu>
+        <!-- (menuOpened)="menuUp=true" -->
 
-        <button ejs-class="btnclass btn btn-outline-secondary"
-        tooltip tooltip-placement="bottom" class="butcss1" (click)="open(sharewindow)">Share</button>
+        <!-- <button ejs-class="btnclass btn btn-outline-secondary"
+        tooltip tooltip-placement="bottom" class="butcss1" (click)="open(sharewindow)">Share</button> -->
 
         <button ejs-class="btnclass btn btn-outline-secondary" tooltip tooltip-placement="bottom"
         class="butcss1" (click)="printToCart('print_script')">Print</button>
 
-        <button class="btn dots" [matMenuTriggerFor]="menu">ooo</button>
+        <button class="btn dots hit_high" (click)="exportAsXLSX()" >
+            <mat-icon class="f_size icon_size" >get_app</mat-icon>
+        </button>
         <mat-menu #menu="matMenu">
             <!-- 'printSectionId' - PRINTING HIDDEN PRINT PANEL  -->
             <!--<button mat-menu-item style="outline: none;" (click)="printToCart('printSectionId')">-->
@@ -41,13 +44,16 @@
                 <span>DOWNLOAD PDF</span>
             </button> 
             -->
-            <button mat-menu-item style="outline: none;" (click)="exportAsXLSX()">
+            <button mat-menu-item  #downloadXLSX style="outline: none;" (click)="exportAsXLSX()">
                 <mat-icon>download</mat-icon>
                 <span>DOWNLOAD EXCEL</span>
             </button>
         </mat-menu>
   
-  
+        <!-- <button class="btn dots hit_high" (click)="downloadXLSX.click()" >
+            <mat-icon class="f_size icon_size" >get_app</mat-icon>
+        </button>
+        <mat-menu #menu="matMenu"> -->
       </div>
     </div>
   </div>

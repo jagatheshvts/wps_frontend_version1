@@ -19,8 +19,16 @@
         </div>
         <div class="col-md-5 text-center">
             <p class="font-12 custom-min-height-70">Copy the entire document and all related stuffs. Includes Breakdowns, Shot lists, Shooting Schedule, Call Sheets</p>
+            <form [formGroup]="selectAppearence">
+                <mat-form-field appearance="fill">
+                    <mat-label>Attributes</mat-label>
+                    <mat-select formControlName="selected_selectAppearence" multiple>
+                    <mat-option *ngFor="let topping of toppingList" [value]="topping">{{topping}}</mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </form>
             <button class="btncss" (click)="cloneDocument('includes_breakdowns')">
-                <b style="font-size: 18px;">CLONE</b> <br/> <p style="font-size: 14px; color: #ffffffdb; margin-bottom: 0px;">with Break downs</p>
+                <b style="font-size: 18px;">CLONE</b> <br/> 
             </button>
         </div>
     </div>

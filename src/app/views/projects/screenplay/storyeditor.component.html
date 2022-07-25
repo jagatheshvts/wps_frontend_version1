@@ -79,13 +79,13 @@
     <div class="screenplayContentDiv_1">
       <div class="editorDiv" id="screenPlayEditorDiv">
         <quill-editor [(ngModel)]="editorContent" scrollingContainer="body" [styles]="editorStyle" [modules]="modules"
-          (onFocus)="focus($event)" (onEditorChanged)="changedEditor($event)"  (onBlur)="blur($event)" (onEditorCreated)="editorCreated($event)"
-           (click)="closePopup($event)">
+          (onFocus)="focus($event)" (onEditorChanged)="changedEditor($event)" (onBlur)="blur($event)"
+          (onEditorCreated)="editorCreated($event)" (click)="closePopup($event)">
         </quill-editor>
       </div>
     </div>
   </div>
-  <!-- (onEditorCreated)="editorCreated($event)" -->
+
   <div class="col-md-4">
     <!-- <button class="btn btn-outline-primary btn-rounded" style="float: right;" (click)="confirm(modalConfirm)">Revision</button> -->
     <!-- <span type="button" class="material-icons darkDotClass" style="float: right;" (click)="openrevision($event)">

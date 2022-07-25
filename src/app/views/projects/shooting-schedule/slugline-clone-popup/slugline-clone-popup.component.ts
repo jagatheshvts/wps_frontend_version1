@@ -40,12 +40,13 @@ export class SluglineClonePopupComponent implements OnInit {
       assigned: this.assignedDays,
       unassigned: this.unassignedDays[0],
     }]
+    console.log("this is definition of the elements inside a menu",UpdateScheduleData)
 
     this.shootingScheduleService.updateshootingscheduleById(this.document_id, UpdateScheduleData)
       .subscribe(
         data => {
           if (data.success) {
-            this.toastr.success(data.msg, 'Update Success!', { timeOut: 3000, closeButton: true, progressBar: true });
+            this.toastr.success(data.msg, 'Cloned Success!', { timeOut: 3000, closeButton: true, progressBar: true });
           }
         },
         error => {
@@ -61,8 +62,10 @@ export class SluglineClonePopupComponent implements OnInit {
     if (this.cloneForm.invalid) {
       return;
     }
+    console.log("this is clone shot",this.cloneshot)
     this.mapshot = this.unassignedDays[0].shotlist.map(x => x);
     this.cloneshot = JSON.parse(JSON.stringify(this.mapshot.splice(this.index, 1))); // deep copy without reference
+    console.log("this is clone shot",this.cloneshot)
     this.cloneshot[0].sluglinenotes = this.f.sluglinenotes.value;
     this.cloneshot[0].sluglinenotesref = this.f.sluglinenotesref.value;
     this.cloneshot[0].iscloned = true;

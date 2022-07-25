@@ -56,7 +56,7 @@ export class ShootingPopupComponent implements OnInit {
   @Input() SLdata: any;
 
   ngOnInit(): void {
-    console.log(this.SLdata);
+    console.log('this.SLdata',this.SLdata.shootlocation);
     this.selectedSlugline = [];
     this.project_id = localStorage.getItem('projectId');
     this.document_id = localStorage.getItem('documentId');
@@ -66,8 +66,8 @@ export class ShootingPopupComponent implements OnInit {
     this.GetSceneInfo();
 
     setTimeout(() => {
-      this.selectSlugLine(this.slugline_id);
     }, 500);
+      // this.selectSlugLine(this.slugline_id);
     
 
     console.log('scene_id :',this.scene_id, 'slugline_id :', this.slugline_id)
@@ -114,7 +114,10 @@ export class ShootingPopupComponent implements OnInit {
               this.allScenesList.push({ value: sceneObject['sceneId'], viewValue: sceneObject['sceneName'] });
               if (!this.selectedSceneId) {
                 this.selectedSceneId = sceneObject['sceneId'];
-                this.GetSceneInfo();
+                setTimeout(() => {
+                  
+                  this.GetSceneInfo();
+                }, 200);
               }
             }
           }
@@ -144,13 +147,22 @@ export class ShootingPopupComponent implements OnInit {
             this.selectedSceneList = dbScenesObject.scenesList;
             //console.log(this.selectedSceneDetails);
             this.sluglinesList = dbScenesObject.scenesList.scene_body;
+            console.log("this is element reference inside a beach in that element",this.sluglinesList)
+            console.log("this is element reference inside a beach in that element",this.slugline_id)
             // if (this.testindex) {
-            //   this.selectedSluglineIndex = this.testindex;
-            // }
-           // else{
-              this.selectedSluglineIndex = 0;
-           // } 
-            this.selectedSlugline = this.sluglinesList[this.selectedSluglineIndex];//Assign first slugline
+              //   this.selectedSluglineIndex = this.testindex;
+              // }
+              // else{
+                // if()
+                this.sluglinesList.forEach(element => {
+                  if(element.slugline_id == this.slugline_id){
+                    this.selectedSluglineElements = element.slugline_elements;//Assign first slugline
+                    console.log("inside a beach",this.selectedSlugline)
+                  }
+                });
+                // this.selectedSluglineIndex = 0;
+                // } 
+                console.log("this is element reference inside a beach in that element1",this.selectedSlugline)
             //console.log(this.selectedSlugline);
             //Removing Header div from html content   
             // this.selectedSluglineContent = this.removeHeaderDiv(this.selectedSlugline['slugline_breakdown_htmlcontent']);
@@ -158,7 +170,8 @@ export class ShootingPopupComponent implements OnInit {
             // this.selectedSluglineContent = this.sanitized.bypassSecurityTrustHtml(this.selectedSluglineContent);
             // this.selectedSluglineBreakdownReset = this.selectedSlugline['breakdown_reset'];
             // this.selectedSluglineCharacters = this.selectedSlugline['slugline_characters'];
-            this.selectedSluglineElements = this.selectedSlugline['slugline_elements'];
+            // this.selectedSluglineElements = this.selectedSlugline['slugline_elements'];
+            console.log("this is selected inidex 2.0",this.selectedSluglineElements)
             // this.selectedSceneBody = this.selectedSceneBody['slugline_body']
             // this.selectedSluglineBody = this.selectedSlugline['slugline_body']
             // this.lineno = [];  // emptying ines array
@@ -182,6 +195,7 @@ export class ShootingPopupComponent implements OnInit {
 
 public selectSlugLine(slugline_id: any) {
   //this.choosenSlugLine = slugline_id;
+  console.log('inside a beach')
   var index = 0;
   for (let [key, slugline] of Object.entries(this.sluglinesList)) {
     if (slugline['slugline_id'] == this.slugline_id) {
@@ -196,6 +210,7 @@ public selectSlugLine(slugline_id: any) {
       // this.selectedSluglineBreakdownReset = this.selectedSlugline['breakdown_reset'];
       // this.selectedSluglineCharacters = this.selectedSlugline['slugline_characters'];
       this.selectedSluglineElements = this.selectedSlugline['slugline_elements'];
+      console.log("this is finial definition",this.selectedSluglineElements)
       this.moduleInnerLoading = false;
       //this.enableClickForTaggedElements();
     }
@@ -217,10 +232,11 @@ findShotDivision() {
   this.ShotDivisonService.findShotDivision(this.project_id, this.document_id, user.id, this.slugline_id, this.scene_id)
     .subscribe(
       data => {
-        // console.log('Get_SD_Info', data);
+        console.log('Get_SD_Info', data);
         // console.log(this.slugline_id,this.scene_id)
-        // if (data.shotDivisionList[0].shotList) {
+        if (data.shotDivisionList.length > 0) {
           this.listviewlines = data.shotDivisionList[0].shotList;
+        }
 
           // console.log('Get_SD_Info', this.listviewlines);
           //this.len = this.listviewlines.length;

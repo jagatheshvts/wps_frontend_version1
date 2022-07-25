@@ -502,7 +502,7 @@
           <span class="full-width pull-left">{{customer.shootlocation[0]}}</span>
           <span class="full-width pull-left blue-txt text-xs" *ngIf="customer.shootlocation.length > 1"  matTooltip="{{customer.shootlocation}}">+{{customer.shootlocation.length - 1}} more</span>
         </div>
-        <div *ngIf='!customer.shootlocation' >No Location</div>
+        <div *ngIf='customer.shootlocation == 0' >No Location</div>
         <!-- <div *ngIf='customer.shootloctaion' class="assloc" (click)="openFormModal(customer.sluglineid,assignedDays, 'assig')">{{customer.shootloctaion}}</div>
         <div *ngIf='!customer.shootloctaion' class="assloc" (click)="openFormModal(customer.sluglineid,assignedDays, 'assig')">Assign Location</div> -->
     </div>

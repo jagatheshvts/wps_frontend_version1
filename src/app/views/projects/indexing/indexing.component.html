@@ -33,11 +33,52 @@
 <div class="example-container" cdkDropListGroup>
 	<div cdkDropList class="cdk_1" [cdkDropListEnterPredicate]="dropListEnterPredicate" (cdkDropListDropped)="dropListDropped()"></div>
 	<div cdkDropList *ngFor="let item of sluglinesList" [cdkDropListEnterPredicate]="dropListEnterPredicate" (cdkDropListDropped)="dropListDropped()">
-		<div cdkDrag class="example-box123" (cdkDragMoved)="dragMoved($event)" (click)="getSluglineContent(item.slugline_heading.numbering,item.sceneNo)" > 
+		<div cdkDrag class="example-box123" (cdkDragMoved)="dragMoved($event)"  > 
             <div class="col-md-12">
-                <p>SC.NO.{{item.sceneNo}}</p>
-                <p>SL.NO{{item.slugline_heading.numbering}}</p>
-				<!-- <p *ngIf="item.slugline_heading.numbering==5">SY : {{item.slugline_synopsis.content.en}} </p> -->
+                <!-- <p>SC.NO.{{item.sceneNo}}</p> -->
+				<div class="col-md-12">
+					<p class="fnt-size btm-brdr fnt-fly "><b class="bld" >{{item.sceneNo}}.{{item.slugline_heading.numbering}}</b>  {{item.slugline_heading.content.en}}</p>
+				</div>
+				<div class="col-md-12">
+					<p class="btm-brdr text-truncate syniopsis" matTooltip="{{item.decrypt_synopsis}}"  *ngIf="item.decrypt_synopsis">{{item.decrypt_synopsis}}</p>
+					<p class="btm-brdr text-truncate syniopsis" matTooltip="{{item.decrypt_synopsis}}"  *ngIf="!item.decrypt_synopsis">............</p>
+				</div>
+				<!-- <div class="col-md-12">
+					<p class="btm-brdr text-truncate syniopsis" *ngIf="item.character_Notarray != '' " matTooltip="{{item.slugline_locations}}"> {{item.character_Notarray}} </p>
+					<p class="btm-brdr text-truncate syniopsis" *ngIf="item.character_Notarray == '' " matTooltip="{{item.slugline_locations}}"> {{item.character_Notarray}} </p>
+				</div> -->
+                <!-- <p>{{item.slugline_heading.content.en}}</p> -->
+				<div class="col-md-12">
+					<div class="row">
+						<div class="col-md-4 bdr_script text-truncate syniopsis" >
+							<p class="fnt-size_bottom" *ngIf="item.slugline_pages != '' " matTooltip="{{item.slugline_pages}}">{{item.slugline_pages}}</p>
+							<p class="fnt-size_bottom" *ngIf="item.slugline_pages == '' "  matTooltip="0">0</p>
+						</div>
+
+						<div class="col-md-4 bdr_script" (click)="getSluglineContent(item.slugline_heading.numbering,item.sceneNo)">
+							<p class="fnt-size_bottom" style="margin:2px 0px 0px 0px;" >
+								<i class="i-File-Edit"></i>
+							</p>
+						</div>
+
+						<!-- <div class="col-md-3 bdr_script">
+							<p class="fnt-size_bottom" style="margin:2px 0px 0px 0px;"  >
+								<mat-icon class="cls_icon" *ngIf="item.slugline_locations != ''" matTooltip="{{item.slugline_locations}}">location_on</mat-icon>
+								<mat-icon class="cls_icon" *ngIf="item.slugline_locations == ''" matTooltip="No Location">location_on</mat-icon>
+							</p>
+						</div> -->
+
+						<div class="col-md-4 bdr_script">
+							<p class="fnt-size_bottom" *ngIf="item.slugline_characters != '' " style="margin:2px 0px 0px 0px;" matTooltip="{{item.slugline_characters}}">
+								<i class="i-Conference"></i>
+							</p>
+							<p class="fnt-size_bottom" *ngIf="item.slugline_characters == '' " style="margin:2px 0px 0px 0px;" matTooltip="No Charecter">
+								<i class="i-Conference"></i>
+							</p>
+							
+						</div>
+					</div>
+				</div>
             </div>
 
         </div>
@@ -125,7 +166,7 @@
 
 <!-- QUIL EDITOR POPUP -->
 <ng-template #sluglineContentView   >
-	<div style="overflow:hidden;" class="editorDiv">
+	<div style="overflow:hidden;" class="">
 		<div  class="modal-header" style="border-bottom: none;">
 			<div>
 				<span><b>SL.{{currentsceneNumber}}.{{currentSluglineNumber}}</b> </span>

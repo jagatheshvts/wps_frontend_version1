@@ -216,7 +216,7 @@ export class BreakdownsummaryComponent implements OnInit {
     this.ChkSlBrk = true;
     this.ChkSlScrp = false;
     this.sceneDetails();
-    this.sceneElements();
+    this.sceneElements1();
     this.sceneNotes();
     this.sceneBreak();
     this.sluglineBreak();
@@ -242,9 +242,19 @@ export class BreakdownsummaryComponent implements OnInit {
       this.sluglinePageBreak=!this.sluglinePageBreak
     }
 
-    sceneElements()
+    sceneElements1()
     {
+      
       this.elements=!this.elements
+      console.log("this is elements requirements",this.elements)
+      // $event.stopPropagation();
+    }
+
+    sceneElements($event:any)
+    {
+      
+      this.elements=!this.elements
+      $event.stopPropagation();
     }
     
     sluglineScripts()
@@ -351,7 +361,10 @@ export class BreakdownsummaryComponent implements OnInit {
   }
 
   // DOWNLOAD EXCEL FILE
-  // exportAsXLSX():void {  
+  // exportAsXLSX():void { 
+    node(){
+      alert()
+    } 
   exportAsXLSX() {  
     // console.log(this.scenesList[0].scene_body);
     // let CurrentDateTime = new  Date();
@@ -359,7 +372,9 @@ export class BreakdownsummaryComponent implements OnInit {
     
     var AllSluglineDetails = [];
 
+    console.log("THios os Breakdown Pages",this.elements);
     console.log("THios os Breakdown Pages",this.scenesList);
+    console.log("THios os Breakdown Pages",this.notes );
 
     // return false;
     
@@ -369,86 +384,151 @@ export class BreakdownsummaryComponent implements OnInit {
       var SceneNum = this.scenesList[s].scene_heading.numbering;
       var sluglines = this.scenesList[s].scene_body;
       for(var i=0; i<sluglines.length; i++) {
-  
-        var SL_Elements = sluglines[i].slugline_elements;
-        // console.log("Printing SL_Elements: ", SL_Elements);
-        let ElmntsObj = {
-          Props: "",
-          SetDressing: "",
-          SpecialEffects: "",
-          SpecialEquipments: "",
-          Costumes: "",
-          Extras: "",
-          Music: "",
-          Sound: "",
-          Makeup: "",
-          Stunts: "",
-          Vehicles: "",
-        };
-        
-        SL_Elements.forEach(SL_Elm => {
-          if(SL_Elm.props)
-            ElmntsObj.Props = this.titleCasePipe.transform(SL_Elm.props.join(', '));
-          if (SL_Elm.setdressing)
-            ElmntsObj.SetDressing = this.titleCasePipe.transform(SL_Elm.setdressing.join(', '));
-          if (SL_Elm.specialeffects)
-            ElmntsObj.SpecialEffects = this.titleCasePipe.transform(SL_Elm.specialeffects.join(', '));
-          if (SL_Elm.specialequipment)
-            ElmntsObj.SpecialEquipments = this.titleCasePipe.transform(SL_Elm.specialequipment.join(', '));
-          if (SL_Elm.costumes)
-            ElmntsObj.Costumes = this.titleCasePipe.transform(SL_Elm.costumes.join(', '));
-          if (SL_Elm.extras)
-            ElmntsObj.Extras = this.titleCasePipe.transform(SL_Elm.extras.join(', '));
-          if (SL_Elm.music)
-            ElmntsObj.Music = this.titleCasePipe.transform(SL_Elm.music.join(', '));
-          if (SL_Elm.sound)
-            ElmntsObj.Sound = this.titleCasePipe.transform(SL_Elm.sound.join(', '));
-          if (SL_Elm.makeup)
-            ElmntsObj.Makeup = this.titleCasePipe.transform(SL_Elm.makeup.join(', '));
-          if (SL_Elm.stunts)
-            ElmntsObj.Stunts = this.titleCasePipe.transform(SL_Elm.stunts.join(', '));
-          if (SL_Elm.vehicles)
-            ElmntsObj.Vehicles = this.titleCasePipe.transform(SL_Elm.vehicles.join(', '));
-        });
-        
-        
-        var SlugArray = {
-          "SL#": SceneNum+'.'+sluglines[i].slugline_heading.numbering,
-          "INT/EXT": sluglines[i].slugline_heading.context.en,
-          "HEADING": sluglines[i].slugline_heading.setting.en,
-          "NOTES": (sluglines[i].Notes) ? sluglines[i].Notes : "",
-          "CHARACTERS": (sluglines[i].slugline_characters[0]) ? this.titleCasePipe.transform(sluglines[i].slugline_characters.join(', ')) : "",
-          "PROPS": ElmntsObj.Props,
-          "EXTRAS": ElmntsObj.Extras,
-          "SET DRESSING": ElmntsObj.SetDressing,
-          "COSTUMES": ElmntsObj.Costumes,
-          "MAKEUP": ElmntsObj.Makeup,
-          "VEHICLES": ElmntsObj.Vehicles,
-          "STUNTS": ElmntsObj.Stunts,
-          "SPECIAL EFFECTS": ElmntsObj.SpecialEffects,
-          "MUSIC": ElmntsObj.Music,
-          "SOUND": ElmntsObj.Sound,
-          "SPECIAL EQUIPMENT": ElmntsObj.SpecialEquipments,
-        };
-        
-  
-        /* 
-        DROPING THIS DYNAMIC MASTER ELEMENTS TECHNIQUE
-        MASTER ELEMENT LETS SAY [Prop]. 
-        BUT IN DB IT READS [prop].
-        DUE TO WHICH WE COULDN'T ACHIEVE DYNAMIC WAY OF SHOWING SLUGLINE ELEMENTS */
-  
-        /*
-        for(var e=0; e<this.masterElements.length; e++){
-          var CurrentElement = this.masterElements[e].name.toLowerCase();
-          // SlugArray[this.masterElements[e].name] = (sluglines[i].slugline_elements[0].CurrentElement) ? sluglines[i].slugline_elements[0].CurrentElement : "";        
-          SlugArray[this.masterElements[e].name] = (sluglines[i].slugline_elements[0]) ? sluglines[i].slugline_elements[0].this.masterElements[e].name : "";        
-        } */
-        
-  
-        console.log("Printing SlugArray: ", SlugArray);
-  
-        AllSluglineDetails.push(SlugArray);
+          if(sluglines[i].checked){
+                var SL_Elements = sluglines[i].slugline_elements;
+                // console.log("Printing SL_Elements: ", SL_Elements);
+                let ElmntsObj = {
+                  Props: "",
+                  SetDressing: "",
+                  SpecialEffects: "",
+                  SpecialEquipments: "",
+                  Costumes: "",
+                  Extras: "",
+                  Music: "",
+                  Sound: "",
+                  Makeup: "",
+                  Stunts: "",
+                  Vehicles: "",
+                };
+                
+                SL_Elements.forEach(SL_Elm => {
+                  if(SL_Elm.props)
+                    ElmntsObj.Props = this.titleCasePipe.transform(SL_Elm.props.join(', '));
+                  if (SL_Elm.setdressing)
+                    ElmntsObj.SetDressing = this.titleCasePipe.transform(SL_Elm.setdressing.join(', '));
+                  if (SL_Elm.specialeffects)
+                    ElmntsObj.SpecialEffects = this.titleCasePipe.transform(SL_Elm.specialeffects.join(', '));
+                  if (SL_Elm.specialequipment)
+                    ElmntsObj.SpecialEquipments = this.titleCasePipe.transform(SL_Elm.specialequipment.join(', '));
+                  if (SL_Elm.costumes)
+                    ElmntsObj.Costumes = this.titleCasePipe.transform(SL_Elm.costumes.join(', '));
+                  if (SL_Elm.extras)
+                    ElmntsObj.Extras = this.titleCasePipe.transform(SL_Elm.extras.join(', '));
+                  if (SL_Elm.music)
+                    ElmntsObj.Music = this.titleCasePipe.transform(SL_Elm.music.join(', '));
+                  if (SL_Elm.sound)
+                    ElmntsObj.Sound = this.titleCasePipe.transform(SL_Elm.sound.join(', '));
+                  if (SL_Elm.makeup)
+                    ElmntsObj.Makeup = this.titleCasePipe.transform(SL_Elm.makeup.join(', '));
+                  if (SL_Elm.stunts)
+                    ElmntsObj.Stunts = this.titleCasePipe.transform(SL_Elm.stunts.join(', '));
+                  if (SL_Elm.vehicles)
+                    ElmntsObj.Vehicles = this.titleCasePipe.transform(SL_Elm.vehicles.join(', '));
+                });
+                var SlugArray = {}
+                if(this.elements == true && this.notes == true ){
+
+                  SlugArray = {
+                    "SL#": SceneNum+'.'+sluglines[i].slugline_heading.numbering,
+                    "INT/EXT": sluglines[i].slugline_heading.context.en,
+                    "HEADING": sluglines[i].slugline_heading.setting.en,
+                    "NOTES": (sluglines[i].Notes) ? sluglines[i].Notes : "",
+                    "CHARACTERS": (sluglines[i].slugline_characters[0]) ? this.titleCasePipe.transform(sluglines[i].slugline_characters.join(', ')) : "",
+                    "PROPS": ElmntsObj.Props,
+                    "EXTRAS": ElmntsObj.Extras,
+                    "SET DRESSING": ElmntsObj.SetDressing,
+                    "COSTUMES": ElmntsObj.Costumes,
+                    "MAKEUP": ElmntsObj.Makeup,
+                    "VEHICLES": ElmntsObj.Vehicles,
+                    "STUNTS": ElmntsObj.Stunts,
+                    "SPECIAL EFFECTS": ElmntsObj.SpecialEffects,
+                    "MUSIC": ElmntsObj.Music,
+                    "SOUND": ElmntsObj.Sound,
+                    "SPECIAL EQUIPMENT": ElmntsObj.SpecialEquipments,
+                  };
+                
+                }
+                else if(this.elements == false && this.notes == false){
+
+                  SlugArray = {
+                    "SL#": SceneNum+'.'+sluglines[i].slugline_heading.numbering,
+                    "INT/EXT": sluglines[i].slugline_heading.context.en,
+                    "HEADING": sluglines[i].slugline_heading.setting.en,
+                    // "NOTES": (sluglines[i].Notes) ? sluglines[i].Notes : "",
+                    // "CHARACTERS": (sluglines[i].slugline_characters[0]) ? this.titleCasePipe.transform(sluglines[i].slugline_characters.join(', ')) : "",
+                    // "PROPS": ElmntsObj.Props,
+                    // "EXTRAS": ElmntsObj.Extras,
+                    // "SET DRESSING": ElmntsObj.SetDressing,
+                    // "COSTUMES": ElmntsObj.Costumes,
+                    // "MAKEUP": ElmntsObj.Makeup,
+                    // "VEHICLES": ElmntsObj.Vehicles,
+                    // "STUNTS": ElmntsObj.Stunts,
+                    // "SPECIAL EFFECTS": ElmntsObj.SpecialEffects,
+                    // "MUSIC": ElmntsObj.Music,
+                    // "SOUND": ElmntsObj.Sound,
+                    // "SPECIAL EQUIPMENT": ElmntsObj.SpecialEquipments,
+                  };
+                
+                }else if (this.elements == true && this.notes == false){
+                  SlugArray = {
+                    "SL#": SceneNum+'.'+sluglines[i].slugline_heading.numbering,
+                    "INT/EXT": sluglines[i].slugline_heading.context.en,
+                    "HEADING": sluglines[i].slugline_heading.setting.en,
+                    // "NOTES": (sluglines[i].Notes) ? sluglines[i].Notes : "",
+                    "CHARACTERS": (sluglines[i].slugline_characters[0]) ? this.titleCasePipe.transform(sluglines[i].slugline_characters.join(', ')) : "",
+                    "PROPS": ElmntsObj.Props,
+                    "EXTRAS": ElmntsObj.Extras,
+                    "SET DRESSING": ElmntsObj.SetDressing,
+                    "COSTUMES": ElmntsObj.Costumes,
+                    "MAKEUP": ElmntsObj.Makeup,
+                    "VEHICLES": ElmntsObj.Vehicles,
+                    "STUNTS": ElmntsObj.Stunts,
+                    "SPECIAL EFFECTS": ElmntsObj.SpecialEffects,
+                    "MUSIC": ElmntsObj.Music,
+                    "SOUND": ElmntsObj.Sound,
+                    "SPECIAL EQUIPMENT": ElmntsObj.SpecialEquipments,
+                  };
+                
+                }else if(this.elements == false && this.notes == true){
+                  SlugArray = {
+                    "SL#": SceneNum+'.'+sluglines[i].slugline_heading.numbering,
+                    "INT/EXT": sluglines[i].slugline_heading.context.en,
+                    "HEADING": sluglines[i].slugline_heading.setting.en,
+                    "NOTES": (sluglines[i].Notes) ? sluglines[i].Notes : "",
+                    // "CHARACTERS": (sluglines[i].slugline_characters[0]) ? this.titleCasePipe.transform(sluglines[i].slugline_characters.join(', ')) : "",
+                    // "PROPS": ElmntsObj.Props,
+                    // "EXTRAS": ElmntsObj.Extras,
+                    // "SET DRESSING": ElmntsObj.SetDressing,
+                    // "COSTUMES": ElmntsObj.Costumes,
+                    // "MAKEUP": ElmntsObj.Makeup,
+                    // "VEHICLES": ElmntsObj.Vehicles,
+                    // "STUNTS": ElmntsObj.Stunts,
+                    // "SPECIAL EFFECTS": ElmntsObj.SpecialEffects,
+                    // "MUSIC": ElmntsObj.Music,
+                    // "SOUND": ElmntsObj.Sound,
+                    // "SPECIAL EQUIPMENT": ElmntsObj.SpecialEquipments,
+                  };
+                }
+
+          
+                /* 
+                DROPING THIS DYNAMIC MASTER ELEMENTS TECHNIQUE
+                MASTER ELEMENT LETS SAY [Prop]. 
+                BUT IN DB IT READS [prop].
+                DUE TO WHICH WE COULDN'T ACHIEVE DYNAMIC WAY OF SHOWING SLUGLINE ELEMENTS */
+          
+                /*
+                for(var e=0; e<this.masterElements.length; e++){
+                  var CurrentElement = this.masterElements[e].name.toLowerCase();
+                  // SlugArray[this.masterElements[e].name] = (sluglines[i].slugline_elements[0].CurrentElement) ? sluglines[i].slugline_elements[0].CurrentElement : "";        
+                  SlugArray[this.masterElements[e].name] = (sluglines[i].slugline_elements[0]) ? sluglines[i].slugline_elements[0].this.masterElements[e].name: "";        
+                } */
+                
+          
+                console.log("Printing SlugArray: ", SlugArray);
+          
+                AllSluglineDetails.push(SlugArray);
+        }
       }
     }
     
@@ -470,7 +550,7 @@ export class BreakdownsummaryComponent implements OnInit {
         value: "#0f0"
       }
     ]; */
-
+    console.log("this is disination of the work",AllSluglineDetails)
     this.BreakdownService.exportAsExcelFile(AllSluglineDetails, this.document_name);  
   }
 

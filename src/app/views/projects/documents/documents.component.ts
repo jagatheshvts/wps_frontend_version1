@@ -60,6 +60,7 @@ export class DocumentsComponent implements OnInit {
     localStorage.removeItem('documentId');
     this.Activatedroute.paramMap.subscribe(params => { 
       this.project_id = params.get('project_id'); 
+      console.log("i get a ngoninit")
       this.page = params.get('data'); 
       this.fetchProjectDocuments();
     });

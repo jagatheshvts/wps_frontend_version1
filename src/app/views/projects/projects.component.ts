@@ -85,6 +85,10 @@ export class ProjectsComponent implements OnInit {
     this.navigationService.publishNavigationChange(this.project_id, this.document_id);
   }
 
+  // scrollHandler(event) {
+  //   console.log("this is event binding",event)
+  // }
+
   getAllProjects() {
     this.moduleInnerLoading = true;
     this.projectService.getMyProjects()
@@ -212,6 +216,9 @@ export class ProjectsComponent implements OnInit {
 
     this.fileToUpload = files.item(0);
 
+    console.log("scripts integrated",this.fileToUpload)
+    console.log("scripts integrated 2.0",project_index)
+
     var projectId = this.projects[project_index]._id;
 
     if (files && files.item(0)) {
@@ -225,8 +232,21 @@ export class ProjectsComponent implements OnInit {
         console.log(this.fileToUpload);
 
         this.projectService.postFile(this.fileToUpload, projectId).subscribe(data => {
-
+          var url='';
+          console.log("this is reference",data)
+          data.results.forEach(element => {
+            url= element.mediaName
+          });
           this.projects[project_index].url = event.target.result;
+
+          this.projectService.getFile(url)
+          .subscribe(
+            data =>{
+              console.log("this is response",data)
+            },
+            err =>
+            console.log("this is err",err)
+          )
 
           }, error => {
             console.log(error);

@@ -26,8 +26,10 @@ import { InviteUserComponent } from './invite-user/invite-user.component';
 import { BusinessSettingsComponent } from './business-settings/business-settings.component';
 import { IndexingComponent } from './indexing/indexing.component';
 import { SluglineStoryeditorComponent } from './slugline-screenplay/slugline-storyeditor.component';
+import { ShotTakesComponent } from './shot-takes/shot-takes.component';
 
 const screenplayModule = () => import('./screenplay/screenplay.module').then(x => x.ScreenplayModule);
+const screenplayModule1 = () => import('./screenplay_1/screenplay.module').then(x => x.ScreenplayModule);
 
 const sluglinescreenplayModule = () => import('./slugline-screenplay/slugline-screenplay.module').then(x => x.SluglineScreenplayModule);
 
@@ -62,6 +64,9 @@ const routes: Routes = [
   },
   {
     path: ':project_id/documents/:document_id/screenplay', loadChildren: screenplayModule
+  },
+  {
+    path: ':project_id/documents/:document_id/screenplay_1', loadChildren: screenplayModule1
   },
   // {
 	//   path: 'shot-divison', component: ShotDivisonComponent
@@ -121,6 +126,9 @@ const routes: Routes = [
   },
   {
     path: 'addsluglinescreen', loadChildren: sluglinescreenplayModule
+  },
+  {
+    path: 'shot-takes', component: ShotTakesComponent
   }
 ];
 

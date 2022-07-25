@@ -117,6 +117,10 @@ export class IndexingComponent implements OnInit {
             if(element2 != ''){
               let travel=this.encrypted.get(environment.wpsEncryptKey,element2.slugline_htmlcontent)
               sluglineEncryptedTemp += travel;
+              if(element2.decrypt_synopsis){
+                delete element2.decrypt_synopsis;
+              }
+              delete element2.character_Notarray;
             }
 
         });
@@ -208,10 +212,24 @@ export class IndexingComponent implements OnInit {
         scenesCount++;
       
     });
+    
     console.log('this is scene count in array',this.scenesCountIndynamicData)
     console.log('this is scene length arry',this.sceneLength)
     console.log("this is pushed array",this.sluglinesList)
     console.log('this is scene and slugline counts',this.tempSceneCountData);
+    this.sluglinesList.forEach(element => {
+      if(element.slugline_synopsis){
+        var decrypt =this.encrypted.get(environment.wpsEncryptKey,element.slugline_synopsis.content.en)
+        element.decrypt_synopsis =decrypt
+      }
+      var charecter
+      if(element.slugline_locations != []){
+        element.slugline_locations.forEach(element => {
+          charecter = element+','
+        });
+      }
+      element.character_Notarray=charecter;
+    });
   }
   @ViewChild(CdkDropListGroup) listGroup: CdkDropListGroup<CdkDropList>;
   @ViewChild(CdkDropList) placeholder: CdkDropList;
@@ -274,8 +292,8 @@ export class IndexingComponent implements OnInit {
 
     if (this.sourceIndex != this.targetIndex)
       moveItemInArray(this.sluglinesList, this.sourceIndex, this.targetIndex);
-    console.log('this is next index',this.targetIndex+1)
-    console.log('this is slugline list length',this.sluglinesList.length)
+    // console.log('this is next index',this.targetIndex+1)
+    // console.log('this is slugline list length',this.sluglinesList.length)
     if(this.targetIndex-1 == -1){
 
       this.sluglinesList[this.targetIndex].sceneNo=this.sluglinesList[this.targetIndex+1].sceneNo;
@@ -315,6 +333,7 @@ export class IndexingComponent implements OnInit {
                   this.nextButton=false;
                   this.cancelButton=true;
                 }
+                console.log("DEFENITION OF THE THIS ORIENTED",this.LastIndexChange)
                 this.modalReference1 =this.ngModel.open(this.LastIndexChange,{
                   ariaLabelledBy: "modal-basic-title",
                   windowClass:'popup',

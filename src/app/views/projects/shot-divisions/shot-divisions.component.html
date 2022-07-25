@@ -85,7 +85,7 @@
                 <button type="button" class="butcss3 but_cs" (click)="toggleScriptView(false)" [(matBadge)]="listviewlines.length" >List</button>
 
                 <button  *ngIf=" listviewlines != '' " type="button" class="butcss45 but_csd" 
-                (click)="downloadShotExcel(selectedSceneList.scene_heading.numbering,selectedSlugline.slugline_heading.numbering)"><mat-icon class="f_size" >get_app</mat-icon></button>
+                (click)="downloadShotExcel(selectedSceneList.scene_heading.numbering,selectedSlugline.slugline_heading.numbering,selectedSlugline.slugline_heading.setting.en)"><mat-icon class="f_size" >get_app</mat-icon></button>
 
               </div>
               <div class="col-lg-1 col-md-1 col-sm-1 col-xs-1">
@@ -451,15 +451,46 @@
     <form  [formGroup]="TakeForm" novalidate class="css-form">
           <div class="row">
                   <div class="col-md-6" >
-                    <mat-form-field class="example-full-width matinput" style="width: 100%;">
-                      <mat-select matInput placeholder="TAKE..." (ngModelChange)="onChangeTake($event)"  formControlName="takecontroller" ng-required="true"   name="take" >
-                          <mat-option *ngFor="let TakeNo of TakeList; let indx = index;"   [value]="TakeNo.value">
-                              {{TakeNo.value}}
-                          </mat-option>
+                    <div class="container" style="margin-top: 14px;">
+                      <div class="row">
+                        <div class="col-md-4">
+                          <span>TAKE</span>
+                        </div>
+                        <div class="col-md-8">
+                          <div class="container">
+                            <div class="row">
+                              <div class="col-md-4">
+                                <button class="variableNone" (click)="minus()"><span class="font_size">-</span></button>
+                              </div>
+                              <div class="col-md-4">
+                                <span (change)="updateData($event)" value="take_number"> {{take_number}} </span>
+                                <!-- (change)="onChangeTake($event)" -->
+                              </div>
+                              <div class="col-md-4">
+                                <button  class="variableNone" (click)="plus()" ><span class="font_size">+</span></button>
+                              </div>
+                            </div>
 
-                      </mat-select>
-                      <mat-error *ngIf="hasError('takecontroller', 'required')"></mat-error>
-                    </mat-form-field>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <!-- <mat-form-field>
+                    </mat-form-field> -->
+                    <!-- <mat-select matInput placeholder="TAKE..." (ngModelChange)="onChangeTake($event)"  formControlName="takecontroller" ng-required="true"   name="take" >
+                      <mat-option *ngFor="let TakeNo of TakeList; let indx = index;"   [value]="TakeNo.value">
+                        {{TakeNo.value}}
+                      </mat-option>
+                      
+                    </mat-select>
+                    <input type="number">
+                    <mat-error *ngIf="hasError('takecontroller', 'required')"></mat-error> -->
+
+                   
+                    <!-- <button> - </button> -->
+                    <!-- <mat-form-field>
+                    </mat-form-field> -->
                   </div>
 
                   <div class="col-md-5" >

@@ -146,7 +146,7 @@ export class ShotDivisionsComponent implements OnInit {
   @ViewChild('shotcontentdlg', { static: false }) private shotContentDlg;
 
   /**shot notes variable declaration */
-  take: any = "";
+  take: any = 1;
   // reference: string = "";
   // memcard:any ="";
   ShotNoteList: any = "";
@@ -193,7 +193,7 @@ export class ShotDivisionsComponent implements OnInit {
 
   ngOnInit(): void {
     this.TakeForm = new FormGroup({
-      takecontroller: new FormControl("", [Validators.required]),
+      // takecontroller: new FormControl("", [Validators.required]),
       memorycontroller: new FormControl("", [Validators.required]),
       referencecontroller: new FormControl("", [Validators.required]),
     });
@@ -237,10 +237,13 @@ export class ShotDivisionsComponent implements OnInit {
     let takelist = [];
     for (let i = 1; i <= 30; i++) {
       var innerarray = {};
-      innerarray["value"] = "TAKE " + i;
+      innerarray["value"] = "TAKE " +i;
       takelist.push(innerarray);
     }
     this.TakeList = takelist;
+    this.take_number=1;
+    this.checkTakeNumbers();
+    
   }
   // drop(event: CdkDragDrop<string[]>) {
   //   moveItemInArray(this.listviewlines, event.previousIndex, event.currentIndex);
@@ -263,7 +266,8 @@ export class ShotDivisionsComponent implements OnInit {
   };
   exportAsXLSX() {
     var AllShotdivisionDetails = [];
-
+    console.log("this is working principal",this.ShotNoteList)
+    // return false;
     for (var s = 0; s < this.ShotNoteList.length; s++) {
       var Shottakes = this.ShotNoteList[s].take;
       var ShotMemorycard = this.ShotNoteList[s].memorycard;
@@ -284,10 +288,12 @@ export class ShotDivisionsComponent implements OnInit {
       this.document_name
     );
   }
-  downloadShotExcel(Scno,Slugno) {
+  downloadShotExcel(Scno,Slugno,slugline_name) {
     console.log("scene No",Scno)
     console.log("Slugline No",Slugno)
     var AllShotdivisionDetails = [];
+    console.log("this is list views",this.listviewlines)
+    // return false;
     var Sno=1;
     for (var s = 0; s < this.listviewlines.length; s++) {
 
@@ -494,12 +500,14 @@ export class ShotDivisionsComponent implements OnInit {
       AllShotdivisionDetails.push(SlugArray);
       Sno++;
     }
-
+    // this.document_name = localStorage.getItem("documentName");
+    var filename = this.document_name+'_'+slugline_name;
 console.log("this is slugarra",AllShotdivisionDetails)
 // return false;
     this.BreakdownService.exportAsExcelFileShotList(
       AllShotdivisionDetails,
-      this.document_name
+      filename,
+      
     );
   }
 
@@ -564,6 +572,64 @@ console.log("this is slugarra",AllShotdivisionDetails)
           );
         }
       });
+  }
+  take_number:any;
+  minus = () =>{
+    if(this.take_number > 1){
+      this.take_number --;
+    }
+    this.checkTakeNumbers();
+
+  }
+  plus = () =>{
+
+      this.take_number ++;
+      this.checkTakeNumbers();
+  }
+  checkTakeNumbers(){
+    console.log("this is take number",this.take_number)
+    console.log("this is take number",this.take)
+    if (this.take_number != 0 ) {
+      console.log("this is popup open")
+      var TakeValue ='TAKE '+this.take_number;
+      this.take_id = "";
+      var shotnotelist = this.ShotNoteList;
+      if (shotnotelist?.length) {
+        var keepGoing = true;
+        var i = 0;
+
+        while (keepGoing && i < shotnotelist.length) {
+          if (shotnotelist[i].take === TakeValue) {
+            this.take_id = shotnotelist[i].take_id;
+            this.take = shotnotelist[i].take;
+            // console.log("enter")
+            this.TakeForm.setValue({
+              // takecontroller: shotnotelist[i].take,
+              memorycontroller: shotnotelist[i].memorycard,
+              referencecontroller: shotnotelist[i].reference,
+            });
+
+            this.SaveTakeClick = false;
+            this.UpdateTakeClick = true;
+            keepGoing = false;
+          } else {
+            i++;
+          }
+        }
+
+        if (this.take_id == "" || this.take_id == undefined) {
+          this.take_id = "";
+          this.take = TakeValue;
+          this.TakeForm.setValue({
+            // takecontroller: TakeValue,
+            memorycontroller: "",
+            referencecontroller: "",
+          });
+          this.SaveTakeClick = true;
+          this.UpdateTakeClick = false;
+        }
+      }
+    }
   }
 
   drop(event: CdkDragDrop<string[]>) {
@@ -709,6 +775,7 @@ console.log("this is slugarra",AllShotdivisionDetails)
           let dbScenesObject = data.scenesList[count - 1];
           this.selectedSceneDetails = dbScenesObject;
           this.selectedSceneList = dbScenesObject.scenesList;
+          console.log("this is information of the elememnt",this.selectedSceneList)
           this.sluglinesList = dbScenesObject.scenesList.scene_body;
           if (this.sluglinesList.length > 5) this.show = true;
 
@@ -731,11 +798,13 @@ console.log("this is slugarra",AllShotdivisionDetails)
 
           this.get_div_ids(this.selectedSluglineContent);
 
-          if (this.selectedSlugline["slugline_synopsis"].content) {
-            if (this.selectedSlugline["slugline_synopsis"].content.en) {
-              this.selectedSluglineSynopsis = this.removeHeaderDiv(
-                this.selectedSlugline["slugline_synopsis"].content.en
-              );
+          if (this.selectedSlugline["slugline_synopsis"]) {
+            if(this.selectedSlugline["slugline_synopsis"].content){
+              if (this.selectedSlugline["slugline_synopsis"].content.en) {
+                this.selectedSluglineSynopsis = this.removeHeaderDiv(
+                  this.selectedSlugline["slugline_synopsis"].content.en
+                );
+              }
             }
           }
 
@@ -745,12 +814,14 @@ console.log("this is slugarra",AllShotdivisionDetails)
           for (var sc = 1; sc <= this.AllSceneCount.length; sc++) {
             // let SceneNumber = this.AllSceneCount[sc].scene_heading.numbering;
             for (var sy = 0; sy < SluglineCount; sy++) {
-              if (Sluglines[sy]["slugline_synopsis"].content) {
-                if (Sluglines[sy]["slugline_synopsis"].content.en) {
-                  this.sluglinesList[sy].SluglineSynopsis =
-                    this.removeHeaderDiv(
-                      Sluglines[sy]["slugline_synopsis"].content.en
-                    );
+              if (Sluglines[sy]["slugline_synopsis"]) {
+                if(Sluglines[sy]["slugline_synopsis"].content){
+                  if (Sluglines[sy]["slugline_synopsis"].content.en) {
+                    this.sluglinesList[sy].SluglineSynopsis =
+                      this.removeHeaderDiv(
+                        Sluglines[sy]["slugline_synopsis"].content.en
+                      );
+                  }
                 }
               }
               this.sluglinesList[sy].SceneNumber = sc;
@@ -859,12 +930,13 @@ console.log("this is slugarra",AllShotdivisionDetails)
         this.get_div_ids(this.selectedSluglineContent);
 
   
-        if (this.selectedSlugline["slugline_synopsis"].content) {
-          if (this.selectedSlugline["slugline_synopsis"].content.en) {
-            this.selectedSluglineSynopsis = this.removeHeaderDiv(
-              this.selectedSlugline["slugline_synopsis"].content.en
-            );
-          }
+        if (this.selectedSlugline["slugline_synopsis"]) {
+          if(this.selectedSlugline["slugline_synopsis"].content)
+            if (this.selectedSlugline["slugline_synopsis"].content.en) {
+              this.selectedSluglineSynopsis = this.removeHeaderDiv(
+                this.selectedSlugline["slugline_synopsis"].content.en
+              );
+            }
         }
 
         this.selectedSluglineCharacters =
@@ -969,9 +1041,13 @@ get_div_ids(obj)
     var startcount = 0;
     var endcount = 0;
     var totalcount = 0;
-
+    var selection
     // this.div_ids =[];
-
+    // range = selection.getRangeAt(0);
+    // var endID=range.endContainer.parentNode.id;
+    // console.log("this is end Id reference",endID)
+    // console.log("this is end Id reference 2",range)
+    // return false;
     var target = $(".ql-editor");
     var taggingClass = ".sceneTaggingSelector";
     this.sceneWrapper = target.find(".scene-wrapper");
@@ -1019,8 +1095,8 @@ get_div_ids(obj)
           }
           startid = range.startContainer.parentNode.id;
           endid = range.endContainer.parentNode.id;
-
-
+          console.log("this is end Id reference",endid,"refer")
+          // return false;
           
           if (startid == "")
             startid = range.startContainer.parentNode?.offsetParent?.id;
@@ -1770,9 +1846,9 @@ get_div_ids(obj)
 
   ViewShotNotes(newshotnotes, shot_id, shotId, shotNotes, shotlistdescription) {
     this.take_id = "";
-    this.take = "";
+    this.take = 1;
     this.TakeForm.setValue({
-      takecontroller: "",
+      // takecontroller: "",
       memorycontroller: "",
       referencecontroller: "",
     });
@@ -1793,6 +1869,8 @@ get_div_ids(obj)
       ariaLabelledBy: "modal-basic-title",
       size: "lg",
     });
+    this.checkTakeNumbers();
+    
     this.modalReference.result.then(
       (result) => {
         this.closeResult = `Closed with: ${result}`;
@@ -1853,7 +1931,7 @@ get_div_ids(obj)
 
       let shotnotes = {
         take_id: result,
-        take: this.TakeForm.value.takecontroller,
+        take: 'TAKE '+this.take_number,
         memorycard: this.TakeForm.value.memorycontroller,
         reference: this.TakeForm.value.referencecontroller,
       };
@@ -1874,12 +1952,16 @@ get_div_ids(obj)
       this.ShotDivisonService.updateShotNotes(MainData).subscribe((data) => {
         this.findShotNotes();
         this.take_id = "";
-        this.take = "";
+        this.take = 1;
         this.TakeForm.setValue({
-          takecontroller: "",
+          // takecontroller: "",
           memorycontroller: "",
           referencecontroller: "",
         });
+        // this.take_number = 1;
+        setTimeout(() => {
+          this.checkTakeNumbers();
+        }, 100);
       });
     }
   }
@@ -1914,8 +1996,24 @@ get_div_ids(obj)
       this.memorycardList = data.MemoryCardList;
     });
   }
+  updateData(value){
+    console.log("this is value",value)
+  }
+  ngAfterViewChecked(){
+    // var shotnotelist = this.ShotNoteList;
+    // console.log("this is ternary operator",shotnotelist?.length)
+    // console.log('this is normol ')
+   
+    // if(listen){
 
+      // this.checkTakeNumbers();
+      // this.
+    // }
+
+  }
   onChangeTake(TakeValue) {
+    console.log('TakeValue',TakeValue)
+    // return false;
     if (TakeValue != "" && this.take != TakeValue) {
       var TakeValue = TakeValue;
       this.take_id = "";
@@ -1930,7 +2028,7 @@ get_div_ids(obj)
             this.take = shotnotelist[i].take;
 
             this.TakeForm.setValue({
-              takecontroller: shotnotelist[i].take,
+              // takecontroller: shotnotelist[i].take,
               memorycontroller: shotnotelist[i].memorycard,
               referencecontroller: shotnotelist[i].reference,
             });
@@ -1962,7 +2060,7 @@ get_div_ids(obj)
     if (this.TakeForm.valid) {
       let shotnotes = {
         take_id: this.take_id,
-        take: this.TakeForm.value.takecontroller,
+        take: 'TAKE '+this.take_number,
         memorycard: this.TakeForm.value.memorycontroller,
         reference: this.TakeForm.value.referencecontroller,
       };
@@ -1979,9 +2077,9 @@ get_div_ids(obj)
       this.ShotDivisonService.FindupdateShotNotes(UpdateMainData).subscribe(
         (data) => {
           this.take_id = "";
-          this.take = "";
+          this.take = 1;
           this.TakeForm.setValue({
-            takecontroller: "",
+            // takecontroller: "",
             memorycontroller: "",
             referencecontroller: "",
           });
@@ -1991,6 +2089,9 @@ get_div_ids(obj)
           this.UpdateTakeClick = false;
 
           this.findShotNotes();
+          setTimeout(() => {
+              this.checkTakeNumbers();
+          }, 100);
         }
       );
     }

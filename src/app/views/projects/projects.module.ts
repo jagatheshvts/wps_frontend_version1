@@ -45,6 +45,8 @@ import { BreakdownsummaryComponent } from './breakdownsummary/breakdownsummary.c
 import {EncrDecrService} from '../../shared/services/encrypt.service';  
 import {MatDatepickerModule} from '@angular/material/datepicker';
 import {MatNativeDateModule} from '@angular/material/core';
+// import { NgxScrollEventModule} from 'ngx-scroll-event'
+// import {NgxScrollEventModule } from 'ngx-scroll-event'
 // import {NgxMatTimepickerModule} from 'ngx-mat-timepicker';
 import {
   NgxMatDatetimePickerModule,
@@ -78,6 +80,7 @@ import { TakenotesPopupComponent } from './takenotes/takenotes-popup/takenotes-p
 import { InviteUserComponent } from './invite-user/invite-user.component';
 import { BusinessSettingsComponent } from './business-settings/business-settings.component';
 import { IndexingComponent } from './indexing/indexing.component';
+import { ShotTakesComponent } from './shot-takes/shot-takes.component';
 //import { MatMomentDateModule } from "@angular/material-moment-adapter";
 // import { BreakdownsummaryComponent } from './breakdownsummary/breakdownsummary.component';
 // import { CeilPipe } from '../../../app/ceil.pipe';
@@ -94,7 +97,7 @@ import { IndexingComponent } from './indexing/indexing.component';
      ElementsComponent, ProjectModalComponent,
       ProjectdashboardComponent, DocumentsComponent,
       ShotDivisionsComponent, ShotpopupComponent, ElementPopupComponent,
-      BreakdownComponent, ShootingModalComponent, SortPipe, BreakdownsummaryComponent, CrewlistComponent, ShootingPopupComponent, SluglineClonePopupComponent, BudgetPlanningComponent, PlanningPopupComponent, AssignLocationComponent, ShootLocationsComponent, CharactercastComponent, EditCategoryPopoverComponent, ShotlistsummaryComponent, CallsheetComponent, CallsheetTemplateComponent, CallsheetPopupComponent, TempcallsheetComponent, RemoveProjectComponent, SendOtpComponent, CloneDocumentComponent, RoleComponent, AddroleComponent, TakenotesComponent, TakenotesPopupComponent,InviteUserComponent, BusinessSettingsComponent, IndexingComponent],
+      BreakdownComponent, ShootingModalComponent, SortPipe, BreakdownsummaryComponent, CrewlistComponent, ShootingPopupComponent, SluglineClonePopupComponent, BudgetPlanningComponent, PlanningPopupComponent, AssignLocationComponent, ShootLocationsComponent, CharactercastComponent, EditCategoryPopoverComponent, ShotlistsummaryComponent, CallsheetComponent, CallsheetTemplateComponent, CallsheetPopupComponent, TempcallsheetComponent, RemoveProjectComponent, SendOtpComponent, CloneDocumentComponent, RoleComponent, AddroleComponent, TakenotesComponent, TakenotesPopupComponent,InviteUserComponent, BusinessSettingsComponent, IndexingComponent, ShotTakesComponent],
 
 
   // @NgModule({

@@ -1,0 +1,170 @@
+
+<div class="col-md-12 row">
+  <div class="col-md-8" style="margin-top: 15px;"  >
+
+    <div class="module-loader" *ngIf="moduleInnerLoading">
+      <div class="spinner spinner-bubble spinner-bubble-primary mr-3"></div>
+    </div>
+
+    <!-- <div id="toolbar" *ngIf="scriptEditable == false" class="container"> -->
+    
+    <div id="toolbar" [hidden]="!scriptEditable" class="container">
+      <button class="ql-scenetitle buttonCustomClass" matTooltip="Scene Title" matTooltipClass="ttcls">
+        <i class="i-Tag-5"></i>
+      </button>
+      <button class="ql-slugline buttonCustomClass" matTooltip="Slug line" matTooltipClass="ttcls">
+        <i class="i-Landscape"></i>
+      </button>
+      <button class="ql-action buttonCustomClass" matTooltip="Action" matTooltipClass="ttcls">
+        <i class="i-Film"></i>
+      </button>
+      <button class="ql-character buttonCustomClass" matTooltip="Character" matTooltipClass="ttcls">
+        <i class="i-Add-UserStar"></i>
+      </button>
+      <button class="ql-paranthetical buttonCustomClass" matTooltip="Paranthetical" matTooltipClass="ttcls">
+        <div style="transform: rotate(-120deg);">
+          <i class="i-Repeat-3"></i>
+        </div>
+      </button>
+      <button class="ql-dialogue buttonCustomClass" matTooltip="Dialogue" matTooltipClass="ttcls">
+        <i class="i-Speach-Bubble-13"></i>
+      </button>
+      <button class="ql-transition buttonCustomClass" matTooltip="Transition" matTooltipClass="ttcls">
+        <i class="i-Sync"></i>
+      </button>
+      <button class="ql-note buttonCustomClass" matTooltip="Script Note" matTooltipClass="ttcls">
+        <i class="i-File"></i>
+      </button>
+      <button class="buttonCustomClass" (click)="OpenPopup($event)" matTooltip="Synopsis" matTooltipClass="ttcls">
+        <i class="i-Camera"></i>
+      </button>
+      <!-- <button  #mnj  class="onetwo" id="createSynopsis" (click)="createSynopsis(names1)" matTooltip="Extraslugline" matTooltipClass="ttcls">
+        <i class="i-Camera"></i>
+      </button> -->
+
+
+      <!-- ql-synopsis -->
+      <!-- (click)="Synopsis_node()" -->
+  
+
+      <input id="open_FDX" #open_FDX class="btn btn-outline-secondary m-1" style="position:fixed; left:-100em"
+        type="file" (change)="onFileChange($event)" accept=".FDX" />
+
+      <button class="ql-save-script buttonCustomClass pull-right" matTooltip="Save Script" matTooltipClass="ttcls" (click)="saveScenes()">
+        <i class="blue-txt i-Folder-Cloud"></i>
+      </button>
+
+      <button class="ql-import-script buttonCustomClass pull-right" matTooltip="Export Script" matTooltipClass="ttcls" (click)="exportscenes()">
+        <i class="blue-txt i-Data-Download"></i>
+      </button>
+
+      <button class="ql-import-script buttonCustomClass pull-right border-left-grey" matTooltip="Import Script" matTooltipClass="ttcls" (click)="onFileOpenClick()">
+        <i class="blue-txt i-Upload"></i>
+      </button>
+      <button class="ql-import-script buttonCustomClass pull-right border-left-grey" matTooltip="Import Script" matTooltipClass="ttcls" (click)="insidesssssssssss()">
+        <i class="blue-txt i-Upload"></i>
+      </button>
+      <button class="ql-import-script buttonCustomClass pull-right border-left-grey" matTooltip="Import Script" matTooltipClass="ttcls" (click)="insidesssssssssss1()">
+        <i class="blue-txt i-Upload"></i>
+      </button>
+
+    
+
+      <!-- <button class="butcss1 sn" (click)="saveScenes()">Save Script</button> -->
+      <!-- <button style="margin-right: 15px;" ejs-button (click)="onFileOpenClick()"
+        ejs-class="btn btn-outline-secondary m-1" tooltip tooltip-placement="bottom" class="butcss1 sn">Import
+        script</button> -->
+
+    </div>
+    <div id="toolbar" [hidden]="scriptEditable" class="container extra-padding box-panel">
+      <div class="row">
+        <div class="col-md-9">
+          <h2 class="blue-txt">Script is Locked! </h2>
+          <h4 class="dark-grey-txt">Go to document setting to unlock the script</h4>
+        </div>
+        <div class="col-md-3">
+          <button ejs-class="btnclass btn btn-outline-secondary" tooltip tooltip-placement="bottom" (click)="addextra_slugline()" class="butcss1">Add Extra Slugline</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="screenplayContentDiv_1  "   >
+      <div class="editorDiv " id="screenPlayEditorDiv">
+        <quill-editor  [(ngModel)]="editorContent" (window:scroll)="lazyLoading($event)" scrollingContainer="body" [styles]="editorStyle" [modules]="modules"
+          (onFocus)="focus($event)" (onEditorChanged)="changedEditor($event)" (onBlur)="blur($event)"
+          (onEditorCreated)="editorCreated($event)" (click)="closePopup($event)" >
+          <!-- <p>Welcome to my home town</p> -->
+        </quill-editor>
+        <!-- <quill-view [editorContent]="editorContent" theme="snow"></quill-view> -->
+      </div>
+    </div>
+  </div>
+<!-- [(ngModel)]="editorContent" -->
+  <div class="col-md-4">
+
+    <!-- <button class="btn btn-outline-primary btn-rounded" style="float: right;" (click)="confirm(modalConfirm)">Revision</button> -->
+
+    <!-- <div class="dropdown" style="float: right !important;">
+                <span type="button" class="matermaniial-icmanions"mani  tymanipe=mani"buttomanin" dmaniatamani-tomani"dmanirmaniomanidmaniowmanin" style="color: gray;">more_horiz</span>
+            <div class="dropdown-menu">
+                <button class="dropdown-item">menu1</button>
+                <button class="dropdown-item">menu2</button>
+            </div>
+          </div> -->
+
+  </div>
+</div>
+
+
+<ng-template #names1  >
+
+  <!-- <div class="modal-header">
+    <h4 class="modal-title" id="modal-basic-title"> Create Slugline </h4>
+    <button type="button" class="close" aria-label="Close" (click)="Closesluglinepopup()">
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+
+  <div class="module-loader" *ngIf="moduleInnerLoading1" style="background:none;">
+    <div class="spinner spinner-bubble"></div>
+  </div>
+
+      <div class="modal-body centering share-modal">
+        <form  [formGroup]="CreateSluglineForm" novalidate class="css-form">  
+          <div class="row">
+              <div class="col-md-6" >
+                  <mat-form-field class="example-full-width matinput" style="width: 100%;">
+                      <mat-select matInput placeholder="SCENE ID..." formControlName="GetSceneId"  ng-required="true"  [(value)]= "selectedSceneId" (selectionChange) = "sceneChange(selectedSceneId)">
+                          <mat-option value="null" disabled selected>Select Scene</mat-option>
+                          <mat-option *ngFor="let scene of AllSceneCount; let i = index" [value]="scene.sceneId">
+                              SC {{i+1}} &nbsp; {{scene.sceneName}}
+                          </mat-option>
+                      </mat-select>
+                  </mat-form-field> 
+              </div>
+      
+              <div class="col-md-5" >
+                  <mat-form-field class="example-full-width matinput" style="width: 100%;">
+                      <mat-select matInput placeholder="Slugline Number..."   ng-required="true" formControlName="GetSluglineId" [(value)]= "selectedSluglineId"  >
+                          <mat-option value="null" disabled selected>Select Slugline</mat-option>
+                          <mat-option *ngFor= "let slugline of sluglinesList" value="{{slugline.slugline_heading.numbering}}">
+                            {{selectedSceneList.scene_heading.numbering}}.{{slugline.slugline_heading.numbering}} &nbsp; {{slugline.slugline_heading.content.en}}
+                          </mat-option>
+                      </mat-select>
+                  </mat-form-field> 
+              </div>
+
+              <div class="col-md-12">
+                <button ejs-class="btnclass btn btn-outline-secondary"  style="float:right" tooltip tooltip-placement="bottom" class="butcss1" (click)="CreateNewSluglineID()">Save</button>
+              </div> 
+          </div>
+        </form>
+      </div> -->
+
+      <p>Welcome</p>
+      <p>Welcome</p>
+      <p>Welcome</p>
+      <p>Welcome</p>
+      <p>Welcome</p>
+      <p>Welcome</p>
+  </ng-template>
