@@ -6,6 +6,12 @@
   font-size: 22px;
   padding: 5px 0px;
 }
+:host ::ng-deep .ql-container.ql-snow {
+  border-color: #eee;
+  background: #FFFFFF;
+  border: 0px;
+  width: 596px;
+}
 :host ::ng-deep #toolbar .buttonCustomClass:hover {
 border-bottom: 4px solid #0095fc;
 }

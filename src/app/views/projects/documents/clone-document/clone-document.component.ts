@@ -32,7 +32,11 @@ export class CloneDocumentComponent implements OnInit {
   }
   toppingList = ['Shotlist','Breakdown','Schooting Schedule']
   // CLONE DOCUMENT
+  moduleInnerLoading:boolean=false;
   cloneDocument(cloneType) {
+
+  // this.moduleInnerLoading = true;
+  // return false;
     var date = new Date();
     let createdDate = this.datePipe.transform(date, "yyyy-MM-dd");
     console.log("selected Drop Dowm",this.selectAppearence.value.selected_selectAppearence);
@@ -41,6 +45,7 @@ export class CloneDocumentComponent implements OnInit {
     // return false;
     if(cloneType == 'script_only') {
       this.projectService.cloneDocumentOnly(this.projectId, this.documentId, this.userId, cloneType).subscribe((responseData) => {
+        // this.moduleInnerLoading = true;
         // console.log("Printing Document Response Data: ", responseData.documentResult.scenesList);
         const ClonnedDocId = responseData.documentResult._id;
         this.scenesObject = responseData.documentResult.scenesList;
@@ -67,6 +72,7 @@ export class CloneDocumentComponent implements OnInit {
               if (data.success == true) {
                 this.toastr.success("Document Cloned Successfully!", 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
                 const passData = 1;
+                // this.moduleInnerLoading = false;
                 this.modalService.close(passData);
               }
             }
@@ -76,7 +82,9 @@ export class CloneDocumentComponent implements OnInit {
       }
      else if(cloneType == 'includes_breakdowns') {
        if(this.selectAppearence.valid){
+        //  this.moduleInnerLoading = true;
         this.projectService.cloneDocumentOnly(this.projectId, this.documentId, this.userId, cloneType).subscribe((responseData) => {
+          // this.moduleInnerLoading = true;
           // console.log("Printing Document Response Data: ", responseData.documentResult.scenesList);
           const ClonnedDocId = responseData.documentResult._id;
           this.scenesObject = responseData.documentResult.scenesList;
@@ -101,7 +109,20 @@ export class CloneDocumentComponent implements OnInit {
                 });
               });
 
-
+              var values=this.selectAppearence.value.selected_selectAppearence.includes('Breakdown')
+              
+              // if(values == false){
+              //   this.projectService.updateScripts(this.projectId, ClonnedDocId, this.scenesObject)
+              //   .subscribe(
+              //     data => {
+              //       if (data.success == true) {
+              //         this.toastr.success("Document Cloned Successfully!", 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
+              //         const passData = 1;
+              //         this.modalService.close(passData);
+              //       }
+              //     }
+              //   );
+              // }
 
 
               this.projectService.cloneShootingSchedule(this.projectId, this.documentId, this.userId, ClonnedDocId,this.selectAppearence.value.selected_selectAppearence,this.scenesObject)
@@ -110,6 +131,7 @@ export class CloneDocumentComponent implements OnInit {
                   if (data.success == true) {
                     this.toastr.success("Document Cloned Successfully!", 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
                     const passData = 1;
+                    // this.moduleInnerLoading = false;
                     this.modalService.close(passData);
                   }
                 }

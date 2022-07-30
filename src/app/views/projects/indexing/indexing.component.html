@@ -40,8 +40,8 @@
 					<p class="fnt-size btm-brdr fnt-fly "><b class="bld" >{{item.sceneNo}}.{{item.slugline_heading.numbering}}</b>  {{item.slugline_heading.content.en}}</p>
 				</div>
 				<div class="col-md-12">
-					<p class="btm-brdr text-truncate syniopsis" matTooltip="{{item.decrypt_synopsis}}"  *ngIf="item.decrypt_synopsis">{{item.decrypt_synopsis}}</p>
-					<p class="btm-brdr text-truncate syniopsis" matTooltip="{{item.decrypt_synopsis}}"  *ngIf="!item.decrypt_synopsis">............</p>
+					<p class="btm-brdr text-truncate-1 syniopsis-1" matTooltip="{{item.decrypt_synopsis}}"  *ngIf="item.decrypt_synopsis">{{item.decrypt_synopsis}}</p>
+					<p class="btm-brdr text-truncate-1 syniopsis-1" matTooltip="{{item.decrypt_synopsis}}"  *ngIf="!item.decrypt_synopsis">............</p>
 				</div>
 				<!-- <div class="col-md-12">
 					<p class="btm-brdr text-truncate syniopsis" *ngIf="item.character_Notarray != '' " matTooltip="{{item.slugline_locations}}"> {{item.character_Notarray}} </p>
@@ -50,7 +50,7 @@
                 <!-- <p>{{item.slugline_heading.content.en}}</p> -->
 				<div class="col-md-12">
 					<div class="row">
-						<div class="col-md-4 bdr_script text-truncate syniopsis" >
+						<div class="col-md-4 bdr_script text-truncate-1 syniopsis-1" >
 							<p class="fnt-size_bottom" *ngIf="item.slugline_pages != '' " matTooltip="{{item.slugline_pages}}">{{item.slugline_pages}}</p>
 							<p class="fnt-size_bottom" *ngIf="item.slugline_pages == '' "  matTooltip="0">0</p>
 						</div>

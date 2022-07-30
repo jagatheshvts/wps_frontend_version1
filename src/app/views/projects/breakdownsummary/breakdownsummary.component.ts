@@ -576,6 +576,7 @@ export class BreakdownsummaryComponent implements OnInit {
             this.dbScenesObject = dbScenesObject;
             this.scenesList = scenesList;
             console.log('Printing Scenes List: ',scenesList);
+            // console.log('Printing Scenes List: ',scenesList[0].scene_body[0].slugline_elements[0].value.length);
             this.createdDate = this.dbScenesObject.created_at;  
             this.documentName = this.dbScenesObject.documentname; 
             this.sceneCount = this.scenesList.length;

@@ -190,7 +190,7 @@
                                                 <mat-icon>file_copy</mat-icon>
                                                 <span>CLONE DOCUMENT</span>
                                             </button>
-                                            <button *ngIf="document.documentstatus" mat-menu-item class="buttons-2" (click)="removeDocument(project_id, document._id)">
+                                            <button *ngIf="document.documentstatus" mat-menu-item class="buttons-2" (click)="removeDocument(project_id, document._id,deleteDocument)">
                                                 <mat-icon>remove_circle_outline</mat-icon>
                                                 <span>REMOVE DOCUMENT</span>
                                             </button>
@@ -316,25 +316,55 @@
 <ng-template #removewindow>
     <div class="modal-header remove-header">
         <div class="form-wrapper inside-content">
-            <div class="circled-icon medium fontello spacing-bottom-half trash" ng-class="extraParam.icon">
-                <mat-icon>delete</mat-icon>
-            </div>
-            <h3 class="text-center spacing-half-top ng-binding" style="text-transform:capitalize" ng-bind="extraParam.title">
-                Remove item?
-            </h3>
+            <div class="icon-box">
+                <span class="material-icons clear delete_popup_window">clear</span>
+            </div>	
+            <h4 class="modal-title w-100">Are you sure?</h4>
+            <button type="button" class="close" aria-label="Close" (click)="close()">&times;</button>
         </div>
     </div>
     <div class="modal-body remove-body">
             <div class="form-wrapper margin-bottom-half">
                 <p class="text-center medium-size ng-binding" ng-bind-html="extraParam.message|unsafe">Are you sure you want to remove this item? This cannot be undone.</p>
             </div>
+            
     </div>
     <div class="modal-footer remove-footer">
-            <div class="form-wrapper text-center ">
-                <button type="submit" class="btn btn-primary ng-binding" ng-click="select()"
+            <!-- <div class="form-wrapper text-center "> -->
+                <!-- <button  class="btn btn-primary " ng-click="select()"
                  ng-class="{'disabled': isUpdating}" ng-disabled="isUpdating === true">
                  <span class="fontello" ng-class="{'loadingicon animate-spin': isUpdating === true}">
-                 </span> Remove item</button>
-            </div>
+                 </span> Remove item</button> -->
+                 <button class="btn btn-secondary" ng-click="select()">cancel</button>
+                 <button  class="btn btn-danger" ng-click="select()">Remove item</button>
+
+                 <!-- <div class="row">
+                    <div class="col-md-3"></div>
+                    <div class="col-md-3">
+                        
+                    </div>
+                    <div class="col-md-3">
+
+                    </div>
+                    <div class="col-md-3"></div>
+                 </div> -->
+            <!-- </div> -->
+    </div>
+</ng-template>
+
+<ng-template #deleteDocument>
+    <div class="modal-header flex-column" style="border: none;">
+        <div class="icon-box">
+            <span class="material-icons clear delete_popup_window">clear</span>
+        </div>						
+        <h4 class="modal-title w-100 popup_sure" >Are you sure?</h4>	
+        <button type="button" class="close" aria-label="Close" (click)="close_popup()">&times;</button>
+    </div>
+    <div class="modal-body" style="border: none;">
+        <p class="cont content_popup">Do you really want to delete these records? This process cannot be undone.</p>
+    </div>
+    <div class="modal-footer justify-content-center" style="border: none;">
+        <button type="button" class="btn btn-secondary cancel" data-dismiss="modal" (click)="close_popup()">Cancel</button>
+        <button type="button" class="btn btn-danger" (click)="delete_document()">Delete</button>
     </div>
 </ng-template>

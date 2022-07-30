@@ -12,7 +12,7 @@
             <li><a class="font-16 blue-txt" href="{{'../../#/projects/' + project_id + '/documents;data=WritePlan'}}">{{project_name}}</a></li>
             <!-- <li><a href="{{'../../#/projects/' + project_id + '/documents/' + document_id + '/screenplay'}}" title="">Document</a></li> -->
             <li><a class="font-16 blue-txt" href="{{'../../#/projects/' + project_id + '/documents/' + document_id + '/screenplay'}}" title="">{{document_name}}</a></li>
-            <li><a class="font-16 ">Shot List</a></li>
+            <li><a class="font-16 ">Shot Takes</a></li>
         </ul>
       </div>
       <div class="col-md-5 text-right">
@@ -107,13 +107,13 @@
           <!-- <div class="col-md-1">SCENE</div> -->
           <div class="col-md-1">SHOT</div>
           <div class="col-md-2">DESCRIPTION</div>
-          <div class="col-md-1">TAKE OVER</div>
           <div class="col-md-1">SHOT SCRIPT</div>
           <div class="col-md-1">SHOT SIZE</div>
           <div class="col-md-2">SHOT TYPE</div>
           <div class="col-md-1">MOVEMENT</div>
           <div class="col-md-1">PREP(m)</div>
           <div class="col-md-1">SHOT(m)</div>
+          <div class="col-md-2" style="text-align: center;">TAKE OVER</div>
         </div>
         <div class="card o-hidden" style="width:100%">
           <div id="id0" cdkDropList [cdkDropListData]="listviewlines" class="example-list hi" (cdkDropListDropped)="drop($event)" #div>
@@ -127,9 +127,9 @@
                 <div class="col-md-2" (click)="EditShotDivision(list)">
                   <label class="listlbl SDdesc">{{list.shotType.ShotDescription}}</label>
                 </div>
-                <div class="col-md-1">
+                <!-- <div class="col-md-1">
                   <button type="button"  class="butcss3" (click)="ViewShotNotes(newshotnotes,i+1,list.shotId,list.shotNotes,list.shotType.ShotDescription)"><mat-icon style="font-size: 12px !important;">done</mat-icon></button>
-                </div>
+                </div> -->
   
   
                 <div class="col-md-1">
@@ -181,11 +181,12 @@
                 <label class="listlbl"
                   *ngIf="list.shotType.shottime !== ''">{{list.shotType.shottime}}(m)</label>
                 </div>
-                <div class="col-md-1" style="text-align: end;">
-                  <span class="material-icons" ngbPopover="Delete" triggers="mouseenter:mouseleave"
+                <div class="col-md-2" style="text-align: center;">
+                  <!-- <span class="material-icons" ngbPopover="Delete" triggers="mouseenter:mouseleave"
                   style="color: #808080 !important;" (click)="openshotModal(i)">
                     delete_forever
-                    </span>
+                    </span> -->
+                    <button type="button"  class="butcss3" (click)="ViewShotNotes(newshotnotes,i+1,list.shotId,list.shotNotes,list.shotType.ShotDescription)"><mat-icon style="font-size: 12px !important;">done</mat-icon></button>
                 </div>
               </div>
             </div>
@@ -205,7 +206,7 @@
                     <mat-select class="matselect" [(value)]="selectedSceneId"
                      >
                      <!--  (selectionChange)="sceneChange(selectedSceneId)" -->
-                      <div class="fancy-scrollbar scenelist">
+                      <div class="fancy-scrollbar-1 scenelist">
                         <mat-option [value]="scene.value" *ngFor="let scene of allScenesList; let i = index"
                           style="border-bottom: 0.5px solid #bbbbbb82;">
                           <div class="scenename text-uppercase">
@@ -218,7 +219,7 @@
                 </div>
               </div>
               <div class="cont" [class.show]="show">
-                <ul class="fancy-scrollbar sluglist">
+                <ul class="fancy-scrollbar-1 sluglist">
                   <div *ngFor="let slugline of sluglinesList">
                     <li class="slugline" (click)="selectSlugLine(slugline.slugline_id)"
                       [ngClass]="{ 'selectedslug': slugline.slugline_id == choosenSlugLine }">
@@ -230,66 +231,15 @@
                   </div>
                 </ul>
               </div>
-              <div class="more-less">
+              <!-- <div class="more-less">
                 <span (click)="show = !show" class="material-icons">{{ show ? 'expand_less': 'expand_more' }}</span>
-              </div>
+              </div> -->
             </div>
           </div>
         </div>
       </div>
       <!-- REFERENCE -->
-      <div class="row">
-        <div appsidebarcontainer="" class="card chat-sidebar-container sidebar-container content Headercss">
-          <div class="border-bottom_1">
-            <div class="container scene-elementlist">
-              <mat-tab-group animationDuration="0ms">
-                <mat-tab label="CAST">
-                  <ul class="fancy-scrollbar cast">
-                    <li class="castelement" *ngFor="let cast of selectedSluglineCharacters">
-                      <!--<input type="text" [value]="30" style="width: 27px;
-                                                    border-radius: 10px 10px 10px 10px;
-                                                    height: 18px;  text-align: center;">-->
-                      {{cast}}
-                      <!--<input type="text" [value]="20" style="width: 28px;
-                                                     border-radius: 10px 10px 10px 10px;
-                                                     height: 18px; margin-left: 62px; text-align: center;">-->
-                    </li>
-                  </ul>
-                </mat-tab>
-                <div>
-                  <mat-tab label="ELEMENTS">
-                    <div class="fancy-scrollbar elementlist">
-                      <mat-accordion *ngFor="let elementsList of selectedSluglineElements">
-                        <mat-expansion-panel *ngFor="let taggedList of elementsList | keyvalue">
-                          <mat-expansion-panel-header>
-                            <mat-panel-title>
-                              <ul>
-                                {{taggedList.key}}
-                              </ul>
-                            </mat-panel-title>
-                          </mat-expansion-panel-header>
-                          <ul class="fancy-scrollbar element">
-                            <li *ngFor="let taggedText of taggedList.value" class="elementlist-inside">
-                              <!--<input type="text" [value]="30" style="width: 28px;
-                                                    border-radius: 10px 10px 10px 10px;
-                                                    height: 18px; margin-right: 10px; text-align: center;"> -->
-                              <span style="font-size: 20px; padding: 8px;">&bull;</span>
-                              {{taggedText}}
-                              <!--<input type="text" [value]="20" style="width: 27px;
-                                                     border-radius: 10px 10px 10px 10px;
-                                                     height: 18px; margin-left: 108px;text-align: center;"> -->
-                            </li>
-                          </ul>
-                        </mat-expansion-panel>
-                      </mat-accordion>
-                    </div>
-                  </mat-tab>
-                </div>
-              </mat-tab-group>
-            </div>
-          </div>
-        </div>
-      </div>
+      
     </div>
   </div>
   
@@ -492,7 +442,7 @@
   
         <div class="link-wrapper" style="padding-left:24px;padding-right:17px;max-height:296px">
   
-          <div class="fancy-scrollbar vertical">
+          <div class="fancy-scrollbar-1 vertical">
   
             <div class="repeater-container shares list" style="width: 100%"
               ng-style="existing.length>0&amp;&amp;{'padding-bottom':'100px'}">

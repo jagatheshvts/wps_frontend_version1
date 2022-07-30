@@ -33,66 +33,66 @@ export class ElementPopupComponent implements OnInit {
   tagAllCheckbox: boolean = false;
   popupSubmitDisableButton: boolean = true;
   masterElements = [
-    {
-      id: 1,
-      name: 'Character',
-      color: '#71409C'
-    },
-    {
-      id: 2,
-      name: 'Extras',
-      color: '#32A155'
-    },
-    {
-      id: 3,
-      name: 'Props',
-      color: '#CE5E43'
-    },
-    {
-      id: 4,
-      name: 'Set Dressing',
-      color: '#007CCC'
-    },
-    {
-      id: 5,
-      name: 'Costumes',
-      color: '#FF6F00'
-    },
-    {
-      id: 6,
-      name: 'Makeup',
-      color: '#FF54E6'
-    },
-    {
-      id: 7,
-      name: 'Vehicles',
-      color: '#00B6D5'
-    },
-    {
-      id: 8,
-      name: 'Stunts',
-      color: '#F22348'
-    },
-    {
-      id: 9,
-      name: 'Special Effects',
-      color: '#00B6B6'
-    },
-    {
-      id: 10,
-      name: 'Music',
-      color: '#00BCC6'
-    },
-    {
-      id: 11,
-      name: 'Sound',
-      color: '#DE38AC'
-    },
-    {
-      id: 12,
-      name: 'Special Equipment',
-      color: '#FF223F'
-    }
+    // {
+    //   id: 1,
+    //   name: 'Character',
+    //   color: '#71409C'
+    // },
+    // {
+    //   id: 2,
+    //   name: 'Extras',
+    //   color: '#32A155'
+    // },
+    // {
+    //   id: 3,
+    //   name: 'Props',
+    //   color: '#CE5E43'
+    // },
+    // {
+    //   id: 4,
+    //   name: 'Set Dressing',
+    //   color: '#007CCC'
+    // },
+    // {
+    //   id: 5,
+    //   name: 'Costumes',
+    //   color: '#FF6F00'
+    // },
+    // {
+    //   id: 6,
+    //   name: 'Makeup',
+    //   color: '#FF54E6'
+    // },
+    // {
+    //   id: 7,
+    //   name: 'Vehicles',
+    //   color: '#00B6D5'
+    // },
+    // {
+    //   id: 8,
+    //   name: 'Stunts',
+    //   color: '#F22348'
+    // },
+    // {
+    //   id: 9,
+    //   name: 'Special Effects',
+    //   color: '#00B6B6'
+    // },
+    // {
+    //   id: 10,
+    //   name: 'Music',
+    //   color: '#00BCC6'
+    // },
+    // {
+    //   id: 11,
+    //   name: 'Sound',
+    //   color: '#DE38AC'
+    // },
+    // {
+    //   id: 12,
+    //   name: 'Special Equipment',
+    //   color: '#FF223F'
+    // }
   ];
 
   ngOnInit(): void {
@@ -133,10 +133,11 @@ export class ElementPopupComponent implements OnInit {
     this.projectService.fetchDocumentsbyid(this.document_id)
     .subscribe(
       data => {
-        console.log('elements:',data.response.scenesList);
+        console.log('elements:123',data.response);
         // console.log("Printing Crewlist:", data.response.crewlist);
         this.scenesList = data.response.scenesList;
-
+        
+        this.masterElements=data.response.breakdown_categories
         let allCharacters = [];
         let allCharArry = [];
 

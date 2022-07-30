@@ -313,7 +313,7 @@ element.style {
   width: 100%;
 }
 
-.fancy-scrollbar > div {
+.fancy-scrollbar-1 > div {
   position: relative;
 }
 
@@ -521,7 +521,8 @@ a {
   text-transform: uppercase;
   //margin-left: 10px !important;
 }
-.mat-tab-group {
+.mat-tab-group
+ {
   margin-bottom: 5px;
 }
 
@@ -616,11 +617,11 @@ margin-bottom: 0px;
 padding: 0px 0px 0px 10px !important;
 }
 
-.fancy-scrollbar.vertical {
+.fancy-scrollbar-1.vertical {
   overflow-y: auto;
 }
 
-.fancy-scrollbar {
+.fancy-scrollbar-1 {
   overflow-x: auto;
   overflow-y: auto;
   //  overflow: scroll;
@@ -649,17 +650,17 @@ padding: 0px 0px 0px 10px !important;
 }
 
 .sluglist {
-  height: 220px !important;
+  height: 320px !important;
   padding: 0;
 }
 
-.fancy-scrollbar.element {
+.fancy-scrollbar-1.element {
 	// height: 80px !important;
   padding: 0px 0px 0px 0px !important;
   // padding-left: 100px !important;
 }
 
-.fancy-scrollbar.elementlist-inside {
+.fancy-scrollbar-1.elementlist-inside {
   height: 50px;
 }
 

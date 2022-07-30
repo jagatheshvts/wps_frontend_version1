@@ -112,6 +112,16 @@
                                     <textarea matInput placeholder="Additional Notes for Breakdown.." [(ngModel)]="selectedSlugline.slugline_breakdown_notes"></textarea>
                                 </mat-form-field>
                                 <button type="submit" class="butcss1" (click)="updateBreakDownNotes(selectedSceneList,selectedSlugline)">Update Notes</button>
+
+                                 <!-- <div >
+                                    <quill-editor  placeholder= "Insert text here ..." [modules]="modules" ></quill-editor>
+                                </div>
+                                <button type="submit" class="butcss1" (click)="updateBreakDownNotes(selectedSceneList,selectedSlugline)">Update Notes</button>
+                                <label> type here</label>
+                                <input [(ngModel)]="breakdownNotes">
+                                <p > {{breakdownNotes}} </p>
+                                <quill-view  [(ngModel)]="breakdownNotes"   [format]="'object'" theme="bubble" ></quill-view>
+                                <p>Welcome</p> -->
                             </div>
                         </div>
                     </div>
@@ -144,8 +154,12 @@
                                                     </mat-option>
                                                 </div>
                                         </mat-select>
+                                    <!--</mat-form-field>-->
                                 </div>
                             </div>
+                            <!-- <div class="col-md-1" style="margin-top: 15px;">
+                                 <i class="i-Arrow-Forward-2" ></i>
+                           </div> -->
                         </div>
                         <div class="cont" [class.show]="show">
                             <ul class="fancy-scrollbar sluglist"  >
@@ -207,42 +221,46 @@
                             <div>
                                 <mat-tab label="ELEMENTS">
                                     <div class="fancy-scrollbar elementlist">
-                                    <mat-accordion *ngFor= "let elementsList of selectedSluglineElements; let indxKey = index" (click)="slideup(show)"  >
-                                        <mat-expansion-panel *ngFor= "let taggedList of elementsList | keyvalue">
-                                                <mat-expansion-panel-header  >
-                                                    <mat-panel-title >
-                                                        <ul >
-                                                            {{taggedList.key}}
-                                                        </ul>
-                                                    </mat-panel-title>
-                                                </mat-expansion-panel-header>
-                                                <ul class="fancy-scrollbar element">
-                                                    <li  *ngFor = "let taggedText of taggedList.value" class="elementlist-inside" style="text-overflow: ellipsis; overflow: hidden; white-space: nowrap;" >
-                                                         <!--<input type="text" [value]="30" style="width: 28px;
-                                                        border-radius: 10px 10px 10px 10px;
-                                                        height: 18px; margin-right: 10px; text-align: center;"> -->
-                                                        <span style="font-size: 20px; padding: 8px;">&bull;</span>
-                                                         <span (click)="ClickTaggedElements(taggedText)">{{taggedText}}</span>
-                                                          <!--<input type="text" [value]="20" style="width: 27px;
-                                                         border-radius: 10px 10px 10px 10px;
-                                                         height: 18px; margin-left: 108px;text-align: center;"> -->
-                                                         <span class="material-icons" style="font-size: 18px; padding: 2px 10px 0px 0px; float:right;" (click)="openDeleteDialog(deleteElementTemplate)" >delete</span>
-                                                         
-                                                         <ng-template #deleteElementTemplate>
-                                                             <div class="modal-header"><h2>Do you wish to remove breakdown element - {{taggedText}}?</h2></div>
-                                                             <div class="modal-footer">
-                                                                 <button mat-flat-button (click)="declineDelete()">No</button>
-                                                                 <button mat-flat-button color="warn" (click)="deleteElements(taggedList, taggedText, indxKey)">
-                                                                     Confirm
-                                                                     <mat-icon class="font-21">delete</mat-icon>
-                                                                 </button>
-                                                             </div>
-                                                         </ng-template>
-                                                    </li>
+                                          <div *ngFor= "let elementsList of selectedSluglineElements; let indxKey = index">
+                                            <div *ngFor= "let taggedList of elementsList | keyvalue">
+                                                    <mat-accordion  *ngIf="taggedList.value.length != 0" (click)="slideup(show)"  >
+                                                        <mat-expansion-panel >
+                                                                    <mat-expansion-panel-header   >
+                                                                        <mat-panel-title >
+                                                                            <ul >
+                                                                                {{taggedList.key}}
+                                                                            </ul>
+                                                                        </mat-panel-title>
+                                                                    </mat-expansion-panel-header>
+                                                                    <ul class="fancy-scrollbar element">
+                                                                        <li  *ngFor = "let taggedText of taggedList.value" class="elementlist-inside" style="text-overflow: ellipsis; overflow: hidden; white-space: nowrap;" >
+                                                                            <!--<input type="text" [value]="30" style="width: 28px;
+                                                                            border-radius: 10px 10px 10px 10px;
+                                                                            height: 18px; margin-right: 10px; text-align: center;"> -->
+                                                                            <span style="font-size: 20px; padding: 8px;">&bull;</span>
+                                                                            <span (click)="ClickTaggedElements(taggedText)">{{taggedText}}</span>
+                                                                            <!--<input type="text" [value]="20" style="width: 27px;
+                                                                            border-radius: 10px 10px 10px 10px;
+                                                                            height: 18px; margin-left: 108px;text-align: center;"> -->
+                                                                            <span class="material-icons" style="font-size: 18px; padding: 2px 10px 0px 0px; float:right;" (click)="openDeleteDialog(deleteElementTemplate)" >delete</span>
+                                                                            
+                                                                            <ng-template #deleteElementTemplate>
+                                                                                <div class="modal-header"><h2>Do you wish to remove breakdown element - {{taggedText}}?</h2></div>
+                                                                                <div class="modal-footer">
+                                                                                    <button mat-flat-button (click)="declineDelete()">No</button>
+                                                                                    <button mat-flat-button color="warn" (click)="deleteElements(taggedList, taggedText, indxKey)">
+                                                                                        Confirm
+                                                                                        <mat-icon class="font-21">delete</mat-icon>
+                                                                                    </button>
+                                                                                </div>
+                                                                            </ng-template>
+                                                                        </li>
 
-                                                </ul>
-                                        </mat-expansion-panel>
-                                    </mat-accordion>
+                                                                    </ul>
+                                                        </mat-expansion-panel>
+                                                    </mat-accordion>
+                                            </div>
+                                        </div>  
                                     </div>
                                 </mat-tab>
                             </div>

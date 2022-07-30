@@ -72,6 +72,7 @@ export class ProjectsComponent implements OnInit {
   ngOnInit(): void {
     let UserData = localStorage.getItem('user');
     this.userDetails = JSON.parse(UserData);
+ 
     // console.log("Printing Local Storage Data:", localStorage.getItem('user'));
     localStorage.removeItem('projectId');
     localStorage.removeItem('documentId');

@@ -663,7 +663,7 @@ letter-spacing: 0px;
 text-transform: capitalize;
 color: gray;
 margin-bottom: 0px;
-padding: 0px 0px 0px 10px !important;
+padding: 0px 0px 0px 10px ;
 }
 
 .fancy-scrollbar.vertical {
@@ -1094,11 +1094,16 @@ background-color:#ffffff;
   content: "\A";
   white-space: pre;
 }
-
+.content-quill{
+  max-height: 250px;
+  overflow-y: scroll;
+} 
 .linenumbering{
   padding-left: 313px !important;
 }
-
+.ql-tooltip>input{
+  display: none;
+}
 .m-t-10 { margin-top: 10px; } 
 .m-t-20 { margin-top: 20px; } 
 .p-t-10 { padding-top: 10px; } 

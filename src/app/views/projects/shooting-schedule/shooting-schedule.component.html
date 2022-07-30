@@ -313,7 +313,8 @@
    *ngFor="let customer of weeks.shotlist; let i = index "  cdkDrag (click)="openpopup(customer.scene_id, customer.sluglineid, customer)">
     <div class="col-md-12 row" style="width: 100%;" >
       <div class="col-md-2" style="max-width: 14.666667%; font-size: 12px;">{{customer.sceneno}}</div>
-      <div class="col-md-1" style="padding: 0px; max-width: 12.666667%; font-size: 12px;">SL.{{customer.numbering}}</div>
+      <div *ngIf="!customer.iscloned" class="col-md-1" style="padding: 0px; max-width: 12.666667%; font-size: 12px;">SL.{{customer.numbering}}</div>
+      <div *ngIf="customer.iscloned" class="col-md-1" style="padding: 0px; max-width: 12.666667%; font-size: 12px;">SL.{{customer.numbering}}.C{{customer.isClonedNumber}}</div>
       <div class="col-md-4" style="padding: 0px 0px 0px 15px; font-size: 12px;">{{customer.setting}}
       </div>
       <div class="col-md-2" style="padding: 0px;">
@@ -359,8 +360,8 @@
         <!-- <div *ngIf='customer.shootlocation' class="assloc" (click)="openFormModal(customer.sluglineid, weeks, 'unass')">{{customer.shootlocation}}</div>
         <div *ngIf='!customer.shootloctaion' class="assloc" (click)="openFormModal(customer.sluglineid, weeks, 'unass')">Assign Location</div> -->
     </div>
-    <div class="col-md-1" (click)="$event.stopPropagation();" style="display: flex; padding: 0px;" *ngIf='customer.sluglineid != ""'>
-      <mat-icon title="Clone" (click)="clonesl(i,customer.numbering,customer.setting);" style="font-size: 18px !important;  cursor: pointer;">file_copy</mat-icon>
+    <div class="col-md-1" (click)="$event.stopPropagation();" style="display: flex; padding: 0px;" *ngIf='customer.sluglineid != "" && !customer.iscloned'>
+      <mat-icon title="Clone" (click)="clonesl(i,customer.numbering,customer.setting,customer.sluglineid);" style="font-size: 18px !important;  cursor: pointer;">file_copy</mat-icon>
       <!-- <span class="material-icons ext" matTooltip="Shot List" (click)="open(shotlist)">support</span>
       <span class="material-icons ext" matTooltip="Breakdown" (click)="open(breakdown)">layers</span> -->
         <!-- <span class="material-icons ext" style="font-size: 24px !important; margin-bottom: 0px !important;" 
@@ -377,6 +378,14 @@
     <div class="col-md-12 row" style="width: 100%;" *ngIf="customer.sluglinenotes">
       <div class="col-md-3" style="font-size: 12px;">{{customer.sluglinenotesref}}</div>
       <div class="col-md-3" style="padding: 0px;font-size: 12px;">{{customer.sluglinenotes}}</div>
+      <div class="col-md-3" style="padding: 0px;font-size: 12px;"></div>
+      <div class="col-md-3" style="padding: 0px;font-size: 12px; text-align: center;">
+        <!-- <div class="row">
+          <div class="col-md-3"></div>
+          <div class="col-md-7" style="text-align: center;">Clone-{{customer.isClonedNumber}}</div>
+          <div class="col-md-3"></div>
+        </div> -->
+      </div>
     </div>
   </div>
 </div>
@@ -460,7 +469,9 @@
       *ngFor="let customer of week.shotlist" cdkDrag (click)="openpopup(customer.scene_id, customer.sluglineid, customer)">
         <div class="col-md-12 row" style="width: 100%;" >
           <div class="col-md-2" style="max-width: 14.666667%; font-size: 12px;">{{customer.sceneno}}</div>
-          <div class="col-md-1" style="padding: 0px; max-width: 12.666667%; font-size: 12px;">SL.{{customer.numbering}}</div>
+          <div *ngIf="!customer.iscloned" class="col-md-1" style="padding: 0px; max-width: 12.666667%; font-size: 12px;">SL.{{customer.numbering}}</div>
+          <div *ngIf="customer.iscloned" class="col-md-1" style="padding: 0px; max-width: 12.666667%; font-size: 12px;">SL.{{customer.numbering}}.C{{customer.isClonedNumber
+          }}</div>
           <div class="col-md-4" style="padding: 0px 0px 0px 15px; font-size: 12px;">{{customer.setting}}
           </div>
           <div class="col-md-2" style="padding: 0px;">

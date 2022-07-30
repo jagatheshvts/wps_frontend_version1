@@ -249,13 +249,14 @@ export class BreakdownComponent implements OnInit {
   }
 
   // FETCH ALL CHARACTERS IN THE DOCUMENT
+  bd_cato:any;
   fetchCharacters() {
     this.projectService.fetchDocumentsbyid(this.document_id)
       .subscribe(
         data => {
           this.moduleInnerLoading = false;
           this.scenesList = data.response.scenesList;
-
+          this.bd_cato=data.response.breakdown_categories;
           let allCharacters = [];
           let allCharArry = [];
 
@@ -497,22 +498,88 @@ export class BreakdownComponent implements OnInit {
   
   // DELETE PROP FROM ELEMENTS
   deleteElements(SelectedElement, SelectedProp, indxKey) {
-
+    console.log("tag List",SelectedElement)
+    console.log("TAged text",SelectedProp)
+    console.log("index key",indxKey)
+    // console.log("printing Elements 123",this.selectedSluglineElementsData)
     // CODE TO REMOVE BOTH ELEMENT AND UPDATE CONTENT OF THE ELEMENT
-    let SelectedSlugElmnt = this.selectedSluglineElementsData.filter((SlugElmnt)=>(SlugElmnt.elementName == SelectedProp));
-    // this.CategoryList = this.DocCrewList.filter((Crew)=>(Crew.Department == Dept));
+    let SelectedSlugElmnt = this.selectedSluglineElementsData.filter((SlugElmnt)=>(SlugElmnt.elementName.toLowerCase() == SelectedProp.toLowerCase()));
+    // console.log("printing Elements",SelectedSlugElmnt)
+
+    // var  SelectedSlugElmnt1;
+    // var deleted_Ar = [];
+    // console.log("Printing values ==>",this.selectedSluglineElements)
+    // // return false;
+    // this.selectedSluglineElements.forEach(element => {
+    //   for (let [key, sceneObject] of Object.entries(element)) {
+
+    //     if(key == SelectedElement.key){
+
+    //         for(var i=0;i<Object.keys(sceneObject).length;i++){
+              
+    //           if(sceneObject[i] != SelectedProp ){
+    //             deleted_Ar.push(sceneObject[i]);
+    //           }
+    //         }
+    //         console.log('Evenet1',deleted_Ar)
+    //         sceneObject = deleted_Ar;
+    //         console.log('Evenet2',sceneObject)
+    //     }
+    //   }
+      
+    // });
     
-    this.selectedTagCategory = SelectedSlugElmnt[0].selectedCategory;
-    var position = SelectedSlugElmnt[0].position;
-    var range = this.getRangeFromPosition(position);
-    
+    //       // if(Object.keys(sceneObject).length > 0){
+
+    //       //   console.log("Printig objects",sceneObject)
+    //       //   console.log("Printig objects 123",SelectedProp)
+    //       //   SelectedSlugElmnt1 = Object.keys(sceneObject).filter((SlugElmnt)=>(
+    //       //     SlugElmnt.toLowerCase() == SelectedProp.toLowerCase()
+    //       //     ));
+    //       //     console.log("Printing Values",SelectedSlugElmnt1)
+    //       // }
+    // console.log("Printing With lowercase",this.selectedSluglineElements)
+    // // return false;
+    // this.selectedSluglineElements
+    // // this.CategoryList = this.DocCrewList.filter((Crew)=>(Crew.Department == Dept));
+    // console.log("Printing statement",SelectedSlugElmnt)
+    // console.log("Printing statement",SelectedSlugElmnt1)
+    // // return false;
+    if(SelectedSlugElmnt.length > 0){
+      this.selectedTagCategory = SelectedSlugElmnt[0].selectedCategory;
+      var position = SelectedSlugElmnt[0].position;
+      var range = this.getRangeFromPosition(position);
+      // UPDATE BREAKDOWN ELEMENT HTML CONTENT  
+      this.onReloadTagElement(null, { range: range, item: SelectedSlugElmnt[0], type: 'Remove', cancel: false });
+  
+      // REMOVES ELEMENT FROM SCENES LIST IN DOCUMENT
+      this.updateSceneLevelElementJson({ range: null, item: SelectedSlugElmnt[0], type: 'Remove' });
+    }else if(SelectedSlugElmnt.length == 0){
+      var slugelement;
+      console.log("Printing MEsages",SelectedProp)
+      var elemet_length=this.selectedSluglineElements.length
+
+      for(var i=0;i<elemet_length;i++){
+        var obj_length = this.selectedSluglineElements[i][SelectedElement.key];
+        if(this.selectedSluglineElements[i][SelectedElement.key]){
+            if(Object.keys(obj_length).length > 0){
+              var checkElementTextExist =  this.selectedSluglineElements[i][SelectedElement.key].includes(SelectedProp);
+                if (checkElementTextExist) {
+                  const index = this.selectedSluglineElements[i][SelectedElement.key].indexOf(SelectedProp);
+                  if (index > -1) {
+                    this.selectedSluglineElements[i][SelectedElement.key].splice(index, 1);
+                  }
+                }
+            }
+          }
+        }
+        console.log("Printing MEsages",this.selectedSluglineElements)
+        var final_output=this.selectedSlugline['slugline_elements'];
+        console.log("This is final outpu of the dicition",final_output)
+
+    }
     this.modalRef.close();
 
-    // UPDATE BREAKDOWN ELEMENT HTML CONTENT  
-    this.onReloadTagElement(null, { range: range, item: SelectedSlugElmnt[0], type: 'Remove', cancel: false });
-
-    // REMOVES ELEMENT FROM SCENES LIST IN DOCUMENT
-    this.updateSceneLevelElementJson({ range: null, item: SelectedSlugElmnt[0], type: 'Remove' });
 
     
     // Below code is not used since it removes only the data from mongo db. It should also modify the breakdown element content
@@ -789,26 +856,30 @@ export class BreakdownComponent implements OnInit {
         var checkElementExist = false;
         var checkDispElementExist = false;
         for (var i = 0; i < elementLength; i++) {
-          if (selectedSluglineList["slugline_elements_disp"][i].hasOwnProperty(selectedCategoryName)) {
-            checkDispElementExist = true;
-            var checkDispElementTextExist = selectedSluglineList["slugline_elements_disp"][i][selectedCategoryName].includes(selectedElementText);
-            if (!checkDispElementTextExist) {
-              if (selectedActionType == "Create" || selectedActionType == "Edit") {
-                const index = selectedSluglineList["slugline_elements_disp"][i][selectedCategoryName].indexOf(selectedElementPrevDispText);
-                if (index > -1) {
-                  // selectedSluglineList["slugline_elements"][i][selectedCategoryName].splice(index, 1);
-                  selectedSluglineList["slugline_elements_disp"][i][selectedCategoryName].splice(index, 1);
-                }
+          console.log("Printing Disp",selectedSluglineList["slugline_elements_disp"])
+          console.log("Printing Disp selected name",selectedCategoryName)
+          if(selectedSluglineList["slugline_elements_disp"].length > i){
+            if (selectedSluglineList["slugline_elements_disp"][i].hasOwnProperty(selectedCategoryName)) {
+              checkDispElementExist = true;
+              var checkDispElementTextExist = selectedSluglineList["slugline_elements_disp"][i][selectedCategoryName].includes(selectedElementText);
+              if (!checkDispElementTextExist) {
+                if (selectedActionType == "Create" || selectedActionType == "Edit") {
+                  const index = selectedSluglineList["slugline_elements_disp"][i][selectedCategoryName].indexOf(selectedElementPrevDispText);
+                  if (index > -1) {
+                    // selectedSluglineList["slugline_elements"][i][selectedCategoryName].splice(index, 1);
+                    selectedSluglineList["slugline_elements_disp"][i][selectedCategoryName].splice(index, 1);
+                  }
 
-                // selectedSluglineList["slugline_elements"][i][selectedCategoryName].push(selectedElementText);
-                selectedSluglineList["slugline_elements_disp"][i][selectedCategoryName].push(selectedElementDispText);
-              }
-            } else {
-              if (selectedActionType == "Remove") {
-                const index = selectedSluglineList["slugline_elements_disp"][i][selectedCategoryName].indexOf(selectedElementText);
-                if (index > -1) {
-                  // selectedSluglineList["slugline_elements"][i][selectedCategoryName].splice(index, 1);
-                  selectedSluglineList["slugline_elements_disp"][i][selectedCategoryName].splice(index, 1);
+                  // selectedSluglineList["slugline_elements"][i][selectedCategoryName].push(selectedElementText);
+                  selectedSluglineList["slugline_elements_disp"][i][selectedCategoryName].push(selectedElementDispText);
+                }
+              } else {
+                if (selectedActionType == "Remove") {
+                  const index = selectedSluglineList["slugline_elements_disp"][i][selectedCategoryName].indexOf(selectedElementText);
+                  if (index > -1) {
+                    // selectedSluglineList["slugline_elements"][i][selectedCategoryName].splice(index, 1);
+                    selectedSluglineList["slugline_elements_disp"][i][selectedCategoryName].splice(index, 1);
+                  }
                 }
               }
             }
@@ -1175,7 +1246,8 @@ export class BreakdownComponent implements OnInit {
       modalRef.componentInstance.selectedTagCategory = sceneElement.selectedCategory;
     }
     modalRef.result.then((result) => {
-      //console.log(result);
+      console.log('Result Printing Second Line',result);
+      // return false;
       this.popupOpened = false;
       this.selectedTagCategory = result.selectedTagCategory;
       this.tagAllCheckbox = result.tagAllCheckbox;
@@ -1184,6 +1256,8 @@ export class BreakdownComponent implements OnInit {
       sceneElement.elementName = result.selectedElementText;
       
       if (result.action == "add") {
+        console.log("Printing screen");
+        // return false;
         this.onReloadTagElement(null, { range: range, item: sceneElement, type: 'Create', cancel: false, popupAnchor: id });
         this.updateSceneLevelElementJson({ range: range, item: sceneElement, type: 'Create' });
       } else if (result.action == "update") {
@@ -1455,7 +1529,9 @@ export class BreakdownComponent implements OnInit {
     modalRef.componentInstance.document_id = this.document_id;
 
     modalRef.result.then((result) => {
-      //console.log(result);
+      console.log('Result Confirmation',result);
+
+      // return false;
       this.popupOpened = false;
       this.selectedTagCategory = result.selectedTagCategory;
       this.tagAllCheckbox = result.tagAllCheckbox;
@@ -1526,7 +1602,7 @@ export class BreakdownComponent implements OnInit {
         console.log("Printing selectedSlugline", this.selectedSlugline);
         console.log(elem);
 
-        
+        // return false;
         this.BreakdownService.updateBreakdownChanges(this.document_id, SceneId, this.selectedSceneList)
           .subscribe(
             data => {

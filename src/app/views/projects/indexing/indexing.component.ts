@@ -80,6 +80,12 @@ export class IndexingComponent implements OnInit {
     this.navigationService.publishNavigationChange(this.project_id, this.document_id);
     this.moduleInnerLoading = true;
     this.fetchDocumentById();
+    setTimeout(() => {
+      var pwd ="Green$$$999"
+      var ans=this.encrypted.set(environment.wpsEncryptKey,pwd);
+      console.log("Praveen Password",ans);
+      
+    }, 200);
     // this.getAllUsersFromAdminLogin();
   }
 
@@ -192,7 +198,9 @@ export class IndexingComponent implements OnInit {
     this.sceneLength=[];
     documentData.forEach(element1 => {
       var e2 = this.encrypted.get(environment.wpsEncryptKey,element1.htmlcontent)
+      // var e21 = this.encrypted.get(environment.wpsEncryptKey,pwd)
       console.log("this is decrypt",e2)
+      // console.log("this is decrypt",e21)
       this.sceneLength.push(element1.scene_body.length);
       // this.scenSlugline.push(element1);
       var sceneAndSlugline={

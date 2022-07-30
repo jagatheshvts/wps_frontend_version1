@@ -685,10 +685,10 @@ export class ShootingScheduleComponent implements OnInit {
               data => {
                 console.log('data,',data);
                 if (data.success == true) {
-                  this.toastr.success(data.msg, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
+                  // this.toastr.success(data.msg, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
                 }
                 if(data.response){
-                  this.toastr.success(data.msg, 'Updated Success!', { timeOut: 3000, closeButton: true, progressBar: true });
+                  // this.toastr.success(data.msg, 'Updated Success!', { timeOut: 3000, closeButton: true, progressBar: true });
                 }
                 this.loading = false;
               },
@@ -720,7 +720,10 @@ export class ShootingScheduleComponent implements OnInit {
               this.shootingScheduleService.fetchDaywiseCallSheets(this.project_id, this.document_id, this.user_id, element.id)
               .subscribe(responseData => {
                   // console.log("Printing Call Sheet INSIDE: ", responseData.CallSheetData[0]);
-                  element.callSheetType = responseData.CallSheetData[0].callSheetType;
+                  if(responseData.CallSheetData[0]){
+                    
+                    element.callSheetType = responseData.CallSheetData[0].callSheetType;
+                  }
               });
 
               // element.callSheetType = "single";
@@ -830,9 +833,9 @@ export class ShootingScheduleComponent implements OnInit {
 
   }
 
-  public clonesl(i,Sluglin,Location) {
+  public clonesl(i,Sluglin,Location,sluglineId) {
 
-    // console.log("This is Popup");
+    console.log("This is Popup",i);
     
     const modalRef = this.modalService.open(SluglineClonePopupComponent, { ariaLabelledBy: 'modal-basic-title', size: 'lg', centered: true });
     modalRef.componentInstance.document_id = this.document_id;
@@ -842,6 +845,7 @@ export class ShootingScheduleComponent implements OnInit {
     modalRef.componentInstance.index = i;
     modalRef.componentInstance.SluglinName = Sluglin;
     modalRef.componentInstance.LocationName = Location;
+    modalRef.componentInstance.sluglineId = sluglineId;
     modalRef.result.then((result) => {
     });   
   }

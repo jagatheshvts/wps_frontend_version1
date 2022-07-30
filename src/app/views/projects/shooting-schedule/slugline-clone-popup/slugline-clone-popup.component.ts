@@ -16,6 +16,7 @@ export class SluglineClonePopupComponent implements OnInit {
   @Input() document_id: string;
   @Input() weeks: any;
   @Input() index: any;
+  @Input() sluglineId: any;
   @Input() SluglinName: any;
   @Input() LocationName: any;
   
@@ -62,17 +63,47 @@ export class SluglineClonePopupComponent implements OnInit {
     if (this.cloneForm.invalid) {
       return;
     }
-    console.log("this is clone shot",this.cloneshot)
+    console.log("Printing Unassigned Days",this.unassignedDays[0])
+    console.log("Slugline Id",this.sluglineId)
+    this.unassignedDays[0].shotlist.forEach(element => {
+      if(element.sluglineid == this.sluglineId){
+        if(!element.isClonedNumber && !element.iscloned ){
+          console.log("this is first time netry",element)
+          element.isClonedNumber = 1;
+          // element.numbering = element.numbering +'.C'+1 
+        }else if(element.isClonedNumber && !element.iscloned){
+          element.isClonedNumber = element.isClonedNumber +1;
+          // element.numbering = element.numbering +'.C'+element.isClonedNumber 
+        }
+      }
+    });
+    // return false;
     this.mapshot = this.unassignedDays[0].shotlist.map(x => x);
+    console.log("map shot works",this.mapshot)
     this.cloneshot = JSON.parse(JSON.stringify(this.mapshot.splice(this.index, 1))); // deep copy without reference
-    console.log("this is clone shot",this.cloneshot)
+    console.log("splice variable cloned data",this.cloneshot)
+    console.log("splice variable cloned data reference",JSON.parse(JSON.stringify(this.mapshot.splice(this.index, 1))))
+    console.log("splice variable",this.mapshot.splice(this.index, 1))
+    // return false;
     this.cloneshot[0].sluglinenotes = this.f.sluglinenotes.value;
     this.cloneshot[0].sluglinenotesref = this.f.sluglinenotesref.value;
     this.cloneshot[0].iscloned = true;
+    // var slugline_Id=this.cloneshot[0].sluglineid;
+
+    //  if(!this.cloneshot[0].isClonedNumber){
+    //   console.log("enter")
+    //   this.cloneshot[0].isClonedNumber = 1;
+    // }
+
+
+    this.unassignedDays[0].shotlist.values();
+    console.log("values array method",this.unassignedDays[0].shotlist.values())
+
+    console.log("Cloned numbers added",this.cloneshot[0])
     this.unassignedDays[0].shotlist.splice(this.index + 1, 0, this.cloneshot[0]);
     this.weeks[0].unassigned.push(this.unassignedDays[0]);
-    console.log(this.weeks);
-    console.log(this.unassignedDays[0].shotlist);
+    console.log("this is clone shot",this.unassignedDays[0])
+    // return false;
     this.updateshootingSchedule();
   }
 }

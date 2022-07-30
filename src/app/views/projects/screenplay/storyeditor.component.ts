@@ -1109,6 +1109,8 @@ export class StoryeditorComponent {
   }
   saveScenes() {
     const quill = this.editorInstance.quillEditor;
+    console.log("Printing Wroking symtoms",quill)
+    // return false;
     this.generateJsonObject(quill, this.EncryptService);
     //console.log("DB Scene Object", this.scenesObject);
     //console.log("Generated Scene Object", this.generatedSceneJsonObject);

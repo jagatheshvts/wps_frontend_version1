@@ -782,6 +782,7 @@ downloadShotExcel() {
       SceneNumber++;
   });
   var checknumber=0;
+  console.log("Second Array",sluglinesWithShotDetails)
   for(var i=0;i<sluglinesWithShotDetails.length;i++){
     // console.log("this is final element",this.AllSluglines[i].checked)
     // console.log("this is final element of the all sluglines",this.AllDocSluglines.length)
@@ -800,7 +801,7 @@ downloadShotExcel() {
   var SlugArray; 
   sluglinesWithShotDetails.forEach(element => {
     if(element.ShotList != '' && element.check==true ){
-      // console.log("this is shotlist",element.ShotList)
+      console.log("this is shotlist",element.check)
         // element.ShotList.forEach(element1 => {
             this.listviewlines = [];
             this.listviewlines = element.ShotList.shotList;
@@ -1093,7 +1094,11 @@ downloadShotExcel() {
                 
             }     
         //  });
-    }else if (element.ShotList == ''){
+    }
+    
+    else if (element.ShotList == '' && element.check==true){
+      console.log("this is shotlist second",element.check)
+
       if(this.notes == true && this.elements==true){
         SlugArray = {
           SNO:Sno,

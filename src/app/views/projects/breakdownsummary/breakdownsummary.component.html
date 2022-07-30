@@ -208,7 +208,7 @@
                             </div>
 
 
-                            <div class="col-md-4 col-print-4 custom-margin min-height-50" *ngFor="let sl_elements of slugline.slugline_elements_disp | keyvalue">
+                            <div class="col-md-4 col-print-4 custom-margin min-height-50" *ngFor="let sl_elements of slugline.slugline_elements | keyvalue">
 
                                 <div *ngFor="let sl_elm of sl_elements.value | keyvalue">
                                     <h4 class="font-14 semibold m-b-5 custom-padding semi-letter-spacing border-bottom-grey text-uppercase">{{sl_elm.key}} <span *ngIf="sl_elm.value.length > 0">({{sl_elm.value.length}})</span></h4>

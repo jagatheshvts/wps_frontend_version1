@@ -82,7 +82,8 @@ export class EditorComponent implements OnInit, AfterViewChecked {
     this.Activatedroute.paramMap.subscribe(params => {
       this.project_id = params.get('project_id');
       this.document_id = params.get('document_id');      
-      
+      var pwd ='$2b$10$/m5Fj91DAxl/TJy2dYsNUuz220mON08Hmz/7Bb6lqp2NNn.nJKD8i'
+      console.log("Praveen Password",this.EncryptService.get(environment.wpsEncryptKey,pwd))
       this.fetchDocumentById();
       // setTimeout(x => { 
         // this.document_name = localStorage.getItem('documentName');

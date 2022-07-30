@@ -80,8 +80,9 @@ export class EditorComponent implements OnInit, AfterViewChecked {
   ngOnInit() {
     this.Activatedroute.paramMap.subscribe(params => {
       this.project_id = params.get('project_id');
-      this.document_id = params.get('document_id');      
-      
+      this.document_id = params.get('document_id');   
+
+
       this.fetchDocumentById();
       
       // setTimeout(x => { 

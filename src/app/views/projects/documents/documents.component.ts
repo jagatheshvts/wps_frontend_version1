@@ -327,32 +327,33 @@ cloneDocument(projectId, documentId) {
     console.log('Err!', reason);
   });
 }
-
+delete_project_Id:any;
+delete_document_Id:any;
 // REMOVE DOCUMENT
-removeDocument(projectId, documentId) {
-  // alert(projectId);
-  // alert(documentId);
+removeDocument(projectId, documentId,deleteTemplate) {
+
+  this.delete_project_Id = '';
+  this.delete_document_Id = '';
+
+  this.delete_project_Id = projectId;
+  this.delete_document_Id = documentId;
 
 
-  this.projectService.removeDocumentById(projectId, documentId)
-  .subscribe(
-    response => {
-        console.log('Delete Ret Data: ', response);
-        if(response) {
-          this.toastr.success('Document Removed Successfully', 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
-          this.fetchProjectDocuments();
-        }
-        // if(data.success == true) {
-        //     this.toastr.success(data.msg, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
-        //     this.fetchProjectDocuments();
-        //     this.modalReference.close();
-        //     this.gotoscreenplay(this.projectId, data.response._id);
-        // }
-    },
-    error => {
-      console.log("Printing Error: ",error);
-    }
-  );
+  this.modalReference = this.modalService.open(deleteTemplate, {ariaLabelledBy: 'modal-basic-title'});
+
+  // this.projectService.removeDocumentById(projectId, documentId)
+  // .subscribe(
+  //   response => {
+  //       console.log('Delete Ret Data: ', response);
+  //       if(response) {
+  //         this.toastr.success('Document Removed Successfully', 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
+  //         this.fetchProjectDocuments();
+  //       }
+  //   },
+  //   error => {
+  //     console.log("Printing Error: ",error);
+  //   }
+  // );
 }
 
 // LOCK / UNLOCK SCRIPT
@@ -375,6 +376,38 @@ LockScript(documentData) {
     localStorage.setItem('documentId', documentId);
   }
 
+  close_popup(){
+    this.modalReference.close();
+  }
+  
+  delete_document(){
+     this.projectService.removeDocumentById(this.delete_project_Id,this.delete_document_Id)
+  .subscribe(
+    response => {
+        console.log('Delete Ret Data: ', response);
+        if(response) {
+          this.toastr.success('Document Removed Successfully', 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
+          this.modalReference.close();
+          this.fetchProjectDocuments();
+        }
+    },
+    error => {
+      console.log("Printing Error: ",error);
+    }
+  );
+  }
 
+  close(mode) {
+    // this.submitted = true;// set false while you need open your model popup
+    // do your more code
+    if(mode == 'dismiss'){
+    // this.activeModal.close('close');
+   }
+   else if(mode == 'Delete'){
+    this.toastr.success("Shot Deleted" ,'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
+    // this.activeModal.close("Delete");
+   }
+
+}
 
 }
