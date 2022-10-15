@@ -54,7 +54,8 @@ export class ShootingPopupComponent implements OnInit {
   @Input() scene_id: any;
   @Input() slugline_id: any;
   @Input() SLdata: any;
-
+  
+  breakdownElement = true;
   ngOnInit(): void {
     console.log('this.SLdata',this.SLdata.shootlocation);
     this.selectedSlugline = [];

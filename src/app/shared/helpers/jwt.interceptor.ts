@@ -15,6 +15,7 @@ export class JwtInterceptor implements HttpInterceptor {
         const user = this.authService.userValue;
         const isLoggedIn = user && user.token;
         const isApiUrl = request.url.startsWith(environment.apiUrl);
+        console.log("Printing jwt",isApiUrl)
         if (isLoggedIn && isApiUrl) {
             request = request.clone({
                 setHeaders: {

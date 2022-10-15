@@ -108,6 +108,7 @@ h1, h2, h3, h4, h5, h6 {
 # Disable aos animation delay on mobile devices
 --------------------------------------------------------------*/
 @media screen and (max-width: 768px) {
+  
   [data-aos-delay] {
     transition-delay: 0 !important;
   }
@@ -154,7 +155,7 @@ h1, h2, h3, h4, h5, h6 {
 # Header
 --------------------------------------------------------------*/
 #header {
-  background: #fff;
+  background: #3e424e;
   transition: all 0.5s;
   z-index: 997;
   height: 86px;
@@ -181,10 +182,13 @@ h1, h2, h3, h4, h5, h6 {
 #header .logo img {
   max-height: 40px;
 }
-
+.img-fluid{
+  margin-bottom: -10px;
+}
 .scrolled-offset {
   margin-top: 70px;
 }
+
 
 /*--------------------------------------------------------------
 # Navigation Menu
@@ -216,7 +220,7 @@ h1, h2, h3, h4, h5, h6 {
   padding: 0 3px;
   font-size: 15px;
   font-weight: 600;
-  color: #222222;
+  color: #d4e34a;
   white-space: nowrap;
   transition: 0.3s;
   position: relative;
@@ -243,7 +247,7 @@ h1, h2, h3, h4, h5, h6 {
   width: 100%;
 }
 .navbar a:hover, .navbar .active, .navbar .active:focus, .navbar li:hover > a {
-  color: #1d76fc;
+  color: white;
 }
 .navbar .dropdown ul {
   display: block;
@@ -392,7 +396,10 @@ h1, h2, h3, h4, h5, h6 {
 .navbar-mobile .dropdown > .dropdown-active {
   display: block;
 }
-
+.fnt_size{
+  font-family: 'FredokaOne';
+  font-family: Fre;
+}
 /*--------------------------------------------------------------
 # Hero Section
 --------------------------------------------------------------*/
@@ -474,6 +481,16 @@ h1, h2, h3, h4, h5, h6 {
   #hero {
     background-attachment: fixed;
   }
+  #header .container-fluid{
+    background-color: #3e424e;
+    padding-left: 115px;
+    padding-right: 100px;
+  }
+}
+@media (max-width :1024px){
+  #header .container-fluid{
+    background-color: #3e424e;
+  }
 }
 @media (max-width: 768px) {
   #hero {
@@ -512,7 +529,7 @@ section {
 
 .section-title {
   text-align: center;
-  padding-bottom: 30px;
+  // padding-bottom: 30px;
 }
 .section-title h2 {
   font-size: 13px;
@@ -532,7 +549,7 @@ section {
   font-weight: 700;
 }
 .section-title h3 span {
-  color: #1d76fc;
+  color: #3e424e;
 }
 .section-title p {
   margin: 15px auto 0 auto;
@@ -562,6 +579,11 @@ section {
     margin: 0 0 10px 0;
   }
 }
+@media (max-width : 1200px){
+  #header.container {
+    max-width: 85% !important;
+  }
+}
 .breadcrumbs ol {
   display: flex;
   flex-wrap: wrap;
@@ -572,6 +594,10 @@ section {
 }
 .breadcrumbs ol li + li {
   padding-left: 10px;
+}
+.class-welcome{
+  text-align:center;
+  color: #d4e34a;
 }
 .breadcrumbs ol li + li::before {
   display: inline-block;
@@ -791,10 +817,10 @@ section {
 --------------------------------------------------------------*/
 .services .icon-box {
   text-align: center;
-  border: 1px solid #e2eefd;
+  // border: 1px solid #e2eefd;
   padding: 80px 20px;
   transition: all ease-in-out 0.3s;
-  background: #fff;
+  background: #BEBEBE ;
 }
 .services .icon-box .icon {
   margin: 0 auto;
@@ -810,7 +836,7 @@ section {
   transition: ease-in-out 0.3s;
 }
 .services .icon-box .icon i {
-  color: #3b8af2;
+  color: #3e424e;
   font-size: 28px;
   transition: ease-in-out 0.3s;
 }
@@ -827,17 +853,68 @@ section {
   line-height: 24px;
   font-size: 14px;
   margin-bottom: 0;
+  color: black;
 }
 .services .icon-box:hover {
   border-color: #fff;
   box-shadow: 0px 0 25px 0 rgba(16, 110, 234, 0.1);
 }
-.services .icon-box:hover h4 a, .services .icon-box:hover .icon i {
-  color: #1d76fc;
+.services .icon-box:hover .icon i {
+  color: #d4e34a;
 }
 .services .icon-box:hover .icon {
-  border-color: #1d76fc;
+  border-color: #d4e34a;
 }
+// BACUP FEATURES BY HARI
+// .services .icon-box {
+//   text-align: center;
+//   border: 1px solid #e2eefd;
+//   padding: 80px 20px;
+//   transition: all ease-in-out 0.3s;
+//   background: #fff;
+// }
+// .services .icon-box .icon {
+//   margin: 0 auto;
+//   width: 64px;
+//   height: 64px;
+//   background: #f1f6fe;
+//   border-radius: 4px;
+//   border: 1px solid #deebfd;
+//   display: flex;
+//   align-items: center;
+//   justify-content: center;
+//   margin-bottom: 20px;
+//   transition: ease-in-out 0.3s;
+// }
+// .services .icon-box .icon i {
+//   color: #3e424e;
+//   font-size: 28px;
+//   transition: ease-in-out 0.3s;
+// }
+// .services .icon-box h4 {
+//   font-weight: 700;
+//   margin-bottom: 15px;
+//   font-size: 24px;
+// }
+// .services .icon-box h4 a {
+//   color: #222222;
+//   transition: ease-in-out 0.3s;
+// }
+// .services .icon-box p {
+//   line-height: 24px;
+//   font-size: 14px;
+//   margin-bottom: 0;
+// }
+// .services .icon-box:hover {
+//   border-color: #fff;
+//   box-shadow: 0px 0 25px 0 rgba(16, 110, 234, 0.1);
+// }
+// .services .icon-box:hover h4 a, .services .icon-box:hover .icon i {
+//   color: #1d76fc;
+// }
+// .services .icon-box:hover .icon {
+//   border-color: #1d76fc;
+// }
 
 /*--------------------------------------------------------------
 # Testimonials
@@ -1573,7 +1650,7 @@ section {
   margin-bottom: 10px;
   border-radius: 6px 6px 6px 6px;
   overflow: hidden;
-  border: 1px solid #1d76fc;
+  // border: 1px solid #1d76fc;
   
 }
 
@@ -1584,35 +1661,59 @@ section {
   text-align: left;
   width: 300px;
   padding: 14px;
-  border: 2px solid #1d76fc;
+  // border: 2px solid #1d76fc;
+}
+.vtn_btn2:hover{
+  outline: none;
+}
+input:hover{
+  outline: none;
 }
 
 .vtn_btn3{
+  border: none;
   margin: 0;
   /* text-align: left; */
   width: 200px;
-  padding: 14px;
-  border: 2px solid #1d76fc;
-  background-color: #1d76fc;
+  padding: 15px;
+  // border: 2px solid #1d76fc;
+  background-color: #d4e34a;
   color: white;
 }
-
+.wps_heading{
+  color: #D4E3BA;
+}
 .img_fluid_2{
   // float: right;
   max-width: 70%;
   height: auto;
 }
 
+// .logo_Web{
+//   height: 20px;
+//   padding: 0px;
+//   margin: 11px 0px 0px 0px;
+//   width: 100%;
+// }
 .logo_Web{
-  height: 20px;
+  height: 60px;
   padding: 0px;
-  margin: 11px 0px 0px 0px;
+  // margin: 11px 0px 0px 0px;
   width: 100%;
 }
-
-// #Features{
-//   margin-top: 30px;
-// }
+#Features{
+  // margin-top: 30px;
+  background-color: #BEBEBE;
+}
 // #mobile{
 //   margin-top: 30px;
 // }
+.color_insert{
+  color: #3e424e;
+}
+.color_change{
+  color: #3e424e ;
+}
+.hover_class:hover{
+  color: white;
+}

@@ -48,34 +48,39 @@ export class NavigationService {
 
   projectId: string = "";
   documentId: string = "";
-
+  // project_id
+  static projectId1:String= ''
+  static documentId1:String= ''
   constructor() {
     this.projectId = localStorage.getItem('projectId');
     this.documentId = localStorage.getItem('documentId');
-    console.log("projectId =>",this.projectId , "documentId =>", this.documentId);
+    console.log("projectId =>hari",this.projectId , "documentId =>", this.documentId);
   }
   ngOnInit() {
+    console.log("Printing console on init")
   }
+
 
   defaultMenu: IMenuItem[] = [
     {
         name: 'Project',
         type: 'link',
         tooltip: 'Documentation',
-        icon: 'i-Safe-Box1',
+        // icon: 'i-Safe-Box1',
+        icon: 'i-Dashboard',
         state:'/projects/'
     },
-    {
-      name: 'Users',
-      description: 'User Master',
-      type: 'dropDown',
-      tooltip: 'Users',
-      icon: 'i-Add-User',
-      sub: [
-        // { icon: 'i-Add-File', name: 'Shot Lists & Storyboards', state: '/Shotlist', type: 'link' },
-        { icon: 'i-File-Edit', name: 'Invite User', state: '../projects/invite-user', type: 'link' }
-      ]
-    },
+    // {
+    //   name: 'Users',
+    //   description: 'User Master',
+    //   type: 'dropDown',
+    //   tooltip: 'Users',
+    //   icon: 'i-Add-User',
+    //   sub: [
+    //     // { icon: 'i-Add-File', name: 'Shot Lists & Storyboards', state: '/Shotlist', type: 'link' },
+    //     { icon: 'i-File-Edit', name: 'Invite User', state: '../projects/invite-user', type: 'link' }
+    //   ]
+    // },
     // {
     //   name: 'Bussiness Settings',
     //   description: 'User Master',
@@ -123,12 +128,57 @@ export class NavigationService {
 
   userMenu: IMenuItem[] = [
     {
-      name: 'Project',
+      name: 'Dashboard',
       type: 'link',
-      tooltip: 'Project',
-      icon: 'i-Safe-Box1',
+      tooltip: 'Projects',
+      // icon: 'i-Safe-Box1',
+      icon: 'i-Dashboard',
       state:'/projects/'
     },
+    {
+      name: 'Write',
+      type: 'dropDown',
+      description: 'Edit Your Script',
+      icon: 'i-Safe-Box1',
+      // state : 'http://localhost:4200/#/projects/'+NavigationService.projectId1+'/documents/'+NavigationService.documentId1+'/screenplay'
+      sub: [
+        // { icon: 'i-Add-File', name: 'Shot Lists & Storyboards', state: '/Shotlist', type: 'link' },
+        { icon: 'i-File-Edit', name: 'Script', state: '/projects/Script', type: 'link' },
+        // { icon: 'i-File-Edit', name: 'Script', state: '/projects/'+NavigationService.projectId1+'/documents/'+NavigationService.documentId1+'/screenplay', type: 'link' },
+        // { icon: 'i-File-Chart', name: 'Breakdown Summary', state: '/projects/breakdownsummary', type: 'link' },
+        // { icon: 'i-Blinklist', name: 'Shot List', state: '/projects/shot-divisions', type: 'link' },
+        // { icon: 'i-Add-File', name: 'ShotList Summary', state: '/projects/shotlist-summary', type: 'link' },
+        // { icon: 'i-Blinklist', name: 'Shot Takes', state: '/projects/shot-takes', type: 'link' },
+        // { icon: 'i-Letter-Open', name: 'Shot List Preview', state: '/projects/shot-divison', type: 'link' },
+        // { icon: 'i-Add-File', name: 'Elements', state: '/projects/elements', type: 'link' },
+        // { icon: 'i-Business-Mens', name: 'Crewlist', state: '/projects/crewlists', type: 'link' },
+        // { icon: 'i-Shuffle-2', name: 'shooting-schedule', state: '/projects/shooting-schedule', type: 'link' },
+        // { icon: 'i-Dollar', name: 'Budget Planning', state: '/projects/budget-planning', type: 'link' },
+        // { icon: 'i-Book', name: 'Take Notes', state: '/projects/takenotes', type: 'link' },
+        { icon: 'i-Repeat-3', name: 'Indexing', state: '/projects/indexing', type: 'link' },
+      ]
+    },
+    // {
+    //   name: 'Plan',
+    //   description: 'Plan your script breakdowns',
+    //   type: 'dropDown',
+    //   icon: 'i-Brightkite',
+    //   sub: [
+    //     // { icon: 'i-Add-File', name: 'Shot Lists & Storyboards', state: '/Shotlist', type: 'link' },
+    //     { icon: 'i-File-Edit', name: 'Script', state: '/projects/'+this.projectId+'/documents/'+this.documentId+'/screenplay', type: 'link' },
+    //     // { icon: 'i-File-Chart', name: 'Breakdown Summary', state: '/projects/breakdownsummary', type: 'link' },
+    //     // { icon: 'i-Blinklist', name: 'Shot List', state: '/projects/shot-divisions', type: 'link' },
+    //     // { icon: 'i-Add-File', name: 'ShotList Summary', state: '/projects/shotlist-summary', type: 'link' },
+    //     // { icon: 'i-Blinklist', name: 'Shot Takes', state: '/projects/shot-takes', type: 'link' },
+    //     // { icon: 'i-Letter-Open', name: 'Shot List Preview', state: '/projects/shot-divison', type: 'link' },
+    //     // { icon: 'i-Add-File', name: 'Elements', state: '/projects/elements', type: 'link' },
+    //     // { icon: 'i-Business-Mens', name: 'Crewlist', state: '/projects/crewlists', type: 'link' },
+    //     // { icon: 'i-Shuffle-2', name: 'shooting-schedule', state: '/projects/shooting-schedule', type: 'link' },
+    //     // { icon: 'i-Dollar', name: 'Budget Planning', state: '/projects/budget-planning', type: 'link' },
+    //     // { icon: 'i-Book', name: 'Take Notes', state: '/projects/takenotes', type: 'link' },
+    //     // { icon: 'i-Repeat-2', name: 'Indexing', state: '/projects/indexing', type: 'link' },
+    //   ]
+    // },
     {
       name: 'Plan',
       description: 'Plan your script breakdowns',
@@ -137,40 +187,54 @@ export class NavigationService {
       sub: [
         // { icon: 'i-Add-File', name: 'Shot Lists & Storyboards', state: '/Shotlist', type: 'link' },
         { icon: 'i-File-Edit', name: 'Breakdown', state: '/projects/breakdown', type: 'link' },
-        { icon: 'i-File-Chart', name: 'Breakdown Summary', state: '/projects/breakdownsummary', type: 'link' },
-        { icon: 'i-Blinklist', name: 'Shot List', state: '/projects/shot-divisions', type: 'link' },
-        { icon: 'i-Add-File', name: 'ShotList Summary', state: '/projects/shotlist-summary', type: 'link' },
-        { icon: 'i-Blinklist', name: 'Shot Takes', state: '/projects/shot-takes', type: 'link' },
+        // { icon: 'i-File-Chart', name: 'Breakdown Summary', state: '/projects/breakdownsummary', type: 'link' },
+        { icon: 'i-Blinklist', name: 'Shotlist', state: '/projects/shot-divisions', type: 'link' },
+        // { icon: 'i-Add-File', name: 'ShotList Summary', state: '/projects/shotlist-summary', type: 'link' },
+        // { icon: 'i-Blinklist', name: 'Shot Takes', state: '/projects/shot-takes', type: 'link' },
         // { icon: 'i-Letter-Open', name: 'Shot List Preview', state: '/projects/shot-divison', type: 'link' },
         // { icon: 'i-Add-File', name: 'Elements', state: '/projects/elements', type: 'link' },
         // { icon: 'i-Business-Mens', name: 'Crewlist', state: '/projects/crewlists', type: 'link' },
         { icon: 'i-Shuffle-2', name: 'shooting-schedule', state: '/projects/shooting-schedule', type: 'link' },
-        { icon: 'i-Dollar', name: 'Budget Planning', state: '/projects/budget-planning', type: 'link' },
-        { icon: 'i-Book', name: 'Take Notes', state: '/projects/takenotes', type: 'link' },
-        { icon: 'i-Facebook', name: 'Indexing', state: '/projects/indexing', type: 'link' },
+        // { icon: 'i-Dollar', name: 'Budget Planning', state: '/projects/budget-planning', type: 'link' },
+        // { icon: 'i-Book', name: 'Take Notes', state: '/projects/takenotes', type: 'link' },
+        // { icon: 'i-Repeat-3', name: 'Indexing', state: '/projects/indexing', type: 'link' },
       ]
     },
     {
       name: 'Shoot',
-      description: 'Schedule your shoot',
+      description: 'View your takes',
       type: 'dropDown',
       icon: 'i-Calendar-4',
       sub: [        
-        { icon: 'i-Calendar', name: 'Call Sheet', state: '/projects/callsheet', type: 'link' },        
+        { icon: 'i-Calendar', name: 'Take', state: '/projects/shot-takes', type: 'link' },  
+        {icon : 'i-Paper-Plane', name:'Callsheet', state: '/projects/callsheet',type: 'link'}      
       ]
     },
     {
-        name: 'Masters',
-        description: 'Setting up your masters',
+      name: 'Reports',
+      description: 'View & Edit Your Reports',
+      type: 'dropDown',
+      tooltip: 'Report',
+      icon: 'i-Link-2',
+      sub: [
+        // { icon: 'i-Add-File', name: 'Shot Lists & Storyboards', state: '/Shotlist', type: 'link' },
+         { icon: 'i-File-Chart', name: 'Breakdown', state: '/projects/breakdownsummary', type: 'link' },
+          { icon: 'i-Add-File', name: 'Shotlist', state: '/projects/shotlist-summary', type: 'link' },
+           { icon: 'i-Book', name: 'Schedule', state: '/projects/takenotes', type: 'link' },
+      ]
+    },
+    {
+        name: 'Utilities',
+        description: 'Setting up your utilities',
         type: 'dropDown',
         tooltip: 'Reports',
         icon: 'i-Book',
         sub: [
-          { icon: 'i-Add-File', name: 'Elements', state: '/projects/elements', type: 'link' },
+          { icon: 'i-Add-File', name: 'Category', state: '/projects/elements', type: 'link' },
+          { icon: 'i-Map-Marker', name: 'Shoot Locations', state: '/projects/shoot-locations', type: 'link' },
           { icon: 'i-Conference', name: 'Character - Cast', state: '/projects/character-cast', type: 'link' },
           // { icon: 'i-Business-Mens', name: 'Crewlist', state: '/projects/crewlists', type: 'link' },
-          { icon: 'i-Business-Mens', name: 'Department', state: '/projects/crewlists', type: 'link' },
-          { icon: 'i-Map-Marker', name: 'Shoot Locations', state: '/projects/shoot-locations', type: 'link' },
+          { icon: 'i-Business-Mens', name: 'Departments', state: '/projects/crewlists', type: 'link' },
         ]
     },
     // {
@@ -183,17 +247,17 @@ export class NavigationService {
     //       { icon: 'i-Add-Role', name: 'role', state: '/projects/addrole', type: 'link' }
     //     ]
     // },
-    {
-      name: 'Users',
-      description: 'User Master',
-      type: 'dropDown',
-      tooltip: 'Users',
-      icon: 'i-Add-User',
-      sub: [
-        // { icon: 'i-Add-File', name: 'Shot Lists & Storyboards', state: '/Shotlist', type: 'link' },
-        { icon: 'i-Conference', name: 'Invite User', state: '../projects/invite-user', type: 'link' }
-      ]
-    },
+    // {
+    //   name: 'Users',
+    //   description: 'User Master',
+    //   type: 'dropDown',
+    //   tooltip: 'Users',
+    //   icon: 'i-Add-User',
+    //   sub: [
+    //     // { icon: 'i-Add-File', name: 'Shot Lists & Storyboards', state: '/Shotlist', type: 'link' },
+    //     { icon: 'i-Conference', name: 'Invite User', state: '../projects/invite-user', type: 'link' }
+    //   ]
+    // },
     // {
     //   name: 'Bussiness Settings',
     //   description: 'User Master',
@@ -251,28 +315,22 @@ export class NavigationService {
   // different user type.
 
 
-  //ADMIN LOGIN FUNCTION
+  //ADMIN LOGIN FUNCTION by HARI
 
   adminNavigation(){
     this.menuItems.next(this.adminMenu);
   }
 
   
+  // document_id='';
+  // projectId1:String= ''
+  // documentId1:String= ''
 
+  documentSettings = false;
   publishNavigationChange(projectId , documentId) {
-    //console.log(menuType)
-    // switch (userType) {
-    //   case 'admin':
-    //     this.menuItems.next(this.adminMenu);
-    //     break;
-    //   case 'user':
-    //     this.menuItems.next(this.userMenu);
-    //     break;
-    //   default:
-    //     this.menuItems.next(this.defaultMenu);
-    // }
-    
-    
+    var project_id = localStorage.getItem('projectId');
+    var document_id = localStorage.getItem('documentId');
+    console.log("Printing Detailg",NavigationService.projectId1)
     // Old set of code commented by Sathish based on the requirement of showing Document Name in all screens
     /* 
     if (projectId != null || documentId != null) {
@@ -281,14 +339,26 @@ export class NavigationService {
       this.menuItems.next(this.defaultMenu);
     } 
     */
-    if (projectId != null && documentId != null) {
+    var url = window.location.href;
+    var array = url.split('/');
+    
+    var lastsegment = array[array.length-1];
+    if(lastsegment == 'Script')
+    {
       this.menuItems.next(this.userMenu);
-    } else if (projectId == null && documentId == null) {
-      this.menuItems.next(this.defaultMenu);
-    } else {
+    }
+  
+    if (projectId != null && documentId != null) {
+      NavigationService.projectId1 =  projectId
+      NavigationService.documentId1 =  documentId
+      this.menuItems.next(this.userMenu);
+    } 
+    else if (projectId == null && documentId == null) {
+        this.menuItems.next(this.defaultMenu);
+    } 
+    else {
       this.menuItems.next(this.defaultMenu);
     }
-
 
   }
 }

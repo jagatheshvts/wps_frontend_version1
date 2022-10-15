@@ -9,7 +9,7 @@
         <i _ngcontent-kox-c126="" class="i-Safe-Box1 nav-icon ng-star-inserted font-24 text-bold-md padding-9 border-grey grey-icon"></i> 
         <ul>
             <!-- <li><a class="font-16 blue-txt" href="../#/projects">Projects</a></li> -->
-            <li><a class="font-16 ">Projects</a></li>
+            <li><a class="font-16 fnt_size">Projects</a></li>
         </ul>
       </div>
       <div class="col-md-5 text-right custom-white-space">
@@ -148,7 +148,7 @@
                 </div>
               </div>
               <div class="col-md-3" (click)="Shotlisting(project._id)">
-                <div  class="card0 color02" style="width: inherit;" (click)="onclick()">
+                <div  class="card0 color02" style="width: inherit;" >
                   <div class="circle">
                     <i class="i-Folders"></i>
                   </div>
@@ -158,7 +158,7 @@
                 </div>
               </div>
               <div class="col-md-3" (click)="Shootschedule(project._id)">
-                <div class="card0 color03" style="width: inherit;" (click)="onclick()">
+                <div class="card0 color03" style="width: inherit;" >
                   <div class="circle">
                     <i class="i-Receipt-3"></i>
                   </div>
@@ -167,13 +167,13 @@
                   </div>
                 </div>
               </div>
-              <div class="col-md-3" (click)="Breakdownsummary(project._id)">
-                <div class="card0 color04" style="width: inherit;" (click)="onclick()">
+              <div class="col-md-3" (click)="indexing(project._id)">
+                <div class="card0 color04" style="width: inherit;" >
                   <div class="circle">
                     <i class="i-Folders"></i>
                   </div>
                   <div class="titldiv">
-                    <h4 class="">Breakdown summary</h4>
+                    <h4 class="">Indexing</h4>
                   </div>
                 </div>
               </div>
@@ -190,13 +190,13 @@
             <h2>Shoot</h2>
           </div>
 
-          <div class="col-md-12">
+          <div class="col-md-12" (click)="take(project._id)">
             <div class="card0 color13" style="width: inherit;">
               <div class="circle">
                 <i class="i-Folders"></i>
               </div>
               <div class="titldiv">
-                <h4 class="">Shoot</h4>
+                <h4 class="">Take</h4>
               </div>
             </div>
             </div>
@@ -213,6 +213,6 @@
   <div style="color:#7c7881;font-size:24px;text-shadow:1px 1px #7c7881;">Your collection list is empty.</div>
 </div>
 
-<app-projectdashboard *ngIf="ProjectDashboard"></app-projectdashboard>
+<!-- <app-projectdashboard *ngIf="ProjectDashboard"></app-projectdashboard> -->
 
 

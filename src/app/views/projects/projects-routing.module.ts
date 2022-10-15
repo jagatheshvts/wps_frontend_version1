@@ -27,12 +27,14 @@ import { BusinessSettingsComponent } from './business-settings/business-settings
 import { IndexingComponent } from './indexing/indexing.component';
 import { SluglineStoryeditorComponent } from './slugline-screenplay/slugline-storyeditor.component';
 import { ShotTakesComponent } from './shot-takes/shot-takes.component';
-
+import {ScriptnavigationComponent} from './scriptnavigation/scriptnavigation.component'
 const screenplayModule = () => import('./screenplay/screenplay.module').then(x => x.ScreenplayModule);
 const screenplayModule1 = () => import('./screenplay_1/screenplay.module').then(x => x.ScreenplayModule);
 
 const sluglinescreenplayModule = () => import('./slugline-screenplay/slugline-screenplay.module').then(x => x.SluglineScreenplayModule);
 
+// const shotdivitionmodule = () => import ('./shot-divisions/shotdivisions.module').then(x =>
+//   x.ShotdivisionsModule)
 const routes: Routes = [
   {
     path: '', component: ProjectsComponent
@@ -129,6 +131,9 @@ const routes: Routes = [
   },
   {
     path: 'shot-takes', component: ShotTakesComponent
+  },
+  {
+    path: 'Script', component : ScriptnavigationComponent
   }
 ];
 

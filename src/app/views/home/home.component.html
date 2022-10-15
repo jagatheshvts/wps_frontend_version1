@@ -20,23 +20,23 @@
 
   <!-- ======= Header ======= -->
   <header id="header" class="d-flex align-items-center">
-    <div class="container d-flex align-items-center justify-content-between" >
+    <div class="container-fluid d-flex align-items-center justify-content-between" >
 
-      <label>
+      <!-- <label> -->
         <h1>
           <img  src="../../../assets/img/logo_website.png" class="img-fluid logo_Web" alt="">
         </h1>
-      </label>
+      <!-- </label> -->
       <!-- Uncomment below if you prefer to use an image logo -->
       <!-- <a href="index.html" class="logo"><img src="assets/img/logo.png" alt=""></a>-->
 
       <nav id="navbar" class="navbar">
         <ul>
-          <li><a class="nav-link scrollto active" style="border:none;outline:none;" href="#hero">Home</a></li>
-          <li><a class="nav-link scrollto" (click)="feauture1()" href="#Features">Features</a></li>
-          <li><a class="nav-link scrollto" (click)="Mobile1()" href="#mobile">Mobile</a></li>
-          <li><a class="nav-link scrollto " routerLink="/account/login">SignIn</a></li>
-          <li><a class="nav-link scrollto" routerLink="/account/register">SignUp</a></li>
+          <!-- <li><a class="nav-link scrollto hover_class" style="border:none;outline:none;" href="#hero">Home</a></li> -->
+          <li><a class="nav-link scrollto hover_class" (click)="feauture1()" href="#Features">Features</a></li>
+          <li><a class="nav-link scrollto hover_class" (click)="Mobile1()" href="#mobile">Mobile</a></li>
+          <li><a class="nav-link scrollto hover_class " routerLink="/account/login">SignIn</a></li>
+          <li><a class="nav-link scrollto hover_class" routerLink="/account/register">SignUp</a></li>
           <!-- <li class="dropdown"><a href="#"><span>Drop Down</span> <i class="bi bi-chevron-down"></i></a>
             <ul>
               <li><a href="#">Drop Down 1</a></li>
@@ -65,7 +65,7 @@
   <!-- ======= Hero Section ======= -->
   <section id="hero" class="d-flex align-items-center">
     <div  class="container"  >
-      <h1 style="text-align:center ;" >Welcome to <span>WPS</span></h1>
+      <h1 style="text-align:center; color: #d4e34a;font-family: 'Fredoka One'"  >Your Magnum Opus is just one <span class="wps_heading">click </span>away!</h1>
 
       <form [formGroup]="get_Login">
 
@@ -73,7 +73,7 @@
           <input  class="vtn_btn2" formControlName="home_Email"   type="email"  placeholder="Email" style="width: 90%;" autocomplete="off" >
 
           
-          <button type="submit" class=" vtn_btn3" (click)="sign_In()" ><span>Sign Up</span></button>
+          <button type="submit" class=" vtn_btn3" (click)="sign_In()" ><span class="color_change">Sign Up</span></button>
         </div>
 
 
@@ -292,7 +292,7 @@
   <div class="container" >
         <div class="section-title">
           <!-- <h2>Services</h2> -->
-          <h3><span>Amazing Features</span></h3>
+          <!-- <h3><span>Amazing Features</span></h3> -->
           <!-- <p>Ut possimus qui ut temporibus culpa velit eveniet modi omnis est adipisci expedita at voluptas atque vitae autem.</p> -->
         </div>
 
@@ -300,9 +300,9 @@
         <div class="row" >
           <div class="col-lg-4 col-md-6 d-flex align-items-stretch"  >
             <div class="icon-box">
-              <div class="icon"><i class="bx bxl-dribbble"></i></div>
+              <div class="icon"><i class="bx color_insert bxl-dribbble"></i></div>
               <h4><a href="">Script</a></h4>
-              <p>Voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi</p>
+              <p>Writing blockbusters was never this easy. Scenes, Slug Lines, Index Cards, unlimited alternate dialogues and actions..writing is fun, as always!</p>
             </div>
           </div>
 
@@ -310,7 +310,7 @@
             <div class="icon-box">
               <div class="icon"><i class="bx bx-file"></i></div>
               <h4><a href="">Breakdown</a></h4>
-              <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore</p>
+              <p>An effective pre-production takes you closer to your dream film! Just Click, Drag, Select and add elements directly from your script to your breakdown sheets!</p>
             </div>
           </div>
 
@@ -318,7 +318,7 @@
             <div class="icon-box">
               <div class="icon"><i class="bx bx-tachometer"></i></div>
               <h4><a href="">Shot List</a></h4>
-              <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia</p>
+              <p>As cool as the Breakdown process, Click, Drag, Select and generate Shotlists directly from your script. Attach / Link storyboards to every shot.</p>
             </div>
           </div>
 
@@ -326,7 +326,7 @@
             <div class="icon-box">
               <div class="icon"><i class="bx bx-world"></i></div>
               <h4><a href="">Shot List</a></h4>
-              <p>At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis</p>
+              <p>As cool as the Breakdown process, Click, Drag, Select and generate Shotlists directly from your script. Attach / Link storyboards to every shot.</p>
             </div>
           </div>
 
@@ -334,7 +334,7 @@
             <div class="icon-box">
               <div class="icon"><i class="bx bx-slideshow"></i></div>
               <h4><a href="">Shooting-Schedule</a></h4>
-              <p>Quis consequatur saepe eligendi voluptatem consequatur dolor consequuntur</p>
+              <p>Drag and Drop those Slug Lines and schedule the entire film / series on the go. Send out those schedules as PDF or Excel sheets.</p>
             </div>
           </div>
 
@@ -342,7 +342,7 @@
             <div class="icon-box">
               <div class="icon"><i class="bx bx-arch"></i></div>
               <h4><a href="">Call Sheet</a></h4>
-              <p>Modi nostrum vel laborum. Porro fugit error sit minus sapiente sit aspernatur</p>
+              <p>Add Crew, Actors, Special Props, Location Maps and send out Call Sheets in a click.</p>
             </div>
           </div>
 
@@ -925,22 +925,7 @@
   </main><!-- End #main -->
 
   <!-- ======= Footer ======= -->
-  <footer id="footer">
-
-    <!-- <div class="footer-newsletter">
-      <div class="container">
-        <div class="row justify-content-center">
-          <div class="col-lg-6">
-            <h4>Join Our Newsletter</h4>
-            <p>Tamen quem nulla quae legam multos aute sint culpa legam noster magna</p>
-            <form action="" method="post">
-              <input type="email" name="email"><input type="submit" value="Subscribe">
-            </form>
-          </div>
-        </div>
-      </div>
-    </div> -->
-
+  <!-- <footer id="footer">
     <div class="footer-top">
       <div class="container">
         <div class="row">
@@ -967,8 +952,6 @@
           <div class="col-lg-2 col-md-6 footer-links">
             <h4>Supports</h4>
             <ul>
-              <!-- <li><i class="bx bx-chevron-right"></i> <a href="#">Faq</a></li>
-              <li><i class="bx bx-chevron-right"></i> <a href="#">Editor Help</a></li> -->
               <li><i class="bx bx-chevron-right"></i> <a href="#">Contact Us</a></li>
               <li><i class="bx bx-chevron-right"></i> <a href="#">Privacy policy</a></li>
             </ul>
@@ -978,13 +961,6 @@
           <div class="col-lg-4 col-md-6 footer-links">
             <h4>Our Social Networks</h4>
             <p style="color:White ;">Cras fermentum odio eu feugiat lide par naso tierra videa magna derita valies</p>
-            <!-- <div class="social-links mt-3">
-              <a href="#" class="twitter"><i class="bx bxl-twitter"></i></a>
-              <a href="#" class="facebook"><i class="bx bxl-facebook"></i></a>
-              <a href="#" class="instagram"><i class="bx bxl-instagram"></i></a>
-              <a href="#" class="google-plus"><i class="bx bxl-skype"></i></a>
-              <a href="#" class="linkedin"><i class="bx bxl-linkedin"></i></a>
-            </div> -->
           </div>
 
         </div>
@@ -996,13 +972,11 @@
         &copy; Copyright <strong><a href="http://vts.in/index.html">Version Technology</a></strong>. All Rights Reserved
       </div>
       <div class="credits">
-        <!-- All the links in the footer should remain intact. -->
-        <!-- You can delete the links only if you purchased the pro version. -->
-        <!-- Licensing information: https://bootstrapmade.com/license/ -->
-        <!-- Purchase the pro version with working PHP/AJAX contact form: https://bootstrapmade.com/bizland-bootstrap-business-template/ -->
       </div>
     </div>
-  </footer><!-- End Footer -->
+  </footer> -->
+  
+  <!-- End Footer -->
 
   <!-- <div id="preloader"></div>
   <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a> -->

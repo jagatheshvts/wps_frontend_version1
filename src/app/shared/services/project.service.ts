@@ -504,8 +504,8 @@ updatebusiness_settings(MainData) {
     }
 
     // CLONE DOCUMENT ONLY
-    cloneDocumentOnly(projectId,documentId,userId, cloneType) {
-        return this.http.post<any>(`${environment.apiUrl}/document/cloneDocumentOnly`, { projectId: projectId, documentId: documentId, userId: userId, cloneType: cloneType })
+    cloneDocumentOnly(projectId,documentId,userId, cloneType,documentNewName) {
+        return this.http.post<any>(`${environment.apiUrl}/document/cloneDocumentOnly`, { projectId: projectId, documentId: documentId, userId: userId, cloneType: cloneType,documentNewName:documentNewName })
         .pipe(map(responseData => {
             //console.log(responseData);
             if(responseData.success) {
@@ -597,5 +597,31 @@ updatebusiness_settings(MainData) {
                 return response;
             }
         ))
+    }
+
+
+    //GOOGLEDRIVE API WORKING HARI  
+
+    googleDriveListOfImages(){
+        return this.http.get<any>(`${environment.apiUrl}/project/googleDriveListOfImages`)
+        .pipe(map(
+            responce=>{
+            return responce;
+        })
+        )
+    }
+
+    imageAddShotList(imageIds,sluglineId,shotId){
+        return this.http.post<any>(`${environment.apiUrl}/project/imageAddShotList`,{imageIds : imageIds,sluglineId:sluglineId,shotId:shotId})
+        .pipe(map(responoce => {
+            return responoce;
+        }))
+    }
+
+    removeDriveimage(shotId,imageId,sluglineId){
+        return this.http.put<any>(`${environment.apiUrl}/project/removeDriveImage`,{shotId:shotId,imageId:imageId,sluglineId:sluglineId})
+        .pipe(map(responce =>{
+            return responce;
+        }))
     }
 }

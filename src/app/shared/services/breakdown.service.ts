@@ -94,6 +94,15 @@ export class BreakdownService {
     }));
   }
 
+  updateBreakdown(documentId,sceneId,sluglineId,sceneLevelData,sluglineLevelData ){
+    console.log("This is service file")
+    return this.http.put<any>(`${environment.apiUrl}/document/updateBreakdownElements`,{documentId:documentId,sceneId:sceneId,sluglineId:sluglineId,sceneLevelData:sceneLevelData,sluglineLevelData:sluglineLevelData})
+    .pipe(map(response =>{
+        return response;
+      }
+    ))
+    }
+
   // DOWNLOAD EXCEL
   public exportAsExcelFile(json: any[], excelFileName: string): void {  
     const worksheet: XLSX.WorkSheet = XLSX.utils.json_to_sheet(json);  

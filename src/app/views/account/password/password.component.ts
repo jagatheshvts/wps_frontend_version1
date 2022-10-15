@@ -1,10 +1,12 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit, Input, ViewChild, ElementRef } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { first } from 'rxjs/operators';
 import { ToastrService } from 'ngx-toastr';
 import { AccountService} from '@app/shared/services/account.service';
 import { AuthService } from '@app/shared/services/auth.service';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { DatePipe } from '@angular/common';
 
 
 @Component({
@@ -29,10 +31,12 @@ export class PasswordComponent implements OnInit {
         private router: Router,
         private accountService: AccountService,
         private toastr: ToastrService,
-        private authService: AuthService
+        private authService: AuthService,
+        private ngmodel:NgbModal,
+        private datePipe:DatePipe
 
   ) { }
-
+  @ViewChild('Subscription_popup') subscription:ElementRef;
 
 
   ngOnInit(): void {
@@ -60,7 +64,8 @@ export class PasswordComponent implements OnInit {
 
   get f() { return this.form.controls; }
 
-
+  modelreference:any;
+  finalDate:any;
   onSubmit() {
 
     this.submitted = true;
@@ -77,8 +82,23 @@ export class PasswordComponent implements OnInit {
             .subscribe(
               data => {
                 this.toastr.success(data.msg, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
-                this.router.navigateByUrl(this.returnUrl);
-                this.loading = false;
+                if(data.msg){
+                  //CODE BY HARI
+                    var validateDate = new Date();
+                    validateDate.setDate(validateDate.getDate() + 30);
+                    this.finalDate=this.datePipe.transform(validateDate ,'dd-MM-yyyy')
+                    console.log("Printing dates",this.finalDate)
+                    // return false;
+                    this.modelreference=this.ngmodel.open(this.subscription,{
+                      ariaLabelledBy: "modal-basic-title",
+                      windowClass:'popup',
+                      backdrop:'static',
+                      size: "lg",
+                      keyboard:false
+                    })
+                    
+                    this.loading = false;
+                }
             },
             error => {
                 //this.toastr.error('Password not matched', 'Password change failed try again!', { timeOut: 3000, closeButton: true, progressBar: true });
@@ -98,6 +118,11 @@ export class PasswordComponent implements OnInit {
                 this.loading = false;
             });
     }        
+  }
+
+  close_popup = () =>{
+    this.router.navigateByUrl(this.returnUrl);
+    this.modelreference.close();
   }
 
 }

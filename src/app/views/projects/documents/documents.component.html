@@ -186,11 +186,11 @@
                                                 <mat-icon>share</mat-icon>
                                                 <span>SHARE DOCUMENT</span>
                                             </button>
-                                            <button *ngIf="document.documentstatus" mat-menu-item class="buttons-2" (click)="cloneDocument(project_id, document._id)">
+                                            <button *ngIf="document.documentstatus" mat-menu-item class="buttons-2" (click)="cloneDocument(project_id, document._id,document.documentname)">
                                                 <mat-icon>file_copy</mat-icon>
                                                 <span>CLONE DOCUMENT</span>
                                             </button>
-                                            <button *ngIf="document.documentstatus" mat-menu-item class="buttons-2" (click)="removeDocument(project_id, document._id,deleteDocument)">
+                                            <button *ngIf="document.documentstatus" mat-menu-item class="buttons-2" (click)="removeDocument(project_id, document._id,deleteDocument,document.documentname)">
                                                 <mat-icon>remove_circle_outline</mat-icon>
                                                 <span>REMOVE DOCUMENT</span>
                                             </button>
@@ -361,7 +361,7 @@
         <button type="button" class="close" aria-label="Close" (click)="close_popup()">&times;</button>
     </div>
     <div class="modal-body" style="border: none;">
-        <p class="cont content_popup">Do you really want to delete these records? This process cannot be undone.</p>
+        <p class="cont content_popup">Do you really want to delete these <span class="colr">{{delete_Document_Name}}</span>? This process cannot be undone.</p>
     </div>
     <div class="modal-footer justify-content-center" style="border: none;">
         <button type="button" class="btn btn-secondary cancel" data-dismiss="modal" (click)="close_popup()">Cancel</button>

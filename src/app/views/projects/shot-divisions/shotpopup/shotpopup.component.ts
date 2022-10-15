@@ -1356,9 +1356,9 @@ export class ShotpopupComponent implements OnInit, AfterViewInit, AfterViewCheck
 
 
   checkState(el, type) {
-
+    //ONLY CSS ADDING BY HARI
     let shottype = [];
-    console.log(el.value);
+    console.log('el.value',el.value);
     
     if (type == 'Shotsize_CloseUps') {
       this.ShotSize_MediumShot = "";
@@ -1366,27 +1366,32 @@ export class ShotpopupComponent implements OnInit, AfterViewInit, AfterViewCheck
       this.ShotSize_CloseUps = el.value;
 
       this.inputshotsize.nativeElement.value = el.value;
+      $('.Shotsize').css({ 'display': 'none' });
     } else if (type == 'Shotsize_MediumShots') {
       this.ShotSize_CloseUps = "";
       this.ShotSize_LongShot = "";
       this.ShotSize_MediumShot = el.value;
-
+      
       this.inputshotsize.nativeElement.value = el.value;
+      $('.Shotsize').css({ 'display': 'none' });
     } else if (type == 'Shotsize_LongShots') {
       this.ShotSize_CloseUps = "";
       this.ShotSize_MediumShot = "";
       this.ShotSize_LongShot = el.value;
-
+      
       this.inputshotsize.nativeElement.value = el.value;
+      $('.Shotsize').css({ 'display': 'none' });
     }
     // if (type == 'Shotsize') {
-    //   this.inputshotsize.nativeElement.value = el.value;
-    // }
-    if (type == 'movement') {
-      this.inputmovement.nativeElement.value = el.value;
-    }
-    if (type == 'framerate') {
-      this.inputframerate.nativeElement.value = el.value;
+      //   this.inputshotsize.nativeElement.value = el.value;
+      // }
+      if (type == 'movement') {
+        this.inputmovement.nativeElement.value = el.value;
+        $('.Movement').css({ 'display': 'none' });
+      }
+      if (type == 'framerate') {
+        this.inputframerate.nativeElement.value = el.value;
+        $('.framerate').css({ 'display': 'none' });
     }
 
     setTimeout(() => {
@@ -1477,6 +1482,10 @@ export class ShotpopupComponent implements OnInit, AfterViewInit, AfterViewCheck
     }
   }
 
+  ChangeEvents(){
+    console.log("Printing details")
+    $('.Shotsize').css({'display':'none'})
+  }
 
   radioChange(event) {
     // var obj = this.someName.filter(x => x.id == data.id)[0];

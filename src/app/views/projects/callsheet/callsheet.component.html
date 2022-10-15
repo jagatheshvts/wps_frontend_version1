@@ -25,23 +25,81 @@
 
 
 <div _ngcontent-qyr-c18="" class="row col-md-12">
-    <div _ngcontent-qyr-c18="" *ngFor="let week of assignedDays" class="col-lg-3 col-md-6 col-sm-6"  >
+    <div _ngcontent-qyr-c18="" *ngFor="let week of assignedDays" class="col-lg-4 col-md-6 col-sm-6"  >
         <div _ngcontent-qyr-c18="" class="card card-icon-bg card-icon-bg-primary o-hidden mb-4" (click)="open_template(week)">
-            <div _ngcontent-qyr-c18="" class="card-body text-center">
-                <div class="img-col" >
-                    <div class="stretchy-wrapper  imageRatio-0" >
-                        <mat-icon> category</mat-icon>
+            <div _ngcontent-qyr-c18="" style="padding:10px" class="card-body text-center">
+               
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-md-3">
+                        <mat-icon class="callsheet_icon">description</mat-icon>
+                        </div>
+                        <div class="col-md-9">
+                            <div class="container">
+                                <div class="row">
+                                    <div class="col-md-5" >
+                                        <div>
+                                            <strong>
+                                                <a class="callsheet_text" >{{week.id}}</a>
+                                            </strong>
+                                        </div>
+                                        <div>
+                                            <strong>
+                                                <a class="addDate">{{week.callSheetType}}</a>
+                                            </strong>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-7">
+                                        <div>
+                                            <strong>
+                                                <a class="callsheet_text" *ngIf=" week.shotlist.length > 1" >{{week.shotlist.length}}-Sluglines</a>
+                                                <a class="callsheet_text" *ngIf=" week.shotlist.length == 1" >{{week.shotlist.length}}-Slugline</a>
+                                                <a class="callsheet_text" *ngIf=" week.shotlist.length == 0" >Assign Slugline</a>
+                                            </strong>
+                                        </div>
+                                        <div>
+                                            <strong>
+                                                <a class="addDate">{{week.date | date:'yyyy-MM-dd'}}</a>
+                                            </strong>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
-                <div _ngcontent-qyr-c18="" class="content">
+                <!-- <div _ngcontent-qyr-c18="" class="content">
                     <p _ngcontent-qyr-c18="" class="text-muted mt-2 mb-0 font-16 text-bold-500 letter-spacing">
                         <strong>
                             <a >{{week.id}}</a>
                         </strong>
                     </p>
-                </div>
+                </div> -->
             </div>
         </div>
     </div>
   
   </div>
+
+  <!-- <div _ngcontent-qyr-c18="" class="row col-md-12">
+    <div _ngcontent-qyr-c18="" class="col-lg-3 col-md-6 col-sm-6" *ngFor="let ell of elements;  let i = index" >
+        <div _ngcontent-qyr-c18="" class="card card-icon-bg card-icon-bg-primary o-hidden mb-4" (click)="elementlist()">
+            <div _ngcontent-qyr-c18="" class="card-body text-center">
+                <div class="img-col" [style.background-color]="ell.color">
+                    <div class="stretchy-wrapper  imageRatio-0" >
+                        <mat-icon> category</mat-icon>
+                    </div>
+                </div>
+                <div _ngcontent-qyr-c18="" class="content">
+                    <p _ngcontent-qyr-c18="" class="text-muted mt-2 mb-0">
+                        <strong>
+                            <a routerLink="../elements/elementlist">{{ell.name}}</a>
+                        </strong>
+                    </p><br>
+                    <h5>49 Elements</h5>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div> -->

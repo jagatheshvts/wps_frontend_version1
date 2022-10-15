@@ -204,8 +204,8 @@
                 <div class="col-md-12 border-bottom-grey-lt">
                   <div class="scene-selection topheadshot" style="font-weight: 400 !important">
                     <mat-select class="matselect" [(value)]="selectedSceneId"
+                    (selectionChange)="sceneChange(selectedSceneId)"
                      >
-                     <!--  (selectionChange)="sceneChange(selectedSceneId)" -->
                       <div class="fancy-scrollbar-1 scenelist">
                         <mat-option [value]="scene.value" *ngFor="let scene of allScenesList; let i = index"
                           style="border-bottom: 0.5px solid #bbbbbb82;">
@@ -247,17 +247,39 @@
   <!---->
   <ng-template #newshotnotes let-modal>
     <div class="modal-header">
-      <h4 class="modal-title" id="modal-basic-title">  <b> SC {{selectedSceneList.scene_heading.numbering}}.{{selectedSlugline.slugline_heading.numbering}} &nbsp; --Shot {{Shot_No}} &nbsp;-- {{shot_Description}}</b> </h4>
-      <button class="btn dots dots_excel" title="Download Excel" style="box-shadow: none;" [matMenuTriggerFor]="menu">ooo</button>
-        <mat-menu #menu="matMenu">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-6">
+            <h4 class="modal-title" id="modal-basic-title">  <b> SL {{selectedSceneList.scene_heading.numbering}}.{{selectedSlugline.slugline_heading.numbering}} </b> </h4>
+          </div>
+          <div class="col-md-6">
+            <div class="container">
+              <div class="row">
+                <div class="col-md-10">
+                  <button (click)="exportAsXLSX()" class="btn dots dots_excel but_csd butcss45" title="Download Excel" style="box-shadow: none;float: right;" ><mat-icon class="f_size" >get_app</mat-icon></button>
+                </div>
+                <div class="col-md-2">
+                  <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
+                    <span aria-hidden="true">&times;</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+            
+            
+          </div>
+        </div>
+      </div>
+      <!-- &nbsp; --Shot {{Shot_No}} &nbsp;-- {{shot_Description}} -->
+      <!-- [matMenuTriggerFor]="menu" -->
+    
+        <!-- <mat-menu #menu="matMenu">
             <button mat-menu-item style="outline: none;" (click)="exportAsXLSX()">
                 <mat-icon>download</mat-icon>
                 <span>DOWNLOAD EXCEL</span>
             </button>
-        </mat-menu>
-      <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
-        <span aria-hidden="true">&times;</span>
-      </button>
+        </mat-menu> -->
+    
     </div>
   
     <div class="modal-body centering share-modal">

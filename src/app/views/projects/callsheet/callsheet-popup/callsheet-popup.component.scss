@@ -1,0 +1,102 @@
+.semi-letter-spacing { letter-spacing: 0.5px; }
+.letter-spacing-full { letter-spacing: 1px; }
+.overflow-hidden { overflow: hidden !important; }
+.full-width { width: 100%; }
+.width-90 { width: 90%; }
+.text-right { text-align: right; }
+.no-margin { margin: 0px !important; }
+.no-padding { padding: 0px !important; }
+.custom-spacing { padding: 7px 20px; }
+.border-radius-3 { border-radius: 3px; }
+.custom-position { position: relative; top: 18%; left: 5%;}
+.text-grey-dark { color: grey; }
+.text-grey { color: #BBB; }
+.text-blue { color: #0095fc; }
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-bold { font-weight: bold; }
+.text-bold-md { font-weight: 600; }
+.text-uppercase { text-transform: uppercase; }
+.text-capitalize { text-transform: capitalize; }
+.font-12 { font-size: 12px; }
+.font-16 { font-size: 16px; }
+.font-18 { font-size: 18px; }
+.font-36 { font-size: 36px; }
+.m-t-10 { margin-top: 10px; }
+.m-t-15 { margin-top: 15px; }
+.m-t-20 { margin-top: 20px; }
+.m-t-30 { margin-top: 30px; }
+.padding-15 { padding:5px 15px; }
+.cursor-pointer { cursor: pointer; }
+.border-grey { border: 1px solid #DDD; }
+.border-grey-lt { border: 1px solid #f1f1f1; }
+.border-black { border: 1px solid #000; }
+.border-black-bottom { border-bottom: 1px solid #000; }
+.border-bottom-grey { border-bottom: 1px solid #DDD; }
+.curved-border { border-radius: 10px; }
+.table th, .table td { 
+    padding: 0.25em !important;
+    font-size: 12px;
+    text-align: center;
+ }
+ .max-height-150 {
+     max-height: 150px;
+ }
+ .cntr_box {
+    font-size: 30px;
+    font-weight: bold;
+    text-align: center;
+    margin: 10px;
+    padding: 20px 10px;
+    border: 1px solid #332e38;
+ }
+
+::ng-deep .cdk-overlay-pane {
+    /* Do you changes here */
+    z-index: 99999 !important;
+}
+
+::ng-deep ngb-modal-backdrop, 
+::ng-deep ngb-modal-window {
+    z-index: 999 !important;
+}
+
+::ng-deep ngx-mat-timepicker .mat-icon {
+    display: none;
+}
+
+.Custom-TimePicker-Box {
+    float: left;
+    max-height: 80px;
+    margin-top: -45px;
+}
+.Custom-TimePicker-Box-NoHght {
+    float: left;
+    margin-top: -45px;
+}
+.datePcking{
+    float: right;
+}
+.addDate{
+    color: #0095fc !important;
+}
+// .mat-form-field-appearance-fill .mat-form-field-flex{
+// }
+.changing{
+    margin-top: 12px;
+}
+
+.mat-form-field-appearance-fill .mat-form-field-flex {
+    border-radius: 4px 4px 0 0;
+    padding: 0px !important;
+}
+
+.font_size_template{
+    font-size: 10px;
+    color: red;
+}
+.close {
+	position: absolute;
+    top: 5px;
+    right: 10px;
+}

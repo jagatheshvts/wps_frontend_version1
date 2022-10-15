@@ -71,7 +71,7 @@ export class DocumentsComponent implements OnInit {
     }
 
     this.projectId = localStorage.getItem('projectId');
-    setTimeout(x => { setTimeout(x => { this.project_name = localStorage.getItem('projectName'); },100); },500);
+    setTimeout(x => { setTimeout(x => { this.project_name = localStorage.getItem('projectName'); },300); },800);
     
     console.log(localStorage.getItem('projectId'));
 
@@ -238,33 +238,43 @@ export class DocumentsComponent implements OnInit {
     };*/
     
     // Navigate to the screenplay page with extra
-    this.router.navigate(['/projects/breakdown'])
+    this.router.navigate(['/projects/breakdown',{data:"Plan"}])
     localStorage.setItem('documentId', documentId);
     this.isButtonVisible = false;
   }
 
   breakdownsummary(projectId, documentId){
-    this.router.navigate(['/projects/breakdownsummary'])
+    this.router.navigate(['/projects/breakdownsummary',{data:"Plan"}])
     localStorage.setItem('documentId', documentId);
     this.isButtonVisible = false;
 
   }
 
   shotlisting(projectId, documentId){
-    this.router.navigate(['/projects/shot-divisions'])
+    this.router.navigate(['/projects/shot-divisions',{data:"Plan"}])
     localStorage.setItem('documentId', documentId);
     this.isButtonVisible = false
 
   }
 
   shootschedule(projectId, documentId){
-    this.router.navigate(['/projects/shooting-schedule'])
+    this.router.navigate(['/projects/shooting-schedule',{data:"Plan"}])
     localStorage.setItem('documentId', documentId);
     this.isButtonVisible = false
 
   }
 
+  indexing(projectId,documentId){
+    this.router.navigate(['/projects/indexing',{data:"Plan"}])
+    localStorage.setItem('documentId', documentId);
+    this.isButtonVisible = false
+  }
   
+  take(projectId,documentId){
+    this.router.navigate(['/projects/shot-takes',{data : "plan"}]);
+    localStorage.setItem('documentId', documentId);
+    this.isButtonVisible = false
+  }
 
 
 onCheck(projectId, documentId)
@@ -288,7 +298,12 @@ onCheck(projectId, documentId)
   if (this.page === "Shotlisting") {
     this.shotlisting(projectId, documentId)
   }
-
+  if(this.page === 'indexing'){
+    this.indexing(projectId,documentId)
+  }
+  if(this.page === 'take'){
+    this.take(projectId,documentId);
+  }
   this.fetchDocumentDetails(documentId);
 
 }
@@ -302,6 +317,7 @@ fetchDocumentDetails(documentId) {
       if(data.success == true) {
         if (data.response.length != 0) {
           let documentName = data.response.documentname;
+          console.log("Printing document name",documentName)
           localStorage.setItem('documentName', documentName);
         }
         else{
@@ -314,10 +330,12 @@ fetchDocumentDetails(documentId) {
 }
 
 // CLONE DOCUMENT
-cloneDocument(projectId, documentId) {
+cloneDocument(projectId, documentId, documentName) {
+  console.log("Printing documents",this.documentList)
   const cloneModal = this.modalService.open(CloneDocumentComponent, {ariaLabelledBy: 'modal-basic-title', size: 'lg'});
   cloneModal.componentInstance.projectId = projectId;
   cloneModal.componentInstance.documentId = documentId;
+  cloneModal.componentInstance.documentName = documentName;
   cloneModal.componentInstance.userId = this.user_id;
   cloneModal.result.then((result) => {
     if(result == 1) {
@@ -330,8 +348,10 @@ cloneDocument(projectId, documentId) {
 delete_project_Id:any;
 delete_document_Id:any;
 // REMOVE DOCUMENT
-removeDocument(projectId, documentId,deleteTemplate) {
-
+delete_Document_Name:any;
+removeDocument(projectId, documentId,deleteTemplate,documentName) {
+  this.delete_Document_Name = '';
+  this.delete_Document_Name = documentName;
   this.delete_project_Id = '';
   this.delete_document_Id = '';
 

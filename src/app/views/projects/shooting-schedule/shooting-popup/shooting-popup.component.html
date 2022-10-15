@@ -45,7 +45,7 @@
                 <span class="full-width pull-left">{{SLdata.shootlocation[0]}}</span>
                 <span class="full-width pull-left blue-txt text-xs" *ngIf="SLdata.shootlocation.length > 1"  matTooltip="{{SLdata.shootlocation}}">+{{SLdata.shootlocation.length - 1}} more</span>
               </div>
-              <div *ngIf='SLdata.shootlocation.length == 0' class="assloc" >Assign Location</div>
+              <div *ngIf='SLdata.shootlocation.length == 0' class="assloc" >No Location</div>
           </div>
 
           </div>
@@ -66,23 +66,32 @@
                         <div style="text-align: center; color:#7c7881;font-size:18px;text-shadow:1px 1px #7c7881;">Your BreakDown list is empty. Add BreakDown list and Details to enable BreakDown</div>
                     </div>
                             <div class="fancy-scrollbar elementlist" *ngIf="selectedSluglineElements != ''" >
-                            <mat-accordion *ngFor= "let elementsList of selectedSluglineElements"  >
-                                <mat-expansion-panel *ngFor= "let taggedList of elementsList | keyvalue">
-                                        <mat-expansion-panel-header  >
-                                            <mat-panel-title >
-                                                <ul >
-                                                    {{taggedList.key}}
-                                                </ul>
-                                            </mat-panel-title>
-                                        </mat-expansion-panel-header>
-                                        <ul class="fancy-scrollbar element" style="padding: 0px !important;">
-                                            <li  *ngFor = "let taggedText of taggedList.value" class="elementlist-inside" style="text-overflow: ellipsis; overflow: hidden; white-space: nowrap; display: flex;">
-                                                <span style="font-size: 25px; padding: 0px 10px 0px 10px; font-weight: bolder;">&bull;</span>
-                                                 {{taggedText}}
-                                            </li>
-                                        </ul>
-                                </mat-expansion-panel>
-                            </mat-accordion>
+                              <div *ngFor= "let elementsList of selectedSluglineElements">
+                                <div *ngFor= "let taggedList of elementsList | keyvalue">
+                                  <mat-accordion  *ngIf="taggedList.value.length != 0"  >
+                                      <mat-expansion-panel >
+                                              <mat-expansion-panel-header  >
+                                                  <mat-panel-title >
+                                                      <ul >
+                                                          {{taggedList.key}}
+                                                      </ul>
+                                                  </mat-panel-title>
+                                              </mat-expansion-panel-header>
+                                              <ul class="fancy-scrollbar element" style="padding: 0px !important;">
+                                                  <li  *ngFor = "let taggedText of taggedList.value" class="elementlist-inside" style="text-overflow: ellipsis; overflow: hidden; white-space: nowrap; display: flex;">
+                                                      <span style="font-size: 25px; padding: 0px 10px 0px 10px; font-weight: bolder;">&bull;</span>
+                                                      {{taggedText}}
+                                                  </li>
+                                              </ul>
+                                      </mat-expansion-panel>
+                                  </mat-accordion>
+                                    <!-- <div *ngIf="taggedList.value.length == 0 && breakdownElement==true">
+                                      <img [breakdownElement]="false" src="../../../../assets/images/empty.png" alt="Italian Trulli" style="width: 40%; position: relative; left: 30%;">
+                                      <h2 style="text-align: center; font-weight:bolder;color:#7c7881;font-size:28px;">NOTHING!</h2>
+                                      <div style="text-align: center; color:#7c7881;font-size:18px;text-shadow:1px 1px #7c7881;">Your BreakDown list is empty. Add BreakDown list and Details to enable BreakDown</div>
+                                  </div> -->
+                                </div>
+                              </div>
                             </div>
                     </mat-tab>
                     <mat-tab label="ShotList">

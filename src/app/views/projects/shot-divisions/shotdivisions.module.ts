@@ -23,9 +23,9 @@ import { ShotpopupComponent } from '../shot-divisions/shotpopup/shotpopup.compon
 import { ShotDivisionsComponent } from '../shot-divisions/shot-divisions.component';
 import { ShotConfirmationModalComponent } from './shot-confirmation-modal/shot-confirmation-modal.component';
 import { ShotNotesComponent } from './shot-notes/shot-notes.component';
-
+import { DriveImageRemovePopupComponent } from './drive-image-remove-popup/drive-image-remove-popup.component';
 @NgModule({
-  declarations: [ShotpopupComponent, ShotDivisionsComponent, ShotConfirmationModalComponent, ShotNotesComponent],
+  declarations: [ShotpopupComponent, ShotDivisionsComponent, ShotConfirmationModalComponent, ShotNotesComponent, DriveImageRemovePopupComponent],
   imports: [
     CommonModule,
     ShotdivisionsRoutingModule,

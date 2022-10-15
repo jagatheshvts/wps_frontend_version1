@@ -1,129 +1,162 @@
-﻿<div class="container-fluid">
+﻿<!-- <body class="bgcolor_change"> -->
 
-  <div class="row">
-    <div class="col-md-3">
-      <div>
-        <img class="logo logo_Web" src="../../../../assets/img/logo_website.png">
+  <!-- <header  class="hed_ing" >
+    <div class="container " >
+      <div class="row">
+        <div class="col-md-4">
+          <label style="margin: 0 0 16px;">
+
+              <img  src="../../../assets/img/logo_website.png" class="logo" alt="">
+
+          </label>
+
+        </div>
+        <div class="col-md-8"></div>
       </div>
     </div>
-    <div class="col-md-7">
-      <div class="card card-layout" style="padding: 0px; border-radius: 0px !important;top:66px">
+  </header> -->
+  <header id="register_Details" class="d-flex align-items-center">
+    <div class="container-fluid d-flex align-items-center justify-content-between" >
 
-        <div class="row" style="margin: 0px !important;">
-          <div class="col-sm-7 left ">
-            <div style="margin: 23px;font-size: 11px;font-weight: 500;" (click)="goback()">
-              <i class="i-Arrow-Left back"></i>
-              <label>Back To Home screen</label>
+      <!-- <label> -->
+        <h1>
+          <img  src="../../../assets/img/logo_website.png" class="img-fluid logo_Web" alt="">
+        </h1>
+      <!-- </label> -->
+      <!-- Uncomment below if you prefer to use an image logo -->
+      <!-- <a href="index.html" class="logo"><img src="assets/img/logo.png" alt=""></a>-->
+
+      
+
+    </div>
+  </header>
+  <div class="container-fluid bgcolor_change">
+
+    <div class="row">
+      <div class="col-md-3">
+        <!-- <div>
+          <img class="logo logo_Web" src="../../../../assets/img/logo_website.png">
+        </div> -->
+      </div>
+      <div class="col-md-7">
+        <div class="card card-layout" style="padding: 0px; border-radius: 0px !important;top:66px">
+
+          <div class="row" style="margin: 0px !important;">
+            <div class="col-sm-7 left bgcolor_change_inside ">
+              <div style="margin: 23px;font-size: 11px;font-weight: 500;" (click)="goback()">
+                <i class="i-Arrow-Left back"></i>
+                <label>Back To Home screen</label>
+              </div>
+              <div class="centers">
+                <img src="./assets/images/cardimg.png" class="image">
+              </div>
             </div>
-            <div class="centers">
-              <img src="./assets/images/cardimg.png" class="image">
-            </div>
-          </div>
 
-          <div class="col-sm-5 right">
-            <div class="card fields" style="height: 552px; border-radius: 0px !important;">
-              <header class="form-header">
+            <div class="col-sm-5 right bgcolor_change_inside">
+              <div class="card fields" style="height: 450px; border-radius: 0px !important;">
+                <header class="form-header">
 
-              </header>
-              <div class="card-body">
-
-                <header class="heading-colour form-header ">
-                  <h2 style="color: #0095fc !important;font-size: 18px;">Register</h2>
                 </header>
-                <div style="border-top-right-radius: 10px;
-                                    border-bottom-right-radius: 10px;display: block;">
+                <div class="card-body bgcolor_change_inside">
 
-                  <div class="btnind">
-                    <button class=" btn btn1 BusAcc" [ngClass]="status? 'BusAcc_1' : 'BusAcc'"
-                      (click)="showBusiness($event)" mat-raised-button>
-                      Business Account</button>
+                  <header class="heading-colour form-header ">
+                    <h2 style="color: #0095fc   !important;font-size: 18px;">Register</h2>
+                  </header>
+                  <div style="border-top-right-radius: 10px;
+                                      border-bottom-right-radius: 10px;display: block;">
 
-                    <button class="btn btn1 IndAcc" [ngClass]="status1? 'IndAcc_1' : 'IndAcc'"
-                      (click)="hideBusiness($event)" mat-raised-button>
-                      Individual Account</button>
-                  </div>
+                    <!-- <div class="btnind">
+                      <button class=" btn btn1 BusAcc" [ngClass]="status? 'BusAcc_1' : 'BusAcc'"
+                        (click)="showBusiness($event)" mat-raised-button>
+                        Business Account</button>
 
-                  <div style="margin-top: 30px;
-                                  font-weight: 500;
-                                  padding-left: 0px;
-                                  padding-right: 0px">
-                    <form [formGroup]="form" (ngSubmit)="onSubmit()">
-                      <div class="form-group" *ngIf="showBusinessName">
-                        <label for="business_name">Business Name</label>
-                        <input type="text" formControlName="business_name" class="form-control"
-                          [ngClass]="{ 'is-invalid': submitted && f.business_name.errors }" />
-                        <div *ngIf="submitted && f.business_name.errors" class="invalid-feedback">
-                          <div *ngIf="f.business_name.errors.required">Business Name is
-                            required</div>
-                          <div *ngIf="f.business_name.errors.maxlength">Business Name can be
-                            max 100 characters
+                      <button class="btn btn1 IndAcc" [ngClass]="status1? 'IndAcc_1' : 'IndAcc'"
+                        (click)="hideBusiness($event)" mat-raised-button>
+                        Individual Account</button>
+                    </div> -->
+
+                    <div style="margin-top: 30px;
+                                    font-weight: 500;
+                                    padding-left: 0px;
+                                    padding-right: 0px">
+                      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+                        <!-- <div class="form-group" *ngIf="showBusinessName">
+                          <label for="business_name">Business Name</label>
+                          <input type="text" formControlName="business_name" class="form-control"
+                            [ngClass]="{ 'is-invalid': submitted && f.business_name.errors }" />
+                          <div *ngIf="submitted && f.business_name.errors" class="invalid-feedback">
+                            <div *ngIf="f.business_name.errors.required">Business Name is
+                              required</div>
+                            <div *ngIf="f.business_name.errors.maxlength">Business Name can be
+                              max 100 characters
+                            </div>
+                          </div>
+                        </div> -->
+                        <div class="form-group">
+                          <label for="first_name">First Name</label>
+                          <input type="text" formControlName="first_name" class="form-control"
+                            [ngClass]="{ 'is-invalid': submitted && f.first_name.errors }" />
+                          <div *ngIf="submitted && f.first_name.errors" class="invalid-feedback">
+                            <div *ngIf="f.first_name.errors.required">First Name is required
+                            </div>
+                            <div *ngIf="f.first_name.errors.maxlength">First Name can be max 50
+                              characters</div>
                           </div>
                         </div>
-                      </div>
-                      <div class="form-group">
-                        <label for="first_name">First Name</label>
-                        <input type="text" formControlName="first_name" class="form-control"
-                          [ngClass]="{ 'is-invalid': submitted && f.first_name.errors }" />
-                        <div *ngIf="submitted && f.first_name.errors" class="invalid-feedback">
-                          <div *ngIf="f.first_name.errors.required">First Name is required
+                        <div class="form-group">
+                          <label for="last_name">Last Name</label>
+                          <input type="text" formControlName="last_name" class="form-control"
+                            [ngClass]="{ 'is-invalid': submitted && f.last_name.errors }" />
+                          <div *ngIf="submitted && f.last_name.errors" class="invalid-feedback">
+                            <div *ngIf="f.last_name.errors.required">Last Name is required</div>
+                            <div *ngIf="f.last_name.errors.maxlength">Last Name can be max 50
+                              characters</div>
                           </div>
-                          <div *ngIf="f.first_name.errors.maxlength">First Name can be max 50
-                            characters</div>
                         </div>
-                      </div>
-                      <div class="form-group">
-                        <label for="last_name">Last Name</label>
-                        <input type="text" formControlName="last_name" class="form-control"
-                          [ngClass]="{ 'is-invalid': submitted && f.last_name.errors }" />
-                        <div *ngIf="submitted && f.last_name.errors" class="invalid-feedback">
-                          <div *ngIf="f.last_name.errors.required">Last Name is required</div>
-                          <div *ngIf="f.last_name.errors.maxlength">Last Name can be max 50
-                            characters</div>
+                        <div class="form-group">
+                          <label for="email">Email</label>
+                          <input type="text" formControlName="email" class="form-control"
+                            [ngClass]="{ 'is-invalid': submitted && f.email.errors }" />
+                          <div *ngIf="submitted && f.email.errors" class="invalid-feedback">
+                            <div *ngIf="f.email.errors.required">Email is required</div>
+                            <div *ngIf="f.email.errors.email">Enter valid Email Address</div>
+                          </div>
                         </div>
-                      </div>
-                      <div class="form-group">
-                        <label for="email">Email</label>
-                        <input type="text" formControlName="email" class="form-control"
-                          [ngClass]="{ 'is-invalid': submitted && f.email.errors }" />
-                        <div *ngIf="submitted && f.email.errors" class="invalid-feedback">
-                          <div *ngIf="f.email.errors.required">Email is required</div>
-                          <div *ngIf="f.email.errors.email">Enter valid Email Address</div>
+                        <div class="form-group">
+                          <label for="mobile">Mobile</label>
+                          <input type="text" formControlName="mobile" class="form-control"
+                            [ngClass]="{ 'is-invalid': submitted && f.mobile.errors }" />
+                          <div *ngIf="submitted && f.mobile.errors" class="invalid-feedback">
+                            <div *ngIf="f.mobile.errors.required">Mobile is required</div>
+                            <div *ngIf="f.mobile.errors.minlength">Mobile must be at least 10
+                              characters</div>
+                            <div *ngIf="f.mobile.errors.maxlength">Mobile can be max 10
+                              characters</div>
+                          </div>
                         </div>
-                      </div>
-                      <div class="form-group">
-                        <label for="mobile">Mobile</label>
-                        <input type="text" formControlName="mobile" class="form-control"
-                          [ngClass]="{ 'is-invalid': submitted && f.mobile.errors }" />
-                        <div *ngIf="submitted && f.mobile.errors" class="invalid-feedback">
-                          <div *ngIf="f.mobile.errors.required">Mobile is required</div>
-                          <div *ngIf="f.mobile.errors.minlength">Mobile must be at least 10
-                            characters</div>
-                          <div *ngIf="f.mobile.errors.maxlength">Mobile can be max 10
-                            characters</div>
-                        </div>
-                      </div>
 
-                      <div class="form-group btnalign" style="text-align: center;margin-top: 35px;">
-                        <input type="hidden" formControlName="account_type" class="form-control" [(ngModel)]="account_type" />
-                        <button [disabled]="loading" class="butcss1" style="outline:none;
-                                                   box-shadow: none; width: 40%;">
-                          <span *ngIf="loading" class="spinner-border spinner-border-sm mr-1"></span>
-                          Register
-                        </button>
-                        <a routerLink="../login" class="btn btn-link">Cancel</a>
-                      </div>
-                    </form>
+                        <div class="form-group btnalign" style="text-align: center;margin-top: 35px;">
+                          <input type="hidden" formControlName="account_type" class="form-control" [(ngModel)]="account_type" />
+                          <button [disabled]="loading" class="butcss1" style="outline:none;
+                                                    box-shadow: none;">
+                            <span *ngIf="loading" class="spinner-border spinner-border-sm mr-1"></span>
+                            Start a Trial
+                          </button>
+                          <a routerLink="../login" class="btn btn-link">Cancel</a>
+                        </div>
+                      </form>
+                    </div>
                   </div>
+
+
                 </div>
-
-
               </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
 
-    <div class="col-md-2"></div>
+      <div class="col-md-2"></div>
+    </div>
   </div>
-</div>
+<!-- </body> -->

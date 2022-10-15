@@ -61,12 +61,12 @@
       <button class="ql-import-script buttonCustomClass pull-right border-left-grey" matTooltip="Import Script" matTooltipClass="ttcls" (click)="onFileOpenClick()">
         <i class="blue-txt i-Upload"></i>
       </button>
-      <button class="ql-import-script buttonCustomClass pull-right border-left-grey" matTooltip="Import Script" matTooltipClass="ttcls" (click)="insidesssssssssss()">
+      <!-- <button class="ql-import-script buttonCustomClass pull-right border-left-grey" matTooltip="Import Script" matTooltipClass="ttcls" (click)="insidesssssssssss()">
         <i class="blue-txt i-Upload"></i>
       </button>
       <button class="ql-import-script buttonCustomClass pull-right border-left-grey" matTooltip="Import Script" matTooltipClass="ttcls" (click)="insidesssssssssss1()">
         <i class="blue-txt i-Upload"></i>
-      </button>
+      </button> -->
 
     
 
@@ -90,11 +90,18 @@
 
     <div class="screenplayContentDiv_1  "   >
       <div class="editorDiv " id="screenPlayEditorDiv">
-        <quill-editor  [(ngModel)]="editorContent" (window:scroll)="lazyLoading($event)" scrollingContainer="body" [styles]="editorStyle" [modules]="modules"
+        <quill-editor  [(ngModel)]="editorContent"  scrollingContainer="body" [styles]="editorStyle" [modules]="modules"
           (onFocus)="focus($event)" (onEditorChanged)="changedEditor($event)" (onBlur)="blur($event)"
           (onEditorCreated)="editorCreated($event)" (click)="closePopup($event)" >
           <!-- <p>Welcome to my home town</p> -->
         </quill-editor>
+
+        <!-- SCROLLING EVENT START -->
+
+        <!-- (window:scroll)="lazyLoading($event)" -->
+
+        <!-- SCROLLING EVENT END -->
+        
         <!-- <quill-view [editorContent]="editorContent" theme="snow"></quill-view> -->
       </div>
     </div>
@@ -161,10 +168,10 @@
         </form>
       </div> -->
 
+      <!-- <p>Welcome</p>
       <p>Welcome</p>
       <p>Welcome</p>
       <p>Welcome</p>
       <p>Welcome</p>
-      <p>Welcome</p>
-      <p>Welcome</p>
+      <p>Welcome</p> -->
   </ng-template>

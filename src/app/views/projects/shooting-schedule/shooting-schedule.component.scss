@@ -17,7 +17,62 @@
   border-radius: 4px;
   overflow: hidden;
 }
+//MATMENU CSS
+.example-section {
+  margin: 12px 0 !important;
+}
+.example-margin {
+  margin: 0 12px !important;
+}
+// .mat-menu-panel{
+// max-width: 0px;
+// }
+// .mat-menu-panel{
+//   width: 100% !important;
+// }
+.mat-menu-panel{
+  min-width: 112px !important;
+  /* max-width: 280px; */
+  overflow: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  max-height: calc(100vh - 48px) !important;
+  border-radius: 4px !important;
+  outline: 0 !important;
+  min-height: 64px !important;
+}
+.modal-footer .btn {
+  min-width: 100px;
+  // width: 100%;
+  border-radius: 3px;
+  -webkit-border-radius: 3px;
+  height: 35px;
+  text-transform: uppercase;
+  border: 1px solid transparent
 
+}
+.cancel1:hover{
+  background-color: grey;
+}
+
+.filter-location{
+  padding: 15px;
+  position: fixed;
+  top: 20;
+  border: 1px solid #e0e0e0;
+  left: 20;
+  z-index: 1;
+  background-color: #ffffff;
+  display: none;
+}
+.closeShotsize, .closeShotType, .closespecialequipments, .closeframerate, .closelens, .closeequipments
+,.closecamera, .closevfx, .closeMovement{
+  font-size: 16px;
+  background: #ff5050;
+  padding: 2px;
+  border-radius: 19px;
+  color: white;
+  cursor: pointer;
+}
 .shooting-schedule .example-box {
   padding: 15px 0px 10px 0px;
   border-bottom: solid 1px #ccc;
@@ -491,6 +546,7 @@ background-color: transparent !important;
 // width: 55% !important;
 // float: right;
 margin: -20px 0px -25px 0px !important;
+// padding: 19px 0px 11px 1px;
 }
 
 .mat-form-field {
@@ -605,3 +661,22 @@ ngb-modal-backdrop, ngb-modal-window, .modal {
 .full-width { width: 100% !important; }
 .pull-left { float: left !important; }
 .text-capitalize { text-transform: capitalize; }
+.popup_sure{
+  margin: 30px 0px 0px 0px;
+  text-align: center;
+  font-size: 24px;
+}
+.close {
+	position: absolute;
+    top: 5px;
+    right: 10px;
+}
+.content_popup{
+  padding: 20px !important;
+    text-align: center !important;
+    font-size: 15px !important;
+    margin: 0px !important;
+}
+.butcss1:hover{
+  color: white;
+}

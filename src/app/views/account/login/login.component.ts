@@ -4,6 +4,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { first } from 'rxjs/operators';
 import { ToastrService } from 'ngx-toastr';
 import { AuthService } from '@app/shared/services/auth.service';
+import { DatePipe } from '@angular/common';
 
 @Component({
     templateUrl: 'login.component.html',
@@ -25,7 +26,8 @@ export class LoginComponent implements OnInit {
         private route: ActivatedRoute,
         private router: Router,
         private authService: AuthService,
-        private toastr: ToastrService
+        private toastr: ToastrService,
+        private datepipe:DatePipe
     ) {
         router.events
             .subscribe((event: NavigationStart) => {
@@ -93,12 +95,39 @@ export class LoginComponent implements OnInit {
             .pipe(first())
             .subscribe(
                 data => {
-                    this.toastr.success('OTP sent to your registered mail...', 'OTP Send success!', { timeOut: 3000, closeButton: true, progressBar: true });
-                    this.hideOTP = this.loading = false;
+                    console.log("Datas film",data);
+                    // return false;
+                    if(data.statusCode != '205' ){
+                        if(data.response){
+                            if(data.response.sub_trial_valid != null){
+                                let subscription_valid =this.datepipe.transform(data.response.sub_trial_valid, 'MM-dd-yyyy');
+                                let current_date = this.datepipe.transform(new Date(), 'MM-dd-yyyy');
+                                var trial_date = new Date(subscription_valid);
+                                var curDate = new Date(current_date)
+                                var time = trial_date.getTime() - curDate.getTime();
+                                var available_days = time / (1000 * 3600 * 24);       
+                                if(available_days <= 30 && available_days > 0 ){
+                                    this.toastr.info('Trial login expire soon in "'+available_days+'" days', 'Alert!', { timeOut: 4000, closeButton: true, progressBar: true });
+                                }else if(available_days == 0){
+                                    this.toastr.info('Trial login expired today', 'Alert!', { timeOut: 4000, closeButton: true, progressBar: true });
+                                }               
+                            }
+                        }
+                        this.toastr.success('OTP sent to your registered mail...', 'OTP Send success!', { timeOut: 3000, closeButton: true, progressBar: true });
+                        this.hideOTP = this.loading = false;
+                    }else if(data.statusCode == '205'){
+                        this.toastr.error('Please Subscribe', 'Trial Login Expired!', { timeOut: 3000, closeButton: true, progressBar: true });
+                        this.loading = false;
+                    }
+                    // console.log("Printing user datas",latest_date)
+                    // var userData=localStorage.getItem('user');
+                    // console.log("Printing statement ",userData)
+                   
+                   
                 },
                 error => {
-                    this.toastr.error('Username/password is incorrect', 'Login error!', { timeOut: 3000, closeButton: true, progressBar: true });
-                    this.loading = false;
+                        this.toastr.error('Username/password is incorrect', 'Login error!', { timeOut: 3000, closeButton: true, progressBar: true });
+                        this.loading = false;
                 });
     }
 
@@ -135,7 +164,8 @@ export class LoginComponent implements OnInit {
     }
 
     goback() {
-        //   this.router.navigateByUrl("");
+        console.log("Printig statements")
+          this.router.navigateByUrl("");
 
     }
 }

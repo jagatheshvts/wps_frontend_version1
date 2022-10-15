@@ -216,7 +216,7 @@ export class ShotTakesComponent  implements OnInit {
     setTimeout((x) => {
       this.document_name = localStorage.getItem("documentName");
       this.project_name = localStorage.getItem("projectName");
-    }, 10);
+    }, 800);
     this.navigationService.publishNavigationChange(
       this.project_id,
       this.document_id
@@ -796,13 +796,16 @@ console.log("this is slugarra",AllShotdivisionDetails)
           );
 
           this.get_div_ids(this.selectedSluglineContent);
-
-          if (this.selectedSlugline["slugline_synopsis"].content) {
-            if (this.selectedSlugline["slugline_synopsis"].content.en) {
-              this.selectedSluglineSynopsis = this.removeHeaderDiv(
-                this.selectedSlugline["slugline_synopsis"].content.en
-              );
+            console.log("Prinitng details",this.selectedSlugline)
+          if(this.selectedSlugline["slugline_synopsis"]){
+            if (this.selectedSlugline["slugline_synopsis"].content) {
+              if (this.selectedSlugline["slugline_synopsis"].content.en) {
+                this.selectedSluglineSynopsis = this.removeHeaderDiv(
+                  this.selectedSlugline["slugline_synopsis"].content.en
+                );
+              }
             }
+
           }
 
           let SluglineCount = this.sluglinesList.length;
@@ -811,12 +814,14 @@ console.log("this is slugarra",AllShotdivisionDetails)
           for (var sc = 1; sc <= this.AllSceneCount.length; sc++) {
             // let SceneNumber = this.AllSceneCount[sc].scene_heading.numbering;
             for (var sy = 0; sy < SluglineCount; sy++) {
-              if (Sluglines[sy]["slugline_synopsis"].content) {
-                if (Sluglines[sy]["slugline_synopsis"].content.en) {
-                  this.sluglinesList[sy].SluglineSynopsis =
-                    this.removeHeaderDiv(
-                      Sluglines[sy]["slugline_synopsis"].content.en
-                    );
+              if(Sluglines[sy]["slugline_synopsis"]){
+                if (Sluglines[sy]["slugline_synopsis"].content) {
+                  if (Sluglines[sy]["slugline_synopsis"].content.en) {
+                    this.sluglinesList[sy].SluglineSynopsis =
+                      this.removeHeaderDiv(
+                        Sluglines[sy]["slugline_synopsis"].content.en
+                      );
+                  }
                 }
               }
               this.sluglinesList[sy].SceneNumber = sc;
@@ -924,12 +929,13 @@ console.log("this is slugarra",AllShotdivisionDetails)
 
         this.get_div_ids(this.selectedSluglineContent);
 
-  
-        if (this.selectedSlugline["slugline_synopsis"].content) {
-          if (this.selectedSlugline["slugline_synopsis"].content.en) {
-            this.selectedSluglineSynopsis = this.removeHeaderDiv(
-              this.selectedSlugline["slugline_synopsis"].content.en
-            );
+        if(this.selectedSlugline["slugline_synopsis"]){
+          if (this.selectedSlugline["slugline_synopsis"].content) {
+            if (this.selectedSlugline["slugline_synopsis"].content.en) {
+              this.selectedSluglineSynopsis = this.removeHeaderDiv(
+                this.selectedSlugline["slugline_synopsis"].content.en
+              );
+            }
           }
         }
 

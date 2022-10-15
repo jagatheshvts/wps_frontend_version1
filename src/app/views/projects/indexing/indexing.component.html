@@ -35,19 +35,13 @@
 	<div cdkDropList *ngFor="let item of sluglinesList" [cdkDropListEnterPredicate]="dropListEnterPredicate" (cdkDropListDropped)="dropListDropped()">
 		<div cdkDrag class="example-box123" (cdkDragMoved)="dragMoved($event)"  > 
             <div class="col-md-12">
-                <!-- <p>SC.NO.{{item.sceneNo}}</p> -->
 				<div class="col-md-12">
-					<p class="fnt-size btm-brdr fnt-fly "><b class="bld" >{{item.sceneNo}}.{{item.slugline_heading.numbering}}</b>  {{item.slugline_heading.content.en}}</p>
+					<p class="fnt-size btm-brdr fnt-fly text-truncate-1 syniopsis-1" matTooltip="{{item.slugline_heading.content.en}}"><b class="bld" >{{item.sceneNo}}.{{item.slugline_heading.numbering}}</b>  {{item.slugline_heading.content.en}}</p>
 				</div>
 				<div class="col-md-12">
 					<p class="btm-brdr text-truncate-1 syniopsis-1" matTooltip="{{item.decrypt_synopsis}}"  *ngIf="item.decrypt_synopsis">{{item.decrypt_synopsis}}</p>
 					<p class="btm-brdr text-truncate-1 syniopsis-1" matTooltip="{{item.decrypt_synopsis}}"  *ngIf="!item.decrypt_synopsis">............</p>
 				</div>
-				<!-- <div class="col-md-12">
-					<p class="btm-brdr text-truncate syniopsis" *ngIf="item.character_Notarray != '' " matTooltip="{{item.slugline_locations}}"> {{item.character_Notarray}} </p>
-					<p class="btm-brdr text-truncate syniopsis" *ngIf="item.character_Notarray == '' " matTooltip="{{item.slugline_locations}}"> {{item.character_Notarray}} </p>
-				</div> -->
-                <!-- <p>{{item.slugline_heading.content.en}}</p> -->
 				<div class="col-md-12">
 					<div class="row">
 						<div class="col-md-4 bdr_script text-truncate-1 syniopsis-1" >
@@ -60,14 +54,6 @@
 								<i class="i-File-Edit"></i>
 							</p>
 						</div>
-
-						<!-- <div class="col-md-3 bdr_script">
-							<p class="fnt-size_bottom" style="margin:2px 0px 0px 0px;"  >
-								<mat-icon class="cls_icon" *ngIf="item.slugline_locations != ''" matTooltip="{{item.slugline_locations}}">location_on</mat-icon>
-								<mat-icon class="cls_icon" *ngIf="item.slugline_locations == ''" matTooltip="No Location">location_on</mat-icon>
-							</p>
-						</div> -->
-
 						<div class="col-md-4 bdr_script">
 							<p class="fnt-size_bottom" *ngIf="item.slugline_characters != '' " style="margin:2px 0px 0px 0px;" matTooltip="{{item.slugline_characters}}">
 								<i class="i-Conference"></i>
@@ -107,6 +93,7 @@
 			</div>
 		</div>
 </ng-template>
+
 <!-- SLUGLINE AND SCENE NUMBER RESET POPUP -->
 
 <ng-template #Reset   >

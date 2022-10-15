@@ -81,9 +81,7 @@ export class EditorComponent implements OnInit, AfterViewChecked {
   ngOnInit() {
     this.Activatedroute.paramMap.subscribe(params => {
       this.project_id = params.get('project_id');
-      this.document_id = params.get('document_id');      
-      var pwd ='$2b$10$/m5Fj91DAxl/TJy2dYsNUuz220mON08Hmz/7Bb6lqp2NNn.nJKD8i'
-      console.log("Praveen Password",this.EncryptService.get(environment.wpsEncryptKey,pwd))
+      this.document_id = params.get('document_id');   
       this.fetchDocumentById();
       // setTimeout(x => { 
         // this.document_name = localStorage.getItem('documentName');
@@ -121,7 +119,7 @@ export class EditorComponent implements OnInit, AfterViewChecked {
         // alert();
         console.log("Scroll Event Its Event");
         var contents='';
-        if(this.editor_content != []){
+        if(this.editor_content.length > 0){
           for (let index = 0; index < this.editor_content.length; index++) {  
             if(index > 17){
               contents += this.editor_content[index].content  
@@ -138,7 +136,7 @@ export class EditorComponent implements OnInit, AfterViewChecked {
       if(event.target.scrollingElement.scrollTop < 500){
         var contents='';
         console.log("this us projects")
-        if(this.editor_content != []){
+        if(this.editor_content.length > 0){
           for (let index = 0; index < this.editor_content.length-1; index++) {  
             if(index < 26){
               contents += this.editor_content[index].content  
@@ -161,7 +159,7 @@ export class EditorComponent implements OnInit, AfterViewChecked {
       if(this.scrollTo && event.target.scrollingElement.scrollTop == 0){
         var contents='';
         console.log("this us projects")
-        if(this.editor_content != []){
+        if(this.editor_content.length > 0){
           for (let index = 0; index < this.editor_content.length-1; index++) {  
             if(index < 26){
               contents += this.editor_content[index].content  
@@ -177,7 +175,7 @@ export class EditorComponent implements OnInit, AfterViewChecked {
         // alert();
         console.log("Scroll Event Its Event");
         var contents='';
-        if(this.editor_content != []){
+        if(this.editor_content.length > 0){
           for (let index = 0; index < this.editor_content.length-1; index++) {  
             if(index > 19){
               contents += this.editor_content[index].content  
@@ -273,34 +271,34 @@ export class EditorComponent implements OnInit, AfterViewChecked {
             this.compscenes = data.scenesList;
             console.log('this is scenes list', data.scenesList)
 
-            data.scenesList.forEach(element1 => {
-              element1.scenesList.forEach(element2 => {
-                var names ='<div class="divblottype_6" id="'+element2.scene_heading.div_id +'" data-block="scenetitle" data-scenetitle="'+element2.scene_heading.numbering+'">'+ element2.scene_heading.content.en+' <br></div>';
-                var decryptVariable ={
-                  content : names,
-                }
-                this.editor_content.push(decryptVariable)
+            // data.scenesList.forEach(element1 => {
+            //   element1.scenesList.forEach(element2 => {
+            //     var names ='<div class="divblottype_6" id="'+element2.scene_heading.div_id +'" data-block="scenetitle" data-scenetitle="'+element2.scene_heading.numbering+'">'+ element2.scene_heading.content.en+' <br></div>';
+            //     var decryptVariable ={
+            //       content : names,
+            //     }
+            //     this.editor_content.push(decryptVariable)
                   
-                element2.scene_body.forEach(element3 => {
-                  var elements=element3.slugline_htmlcontent
-                  var decrypt = this.EncryptService.get(environment.wpsEncryptKey,elements);
-                  var decryptVariable ={
-                    content : decrypt,
-                  }
-                  this.editor_content.push(decryptVariable);
-                });
-              });
-            });
+            //     element2.scene_body.forEach(element3 => {
+            //       var elements=element3.slugline_htmlcontent
+            //       var decrypt = this.EncryptService.get(environment.wpsEncryptKey,elements);
+            //       var decryptVariable ={
+            //         content : decrypt,
+            //       }
+            //       this.editor_content.push(decryptVariable);
+            //     });
+            //   });
+            // });
 
 
 
 
-            console.log("this is editor content values",this.editor_content)
-            this.editor_content.forEach(element => {
-              // var finaly=element.content.replace(/\/+$/, '');
-              console.log("this is editor content2 in working process",element.content)
+            // console.log("this is editor content values",this.editor_content)
+            // this.editor_content.forEach(element => {
+            //   // var finaly=element.content.replace(/\/+$/, '');
+            //   console.log("this is editor content2 in working process",element.content)
               
-            });
+            // });
             if (count > 0) {
               let dbScenesObject = data.scenesList[count - 1];
               let scenesList;
@@ -401,7 +399,7 @@ export class EditorComponent implements OnInit, AfterViewChecked {
       );
       setTimeout(() => {
           var contents='';
-        if(this.editor_content != []){
+        if(this.editor_content.length > 0){
           for (let index = 0; index < this.editor_content.length-1; index++) {  
             if(index < 27){
               contents += this.editor_content[index].content  
@@ -682,6 +680,7 @@ export class EditorComponent implements OnInit, AfterViewChecked {
     if(!this.firstFileImport) {
       // console.log("firstFileImport", this.firstFileImport);
       StoryeditorComponent.checkScriptFormat(this.editorComponentInstance.editorInstance.quillEditor, 'onSelectionChange', true);
+      this.firstFileImport = true;
     }
   }
   ngOnDestroy() {

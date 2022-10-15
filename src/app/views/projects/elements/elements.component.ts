@@ -205,7 +205,12 @@ test(){
   closeResult = '';
 
   open(newcategory) {
-    this.modalReference = this.modalService.open(newcategory, {ariaLabelledBy: 'modal-basic-title',size: 'md'})
+    this.modalReference = this.modalService.open(newcategory, {
+      ariaLabelledBy: 'modal-basic-title',
+      size: 'md',
+      backdrop:'static',
+      keyboard:false
+    })
     this.modalReference.result.then((result) => {
       this.closeResult = `Closed with: ${result}`;
     }, (reason) => {
@@ -224,7 +229,10 @@ test(){
   }
 
   elementlist(){
-    this.Router.navigateByUrl("/projects/elementlist");
+    // this.Router.navigateByUrl("/projects/elementlist");
+  }
+  close_popup(){
+    this.modalReference.close();
   }
 
 }

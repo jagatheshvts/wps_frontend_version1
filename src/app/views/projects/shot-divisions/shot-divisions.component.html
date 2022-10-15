@@ -249,7 +249,7 @@
                 <label class="listlbl">{{i+1}}</label><span style="display:none">{{list.SLPosition}}</span>
               </div>
               <div class="col-md-2" (click)="EditShotDivision(list)">
-                <label class="listlbl SDdesc">{{list.shotType.ShotDescription}}</label>
+                <label class="listlbl breakLine SDdesc">{{list.shotType.ShotDescription}}</label>
               </div>
               <div class="col-md-1">
                 <button type="button"  class="butcss3" (click)="ViewShotNotes(newshotnotes,i+1,list.shotId,list.shotNotes,list.shotType.ShotDescription)"><mat-icon style="font-size: 12px !important;">done</mat-icon></button>
@@ -306,11 +306,23 @@
                 *ngIf="list.shotType.shottime !== ''">{{list.shotType.shottime}}(m)</label>
               </div>
               <div class="col-md-1" style="text-align: end;">
-                <span class="material-icons" ngbPopover="Delete" triggers="mouseenter:mouseleave"
-                style="color: #808080 !important;" (click)="openshotModal(i)">
+                <span class="material-icons image_color" matTooltip="Delete" matTooltipClass="ttcls"
+                 (click)="openshotModal(i)">
                   delete_forever
                   </span>
               </div>
+              <!-- ADD IMAGE CODE  -->
+
+              <!-- <div class="col-md-1" style="text-align: end;">
+                    <div class="row">
+                      <div class="col-md-6">
+                        <mat-icon class="image_color size_image" style="margin-left: -10px;" matTooltip="List Drive Images" matTooltipClass="ttcls" (click)="image_Remove_Popuop(list)">image</mat-icon>
+                      </div>
+                      <div class="col-md-6">
+                        <mat-icon class="image_color size_image" style="margin-left: -10px;" matTooltip="Add Drive Image" matTooltipClass="ttcls" (click)="image_Open_Popuop(list.shotId,list)">image</mat-icon>
+                      </div>
+                    </div>
+              </div> -->
             </div>
           </div>
         </div>
@@ -434,8 +446,32 @@
 <!---->
 <ng-template #newshotnotes let-modal>
   <div class="modal-header">
-    <h4 class="modal-title" id="modal-basic-title">  <b> SC {{selectedSceneList.scene_heading.numbering}}.{{selectedSlugline.slugline_heading.numbering}} &nbsp; --Shot {{Shot_No}} &nbsp;-- {{shot_Description}}</b> </h4>
-    <button class="btn dots dots_excel" title="Download Excel" style="box-shadow: none;" [matMenuTriggerFor]="menu">ooo</button>
+    <!-- <h4 class="modal-title" id="modal-basic-title">  <b> SL {{selectedSceneList.scene_heading.numbering}}.{{selectedSlugline.slugline_heading.numbering}} </b> </h4> -->
+      <!-- &nbsp; --Shot {{Shot_No}} &nbsp;-- {{shot_Description}}</b> -->
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6">
+          <h4 class="modal-title" id="modal-basic-title">  <b> SL {{selectedSceneList.scene_heading.numbering}}.{{selectedSlugline.slugline_heading.numbering}} </b> </h4>
+        </div>
+        <div class="col-md-6">
+          <div class="container">
+            <div class="row">
+              <div class="col-md-10">
+                <button (click)="exportAsXLSX()" class="btn dots dots_excel but_csd butcss456" title="Download Excel" style="box-shadow: none;float: right;" ><mat-icon class="f_size1" >get_app</mat-icon></button>
+              </div>
+              <div class="col-md-2">
+                <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
+                  <span aria-hidden="true">&times;</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          
+          
+        </div>
+      </div>
+    </div>
+    <!-- <button class="btn dots dots_excel" title="Download Excel" style="box-shadow: none;" [matMenuTriggerFor]="menu">ooo</button>
       <mat-menu #menu="matMenu">
           <button mat-menu-item style="outline: none;" (click)="exportAsXLSX()">
               <mat-icon>download</mat-icon>
@@ -444,7 +480,7 @@
       </mat-menu>
     <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
       <span aria-hidden="true">&times;</span>
-    </button>
+    </button> -->
   </div>
 
   <div class="modal-body centering share-modal">

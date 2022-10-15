@@ -613,7 +613,7 @@ export class ShotlistsummaryComponent implements OnInit {
   selectAllOption() {
     // alert(this.selectAllSlugline);
     setTimeout(() => {
-      
+      var checked = 'index';
       for(let SceneObject of this.scenesList) {
         let SceneBody = SceneObject.scene_body;
         var sl_key = 0;
@@ -624,11 +624,13 @@ export class ShotlistsummaryComponent implements OnInit {
           if(this.selectAllSlugline == true){
             // Define All Sluglines here globaly
             Sluglines.checked = true;            
-            this.shareSlugline(sluglineId,sl_key);
+            console.log("Printing First IF condition Key",sl_key)
+            this.shareSlugline(sluglineId,sl_key,checked);
           } else if(this.selectAllSlugline == false){
             // Define All Sluglines here globaly
             Sluglines.checked = false;            
-            this.shareSlugline(sluglineId,sl_key);
+            console.log("Printing Second IF condition Key",sl_key)
+            this.shareSlugline(sluglineId,sl_key,checked);
           }
 
         }
@@ -638,30 +640,62 @@ export class ShotlistsummaryComponent implements OnInit {
     },100);
   }
 
-  shareSlugline(sluglineId,i) {
+  shareSlugline= async(sluglineId,i,checkeds) => {
 
+    //  WORKING BY HARI
+       var PrntSlugId = document.getElementById('slugline_'+sluglineId);
+       setTimeout(() => {
+        let filterValidate = this.AllSluglines.filter(obj =>{
+          return obj.checked == true
+        }) 
+        this.selectAllSlugline=filterValidate.length == this.AllSluglines.length
+         for(var k=0;k<this.AllSluglines.length;k++){
+          if(this.AllSluglines[k].slugline_heading.numbering == sluglineId){
+            console.log("PRinting delta",this.AllSluglines[k].checked )
+            if(this.AllSluglines[k].checked == true) {
+              PrntSlugId.style.display = 'block' ;      // Remove Class is not working in Print
+            } else {
+              PrntSlugId.style.display = 'none';          // Add Class is not working in Print
+            }
+          }
+         }
 
-     //console.log('Printing AllSluglines: ',sluglineId);
-    var PrntSlugId = document.getElementById('slugline_'+sluglineId);
-    console.log("this is slugline elevations",this.AllSluglines)
-    console.log("this is slugline elevations",PrntSlugId)
-    console.log("this is slugline elevations:",'slugline_'+sluglineId)
-    //console.log('PrntSlugId',PrntSlugId);
-    if (this.AllSluglines) {
-      setTimeout(() => {
-        console.log(this.AllSluglines[i].checked);
-        if(this.AllSluglines[i].checked == true) {
-          //console.log('AllSluglines',this.AllSluglines[i]);
-          PrntSlugId.style.display = 'block';      // Remove Class is not working in Print
-        } else {
-          //console.log('AllSluglines',this.AllSluglines[i]);
-          PrntSlugId.style.display = 'none';          // Add Class is not working in Print
+       }, 300);
+       return false;
+       //OLD CODE FROM OLD EMPLOYEES
+       this.AllSluglines.forEach(element => {
+        if(element.slugline_heading.numbering == sluglineId){
+          console.log("PRinting delta",element.checked )
+          if(element.checked == true) {
+            //console.log('AllSluglines',this.AllSluglines[i]);
+            // console.log("Priniting Statements block")
+            PrntSlugId.style.display = 'block' ;      // Remove Class is not working in Print
+            // PrntSlugId.setAttribute('class','disply_blk')
+          } else {
+            // console.log("Priniting Statements none")
+            //console.log('AllSluglines',this.AllSluglines[i]);
+            PrntSlugId.style.display = 'none';          // Add Class is not working in Print
+          }
         }
-      },100);
-      // console.log(this.AllSluglines[i].breakdown_reset);
-      // this.AllSluglines[i].checked = ! this.AllSluglines[i].checked;
-    }
-
+      });
+      return false;
+       if (this.AllSluglines) {
+         await setTimeout(() => {
+           console.log('this.AllSluglines[i].checked',this.AllSluglines[i]);
+           if(this.AllSluglines[i].checked == true) {
+             //console.log('AllSluglines',this.AllSluglines[i]);
+             console.log("Priniting Statements block")
+             PrntSlugId.style.display = 'block' ;      // Remove Class is not working in Print
+             // PrntSlugId.setAttribute('class','disply_blk')
+           } else {
+             console.log("Priniting Statements none")
+             //console.log('AllSluglines',this.AllSluglines[i]);
+             PrntSlugId.style.display = 'none';          // Add Class is not working in Print
+           }
+         },300);
+         // console.log(this.AllSluglines[i].breakdown_reset);
+         // this.AllSluglines[i].checked = ! this.AllSluglines[i].checked;
+       }
 
 
 

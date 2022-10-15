@@ -70,7 +70,7 @@ export class RegisterComponent implements OnInit {
 
     showBusiness(event): void {
         this.showBusinessName = true;
-        this.form.get("business_name").enable();
+        this.form.get("business_name").disable();
         this.status = !this.status;
         this.status1 = false;
         this.account_type = "B";//Business
@@ -111,7 +111,7 @@ export class RegisterComponent implements OnInit {
     onSubmit() {
       debugger
         this.submitted = true;
-
+        this.form.get("business_name").disable();
         // stop here if form is invalid
         if (this.form.invalid) {
             return;

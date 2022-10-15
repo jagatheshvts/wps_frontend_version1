@@ -1,0 +1,59 @@
+<!-- <p>image-popup works!</p> -->
+<!-- <div> -->
+    <div class="modal-header flex-column" style="border: none;">
+        <!-- <div class="icon-box">
+            <span class="material-icons clear delete_popup_window">clear</span>
+        </div>						
+        <h4 class="modal-title w-100 popup_sure" >Are you sure?</h4>	 -->
+        <button type="button" class="close" aria-label="Close" (click)="close_popup()">&times;</button>
+    </div>
+    <div class="modal-body "  style="border: none;">
+        <!-- <div class="container">
+            <div class="row">
+                <div class="col-md-4">Conten1</div>
+                <div class="col-md-4">Content2</div>
+                <div class="col-md-4">Content3</div>
+            </div>
+        </div> -->
+        <div _ngcontent-qyr-c18="" class="row col-md-12 scroll_view">
+            <div _ngcontent-qyr-c18="" class="col-lg-3 col-md-6 col-sm-6 " *ngFor="let ell of imagesDataFinal" >
+                <div _ngcontent-qyr-c18="" style="border-radius: 5px 5px 5px 5px !important;" class="cards card card-icon-bg card-icon-bg-primary o-hidden mb-3 " >
+                    <!-- <div _ngcontent-qyr-c18="" class="card-body text-center"> -->
+                        <div class="img-col" >
+                            <div class="stretchy-wrapper  imageRatio-0" >
+                                <!-- <mat-icon> category</mat-icon> -->
+                                <img class="image_view" src="http://drive.google.com/uc?export=view&id={{ell.id}}">
+                            </div>
+                        </div>
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-md-1">
+                                <mat-icon class="image_color size_image"  >image</mat-icon>
+                            </div>
+                            <div class="col-md-7 ">
+                                <p class="syniopsis-2 text-truncate-2 name_center" matTooltip="{{ell.name}}">{{ell.name}}</p>
+                            </div>
+                            <div  class="col-md-2 checkbox_style">
+                                <div>
+                                    <span class="material-icons image_color delete_icon_image" matTooltip="Delete" matTooltipClass="ttcls"
+                                    (click)="removeImage(ell.id)">
+                                    delete_forever
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+               
+            </div>
+        
+        </div>
+        <!-- <p class="cont content_popup">Do you really want to delete these  This process cannot be undone.</p> -->
+        <!-- <p>Content</p> -->
+    </div>
+    <div class="modal-footer justify-content-center" style="border: none;">
+        <button type="button" class="btn btn-secondary cancel" data-dismiss="modal" (click)="close_popup()">Cancel</button>
+        <!-- <button type="button" class="btn buton_color" >Add Image</button> -->
+    </div>
+<!-- </div> -->

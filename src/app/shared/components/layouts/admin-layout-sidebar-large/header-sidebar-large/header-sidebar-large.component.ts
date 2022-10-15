@@ -72,27 +72,23 @@ export class HeaderSidebarLargeComponent implements OnInit {
 
     toggelSidebar() {
       const state = this.navService.sidebarState;
-      console.log("this is nav bat=r status",state)
+  
       if (state.childnavOpen && state.sidenavOpen) {
-        console.log("condition1")
         return state.childnavOpen = false;
       }
       if (!state.childnavOpen && state.sidenavOpen) {
-        console.log("condition2")
         return state.sidenavOpen = false;
       }
       // item has child items
-      if (!state.sidenavOpen && !state.childnavOpen
-        && this.navService.selectedItem.type === 'dropDown') {
-          console.log("condition3")
+      if (!state.sidenavOpen && !state.childnavOpen ) {
+        // HIDING CONDITION
+        // this.navService.selectedItem.type === 'dropDown' || this.navService.selectedItem.type === 'link'
+
           state.sidenavOpen = true;
-          setTimeout(() => {
-            state.childnavOpen = true;
-          }, 50);
-        }
+            state.childnavOpen = false;
+      }
         // item has no child items
-        if (state.sidenavOpen== false && !state.childnavOpen==false) {
-        console.log("condition4")
+      if (state.sidenavOpen== false && !state.childnavOpen==false) {
         state.sidenavOpen = true;
       }
       // console.log("this is nav bat=r status",state)

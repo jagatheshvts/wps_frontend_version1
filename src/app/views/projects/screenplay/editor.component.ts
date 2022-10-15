@@ -89,11 +89,15 @@ export class EditorComponent implements OnInit, AfterViewChecked {
         // this.document_name = localStorage.getItem('documentName');
         // this.project_name = localStorage.getItem('projectName'); 
       // },1000);
-
+     
       this.fetchScenes();
       
       
     });
+
+    var proId  = localStorage.getItem('projectId');
+    var docId = localStorage.getItem('documentId');
+    // alert(proId)
     // this.mySubscription = Observable.interval(10000)
     // .subscribe((val) => { this.everyseconds(); });
     
@@ -281,7 +285,7 @@ export class EditorComponent implements OnInit, AfterViewChecked {
         }
       );
 
-     console.log('editer content',this.editorContent);
+    //  console.log('editer content',this.editorContent);
   }
   updateUserChanged(userChangedContent: boolean) {
     //console.log("updateUserChanged called");
@@ -549,6 +553,7 @@ export class EditorComponent implements OnInit, AfterViewChecked {
     if(!this.firstFileImport) {
       // console.log("firstFileImport", this.firstFileImport);
       StoryeditorComponent.checkScriptFormat(this.editorComponentInstance.editorInstance.quillEditor, 'onSelectionChange', true);
+      this.firstFileImport = true;
     }
   }
   ngOnDestroy() {

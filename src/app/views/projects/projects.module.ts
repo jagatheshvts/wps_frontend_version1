@@ -69,6 +69,7 @@ import { SatPopoverModule } from '@ncstate/sat-popover';
 import { CallsheetComponent } from './callsheet/callsheet.component';
 import { CallsheetTemplateComponent } from './callsheet/callsheet-template/callsheet-template.component';
 import { CallsheetPopupComponent } from './shooting-schedule/callsheet-popup/callsheet-popup.component';
+import {CallsheetPopupComponentTemp} from './callsheet/callsheet-popup/callsheet-popup.component'
 import { TempcallsheetComponent } from './shooting-schedule/tempcallsheet/tempcallsheet.component';
 import { RemoveProjectComponent } from './remove-project/remove-project.component';
 import { SendOtpComponent } from './send-otp/send-otp.component';
@@ -81,6 +82,10 @@ import { InviteUserComponent } from './invite-user/invite-user.component';
 import { BusinessSettingsComponent } from './business-settings/business-settings.component';
 import { IndexingComponent } from './indexing/indexing.component';
 import { ShotTakesComponent } from './shot-takes/shot-takes.component';
+import { ImagePopupComponent } from './shot-divisions/image-popup/image-popup.component';
+import { DriveImageRemovePopupComponent } from './shot-divisions/drive-image-remove-popup/drive-image-remove-popup.component';
+import { CallsheetdateComponent } from './callsheet/callsheetdate/callsheetdate.component';
+import { ScriptnavigationComponent } from './scriptnavigation/scriptnavigation.component';
 //import { MatMomentDateModule } from "@angular/material-moment-adapter";
 // import { BreakdownsummaryComponent } from './breakdownsummary/breakdownsummary.component';
 // import { CeilPipe } from '../../../app/ceil.pipe';
@@ -97,7 +102,7 @@ import { ShotTakesComponent } from './shot-takes/shot-takes.component';
      ElementsComponent, ProjectModalComponent,
       ProjectdashboardComponent, DocumentsComponent,
       ShotDivisionsComponent, ShotpopupComponent, ElementPopupComponent,
-      BreakdownComponent, ShootingModalComponent, SortPipe, BreakdownsummaryComponent, CrewlistComponent, ShootingPopupComponent, SluglineClonePopupComponent, BudgetPlanningComponent, PlanningPopupComponent, AssignLocationComponent, ShootLocationsComponent, CharactercastComponent, EditCategoryPopoverComponent, ShotlistsummaryComponent, CallsheetComponent, CallsheetTemplateComponent, CallsheetPopupComponent, TempcallsheetComponent, RemoveProjectComponent, SendOtpComponent, CloneDocumentComponent, RoleComponent, AddroleComponent, TakenotesComponent, TakenotesPopupComponent,InviteUserComponent, BusinessSettingsComponent, IndexingComponent, ShotTakesComponent],
+      BreakdownComponent, ShootingModalComponent, SortPipe, BreakdownsummaryComponent, CrewlistComponent, ShootingPopupComponent, SluglineClonePopupComponent, BudgetPlanningComponent, PlanningPopupComponent, AssignLocationComponent, ShootLocationsComponent, CharactercastComponent, EditCategoryPopoverComponent, ShotlistsummaryComponent, CallsheetComponent, CallsheetTemplateComponent, CallsheetPopupComponent,CallsheetPopupComponentTemp, TempcallsheetComponent, RemoveProjectComponent, SendOtpComponent, CloneDocumentComponent, RoleComponent, AddroleComponent, TakenotesComponent, TakenotesPopupComponent,InviteUserComponent, BusinessSettingsComponent, IndexingComponent, ShotTakesComponent,ImagePopupComponent,DriveImageRemovePopupComponent, CallsheetdateComponent, ScriptnavigationComponent, ],
 
 
   // @NgModule({

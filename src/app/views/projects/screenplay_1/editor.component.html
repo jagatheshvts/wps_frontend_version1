@@ -42,7 +42,7 @@
         </div>
     </div>
 </div>
-<div class="p-4 screenplayDiv"  (window:scroll)="lazyLoading($event)" >
+<div class="p-4 screenplayDiv"   >
     <div class="container" (window:beforeunload)="doBeforeUnload()" >
         <app-storyeditor *ngIf="loadEditor" [scenesObject]="scenesList" [projectId]="project_id" [documentId]="document_id" [screenplayId]="screenplay_id" [editorContent]="editorContent" [editorContent1]="editor_content" (userChangedContent)="updateUserChanged($event)" (contentChanged)="saveScenes($event)" (fileImportSelected)="fileImportSelected($event)" (revisionclicked)="openrevision($event)"></app-storyeditor>
     </div>
@@ -51,3 +51,8 @@
         </div>
     </div>
 </div>
+<!-- LAZY LOADING SCROL EVENT START  -->
+
+<!-- (window:scroll)="lazyLoading($event)" -->
+
+<!-- LAZY LOADING SCROL EVENT END  -->

@@ -18,7 +18,7 @@ import { ToastrService } from 'ngx-toastr';
   encapsulation: ViewEncapsulation.None
 })
 export class IndexingComponent implements OnInit {
-
+  // THIS FULL COMPONENT WORKING  BY HARIPRASATH
   @ViewChild('LastIndexChange') LastIndexChange:ElementRef
   @ViewChild('sluglineContentView') sluglineContentView:ElementRef
 
@@ -76,16 +76,18 @@ export class IndexingComponent implements OnInit {
     this.project_id = localStorage.getItem('projectId');
     this.document_id=localStorage.getItem('documentId');
     this.project_name = localStorage.getItem('projectName'); 
-    this.document_name = localStorage.getItem('documentName');
-    this.navigationService.publishNavigationChange(this.project_id, this.document_id);
+    setTimeout(() => {
+      this.document_name = localStorage.getItem('documentName');
+    }, 700);
+    this.navigationService.publishNavigationChange('this.project_id', this.document_id);
     this.moduleInnerLoading = true;
     this.fetchDocumentById();
-    setTimeout(() => {
-      var pwd ="Green$$$999"
-      var ans=this.encrypted.set(environment.wpsEncryptKey,pwd);
-      console.log("Praveen Password",ans);
+    // setTimeout(() => {
+    //   var pwd ="Green$$$999"
+    //   var ans=this.encrypted.set(environment.wpsEncryptKey,pwd);
+    //   console.log("Praveen Password",ans);
       
-    }, 200);
+    // }, 200);
     // this.getAllUsersFromAdminLogin();
   }
 
@@ -230,13 +232,13 @@ export class IndexingComponent implements OnInit {
         var decrypt =this.encrypted.get(environment.wpsEncryptKey,element.slugline_synopsis.content.en)
         element.decrypt_synopsis =decrypt
       }
-      var charecter
-      if(element.slugline_locations != []){
-        element.slugline_locations.forEach(element => {
-          charecter = element+','
-        });
-      }
-      element.character_Notarray=charecter;
+      // var charecter
+      // if(element.slugline_locations != []){
+      //   element.slugline_locations.forEach(element => {
+      //     charecter = element+','
+      //   });
+      // }
+      // element.character_Notarray=charecter;
     });
   }
   @ViewChild(CdkDropListGroup) listGroup: CdkDropListGroup<CdkDropList>;
@@ -303,26 +305,29 @@ export class IndexingComponent implements OnInit {
     // console.log('this is next index',this.targetIndex+1)
     // console.log('this is slugline list length',this.sluglinesList.length)
     if(this.targetIndex-1 == -1){
-
+      console.log("En1")
       this.sluglinesList[this.targetIndex].sceneNo=this.sluglinesList[this.targetIndex+1].sceneNo;
-
+      
     }else if(this.sluglinesList.length == this.targetIndex+1){
-
+      console.log("Single")
     }
     else {
-    this.Global_previousIndexSceneNumber=this.sluglinesList[this.targetIndex-1].sceneNo;
-    this.Global_nextIndexSceneNumber=this.sluglinesList[this.targetIndex+1].sceneNo;
-    this.Global_targetIndexSceneNumber=this.sluglinesList[this.targetIndex].sceneNo;
-    
+      console.log("En2")
+      this.Global_previousIndexSceneNumber=this.sluglinesList[this.targetIndex-1].sceneNo;
+      this.Global_nextIndexSceneNumber=this.sluglinesList[this.targetIndex+1].sceneNo;
+      this.Global_targetIndexSceneNumber=this.sluglinesList[this.targetIndex].sceneNo;
+      
     var previousIndexSceneNumber=this.sluglinesList[this.targetIndex-1].sceneNo;
     var nextIndexSceneNumber=this.sluglinesList[this.targetIndex+1].sceneNo;
     var targetIndexSceneNumber=this.sluglinesList[this.targetIndex].sceneNo;
-
-        if(this.sourceIndex!=this.targetIndex){
-            if(previousIndexSceneNumber==nextIndexSceneNumber){
+    
+    if(this.sourceIndex!=this.targetIndex){
+      if(previousIndexSceneNumber==nextIndexSceneNumber){
+              console.log("En3")
               this.sluglinesList[this.targetIndex].sceneNo=this.sluglinesList[this.targetIndex-1].sceneNo;
             }else{
-                if(targetIndexSceneNumber==previousIndexSceneNumber){
+              if(targetIndexSceneNumber==previousIndexSceneNumber){
+                  console.log("En4")
                   this.targetSc='';
                   this.previousSc='';
                   this.nextSc='';
@@ -332,6 +337,7 @@ export class IndexingComponent implements OnInit {
                   this.cancelButton=false;
                   this.nextButton=true;
                 }else{
+                  console.log("En5")
                   this.targetSc='';
                   this.previousSc='';
                   this.nextSc='';
@@ -353,23 +359,21 @@ export class IndexingComponent implements OnInit {
     
   }
   nextScene=()=>{
-   
-    this.sluglinesList[this.targetIndex].sceneNo = this.Global_nextIndexSceneNumber;
-    this.toastr.success("Success",'Update Success',{timeOut : 3000, closeButton: true, progressBar: true})
+  this.sluglinesList[this.targetIndex].sceneNo = this.Global_nextIndexSceneNumber;
+  this.toastr.success("Success",'Update Success!',{timeOut : 3000, closeButton: true, progressBar: true})
+  console.log("Printing statements1",this.sluglinesList)
     this.modalReference1.close();
 
   }
   currentScene=()=>{
-    
   this.sluglinesList[this.targetIndex].sceneNo = this.Global_targetIndexSceneNumber;
-  this.toastr.success("Success",'Update Success',{timeOut : 3000, closeButton: true, progressBar: true})
+  this.toastr.success("Success",'Update Success!',{timeOut : 3000, closeButton: true, progressBar: true})
   this.modalReference1.close();
 
   }
   previousScene=()=>{
-    
   this.sluglinesList[this.targetIndex].sceneNo = this.Global_previousIndexSceneNumber;
-  this.toastr.success("Success",'Update Success',{timeOut : 3000, closeButton: true, progressBar: true})
+  this.toastr.success("Success",'Update Success!',{timeOut : 3000, closeButton: true, progressBar: true})
   this.modalReference1.close();
 
   }
@@ -434,16 +438,19 @@ export class IndexingComponent implements OnInit {
 
 
   save(){
-    this.moduleInnerLoading = true;
-    console.log("this is loaded document data",this.documentData)
+    // this.moduleInnerLoading = true;
     this.sluglinesListTemp=[];
     var i=1;
     this.sluglinesList.forEach(element => {
       element.slugline_heading.numbering=i;
       i++;
     });
+    console.log("this is loaded document data",this.documentData)
+    console.log("this is loaded document data",this.sluglinesList)
+
+    // return false;
     var finalIndex=0;
-    for(let i=1;i<this.documentData.length;i++){
+    for(let i=1;i<=this.documentData.length;i++){
       var differentSceneSplit=[];
 
       this.sluglinesList.forEach(element => {
@@ -452,10 +459,13 @@ export class IndexingComponent implements OnInit {
         }
       });
       this.documentData[finalIndex].scene_body = differentSceneSplit;
+      console.log("Printing details 2",differentSceneSplit)
       finalIndex++;
     }
-    let finalSluglinesChange=this.encryptSliglines(this.documentData);
+
     console.log("loaded document data",this.documentData)
+    // return false;
+    let finalSluglinesChange=this.encryptSliglines(this.documentData);
     console.log("This is final output",finalSluglinesChange)
     // return false;
       this.projectService.updateSluglineNumbersIndexing(this.document_id,finalSluglinesChange)

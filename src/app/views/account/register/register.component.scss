@@ -592,7 +592,7 @@ body {
 .logo{
   image-rendering: -webkit-optimize-contrast;
   width: 55%;
-  margin: 15px 5px;
+  // margin: 15px 5px;
 }
 
 
@@ -603,8 +603,48 @@ body {
   padding: 1px 4px 0px 0px;
 }
 .logo_Web{
-  height: 20px;
+  // height: 20px;
+  // padding: 0px;
+  // margin: 11px 0px 0px 0px;
+  width: 100%;
+}
+// .bgcolor_change{
+//   background-color: #3e424e ;
+// }
+// .bgcolor_change_inside{
+//   background-color: #f0f1f3;
+// }
+.hed_ing{
+  background: #3e424e;
+  transition: all 0.5s;
+  z-index: 997;
+  height: 86px;
+}
+@media (min-width: 1024px) {
+  #hero {
+    background-attachment: fixed;
+  }
+  #register_Details .container-fluid{
+    background-color: #3e424e;
+    padding-left: 95px;
+    padding-right: 100px;
+  }
+}
+@media (max-width :1024px){
+  #register_Details .container-fluid{
+    background-color: #3e424e;
+  }
+}
+.img-fluid{
+  margin-bottom: 0px;
+}
+.logo{
+  margin: 7px 0px 0px 0px;
+  width: 80%;
+}
+.logo_Web{
+  height: 60px;
   padding: 0px;
-  margin: 11px 0px 0px 0px;
+  // margin: 11px 0px 0px 0px;
   width: 100%;
 }

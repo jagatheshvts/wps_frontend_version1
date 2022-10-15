@@ -30,7 +30,7 @@ export class RevisionModalComponent implements OnInit {
   revisionContent = [];
   currentElementHTML: string;
   selectedRevisionId: string;
-
+  oldSelectedContent : any;
 //   revisionlist = [
 
 //     { revision: 'Lorem ipsum, dolor sit amet consectetur adipisicing elit', check : 'false' },
@@ -179,6 +179,26 @@ export class RevisionModalComponent implements OnInit {
     } else {
       //No revision list, insert content as new and update new revision id in screenplay collection and update content in editor
       console.log("New Insert Revision Content:", this.selectedcontent);        
+      console.log("New Insert Second Data",this.sluglineDivList);      
+      if(this.oldSelectedContent != this.selectedcontent){
+        var sluglineDivList1 = 
+          {
+            "div_id": this.divId,
+            "type": "action",
+            "lang": "en",
+            "charset": "utf8",
+            "dir": "ltr",
+            "omitted": false,
+            "locked": false,
+            "content": {
+                "en": this.oldSelectedContent
+            }
+          }
+        
+        this.sluglineDivList.push(sluglineDivList1)
+      }
+      console.log("Printig Old Data",this.sluglineDivList)
+      // return false;  
           this.projectService.saveRevision(this.projectId, this.documentId, this.sluglineId, this.divId, this.sluglineDivList)
           .subscribe(
               data => {
@@ -237,6 +257,7 @@ fetchRevision() {
                       this.selectedRevision_id = this.selectedRevisionId;
                       checked = true;
                       this.selectedcontent = revisionObject['content']['en'];
+                      this.oldSelectedContent = revisionObject['content']['en'];
                       this.selectedindex = index;
                     }
                     this.revisionContent.push (
@@ -253,6 +274,7 @@ fetchRevision() {
 
             } else {
               this.selectedcontent = this.currentElementHTML;
+              this.oldSelectedContent = this.currentElementHTML
             }
         }
 

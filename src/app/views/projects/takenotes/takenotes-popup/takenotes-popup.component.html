@@ -68,8 +68,11 @@
             <td mat-cell *matCellDef="let element"> {{element.setting}} </td>
           </ng-container>
 
-          <ng-container matColumnDef="location">
-            <td mat-cell *matCellDef="let element"><span class="material-icons" style="font-size: 18px; padding: 2px 4px 0px 0px;">location_on</span> {{element.location}} </td>
+          <!-- <ng-container  matColumnDef="location">
+            <td mat-cell *matCellDef="let element"><span class="material-icons" style="font-size: 18px; padding: 2px 4px 0px 0px;">location_on</span> <span *ngIf="element.location != '' ">{{element.location}}</span> <span *ngIf="element.location = '' ">No Location</span> </td>
+          </ng-container> -->
+          <ng-container  matColumnDef="location">
+            <td mat-cell *matCellDef="let element"><span class="material-icons" style="font-size: 18px; padding: 2px 4px 0px 0px;">location_on</span> No Location </td>
           </ng-container>
       
       

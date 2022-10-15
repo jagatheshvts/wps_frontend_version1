@@ -1,0 +1,271 @@
+<div id="myModal">
+    <div class="modal-header planning-header">
+        <div class="container-fluid" >
+          <div class="col-md-12 row" >
+            <div class="col-md-4" >
+                <h4 class="text-bold-md text-center" >Production Officessss</h4>
+                <div class="row border-black">
+                    <div class="col-md-12 border-black-bottom">Phone: </div>  
+                    <div class="col-md-12">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="">Director</div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="text-bold">Barath Neelakandan</div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="">1st AD</div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="text-bold">Swathi</div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="">Associate Producer</div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="text-bold"></div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="">UPM</div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="text-bold"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="col-md-4 m-t-30" >
+              <h1 class="text-center text-bold text-uppercase">{{document_name}}</h1>
+              <div class="cntr_box" >7:00 AM</div>
+            </div>
+            <div class="col-md-4">
+                <h3 class="text-center text-bold">CALL SHEET</h3>
+                <div class="row border-black">
+                    <div class="col-md-12 border-black-bottom">Date: <span class="text-bold font-18">Thursday Aug 6, 2020</span></div>                    
+                    <!-- <span>Date: {{AssignedData.date}}</span> -->
+                    <div class="col-md-12">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="">Day 1 of </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="">Breakfast: <span class="text-bold">6:20 AM</span> </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-5">
+                                <div class="">Shooting Call:</div>
+                            </div>
+                            <div class="col-md-7">
+                                <div class="text-bold">8:00 AM </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-5">
+                                <div class="">1st Meal:</div>
+                            </div>
+                            <div class="col-md-7">
+                                <div class="text-bold">1:00 PM to 1:30 PM </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-5">
+                                <div class="">2nd Meal:</div>
+                            </div>
+                            <div class="col-md-7">
+                                <div class="text-bold">7:00 PM to 7:30 PM </div>
+                            </div>
+                        </div>
+                        <div class="row border-black-bottom">
+                            <div class="col-md-5">
+                                <div class="">Wrap:</div>
+                            </div>
+                            <div class="col-md-7">
+                                <div class="text-bold">7:00 PM</div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-2">
+                                <div class="">Weather:</div>
+                            </div>
+                            <div class="col-md-10">
+                                <div class=""></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+          </div>
+        </div>
+        
+    </div>
+    <div class="modal-body">
+      <div class="container-fluid" >
+        <div class="col-md-12 row" >
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Scene #</th>
+                        <th>Sets & Descriptions</th>
+                        <th>Cast</th>
+                        <th>D/N-SD</th>
+                        <th>Pages</th>
+                        <th>Location / Notes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let Shotlist of ShotlistPerDay; let ShtIndx = index">
+                        <td>{{Shotlist.numbering}}</td>
+                        <td class="text-left text-capitalize">{{Shotlist.context}} {{Shotlist.setting}} {{Shotlist.sequence}}</td>
+                        <td>{{Shotlist.castid}}</td>
+                        <td>Day - 1</td>
+                        <td>{{Shotlist.pages}}</td>
+                        <td>The Park</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+        </div>
+        
+        <div class="col-md-12 row">
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Id</th>
+                        <th>Cast</th>
+                        <th>Character</th>
+                        <th>Status</th>
+                        <th>Pickup</th>
+                        <th>Arrive</th>
+                        <th>Block</th>
+                        <th>MU/Ward</th>
+                        <th>Set</th>
+                        <th>Remarks</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let TodayCharacters of CallSheetCharactersToday; let i = index;">
+                        <td>{{i + 1}}</td>
+                        <td class="text-left text-capitalize"></td>
+                        <td class="text-left text-capitalize">{{TodayCharacters}}</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="col-md-12 row">
+            <table class="table table-bordered col-md-6">
+                <thead>
+                    <tr>
+                        <th colspan="5" class="text-center">Background & Atmosphere</th>
+                    </tr>
+                    <tr>
+                        <th>#</th>
+                        <th>Description</th>
+                        <th>Report</th>
+                        <th>Set Call</th>
+                        <th>Scenes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr >
+                        <td>3</td>
+                        <td>Curious Onlookers</td>
+                        <td>10:00 AM</td>
+                        <td>11:30 AM</td>
+                        <td>12</td>
+                    </tr>
+                </tbody>
+            </table>
+            <table class="table table-bordered col-md-6">
+                <thead>
+                    <tr>
+                        <th colspan="2" class="text-center">Special Instructions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="text-left text-bold" style="width:100px;">SET DRESSING: </td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td class="text-left text-bold">PROPS: </td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td class="text-left text-bold">MAKEUP/HAIR: </td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td class="text-left text-bold">WARDROBE: </td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td class="text-left text-bold">SFX: </td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td class="text-left text-bold">CAMERA: </td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td class="text-left text-bold">GRIP ELECTRIC: </td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td class="text-left text-bold">SOUND: </td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td class="text-left text-bold">LOCATION: </td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td class="text-left text-bold">VECHILES: </td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td class="text-left text-bold">STUNTS: </td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td class="text-left text-bold">ANIMALS: </td>
+                        <td></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="col-md-12 row">
+          <div class="col-md-3" ></div>
+          <div class="col-md-9 text-right" >
+            <!-- <label class="font-lg text-bold"><span class="font-12 text-bold">TOTAL PRICE: </span>  ${{TotalPrice | number: '1.2-2'}}</label> -->
+        </div>
+    </div>
+</div>
+<div class="modal-footer">
+  <div class="container-fluid">
+    <div class="col-md-12 row" style="font-size: 12px;" >
+      <div class="col-md-3"></div>
+      <div class="col-md-9 text-right no-padding">
+        <!-- <button type="button" class="butcss1 letter-spacing-md" (click)="SavePlanning()"> CONFIRM PLANNING </button> -->
+      </div>
+    </div>
+  </div>
+</div>
+        

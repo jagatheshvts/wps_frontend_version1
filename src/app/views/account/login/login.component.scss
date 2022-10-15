@@ -4,7 +4,9 @@
   border-radius: 0px !important;
 }
 
-
+// body{
+//   background-color: #3e424e ;
+// }
 // .card {
 //     border-radius: 10px;
 //     box-shadow: 0 4px 20px 1px rgba(0, 0, 0, 0.06), 0 1px 4px rgba(0, 0, 0, 0.08);
@@ -92,15 +94,16 @@ header.heading-colour {
     justify-content: center;
 }
 
-.logo{
-  image-rendering: -webkit-optimize-contrast;
-  width: 35%;
-  margin: 15px 5px;
-}
+// .logo{
+//   image-rendering: -webkit-optimize-contrast;
+//   width: 35%;
+//   // margin: 15px 5px;
+// }
 
 .back{
   font-size: 13px;
   font-weight: bolder;
+  // color: #f0f1f3;
   color: #0095fc;
   padding: 1px 4px 0px 0px;
 }
@@ -124,15 +127,63 @@ input[type=number] {
     padding: 10px;   
     font-size: 12px;
 }
-
+.text-left{
+  background-color: #3e424e !important ;
+}
 .resendbtn a {
     color: #663399;
     text-decoration: underline;
 }
 
+// .logo_Web{
+//   // height: 20px;
+//   // padding: 0px;
+//   // margin: 11px 0px 0px 0px;
+//   width: 100%;
+// }
+// .bgcolor_change{
+//   background-color: #3e424e ;
+// }
+// .bgcolor_change_inside{
+//   background-color: #f0f1f3;
+// }
+// .logo_Web{
+//   height: 60px;
+//   padding: 0px;
+//   margin: 11px 0px 0px 0px;
+//   width: 100%;
+// }
+.logo1{
+  margin: 7px 0px 0px 0px;
+  width: 80%;
+}
+.img-fluid{
+  margin-bottom: 0px;
+}
 .logo_Web{
-  height: 20px;
+  height: 60px;
   padding: 0px;
-  margin: 11px 0px 0px 0px;
+  // margin: 11px 0px 0px 0px;
   width: 100%;
+}
+@media (min-width: 1024px) {
+  #hero {
+    background-attachment: fixed;
+  }
+  #login_Details .container-fluid{
+    background-color: #3e424e;
+    padding-left: 95px;
+    padding-right: 100px;
+  }
+}
+@media (max-width :1024px){
+  #login_Details .container-fluid{
+    background-color: #3e424e;
+  }
+}
+.hed_ing{
+  background: #3e424e;
+  transition: all 0.5s;
+  z-index: 997;
+  height: 86px;
 }

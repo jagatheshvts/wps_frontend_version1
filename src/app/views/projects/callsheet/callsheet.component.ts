@@ -3,7 +3,8 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { NavigationService, IMenuItem, IChildItem } from '@app/shared/services/navigation.service';
 import { ShootingScheduleService } from '@app/shared/services/shooting-schedule.service';
 import {CallsheetTemplateComponent} from './callsheet-template/callsheet-template.component';
-
+import {CallsheetPopupComponentTemp}from '../callsheet/callsheet-popup/callsheet-popup.component'
+import {CallsheetdateComponent} from '../callsheet/callsheetdate/callsheetdate.component'
 @Component({
   selector: 'app-callsheet',
   templateUrl: './callsheet.component.html',
@@ -42,6 +43,7 @@ export class CallsheetComponent implements OnInit {
 
   // FETCH DAYS AND RECORDS RELATED TO THE DAY (ONLY ASSIGNED DAYS)
   findShootingSchedule() {
+    this.assignedDays = [];
     this.moduleInnerLoading = true;
     this.shootingScheduleService.fetchshootingschedulebyid(this.document_id)
       .subscribe(
@@ -55,8 +57,10 @@ export class CallsheetComponent implements OnInit {
             data.response.assigned.forEach(element => {
               this.assignedDays.push(element);
             });
-
-
+            console.log("Printing Details on this images",this.assignedDays)
+            this.assignedDays.reverse();
+            
+            console.log("Printing Details on this images",this.assignedDays)
           }
         });
 
@@ -78,14 +82,30 @@ export class CallsheetComponent implements OnInit {
 
   // OPEN CALL SHEET TEMPLATE SCREEN
   open_template(currentDayData) {
-    const modalRef = this.modalService.open(CallsheetTemplateComponent, { ariaLabelledBy: 'modal-basic-title', size: 'xl' })
+    console.log("Printing Cant your working style",currentDayData)
+    const modalRef = this.modalService.open(CallsheetPopupComponentTemp, 
+      { 
+        ariaLabelledBy: 'modal-basic-title',
+        size: 'xl'
+      })
     // modalRef.componentInstance.slugline_id = slugline_id;
     modalRef.componentInstance.DayId = currentDayData.id;
     modalRef.componentInstance.AssignedData = currentDayData;
+    modalRef.componentInstance.DayDate = currentDayData.date;
     modalRef.componentInstance.DocShootingSchedule = this.DocShootingSchedule.ShootingScheduleList;
     modalRef.result.then((result) => {
+      this.findShootingSchedule();
     });
 
+  }
+
+  assignDate(week){
+    //CallsheetdateComponent
+    const modelReference = this.modalService.open(CallsheetdateComponent,{
+      ariaDescribedBy : 'modal-basic-title',
+      size : 'md'
+    })
+    modelReference.componentInstance.dayWiseData = week;
   }
 
 }

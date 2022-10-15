@@ -137,7 +137,13 @@ export class ElementPopupComponent implements OnInit {
         // console.log("Printing Crewlist:", data.response.crewlist);
         this.scenesList = data.response.scenesList;
         
-        this.masterElements=data.response.breakdown_categories
+        this.masterElements=data.response.breakdown_categories;
+        console.log("Printig categories1",this.masterElements)
+        // var items = ['hariprasath','réservé', 'premier', 'communiqué', 'café', 'adieu', 'éclair'];
+        this.masterElements.sort(function (a, b) {
+          return a.name.localeCompare(b.name); //using String.prototype.localCompare()
+        });
+        console.log("Printig categories2",this.masterElements)
         let allCharacters = [];
         let allCharArry = [];
 
@@ -166,7 +172,7 @@ export class ElementPopupComponent implements OnInit {
     if(this.selectedTagCategory.name == "Character") {
       // CHECK IF SELECTED CHARACTER EXISTS IN ALL CHARACTERS
       // var FoundCharacters = this.Finalcharacters.find(x => x.character == SelectedElementName.toLowerCase());
-      
+      console.log("Printing selected slugline charecters",this.selectedSluglineCharacters)
       // CHECK IF SELECTED CHARACTER EXISTS IN CURRENT SLUGLINE CHARACTERS
       var FoundCharacters = this.selectedSluglineCharacters.find(x => x == SelectedElementName.toLowerCase());
 

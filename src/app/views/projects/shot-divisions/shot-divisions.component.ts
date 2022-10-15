@@ -25,6 +25,7 @@ import { DomSanitizer } from "@angular/platform-browser";
 import { ToastrService } from "ngx-toastr";
 import * as uuid from "uuid";
 import { ShotpopupComponent } from "../shot-divisions/shotpopup/shotpopup.component";
+import {ImagePopupComponent} from "./image-popup/image-popup.component"
 import { ShotDivisonService } from "@app/shared/services/shotdivision.service";
 import {
   CdkDragDrop,
@@ -50,6 +51,7 @@ import {
   IChildItem,
 } from "@app/shared/services/navigation.service";
 import { ShootingScheduleService } from "@app/shared/services/shooting-schedule.service";
+import { DriveImageRemovePopupComponent } from "./drive-image-remove-popup/drive-image-remove-popup.component";
 
 var classname = [document.getElementsByClassName("cs_title")];
 
@@ -831,6 +833,7 @@ console.log("this is slugarra",AllShotdivisionDetails)
           this.selectedSluglineContent = this.sanitized.bypassSecurityTrustHtml(
             this.selectedSluglineContent
           );
+          console.log("Printing html cointent",this.selectedSluglineContent)
           //Removing Header div from html content
           // setTimeout(() => {
            
@@ -859,6 +862,8 @@ console.log("this is slugarra",AllShotdivisionDetails)
         }
       }
     });
+    console.log("Printing html cointent",this.selectedSluglineContent)
+
   }
 
   prevSlugline() {
@@ -880,7 +885,7 @@ console.log("this is slugarra",AllShotdivisionDetails)
       slugline_shotdivisions_htmlcontent
     );
     el.querySelectorAll("div").forEach(function (item, index) {
-      if (item.className == "divblottype_0") {
+      if (item.className == "divblottype_0" ||item.className == "divblottype_9") {
         parentObject.removedHeaderHtml = item.outerHTML;
         item.parentNode.removeChild(item);
       } else if (item.className == "divblottype_7") {
@@ -926,7 +931,12 @@ console.log("this is slugarra",AllShotdivisionDetails)
         this.selectedSluglineContent = this.removeHeaderDiv(
           this.selectedSlugline["slugline_shotdivisions_htmlcontent"]
         );
-
+        var innerHTML = this.EncryptService.get(
+          environment.wpsEncryptKey,
+          this.selectedSlugline["slugline_shotdivisions_htmlcontent"]
+        );
+          console.log("Different datas",this.selectedSluglineContent)
+          console.log("Different datas123",innerHTML)
         this.get_div_ids(this.selectedSluglineContent);
 
   
@@ -1150,7 +1160,7 @@ get_div_ids(obj)
         }
       }
 
-      console.log('start container',range.startContainer);
+      // console.log('start container',range.startContainer);
     
      
       if (isReCalculate) return;
@@ -2366,6 +2376,43 @@ get_div_ids(obj)
   //       // this.loading = false;
   //     });
   // }
+  image_Open_Popuop(shotId,listOfShotlist){
+    // console.log('this.listviewlines',this.listviewlines)
+   console.log("this is information of the elememnt",listOfShotlist)
+   const modelreference = this.modalService.open(ImagePopupComponent,{
+        ariaLabelledBy: "modal-basic-title",
+        windowClass:'popup',
+        size: "lg",
+      });
+   modelreference.componentInstance.sluglineId = this.selectedSlugline["slugline_id"];
+   modelreference.componentInstance.shotId = shotId;
+   if(listOfShotlist.driveImageIds){
+    modelreference.componentInstance.driveImageIds = listOfShotlist.driveImageIds;
+   }
+   modelreference.result.then(result =>{
+    if(result == true){
+      this.GetSceneInfo(this.testindex);
+    }
+  })
+  }
+  image_Remove_Popuop(list){
+    // alert();
+
+    const modelreference1 = this.modalService.open(DriveImageRemovePopupComponent,{
+      ariaLabelledBy: "modal-basic-title",
+      windowClass:'popup',
+      size: "lg",
+    })
+    modelreference1.componentInstance.sluglineId = this.selectedSlugline["slugline_id"];
+    modelreference1.componentInstance.shotList = list;
+
+    modelreference1.result.then(result=>{
+      if(result == true){
+        this.GetSceneInfo(this.testindex);
+      }
+    })
+
+  }
 }
 
 export class NgbdModalBasic {
@@ -2390,4 +2437,6 @@ export class NgbdModalBasic {
       return `with: ${reason}`;
     }
   }
+
+ 
 }

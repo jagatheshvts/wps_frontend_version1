@@ -122,6 +122,35 @@ updateCallSheetData(projectId, documentId, userId, dayId, callSheetData, updType
   }));
 }
 
+//FILTER BY GROUP LOCTION WORKING BY HARI
+  shootingschedulefilterbyid(documentid,locationType,locationName){
+    // console.log("Printing value",filterdata)
+    return this.http.get<any>(`${environment.apiUrl}/shootingschedule/shootingschedulefilterbyid?documentId=`+documentid + `&locationType=` + locationType + `&locationName=` + locationName)
+    .pipe(map(responce =>{
+      return responce;
+    }));
+  }
 
+  shootingScheduleUpdateUnAssigned(documentId,updateAssigned,sluglineNumber){
+    return this.http.put<any>(`${environment.apiUrl}/shootingschedule/shootingScheduleUpdateUnAssigned`,{documentId:documentId,updateAssigned:updateAssigned,sluglineNumber:sluglineNumber})
+    .pipe(map(responce =>{
+      return responce;
+    }));
+  }
 
+  shootinigScheduleWithGroupBy(documentId,assigenedData,sluglineData){
+    return this.http.put<any>(`${environment.apiUrl}/shootingschedule/shootinigScheduleWithGroupBy`,{documentId:documentId,assigenedData:assigenedData,sluglineData:sluglineData})
+    .pipe(map(responce =>{
+      return responce;
+    }));
+  }
+
+  //NEWLY ADDED A CALL SHEET TYPE CALL SHEET PAGE
+  updateAssignedDataCallsheetType(documentId,assignData){
+    return this.http.post<any>(`${environment.apiUrl}/shootingschedule/updateAssignedDataCallsheetType`,{documentId:documentId,assignData:assignData})
+    .pipe(map(responce =>{
+      return responce;
+    }))
+
+  }
 }

@@ -67,7 +67,7 @@ export class AuthService {
 
         return this.http.post<any>(`${environment.apiUrl}/auth/loginWithOTP`, { email: email, password: password, otp: otp })
         .pipe(map(responseData => {
-            //console.log(responseData);
+            console.log(responseData);
             if(responseData.success) {
                 var sessionUser: User = {
                     id: responseData.user._id,

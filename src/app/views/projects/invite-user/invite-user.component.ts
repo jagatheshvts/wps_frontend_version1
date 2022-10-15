@@ -11,6 +11,7 @@ import { concatMapTo } from 'rxjs/operators';
   styleUrls: ['./invite-user.component.scss']
 })
 export class InviteUserComponent implements OnInit {
+  //THIS FULL COMPONENT WORKING BY HARI
 
   // toppings = new FormControl();
   inviteUserDetails:FormGroup;
@@ -332,6 +333,7 @@ getvalues(){
   }
 
   selected_projectsChanged(evenet){
+    console.log("Printine")
     if(this.afterButtonClickCreateUserValidation){
       if(evenet != ''){
         this.selected_projects=false;

@@ -28,7 +28,7 @@
             <div class="col-md-2"><span class="material-icons brush">brush</span></div>
             <div class="col-md-10">
               <mat-form-field class="example-full-width matinput">
-                <input class="description" matInput placeholder="Shot Description..." #shotsizedesc>
+                <input class="description" (focus)="focusinput($event, 'Shotdesc')" matInput placeholder="Shot Description..." #shotsizedesc>
               </mat-form-field>
             </div>
           </div>
@@ -39,7 +39,7 @@
                 <input #inputshotsize readonly matInput placeholder="Shot Size..." (focus)="focusinput($event, 'Shotsize')">
                 <span class="material-icons ico">expand_more</span>
               </mat-form-field>
-              <div class="Shotsize" [formGroup]="FormShotsize">
+              <div class="Shotsize" (blur)="ChangeEvents()" [formGroup]="FormShotsize">
                 <div style="text-align: right;"><span class="material-icons closeShotsize"
                     (click)="closepop('Shotsize')">close</span></div>
                 <mat-radio-group formControlName="shotsize_closeups" aria-labelledby="example-radio-group-label"
@@ -228,7 +228,7 @@
                <!-- ########################  Subject  ######################## -->
             <div class="col-md-6">
               <mat-form-field class="example-full-width matinput">
-                <input matInput placeholder="Subject..." #Subject>
+                <input (focus)="focusinput($event, 'Shotsub')" matInput placeholder="Subject..." #Subject>
               </mat-form-field>
             </div>
           </div>
@@ -534,13 +534,13 @@
                <!-- ########################  Sound  ######################## -->
             <div class="col-md-6">
               <mat-form-field class="example-full-width matinput">
-                <input matInput placeholder="Sound..." #Sound>
+                <input (focus)="focusinput($event, 'Shotsound')" matInput placeholder="Sound..." #Sound>
               </mat-form-field>
             </div>
                <!-- ########################  Lighting  ######################## -->
             <div class="col-md-6">
               <mat-form-field class="example-full-width matinput">
-                <input matInput placeholder="Lighting..." #Lighting>
+                <input matInput (focus)="focusinput($event, 'Shotlight')" placeholder="Lighting..." #Lighting>
               </mat-form-field>
             </div>
           </div>
@@ -548,13 +548,13 @@
             <!-- ########################  Sound  ######################## -->
          <div class="col-md-6">
            <mat-form-field class="example-full-width matinput">
-             <input type='number' matInput placeholder="Preparation Time(minutes)..." #pretime>
+             <input type='number' (focus)="focusinput($event, 'Shotprepareminute')" matInput placeholder="Preparation Time(minutes)..." #pretime>
            </mat-form-field>
          </div>
             <!-- ########################  Lighting  ######################## -->
          <div class="col-md-6">
            <mat-form-field class="example-full-width matinput">
-             <input type='number' matInput placeholder="Shot Time(minutes)..." #shottime>
+             <input type='number' matInput (focus)="focusinput($event, 'Shottime')" placeholder="Shot Time(minutes)..." #shottime>
            </mat-form-field>
          </div>
        </div>

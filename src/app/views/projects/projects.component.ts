@@ -41,6 +41,7 @@ export class ProjectsComponent implements OnInit {
   moduleInnerLoading: boolean = false;
   toggle:boolean = true;
   url = "../../../assets/images/project_logo/joker.png";
+  // url = "http://drive.google.com/uc?export=view&id=1J5zY45Sygz98S7ru_x4N5W_DEuit--4h";
   fileToUpload: File = null;
   projects: any[] = [];
   project_id: string = null;
@@ -70,10 +71,44 @@ export class ProjectsComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    // var staff_data={"89":"Fon","91":"Ta","102":"johsn"};
+    // var staff_run_time_pharse = []
+    // var name = 'pharse';
+    // for(var [key,value] of Object.entries(staff_data))
+    // {
+        // var temp_data={};
+        // temp_data['pharse']=value;
+        // staff_run_time_pharse.push(temp_data);
+        // name = 'pharse';
+        // key = 'value';
+        // console.log("Printing keys",)
+        // key='name'
+        // staff_data[key+'pharse']='value'
+        // staff_data[key] = value;
+        // console.log("Printing keys",staff_data[key])
+        // delete staff_data[key];
+    // }
+    // Object.keys(staff_data).forEach(function(key) {
+    //   var newkey = "xxx";
+    //   staff_data[newkey] = staff_data[key];
+    //   console.log("Printing keys",key)
+    //   delete staff_data[key];
+    // });
+    // for(var i=0;i< Object.keys(staff_data).length;i++){
+    //      var newkey = "xxx";
+    //   staff_data[i] = staff_data[key];
+    //   console.log("Printing keys",key)
+    //   delete staff_data[key];
+    // }
+    // console.log("Prinitng key value",staff_data)
+
+
+
+
     let UserData = localStorage.getItem('user');
     this.userDetails = JSON.parse(UserData);
- 
-    // console.log("Printing Local Storage Data:", localStorage.getItem('user'));
+  
+    // console.log("Printing Local Storage Data:");
     localStorage.removeItem('projectId');
     localStorage.removeItem('documentId');
     this.Activatedroute.paramMap.subscribe(params => { 
@@ -84,6 +119,10 @@ export class ProjectsComponent implements OnInit {
     
     //.SidebarLargeComponent.navfunction(this.projectId, this.documentId);
     this.navigationService.publishNavigationChange(this.project_id, this.document_id);
+    var date = new Date(); // Now
+    date.setDate(date.getDate() + 30); // Set now + 30 days as the new date
+    console.log('Adding 30 days inside a db',date);
+    
   }
 
   // scrollHandler(event) {
@@ -156,6 +195,7 @@ export class ProjectsComponent implements OnInit {
     // Navigate to the screenplay page with extras
     this.router.navigate(['/projects/', projectId, 'documents',  { data: 'Breakdown' }]);
     localStorage.setItem('projectId', projectId);
+    this.fetchProjectDetails(projectId);
   }
 
   Breakdownsummary (projectId) {
@@ -163,18 +203,33 @@ export class ProjectsComponent implements OnInit {
     // Navigate to the screenplay page with extras
     this.router.navigate(['/projects/', projectId, 'documents',  { data: 'Breakdownsummary' }]);
     localStorage.setItem('projectId', projectId);
+    this.fetchProjectDetails(projectId);
+  }
+  indexing (projectId) {
+
+    // Navigate to the screenplay page with extras
+    this.router.navigate(['/projects/', projectId, 'documents',  { data: 'indexing' }]);
+    localStorage.setItem('projectId', projectId);
+    this.fetchProjectDetails(projectId);
+  }
+  take(projectId){
+    this.router.navigate(['/projects/',projectId,'documents',{data : 'take'}]);
+    localStorage.setItem('projectId', projectId);
+    this.fetchProjectDetails(projectId);
   }
   Shootschedule (projectId) {
 
     // Navigate to the screenplay page with extras
     this.router.navigate(['/projects/', projectId, 'documents',  { data: 'Shootschedule' }]);
     localStorage.setItem('projectId', projectId);
+    this.fetchProjectDetails(projectId);
   }
   Shotlisting (projectId) {
 
     // Navigate to the screenplay page with extras
     this.router.navigate(['/projects/', projectId, 'documents',  { data: 'Shotlisting' }]);
     localStorage.setItem('projectId', projectId);
+    this.fetchProjectDetails(projectId);
   }
 
 
@@ -186,15 +241,16 @@ export class ProjectsComponent implements OnInit {
     // Navigate to the screenplay page with extras
     this.router.navigate(['/projects/', projectId, 'documents']);
     localStorage.setItem('projectId', projectId);
+    this.fetchProjectDetails(projectId);
   }
 
 
 
 
   pro_dashboard(){
-    this.projectDIV = false;
+    // this.projectDIV = false;
 
-    this.ProjectDashboard = true;
+    // this.ProjectDashboard = true;
 
   }
 
@@ -240,14 +296,14 @@ export class ProjectsComponent implements OnInit {
           });
           this.projects[project_index].url = event.target.result;
 
-          this.projectService.getFile(url)
-          .subscribe(
-            data =>{
-              console.log("this is response",data)
-            },
-            err =>
-            console.log("this is err",err)
-          )
+          // this.projectService.getFile(url)
+          // .subscribe(
+          //   data =>{
+          //     console.log("this is response",data)
+          //   },
+          //   err =>
+          //   console.log("this is err",err)
+          // )
 
           }, error => {
             console.log(error);

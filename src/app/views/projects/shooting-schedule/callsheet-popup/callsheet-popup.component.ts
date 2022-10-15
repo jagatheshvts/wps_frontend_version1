@@ -94,7 +94,7 @@ export class CallsheetPopupComponent implements OnInit {
       this.project_name = localStorage.getItem('projectName'); 
     },100);
 
- 
+    console.log("Printuing Date call sheet",this.DayDate)
 
     this.fetchCallSheets();
     this.getCallSheetMaster();
@@ -372,6 +372,7 @@ export class CallsheetPopupComponent implements OnInit {
             });
           } else {
             // CREATE CALL SHEET ENTRY
+            console.log("Call sheet")
             this.createCallSheet();
           }
 
@@ -391,6 +392,12 @@ export class CallsheetPopupComponent implements OnInit {
 
   // CREATE CALL SHEET ENTRY
   createCallSheet() {
+    console.log("Pritnin Data 1",this.project_id)
+    console.log("Pritnin Data 2",this.document_id)
+    console.log("Pritnin Data 3",this.user_id)
+    console.log("Pritnin Data 4",this.DayId)
+    console.log("Pritnin Data 5",this.DayDate)
+    console.log("Pritnin Data 6",this.AssignedData.callSheetType)
     this.shootingScheduleService.createCallSheet(this.project_id, this.document_id, this.user_id, this.DayId, this.DayDate,this.AssignedData.callSheetType)
       .subscribe(
         data => {

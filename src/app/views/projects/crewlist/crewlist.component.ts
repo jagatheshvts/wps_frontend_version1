@@ -201,7 +201,7 @@ export class CrewlistComponent implements OnInit {
 
   ShowDeptCategories(Dept) {
     this.CurrentDept = Dept;
-            
+    console.log("Pritinhg Details inside a changing",Dept)
     // console.log("Printing CrewlistData: ",this.CrewlistData);
     this.CategoryList = this.CrewlistData.filter((Crew)=>(Crew.Department == Dept));
     // console.log("Printing Category List: ", this.CategoryList);

@@ -1151,6 +1151,16 @@ background-color:#ffffff !important;
 .SDdesc:hover{
   text-decoration: underline;
 }
+.breakLine{
+  word-break: break-all;
+}
+.image_color{
+  color: #808080 !important;
+}
+.size_image{
+  font-size: 22px !important;
+  margin-right: -10px !important;
+}
 
 .cdk-drag-preview {
   box-sizing: border-box;
@@ -1322,6 +1332,16 @@ background-color:#ffffff !important;
   color: #484848;
 }
 
+.butcss456{
+  background-color: #ffffff !important;
+  outline: none;
+  width: -webkit-max-content;
+  width: max-content;
+  color: #484848;
+}
+.f_size1{
+  font-size: 22px;
+}
 .butcss46{
   font-size: 14px;
 }

@@ -61,7 +61,7 @@ export class ForgotpasswordComponent implements OnInit {
                   this.emailSuccessDiv=true;
                   this.textDiv=false;
                   this.toastr.success(data.msg, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
-                  //this.router.navigateByUrl(this.returnUrl);                    
+                  this.router.navigateByUrl(this.returnUrl);                    
                 //}
                 this.loading = false;
             },

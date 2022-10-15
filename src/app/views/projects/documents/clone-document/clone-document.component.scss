@@ -19,3 +19,28 @@
     // position: fixed; 
     // z-index: 1000;
   }
+
+  .sty_css{
+    margin-top: 33px;
+  }
+
+  .p_style{
+    margin-top: 30px;
+    font-size: 19px;
+    font-weight: 600;
+  }
+  .colr{
+    color:  #0095fc;
+  }
+  .dot-pulse {
+    position: relative;
+    left: -9999px;
+    width: 10px;
+    height: 10px;
+    border-radius: 5px;
+    background-color: #9880ff;
+    color: #9880ff;
+    box-shadow: 9999px 0 0 -5px #9880ff;
+    animation: dotPulse 1.5s infinite linear;
+    animation-delay: .25s;
+  }

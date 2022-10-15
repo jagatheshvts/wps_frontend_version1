@@ -370,7 +370,9 @@
 }
 
 
-
+  .disply_blk{
+    display: none !important;
+  }
   /* PRINT STYLES */
   @media print {
     #printSectionId {
