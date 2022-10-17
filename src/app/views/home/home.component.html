@@ -67,13 +67,14 @@
     <div  class="container"  >
       <h1 style="text-align:center; color: #d4e34a;font-family: 'Fredoka One'"  >Your Magnum Opus is just one <span class="wps_heading">click </span>away!</h1>
 
-      <form [formGroup]="get_Login">
+      <form [formGroup]="get_Login" class="center_data">
 
         <div class="vtn_btn"> 
-          <input  class="vtn_btn2" formControlName="home_Email"   type="email"  placeholder="Email" style="width: 90%;" autocomplete="off" >
+          <!-- <input  class="vtn_btn2" formControlName="home_Email"   type="email"  placeholder="Email" style="width: 90%;" autocomplete="off" > -->
 
           
-          <button type="submit" class=" vtn_btn3" (click)="sign_In()" ><span class="color_change">Sign Up</span></button>
+          <button type="submit" class=" vtn_btn3" (click)="sign_In()" ><span class="color_change">Signup For Free Trial
+          </span></button>
         </div>
 
 

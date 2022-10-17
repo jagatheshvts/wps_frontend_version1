@@ -45,11 +45,11 @@ export class HomeComponent {
     }
 
     sign_In = () =>{
-      if(this.get_Login.valid){
-        this.router.navigateByUrl("/account/register")
-        var email=this.get_Login.value.home_Email;
-        localStorage.setItem("Login_Email",email)
-      }
+      this.router.navigateByUrl("/account/register")
+      // if(this.get_Login.valid){
+      //   var email=this.get_Login.value.home_Email;
+      //   localStorage.setItem("Login_Email",email)
+      // }
     } 
     showPages = () =>{
       console.log("this is responsive UI  ")

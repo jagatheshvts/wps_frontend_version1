@@ -86,7 +86,8 @@ export class CallsheetComponent implements OnInit {
     const modalRef = this.modalService.open(CallsheetPopupComponentTemp, 
       { 
         ariaLabelledBy: 'modal-basic-title',
-        size: 'xl'
+        size: 'xl',
+        backdrop : 'static'
       })
     // modalRef.componentInstance.slugline_id = slugline_id;
     modalRef.componentInstance.DayId = currentDayData.id;

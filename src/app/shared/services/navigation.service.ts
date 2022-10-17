@@ -67,7 +67,7 @@ export class NavigationService {
         type: 'link',
         tooltip: 'Documentation',
         // icon: 'i-Safe-Box1',
-        icon: 'i-Dashboard',
+        icon: 'i-Files',
         state:'/projects/'
     },
     // {
@@ -132,7 +132,7 @@ export class NavigationService {
       type: 'link',
       tooltip: 'Projects',
       // icon: 'i-Safe-Box1',
-      icon: 'i-Dashboard',
+      icon: 'i-Files',
       state:'/projects/'
     },
     {
