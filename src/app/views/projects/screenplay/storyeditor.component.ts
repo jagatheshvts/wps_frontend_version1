@@ -680,7 +680,7 @@ export class StoryeditorComponent {
         }
         var node = StoryeditorComponent.getCurrentBlot(quill.editor, null);
         var nextPopup = StoryeditorComponent.getNextPopup(quill.editor, node);
-        // console.log('Killer Events oopen',node,"Printing harini",nextPopup);
+        console.log('Killer Events oopen',node,"Printing harini",nextPopup);
         if(nextPopup == "Character" || nextPopup == "SluglineType" || nextPopup == null){
           StoryeditorComponent.checkScriptFormat(quill.editor, type);
         }
@@ -1304,7 +1304,7 @@ export class StoryeditorComponent {
   }
   static onKeyEnter(range, context, quillEditor) {
     if (StoryeditorComponent.isPopupOpen) {
-      // console.log("On key enter Function")
+      console.log("On key enter Function")
       //StoryeditorComponent.selectItem(quillEditor);
       return false;
     }
@@ -1321,6 +1321,7 @@ export class StoryeditorComponent {
       //console.log(range);
       //console.log(context);
       if (isEmpty) {
+        // console.log("Prinring is Empty")
         if(currentBlot === StoryeditorComponent.BlotTypes.slugline.name ){
           StoryeditorComponent.showPopup(quillEditor, StoryeditorComponent.popupTypes.SluglineType);
         }else{
@@ -1332,6 +1333,7 @@ export class StoryeditorComponent {
         var node = StoryeditorComponent.getCurrentBlot(quillEditor, range.index);
         //console.log("node==>");
         //console.log(node);
+        // console.log("Prinring is Slugline name not Empty",node)
         if (currentBlot === StoryeditorComponent.BlotTypes.slugline.name) {
           var nextPopup = StoryeditorComponent.getNextPopup(quillEditor, node);
           if (nextPopup) {
@@ -1339,8 +1341,10 @@ export class StoryeditorComponent {
             StoryeditorComponent.showPopup(quillEditor, StoryeditorComponent.popupTypes[nextPopup]);
           } else {
             nextBlot = StoryeditorComponent.BlotTypes.action.name;
+            // console.log("Prinring is Slugline name Empty",nextBlot)
+            // console.log("Prinring is Slugline name currentBlot",currentBlot)
             StoryeditorComponent.currentBlot = currentBlot;
-            StoryeditorComponent.insertEmbed(quillEditor, node, currentBlot, true);
+            StoryeditorComponent.insertEmbed(quillEditor, node, nextBlot, true);
           }
         } else {
           switch (currentBlot) {
@@ -1469,7 +1473,7 @@ export class StoryeditorComponent {
   };
 
   static checkScriptFormat(quillEditor, type, withSelect = false) {
-    // console.log('checkScriptFormat==>' + type);
+    console.log('checkScriptFormat==>' + type);
     if (StoryeditorComponent.isProcessPopup) {
       //console.log('isProcessPopup==>' + type);
       return;
