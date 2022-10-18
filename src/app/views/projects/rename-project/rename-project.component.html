@@ -1,0 +1,16 @@
+    <div class="modal-header flex-column" style="border: none;">
+        <h3>Rename Project<b class="color_name"> {{projectName}} </b></h3>
+        <button type="button" class="close" aria-label="Close" (click)="declineDelete()">&times;</button>
+    </div>
+    <div class="modal-footer justify-content-center" style="border: none;">
+      
+        <mat-form-field>
+            <input [(ngModel)]="projectName" matInput placeholder="Enter Project Name" aria-autocomplete="none">
+        </mat-form-field>
+
+
+    </div>
+    <div class="modal-footer justify-content-center" style="border: none;">
+        <button type="button" class="btn btn-secondary cancel" data-dismiss="modal" (click)="declineDelete()">Cancel</button>
+        <button type="button" class="butcss1" (click)="renameProject()">Change Name</button>
+    </div>

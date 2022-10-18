@@ -8,6 +8,7 @@ import { RemoveProjectComponent } from './remove-project/remove-project.componen
 import { SendOtpComponent } from './send-otp/send-otp.component';
 import { Router, NavigationExtras, ActivatedRoute } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
+import {RenameProjectComponent} from './rename-project/rename-project.component'
 // import {SidebarLargeComponent} from '@app/shared/components/layouts/admin-layout-sidebar-large/sidebar-large/sidebar-large.component.ts';
 import {
   NavigationService,
@@ -16,6 +17,7 @@ import {
 } from '@app/shared/services/navigation.service';
 import { toUnicode } from 'punycode';
 import { FontDialogService } from '@syncfusion/ej2-angular-documenteditor';
+import { resourceLimits } from 'worker_threads';
 
 @Component({
   selector: 'app-projects',
@@ -152,7 +154,18 @@ export class ProjectsComponent implements OnInit {
       }
     );
   }
+  renameProject(project_id,projectName){
+    const modelReference =this.modalService.open(RenameProjectComponent,{ ariaLabelledBy: 'modal-basic-title',size : 'md',backdrop :'static' })
+    modelReference.componentInstance.projectId = project_id;
+    modelReference.componentInstance.userId = this.userDetails.id;
+    modelReference.componentInstance.projectName = projectName
 
+    modelReference.result.then(result =>{
+      if(result == true){
+        this.getAllProjects();
+      }
+    })
+  }
   openFormModal() {
     this.modalService.open(ProjectModalComponent, { ariaLabelledBy: 'modal-basic-title' })
     .result.then((result) => {

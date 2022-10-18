@@ -198,30 +198,35 @@ export class IndexingComponent implements OnInit {
     this.sluglineCount=0;
     let scenesCount=1;
     this.sceneLength=[];
-    documentData.forEach(element1 => {
-      var e2 = this.encrypted.get(environment.wpsEncryptKey,element1.htmlcontent)
-      // var e21 = this.encrypted.get(environment.wpsEncryptKey,pwd)
-      console.log("this is decrypt",e2)
-      // console.log("this is decrypt",e21)
-      this.sceneLength.push(element1.scene_body.length);
-      // this.scenSlugline.push(element1);
-      var sceneAndSlugline={
-        sceneNo:scenesCount,
-        Sluglines:element1.scene_body
-      }
-      this.scenesCountIndynamicData.push(scenesCount);
-      this.tempSceneCountData.push(sceneAndSlugline);
+    if(documentData.length > 0){
 
-      element1.scene_body.forEach(element => {
-          element.sceneNo=element1.scene_heading.numbering;
-          this.sluglinesList.push(element)
-          console.log('this is scene nos',element1.scene_heading.numbering)
-          this.sluglineCount++;
-        });
-        this.moduleInnerLoading = false;
-        scenesCount++;
-      
-    });
+      documentData.forEach(element1 => {
+        var e2 = this.encrypted.get(environment.wpsEncryptKey,element1.htmlcontent)
+        // var e21 = this.encrypted.get(environment.wpsEncryptKey,pwd)
+        console.log("this is decrypt",e2)
+        // console.log("this is decrypt",e21)
+        this.sceneLength.push(element1.scene_body.length);
+        // this.scenSlugline.push(element1);
+        var sceneAndSlugline={
+          sceneNo:scenesCount,
+          Sluglines:element1.scene_body
+        }
+        this.scenesCountIndynamicData.push(scenesCount);
+        this.tempSceneCountData.push(sceneAndSlugline);
+  
+        element1.scene_body.forEach(element => {
+            element.sceneNo=element1.scene_heading.numbering;
+            this.sluglinesList.push(element)
+            console.log('this is scene nos',element1.scene_heading.numbering)
+            this.sluglineCount++;
+          });
+          this.moduleInnerLoading = false;
+          scenesCount++;
+        
+      });
+    }else if(documentData.length == 0){
+      this.moduleInnerLoading = false;
+    }
     
     console.log('this is scene count in array',this.scenesCountIndynamicData)
     console.log('this is scene length arry',this.sceneLength)
@@ -522,7 +527,9 @@ export class IndexingComponent implements OnInit {
     // this.modalReference2.close();
     
   }
-
+  addSlugline(){
+    
+  }
 }
 
 function __indexOf(collection, node) {

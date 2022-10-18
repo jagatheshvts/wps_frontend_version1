@@ -681,7 +681,7 @@ export class StoryeditorComponent {
         var node = StoryeditorComponent.getCurrentBlot(quill.editor, null);
         var nextPopup = StoryeditorComponent.getNextPopup(quill.editor, node);
         // console.log('Killer Events oopen',node,"Printing harini",nextPopup);
-        if(nextPopup == "Character" || nextPopup == "SluglineType"){
+        if(nextPopup == "Character" || nextPopup == "SluglineType" || nextPopup == null){
           StoryeditorComponent.checkScriptFormat(quill.editor, type);
         }
         this.userChanged = true;

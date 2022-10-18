@@ -624,4 +624,12 @@ updatebusiness_settings(MainData) {
             return responce;
         }))
     }
+
+
+    renameProject(projectId,userId,projectName){
+        return this.http.post<any>(`${environment.apiUrl}/project/renameProject`,{projectId:projectId,userId:userId,projectName:projectName})
+        .pipe(map(responce =>{
+            return responce;
+        }))
+    }
 }

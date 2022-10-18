@@ -24,186 +24,192 @@
 <div *ngIf="isRecordFound" >
   <!-- <p>hi</p> -->
   <div *ngIf="projectDIV" class="container-panel"> 
-    <div *ngFor="let project of projects ; index as i" class="card card-ecommerce-3 o-hidden mb-10 col-md-12 container row" style="margin-bottom: 2% !important;display: -webkit-box;height: 210px;">
-      <div class="card1 card-ecommerce-3 o-hidden mb-10 col-md-2" style="padding: 20px 0px 10px 0px; text-align: center; margin-left: 5px; margin-top: 15px; margin-bottom: 15px; height: 180px;">
-        <div *ngIf="project.isShared" class="Custom-blue-txt position-left">Shared</div>
-        <div style="position: absolute; right: 0px;">
-          <button mat-icon-button [matMenuTriggerFor]="listOptions" aria-label="Example icon-button with a menu" class="menu">
-            <mat-icon>more_vert</mat-icon>
-          </button>
+    <ng-container *ngFor="let project of projects ; index as i" >
+    <div *ngIf="project.isActive" class="card card-ecommerce-3 o-hidden mb-10 col-md-12 container row" style="margin-bottom: 2% !important;display: -webkit-box;height: 210px;">
+            <div class="card1 card-ecommerce-3 o-hidden mb-10 col-md-2" style="padding: 20px 0px 10px 0px; text-align: center; margin-left: 5px; margin-top: 15px; margin-bottom: 15px; height: 180px;">
+              <div *ngIf="project.isShared" class="Custom-blue-txt position-left">Shared</div>
+              <div style="position: absolute; right: 0px;">
+                <button mat-icon-button [matMenuTriggerFor]="listOptions" aria-label="Example icon-button with a menu" class="menu">
+                  <mat-icon>more_vert</mat-icon>
+                </button>
 
-          <mat-menu #listOptions="matMenu" >
-            <button mat-menu-item class="buttons-1" (click)="fileInput.click()">
-              <input type='file' style="display: none"  (change)="onSelectFile($event.target.files, i)" #fileInput>
-                <mat-icon>upload</mat-icon>
-                <span>UPLOAD COVER IMAGE</span>
-            </button>
-            <button mat-menu-item class="buttons-2" [satPopoverAnchor]="PopoverToSendOTP" (click)="PopoverToSendOTP.open()" [disabled]="!project.isActive" >
-                <mat-icon>remove_circle_outline</mat-icon>
-                <span>REMOVE PROJECT</span>
-            </button>
-          </mat-menu>
+                <mat-menu #listOptions="matMenu" >
+                  <button mat-menu-item class="buttons-1" (click)="fileInput.click()">
+                    <input type='file' style="display: none"  (change)="onSelectFile($event.target.files, i)" #fileInput>
+                      <mat-icon>upload</mat-icon>
+                      <span>UPLOAD COVER IMAGE</span>
+                  </button>
+                  <button mat-menu-item class="buttons-2" [satPopoverAnchor]="PopoverToSendOTP" (click)="PopoverToSendOTP.open()" [disabled]="!project.isActive" >
+                      <mat-icon>remove_circle_outline</mat-icon>
+                      <span>REMOVE PROJECT</span>
+                  </button>
+                  <button mat-menu-item class="buttons-2"  (click)="renameProject(project._id,project.projectname)"  >
+                      <mat-icon>remove_circle_outline</mat-icon>
+                      <span>RENAME PROJECT</span>
+                  </button>
+                </mat-menu>
 
-          <sat-popover #PopoverToSendOTP hasBackdrop [autoFocus]="false">
-            <div class="panel-default">
-              <div class="row">
+                <sat-popover #PopoverToSendOTP hasBackdrop [autoFocus]="false">
+                  <div class="panel-default">
+                    <div class="row">
+                      <div class="col-md-12">
+                        <h1>Required Authentication!</h1>
+                        <h3 class="text-grey-dark">OTP Authentication is Required to Remove Project. Please confirm to receive OTP at your registered email.</h3>
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-md-12 custom-border">
+                        <h3 class="m-t-15">Note: Deleting the Project will remove all related Scripts. You may not be able to recover the Scripts and other items related to the Project.</h3>
+                        <label class="checkbox checkbox-outline-light">
+                          <input type="checkbox" name="agreeStatus" [(ngModel)]="isAgreed" (click)="agreeTerms(isAgreed)">
+                          <span class="font-12 text-grey-dark">Agree</span>
+                          <span class="checkmark"></span>
+                        </label>
+                      </div>
+                    </div>
+                    <div class="row pull-right m-t-20 m-r-0">
+                      <button mat-button class="bckbtn" (click)="PopoverToSendOTP.close()">Cancel</button>
+                      <button class="butcss1" *ngIf="isAgreed" (click)="removeProject(project._id, project.projectname)">
+                          <!-- <span *ngIf="loading" class="spinner-border spinner-border-sm mr-1"></span> -->
+                          Send OTP 
+                      </button>
+                      <button class="butcss1 disabled" *ngIf="!isAgreed">
+                          Send OTP 
+                      </button>
+                    </div>
+                  </div>
+                </sat-popover>
+              </div>
+              <!-- ims -->
+              <div class="avatar box-shadow-1 mb-2" (click)="fileInput.click()" style="border-radius: 50% !important;">
+                <!-- <img src="../../../assets/images/project_logo/joker.png" (change)="onSelectFile($event)"
+                style="padding: 20px 15px 0px 20px; cursor: pointer; "> -->
+
+                <!-- <img [src]="project.url ? project.url : url" (click)="fileInput.click()" class="proimg0" [ngClass]="{'proimg0': !project.url, 'proimg1': project.url}"> -->
+                <!-- <input type='file' style="display: none" (change)="onSelectFile($event.target.files, i)" #fileInput> -->
+                
+                <img [src]="project.url ? project.url : url" class="proimg0" [ngClass]="{'proimg0': !project.url, 'proimg1': project.url}">
+                <!--         
+                <mat-menu #menu="matMenu" >
+                  <button mat-menu-item class="buttons-1" (click)="fileInput.click()">
+                      <input type='file' style="display: none" (change)="onSelectFile($event.target.files, i)" #fileInput>
+                        <mat-icon>upload</mat-icon>
+                        <span>UPLOAD COVER IMAGE</span>
+                    </button>
+                </mat-menu> -->
+
+                <!-- <div class="form-group">
+                  <label for="file">Choose File</label>
+                  <input type="file"
+                        id="file"
+                        (change)="handleFileInput($event.target.files)">
+              </div> -->
+
+
+              </div>
+              <div class="flex-grow-1 p-4">
+                <h4 class="m-0 ">{{project.projectname}}</h4>
+                <p class="m-0 text-small text-muted ">  by {{project.userId.first_name}}</p>
+              </div>
+            </div>
+            
+            <div (click)="pro_dashboard()" class="card1 card-ecommerce-3 o-hidden mb-10 col-md-2 pro_dashboard" style="margin-left: 10px; margin-top: 15px; margin-bottom: 15px;">
+              <div style="display: block !important; padding-left: 15px; height: 180px;">
+                <div style="text-align: center; padding: 5px 20px 0px 0px;">
+                  <h2>Write</h2>
+                </div>
+
                 <div class="col-md-12">
-                  <h1>Required Authentication!</h1>
-                  <h3 class="text-grey-dark">OTP Authentication is Required to Remove Project. Please confirm to receive OTP at your registered email.</h3>
-                </div>
-              </div>
-              <div class="row">
-                <div class="col-md-12 custom-border">
-                  <h3 class="m-t-15">Note: Deleting the Project will remove all related Scripts. You may not be able to recover the Scripts and other items related to the Project.</h3>
-                  <label class="checkbox checkbox-outline-light">
-                    <input type="checkbox" name="agreeStatus" [(ngModel)]="isAgreed" (click)="agreeTerms(isAgreed)">
-                    <span class="font-12 text-grey-dark">Agree</span>
-                    <span class="checkmark"></span>
-                  </label>
-                </div>
-              </div>
-              <div class="row pull-right m-t-20 m-r-0">
-                <button mat-button class="bckbtn" (click)="PopoverToSendOTP.close()">Cancel</button>
-                <button class="butcss1" *ngIf="isAgreed" (click)="removeProject(project._id, project.projectname)">
-                    <!-- <span *ngIf="loading" class="spinner-border spinner-border-sm mr-1"></span> -->
-                    Send OTP 
-                </button>
-                <button class="butcss1 disabled" *ngIf="!isAgreed">
-                    Send OTP 
-                </button>
+                  <div class="card0 color09" style="width: inherit;" (click)="ProjectWritedocument(project._id)">
+                    <div class="circle">
+                      <i class="i-Pen-5"></i>
+                    </div>
+                    <div class="titldiv">
+                      <h4 class="">Manage Scripts</h4>
+                    </div>
+                  </div>
+                  </div>
               </div>
             </div>
-          </sat-popover>
-        </div>
-        <!-- ims -->
-        <div class="avatar box-shadow-1 mb-2" (click)="fileInput.click()" style="border-radius: 50% !important;">
-          <!-- <img src="../../../assets/images/project_logo/joker.png" (change)="onSelectFile($event)"
-          style="padding: 20px 15px 0px 20px; cursor: pointer; "> -->
 
-          <!-- <img [src]="project.url ? project.url : url" (click)="fileInput.click()" class="proimg0" [ngClass]="{'proimg0': !project.url, 'proimg1': project.url}"> -->
-          <!-- <input type='file' style="display: none" (change)="onSelectFile($event.target.files, i)" #fileInput> -->
-          
-          <img [src]="project.url ? project.url : url" class="proimg0" [ngClass]="{'proimg0': !project.url, 'proimg1': project.url}">
-          <!--         
-          <mat-menu #menu="matMenu" >
-            <button mat-menu-item class="buttons-1" (click)="fileInput.click()">
-                <input type='file' style="display: none" (change)="onSelectFile($event.target.files, i)" #fileInput>
-                  <mat-icon>upload</mat-icon>
-                  <span>UPLOAD COVER IMAGE</span>
-              </button>
-          </mat-menu> -->
+            <div class="card1 card-ecommerce-3 o-hidden mb-10 col-md-6" 
+            style="margin-left: 10px; margin-top: 15px; margin-bottom: 15px; max-width: 46%; height: 180px;">
+              <div class="d-flex">
 
-          <!-- <div class="form-group">
-            <label for="file">Choose File</label>
-            <input type="file"
-                  id="file"
-                  (change)="handleFileInput($event.target.files)">
-        </div> -->
-
-
-        </div>
-        <div class="flex-grow-1 p-4">
-          <h4 class="m-0 ">{{project.projectname}}</h4>
-          <p class="m-0 text-small text-muted ">  by {{project.userId.first_name}}</p>
-        </div>
-      </div>
-      
-      <div (click)="pro_dashboard()" class="card1 card-ecommerce-3 o-hidden mb-10 col-md-2 pro_dashboard" style="margin-left: 10px; margin-top: 15px; margin-bottom: 15px;">
-        <div style="display: block !important; padding-left: 15px; height: 180px;">
-          <div style="text-align: center; padding: 5px 20px 0px 0px;">
-            <h2>Write</h2>
-          </div>
-
-          <div class="col-md-12">
-            <div class="card0 color09" style="width: inherit;" (click)="ProjectWritedocument(project._id)">
-              <div class="circle">
-                <i class="i-Pen-5"></i>
-              </div>
-              <div class="titldiv">
-                <h4 class="">Manage Scripts</h4>
-              </div>
-            </div>
-            </div>
-        </div>
-      </div>
-
-      <div class="card1 card-ecommerce-3 o-hidden mb-10 col-md-6" 
-      style="margin-left: 10px; margin-top: 15px; margin-bottom: 15px; max-width: 46%; height: 180px;">
-        <div class="d-flex">
-
-          <div class="col-md-12" style="padding: 5px 5px 0px 5px;">
-            <div style="text-align: center;">
-              <h2>Plan</h2>
-            </div>
-
-            <div class="row" style="text-align: center;">
-              <div class="col-md-3" (click)="Breakdowndocument(project._id)">
-                <div class="card0 color02" style="width: inherit;">
-                  <div class="circle">
-                    <i class="i-File-CSV"></i>
+                <div class="col-md-12" style="padding: 5px 5px 0px 5px;">
+                  <div style="text-align: center;">
+                    <h2>Plan</h2>
                   </div>
-                  <div class="titldiv" >
-                    <h4 class="" >Breakdowns</h4>
+
+                  <div class="row" style="text-align: center;">
+                    <div class="col-md-3" (click)="Breakdowndocument(project._id)">
+                      <div class="card0 color02" style="width: inherit;">
+                        <div class="circle">
+                          <i class="i-File-CSV"></i>
+                        </div>
+                        <div class="titldiv" >
+                          <h4 class="" >Breakdowns</h4>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-3" (click)="Shotlisting(project._id)">
+                      <div  class="card0 color02" style="width: inherit;" >
+                        <div class="circle">
+                          <i class="i-Folders"></i>
+                        </div>
+                        <div class="titldiv">
+                          <h4 class="">Shot listing</h4>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-3" (click)="Shootschedule(project._id)">
+                      <div class="card0 color03" style="width: inherit;" >
+                        <div class="circle">
+                          <i class="i-Receipt-3"></i>
+                        </div>
+                        <div class="titldiv">
+                          <h4 class="">Shoot schedule</h4>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-3" (click)="indexing(project._id)">
+                      <div class="card0 color04" style="width: inherit;" >
+                        <div class="circle">
+                          <i class="i-Folders"></i>
+                        </div>
+                        <div class="titldiv">
+                          <h4 class="">Indexing</h4>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                   </div>
                 </div>
-              </div>
-              <div class="col-md-3" (click)="Shotlisting(project._id)">
-                <div  class="card0 color02" style="width: inherit;" >
-                  <div class="circle">
-                    <i class="i-Folders"></i>
-                  </div>
-                  <div class="titldiv">
-                    <h4 class="">Shot listing</h4>
-                  </div>
-                </div>
-              </div>
-              <div class="col-md-3" (click)="Shootschedule(project._id)">
-                <div class="card0 color03" style="width: inherit;" >
-                  <div class="circle">
-                    <i class="i-Receipt-3"></i>
-                  </div>
-                  <div class="titldiv">
-                    <h4 class="">Shoot schedule</h4>
-                  </div>
-                </div>
-              </div>
-              <div class="col-md-3" (click)="indexing(project._id)">
-                <div class="card0 color04" style="width: inherit;" >
-                  <div class="circle">
-                    <i class="i-Folders"></i>
-                  </div>
-                  <div class="titldiv">
-                    <h4 class="">Indexing</h4>
-                  </div>
-                </div>
-              </div>
             </div>
+
+            <div  class="card1 card-ecommerce-3 o-hidden mb-10 col-md-2 pro_dashboard"
+            style="margin-left: 10px; margin-top: 15px; margin-bottom: 15px; height: 180px;">
+              <div style="display: block !important; padding-left: 15px;">
+
+                <div style="text-align: center; padding: 5px 20px 0px 0px;">
+                  <h2>Shoot</h2>
+                </div>
+
+                <div class="col-md-12" (click)="take(project._id)">
+                  <div class="card0 color13" style="width: inherit;">
+                    <div class="circle">
+                      <i class="i-Folders"></i>
+                    </div>
+                    <div class="titldiv">
+                      <h4 class="">Take</h4>
+                    </div>
+                  </div>
+                  </div>
+
+              </div>
             </div>
           </div>
-      </div>
-
-      <div  class="card1 card-ecommerce-3 o-hidden mb-10 col-md-2 pro_dashboard"
-      style="margin-left: 10px; margin-top: 15px; margin-bottom: 15px; height: 180px;">
-        <div style="display: block !important; padding-left: 15px;">
-
-          <div style="text-align: center; padding: 5px 20px 0px 0px;">
-            <h2>Shoot</h2>
-          </div>
-
-          <div class="col-md-12" (click)="take(project._id)">
-            <div class="card0 color13" style="width: inherit;">
-              <div class="circle">
-                <i class="i-Folders"></i>
-              </div>
-              <div class="titldiv">
-                <h4 class="">Take</h4>
-              </div>
-            </div>
-            </div>
-
-        </div>
-      </div>
-    </div>
+      </ng-container>
   </div>
 </div>
 

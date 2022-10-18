@@ -16,6 +16,7 @@ import {
   IMenuItem,
   IChildItem
 } from '@app/shared/services/navigation.service';
+import { RenameProjectComponent } from '../rename-project/rename-project.component'
 
 @Component({      
   selector: 'app-documents',
@@ -428,6 +429,15 @@ LockScript(documentData) {
     // this.activeModal.close("Delete");
    }
 
+}
+
+renameDocument(project_id,documentId,documentname){
+  console.log("Printing project ID",project_id)
+  console.log("Printing DocumnetId",documentId)
+  console.log("Printing Deleted document",documentname)
+  const modelReference = this.modalService.open(RenameProjectComponent,{ariaLabelledBy: 'modal-basic-title',size : 'md',backdrop:'static'})
+  modelReference.componentInstance.project_id = project_id;
+  modelReference.componentInstance.documentId = documentId;
 }
 
 }
