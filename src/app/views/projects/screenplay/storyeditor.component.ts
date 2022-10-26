@@ -415,13 +415,12 @@ export class StoryeditorComponent {
           // console.log("Printing testing modules",item)
           // console.log("Printing testing modules",item)
           if(StoryeditorComponent.checkoutside){
-            // item.value = null
             StoryeditorComponent.checkoutside = false;
-            return;
-          }else{
+            // return;
+          // }else{
 
-            StoryeditorComponent.selectItem(editor, item.value);
           }
+          StoryeditorComponent.selectItem(editor, item.value);
           console.log("Printing testing modules",item)
           StoryeditorComponent.isProcessPopup = false;
           // StoryeditorComponent.checkScriptFormat(editor, 'onSelectionChange', true);
@@ -1320,7 +1319,7 @@ export class StoryeditorComponent {
       return false;
     }
     else {
-      // console.log("on key enter second function")
+      console.log("on key enter second function")
       var format = context.format,
         isEmpty = context.empty,
         suffix = context.suffix,
@@ -1681,12 +1680,12 @@ export class StoryeditorComponent {
     // return false;
     console.log('Printing gtesting files')
     StoryeditorComponent.isProcessPopup = false;
-    StoryeditorComponent.checkoutside = true;
+    // StoryeditorComponent.checkoutside = true;
     $(".ql-mention-list-container").css("visibility", "hidden");
     $(".ql-mention-list-container").hide();
   };
   
-  static closePopupListOutside = function () {
+  static closePopupListOut = function () {
     /*const slides = document.getElementsByClassName('ql-mention-list-container');
     
     for (let i = 0; i < slides.length; i++) {
@@ -1697,7 +1696,8 @@ export class StoryeditorComponent {
     // console.log("Printing data variable",data)s
     $(".ql-mention-list-item").removeClass("selected");
     // return false;
-    console.log('Printing gtesting files')
+    // alert();
+    // console.log('Printing gtesting files')
     StoryeditorComponent.isProcessPopup = false;
     StoryeditorComponent.checkoutside = true;
     $(".ql-mention-list-container").css("visibility", "hidden");
@@ -2067,7 +2067,9 @@ export class StoryeditorComponent {
     //console.log('selectItem function ()==>' + value);
     //console.log('current cursorPos==>' + _this.cursorPos);
     var item;
-  
+    if(value == null){
+      return;
+    }
     if (value === undefined) {
         try {
             item = _this.getItemData();
@@ -2820,7 +2822,8 @@ export class StoryeditorComponent {
    // close the popup when click on the outside the popup
    closePopupListOutside($event){
     console.log("test 5",$event)
-    StoryeditorComponent.closePopupListOutside();   
+    // alert();
+    StoryeditorComponent.closePopupListOut();   
   }
 
   exportscenes() {  
