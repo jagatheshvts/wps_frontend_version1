@@ -80,7 +80,7 @@
       <div class="editorDiv" id="screenPlayEditorDiv">
         <quill-editor [(ngModel)]="editorContent" scrollingContainer="body" [styles]="editorStyle" [modules]="modules"
           (onFocus)="focus($event)" (onEditorChanged)="changedEditor($event)" (onBlur)="blur($event)"
-          (onEditorCreated)="editorCreated($event)" (click)="closePopup($event)">
+          (onEditorCreated)="editorCreated($event)" (click)="closePopupListOutside($event)">
         </quill-editor>
       </div>
     </div>
