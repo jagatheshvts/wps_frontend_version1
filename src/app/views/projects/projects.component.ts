@@ -158,7 +158,8 @@ export class ProjectsComponent implements OnInit {
     const modelReference =this.modalService.open(RenameProjectComponent,{ ariaLabelledBy: 'modal-basic-title',size : 'md',backdrop :'static' })
     modelReference.componentInstance.projectId = project_id;
     modelReference.componentInstance.userId = this.userDetails.id;
-    modelReference.componentInstance.projectName = projectName
+    modelReference.componentInstance.projectName = projectName;
+    modelReference.componentInstance.renameType = 'project'
 
     modelReference.result.then(result =>{
       if(result == true){

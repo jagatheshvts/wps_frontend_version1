@@ -285,7 +285,7 @@ export class EditorComponent implements OnInit, AfterViewChecked {
         }
       );
 
-    //  console.log('editer content',this.editorContent);
+     console.log('editer content',this.editorContent);
   }
   updateUserChanged(userChangedContent: boolean) {
     //console.log("updateUserChanged called");
@@ -514,6 +514,7 @@ export class EditorComponent implements OnInit, AfterViewChecked {
   }  
   replaceSceneHtmlContent(htmlcontent, replaceHtmlDivId, replaceHtml, addRevision) {
     var parentObject = this;
+    // return false;
     var el = document.createElement('div');
     el.innerHTML = htmlcontent;
     el.querySelectorAll('div').forEach(function (item, index) {

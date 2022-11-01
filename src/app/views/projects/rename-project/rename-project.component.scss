@@ -7,3 +7,10 @@
 .color_name{
     color: #0095fc;
 }
+.cancel{
+    border: none;
+    outline: none;
+}
+button.cancel:hover{
+    background: #a8a8a8;
+  }

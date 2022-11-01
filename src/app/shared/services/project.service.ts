@@ -632,4 +632,11 @@ updatebusiness_settings(MainData) {
             return responce;
         }))
     }
+
+    renameDocument(projectId,userId,projectName,documentId){
+        return this.http.post<any>(`${environment.apiUrl}/project/renameDocument`,{projectId:projectId,userId:userId,projectName:projectName,documentId:documentId})
+        .pipe(map(result =>{
+            return result;
+        }))
+    }
 }

@@ -17,6 +17,7 @@ import {
   IChildItem
 } from '@app/shared/services/navigation.service';
 import { RenameProjectComponent } from '../rename-project/rename-project.component'
+import { mode } from 'crypto-js';
 
 @Component({      
   selector: 'app-documents',
@@ -38,7 +39,7 @@ export class DocumentsComponent implements OnInit {
   page : any;
   isButtonVisible = false;
   NewCat : string = "newcategory";
-
+  userDetails:any;
  constructor( 
    private formBuilder: FormBuilder, 
    private modalService: NgbModal, 
@@ -80,6 +81,8 @@ export class DocumentsComponent implements OnInit {
        documentNameControl:  ['',Validators.required,Validators.minLength(3),Validators.maxLength(10)], 
     }); 
     this.navigationService.publishNavigationChange(this.project_id, this.documentId);
+    let UserData = localStorage.getItem('user');
+    this.userDetails = JSON.parse(UserData);
   }
 
   fetchProjectDocuments() {
@@ -432,12 +435,22 @@ LockScript(documentData) {
 }
 
 renameDocument(project_id,documentId,documentname){
+  console.log("Timing",this.documentList)
   console.log("Printing project ID",project_id)
   console.log("Printing DocumnetId",documentId)
   console.log("Printing Deleted document",documentname)
   const modelReference = this.modalService.open(RenameProjectComponent,{ariaLabelledBy: 'modal-basic-title',size : 'md',backdrop:'static'})
-  modelReference.componentInstance.project_id = project_id;
+  modelReference.componentInstance.projectId = project_id;
   modelReference.componentInstance.documentId = documentId;
+  modelReference.componentInstance.renameType = 'document';
+  modelReference.componentInstance.projectName = documentname;
+  modelReference.componentInstance.userId = this.userDetails.id
+
+  modelReference.result.then(result =>{
+    if(result == true){
+      this.fetchProjectDocuments();
+    }
+  })
 }
 
 }

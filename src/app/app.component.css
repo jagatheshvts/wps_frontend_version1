@@ -229,7 +229,7 @@
 :host ::ng-deep #screenPlayEditorDiv .ql-editor .divblottype_1, :host ::ng-deep #screenPlayEditorDiv .ql-editor .divblottype_4 {
   pointer-events:none;
 }
-:host ::ng-deep #screenPlayEditorDiv .ql-editor .divblottype_1::after, :host ::ng-deep #screenPlayEditorDiv .ql-editor .divblottype_4::after {
+:host ::ng-deep #screenPlayEditorDiv .ql-editor .divblottype_1[data-true='Y']::after, :host ::ng-deep #screenPlayEditorDiv .ql-editor .divblottype_4[data-true='Y']::after {
   content: ' ';
   background-image: url("../assets/images/dots-gray.png");
   position: absolute;
@@ -239,7 +239,7 @@
   cursor: pointer;
   pointer-events:auto;
 }
-:host ::ng-deep #screenPlayEditorDiv .ql-editor .divblottype_1:hover::after, :host ::ng-deep #screenPlayEditorDiv .ql-editor .divblottype_4:hover::after {
+:host ::ng-deep #screenPlayEditorDiv .ql-editor .divblottype_1[data-true='Y']:hover::after, :host ::ng-deep #screenPlayEditorDiv .ql-editor .divblottype_4[data-true='Y']:hover::after {
   content: ' ';
   background-image: url("../assets/images/dots-black.png");
   position: absolute;
