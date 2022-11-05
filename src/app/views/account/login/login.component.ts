@@ -100,12 +100,18 @@ export class LoginComponent implements OnInit {
                     if(data.statusCode != '205' ){
                         if(data.response){
                             if(data.response.sub_trial_valid != null){
+                                console.log("Printing schedule1",data.response.sub_trial_valid)
+                                
                                 let subscription_valid =this.datepipe.transform(data.response.sub_trial_valid, 'MM-dd-yyyy');
+                                console.log("Printing schedule2",subscription_valid)
                                 let current_date = this.datepipe.transform(new Date(), 'MM-dd-yyyy');
                                 var trial_date = new Date(subscription_valid);
                                 var curDate = new Date(current_date)
                                 var time = trial_date.getTime() - curDate.getTime();
-                                var available_days = time / (1000 * 3600 * 24);       
+                                var available_days = time / (1000 * 3600 * 24);
+                                
+                                // var hari1 = new Date('2022 - 11 - 04');
+                            
                                 if(available_days <= 30 && available_days > 0 ){
                                     this.toastr.info('Trial login expire soon in "'+available_days+'" days', 'Alert!', { timeOut: 4000, closeButton: true, progressBar: true });
                                 }else if(available_days == 0){

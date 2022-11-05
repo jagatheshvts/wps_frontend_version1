@@ -68,14 +68,19 @@
                       </div>
                     </div>
                     <div class="row pull-right m-t-20 m-r-0">
-                      <button mat-button class="bckbtn" (click)="PopoverToSendOTP.close()">Cancel</button>
-                      <button class="butcss1" *ngIf="isAgreed" (click)="removeProject(project._id, project.projectname)">
-                          <!-- <span *ngIf="loading" class="spinner-border spinner-border-sm mr-1"></span> -->
-                          Send OTP 
-                      </button>
-                      <button class="butcss1 disabled" *ngIf="!isAgreed">
-                          Send OTP 
-                      </button>
+                      <div class="col-md-6">
+                        <button mat-button class="bckbtn" (click)="PopoverToSendOTP.close()">Cancel</button>
+                      </div>
+                      <div class="col-md-6">
+                        <button class="butcss1" *ngIf="isAgreed" (click)="removeProject(project._id, project.projectname)">
+                            <!-- <span *ngIf="loading" class="spinner-border spinner-border-sm mr-1"></span> -->
+                            Send OTP 
+                        </button>
+                        <button class="butcss1 disabled" *ngIf="!isAgreed">
+                            Send OTP 
+                        </button>
+
+                      </div>
                     </div>
                   </div>
                 </sat-popover>

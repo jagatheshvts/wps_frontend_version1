@@ -284,8 +284,10 @@ export class EditorComponent implements OnInit, AfterViewChecked {
           this.fdx_export_formatting();
         }
       );
-
-     console.log('editer content',this.editorContent);
+        setTimeout(() => {
+          
+          console.log('editer content',this.editorContent);
+        }, 1000);
   }
   updateUserChanged(userChangedContent: boolean) {
     //console.log("updateUserChanged called");

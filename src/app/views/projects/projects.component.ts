@@ -103,7 +103,15 @@ export class ProjectsComponent implements OnInit {
     //   delete staff_data[key];
     // }
     // console.log("Prinitng key value",staff_data)
-
+    const d = new Date("2022-11-05");
+    const d1 = new Date("2022-11-04")
+    console.log("Printing date1",d)
+    console.log("Printing date1",d1)
+    var time1 = d.getTime();
+    var available_days2 = time1 / (1000 * 3600 * 24 * 24);
+    console.log("Printing date1",available_days2)
+    // console.log("Printing date2",d.getDate())
+    // const sdf = new DatePipe();
 
 
 

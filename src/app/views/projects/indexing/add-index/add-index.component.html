@@ -1,0 +1,117 @@
+<div class="modal-header flex-column" style="border: none;">				 
+    <!-- <h4 class="modal-title " >Add a slugline index card</h4>	 -->
+    <button type="button" class="close" aria-label="Close" (click)="close_popup()">&times;</button>
+</div>
+<div class="modal-body" style="border: none;">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-3 left_content">
+                <p style="text-align: center;">Add a slugline index card</p>
+            </div>
+            <div class="col-md-9">
+                <div class="container">
+                    <form [formGroup]="addCard" (ngSubmit)="cardData()">
+                        <div class="row">
+                            <div class="col-md-4 col_pading">
+                                <label class="label_style">Number :</label>
+                            </div>
+                            <div class="col-md-8 ">
+                                <mat-form-field  >
+                                    <mat-label>Select an number</mat-label>
+                                    <mat-select formControlName="sluglineCardNumber">
+                                    <mat-option *ngFor="let number of sluglineNumbers" value="{{number.value}}">{{number.value}}</mat-option>
+                                    </mat-select>
+                                </mat-form-field>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div *ngIf="submitted && f.sluglineCardNumber.errors" class="invalid-feedback">
+                                            <span>is requird fdfbgdbgfbgfbfgbgfhgfhgfhhgfhgfs</span>
+                                            <div *ngIf="f.sluglineCardNumber.errors.required">Username is required</div>
+                                            <!-- <div *ngIf="f.username.errors.email">Enter valid Email Address</div> -->
+                                          </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4 col_pading">
+                                <label class="label_style">Type :</label>
+                            </div>
+                            <div class="col-md-8">
+                                <mat-form-field >
+                                    <mat-label>Select an type</mat-label>
+                                    <mat-select formControlName="sluglineType">
+                                    <mat-option *ngFor="let slug of SluglineTypes" value="{{slug.name}}">{{slug.name}}</mat-option>
+                                    </mat-select>
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4 col_pading">
+                                <label class="label_style">Heading :</label>
+                            </div>
+                            <div class="col-md-8" >
+                                <mat-form-field class="full-width frm_hiht ">
+                                    <input formControlName="sluglineHeading" matInput class="search" type="text" name="Email" placeholder="Eg : Pub Apartment">
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4 col_pading">
+                                <label class="label_style">Location :</label>
+                            </div>
+                            <div class="col-md-8">
+                                <mat-form-field >
+                                    <mat-label>Select an location</mat-label>
+                                    <mat-select formControlName="sluglineLocations">
+                                    <mat-option *ngFor="let locate of locations" value="{{locate.content}}">{{locate.name}}</mat-option>
+                                    </mat-select>
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="modal-footer justify-content-center" style="border: none;">
+                                <button type="button" class="btn btn-secondary cancel" data-dismiss="modal" (click)="close_popup()">Cancel</button>
+                                <button type="submit" class="btn  color_button"  >Add Card</button>
+                                <!-- <button type="button" class="btn color_button" (click)="delete_document()">Add Card</button> -->
+                            </div>
+                        </div>
+                        <!-- Action Charecter Dialoge Add Code Not requirement now if requirement uncommand it -->
+                        
+                        <!-- <div class="category_row">
+                            <div class="row " >
+                                <ng-container *ngFor="let category of slugCategory;let i = index">
+                                    <div class="col-md-6">
+                                        <mat-form-field >
+                                            <mat-label >Select an Category</mat-label>
+                                            <mat-select (selectionChange)="datafromselection($event , i)" [(ngModel)]="category.categoryName" disableRipple>
+                                            <mat-option *ngFor="let catagory of BlotTypes" value="{{catagory.description}}">{{catagory.description}}</mat-option>
+                                            </mat-select>
+                                        </mat-form-field>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <input class="style_input category_padding" placeholder="{{category.holder}}">
+                                    </div>
+                                    <div class="col-md-2">
+                                        <mat-icon class="pull-right m-t-15 cursor-pointer minus_carner" (click)="removeProdOffice(i)">remove_circle_outline</mat-icon>
+                                    </div>
+                                </ng-container>
+                            </div>
+                        </div> -->
+                        <!-- <div class="row">
+                            <div class="col-md-6"></div>
+                            <div class="col-md-2">
+                                <button class="color_button btn "  (click)="addCatagery()" type="button">Add Category</button>
+                            </div>
+                            <div class="col-md-4"></div>
+                        </div> -->
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- <div class="modal-footer justify-content-center" style="border: none;">
+    <button type="button" class="btn btn-secondary cancel" data-dismiss="modal" (click)="close_popup()">Cancel</button>
+    <button type="button" class="btn color_button" (click)="delete_document()">Add</button>
+</div> -->

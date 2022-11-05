@@ -67,7 +67,7 @@
                                 <div class="row col-md-12 m-t-20">
                                     <div class="col-md-5">
 
-                                        <mat-form-field class="example matinput customQtyInp text-left" style="width:100%">
+                                        <mat-form-field class=" customQtyInp text-left" style="width:100%">
                                             <mat-select placeholder="Category..."   [(ngModel)]="productiondtls.Category" (selectionChange)="catageryChangings($event,i)">
                                                  <mat-option *ngFor="let Cat_list of category_list; let indx = index;" [value]="Cat_list.Category">
                                                      {{Cat_list.Category}}
@@ -103,7 +103,7 @@
                             <div class="row col-md-12 m-t-20" >
                                 <div class="col-md-5"></div>
                                 <div class="col-md-2">
-                                    <button aria-haspopup="true"   class="mat-menu-trigger butcss1 letter-spacing-full" (click)="addNewRowProdOffice()">
+                                    <button aria-haspopup="true"   class="mat-menu-trigger butcss1 " (click)="addNewRowProdOffice()">
                                         <!-- <i class="i-Receipt-4 iconcss"></i> --> 
                                         Add More  
                                         <!-- <mat-icon class="pull-right m-t-15 cursor-pointer " (click)="addNewRowProdOffice(i)">add_circle_outline</mat-icon> -->

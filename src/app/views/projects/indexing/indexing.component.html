@@ -15,16 +15,29 @@
 		  </ul>
 		</div>
 		<div class="col-md-5 text-right custom-white-space" >
-			<button  style="    margin-right: 12px;" ejs-class="btnclass btn btn-outline-secondary" tooltip tooltip-placement="bottom" class="butcss1"
-			(click)="openPopupSave(Save)" >
-				Save
-			</button>
-			<button  ejs-class="btnclass btn btn-outline-secondary" (click)="openPopupReset(Reset)" tooltip tooltip-placement="bottom" class="butcss1"
-			 >Reset
-			</button>
-			<!-- <button  ejs-class="btnclass btn btn-outline-secondary" (click)="addSlugline()" tooltip tooltip-placement="bottom" class="butcss1"
-			 >Add Slugline
-			</button> -->
+			<div class="row">
+				<div class="col-md-6"></div>
+				<div class="col-md-6">
+					<div class="row">
+						<div class="col-md-4">
+							<button style="margin-left: -6px"  ejs-class="btnclass btn btn-outline-secondary " (click)="addSlugline()" matTooltip="Add Card" tooltip tooltip-placement="bottom" class="butcss1"
+							 >+ Card
+							</button>
+						</div>
+						<div class="col-md-4">
+							<button  ejs-class="btnclass btn btn-outline-secondary" matTooltip="Reset" (click)="openPopupReset(Reset)" tooltip tooltip-placement="bottom" class="butcss1"
+							 >Reset
+							</button>
+						</div>
+						<div class="col-md-4">
+							<button   ejs-class="btnclass btn btn-outline-secondary"  matTooltip="Save" tooltip tooltip-placement="bottom" class="butcss1 "
+							(click)="openPopupSave(Save)" >
+								Save
+							</button>
+						</div>
+					</div>
+				</div>
+			</div>
 			
 		</div>
 	</div>

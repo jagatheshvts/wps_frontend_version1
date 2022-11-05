@@ -799,6 +799,9 @@ export class CallsheetPopupComponentTemp implements OnInit {
   catageryChangings(event,index){
     console.log("Printing Event Data",event,"Index Value",index)
     console.log("Printing Value",this.ProductionOfficeDetails)
+    console.log("Printing Data value",this.category_list)
+    return false;
+    // console.log("Printing Data value2",this.callSheetDetails)
     this.changingData();
     this.UpdateCallSheet();
   }

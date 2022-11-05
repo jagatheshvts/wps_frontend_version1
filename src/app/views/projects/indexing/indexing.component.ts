@@ -9,6 +9,7 @@ import { EncrDecrService } from '@app/shared/services/encrypt.service';
 import { environment } from '@environments/environment';
 import { NavigationService } from '@app/shared/services/navigation.service';
 import { ToastrService } from 'ngx-toastr';
+import { AddIndexComponent } from './add-index/add-index.component';
 // import { StoryeditorComponent } from '../screenplay/storyeditor.component';
 
 @Component({
@@ -528,7 +529,81 @@ export class IndexingComponent implements OnInit {
     
   }
   addSlugline(){
-    
+    console.log("Prinitng ")
+    this.sluglinesList.map(result =>{
+      result.slugline_breakdown_htmlcontent
+      if(result.slugline_heading.numbering == 1){
+        var decrypt1 = this.encrypted.get(environment.wpsEncryptKey,result.slugline_breakdown_htmlcontent)
+        console.log("Printing decrypt data decrypt1",decrypt1)
+        var decrypt2 = this.encrypted.get(environment.wpsEncryptKey,result.slugline_htmlcontent)
+        console.log("Printing decrypt data decrypt2",decrypt2)
+        var decrypt3 = this.encrypted.get(environment.wpsEncryptKey,result.slugline_shotdivisions_htmlcontent)
+        console.log("Printing decrypt data decrypt3",decrypt3)
+      }
+    })
+    // console.log("Priinitng data length",this.sluglinesList.length)
+    const modelreference = this.ngModel.open(AddIndexComponent,{
+      ariaLabelledBy: "modal-basic-title",
+      size: "md",
+    })
+    modelreference.componentInstance.numberOfSlugline = this.sluglinesList.length
+    modelreference.result.then(result =>{
+      console.log("Printing Popup result",result)
+      var slugline = {
+        breakdown_reset:"N",
+        shotdivisions_reset:"N",
+        sl_offset_height:64,
+        slugline_body:[],
+        sceneNo:'1',
+        slugline_breakdown_htmlcontent:"",
+        slugline_characters:[],
+        slugline_count:[],
+        slugline_elements:[],
+        slugline_elements_data:[],
+        slugline_elements_disp:[],
+        slugline_heading:{ 
+          class_name :"divblottype_0",
+          content:{en: ''},
+          context:{en: ''},
+          div_id:"",
+          numbering:"1",
+          offset_height:64,
+          sequence:{en: ''},
+          setting:{en: ''}
+        },
+        slugline_htmlcontent:"",
+        slugline_id:"",
+        slugline_locations:[],
+        slugline_pages:"",
+        slugline_shotdivisions_htmlcontent:""
+      }
+
+      // if(result){
+      // }
+      var sluglineEncryptedTemp='<div class="divblottype_0" id="" data-block="slugline" data-sceneslugnumber="1.'+result.sluglineCardNumber+'">'+result.sluglineType+" "+result.sluglineHeading+" - "+result.sluglineLocations+'</div>';
+      console.log("Prinitng slugline value",sluglineEncryptedTemp)
+      var decrypt = this.encrypted.set(environment.wpsEncryptKey,sluglineEncryptedTemp)
+      console.log("prinitng encrypt data",decrypt)
+      slugline.slugline_heading.content.en = result.sluglineType+" "+result.sluglineHeading+" - "+result.sluglineLocations;
+      slugline.slugline_heading.context.en = result.sluglineType;
+      slugline.slugline_heading.numbering = result.sluglineCardNumber;
+      slugline.slugline_heading.sequence.en = result.sluglineLocations;
+      slugline.slugline_heading.setting.en = result.sluglineHeading;
+      slugline.slugline_htmlcontent = decrypt;
+      slugline.slugline_breakdown_htmlcontent = decrypt;
+      slugline.slugline_shotdivisions_htmlcontent = decrypt;
+
+      console.log("Setting up slugline datas",result.sluglineCardNumber-1)
+      // if(result.sluglineCardNumber == 1)
+      this.sluglinesList.splice(result.sluglineCardNumber-1, 0,slugline )
+      console.log("Pritning date",this.sluglinesList)
+      for(var i=0; i<this.sluglinesList.length; i++){
+        console.log("Printing data",this.sluglinesList[i])
+        this.sluglinesList[i].slugline_heading.numbering = i + 1;
+      }
+      this.save();
+    })
+
   }
 }
 
