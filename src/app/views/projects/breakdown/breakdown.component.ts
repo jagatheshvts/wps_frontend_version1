@@ -32,6 +32,7 @@ import {
 import { MatLineSetter } from '@angular/material/core';
 import { ShootingScheduleService } from '@app/shared/services/shooting-schedule.service';
 import { textAlign } from 'html2canvas/dist/types/css/property-descriptors/text-align';
+import { connectableObservableDescriptor } from 'rxjs/internal/observable/ConnectableObservable';
 
 @Component({
   selector: 'app-breakdown',
@@ -193,15 +194,20 @@ export class BreakdownComponent implements OnInit {
     var count = 0;
     this.linelength = this.lineno.length;
     this.lines = 0;
+    console.log("Printing How many lines in this slugline from script name",this.lineno)
 
     for (var j = 0; j < this.linelength; j++) {
       //  console.log(document.getElementById(this.lineno[j].id).offsetHeight);
+      console.log("Printing How many lines in this slugline",this.lines)
       if(document.getElementById(this.lineno[j].id) !== null)
       {
         var c = document.getElementById(this.lineno[j].id).offsetHeight;
 
+        console.log("Printing How many lines in this slugline count of line numbers",document.getElementById(this.lineno[j].id).offsetHeight)
+        // console.log("Printing How many lines in this slugline count of line numbers",this.lineno[j])
         this.lineno[j].lengths = c;
         this.lines = this.lines + c;
+        // console.log("Printing How many lines in this slugline",this.lines)
 
         if (document.getElementById(this.lineno[j].id).className === "divblottype_2") {
           this.lines = this.lines + 16;
@@ -216,8 +222,8 @@ export class BreakdownComponent implements OnInit {
         }
       }
     }
-
     this.lines = this.lines / 16;
+    console.log("Printing How many lines in this slugline final lins",this.lines)
     // console.log(this.lines);    
     var value = 0;
     value = this.lines / 7;
@@ -726,6 +732,8 @@ export class BreakdownComponent implements OnInit {
   // }
 
   public selectSlugLine(slugline_id: any) {
+    // alert("Settings",slugline_id)
+    console.log("Printing slugline",slugline_id)
     this.choosenSlugLine = slugline_id;
     var index = 0;
     let allSlugChars = [];
@@ -1002,7 +1010,12 @@ export class BreakdownComponent implements OnInit {
       if (!checkCharacterExist) {
         if (selectedActionType == "Create") {
           let DescendingArry = this.Finalcharacter.sort((a, b) => b.castId - a.castId);
-          let LastCastId = DescendingArry[0].castId + 1;
+          let LastCastId ;
+          if(DescendingArry[0]){
+            LastCastId = DescendingArry[0].castId + 1;
+          }else if(!DescendingArry[0]){
+            LastCastId =  1;
+          }
           selectedSceneList["characters"].push(
             {
               "castId": LastCastId, 

@@ -903,6 +903,8 @@ export class ShootingScheduleComponent implements OnInit {
             id2 === id1)
             
             );
+            console.log("Printing assigend data via 2 ",this.assignedDays)
+            // this.assignedDays.reverse();
             console.log("this is reference from the oputputs",diffresults)
             if (diffresults.length != 0) {
               diffresults.forEach(difflag => {
@@ -913,6 +915,7 @@ export class ShootingScheduleComponent implements OnInit {
               });
               
               console.log("Printig Details after flag", this.UnassignedDays[0].shotlist)
+              // console.log("Printing assigend data via ",this.UnassignedDays)
 
               // return false;
               this.UpdateshootingSchedule();

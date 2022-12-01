@@ -3,7 +3,7 @@ import { DatePipe } from '@angular/common';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { ProjectService } from '@app/shared/services/project.service';
 import { ToastrService } from 'ngx-toastr';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 
 @Component({
   selector: 'app-clone-document',
@@ -17,6 +17,7 @@ export class CloneDocumentComponent implements OnInit {
     private modalService: NgbActiveModal,
     private projectService: ProjectService, 
     private toastr: ToastrService,
+    private builder : FormBuilder
   ) { }
     
   @Input() projectId: any;
@@ -31,8 +32,12 @@ export class CloneDocumentComponent implements OnInit {
       selected_selectAppearence : new FormControl ('',Validators.required),
       breakOnlyNewDocumentName : new FormControl ('',Validators.required) 
     })
-    this.scriptOnlyDocumentName = new FormGroup({
-      scriptOnlyNewDocumentName : new FormControl('',Validators.required)
+    
+    // this.scriptOnlyDocumentName = new FormGroup({
+    //   scriptOnlyNewDocumentName : new FormControl('',Validators.required)
+    // })
+    this.scriptOnlyDocumentName = this.builder.group({
+      scriptOnlyNewDocumentName : ['',Validators.required]
     })
   }
   toppingList = ['Shotlist','Breakdown','Schooting Schedule']

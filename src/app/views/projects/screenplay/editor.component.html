@@ -30,8 +30,8 @@
             class="i-Share"></i>
         </button> -->
     
-        <!--       
-        <button class="butcss1 cls" [matMenuTriggerFor]="menu">ooo</button>
+              
+        <!-- <button class="butcss1 cls" [matMenuTriggerFor]="menu">ooo</button>
         <mat-menu #menu="matMenu">
             <button mat-menu-item style="outline: none;" onclick="window.print()">print</button>
             <button mat-menu-item style="outline: none;">Full preview</button>
@@ -46,8 +46,8 @@
     <div class="container" (window:beforeunload)="doBeforeUnload()">
         <app-storyeditor *ngIf="loadEditor" [scenesObject]="scenesList" [projectId]="project_id" [documentId]="document_id" [screenplayId]="screenplay_id" [editorContent]="editorContent" (userChangedContent)="updateUserChanged($event)" (contentChanged)="saveScenes($event)" (fileImportSelected)="fileImportSelected($event)" (revisionclicked)="openrevision($event)"></app-storyeditor>
     </div>
-    <div id="print_script" class="hidden">
+    <!-- <div id="print_script" class="hidden">
         <div class="ql-editor" [(innerHTML)]="editorContent" >
         </div>
-    </div>
+    </div> -->
 </div>

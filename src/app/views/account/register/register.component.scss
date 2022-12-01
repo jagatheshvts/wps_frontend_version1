@@ -643,8 +643,17 @@ body {
   width: 80%;
 }
 .logo_Web{
-  height: 60px;
-  padding: 0px;
+  height: 60px !important;
+  padding: 0px !important; 
   // margin: 11px 0px 0px 0px;
-  width: 100%;
+  width: auto !important;
+}
+
+@media (max-width :1024px){
+  .logo_Web{
+    height: 60px !important;
+    padding: 0px !important;
+    // margin: 11px 0px 0px 0px;
+    width: auto !important;
+  }
 }

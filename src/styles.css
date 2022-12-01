@@ -30,3 +30,176 @@ body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
         display: none;
     } */
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ql-editor {
+    /* min-height: 820px; */
+    overflow: initial!important;
+    font-size: 12px;
+    line-height: 1.8;
+    /* margin-left: auto;
+    margin-right: auto; */
+   /* padding: 500px; */
+    /* width: 50%; */
+  }
+  
+  
+  /* .ql-container.ql-snow {
+    border-color: #eee;
+    background: #FFFFFF;
+    border: 0px;
+    width: 596px;
+  } */
+  .ql-editor .divblottype_0::after {
+    /* font-size: 10px; */
+    left: 100%;
+    top: 0;
+    text-align: left;
+  }
+  .ql-editor .divblottype_0::before {
+    /* font-size: 10px; */
+    right: 100%;
+    text-align: left;
+  }
+  .ql-editor .divblottype_0::before, .ql-editor .divblottype_0::after {
+    width: calc(16px*2.5);
+    content: attr(data-sceneslugnumber);
+    position: absolute;
+    /* font-size: 10px; */
+  
+  }
+  .ql-editor .divblottype_0, .ql-editor .divblottype_1, .ql-editor .divblottype_2, .ql-editor .divblottype_6, .ql-editor .divblottype_7, .ql-editor .divblottype_8, .ql-editor .divblottype_9, .ql-editor .divblottype_10 {
+    margin-top: 16px;
+  }
+  .ql-editor .divblottype_0, .ql-editor .divblottype_6 {
+    margin-top: 32px;
+  }
+  .ql-editor .divblottype_0, .ql-editor .divblottype_2, .ql-editor .divblottype_5, .ql-editor .divblottype_6 {
+    text-transform: uppercase;
+  }
+  .ql-editor .divblottype_0, .ql-editor .divblottype_1, .ql-editor .divblottype_2, .ql-editor .divblottype_3, .ql-editor .divblottype_4, .ql-editor .divblottype_5 .ql-editor .divblottype_6, .ql-editor .divblottype_7, .ql-editor .divblottype_8, .ql-editor .divblottype_9, .ql-editor .divblottype_10 {
+    white-space: pre-wrap;
+  }
+  .ql-editor .divblottype_0 {
+    font-weight: 600;
+  }
+  .ql-editor .divblottype_6::after {
+    left: 100%;
+    top: 0;
+    text-align: left;
+  }
+  .ql-editor .divblottype_6::before {
+    right: 100%;
+    text-align: left;
+  }
+  .ql-editor .divblottype_6::before, .ql-editor .divblottype_6::after {
+    width: calc(16px*4);
+    content: "SC " attr(data-scenetitle);
+    position: absolute;
+  }
+  .ql-editor .divblottype_6 {
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+  .ql-editor .divblottype_7 {
+    font-style: italic;
+    margin-top: 32px;
+    margin-bottom: 16px;
+  }
+  .ql-editor .divblottype_8 {
+    margin-top: 32px;
+    margin-bottom: 16px;
+  }
+  .ql-editor .divblottype_8::after {
+    left: 100%;
+    top: 0;
+    text-align: left;
+  }
+  .ql-editor .divblottype_7::before {
+    right: 100%;
+    text-align: left;
+  }
+  .ql-editor .divblottype_8::before {
+    right: 100%;
+    text-align: left;
+  }
+  .ql-editor .divblottype_8::before, .ql-editor .divblottype_8::after {
+    width: calc(16px*4);
+    content: "SY";
+    position: absolute;
+  }
+  .ql-editor .divblottype_2 {
+    max-width: 67.23%;
+    margin-left: 31.05%;
+  }
+  .ql-editor .divblottype_3 {
+    max-width: 42.66%;
+    margin-left: 22.86%;
+  }
+  .ql-editor .divblottype_4 {
+    max-width: 59.04%;
+    margin-left: 14.67%;
+  }
+  .ql-editor .divblottype_3:before {
+    content: '(';
+  }
+  .ql-editor .divblottype_3:after {
+    content: ')';
+  }
+  .ql-editor .divblottype_5 {
+    text-align: right;
+  }
+  .ql-editor>div {
+    padding-left: 5px;
+    padding-right: 5px;
+    border-radius: 4px;
+    font-family: Courier, monospace;
+    word-wrap: break-word;
+    word-break: break-word;
+    color: #000;
+    line-height: 1;
+    -webkit-user-select: text;
+    position: relative;
+  }
+  
+  
+  
+  /*.ql-editor .divblottype_1, .ql-editor .divblottype_4 {
+    pointer-events:none;
+  }*/
+  .ql-editor .with-highlight {
+    cursor: pointer;
+    font-weight: bold;
+  }
+  
+  
+  
+  /* @page {
+    size: auto;
+    margin-top: 105px;
+    margin-bottom: 97px;
+  
+    
+  } */
+  

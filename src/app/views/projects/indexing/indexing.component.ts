@@ -1,6 +1,6 @@
 import { CdkDrag, CdkDragDrop, CdkDragEnd, CdkDragMove, CdkDropList, CdkDropListGroup, moveItemInArray, transferArrayItem } from '@angular/cdk/drag-drop';
 import { ViewportRuler } from '@angular/cdk/overlay';
-import { Component, ElementRef, OnInit, ViewChild,ViewEncapsulation } from '@angular/core';
+import { Component, ComponentFactoryResolver, ElementRef, OnInit, ViewChild,ViewEncapsulation } from '@angular/core';
 import { ProjectService } from '@app/shared/services/project.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { QuillEditorComponent } from 'ngx-quill';
@@ -10,6 +10,9 @@ import { environment } from '@environments/environment';
 import { NavigationService } from '@app/shared/services/navigation.service';
 import { ToastrService } from 'ngx-toastr';
 import { AddIndexComponent } from './add-index/add-index.component';
+import { async } from 'rxjs/internal/scheduler/async';
+import { coerceCssPixelValue } from '@angular/cdk/coercion';
+import { isNgContent } from '@angular/compiler';
 // import { StoryeditorComponent } from '../screenplay/storyeditor.component';
 
 @Component({
@@ -73,6 +76,11 @@ export class IndexingComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    var a=10;
+    var b=5;
+    console.log("Printing a",a,"Printing b",b);
+    [a,b] = [b,a]
+    console.log("Printing a",a,"Printing b",b)
     console.log("Enter in Oninit function")
     this.project_id = localStorage.getItem('projectId');
     this.document_id=localStorage.getItem('documentId');
@@ -133,7 +141,7 @@ export class IndexingComponent implements OnInit {
             }
 
         });
-
+        console.log("Printing before slug numbers",sluglineEncryptedTemp)
         let encrypted = this.encrypted.set(environment.wpsEncryptKey,sluglineEncryptedTemp);
         element1.htmlcontent=encrypted;
 
@@ -147,16 +155,16 @@ export class IndexingComponent implements OnInit {
   openPopupSave = (TemplateName) =>{
     this.modalReference1 =this.ngModel.open(TemplateName,{
       ariaLabelledBy: "modal-basic-title",
-      windowClass:'popup',
-      size: "sm",
+      // windowClass:'popup',
+      // size: "md",
     });
   }
 
   openPopupReset = (TemplateName) =>{
     this.modalReference1=this.ngModel.open(TemplateName,{
       ariaLabelledBy: "modal-basic-title",
-      windowClass:'popup',
-      size: "sm",
+      // windowClass:'popup',
+      // size: "md",
     });
   }
 
@@ -199,32 +207,48 @@ export class IndexingComponent implements OnInit {
     this.sluglineCount=0;
     let scenesCount=1;
     this.sceneLength=[];
+    this.tempSceneCountData = [];
     if(documentData.length > 0){
 
       documentData.forEach(element1 => {
+        console.log("Printing document data",element1)
         var e2 = this.encrypted.get(environment.wpsEncryptKey,element1.htmlcontent)
         // var e21 = this.encrypted.get(environment.wpsEncryptKey,pwd)
         console.log("this is decrypt",e2)
         // console.log("this is decrypt",e21)
         this.sceneLength.push(element1.scene_body.length);
         // this.scenSlugline.push(element1);
+       
+        this.scenesCountIndynamicData.push(scenesCount);
+  
+        element1.scene_body.forEach(element => {
+          // console.log("Prining element",element)
+          if(element.slugline_id){
+            element.sceneNo=element1.scene_heading.numbering;
+            this.sluglinesList.push(element)
+            // console.log('this is scene nos',element1.scene_heading.numbering)
+            this.sluglineCount++;
+          }else {
+            // return false;
+            // alert("Enter")
+            // element = [];
+            element1.scene_body = []
+          }
+        });
         var sceneAndSlugline={
           sceneNo:scenesCount,
           Sluglines:element1.scene_body
         }
-        this.scenesCountIndynamicData.push(scenesCount);
         this.tempSceneCountData.push(sceneAndSlugline);
-  
-        element1.scene_body.forEach(element => {
-            element.sceneNo=element1.scene_heading.numbering;
-            this.sluglinesList.push(element)
-            console.log('this is scene nos',element1.scene_heading.numbering)
-            this.sluglineCount++;
-          });
-          this.moduleInnerLoading = false;
-          scenesCount++;
+        console.log("Printing slugline scene body",element1.scene_body)
+        this.moduleInnerLoading = false;
+        scenesCount++;
         
       });
+      // var addSlug = {
+      //   addSlug  : true
+      // }
+      // this.sluglinesList.push(addSlug)
     }else if(documentData.length == 0){
       this.moduleInnerLoading = false;
     }
@@ -246,6 +270,16 @@ export class IndexingComponent implements OnInit {
       // }
       // element.character_Notarray=charecter;
     });
+    // this.sluglinesList.map(result =>{
+      // console.log("Prunitng decrypt1",this.encrypted.get(environment.wpsEncryptKey,this.sluglinesList[0].slugline_breakdown_htmlcontent))
+      // console.log("Prunitng decrypt2",this.encrypted.get(environment.wpsEncryptKey,this.sluglinesList[0].slugline_htmlcontent))
+      // console.log("Prunitng decrypt3",this.encrypted.get(environment.wpsEncryptKey,this.sluglinesList[0].slugline_shotdivisions_htmlcontent))
+      // console.log("Prunitng decrypt4",this.encrypted.get(environment.wpsEncryptKey,this.sluglinesList[0].slugline_body[0].content.en))
+      // console.log("Prunitng decrypt4",this.encrypted.get(environment.wpsEncryptKey,result.slugline_breakdown_htmlcontent))
+      // console.log("Prunitng decrypt2")
+      // console.log("Prunitng decrypt3")
+      // console.log("Prunitng decrypt4")
+    // })
   }
   @ViewChild(CdkDropListGroup) listGroup: CdkDropListGroup<CdkDropList>;
   @ViewChild(CdkDropList) placeholder: CdkDropList;
@@ -288,7 +322,7 @@ export class IndexingComponent implements OnInit {
     });
   }
 
-  dropListDropped() {
+  dropListDropped(event) {
     if (!this.target) return;
 
     let phElement = this.placeholder.element.nativeElement;
@@ -314,52 +348,58 @@ export class IndexingComponent implements OnInit {
       console.log("En1")
       this.sluglinesList[this.targetIndex].sceneNo=this.sluglinesList[this.targetIndex+1].sceneNo;
       
-    }else if(this.sluglinesList.length == this.targetIndex+1){
-      console.log("Single")
+    }else if(this.sourceIndex == this.targetIndex){
+      console.log("Single",this.targetIndex)
+
     }
     else {
       console.log("En2")
       this.Global_previousIndexSceneNumber=this.sluglinesList[this.targetIndex-1].sceneNo;
-      this.Global_nextIndexSceneNumber=this.sluglinesList[this.targetIndex+1].sceneNo;
+      if(this.sluglinesList[this.targetIndex+1]){
+        this.Global_nextIndexSceneNumber=this.sluglinesList[this.targetIndex+1].sceneNo;
+        var nextIndexSceneNumber=this.sluglinesList[this.targetIndex+1].sceneNo;
+      }else{
+        this.Global_nextIndexSceneNumber=this.sluglinesList[this.targetIndex].sceneNo;
+        var nextIndexSceneNumber=this.sluglinesList[this.targetIndex].sceneNo;
+      }
       this.Global_targetIndexSceneNumber=this.sluglinesList[this.targetIndex].sceneNo;
       
-    var previousIndexSceneNumber=this.sluglinesList[this.targetIndex-1].sceneNo;
-    var nextIndexSceneNumber=this.sluglinesList[this.targetIndex+1].sceneNo;
-    var targetIndexSceneNumber=this.sluglinesList[this.targetIndex].sceneNo;
-    
-    if(this.sourceIndex!=this.targetIndex){
-      if(previousIndexSceneNumber==nextIndexSceneNumber){
-              console.log("En3")
-              this.sluglinesList[this.targetIndex].sceneNo=this.sluglinesList[this.targetIndex-1].sceneNo;
-            }else{
-              if(targetIndexSceneNumber==previousIndexSceneNumber){
-                  console.log("En4")
-                  this.targetSc='';
-                  this.previousSc='';
-                  this.nextSc='';
-                  this.nextSc=nextIndexSceneNumber;
-                  this.targetSc=targetIndexSceneNumber;
-                  this.previousSc=previousIndexSceneNumber;
-                  this.cancelButton=false;
-                  this.nextButton=true;
-                }else{
-                  console.log("En5")
-                  this.targetSc='';
-                  this.previousSc='';
-                  this.nextSc='';
-                  this.nextSc=nextIndexSceneNumber;
-                  this.targetSc=targetIndexSceneNumber;
-                  this.previousSc=previousIndexSceneNumber;
-                  this.nextButton=false;
-                  this.cancelButton=true;
-                }
-                console.log("DEFENITION OF THE THIS ORIENTED",this.LastIndexChange)
-                this.modalReference1 =this.ngModel.open(this.LastIndexChange,{
-                  ariaLabelledBy: "modal-basic-title",
-                  windowClass:'popup',
-                  size: "sm",
-                });
-            }
+      var previousIndexSceneNumber=this.sluglinesList[this.targetIndex-1].sceneNo;
+      var targetIndexSceneNumber=this.sluglinesList[this.targetIndex].sceneNo;
+      
+      if(this.sourceIndex!=this.targetIndex){
+        if((previousIndexSceneNumber==nextIndexSceneNumber) || (this.sluglinesList.length == this.targetIndex + 1 && previousIndexSceneNumber != nextIndexSceneNumber)){
+                console.log("En3")
+                this.sluglinesList[this.targetIndex].sceneNo=this.sluglinesList[this.targetIndex-1].sceneNo;
+              }else{
+                if(targetIndexSceneNumber==previousIndexSceneNumber){
+                    console.log("En4")
+                    this.targetSc='';
+                    this.previousSc='';
+                    this.nextSc='';
+                    this.nextSc=nextIndexSceneNumber;
+                    this.targetSc=targetIndexSceneNumber;
+                    this.previousSc=previousIndexSceneNumber;
+                    this.cancelButton=false;
+                    this.nextButton=true;
+                  }else{
+                    console.log("En5")
+                    this.targetSc='';
+                    this.previousSc='';
+                    this.nextSc='';
+                    this.nextSc=nextIndexSceneNumber;
+                    this.targetSc=targetIndexSceneNumber;
+                    this.previousSc=previousIndexSceneNumber;
+                    this.nextButton=false;
+                    this.cancelButton=true;
+                  }
+                  console.log("DEFENITION OF THE THIS ORIENTED",this.LastIndexChange)
+                  this.modalReference1 =this.ngModel.open(this.LastIndexChange,{
+                    ariaLabelledBy: "modal-basic-title",
+                    windowClass:'popup',
+                    // size: "md",
+                  });
+              }
         }
     }
     
@@ -444,45 +484,96 @@ export class IndexingComponent implements OnInit {
 
 
   save(){
-    // this.moduleInnerLoading = true;
-    this.sluglinesListTemp=[];
-    var i=1;
-    this.sluglinesList.forEach(element => {
-      element.slugline_heading.numbering=i;
-      i++;
-    });
-    console.log("this is loaded document data",this.documentData)
-    console.log("this is loaded document data",this.sluglinesList)
-
-    // return false;
-    var finalIndex=0;
-    for(let i=1;i<=this.documentData.length;i++){
-      var differentSceneSplit=[];
-
+      // this.moduleInnerLoading = true;
+      this.sluglinesListTemp=[];
+      var i=1;
       this.sluglinesList.forEach(element => {
-        if(element.sceneNo==i){
-          differentSceneSplit.push(element);
-        }
-      });
-      this.documentData[finalIndex].scene_body = differentSceneSplit;
-      console.log("Printing details 2",differentSceneSplit)
-      finalIndex++;
-    }
+        // this.encrypted.get(environment.wpsEncryptKey,)
+        console.log("Printing element",this.encrypted.get(environment.wpsEncryptKey,element.slugline_breakdown_htmlcontent))
+        console.log("Printing element",this.encrypted.get(environment.wpsEncryptKey,element.slugline_htmlcontent))
+        console.log("Printing element",this.encrypted.get(environment.wpsEncryptKey,element.slugline_shotdivisions_htmlcontent))
 
-    console.log("loaded document data",this.documentData)
-    // return false;
-    let finalSluglinesChange=this.encryptSliglines(this.documentData);
-    console.log("This is final output",finalSluglinesChange)
-    // return false;
-      this.projectService.updateSluglineNumbersIndexing(this.document_id,finalSluglinesChange)
-      .subscribe(data =>{
-        console.log(data);
-        this.toastr.success('Success','Saved Successfully',{timeOut: 3000, closeButton: true, progressBar: true})
-        this.moduleInnerLoading = false;
-        this.fetchDocumentById();
-      })
-    console.log("this is loaded document data",finalSluglinesChange)
-    this.modalReference1.close();
+        var el = document.createElement('div');
+        el.innerHTML = this.encrypted.get(environment.wpsEncryptKey,element.slugline_htmlcontent);
+        var slugline_htmlcontentContent = '';
+        el.querySelectorAll('div').forEach(function (item, index) {
+          console.log("Printing item",item)
+          if(item.className == "divblottype_0"){
+            item.setAttribute("data-sceneslugnumber",element.sceneNo +'.'+ i)
+          }
+          slugline_htmlcontentContent += item.outerHTML;
+          console.log("Printing item",slugline_htmlcontentContent)
+        });
+        element.slugline_htmlcontent = this.encrypted.set(environment.wpsEncryptKey,slugline_htmlcontentContent);
+
+
+
+
+        var el1 = document.createElement('div');
+        el1.innerHTML = this.encrypted.get(environment.wpsEncryptKey,element.slugline_breakdown_htmlcontent);
+        var slugline_breakdown_htmlcontenttContent = '';
+        el1.querySelectorAll('div').forEach(function (item, index) {
+          console.log("Printing item",item)
+          if(item.className == "divblottype_0"){
+            item.setAttribute("data-sceneslugnumber",element.sceneNo +'.'+ i)
+          }
+          slugline_breakdown_htmlcontenttContent += item.outerHTML;
+          console.log("Printing item",slugline_breakdown_htmlcontenttContent)
+        });
+        element.slugline_breakdown_htmlcontent = this.encrypted.set(environment.wpsEncryptKey,slugline_breakdown_htmlcontenttContent);
+        element.slugline_shotdivisions_htmlcontent = this.encrypted.set(environment.wpsEncryptKey,slugline_breakdown_htmlcontenttContent);
+
+        // console.log("Printing agaiin decrypt data",this.encrypted.set(environment.wpsEncryptKey,slugline_htmlcontentContent))
+        // console.log("Printing agaiin decrypt data",slugline_htmlcontentContent)
+        
+        // console.log("Printing element",element.slugline_htmlcontent)
+        // console.log("Printing element",element.slugline_shotdivisions_htmlcontent)
+        element.slugline_heading.numbering=i;
+        i++;
+      });
+      console.log("this is loaded document data",this.documentData)
+      console.log("this is loaded document data",this.sluglinesList)
+      var el = document.createElement('div');
+      
+      // return false;
+      var finalIndex=0;
+      for(let i=1;i<=this.documentData.length;i++){
+        var differentSceneSplit=[];
+        this.sluglinesList.forEach(element => {
+          if(element.sceneNo==i){
+            differentSceneSplit.push(element);
+          }
+        });
+        this.documentData[finalIndex].scene_body = differentSceneSplit;
+        console.log("Printing details 2",differentSceneSplit)
+        finalIndex++;
+      }
+
+      console.log("loaded document data",this.documentData)
+      // return false;
+      let finalSluglinesChange=this.encryptSliglines(this.documentData);
+      console.log("This is final output",finalSluglinesChange)
+      // return false;
+        this.projectService.updateSluglineNumbersIndexing(this.document_id,finalSluglinesChange)
+        .subscribe(data =>{
+          console.log(data);
+          this.toastr.success('Success','Saved Successfully',{timeOut: 3000, closeButton: true, progressBar: true})
+          this.moduleInnerLoading = false;
+          this.fetchDocumentById();
+        })
+      console.log("this is loaded document data",finalSluglinesChange)
+      if(this.modalReference1){
+        
+        this.modalReference1.close();
+      }
+    // }else if(saveType == 'withoutScene'){
+    //   var scene = {
+
+    //   }
+    //   console.log("printing slugline list",this.sluglinesList)
+    //   // alert();
+    //   // console.log("Printing scene",this.documentData)
+    // }
   }
 
 
@@ -528,81 +619,308 @@ export class IndexingComponent implements OnInit {
     // this.modalReference2.close();
     
   }
-  addSlugline(){
-    console.log("Prinitng ")
-    this.sluglinesList.map(result =>{
-      result.slugline_breakdown_htmlcontent
-      if(result.slugline_heading.numbering == 1){
-        var decrypt1 = this.encrypted.get(environment.wpsEncryptKey,result.slugline_breakdown_htmlcontent)
-        console.log("Printing decrypt data decrypt1",decrypt1)
-        var decrypt2 = this.encrypted.get(environment.wpsEncryptKey,result.slugline_htmlcontent)
-        console.log("Printing decrypt data decrypt2",decrypt2)
-        var decrypt3 = this.encrypted.get(environment.wpsEncryptKey,result.slugline_shotdivisions_htmlcontent)
-        console.log("Printing decrypt data decrypt3",decrypt3)
+  addSlugline(buttonType){
+    var constSlugNumber:Number;
+    var constSceneNumber:Number;
+    if(buttonType == 'down'){
+      if(this.sluglinesList.length != 0){
+        constSlugNumber = +this.sluglinesList[this.sluglinesList.length - 1].slugline_heading.numbering + 1;
+        constSceneNumber = +this.sluglinesList[this.sluglinesList.length - 1].sceneNo ;
+      }else if(this.sluglinesList.length == 0){
+        constSlugNumber = 1;
+        constSceneNumber = 1;
       }
-    })
-    // console.log("Priinitng data length",this.sluglinesList.length)
+
+    }
+    console.log("Printing document data in scen links",this.documentData)
     const modelreference = this.ngModel.open(AddIndexComponent,{
       ariaLabelledBy: "modal-basic-title",
-      size: "md",
+      size: "lg",
     })
     modelreference.componentInstance.numberOfSlugline = this.sluglinesList.length
-    modelreference.result.then(result =>{
-      console.log("Printing Popup result",result)
-      var slugline = {
-        breakdown_reset:"N",
-        shotdivisions_reset:"N",
-        sl_offset_height:64,
-        slugline_body:[],
-        sceneNo:'1',
-        slugline_breakdown_htmlcontent:"",
-        slugline_characters:[],
-        slugline_count:[],
-        slugline_elements:[],
-        slugline_elements_data:[],
-        slugline_elements_disp:[],
-        slugline_heading:{ 
-          class_name :"divblottype_0",
-          content:{en: ''},
-          context:{en: ''},
-          div_id:"",
-          numbering:"1",
-          offset_height:64,
-          sequence:{en: ''},
-          setting:{en: ''}
-        },
-        slugline_htmlcontent:"",
-        slugline_id:"",
-        slugline_locations:[],
-        slugline_pages:"",
-        slugline_shotdivisions_htmlcontent:""
-      }
+    modelreference.componentInstance.numberOfScene = this.documentData.length
+    modelreference.componentInstance.sceneList = this.tempSceneCountData
+    modelreference.componentInstance.constSceneNumber = constSceneNumber
+    modelreference.componentInstance.constSlugNumber = constSlugNumber
+    modelreference.result.then(async(result) =>{
+      if(result != true){ 
+          console.log("Printing Popup result",result)
+          // IN FEAUTURE ADD A SLUGLINE CONTENT USE THIS FUNCTION 
 
-      // if(result){
-      // }
-      var sluglineEncryptedTemp='<div class="divblottype_0" id="" data-block="slugline" data-sceneslugnumber="1.'+result.sluglineCardNumber+'">'+result.sluglineType+" "+result.sluglineHeading+" - "+result.sluglineLocations+'</div>';
-      console.log("Prinitng slugline value",sluglineEncryptedTemp)
-      var decrypt = this.encrypted.set(environment.wpsEncryptKey,sluglineEncryptedTemp)
-      console.log("prinitng encrypt data",decrypt)
-      slugline.slugline_heading.content.en = result.sluglineType+" "+result.sluglineHeading+" - "+result.sluglineLocations;
-      slugline.slugline_heading.context.en = result.sluglineType;
-      slugline.slugline_heading.numbering = result.sluglineCardNumber;
-      slugline.slugline_heading.sequence.en = result.sluglineLocations;
-      slugline.slugline_heading.setting.en = result.sluglineHeading;
-      slugline.slugline_htmlcontent = decrypt;
-      slugline.slugline_breakdown_htmlcontent = decrypt;
-      slugline.slugline_shotdivisions_htmlcontent = decrypt;
+          // tempSceneBody = this.sluglineFormetContent(result);
 
-      console.log("Setting up slugline datas",result.sluglineCardNumber-1)
-      // if(result.sluglineCardNumber == 1)
-      this.sluglinesList.splice(result.sluglineCardNumber-1, 0,slugline )
-      console.log("Pritning date",this.sluglinesList)
-      for(var i=0; i<this.sluglinesList.length; i++){
-        console.log("Printing data",this.sluglinesList[i])
-        this.sluglinesList[i].slugline_heading.numbering = i + 1;
+          var finalSy = this.sluglineSynopsisContent(result.slugline_Synopsis);
+
+          var slugline = {  
+          slugline_id : "",
+          slugline_locations : [],
+          slugline_pages : "",
+          slugline_shotdivisions_htmlcontent : "",
+          breakdown_reset : "N",
+          shotdivisions_reset : "N",
+          sl_offset_height : 64,
+          slugline_body : [],
+          sceneNo : result.sceneCardNumber,
+          slugline_breakdown_htmlcontent : "",
+          slugline_characters : [],
+          slugline_count : [],
+          slugline_elements : [],
+          slugline_elements_data : [],
+          slugline_elements_disp : [],
+          slugline_heading : { 
+            class_name : "divblottype_0",
+            content : {en: ''},
+            context : {en: ''},
+            div_id : "",
+            numbering : result.sluglineCardNumber,
+            offset_height : 64,
+            sequence : {en : ''},
+            setting : {en: ''}
+          },
+          slugline_htmlcontent : ""
+        
+        }
+
+        var chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+        var idArray = [8,4,4,4,12]
+        var randomResult = ''
+        idArray.forEach(element => {
+          
+          for (var i = 0; i < element; i++){
+            randomResult += chars.charAt(Math.floor(Math.random() * chars.length));
+          }
+          
+          if(element != 12){
+            randomResult += '-'
+          }
+          
+        });
+        slugline.slugline_id = randomResult;
+        slugline.slugline_heading.div_id = randomResult;
+        var sluglineEncryptedTemp = '<div class="divblottype_0" id="'+randomResult+'" data-block="slugline" data-sceneslugnumber="'+result.sceneCardNumber+'.'+result.sluglineCardNumber+'">'+result.sluglineType+" "+result.sluglineHeading+" - "+result.sluglineLocations+'</div>';
+        var decrypt = await this.encrypted.set(environment.wpsEncryptKey,sluglineEncryptedTemp + finalSy)
+        slugline.slugline_body.push(this.synopsisContent);
+        slugline.slugline_heading.content.en = result.sluglineType+" "+result.sluglineHeading+" - "+result.sluglineLocations;
+        slugline.slugline_heading.context.en = result.sluglineType;
+        slugline.slugline_heading.numbering = result.sluglineCardNumber;
+        slugline.slugline_heading.sequence.en = result.sluglineLocations;
+        slugline.slugline_heading.setting.en = result.sluglineHeading;
+        slugline.slugline_htmlcontent = decrypt;
+        slugline.slugline_breakdown_htmlcontent = decrypt;
+        slugline.slugline_shotdivisions_htmlcontent = decrypt;
+        if(this.synopsisContent != ''){
+          slugline['slugline_synopsis'] = this.synopsisContent; 
+        }
+        this.sluglinesList.splice(result.sluglineCardNumber-1, 0,slugline )
+        for(var i=0; i<this.sluglinesList.length; i++){
+          this.sluglinesList[i].slugline_heading.numbering = i + 1;
+        }
+        console.log("Priinting scene number",result.sceneCardNumber)
+        console.log("Priinting scene number",this.documentData.length)
+        if(this.documentData.length != 0){
+          if(this.documentData.length >= result.sceneCardNumber){
+            await this.save();
+          }else if(this.documentData.length < result.sceneCardNumber){
+            var scene1 = {
+              scene_id : "",
+              locations : [],
+              characters : [],
+              elements : [],
+              scene_heading : {
+                div_id : "",
+                class_name : "divblottype_6",
+                offset_height : 48,
+                type : "scenetitle",
+                numbering : result.sceneCardNumber,
+                content : {
+                  en: 'SCENE HEADING '
+                }
+              },
+              scene_body : [],
+              htmlcontent : "",
+              encrypted : "Y"
+              
+            }
+            var chars ='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+            var idArray = [8,4,4,4,12]
+            var randomResult = ''
+            idArray.forEach(element => {
+              for (var i = 0; i < element; i++){
+                randomResult += chars.charAt(Math.floor(Math.random() * chars.length));
+              }
+              if(element != 12){
+                randomResult += '-'
+              }
+            });
+          scene1.scene_id = randomResult;
+          scene1.scene_heading.div_id = randomResult;
+          this.documentData.push(scene1);
+          await this.save()
+          }
+        }else if(this.documentData.length == 0){
+
+          var scene2 = {
+            scene_id : "",
+            locations : [],
+            characters : [],
+            elements : [],
+            scene_heading : {
+              div_id : "",
+              class_name : "divblottype_6",
+              offset_height : 48,
+              type : "scenetitle",
+              numbering : result.sceneCardNumber,
+              content : {
+                en: 'SCENE HEADING 1'
+              }
+            },
+            scene_body : [],
+            htmlcontent : "",
+            encrypted : "Y"
+            
+          }
+          var chars ='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+          var idArray = [8,4,4,4,12]
+          var randomResult = ''
+          idArray.forEach(element => {
+            for (var i = 0; i < element; i++){
+              randomResult += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            if(element != 12){
+              randomResult += '-'
+            }
+          });
+        scene2.scene_id = randomResult;
+        scene2.scene_heading.div_id = randomResult;
+        this.documentData.push(scene2)
+        await this.save()
+        }
       }
-      this.save();
     })
+
+  }
+  synopsisContent : any;
+  // sluglineEncryptedContent = ''
+  sluglineSynopsisContent(synopsis){
+    // cls_name = 'divblottype_8';
+    
+    var chars ='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+    var idArray = [8,4,4,4,12]
+    var randomResult3 = ''
+    idArray.forEach(element => {
+      for (var i = 0; i < element; i++){
+        randomResult3 += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      if(element != 12){
+        randomResult3 += '-'
+      }
+    });
+
+    var sluglineEncryptedTemp = '<div class="divblottype_8" id="'+randomResult3+'" data-block="synopsis">'+synopsis+'</div>';
+    var encryptContent = this.encrypted.set(environment.wpsEncryptKey, synopsis)
+    this.synopsisContent = {
+      charset : "utf8",
+      class_name : "divblottype_8",
+      content : {
+        en: encryptContent
+      },
+      dir : "ltr",
+      div_id : randomResult3,
+      lang : "en",
+      locked : false,
+      offset_height : 48,
+      omitted : false,
+      revision : "",
+      type : "synopsis"
+    }
+
+    return sluglineEncryptedTemp
+  }
+
+
+
+
+
+
+
+
+  divsEncryptedConted = "";
+ 
+  sluglineFormetContent(slugContent){
+    this.synopsisContent = '';
+    var finalSceneBody = [];
+    this.divsEncryptedConted = ""
+    console.log("Prining content",slugContent)
+    slugContent.category.map(divs =>{
+      console.log("Printing technology",divs)
+      var type_name  = divs.categoryName.toLowerCase(),cls_name
+      var chars ='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+      var idArray = [8,4,4,4,12]
+      var randomResult3 = ''
+      idArray.forEach(element => {
+        for (var i = 0; i < element; i++){
+          randomResult3 += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+        if(element != 12){
+          randomResult3 += '-'
+        }
+      });
+      var encryptContent = this.encrypted.set(environment.wpsEncryptKey,divs.content) 
+      var sluglineEncryptedTemp = '';
+      if(type_name == "action"){
+         cls_name = 'divblottype_1';
+         sluglineEncryptedTemp = '<div class="divblottype_1" id="'+randomResult3+'" data-block="action">'+divs.content+'</div>';
+      }else if(type_name == "character"){
+        cls_name = 'divblottype_2';
+        sluglineEncryptedTemp = '<div class="divblottype_2" id="'+randomResult3+'" data-block="character">'+divs.content+'</div>';
+      }else if(type_name == "dialogue"){
+        cls_name = 'divblottype_4';
+        sluglineEncryptedTemp = '<div class="divblottype_4" id="'+randomResult3+'" data-block="dialogue">'+divs.content+'</div>';
+      }else if(type_name == "notes"){
+        cls_name = 'divblottype_7';
+        sluglineEncryptedTemp = '<div class="divblottype_7" id="'+randomResult3+'" data-block="note">'+divs.content+'</div>';
+      }else if(type_name == "synopsis"){
+        cls_name = 'divblottype_8';
+        sluglineEncryptedTemp = '<div class="divblottype_8" id="'+randomResult3+'" data-block="synopsis">'+divs.content+'</div>';
+
+        this.synopsisContent = {
+          charset : "utf8",
+          class_name : "divblottype_8",
+          content : {
+            en: encryptContent
+          },
+          dir : "ltr",
+          div_id : randomResult3,
+          lang : "en",
+          locked : false,
+          offset_height : 48,
+          omitted : false,
+          revision : "",
+          type : "synopsis"
+        }
+      }
+     
+      
+      var slugBodyObj = {
+        div_id : randomResult3,
+        class_name : cls_name,
+        offset_height : 48,
+        type : divs.categoryName.toLowerCase(),
+        lang : "en",
+        charset : "utf8",
+        dir : "ltr" ,
+        omitted : false,
+        locked : false,
+        revision : "",
+        content : {
+          en : encryptContent
+        }
+      }
+      this.divsEncryptedConted += sluglineEncryptedTemp;
+      finalSceneBody.push(slugBodyObj);
+      
+    })
+    return finalSceneBody;
 
   }
 }

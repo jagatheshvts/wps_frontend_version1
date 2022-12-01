@@ -8,7 +8,7 @@
                             <h2 class="no-margin">Call Sheet <b class="addDate"> {{AssignedData.id}} </b> </h2>
                         </div>
                         <div class="col-md-6">
-                            <mat-form-field class="text-center changing">
+                            <mat-form-field class="text-center ">
                                 <mat-select placeholder="Call Sheet Type..." [(ngModel)]="AssignedData.callSheetType" (selectionChange)="updateCallSheetType($event.value, AssignedData.id)">
                                   <mat-option *ngFor="let m_callsheet of callSheetDetails" [value]="m_callsheet.M_callSheetType">
                                     {{m_callsheet.callSheetName}}
@@ -24,7 +24,7 @@
                 <div class="container">
                     <div class="row">
                         <div class="col-md-6 ">
-                             <mat-form-field appearance="fill" class="pull-right ">
+                             <mat-form-field  class="pull-right ">
                                 <input matInput [matDatepicker]="picker" placeholder="Choose a date"
                                  (dateInput)="onDate($event.value,AssignedData.id)" [value]="AssignedData.date">
                                 <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
@@ -945,7 +945,7 @@
                     <table class="table table-bordered" style="width:100%">
                         <thead>
                             <tr>
-                                <th colspan="2" class="text-center">Special Instructionsaaa</th>
+                                <th colspan="2" class="text-center">Special Instructions</th>
                             </tr>
                         </thead>
                         <!-- OLD CODE COMMENDED BY HARI FOR REQUIRMENTS -->

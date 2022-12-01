@@ -26,6 +26,7 @@ i {
 
 .i-Add-Window:before {
   content: "\e918";
+  
 }
 .i-Approved-Window:before {
   content: "\e919";
@@ -140,6 +141,7 @@ i {
 }
 .i-Film:before {
   content: "\e97f";
+  /* content: 'action'; */
 }
 .i-Flash-Video:before {
   content: "\e980";

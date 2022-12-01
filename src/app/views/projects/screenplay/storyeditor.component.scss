@@ -5,6 +5,7 @@
   box-shadow: none;
   font-size: 22px;
   padding: 5px 0px;
+  // content: 'Action';
 }
 :host ::ng-deep .ql-container.ql-snow {
   border-color: #eee;
@@ -13,7 +14,8 @@
   width: 596px;
 }
 :host ::ng-deep #toolbar .buttonCustomClass:hover {
-border-bottom: 4px solid #0095fc;
+  // content: 'Action';
+  border-bottom: 4px solid #0095fc;
 }
 
 :host ::ng-deep #toolbar .ql-active {
@@ -119,7 +121,11 @@ border-bottom: 4px solid #0095fc;
     color: #cacaca !important;
     float: right !important;
 }
-
+// .ql-mention-list-item.selected{
+//   background-color: #0877c3 !important;
+// } 
+// .selected{
+// }
 .checkicon{
   // color: #ffffff;
   // background-color: #21de15;

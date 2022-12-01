@@ -1681,6 +1681,7 @@ input:hover{
   // border: 2px solid #1d76fc;
   background-color: #d4e34a;
   color: white;
+  border-radius: 6px 6px 6px 6px;
 }
 .wps_heading{
   color: #D4E3BA;
@@ -1698,10 +1699,10 @@ input:hover{
 //   width: 100%;
 // }
 .logo_Web{
-  height: 60px;
-  padding: 0px;
+  height: 60px !important;
+  padding: 0px !important;
   // margin: 11px 0px 0px 0px;
-  width: 100%;
+  width: auto !important;
 }
 #Features{
   // margin-top: 30px;
@@ -1718,4 +1719,14 @@ input:hover{
 }
 .hover_class:hover{
   color: white;
+}
+
+
+@media (max-width :1024px){
+  .logo_Web{
+    height: 60px !important;
+    padding: 0px !important;
+    // margin: 11px 0px 0px 0px;
+    width: auto !important;
+  }
 }

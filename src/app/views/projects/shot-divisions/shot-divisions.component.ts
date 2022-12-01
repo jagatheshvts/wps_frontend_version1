@@ -283,7 +283,8 @@ export class ShotDivisionsComponent implements OnInit {
 
       AllShotdivisionDetails.push(SlugArray);
     }
-
+    console.log("printing data",AllShotdivisionDetails)
+    // return false;
 
     this.BreakdownService.exportAsExcelFile_task(
       AllShotdivisionDetails,
@@ -293,6 +294,7 @@ export class ShotDivisionsComponent implements OnInit {
   downloadShotExcel(Scno,Slugno,slugline_name) {
     console.log("scene No",Scno)
     console.log("Slugline No",Slugno)
+    // this.exportAsXLSX()
     var AllShotdivisionDetails = [];
     console.log("this is list views",this.listviewlines)
     // return false;
@@ -496,12 +498,64 @@ export class ShotDivisionsComponent implements OnInit {
         Shottype:shottype,
         Specialequipments:specialequipments,
         Vfx:vfx,
-        ShotScript:shotScript
-      };
+        ShotScript:shotScript,
+        // takeno : [1,2,3,4]
 
+      };
+      // if(this.listviewlines[s].shotNotes){
+        SlugArray['Takes'] = this.listviewlines[0].shotNotes
+        // this.listviewlines[s]
+      // }
       AllShotdivisionDetails.push(SlugArray);
       Sno++;
     }
+var data =   [{
+  "SNO" : 1,
+  "name" : "HARIPRASATH",
+  "SALARY" : [
+    {
+      "SNO": 1,
+      "MONTH" : "APRIL",
+      "AMOUNT" : 15000
+    },
+    {
+      "SNO": 2,
+      "MONTH" : "MAY",
+      "AMOUNT" : 15000
+    },
+    {
+      "SNO": 3,
+      "AMOUNT" : 15000
+    }
+  ]
+},
+{
+"SNO" : 2,
+"name" : "SINDHUJA",
+"SALARY" : [
+  {
+    "SNO": 1,
+    "MONTH" : "APRIL",
+    "AMOUNT" : 18000
+  },
+  {
+    "SNO": 2,
+    "MONTH" : "MAY",
+    "AMOUNT" : 18000
+  },
+  {
+    "SNO": 3,
+    "MONTH" : "JUNE",
+    "AMOUNT" : 18000
+  }
+]
+}]
+
+var data1 = [
+  [1,2,3,4,5,6,7],
+  [7,8,9,10,11,12,{"name":"hari"}]
+]
+    // return false;
     // this.document_name = localStorage.getItem("documentName");
     var filename = this.document_name+'_'+slugline_name;
 console.log("this is slugarra",AllShotdivisionDetails)

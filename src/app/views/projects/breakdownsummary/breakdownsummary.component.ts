@@ -749,9 +749,9 @@ export class BreakdownsummaryComponent implements OnInit {
     // win.document.write(tab.outerHTML);
     // win.document.close();
     // win.print();
-    // return false;
-
-    // window.print();
+    // return false;  
+    console.log("Printing innerContents in breakdown summary",innerContents)
+    // window.print();  
     // return false;
     popupWinindow = window.open('', '_blank', 'height=700,width=900');
     popupWinindow.document.open();

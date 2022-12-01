@@ -19,6 +19,7 @@
   margin-left: auto;
   margin-right: auto;
   width: 100%;
+  /* padding: 0px 100px 0px 100px; */
 }
 :host ::ng-deep #toolbar {
   /* left: 171px; */
@@ -141,6 +142,16 @@
   width: calc(16px*4);
   content: "SC " attr(data-scenetitle);
   position: absolute;
+}
+
+:host ::ng-deep .ql-editor .divblottype_7::before {
+  right: 100%;
+  text-align: left;
+}
+:host ::ng-deep .ql-editor .divblottype_7::before{
+  width: calc(16px*4);
+  position: absolute;
+  content: 'Note';
 }
 :host ::ng-deep .ql-editor .divblottype_6 {
   font-weight: 600;
@@ -269,3 +280,20 @@
   cursor: pointer;
   pointer-events:auto;
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* .modal-footer{
+  padding: 1rem;
+} */

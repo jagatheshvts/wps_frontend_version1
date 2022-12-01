@@ -20,7 +20,7 @@
             <div class="sty_css">
                 <form [formGroup]="scriptOnlyDocumentName">
                     <mat-form-field mat-form-field-should-float="false">
-                        <input matInput mat-form-field-should-float="false" formControlName="scriptOnlyNewDocumentName" placeholder="Cloned Document Name" type="text" >
+                        <input matInput mat-form-field-should-float="false" formControlName="scriptOnlyNewDocumentName" placeholder="Cloned Document Name"  >
                     </mat-form-field>
                 </form>
                 <button *ngIf="documentButton" class="btncss " (click)="cloneDocument('script_only')">
@@ -37,7 +37,7 @@
         <div class="col-md-5 text-center">
             <p class="font-12 custom-min-height-70">Copy the entire document and all related stuffs. Includes Breakdowns, Shot lists, Shooting Schedule, Call Sheets</p>
             <form [formGroup]="selectAppearence">
-                <mat-form-field appearance="fill">
+                <mat-form-field >
                     <mat-label>Attributes</mat-label>
                     <mat-select formControlName="selected_selectAppearence" multiple>
                     <mat-option *ngFor="let topping of toppingList" [value]="topping">{{topping}}</mat-option>

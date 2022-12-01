@@ -3,22 +3,36 @@
     top: 5px;
     right: 10px;
 }
+
+.input_style_dropdown{
+  width: 100%;
+}
 .color_button{
     color: white;
     background-color: #0095fc;
     // font-family: sans-serif;
     // padding: 9px 20px;
 }
-
-.modal-footer .btn {
-    // min-width: 150px;
+  .index_card_label{
+    text-align: center;
+    margin-top: 100%;
+    font-size: 19px;
+    font-weight: 500;
+  }
+  .card_label_index{
+    color: #0095fc;
+  }
+  .text_Poram{
+    text-transform: capitalize;
+  }
+  .modal-footer .btns {
+    min-width: 100px;
     // width: 100%;
     border-radius: 3px;
-    // -webkit-border-radius: 3px;
-    // height: 48px;
-    // text-transform: uppercase;
+    -webkit-border-radius: 3px;
+    height: 40px;
+    text-transform: uppercase;
   }
-
 .cancel:hover{
     background-color: grey;
     // content: 'mini';
@@ -27,7 +41,7 @@
     padding: 16px;
 }
 .category_padding{
-    margin-top: 18px;
+    // margin-top: 18px;
 }
 .label_style{
     float: right;
@@ -57,7 +71,7 @@
   }
 
 .category_row{
-    max-height:200px;
+    max-height:180px;
     overflow-y:auto;
     overflow-x: hidden;
 }

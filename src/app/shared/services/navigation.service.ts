@@ -206,7 +206,7 @@ export class NavigationService {
       type: 'dropDown',
       icon: 'i-Calendar-4',
       sub: [        
-        { icon: 'i-Calendar', name: 'Take', state: '/projects/shot-takes', type: 'link' },  
+        { icon: 'i-Calendar', name: 'Edit Report', state: '/projects/shot-takes', type: 'link' },  
         {icon : 'i-Paper-Plane', name:'Callsheet', state: '/projects/callsheet',type: 'link'}      
       ]
     },

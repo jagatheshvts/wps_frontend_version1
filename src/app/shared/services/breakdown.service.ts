@@ -11,6 +11,7 @@ const EXCEL_EXTENSION = '.xlsx';
 
 import { environment } from '../../../environments/environment';
 import { User } from '../models/user';
+import { Console } from 'console';
 
 @Injectable({
   providedIn: 'root'
@@ -52,8 +53,17 @@ export class BreakdownService {
  }
   //SHOT LIST DOWNLOAD ON EXCEL
 
-  public exportAsExcelFileShotList(json: any[], excelFileName: string): void {  
-    const worksheet: XLSX.WorkSheet = XLSX.utils.json_to_sheet(json);
+  public exportAsExcelFileShotList(json: any[], excelFileName: string): void { 
+    var takes = [1,2,3] 
+    // json = json.
+    // console.log("printing console excel sheet",XLSX.utils.json_to_sheet(json[0]['SALARY'] ))
+    // json[0]['Takes'] = XLSX.utils.json_to_sheet(json[0]['Takes'] )
+    // var data = {
+    //   A1:{t : 's',v : 'Name'}
+    // }
+    // console.log("printing json value",data)
+    var arrData = ['name1','name2','name3']
+    const worksheet: XLSX.WorkSheet = XLSX.utils.json_to_sheet(json, {header : arrData, skipHeader : true});
     const workbook: XLSX.WorkBook = { Sheets: { 'ShotList': worksheet }, SheetNames: ['ShotList'] };  
     const excelBuffer: any = XLSX.write(workbook, { bookType: 'xlsx', type: 'array' }); 
     this.saveAsExcelFileShotList(excelBuffer, excelFileName);  
@@ -62,6 +72,23 @@ export class BreakdownService {
 
  
   private saveAsExcelFileShotList(buffer: any, fileName: string): void {  
+     const data: Blob = new Blob([buffer], {type: EXCEL_TYPE});  
+     const Today = new Date();
+     FileSaver.saveAs(data, fileName + '_ShotList'  + EXCEL_EXTENSION); 
+  }
+
+  //SHOT LIST WITH TAKES DOWNLOAD EXCEL
+
+  public exportAsExcelFileShotListWithTake(json: any[], excelFileName: string): void {  
+    const worksheet: XLSX.WorkSheet = XLSX.utils.aoa_to_sheet(json);
+    const workbook: XLSX.WorkBook = { Sheets: { 'ShotList': worksheet }, SheetNames: ['ShotList'] };  
+    const excelBuffer: any = XLSX.write(workbook, { bookType: 'xlsx', type: 'array' }); 
+    this.saveAsExcelFileShotListWithTake(excelBuffer, excelFileName);  
+  }  
+
+
+ 
+  private saveAsExcelFileShotListWithTake(buffer: any, fileName: string): void {  
      const data: Blob = new Blob([buffer], {type: EXCEL_TYPE});  
      const Today = new Date();
      FileSaver.saveAs(data, fileName + '_ShotList'  + EXCEL_EXTENSION); 

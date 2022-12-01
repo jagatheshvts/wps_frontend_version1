@@ -18,6 +18,7 @@
       <button class="ql-action buttonCustomClass" matTooltip="Action" matTooltipClass="ttcls">
         <i class="i-Film"></i>
       </button>
+      <!-- <span>Action</span> -->
       <button class="ql-character buttonCustomClass" matTooltip="Character" matTooltipClass="ttcls">
         <i class="i-Add-UserStar"></i>
       </button>
@@ -49,13 +50,13 @@
       </button>
 
       <button class="ql-import-script buttonCustomClass pull-right" matTooltip="Export Script" matTooltipClass="ttcls" (click)="exportscenes()">
-        <i class="blue-txt i-Data-Download"></i>
-      </button>
-
-      <button class="ql-import-script buttonCustomClass pull-right border-left-grey" matTooltip="Import Script" matTooltipClass="ttcls" (click)="onFileOpenClick()">
         <i class="blue-txt i-Upload"></i>
       </button>
-
+<!-- i-Data-Download -->
+      <button class="ql-import-script buttonCustomClass pull-right border-left-grey" matTooltip="Import Script" matTooltipClass="ttcls" (click)="onFileOpenClick()">
+        <i class="blue-txt i-Data-Download"></i>
+      </button>
+<!-- i-Upload -->
     
 
       <!-- <button class="butcss1 sn" (click)="saveScenes()">Save Script</button> -->
@@ -78,10 +79,11 @@
 
     <div class="screenplayContentDiv_1">
       <div class="editorDiv" id="screenPlayEditorDiv">
-        <quill-editor [(ngModel)]="editorContent" scrollingContainer="body" [styles]="editorStyle" [modules]="modules"
+        <quill-editor [(ngModel)]="editorContent" id="pdfTesting" scrollingContainer="body" [styles]="editorStyle" [modules]="modules"
           (onFocus)="focus($event)" (onEditorChanged)="changedEditor($event)" (onBlur)="blur($event)"
-          (onEditorCreated)="editorCreated($event)" (click)="closePopupListOutside($event)">
+          (onEditorCreated)="editorCreated($event)" (onEditorAfterCreated)="afterCreated()" (click)="closePopupListOutside1()"  >
         </quill-editor>
+        <!-- (click)="closePopupListOutside()" -->
       </div>
     </div>
   </div>
