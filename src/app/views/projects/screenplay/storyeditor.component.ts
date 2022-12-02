@@ -28,6 +28,7 @@ import { createOfflineCompileUrlResolver, ReturnStatement } from '@angular/compi
 import jsPDF from 'jspdf';
 import { async } from 'rxjs/internal/scheduler/async';
 
+import * as html2pdf from 'html2pdf.js' 
 
 var Keyboard = Quill.import('modules/keyboard');
 var Parchment = Quill.import('parchment');
@@ -3308,23 +3309,109 @@ export class StoryeditorComponent {
     localStorage.setItem('documentId', documentId);
   }
 
-static pdf() {
+static pdf = async() => {
+
+  var element = await   document.getElementsByClassName('ql-editor')[0]?.cloneNode(true) as HTMLElement
+  var data = '<div class="ql-pdf">'+element.outerHTML+'</div>'
+  console.log("Printing pdf data",data)
+  console.log("Printing pdf data 123",window.devicePixelRatio)
+  // return false;
+	var opt = {
+  		margin:       0.5,  
+  		filename:     'output.pdf',
+  		image:        { type: 'jpeg', quality: 0.98 },
+  		html2canvas:  { scale: 1, letterRendering: true, dpi: 192, },
+  		jsPDF:        { unit: 'in', format: 'a4', orientation: 'portrait' }
+	};
+ 	// New Promise-based usage:
+	// await html2pdf().from(data).set(opt).save();
+  await html2pdf().from(data).toContainer().toCanvas().toImg().toPdf().save();
+  return false;
   // alert();
    const pdf = new jsPDF('p','px','a4');
   //  const pdf = new jsPDF('l','mm',[297, 210]);
     var contents1 = document.getElementsByClassName('ql-editor')[0];
-    console.log("testings",contents1)
-    console.log("testings",contents1.innerHTML)
-    // pdf.table()
-    // console.log("Printig test",contentsFinal)
-    // pdf.setCharSpace(1)
+    // console.log("testings",contents1.innerHTML)
+    console.log("testings",contents1.outerHTML)
+  
+
+
+      const pageCount = (pdf as any).internal.getNumberOfPages(); //was doc.internal.getNumberOfPages(); 
+    // For each page, print the page number and the total pages
+    for (let i = 1; i <= pageCount; i++) {
+      pdf.setFontSize(10);
+      // Go to page i
+      pdf.setPage(i);
+      var pageSize = pdf.internal.pageSize;
+      var pageHeight = pageSize.height ? pageSize.height : pageSize.getHeight();
+      pdf.text('Page ' + String(i) + ' of ' + String(pageCount), pdf.internal.pageSize.getWidth() / 2, pageHeight - 8); //data.settings.margin.left if you want it on the left
+    }
+
+  // var    margins = {
+  //     top: 80,
+  //     bottom: 60,
+  //     left: 40,
+  //     width: 522
+  // };
+
+    pdf.setFontSize(12)
     pdf.html(contents1,{
+      margin : [10,30,10,30],
+      autoPaging : true,
+      // x : 20,
+      // y : 30,
+      width : 50,
       callback:(pdf) =>{
         // console.log("Pritning pdf",pdf)
         pdf.save("Demo.pdf");
       }
-    }  )
+    } )
 }
+// static loadPdfWithHtml2PDF() {
+//   html2pdf().set(StoryeditorComponent.getPdfOptions()).from(htmlContainer, 'element').save();
+//   //html2pdf().set(getOptions()).from(htmlContainer, 'element').outputPdf('arraybuffer').then(onPDFGenerated);
+// }
+
+static getPdfOptions() {
+  var mode1 = {
+    mode: 'avoid-all',
+    before: '#page2el'
+  }
+  var options = {
+      filename: "demo",
+      margin: [20,0,20,0],
+      pagebreak: mode1,
+      enableLinks: true, //default
+      html2canvas: StoryeditorComponent.getHtml2canvasOptions(),
+      jsPDF: StoryeditorComponent.getJsPDFOptions()
+  };
+  
+  return options;
+}
+
+
+static getHtml2canvasOptions() {
+  
+  return {
+      scale: 4,
+
+      useCORS: true,
+      crossOrigin: 'Anonymouse',
+      removeContainer: true,
+      imageTimeout: 0,
+      login: true,
+  };
+}
+
+
+static getJsPDFOptions() {
+  return {
+      unit: "in",//"pt" (points), "mm" (Default), "cm", "in" or "px"
+      format: "letter", /*a4 -> default,a0 - a10,b0 - b10,c0 - c10,c0 - c10,dl,letter,government-letter,legal,junior-legal,ledger,tabloid,credit-card*/
+      orientation: "portrait"//portrait" or "landscape
+  };
+}
+
   // exportscenes() {  
 
   //   var xmltext = '<?xml version="1.0" encoding="UTF-8"?><FinalDraft DocumentType="Script" Template="No" Version="1">\n';

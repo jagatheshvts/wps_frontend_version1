@@ -76,6 +76,9 @@ export class IndexingComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    const dates = ["2022-12-14T18:30:00.000Z","2022-12-02T18:30:00.000Z"];
+    dates.sort();
+    console.log("Pritning date sorting",dates);
     var a=10;
     var b=5;
     console.log("Printing a",a,"Printing b",b);

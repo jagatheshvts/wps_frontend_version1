@@ -712,7 +712,11 @@ export class EditorComponent implements OnInit, AfterViewChecked {
   // tableConfig:TableConfig[] = [
   //   {css}
   // ]
-      
+    
+  printToPdf(name){
+
+    StoryeditorComponent.pdf();
+  }
   
   printToCart(printSectionId: string, projectName){
     // window.print();

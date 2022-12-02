@@ -505,6 +505,8 @@ export class ShootingScheduleComponent implements OnInit {
       }
     });
     console.log('event, id, this.date',event, id, this.date);
+    console.log('Assignes Days',this.assignedDays);
+    // return
     this.UpdateshootingSchedule();
   }
   showPopup(){
@@ -844,6 +846,7 @@ export class ShootingScheduleComponent implements OnInit {
           }
           else {
             this.UnassignedDays = [];
+            this.assignedDays = []
             // console.log("this is document id",this.document_id)
             // console.log("Found Data form shooting schedule reference frrom hari :", data);
           
@@ -960,6 +963,25 @@ export class ShootingScheduleComponent implements OnInit {
     });
   }
 
+  SortingViaDateAssiggnedDays(){
+    console.log('Assignes Days',this.assignedDays);
+    this.assignedDays.sort(this.compare)
+    console.log("Prinitng sorting data",this.assignedDays.sort(this.compare))
+
+  }
+
+   compare( a, b ) {
+    if ( a.date < b.date ){
+      return -1;
+    }
+    if ( a.date > b.date ){
+      return 1;
+    }
+    return 0;
+  }
+  
+  
+
   UpdateshootingSchedule() {
     console.log(this.UnassignedDays[0]);
 
@@ -976,6 +998,7 @@ export class ShootingScheduleComponent implements OnInit {
             
             // console.log("this is sooting scedule reference")
             this.toastr.success(data.msg, 'Updated Shooting Scedule!', { timeOut: 3000, closeButton: true, progressBar: true });
+            this.findShootingSchedule();
             //this.loaddata();
           }
           this.loading = false;
