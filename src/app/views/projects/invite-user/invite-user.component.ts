@@ -4,7 +4,7 @@ import { AccountService } from '@app/shared/services/account.service';
 import { ProjectService } from '@app/shared/services/project.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { concatMapTo } from 'rxjs/operators';
-
+import { InviteUserPopupComponent } from './invite-user-popup/invite-user-popup.component'
 @Component({
   selector: 'app-invite-user',
   templateUrl: './invite-user.component.html',
@@ -127,6 +127,11 @@ getAllMyProjectUsers() {
           data => {
             this.sharedUsers = data.response;     
             // console.log("Printing User sharedUsers: ", this.sharedUsers.invited_users);
+            if(this.sharedUsers.invited_users.length != 0){
+              this.sharedUsersVals=true;
+              this.getAllMyProjectUsersOnly =  this.sharedUsers.invited_users
+            }
+            return false
             this.sharedUsers.invited_users.forEach(
                (currentValue, userIndx) => {
                     this.projectService.getAllMyProjectUsersActive(currentValue.email)
@@ -138,13 +143,12 @@ getAllMyProjectUsers() {
                                 selcted_projects:currentValue,
                               }
                               this.getAllMyProjectUsersOnly.push(setOfUserData);
-                              this.sharedUsersVals=true;
                             }
                           }
-                    );
-                }
-              );
-              
+                          );
+                        }
+                        );
+                        
               
           //  console.log("Printing Selected Projects: ", this.getAllMyProjectUsersOnly);
           }
@@ -153,7 +157,19 @@ getAllMyProjectUsers() {
 }
   // OPEN USER MODAL POPUP
   openUserModal(TemplateName) {
-    this.modalReference=this.modalService.open(TemplateName);
+    const modelReferenceInvitePopup = this.modalService.open(InviteUserPopupComponent,{
+        ariaLabelledBy: "modal-basic-title",
+        windowClass:'popup',
+        // backdrop:'static',
+        size: "md",
+        // keyboard:false
+      })
+      modelReferenceInvitePopup.componentInstance.currentUserProjects = this.currentUserProjects;
+      modelReferenceInvitePopup.componentInstance.sharedUsers = this.sharedUsers;
+
+    return false;
+
+    this.modalReference = this.modalService.open(TemplateName);
     
   }
   // click(){
@@ -215,15 +231,15 @@ getAllMyProjectUsers() {
               mobile:this.inviteUserDetails.value.userMobile
             }
               // return false;
-            this.projectService.InvitingNewUser(this.userDetails.id,input_values,savedDetails,requestDetails)
-            .subscribe(
-                response => {
-                    // console.log(response.response);
-                    this.modalReference.close("add");
-                },
-                error => {
-                  // console.log("Error: from hari works ", error);
-                }); 
+            // this.projectService.InvitingNewUser(this.userDetails.id,input_values,savedDetails,requestDetails)
+            // .subscribe(
+            //     response => {
+            //         // console.log(response.response);
+            //         this.modalReference.close("add");
+            //     },
+            //     error => {
+            //       // console.log("Error: from hari works ", error);
+            //     }); 
         }else{
           this.afterButtonClickCreateUserValidation=true;
           if(this.inviteUserDetails.value.email==''){
@@ -350,6 +366,21 @@ getvalues(){
     // console.log("this is checked from all acces projects false");
     this.selectedAllProjects=false;
     }
+  }
+
+  editProjects(userId, userEmail, sharedProjectEmail ){
+    // alert(userId)
+    const modelReferenceEditPopup = this.modalService.open(InviteUserPopupComponent,{
+      ariaLabelledBy: "modal-basic-title",
+      windowClass:'popup',
+      // backdrop:'static',
+      size: "md",
+      // keyboard:false
+    })
+    modelReferenceEditPopup.componentInstance.currentUserProjects = this.currentUserProjects;
+    modelReferenceEditPopup.componentInstance.sharedUsers = this.sharedUsers;
+    modelReferenceEditPopup.componentInstance.editEmail = userEmail;
+    modelReferenceEditPopup.componentInstance.sharedProjectEmail = sharedProjectEmail;
   }
 
 }

@@ -1,0 +1,266 @@
+<div class="module-loader" *ngIf="moduleInnerLoading">
+	<div class="spinner spinner-bubble spinner-bubble-primary mr-3"></div>
+  </div>
+
+
+<div class="container-fluid">
+	<div class="col-md-12 row" >
+		<div class="col-md-7 breadcrumb">
+		 
+		  <i _ngcontent-kox-c126="" class="i-Computer-Secure nav-icon font-24 text-bold-md padding-9 border-grey grey-icon"></i>
+		  <ul>
+			<li><a class="font-16 blue-txt" href="{{'../../#/projects/' + project_id + '/documents;data=WritePlan'}}">{{project_name}}</a></li>
+			<li><a class="font-16 blue-txt" href="{{'../../#/projects/' + project_id + '/documents/' + document_id + '/screenplay'}}" title="">{{document_name}}</a></li>
+			<li><a class="font-16 ">Scene Index</a></li>
+		  </ul>
+		</div>
+		<div class="col-md-5 text-right custompadding" >
+			<div class="row">
+				<div class="col-md-2"></div>
+				<div class="col-md-10 centers">
+					<!-- <div class="row"> -->
+						<div style="border: none;" class="modal-footer justify-content-center footcontent">
+							<button   ejs-class=" btn btn1 btn-outline-secondary btncss" (click)="addSlugline('top')" matTooltip="Add Card" tooltip tooltip-placement="bottom" class="btncss"
+							 >+ Card
+							</button>
+							<button  ejs-class=" btn btn1 btn-outline-secondary btncss" matTooltip="Reset" (click)="openPopupReset(Reset)" tooltip tooltip-placement="bottom" class="btncss"
+							 >Reset
+							</button>
+							<button   ejs-class=" btn btn1 btn-outline-secondary btncss"  matTooltip="Save" tooltip tooltip-placement="bottom" class="btncss "
+							(click)="openPopupSave(Save)" >
+								Save
+							</button>
+						</div>
+						<!-- <div class="col-md-4">
+							<button style="margin-left: -6px"  ejs-class="btnclass btn btn-outline-secondary " (click)="addSlugline()" matTooltip="Add Card" tooltip tooltip-placement="bottom" class="butcss1"
+							 >+ Card
+							</button>
+						</div>
+						<div class="col-md-4">
+							<button  ejs-class="btnclass btn btn-outline-secondary" matTooltip="Reset" (click)="openPopupReset(Reset)" tooltip tooltip-placement="bottom" class="butcss1"
+							 >Reset
+							</button>
+						</div>
+						<div class="col-md-4">
+							<button   ejs-class="btnclass btn btn-outline-secondary"  matTooltip="Save" tooltip tooltip-placement="bottom" class="butcss1 "
+							(click)="openPopupSave(Save)" >
+								Save
+							</button>
+						</div> -->
+					<!-- </div> -->
+				</div>
+			</div>
+			
+		</div>
+	</div>
+</div>
+
+
+
+<div class="example-container" cdkDropListGroup>
+	<div cdkDropList class="cdk_1" [cdkDropListEnterPredicate]="dropListEnterPredicate" (cdkDropListDropped)="dropListDropped($event)"></div>
+	<div cdkDropList *ngFor="let item of sceneList" [cdkDropListEnterPredicate]="dropListEnterPredicate" (cdkDropListDropped)="dropListDropped()">
+		<!-- <div>
+			Hii welcome
+		</div> -->
+		<div cdkDrag class="example-box123"  (cdkDragMoved)="dragMoved($event)"  > 
+			
+			<!-- <div>
+				<button type="button" class="close" aria-label="Add" ><mat-icon>add_box</mat-icon></button>
+			</div> -->
+			<div class="col-md-12">
+				<div class="col-md-12">
+					<p class="fnt-size btm-brdr fnt-fly text-truncate-1 syniopsis-1" matTooltip="{{item.scene_heading.content.en}}">{{item.scene_heading.numbering}} . {{item.scene_heading.content.en}}</p>
+				</div>
+                <!-- SYNOPSIS -->
+
+				<div class="col-md-12">
+					<p *ngIf="item.scene_body.length > 1" class="btm-brdr text-truncate-1 syniopsis-1" matTooltip="{{item.scene_body.length}}.Sluglines"  >{{item.scene_body.length}} Sluglines</p>
+
+                    <p *ngIf="item.scene_body.length == 1" class="btm-brdr text-truncate-1 syniopsis-1" matTooltip="{{item.scene_body.length}}.Slugline"   >{{item.scene_body.length}} Slugline</p>
+
+
+					<p *ngIf="item.scene_body.length == 0" class="btm-brdr text-truncate-1 syniopsis-1" matTooltip="No Slugline" >............</p>
+				</div>
+
+                <!-- SYNOPSIS CONTENT ENDS -->
+
+                <!-- INDEX CARD CNTENT -->
+
+				<div class="container">
+					<div class="row">
+                        <!-- Shoot Locations -->
+						<div class="col-md-4 bdr_script text-truncate-1 syniopsis-1 card_center_latest" >
+                            <mat-icon *ngIf="item.locations.length > 0 " matTooltip="{{item.locations}}" class="font_size_location" >location_on</mat-icon>
+
+                            <mat-icon *ngIf="item.locations.length == 0"  matTooltip="No Location" class="font_size_location" >location_on</mat-icon>
+						</div>
+                        
+                        <!-- ViewScript -->
+						<div class="col-md-4 bdr_script card_center_latest" (click)="getSluglineContent(item.scene_id)">
+                            <i class="i-File-Edit fontSizeScript"></i>
+						</div>
+
+                        <!-- Charecters -->
+						<div class="col-md-4 bdr_script card_center_latest">
+                            <i *ngIf="item.characters.length > 1 " matTooltip="{{item.characters.length}} Charecters" class="i-Conference fontSizeScript"></i>
+
+							
+                            <i *ngIf="item.characters.length == 1"  matTooltip="{{item.characters.length}} Charecter" class="i-Conference fontSizeScript"></i>
+
+							
+                            <i class="i-Conference fontSizeScript" *ngIf="item.characters.length == 0"  matTooltip="No Charecter" matTooltip="No Charecter"></i>
+							
+						</div>
+                        
+					</div>
+				</div>
+
+                <!-- CARD CONTENT ENDS -->
+            </div>
+
+		
+        </div>
+	</div>
+	<div class="example-box124" (click)="addSlugline('down')" >
+		<div class="row">
+			<div class="col-md-12">
+				<div  >
+					<span class="material-icons clear plus_color" >add</span>
+				</div>	
+			</div>
+			<div class="col-md-12 card_content">
+				Add Card
+			</div>
+		</div>
+		<!-- <div class="row">
+		</div> -->
+		<!-- <button   ejs-class=" btn btn1 btn-outline-secondary btncss" (click)="addSlugline('down')" matTooltip="Add Card" tooltip tooltip-placement="bottom" class="btncss add_card_2">+ Card</button> -->
+		<!-- <p>Extra settings  </p> -->
+	</div>
+</div>
+
+
+<!-- SLUGLINE NUMBER SAVE POPUP -->
+<!-- <ng-template #Save   >
+		<div  class="modal-header" style="border-bottom: none;">
+			
+			<button type="button" class="close" aria-label="Close" (click)="popupAll()">
+				<span aria-hidden="true">&times;</span>
+			</button>
+		</div>
+
+		<div class="">
+			<p class="psave">Sure! Do You Want Change Slugline Numbers && Save The Slugline Numbers ?</p>
+		</div>
+		<div>
+			<div class="row" >
+				<div class="col-sm-12 " >
+					<button (click)="save()" class="bhn-popup butcss1 Okbutton_1">Ok</button>
+					<button (click)="Cancel()" class="bhn-popup butcss1 Cancelbutton_1">Cancel</button>
+				</div>
+			</div>
+		</div>
+</ng-template> -->
+
+
+<ng-template #Save>
+    <div class="modal-header flex-column" style="border: none;">
+        <button type="button" class="close" aria-label="Close" (click)="popupAll()">&times;</button>
+    </div>
+    <div class="modal-body" style="border: none;">
+		<p class="psave">Sure! do you want change slugline Numbers && This process cannot be undone.?</p>
+    </div>
+    <div class="modal-footer justify-content-center" style="border: none;">
+		<button (click)="Cancel()" class=" btn btn-secondary cancel2">Cancel</button>
+		<button (click)="save()" class=" butcss1 ">Ok</button>
+    </div>
+</ng-template>
+
+<!-- SLUGLINE AND SCENE NUMBER RESET POPUP -->
+
+<!-- <ng-template #Reset   >
+	<div class="container">	
+		<div  class="modal-header" style="border-bottom: none;">
+			<button type="button" class="close" aria-label="Close" (click)="popupAll()">
+				<span aria-hidden="true">&times;</span>
+			</button>
+		</div>
+
+		<div>
+			<p class="psave">Sure! Do You Want Reset?</p>
+		</div>
+
+		<div class="row" >
+			<div class="col-sm-12 " >
+				
+				<button (click)="Cancel()" class="bhn-popup butcss1 Cancelbutton_1">Cancel</button>
+				<button (click)="reset()" class="bhn-popup butcss1 Okbutton_1">Ok</button>
+			</div>
+		</div>
+	</div>
+</ng-template> -->
+
+<ng-template #Reset>
+    <div class="modal-header flex-column" style="border: none;">
+        <button type="button" class="close" aria-label="Close" (click)="popupAll()">&times;</button>
+    </div>
+    <div class="modal-body" style="border: none;">
+		<p class="psave">Sure! Do You Want Reset?</p>
+    </div>
+    <div class="modal-footer justify-content-center" style="border: none;">
+		<button (click)="Cancel()" class="btn btn-secondary cancel2">No</button>
+		<button (click)="save()" class="butcss1">Yes</button>
+    </div>
+</ng-template>
+
+<!-- SCENE LAST INDEX OR FIRST INDEX SUFFLE POPUP -->
+
+<ng-template #LastIndexChange>
+	<div class="container">	
+		<div  class="modal-header" style="border-bottom: none;">
+			<button type="button" class="close" aria-label="Close" (click)="popupAll()">
+				<span aria-hidden="true">&times;</span>
+			</button>
+		</div>
+		
+		<div>
+			<p class="psave">Which Scene You Want To Add This Slugline</p>
+		</div>
+
+		<div class="row " >
+			<div class="col-sm-12 mb-3" >
+				<div *ngIf="nextButton" >
+				
+					<button mat-fab (click)="currentScene()" class="bhn-popup mn_clr Cancelbutton_1" style="float: left;background-color: white;border: 1px solid #0095fc;" ><span class="sp-clr" >SC.NO.{{targetSc}}</span ></button>
+
+					<button mat-fab (click)="nextScene()" class="bhn-popup mn_clr Okbutton_1" style="float: right;background-color: white;border: 1px solid #0095fc;" ><span class="sp-clr">SC.NO.{{nextSc}}</span> </button>
+				</div>
+
+				<div *ngIf="cancelButton">
+					<button mat-fab (click)="currentScene()" class="bhn-popup mn_clr Cancelbutton_1" style="float: right;background-color: white;border: 1px solid #0095fc;" ><span class="sp-clr" >SC.NO.{{targetSc}}</span></button>
+
+					<button mat-fab (click)="previousScene()" class="bhn-popup mn_clr Okbutton_1" style="float: left;background-color: white;border: 1px solid #0095fc;" ><span class="sp-clr">SC.NO.{{previousSc}}</span></button>
+				</div>
+			</div>
+		</div>
+	</div>
+</ng-template>
+
+<!-- QUIL EDITOR POPUP -->
+<ng-template #sluglineContentView   >
+	<div style="overflow:hidden;" class="">
+		<div  class="modal-header" style="border-bottom: none;">
+			<div>
+				<span><b>Scene Number.{{currentsceneNumber}}.{{currentSluglineNumber}}</b> </span>
+			</div>
+			<button type="button" class="close" aria-label="Close" (click)="popupAll()">
+				<span aria-hidden="true">&times;</span>
+			</button>
+		</div>
+		<div class="flow_y" >
+			<div  class=" ql-editor sceneTaggingSelector scene-wrapper" [(innerHTML)]="sluglineContent">
+			</div>
+		</div>
+    </div>
+</ng-template>

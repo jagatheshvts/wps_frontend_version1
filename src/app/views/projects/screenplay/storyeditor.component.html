@@ -8,7 +8,7 @@
 
     <!-- <div id="toolbar" *ngIf="scriptEditable == false" class="container"> -->
     
-    <div id="toolbar" [hidden]="!scriptEditable" class="container">
+    <div id="toolbar" [hidden]="!scriptEditable" *ngIf="!sharedScriptViewer" class="container">
       <button class="ql-scenetitle buttonCustomClass" matTooltip="Scene Title" matTooltipClass="ttcls">
         <i class="i-Tag-5"></i>
       </button>
@@ -70,6 +70,17 @@
         <div class="col-md-9">
           <h2 class="blue-txt">Script is Locked! </h2>
           <h4 class="dark-grey-txt">Go to document setting to unlock the script</h4>
+        </div>
+        <div class="col-md-3">
+          <!-- <button ejs-class="btnclass btn btn-outline-secondary" tooltip tooltip-placement="bottom" (click)="addextra_slugline()" class="butcss1">Add Extra Slugline</button> -->
+        </div>
+      </div>
+    </div>
+    <div id="toolbar" *ngIf="sharedScriptViewer" class="container extra-padding box-panel">
+      <div class="row">
+        <div class="col-md-9">
+          <h2 class="blue-txt">Share this script Only Viewer</h2>
+          <!-- <h4 class="dark-grey-txt">Go to document setting to unlock the script</h4> -->
         </div>
         <div class="col-md-3">
           <!-- <button ejs-class="btnclass btn btn-outline-secondary" tooltip tooltip-placement="bottom" (click)="addextra_slugline()" class="butcss1">Add Extra Slugline</button> -->

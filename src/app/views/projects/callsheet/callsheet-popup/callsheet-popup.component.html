@@ -26,7 +26,8 @@
                         <div class="col-md-6 ">
                              <mat-form-field  class="pull-right ">
                                 <input matInput [matDatepicker]="picker" placeholder="Choose a date"
-                                 (dateInput)="onDate($event.value,AssignedData.id)" [value]="AssignedData.date">
+                                 (dateInput)="onDate($event.value,AssignedData.id)" [value]="AssignedData.date" readonly>
+                                 <!-- <mat-hint>MM/YYYY</mat-hint> -->
                                 <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
                                 <mat-datepicker #picker></mat-datepicker>
                             </mat-form-field>
@@ -480,41 +481,41 @@
                         <div class="col-md-12">
                             <div class="row">
                                 <div class="col-md-6">
-                                    <div class="">{{DayId}} of </div>
+                                    <div class="">{{DayId}} of Breakfast: </div>
                                 </div>
                                 <div class="col-md-6">
-                                    <div class="">Breakfast: <span class="text-bold">{{ConvertedBreakfastTime | date:'shortTime'}}</span> </div>
+                                    <div class=""><span class="text-bold">{{ConvertedBreakfastTime | date:'shortTime'}}</span> </div>
                                 </div>
                             </div>
                             <div class="row">
-                                <div class="col-md-5">
+                                <div class="col-md-6">
                                     <div class="">Shooting Call:</div>
                                 </div>
-                                <div class="col-md-7">
+                                <div class="col-md-6">
                                     <div class="text-bold">{{ConvertedShootingCallTime | date:'shortTime'}}</div>
                                 </div>
                             </div>
                             <div class="row">
-                                <div class="col-md-5">
+                                <div class="col-md-6">
                                     <div class="">1st Meal:</div>
                                 </div>
-                                <div class="col-md-7">
+                                <div class="col-md-6">
                                     <div class="text-bold">{{ConvertedFirstMealTime | date:'shortTime'}}</div>
                                 </div>
                             </div>
                             <div class="row">
-                                <div class="col-md-5">
+                                <div class="col-md-6">
                                     <div class="">2nd Meal:</div>
                                 </div>
-                                <div class="col-md-7">
+                                <div class="col-md-6">
                                     <div class="text-bold">{{ConvertedSecondMealTime | date:'shortTime'}}</div>
                                 </div>
                             </div>
                             <div class="row border-black-bottom">
-                                <div class="col-md-5">
+                                <div class="col-md-6">
                                     <div class="">Wrap:</div>
                                 </div>
-                                <div class="col-md-7">
+                                <div class="col-md-6">
                                     <div class="text-bold">{{ConvertedWrapTime | date:'shortTime'}}</div>
                                 </div>
                             </div>
@@ -778,12 +779,12 @@
                                 <!-- <td>{{CallSheetTimings[0].callSheetDate | date : "fullDate"}}</td> -->
                             </tr>
                             <tr>
-                                <td>Shooting Call</td>
-                                <td>{{ConvertedShootingCallTime | date:'shortTime'}}</td>
+                                <td>{{DayId}} of Breakfast</td>
+                                <td>{{ConvertedBreakfastTime | date:'shortTime'}}</td>
                             </tr>
                             <tr>
-                                <td>Breakfast</td>
-                                <td>{{ConvertedBreakfastTime | date:'shortTime'}}</td>
+                                <td>Shooting Call</td>
+                                <td>{{ConvertedShootingCallTime | date:'shortTime'}}</td>
                             </tr>
                             <tr>
                                 <td>1st Meal</td>
@@ -796,6 +797,10 @@
                             <tr>
                                 <td>Wrap</td>
                                 <td>{{ConvertedWrapTime | date:'shortTime'}}</td>
+                            </tr>
+                            <tr>
+                                <td>Weather:</td>
+                                <td></td>
                             </tr>
                         </tbody>
                     </table>

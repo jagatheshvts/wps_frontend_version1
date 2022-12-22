@@ -59,6 +59,10 @@ export class DocumentsComponent implements OnInit {
   @ViewChild('template') template: ElementRef;
 
   ngOnInit() {
+    var projectView = localStorage.getItem('projectStatus')
+    console.log("Getting a project view status",projectView)
+
+    
     localStorage.removeItem('documentId');
     this.Activatedroute.paramMap.subscribe(params => { 
       this.project_id = params.get('project_id'); 
@@ -67,7 +71,7 @@ export class DocumentsComponent implements OnInit {
       this.fetchProjectDocuments();
     });
 
-    if(this.page === "WritePlan")
+    if(this.page === "WritePlan" && (!projectView || projectView == 'Editor' ))
     {
       this.isButtonVisible = true
     }

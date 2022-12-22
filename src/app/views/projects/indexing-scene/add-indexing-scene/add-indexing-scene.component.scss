@@ -1,0 +1,110 @@
+.close {
+	position: absolute;
+    top: 5px;
+    right: 10px;
+}
+
+.input_style_dropdown{
+  width: 100%;
+}
+.color_button{
+    color: white;
+    background-color: #0095fc;
+    // font-family: sans-serif;
+    // padding: 9px 20px;
+}
+  .index_card_label_scene{
+    text-align: center;
+    margin-top: 50%;
+    font-size: 19px;
+    font-weight: 500;
+  }
+  .card_label_index{
+    color: #0095fc;
+  }
+  .text_Poram{
+    text-transform: capitalize;
+  }
+  .modal-footer .btns {
+    min-width: 100px;
+    // width: 100%;
+    border-radius: 3px;
+    -webkit-border-radius: 3px;
+    height: 40px;
+    text-transform: uppercase;
+  }
+.cancel:hover{
+    background-color: grey;
+    // content: 'mini';
+}
+.col_pading{
+    padding: 16px;
+}
+.category_padding{
+    // margin-top: 18px;
+}
+.label_style{
+    float: right;
+    font-size: 15px;
+    font-weight: 600;
+}
+.cancel{
+    border: none;
+    outline: none;
+    height: 34px;
+}  
+.left_content{
+    border-right: 1px solid #DDD !important;
+}
+
+.style_input{
+    box-shadow: none;
+    border: none;
+    // border-bottom: 1px solid #9e9b9bd4;
+    border-bottom: 1px solid #DDD;
+    // width: 100%;
+    // padding: 6px 0px;
+    // border-radius: 5px;
+    outline: none;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+  }
+
+.category_row{
+    max-height:180px;
+    overflow-y:auto;
+    overflow-x: hidden;
+}
+
+::-webkit-scrollbar {
+    width: 4px;
+  }
+  
+  /* Track */
+  ::-webkit-scrollbar-track {
+    // background: #f1f1f1; 
+    background: #f1f1f18f; 
+  }
+  
+  /* Handle */
+  ::-webkit-scrollbar-thumb {
+    // background: #888; 
+    background: #88888859;
+  }
+  
+  /* Handle on hover */
+  ::-webkit-scrollbar-thumb:hover {
+    // background: #555; 
+    background: #888; 
+  }
+  .minus_carner{
+    cursor:pointer;
+    padding: 22px 27px 0px 0px !important;  
+  }
+
+  .in_put_width{
+    width: 200px !important;
+  }
+::ng-deep { .cdk-global-overlay-wrapper, .cdk-overlay-container { 
+    z-index: 99999!important; 
+  } }

@@ -90,10 +90,10 @@ export class ProjectModalComponent {
     return [
 
       { icons: 'i-Film-Video', value: 'FeatureFilm', name: 'Feature Film' },
-      { icons: 'i-Movie', value: 'WebSeries', name: 'Web Series' },
-      { icons: 'i-Old-TV', value: 'TvSerials', name: 'Tv Serials' },
-      { icons: 'i-Atom', value: 'Advertisement', name: 'Advertisement' },
-      { icons: 'i-Video-5', value: 'ShortFilm', name: 'Short Film' }
+      // { icons: 'i-Movie', value: 'WebSeries', name: 'Web Series' },
+      // { icons: 'i-Old-TV', value: 'TvSerials', name: 'Tv Serials' },
+      // { icons: 'i-Atom', value: 'Advertisement', name: 'Advertisement' },
+      // { icons: 'i-Video-5', value: 'ShortFilm', name: 'Short Film' }
     ];
   }
 
@@ -101,14 +101,19 @@ export class ProjectModalComponent {
     return [
 
       { icons: 'E', value: 'English', name: 'English' },
-      { icons: 'த', value: 'Tamil', name: 'தமிழ்' },
-      { icons: 'తె', value: 'Telugu', name: 'తెలుగు' },
-      { icons: 'മ', value: 'malayalam', name: 'മലയാളം' },
-      { icons: 'ಕ', value: 'Kannada', name: 'ಕನ್ನಡ' }
+      // { icons: 'த', value: 'Tamil', name: 'தமிழ்' },
+      // { icons: 'తె', value: 'Telugu', name: 'తెలుగు' },
+      // { icons: 'മ', value: 'malayalam', name: 'മലയാളം' },
+      // { icons: 'ಕ', value: 'Kannada', name: 'ಕನ್ನಡ' }
     ];
   }
 
   submitForm1() {
+    if(this.firstFormGroup.invalid){
+      this.submitted = true;
+    }else{
+      this.submitted = false;
+    }
     console.log(this.firstFormGroup.value);
   }
 

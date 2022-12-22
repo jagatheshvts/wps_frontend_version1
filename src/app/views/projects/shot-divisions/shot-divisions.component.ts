@@ -169,6 +169,7 @@ export class ShotDivisionsComponent implements OnInit {
 
   elementlength: any;
   tabletView: boolean = false;
+  sharedStatus = false;
 
   @ViewChild("newshotnotes", { static: false }) private newshotnotes;
 
@@ -194,6 +195,12 @@ export class ShotDivisionsComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
+    var shareStatusShotdivition = localStorage.getItem('projectStatus')
+    
+    if(shareStatusShotdivition == 'Viewer'){
+      this.sharedStatus = true
+    }
+
     this.TakeForm = new FormGroup({
       // takecontroller: new FormControl("", [Validators.required]),
       memorycontroller: new FormControl("", [Validators.required]),
@@ -480,12 +487,12 @@ export class ShotDivisionsComponent implements OnInit {
       var shotScript ='';
       shotScript=this.EncryptService.get(environment.wpsEncryptKey,this.listviewlines[s].shotScript);
       
-      var SceneNumber =Number(Scno)
-      var SluglineNumber = Number(Slugno)
+      var SceneNumber = +Scno
+      var SluglineNumber = +Slugno
       var SlugArray = {
-        SNO:Sno,
-        SceneNO:SceneNumber,
-        SluglineNo:SluglineNumber,
+        SNo:Sno,
+        SceneNo: +Scno,
+        SluglineNo: +SluglineNumber,
         Lighting:Lighting,
         ShotDescription:ShotDescription,
         Sound:Sound,
@@ -499,74 +506,120 @@ export class ShotDivisionsComponent implements OnInit {
         Specialequipments:specialequipments,
         Vfx:vfx,
         ShotScript:shotScript,
-        // takeno : [1,2,3,4]
+        // take  :{
+        //   name:"Hari",
+        //   Value : "20"
+        // }
 
       };
-      // if(this.listviewlines[s].shotNotes){
-        SlugArray['Takes'] = this.listviewlines[0].shotNotes
+      if(this.listviewlines[s].shotNotes){
+        SlugArray['Takes'] = this.listviewlines[s].shotNotes
         // this.listviewlines[s]
-      // }
+      }
       AllShotdivisionDetails.push(SlugArray);
       Sno++;
-    }
-var data =   [{
-  "SNO" : 1,
-  "name" : "HARIPRASATH",
-  "SALARY" : [
-    {
-      "SNO": 1,
-      "MONTH" : "APRIL",
-      "AMOUNT" : 15000
-    },
-    {
-      "SNO": 2,
-      "MONTH" : "MAY",
-      "AMOUNT" : 15000
-    },
-    {
-      "SNO": 3,
-      "AMOUNT" : 15000
-    }
-  ]
-},
-{
-"SNO" : 2,
-"name" : "SINDHUJA",
-"SALARY" : [
-  {
-    "SNO": 1,
-    "MONTH" : "APRIL",
-    "AMOUNT" : 18000
-  },
-  {
-    "SNO": 2,
-    "MONTH" : "MAY",
-    "AMOUNT" : 18000
-  },
-  {
-    "SNO": 3,
-    "MONTH" : "JUNE",
-    "AMOUNT" : 18000
-  }
-]
-}]
 
-var data1 = [
-  [1,2,3,4,5,6,7],
-  [7,8,9,10,11,12,{"name":"hari"}]
-]
+
+    }
+    var filename = this.project_name+'_'+this.document_name+"_"+slugline_name;
+    var finalData =this.convertExcelFormat(AllShotdivisionDetails);
+    console.log("Printing finalData",filename)
     // return false;
-    // this.document_name = localStorage.getItem("documentName");
-    var filename = this.document_name+'_'+slugline_name;
-console.log("this is slugarra",AllShotdivisionDetails)
-// return false;
+    this.BreakdownService.exportAsExcelFileShotListWithTake(finalData,filename)
+    return false;
     this.BreakdownService.exportAsExcelFileShotList(
       AllShotdivisionDetails,
       filename,
       
     );
+    // this.document_name = localStorage.getItem("documentName");
+    
+    console.log("this is slugarra",AllShotdivisionDetails)
+// return false;
   }
 
+  // let data = [
+  //   {
+  //     sheet: "Adults",
+  //     columns: [
+  //       { label: "User", value: "user" }, // Top level data
+  //       { label: "Age", value: (row) => row.age }, // Custom format
+  //       { label: "Phone", value: (row) => (row.more ? row.more.phone || "" : "") }, // Run functions
+  //       { label: "Takes", value: (row) => (row.more ? row.more.sno || "" : "") }, // Run functions
+  //     ],
+  //     content: [
+  //       { user: "Andrea", age: 20, more: { phone: "11111111",sno : "120" } },
+  //       { user: "", age: "", more: { phone: "",sno : "120" } },
+  //       { user: "Luis", age: 21, more: { phone: "12345678" } },
+  //     ],
+  //   }
+  // ]
+
+
+  convertExcelFormat(excelData){
+    console.log("printing getdata",excelData)
+    var finalDownloadData = [];
+
+    excelData.map( data =>{
+      var object = {};
+      object['SNo'] = data.SNo
+      object['SceneNo'] = data.SceneNo
+      object['SluglineNo'] = data.SluglineNo
+      object['Lighting'] = data.Lighting
+      object['ShotDescription'] = data.ShotDescription
+      object['Sound'] = data.Sound
+      object['Camara'] = data.Camara
+      object['Equipments'] = data.Equipments
+      object['Framerate'] = data.Framerate
+      object['Lens'] = data.Lens
+      object['Cameramovement'] = data.Cameramovement
+      object['Shotsize'] = data.Shotsize
+      object['Shottype'] = data.Shottype
+      object['Specialequipments'] = data.Specialequipments
+      object['Vfx'] = data.Vfx
+      object['ShotScript'] = data.ShotScript
+
+      var firstLineInsert = true
+      if(data.Takes){
+        var takeSeralNo = 1
+        data.Takes.map( result=>{
+          var takeObj = {};
+          if(firstLineInsert){
+            takeObj["memorycard"] = "Memorycard";
+            takeObj["take"] = "Take";
+            takeObj["reference"] = "Reference";
+            takeObj["SNo"] = "SNo"
+            object["Takes"] = takeObj
+            finalDownloadData.push(object);
+            takeObj = {};
+            takeObj["memorycard"] = result.memorycard;
+            takeObj["take"] = result.take;
+            takeObj["reference"] = result.reference;
+            takeObj["SNo"] = takeSeralNo 
+            var doupObj = {}
+            doupObj["Takes"] = takeObj
+            finalDownloadData.push(doupObj);
+            firstLineInsert = false;
+          }else if(!firstLineInsert){
+            takeObj["memorycard"] = result.memorycard;
+            takeObj["take"] = result.take;
+            takeObj["reference"] = result.reference;
+            takeObj["SNo"] = takeSeralNo 
+            var doupObj = {}
+            doupObj["Takes"] = takeObj
+            finalDownloadData.push(doupObj);
+          }
+          takeSeralNo ++;
+        })
+      }else{
+      finalDownloadData.push(object);
+
+      }
+
+    })
+
+    return finalDownloadData;
+  }
 
 
   removeDocumentSelection() {
@@ -1090,6 +1143,16 @@ get_div_ids(obj)
 }
 
   showSelectedText(event: MouseEvent | TouchEvent, isReCalculate?: boolean) {
+
+    var projectView = localStorage.getItem('projectStatus')
+    if(projectView == 'Viewer'){
+      this.toastr.warning("You only for viewer", "Warning!", {
+        timeOut: 1000,
+        closeButton: true,
+        progressBar: true,
+      });
+      return;
+    }
    // console.log("this is hari reference");
     this.removeHighlight();
     getlabelarr = {};
@@ -2025,6 +2088,9 @@ get_div_ids(obj)
         // this.take_number = 1;
         setTimeout(() => {
           this.checkTakeNumbers();
+          this.findShotDivision();
+          // this.GetBreakdownData();
+
         }, 100);
       });
     }

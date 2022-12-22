@@ -117,10 +117,11 @@ updatebusiness_settings(MainData) {
                 return responseData;
             }));
         }
-    //IINVITING USER
-    InvitingNewUser(userId,user_details,savedDetails,requestDetails){
-        console.log("this is userdetailssss",user_details)
-        return this.http.post<any>(`${environment.apiUrl}/project/InvitingNewUser`, {userId : userId ,user_details:user_details,savedDetails:savedDetails,requestDetails:requestDetails})
+
+
+    //SHARE A PROJECT VIA NEW USER IN WPS
+    shareProjectNewUser(userId,sharedUser_details){
+        return this.http.post<any>(`${environment.apiUrl}/project/shareProjectNewUser`, {userId : userId ,sharedUser_details:sharedUser_details})
         .pipe(map(responseData => {
             //console.log(responseData);
             return responseData;

@@ -88,6 +88,12 @@ import { CallsheetdateComponent } from './callsheet/callsheetdate/callsheetdate.
 import { ScriptnavigationComponent } from './scriptnavigation/scriptnavigation.component';
 import { RenameProjectComponent } from './rename-project/rename-project.component';
 import { AddIndexComponent } from './indexing/add-index/add-index.component';
+// import { AddIndexComponent } from './indexing-scene/add-index/add-index.component';
+import { IndexingSceneComponent } from './indexing-scene/indexing-scene.component';
+import { AddIndexingSceneComponent } from './indexing-scene/add-indexing-scene/add-indexing-scene.component';
+import { InviteUserPopupComponent } from './invite-user/invite-user-popup/invite-user-popup.component';
+import { MatFormFieldModule } from '@angular/material/form-field';
+// import { SceneIndexingComponent } from './scene-indexing/scene-indexing.component';
 //import { MatMomentDateModule } from "@angular/material-moment-adapter";
 // import { BreakdownsummaryComponent } from './breakdownsummary/breakdownsummary.component';
 // import { CeilPipe } from '../../../app/ceil.pipe';
@@ -104,7 +110,7 @@ import { AddIndexComponent } from './indexing/add-index/add-index.component';
      ElementsComponent, ProjectModalComponent,
       ProjectdashboardComponent, DocumentsComponent,
       ShotDivisionsComponent, ShotpopupComponent, ElementPopupComponent,
-      BreakdownComponent, ShootingModalComponent, SortPipe, BreakdownsummaryComponent, CrewlistComponent, ShootingPopupComponent, SluglineClonePopupComponent, BudgetPlanningComponent, PlanningPopupComponent, AssignLocationComponent, ShootLocationsComponent, CharactercastComponent, EditCategoryPopoverComponent, ShotlistsummaryComponent, CallsheetComponent, CallsheetTemplateComponent, CallsheetPopupComponent,CallsheetPopupComponentTemp, TempcallsheetComponent, RemoveProjectComponent, SendOtpComponent, CloneDocumentComponent, RoleComponent, AddroleComponent, TakenotesComponent, TakenotesPopupComponent,InviteUserComponent, BusinessSettingsComponent, IndexingComponent, ShotTakesComponent,ImagePopupComponent,DriveImageRemovePopupComponent, CallsheetdateComponent, ScriptnavigationComponent, RenameProjectComponent, AddIndexComponent, ],
+      BreakdownComponent, ShootingModalComponent, SortPipe, BreakdownsummaryComponent, CrewlistComponent, ShootingPopupComponent, SluglineClonePopupComponent, BudgetPlanningComponent, PlanningPopupComponent, AssignLocationComponent, ShootLocationsComponent, CharactercastComponent, EditCategoryPopoverComponent, ShotlistsummaryComponent, CallsheetComponent, CallsheetTemplateComponent, CallsheetPopupComponent,CallsheetPopupComponentTemp, TempcallsheetComponent, RemoveProjectComponent, SendOtpComponent, CloneDocumentComponent, RoleComponent, AddroleComponent, TakenotesComponent, TakenotesPopupComponent,InviteUserComponent, BusinessSettingsComponent, IndexingComponent, ShotTakesComponent,ImagePopupComponent,DriveImageRemovePopupComponent, CallsheetdateComponent, ScriptnavigationComponent, RenameProjectComponent, AddIndexComponent, IndexingSceneComponent, AddIndexingSceneComponent, InviteUserPopupComponent ],
 
 
   // @NgModule({
@@ -150,7 +156,8 @@ import { AddIndexComponent } from './indexing/add-index/add-index.component';
       // apiVersion: 'quarterly'
     }),
     // BrowserAnimationsModule,
-    SatPopoverModule
+    SatPopoverModule,
+    MatFormFieldModule
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })

@@ -30,10 +30,11 @@ import { MatNativeDateModule } from '@angular/material/core';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { NgxMatDatetimePickerModule, NgxMatNativeDateModule, NgxMatTimepickerModule } from '@angular-material-components/datetime-picker';
 import { SatPopoverModule } from '@ncstate/sat-popover';
+import { SubscriptionPopupComponent } from './subscription-popup/subscription-popup.component';
 
 
 @NgModule({
-  declarations: [AdminloginComponent, MasterlocationComponent],
+  declarations: [AdminloginComponent, MasterlocationComponent, SubscriptionPopupComponent],
   imports: [
     CommonModule,
     AdminloginRoutingModule,

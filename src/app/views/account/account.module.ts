@@ -10,6 +10,7 @@ import { LoginComponent } from './login/login.component';
 import { RegisterComponent } from './register/register.component';
 import { EmailverifyComponent } from './emailverify/emailverify.component';
 import { ForgotpasswordComponent } from './forgotpassword/forgotpassword.component';
+import { RegisterConfirmComponent } from './register-confirm/register-confirm.component';
 
 @NgModule({
     imports: [
@@ -24,7 +25,8 @@ import { ForgotpasswordComponent } from './forgotpassword/forgotpassword.compone
         PasswordComponent,
         ResetpasswordComponent,
         EmailverifyComponent,
-        ForgotpasswordComponent
+        ForgotpasswordComponent,
+        RegisterConfirmComponent
     ]
 })
 export class AccountModule { }

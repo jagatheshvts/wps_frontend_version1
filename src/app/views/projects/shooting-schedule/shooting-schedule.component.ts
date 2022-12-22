@@ -5,6 +5,7 @@ import { CdkDragDrop, moveItemInArray, transferArrayItem, CdkDropList } from '@a
 import { FormControl } from '@angular/forms';
 // import { MapsAPILoader, AgmMap } from '@agm/core';
 // import { } from "googlemaps";
+import { DatePipe, formatDate } from '@angular/common';
 import { ProjectService } from '@app/shared/services/project.service';
 import { AuthService } from '@app/shared//services/auth.service';
 import { ToastrService } from 'ngx-toastr';
@@ -18,6 +19,8 @@ import { ShootingModalComponent } from '../shootingModal/shooting-modal.componen
 import { ShootingPopupComponent } from './shooting-popup/shooting-popup.component';
 import { CallsheetPopupComponent } from './callsheet-popup/callsheet-popup.component';
 import { SluglineClonePopupComponent } from './slugline-clone-popup/slugline-clone-popup.component';
+
+import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE ,NativeDateAdapter } from '@angular/material/core';
 
 // import { element, Key, promise } from 'protractor';
 import { SortPipe } from './sort.pipe';
@@ -46,10 +49,35 @@ export class Group {
 }
 
 
+export const PICK_FORMATS = {
+  parse: {dateInput: {month: 'short', year: 'numeric', day: 'numeric'}},
+  display: {
+      dateInput: 'input',
+      monthYearLabel: {year: 'numeric', month: 'short'},
+      dateA11yLabel: {year: 'numeric', month: 'long', day: 'numeric'},
+      monthYearA11yLabel: {year: 'numeric', month: 'long'}
+  }
+};
+
+
+class PickDateAdapter extends NativeDateAdapter {
+  format(date: Date, displayFormat: Object): string {
+      if (displayFormat === 'input') {
+          return formatDate(date,'dd-MMM-yyyy',this.locale);;
+      } else {
+          return date.toDateString();
+      }
+  }
+}
+
 @Component({
   selector: 'app-shooting-schedule',
   templateUrl: './shooting-schedule.component.html',
-  styleUrls: ['./shooting-schedule.component.scss']
+  styleUrls: ['./shooting-schedule.component.scss'],
+  providers: [
+    {provide: DateAdapter, useClass: PickDateAdapter},
+    {provide: MAT_DATE_FORMATS, useValue: PICK_FORMATS}
+]
 })
 export class ShootingScheduleComponent implements OnInit {
 
@@ -363,6 +391,10 @@ export class ShootingScheduleComponent implements OnInit {
     var sluglineNumber; 
     var sluglineNumber1;
     var sluglineData;
+    if(this.projectStatusShootingScedule == 'Viewer'){
+      this.toastr.warning("You only for viewer", "Warning!", { timeOut: 1000, closeButton: true, progressBar: true });
+      return;
+    }
     console.log('Kiling events',event);
     if (event.previousContainer === event.container) {
       moveItemInArray(event.container.data, event.previousIndex, event.currentIndex);
@@ -395,11 +427,14 @@ export class ShootingScheduleComponent implements OnInit {
           .subscribe(
             data => {
               if (data.success == true) {
-                this.toastr.success('Success', 'Updated Successfully!', { timeOut: 3000, closeButton: true, progressBar: true });
+                this.toastr.success('Success', 'Updated Successfully!', { timeOut: 500, closeButton: true, progressBar: true });
                 }
                 this.loading = false;
               },
               error => {
+                // CLASS IN PROGRESS BAR SWEET ALERT
+                // positionClass : "toast-center-center"
+
                 //this.toastr.error('Something went wrong. Try again later', 'Error!', { timeOut: 3000, closeButton: true, progressBar: true });
                 this.loading = false;
               });
@@ -439,7 +474,7 @@ export class ShootingScheduleComponent implements OnInit {
             }
        }
   }
-  modelreference:any;
+  modelreferenceMove:any;
   firstDay:any;
   lastDay:any;
   sluglineNumber:any;
@@ -448,14 +483,14 @@ export class ShootingScheduleComponent implements OnInit {
     this.firstDay = previousContainerId;
     this.lastDay = currentContainerId;
     this.sluglineNumber = sluglineNumber;
-    this.modelreference=this.modalService.open(this.Save,{
+    this.modelreferenceMove=this.modalService.open(this.Save,{
       ariaLabelledBy: "modal-basic-title",
       windowClass:'popup',
       size: "md",
       backdrop : 'static',
       keyboard : false
     })
-    this.modelreference.result.then(data=>{
+    this.modelreferenceMove.result.then(data=>{
       console.log("Printing data",data)
       if(data == true){
         this.shootingScheduleService.shootingScheduleUpdateUnAssigned(this.document_id,dragScheduleWithOutUnassigned,sluglineNumber)
@@ -488,10 +523,10 @@ export class ShootingScheduleComponent implements OnInit {
 
   }
   popupAll(){
-    this.modelreference.close(false);
+    this.modelreferenceMove.close(false);
   }
   saveDocument(){
-    this.modelreference.close(true);
+    this.modelreferenceMove.close(true);
   }
 
 
@@ -533,8 +568,10 @@ export class ShootingScheduleComponent implements OnInit {
 
     console.log('this is shotlist reference',this.UnassignedDays[0].shotlist);
   }
-
+  projectStatusShootingScedule : any;
   ngOnInit() {
+    this.projectStatusShootingScedule = localStorage.getItem('projectStatus')
+
     this.project_id = localStorage.getItem('projectId');
     this.document_id = localStorage.getItem('documentId');
     setTimeout(x => { 
@@ -645,6 +682,7 @@ export class ShootingScheduleComponent implements OnInit {
       .subscribe(
         data => {
           console.log("this is shooting schedule reference",data);
+          // return
           if (data.success == true) {
             let count = data.scenesList.length;
             if (count > 0) {
@@ -703,6 +741,7 @@ export class ShootingScheduleComponent implements OnInit {
                         sceneno: "SC"+ this.sceneposition,
                         numbering: this.sceneposition +'.'+ this.numbering, //SL.No
                         slugnumber: parseInt(this.numbering),
+                        sceneNumber : parseInt(this.sceneposition),
                         context: this.context, //I.E
                         setting: this.setting, //slug line setting
                         sequence: this.sequence, //D.N
@@ -724,8 +763,10 @@ export class ShootingScheduleComponent implements OnInit {
             this.loadEditor = true;
           this.weeks[0].unassigned.push(this.arr[0]);
           console.log("this is weeks reference",this.weeks)
+          // return
           this.saveShot(this.businessId,this.arr);
           setTimeout(() => {
+            console.log("Printing enter")
             this.findShootingSchedule();
           }, 500);
         });
@@ -742,6 +783,9 @@ export class ShootingScheduleComponent implements OnInit {
             
           console.log("this is refer inside a looping3",data.response.unassigned)
           console.log("this is refer inside a looping31", data.response.assigned)
+          console.log("this is weeking update",this.weeks)
+          // return
+           
             //SHOOTLOCATION UPDATE POSITION
             this.weeks[0].unassigned.forEach(element1 =>{
             element1.shotlist.forEach(element4 => {
@@ -749,18 +793,22 @@ export class ShootingScheduleComponent implements OnInit {
                 data.response.assigned.forEach(element2 => {
                   element2.shotlist.forEach(element5 => {
                       if(element4.sluglineid == element5.sluglineid ){
-                        element5.shootlocation=element4.shootlocation;
-                        element5.slugnumber=element4.slugnumber;
+                        // alert("Priniter")
+                        element5.shootlocation = element4.shootlocation;
+                        element5.slugnumber = element4.slugnumber;
+                        element5.numbering = element4.sceneNumber + '.' + element4.slugnumber
                       }
                   });
                 });
               }
+
               if(data.response.unassigned.length > 0){
                 data.response.unassigned.forEach(element3 => {
                   element3.shotlist.forEach(element6 => {
                     if(element4.sluglineid == element6.sluglineid ){
                       element6.shootlocation=element4.shootlocation;
                       element6.slugnumber=element4.slugnumber;
+                      element6.numbering=element4.sceneNumber + '.' + element4.slugnumber;
                     }
                   });
                 });
@@ -770,15 +818,15 @@ export class ShootingScheduleComponent implements OnInit {
           });
           unassigned_old = data.response.unassigned;
           assigned_old = data.response.assigned;
-
         },
         err =>{
-
+          
         }
-      )
-      var ScheduleData
-
-      setTimeout(() => {
+        )
+        var ScheduleData
+        
+        setTimeout(() => {
+        console.log("Printing slugline numbers after",assigned_old)
           // console.log("refernce iniside a looping1",unassigned_old)
           console.log("refernce unassigned old",unassigned_old)
           console.log("refernce unassigned new",this.weeks[0].unassigned)
@@ -963,22 +1011,6 @@ export class ShootingScheduleComponent implements OnInit {
     });
   }
 
-  SortingViaDateAssiggnedDays(){
-    console.log('Assignes Days',this.assignedDays);
-    this.assignedDays.sort(this.compare)
-    console.log("Prinitng sorting data",this.assignedDays.sort(this.compare))
-
-  }
-
-   compare( a, b ) {
-    if ( a.date < b.date ){
-      return -1;
-    }
-    if ( a.date > b.date ){
-      return 1;
-    }
-    return 0;
-  }
   
   
 
@@ -997,7 +1029,7 @@ export class ShootingScheduleComponent implements OnInit {
           if (data.success == true) {
             
             // console.log("this is sooting scedule reference")
-            this.toastr.success(data.msg, 'Updated Shooting Scedule!', { timeOut: 3000, closeButton: true, progressBar: true });
+            // this.toastr.success(data.msg, 'Updated Shooting Scedule!', { timeOut: 3000, closeButton: true, progressBar: true });
             this.findShootingSchedule();
             //this.loaddata();
           }
@@ -1496,5 +1528,72 @@ export class ShootingScheduleComponent implements OnInit {
 
   }
 
+  // SORTING THE ASSIGNED SHOOTING SCHEDULE
+
+  onChangeSort(event){
+    event.value
+    console.log("Printing events",event.value)
+  }
+
+
+  SortingViaDateAssiggnedDays(sortType){
+    // console.log("Prinitng sorting data",this.assignedDays.sort(this.compare))
+    // console.log('Assignes Days',this.assignedDays);
+    if(sortType == "asDay"){
+      this.assignedDays.sort(this.asDay)
+      
+    }else if(sortType == "dsDay"){
+      this.assignedDays.sort(this.dsDay)
+      
+    }else if(sortType == "asDate"){
+      this.assignedDays.sort(this.asDate)
+      
+    }else if(sortType == "dsDate"){
+      this.assignedDays.sort(this.dsDate)
+
+    }
+
+  }
+  // aesending order day
+  asDay( a, b ) {
+    if ( a.id < b.id ){
+      return -1;
+    }
+    if ( a.id > b.id ){
+      return 1;
+    }
+    return 0;
+  }
+// decending order day
+  dsDay( a, b ) {
+    if ( a.id < b.id ){
+      return 1;
+    }
+    if ( a.id > b.id ){
+      return -1;
+    }
+    return 0;
+  }
+// Asending order date
+  asDate( a, b ) {
+    if ( a.date < b.date ){
+      return -1;
+    }
+    if ( a.date > b.date ){
+      return 1;
+    }
+    return 0;
+  }
+  // Decending order date
+  dsDate( a, b ) {
+    if ( a.date < b.date ){
+      return 1;
+    }
+    if ( a.date > b.date ){
+      return -1;
+    }
+    return 0;
+  }
+  
 
 }

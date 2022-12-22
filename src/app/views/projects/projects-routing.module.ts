@@ -28,6 +28,7 @@ import { IndexingComponent } from './indexing/indexing.component';
 import { SluglineStoryeditorComponent } from './slugline-screenplay/slugline-storyeditor.component';
 import { ShotTakesComponent } from './shot-takes/shot-takes.component';
 import {ScriptnavigationComponent} from './scriptnavigation/scriptnavigation.component'
+import { IndexingSceneComponent } from './indexing-scene/indexing-scene.component';
 const screenplayModule = () => import('./screenplay/screenplay.module').then(x => x.ScreenplayModule);
 const screenplayModule1 = () => import('./screenplay_1/screenplay.module').then(x => x.ScreenplayModule);
 
@@ -125,6 +126,9 @@ const routes: Routes = [
   },
   {
     path: 'indexing', component: IndexingComponent
+  },
+  {
+    path: 'scene-indexing', component: IndexingSceneComponent
   },
   {
     path: 'addsluglinescreen', loadChildren: sluglinescreenplayModule

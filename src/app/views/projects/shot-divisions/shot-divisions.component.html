@@ -74,13 +74,18 @@
                 </div>
                 <span *ngIf='!selectedSlugline.slugline_locations[0]' class="topheadshot default-cursor">No Location</span>
               </div>
-              <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4 text-right" style="margin-top: -4px;">
+              <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4 text-right centers" style="margin-top: -4px;">
                 <button type="button"  class="butcss3 but_css4 " 
                 (click)="toggleScriptView(true)">Script</button>
                
 
-                <button type="button" class="butcss3 but_css4" 
+                <button type="button" *ngIf="!sharedStatus" matTooltip="+ New Shot" class="butcss3 but_css4 content_breaker" 
                 (click)="AddNewShot()">+ New Shot</button>
+
+                <div matTooltip="You Don't have access" >
+                  <button type="button" *ngIf="sharedStatus"  disabled  class="butcss3 but_css4 content_breaker diable_newshot_shot_divition" 
+                  (click)="AddNewShot()">+ New Shot</button>
+                </div>
 
                 <button type="button" class="butcss3 but_cs" (click)="toggleScriptView(false)" [(matBadge)]="listviewlines.length" >List</button>
 
@@ -217,9 +222,9 @@
           </div>
         </div>
       </div>
-      <div class="editorDiv" (mouseup)="showSelectedText($event)" (touchend)="showSelectedText($event)">
+      <div class="editorDiv" aria-disabled="true" (mouseup)="showSelectedText($event)" (touchend)="showSelectedText($event)">
         <!-- <quill-view-html [content]="selectedSluglineContent" theme="snow"></quill-view-html> -->
-        <div class="ql-editor sceneTaggingSelector scene-wrapper" [(innerHTML)]="selectedSluglineContent">
+        <div class="ql-editor sceneTaggingSelector scene-wrapper" aria-disabled="true" [(innerHTML)]="selectedSluglineContent">
       </div>
     </div>
     </div>
@@ -239,7 +244,7 @@
       <div class="card o-hidden" style="width:100%">
         <div id="id0" cdkDropList [cdkDropListData]="listviewlines" class="example-list hi" (cdkDropListDropped)="drop($event)" #div>
           <!-- <div [ngClass]="{ 'shotlist0': movie.Shot == 'Note', 'shotlist1': movie.Shot == 'Camera'}" -->
-          <div class="example-box" [ngClass]="{ 'nonscript': list.shotFrom == 'Non-Script'}"
+          <div class="example-box-shotdiviton" [ngClass]="{ 'nonscript': list.shotFrom == 'Non-Script'}"
            *ngFor="let list of listviewlines;  let i = index" cdkDrag >
 
             <div class="row" style="width: 100%;margin: 0px;">
@@ -306,7 +311,7 @@
                 *ngIf="list.shotType.shottime !== ''">{{list.shotType.shottime}}(m)</label>
               </div>
               <div class="col-md-1" style="text-align: end;">
-                <span class="material-icons image_color" matTooltip="Delete" matTooltipClass="ttcls"
+                <span class="material-icons image_color" *ngIf="!sharedStatus" matTooltip="Delete" matTooltipClass="ttcls"
                  (click)="openshotModal(i)">
                   delete_forever
                   </span>

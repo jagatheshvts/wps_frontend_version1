@@ -203,8 +203,13 @@ span {
 @media (min-width: 1025px) {
   #hero {
     background-attachment: fixed;
+    /* background-color: red; */
   }
+  /* #hero h1{
+    background-color: red;
+  } */
 }
+
 
 #hero .hero-container {
   position: absolute;

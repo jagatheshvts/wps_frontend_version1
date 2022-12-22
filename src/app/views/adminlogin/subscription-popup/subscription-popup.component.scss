@@ -1,0 +1,62 @@
+.close {
+	position: absolute;
+    top: 5px;
+    right: 10px;
+}
+
+.bold_b_subscription{
+    font-weight: 600 !important;
+    color: #0095fc !important;
+    
+}
+// .checkSubscription > label > .mat-checkbox-inner-container{
+//     height: 25px !important;
+//     width: 25px  !important;
+// }
+.font_size_subscription{
+    font-size: 18px;
+}
+.checkSubscription{
+    color: red !important;
+}
+
+// :host:ng-deep .mat-checkbox-inner-container {width: 30px;height: 30px;}
+mat-radio-button ::ng-deep .mat-radio-outer-circle {width: 25px;height: 25px;}
+mat-radio-button ::ng-deep .mat-radio-inner-circle {width: 25px;height: 25px;}
+
+.subscription_add{
+    font-size: 20px !important;
+}
+
+.distance_row{
+    gap: 15px !important;
+}
+
+
+.vertical_radio{
+    display: flex;
+    flex-direction: column;
+}   
+
+
+.color_button_subscription{
+    color: white;
+    background-color: #0095fc;
+    // font-family: sans-serif;
+    // padding: 9px 20px;
+}
+
+.cancel_subscryiption{
+    outline: none;
+    border: none;
+
+}
+
+.cancel_subscryiption:hover{
+    background-color: #d5d5d5;
+    color: black;
+}
+
+.err_subscription{
+    color: red !important;
+}

@@ -33,10 +33,13 @@
       <nav id="navbar" class="navbar">
         <ul>
           <!-- <li><a class="nav-link scrollto hover_class" style="border:none;outline:none;" href="#hero">Home</a></li> -->
-          <li><a class="nav-link scrollto hover_class" (click)="feauture1()" href="#Features">Features</a></li>
-          <li><a class="nav-link scrollto hover_class" (click)="Mobile1()" href="#mobile">Mobile</a></li>
+          <li style="padding:0px"><a class="nav-link scrollto hover_class"  (click)="feauture1()" href="#Features">Features</a></li>
+          <!-- <li><a class="nav-link scrollto hover_class" (click)="Mobile1()" href="#mobile">Mobile</a></li> -->
           <li><a class="nav-link scrollto hover_class " routerLink="/account/login">Login</a></li>
-          <li><a class="nav-link scrollto hover_class" routerLink="/account/register">Register</a></li>
+          <!-- <div> -->
+
+          <li class="register_border"><a class="nav-link scrollto " routerLink="/account/register"><span>Register</span></a></li>
+          <!-- </div> -->
           <!-- <li class="dropdown"><a href="#"><span>Drop Down</span> <i class="bi bi-chevron-down"></i></a>
             <ul>
               <li><a href="#">Drop Down 1</a></li>
@@ -353,14 +356,8 @@
     </section><!-- End Services Section -->
 
 
-    <section id="mobile" class="about section-bg">
+    <!-- <section id="mobile" class="about section-bg">
       <div class="container" >
-
-        <!-- <div class="section-title">
-          <h2>About</h2>
-          <h3>Find Out More <span>About Us</span></h3>
-          <p>Ut possimus qui ut temporibus culpa velit eveniet modi omnis est adipisci expedita at voluptas atque vitae autem.</p>
-        </div> -->
 
         <div class="row">
           <div class="col-lg-4" >
@@ -389,7 +386,7 @@
         </div>
 
       </div>
-    </section>
+    </section> -->
 
     <!-- ======= Testimonials Section ======= -->
     <!-- <section id="testimonials" class="testimonials">
@@ -926,43 +923,47 @@
   </main><!-- End #main -->
 
   <!-- ======= Footer ======= -->
-  <!-- <footer id="footer">
+  <footer id="footer">
     <div class="footer-top">
       <div class="container">
         <div class="row">
 
-          <div class="col-lg-4 col-md-6 footer-contact">
+          
+          <div class="col-lg-5 col-md-6 footer-contact">
             <h3 style="color:White ;">WPS</h3>
             <p  >
-              Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the
+              Writing blockbusters was never this easy. Scenes, Slug Lines, Index Cards, unlimited alternate dialogues and actions..writing is fun, as always!
             </p>
+          </div>
+          <div class="col-lg-1  footer-links">
           </div>
 
           <div class="col-lg-2 col-md-6 footer-links">
             <h4>Useful Links</h4>
             <ul>
-              <li><i class="bx bx-chevron-right"></i> <a href="#">Home</a></li>
-              <li><i class="bx bx-chevron-right"></i> <a href="#">About us</a></li>
+              <li><i class="bx bx-chevron-right" style="color: #626262"></i> <a href="#">Home</a></li>
+              <!-- <li><i class="bx bx-chevron-right"></i> <a href="#">About us</a></li>
               <li><i class="bx bx-chevron-right"></i> <a href="#">Services</a></li>
               <li><i class="bx bx-chevron-right"></i> <a href="#">Terms of service</a></li>
-              <li><i class="bx bx-chevron-right"></i> <a href="#">Privacy policy</a></li>
+              <li><i class="bx bx-chevron-right"></i> <a href="#">Privacy policy</a></li> -->
             </ul>
+          </div>
+          <div class="col-lg-1 footer-links">
           </div>
 
 
-          <div class="col-lg-2 col-md-6 footer-links">
+          <div class="col-lg-3 col-md-6 footer-links">
             <h4>Supports</h4>
-            <ul>
-              <li><i class="bx bx-chevron-right"></i> <a href="#">Contact Us</a></li>
-              <li><i class="bx bx-chevron-right"></i> <a href="#">Privacy policy</a></li>
+            <ul class="li_content">
+              <li ><i class="bx bx-chevron-right" style="color: #626262"></i> <a href="mailto:support@writeplanshoo.com" style="color: #3b8af2">support@writeplanshoo.com</a></li>
+              <li><i class="bx bx-chevron-right" style="color: #626262"></i> <a href="mailto:support@sales@writeplanshoo.com" style="color: #3b8af2">sales@writeplanshoo.com</a></li>
             </ul>
           </div>
 
 
-          <div class="col-lg-4 col-md-6 footer-links">
-            <h4>Our Social Networks</h4>
-            <p style="color:White ;">Cras fermentum odio eu feugiat lide par naso tierra videa magna derita valies</p>
-          </div>
+         
+          <!-- <h4>Our Social Networks</h4>
+          <p style="color:White ;">Cras fermentum odio eu feugiat lide par naso tierra videa magna derita valies</p> -->
 
         </div>
       </div>
@@ -970,12 +971,12 @@
 
     <div class="container py-4">
       <div class="copyright">
-        &copy; Copyright <strong><a href="http://vts.in/index.html">Version Technology</a></strong>. All Rights Reserved
+        &copy;2022 Copyright <strong><a href="http://vts.in/index.html">Version Technology</a></strong>. All Rights Reserved
       </div>
       <div class="credits">
       </div>
     </div>
-  </footer> -->
+  </footer>
   
   <!-- End Footer -->
 

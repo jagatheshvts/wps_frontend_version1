@@ -1,0 +1,41 @@
+<div class="modal-header flex-column" style="border: none;">				 
+    <h4 class="modal-title font_size_subscription" >Add a <b class="bold_b_subscription">Subscription</b></h4>	
+    <button type="button" class="close" aria-label="Close" (click)="close_popup()">&times;</button>
+</div>
+<div class="modal-body" style="border: none;">
+    <div class="container">
+        <div class="row  ">
+            <form [formGroup]="subscriptionAdd" (ngSubmit)="onSubmit()">
+                <!-- <div class="col-md-12 centers">
+                    <mat-checkbox  formControlName="oneMonth" value="oneMonth" class="example-margin subscription_add" [checked]="true" >1 Month</mat-checkbox>
+                </div>
+                <div class="col-md-12 centers">
+                    <mat-checkbox formControlName="threeMonth" value="threeMonth" class="example-margin subscription_add" [checked]="true" >3 Months</mat-checkbox>
+                </div>
+                <div class="col-md-12 centers">
+                    <mat-checkbox formControlName="sixMonth" value="sixMonth" class="example-margin subscription_add" [checked]="true" >6 Months</mat-checkbox>
+                </div>
+                <div class="col-md-12 centers">
+                    <mat-checkbox formControlName="oneYear" value="oneYear" class="example-margin subscription_add" [checked]="true" >1 Year</mat-checkbox>
+                </div>
+                <button type="submit" #getSubscription></button> -->
+                
+                <div class="col-md-12 centers">
+                    <mat-radio-group formControlName="subscription" (change)="radioGroup()" class="vertical_radio distance_row" aria-label="Select an option">
+                        <mat-radio-button  value="oneMonth" >1 Month</mat-radio-button>
+                        <mat-radio-button  value="threeMonths" >3 Month</mat-radio-button>
+                        <mat-radio-button  value="sixMonths" >6 Months</mat-radio-button>
+                        <mat-radio-button  value="oneYear" >1 Year</mat-radio-button>
+                    </mat-radio-group>
+                </div>
+                <span class="err_subscription centers" *ngIf="subscriptionSelected">Select a subscription</span>
+                <button type="submit" #getSubscription style="display: none;"></button>
+            </form>
+        </div>
+       
+    </div>
+</div>
+<div class="modal-footer justify-content-center" style="border: none;">
+    <button type="button" class="btn btn-secondary cancel cancel_subscryiption" data-dismiss="modal" (click)="close_popup()">Cancel</button>
+    <button type="button" class="btn color_button_subscription" (click)="getSubscription.click()">Add</button>
+</div>

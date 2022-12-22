@@ -147,7 +147,7 @@ export class LoginComponent implements OnInit {
             .pipe(first())
             .subscribe(
                 data => {
-                    // console.log("this is my reference",data)
+                    console.log("this is my reference",data)
                     if(data.user.account_type=='individual'){
                         this.toastr.success('Successfully Logging...', 'Login success!', { timeOut: 3000, closeButton: true, progressBar: true });
                         // this.router.navigate([this.returnUrl]);
@@ -156,7 +156,8 @@ export class LoginComponent implements OnInit {
                         this.router.navigateByUrl(this.returnUrl);
                         this.loading = false;
                     }
-                    if(data.user.account_type=='admin'){
+                    if(data.user.account_type == 'admin'){
+                        console.log("printing enter at the login")
                         this.toastr.success('Successfully Logging...', 'Login success!', { timeOut: 3000, closeButton: true, progressBar: true });
                         var adminUrl='adminLogin';
                         this.router.navigateByUrl(adminUrl);

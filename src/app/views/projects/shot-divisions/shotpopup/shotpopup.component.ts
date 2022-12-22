@@ -531,13 +531,13 @@ export class ShotpopupComponent implements OnInit, AfterViewInit, AfterViewCheck
     elem.blur();
   }
   ngAfterViewInit() {
+    IpShotType = [''];
+    Ipvfx = [''];
+    Ipcamera = [''];
+    IpEquip = [''];
+    Iplens = [''];
+    IpSplequip = [''];
     if (this.DataMode == 'Edit') {
-      IpShotType = [''];
-      Ipvfx = [''];
-      Ipcamera = [''];
-      IpEquip = [''];
-      Iplens = [''];
-      IpSplequip = [''];
       setTimeout(x => this.triggerClickEvent(), 50);
 
       // console.log("Printing ShotDivision OnLoad: ",this.shotdivision[0].shotsize.closeups.options);
@@ -1424,7 +1424,8 @@ export class ShotpopupComponent implements OnInit, AfterViewInit, AfterViewCheck
       // });
 
       this.inputShotType.nativeElement.value = IpShotType.join(" / ")
-      console.log(this.inputShotType.nativeElement.value)
+      console.log('this.inputShotType.nativeElement.value',this.inputShotType.nativeElement.value)
+      console.log('this.inputShotType.nativeElement.value',event)
     }
     if (type == 'vfx') {
       if (event.checked) { Ipvfx.push(event.value); }

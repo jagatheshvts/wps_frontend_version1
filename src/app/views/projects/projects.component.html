@@ -26,7 +26,7 @@
   <div *ngIf="projectDIV" class="container-panel"> 
     <ng-container *ngFor="let project of projects ; index as i" >
     <div *ngIf="project.isActive" class="card card-ecommerce-3 o-hidden mb-10 col-md-12 container row" style="margin-bottom: 2% !important;display: -webkit-box;height: 210px;">
-            <div class="card1 card-ecommerce-3 o-hidden mb-10 col-md-2" style="padding: 20px 0px 10px 0px; text-align: center; margin-left: 5px; margin-top: 15px; margin-bottom: 15px; height: 180px;">
+            <div class="card1 card-ecommerce-3 o-hidden mb-10 col-md-2 col-lg-2 col-sm-3" style="padding: 20px 0px 10px 0px; text-align: center; margin-left: 5px; margin-top: 15px; margin-bottom: 15px; height: 180px;">
               <div *ngIf="project.isShared" class="Custom-blue-txt position-left">Shared</div>
               <div style="position: absolute; right: 0px;">
                 <button mat-icon-button [matMenuTriggerFor]="listOptions" aria-label="Example icon-button with a menu" class="menu">
@@ -118,14 +118,14 @@
               </div>
             </div>
             
-            <div (click)="pro_dashboard()" class="card1 card-ecommerce-3 o-hidden mb-10 col-md-2 pro_dashboard" style="margin-left: 10px; margin-top: 15px; margin-bottom: 15px;">
+            <div (click)="pro_dashboard()" class="card1 card-ecommerce-3 o-hidden mb-10 col-md-2 col-lg-2 col-sm-3 pro_dashboard" style="margin-left: 10px; margin-top: 15px; margin-bottom: 15px;">
               <div style="display: block !important; padding-left: 15px; height: 180px;">
                 <div style="text-align: center; padding: 5px 20px 0px 0px;">
                   <h2>Write</h2>
                 </div>
 
                 <div class="col-md-12">
-                  <div class="card0 color09" style="width: inherit;" (click)="ProjectWritedocument(project._id)">
+                  <div class="card0 color09" style="width: inherit;" (click)="ProjectWritedocument(project._id, project)">
                     <div class="circle">
                       <i class="i-Pen-5"></i>
                     </div>
@@ -133,11 +133,11 @@
                       <h4 class="">Manage Scripts</h4>
                     </div>
                   </div>
-                  </div>
+                </div>
               </div>
             </div>
 
-            <div class="card1 card-ecommerce-3 o-hidden mb-10 col-md-6" 
+            <div class="card1 card-ecommerce-3 o-hidden mb-10 col-md-6 col-lg-6 col-sm-6" 
             style="margin-left: 10px; margin-top: 15px; margin-bottom: 15px; max-width: 46%; height: 180px;">
               <div class="d-flex">
 
@@ -147,7 +147,7 @@
                   </div>
 
                   <div class="row" style="text-align: center;">
-                    <div class="col-md-3" (click)="Breakdowndocument(project._id)">
+                    <div class="col-md-3" (click)="Breakdowndocument(project._id, project)">
                       <div class="card0 color02" style="width: inherit;">
                         <div class="circle">
                           <i class="i-File-CSV"></i>
@@ -157,7 +157,7 @@
                         </div>
                       </div>
                     </div>
-                    <div class="col-md-3" (click)="Shotlisting(project._id)">
+                    <div class="col-md-3" (click)="Shotlisting(project._id, project)">
                       <div  class="card0 color02" style="width: inherit;" >
                         <div class="circle">
                           <i class="i-Folders"></i>
@@ -167,7 +167,7 @@
                         </div>
                       </div>
                     </div>
-                    <div class="col-md-3" (click)="Shootschedule(project._id)">
+                    <div class="col-md-3" (click)="Shootschedule(project._id, project)">
                       <div class="card0 color03" style="width: inherit;" >
                         <div class="circle">
                           <i class="i-Receipt-3"></i>
@@ -177,7 +177,7 @@
                         </div>
                       </div>
                     </div>
-                    <div class="col-md-3" (click)="indexing(project._id)">
+                    <div class="col-md-3" (click)="indexing(project._id,project)">
                       <div class="card0 color04" style="width: inherit;" >
                         <div class="circle">
                           <i class="i-Folders"></i>
@@ -192,7 +192,7 @@
                 </div>
             </div>
 
-            <div  class="card1 card-ecommerce-3 o-hidden mb-10 col-md-2 pro_dashboard"
+            <div  class="card1 card-ecommerce-3 o-hidden mb-10 col-md-2 col-lg-2 pro_dashboard"
             style="margin-left: 10px; margin-top: 15px; margin-bottom: 15px; height: 180px;">
               <div style="display: block !important; padding-left: 15px;">
 
@@ -200,7 +200,7 @@
                   <h2>Shoot</h2>
                 </div>
 
-                <div class="col-md-12" (click)="take(project._id)">
+                <div class="col-md-12" (click)="take(project._id, project)">
                   <div class="card0 color13" style="width: inherit;">
                     <div class="circle">
                       <i class="i-Folders"></i>

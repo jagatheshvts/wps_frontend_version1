@@ -610,7 +610,7 @@
     <div class="modal-body" style="display:none;">
         <div class="container-fluid" id="PrintCallSheetTemplate">
             <div class="col-md-12 col-print-12 row" >
-                <h2 class="text-center text-bold text-uppercase">{{document_name}}</h2>
+                <h2 class="text-center text-bold text-uppercase">{{document_name}}mani</h2>
             </div>
             <div class="col-md-12 col-print-12 row" >
                 <div class="col-md-4 col-print-4" >
@@ -696,7 +696,7 @@
                     <table class="table table-bordered" style="width:100%">
                         <thead>
                             <tr>
-                                <th colspan="2" class="text-center">CALL SHEET</th>
+                                <th colspan="2" class="text-center">{{DayId}} Of CALL SHEET</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -724,6 +724,10 @@
                             <tr>
                                 <td>Wrap</td>
                                 <td>{{ConvertedWrapTime | date:'shortTime'}}</td>
+                            </tr>
+                            <tr>
+                                <td>Weather:</td>
+                                <td></td>
                             </tr>
                         </tbody>
                     </table>

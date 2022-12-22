@@ -220,20 +220,13 @@ body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
   margin-left: auto;
   margin-right: auto;
   width: 80%;
-  /* / padding: 0px 100px 0px 100px; / */
 }
 #toolbar {
-  /* / left: 171px; / */
   position: fixed;
-  /* / z-index: 1; / */
   z-index: 87;
   border: none !important;
-  /* / width: 61%; /
-  / width: 55%; / */
   width: 823px;
   background-color: #ffffff;
-  /* / padding: 10px 18px 0px 18px; / */
-  /* / top: 90px; / */
   top: 148px;
   box-shadow: 0px 0px 5px #DDD;
 }
@@ -482,3 +475,6 @@ body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
   pointer-events:auto;
 }
 
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }

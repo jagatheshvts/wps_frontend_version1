@@ -1,0 +1,104 @@
+.center_invite_user{
+    display: flex !important;
+    justify-content: left !important;
+    align-items: center !important;
+}
+
+.label_style_inviteUser{
+    float: right;
+    // font-size: 13px;
+}
+
+.close_inviteUser {
+    position: absolute;
+    top: 5px;
+    right: 10px;
+}
+
+.inviteType_margin{
+    // margin-top: 25px;
+    gap: 15px !important;
+    height: 450px !important;
+    overflow-y: scroll !important;
+}
+
+
+.mat_radioButton {
+    margin-left: 7px !important;
+  }
+
+.border_left_inviteUser{
+    border-left: 1px solid #DDD;
+}
+
+
+.border_AllProjects{
+    border: 1px solid #DDD;
+}
+
+.color_button{
+    color: white;
+    background-color: #0095fc;
+    // font-family: sans-serif;
+    // padding: 9px 20px;
+}
+
+.cancel{
+    border: none;
+    outline: none;
+    height: 34px;
+}  
+
+.cancel:hover{
+    background-color: grey;
+    // content: 'mini';
+}
+
+.button_Content{
+    text-transform: uppercase !important;
+}
+
+.invite_card_label{
+    font-family: sans-serif;
+    font-weight:700 ;
+}
+
+.invite_card_label_head{
+    color: #0095fc !important;
+}
+
+.warnig_err_shared_user{
+    color: red;
+}
+
+.input_Width{
+    width: 100%;
+}
+
+.margin_checkAll{
+    // margin: 12px;
+    padding: 10px;
+}
+
+::-webkit-scrollbar {
+    width: 4px;
+  }
+  
+  /* Track */
+  ::-webkit-scrollbar-track {
+    // background: #f1f1f1; 
+    background: #f1f1f18f; 
+  }
+  
+  /* Handle */
+  ::-webkit-scrollbar-thumb {
+    // background: #888; 
+    background: #88888859;
+  }
+  
+  /* Handle on hover */
+  ::-webkit-scrollbar-thumb:hover {
+    // background: #555; 
+    background: #888; 
+  }
+  

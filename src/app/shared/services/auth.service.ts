@@ -177,4 +177,28 @@ export class AuthService {
           }*/
       }));
     }
+
+// SENDING RESET LINK VIA ADMIN 
+    sendResetLinkViaAdmin(user){
+        return this.http.post<any>(`${environment.apiUrl}/auth/sendResetLinkViaAdmin`,{user : user})
+        .pipe(map(responce =>{
+            return responce;
+        }))
+    }
+
+    // SENDING RESET LINK VIA OTP
+    sendOtpViaAdmiin(user){
+        return this.http.post<any>(`${environment.apiUrl}/auth/sendOtpViaAdmiin` , {user : user})
+        .pipe(map(responce => {
+            return responce;
+        }))
+    }
+
+    addSubscriptionAdmin(userId,subscriptionDate){
+        return this.http.post<any>(`${environment.apiUrl}/auth/addSubscription`,{userId : userId, subscriptionDate : subscriptionDate})
+        .pipe(map(responce =>{
+            return responce;
+        }))
+    }
 }
+

@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { Router } from '@angular/router';
 import { BehaviorSubject } from 'rxjs';
 
 export interface IMenuItem {
@@ -51,7 +52,9 @@ export class NavigationService {
   // project_id
   static projectId1:String= ''
   static documentId1:String= ''
-  constructor() {
+  constructor(
+    private router  : Router
+  ) {
     this.projectId = localStorage.getItem('projectId');
     this.documentId = localStorage.getItem('documentId');
     console.log("projectId =>hari",this.projectId , "documentId =>", this.documentId);
@@ -70,17 +73,17 @@ export class NavigationService {
         icon: 'i-Files',
         state:'/projects/'
     },
-    // {
-    //   name: 'Users',
-    //   description: 'User Master',
-    //   type: 'dropDown',
-    //   tooltip: 'Users',
-    //   icon: 'i-Add-User',
-    //   sub: [
-    //     // { icon: 'i-Add-File', name: 'Shot Lists & Storyboards', state: '/Shotlist', type: 'link' },
-    //     { icon: 'i-File-Edit', name: 'Invite User', state: '../projects/invite-user', type: 'link' }
-    //   ]
-    // },
+    {
+      name: 'Users',
+      description: 'User Master',
+      type: 'dropDown',
+      tooltip: 'Users',
+      icon: 'i-Add-User',
+      sub: [
+        // { icon: 'i-Add-File', name: 'Shot Lists & Storyboards', state: '/Shotlist', type: 'link' },
+        { icon: 'i-File-Edit', name: 'Invite User', state: '/projects/invite-user', type: 'link' }
+      ]
+    }
     // {
     //   name: 'Bussiness Settings',
     //   description: 'User Master',
@@ -155,6 +158,7 @@ export class NavigationService {
         // { icon: 'i-Shuffle-2', name: 'shooting-schedule', state: '/projects/shooting-schedule', type: 'link' },
         // { icon: 'i-Dollar', name: 'Budget Planning', state: '/projects/budget-planning', type: 'link' },
         // { icon: 'i-Book', name: 'Take Notes', state: '/projects/takenotes', type: 'link' },
+        { icon: 'i-Repeat-3', name: 'Indexing via Scene', state: '/projects/scene-indexing', type: 'link' },
         { icon: 'i-Repeat-3', name: 'Indexing', state: '/projects/indexing', type: 'link' },
       ]
     },
@@ -235,6 +239,7 @@ export class NavigationService {
           { icon: 'i-Conference', name: 'Character - Cast', state: '/projects/character-cast', type: 'link' },
           // { icon: 'i-Business-Mens', name: 'Crewlist', state: '/projects/crewlists', type: 'link' },
           { icon: 'i-Business-Mens', name: 'Departments', state: '/projects/crewlists', type: 'link' },
+          // { icon: 'i-Conference', name: 'Invite User', state: '../projects/invite-user', type: 'link' }
         ]
     },
     // {
@@ -289,7 +294,7 @@ export class NavigationService {
       name: 'Masters',
       description: 'Plan your Masters',
       type: 'dropDown',
-      icon: '  ',
+      icon: 'i-Business-Mens',
       tooltip:'Masters',
       sub: [
         // { icon: 'i-Add-File', name: 'Shot Lists & Storyboards', state: '/Shotlist', type: 'link' },
@@ -318,6 +323,8 @@ export class NavigationService {
   //ADMIN LOGIN FUNCTION by HARI
 
   adminNavigation(){
+    let UserData = localStorage.getItem('user');
+    console.log("prining session",JSON.parse(UserData))
     this.menuItems.next(this.adminMenu);
   }
 
@@ -327,10 +334,22 @@ export class NavigationService {
   // documentId1:String= ''
 
   documentSettings = false;
+  useerIds = ["603cde7c64100e0a2c3b704f","62f60376763dc0425a13d79d","60607a66efd71b3d8fb1c197"]
   publishNavigationChange(projectId , documentId) {
-    var project_id = localStorage.getItem('projectId');
+    let UserData = localStorage.getItem('user');
+    console.log("prinring testing",UserData)
+    var userDetails = JSON.parse(UserData);
+    console.log("Printing user id",userDetails.id)
+    console.log("Printing user id",this.useerIds.includes(userDetails.id))
+    if(this.userMenu[5].sub.length > 4){
+      this.userMenu[5].sub.pop();
+    }
+
     var document_id = localStorage.getItem('documentId');
     console.log("Printing Detailg",NavigationService.projectId1)
+
+
+
     // Old set of code commented by Sathish based on the requirement of showing Document Name in all screens
     /* 
     if (projectId != null || documentId != null) {
@@ -343,21 +362,31 @@ export class NavigationService {
     var array = url.split('/');
     
     var lastsegment = array[array.length-1];
-    if(lastsegment == 'Script')
-    {
+
+    if(userDetails.account_type == 'admin'){
+      var adminUrl='adminLogin';
+      this.router.navigateByUrl(adminUrl);
+      this.menuItems.next(this.adminMenu);
+
+
+    }else if (projectId != null && documentId != null) {
+      
+      if(this.useerIds.includes(userDetails.id) && this.userMenu[5].sub.length == 4){
+        this.userMenu[5].sub.push({ icon: 'i-Dollar', name: 'Budget Planning', state: '/projects/budget-planning', type: 'link' })
+      }
+
       this.menuItems.next(this.userMenu);
-    }
-  
-    if (projectId != null && documentId != null) {
-      NavigationService.projectId1 =  projectId
-      NavigationService.documentId1 =  documentId
-      this.menuItems.next(this.userMenu);
+
     } 
     else if (projectId == null && documentId == null) {
+
         this.menuItems.next(this.defaultMenu);
+
     } 
     else {
+
       this.menuItems.next(this.defaultMenu);
+
     }
 
   }

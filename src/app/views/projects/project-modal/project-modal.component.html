@@ -84,7 +84,7 @@
                 </div>
 
               </div>
-              <div style="padding-top: 25px;">
+              <div style="padding-top: 180px;">
                 <button mat-button matStepperPrevious class="bckbtn">Back</button>
                 <button mat-button matStepperNext class="butcss1" [disabled]="!secondFormGroup.valid">Next</button>
               </div>
@@ -95,7 +95,7 @@
 
             <div style="padding-bottom: 10px;">
               <h3 style="font-weight: 400 !important; color: #737272 !important;font-size: 16px !important;">
-                Select Features</h3>
+                Features</h3>
             </div>
 
             <form [formGroup]="thirdFormGroup" #formtwo="ngForm" (ngSubmit)="submitForm3()">
@@ -118,7 +118,7 @@
                         <label class="checkbox checkbox-outline-light">
                           <input type="checkbox" [formControlName]="i">
                           <span></span>
-                          <span class="checkmark"></span>
+                          <span class=""></span>
                         </label>
                       </div>
                     </div>
@@ -136,7 +136,7 @@
           <mat-step [stepControl]="fourthFormGroup">
             <div style="padding: 0px 0px 0px 0px;">
               <h3 style="font-weight: 400 !important; color: #737272 !important;font-size: 16px !important;">
-                Select Language</h3>
+                Language</h3>
             </div>
 
             <form [formGroup]="fourthFormGroup" #formthree="ngForm">
@@ -168,7 +168,7 @@
 
               </div>
             </form>
-            <div style="padding-top: 25px;">
+            <div style="padding-top: 180px;">
               <button mat-button matStepperPrevious class="bckbtn">Back</button>
               <button mat-button (click)="onSubmit()" class="butcss1" [disabled]="!fourthFormGroup.valid">Create
                 Project</button>

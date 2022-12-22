@@ -1,20 +1,57 @@
 import { Component, OnInit, Input, ViewChild } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from "@angular/forms";
-import { DatePipe } from '@angular/common';
+import { DatePipe, formatDate } from '@angular/common';
 import { AuthService } from '@app/shared//services/auth.service';
 import { ProjectService } from '@app/shared/services/project.service';
 import { ToastrService } from 'ngx-toastr';
 import { ShootingScheduleService } from '@app/shared/services/shooting-schedule.service';
 import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
+
+// import {MomentDateAdapter, MAT_MOMENT_DATE_ADAPTER_OPTIONS} from '@angular/material-moment-adapter';
+import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE ,NativeDateAdapter } from '@angular/material/core';
+import {MatDatepicker} from '@angular/material/datepicker';
+
+
+
 import * as moment from 'moment';
 import { FORMERR } from 'dns';
 import { element } from 'protractor';
+
+export const PICK_FORMATS = {
+  parse: {dateInput: {month: 'short', year: 'numeric', day: 'numeric'}},
+  display: {
+      dateInput: 'input',
+      monthYearLabel: {year: 'numeric', month: 'short'},
+      dateA11yLabel: {year: 'numeric', month: 'long', day: 'numeric'},
+      monthYearA11yLabel: {year: 'numeric', month: 'long'}
+  }
+};
+
+
+class PickDateAdapter extends NativeDateAdapter {
+  format(date: Date, displayFormat: Object): string {
+      if (displayFormat === 'input') {
+          return formatDate(date,'dd-MMM-yyyy',this.locale);;
+      } else {
+          return date.toDateString();
+      }
+  }
+}
+
+
+
+
 @Component({
   selector: 'app-callsheet-popup',
   templateUrl: './callsheet-popup.component.html',
-  styleUrls: ['./callsheet-popup.component.scss']
+  styleUrls: ['./callsheet-popup.component.scss'],
+  providers: [
+    {provide: DateAdapter, useClass: PickDateAdapter},
+    {provide: MAT_DATE_FORMATS, useValue: PICK_FORMATS}
+]
 })
 export class CallsheetPopupComponentTemp implements OnInit {
+  public DateKiller : moment.Moment
   formControlItem: FormControl = new FormControl("");
   required: boolean = !1;
   @ViewChild("timepicker") timepicker: any;
@@ -138,7 +175,7 @@ export class CallsheetPopupComponentTemp implements OnInit {
     });
     console.log("Printing BreakdownElementsProps", FinalProp);
     console.log("Printing BreakdownElementsExtras", FinalExtras); */
-    
+    // this.DateKiller = moment.defaultFormat
   }
 
   get f(){return this.spectialInstruc.controls;}
@@ -161,21 +198,24 @@ export class CallsheetPopupComponentTemp implements OnInit {
     // LISTING ALL CHARACTERS RELATED TO SCENES SLUGLINES
     this.ShotlistPerDay = this.AssignedData.shotlist;
     let ScenesList = this.DocShootingSchedule[0].scenesList;
-            
+    console.log("Printing scene list",ScenesList)
+    console.log("Printing scene list",this.ShotlistPerDay)
     this.ShotlistPerDay.forEach(Shots => {
       let SceneId = Shots.scene_id;
       let SluglineId = Shots.sluglineid;
-      
       let SceneFound = ScenesList.find((x)=>(x.scene_id === SceneId));
+      console.log("Printing charecters",SceneFound.characters)
       if(SceneFound) {
         let Sluglines = SceneFound.scene_body;
         let SceneCharacters = SceneFound.characters;
         let SluglineFound = Sluglines.find((y)=>(y.slugline_id === SluglineId));
-        
+        console.log("Priting charecyters via final element",SluglineFound.slugline_characters)
+        console.log("Priting via",SceneCharacters)
         if(SluglineFound) {
           
           SluglineFound.slugline_characters.forEach(Char => {           
             let CharacterCastFound = SceneCharacters.find((c)=>(c.character === Char)); 
+            // console.log("Lineing charecters",CharacterCastFound)
             this.CharList.push(CharacterCastFound);
             
             
@@ -222,8 +262,9 @@ export class CallsheetPopupComponentTemp implements OnInit {
         
         
       }
+      console.log("Printing charecters test 1",this.CharList)
       const SluglineChar = this.CharList;
-      
+      console.log("Priinting charecters",SluglineChar)
       // TO AVOID DUPLICATE VALUES PUSHED INTO CHARACTER ARRAY
       const toFindDuplicates = SluglineChar => SluglineChar.filter((item, index) => SluglineChar.indexOf(item) === index)
       const FinalCharacters = toFindDuplicates(SluglineChar);
@@ -572,6 +613,7 @@ export class CallsheetPopupComponentTemp implements OnInit {
         data => {
           console.log("Printing Callsheet Update Status: ", data);
           this.toastr.success('Success!', 'Update Success!', { timeOut: 3000, closeButton: true, progressBar: true });
+          // return false
           this.fetchCallSheets();
           this.characterPickup();
         },
@@ -766,6 +808,7 @@ export class CallsheetPopupComponentTemp implements OnInit {
     this.shootingScheduleService.updateCallSheetType(this.project_id, this.document_id, useid ,dayId,callSheetType)
     .subscribe(data =>{
       if(data.success ==  true){
+        console.log("Printing testing")
         this.updateAssignedData();
       }
     },

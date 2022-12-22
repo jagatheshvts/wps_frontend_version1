@@ -139,136 +139,149 @@
 
 
 
+<ng-template>
 
-<div *ngIf="sharedUsersVals" class="main-content disp container-panel">
+    <div *ngIf="sharedUsersVals" class="main-content disp container-panel">
+        
+        <div appsidebarcontainer="" class="card chat-sidebar-container sidebar-container">
+            <div class="border-bottom frm_hiht">
+                <div class="row header">
+                    <!-- <div class="col-md-1">
+                    </div> -->
+                    <div class="col-md-4">
+                        <h4 class="name" style="padding: 0px 0px 0px 60px !important;">Name</h4>
+                    </div>
     
-    <div appsidebarcontainer="" class="card chat-sidebar-container sidebar-container">
-        <div class="border-bottom frm_hiht">
-            <div class="row header">
-                <!-- <div class="col-md-1">
-                </div> -->
-                <div class="col-md-4">
-                    <h4 class="name" style="padding: 0px 0px 0px 60px !important;">Name</h4>
-                </div>
-
-                <div class="col-md-4">
-                    <h4 style="padding: 0px 0px 0px 5px !important;">Email</h4>
-                </div>
-
-                <!-- <div class="col-md-2">
-                </div> -->
-
-                <div class="col-md-4">
-                    <h4 style="padding: 0px 0px 0px 5px !important;">Linked Projects</h4>
+                    <div class="col-md-4">
+                        <h4 style="padding: 0px 0px 0px 5px !important;">Email</h4>
+                    </div>
+    
+                    <!-- <div class="col-md-2">
+                    </div> -->
+    
+                    <div class="col-md-4">
+                        <h4 style="padding: 0px 0px 0px 5px !important;">Linked Projects</h4>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
-
-
-    <!-- ROWS -->
-    <div class="ng-tns-c23-1"  *ngFor="let users of getAllMyProjectUsersOnly" >
-        <div >
-            <div class="pr-3 pt-2 pb-2 o-hidden box-shadow-1 chat-topbar documentBorder">
-                <div class="row" style="cursor: pointer;">
-                    <div class="col-md-4">
-                        <div class="row">
-                            <div class="col-md-2"> <i class="i-Folder i0"></i></div>
-                            <div class="col-md-10">
-                                <p class="m-1 text-title text-16 flex-grow-1 doctext">{{users.user_details.first_name}}{{users.user_details.last_name}}</p>
+    
+    
+        <!-- ROWS -->
+        <div class="ng-tns-c23-1"  *ngFor="let users of getAllMyProjectUsersOnly" >
+            <div >
+                <div class="pr-3 pt-2 pb-2 o-hidden box-shadow-1 chat-topbar documentBorder">
+                    <div class="row" style="cursor: pointer;">
+                        <div class="col-md-4">
+                            <div class="row">
+                                <div class="col-md-2"> <i class="i-Folder i0"></i></div>
+                                <div class="col-md-10">
+                                    <p class="m-1 text-title text-16 flex-grow-1 doctext">xxxx</p>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="col-md-4">
-                        <p class="m-1 text-title text-16 flex-grow-1 doctext">{{users.user_details.email}}</p>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="row">
-                            <div class="col-md-5"> <p class="m-1 text-title text-16 flex-grow-1 doctext">1 member</p>
-                            </div>
-                            <!-- <div class="col-md-5"> -->
-                                <!-- <mat-slide-toggle class="example-margin"> -->
-                                    <!-- <span class="m-1 text-title text-16 flex-grow-1 doctext">Unlock Script</span> -->
-                                    <!-- <span class="m-1 text-title text-16 flex-grow-1 doctext" *ngIf="!document.checked">Lock Script</span> -->
-                                    <!-- Lock {{document.checked}} -->
-                                <!-- </mat-slide-toggle> -->
-                            <!-- </div> -->
-                            <div class="col-md-7">
-                                <button mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu" class="menu">
-                                    <mat-icon>more_vert</mat-icon>
-                                </button>
-                                <form>
-                                    <mat-menu #menu="matMenu" >
-                                        <button mat-menu-item class="buttons-1"  value="{{users.user_details.email}}"  (click)="openPopup(ViewSharedProjects,users.selcted_projects.project_list)">
-                                            <mat-icon>security</mat-icon>
-                                            <span>Shared Projects</span>
-                                        </button>
-                                    </mat-menu>
-                                </form>
-                            </div>
-                            <!-- <ng-template #ViewSharedProjects> -->
-                                <ng-template #ViewSharedProjects   >
-                                    <div class="row" >
-                                       
-                                        <div class="col-sm-12 ">
-                                            <div class="" >
-                                                <div class="card-body input-fileds" style="padding: 46px 11px 13px 0px !important">
-                                                    <div class= "form-wrapper padding-field" >
-                                                        <span>{{users.user_details.email}}</span>
-                                                    <form *ngFor="let project of curselectpro_unic"   >
-                                                            <!-- <div>
-                                                                <mat-form-field  class="full-width" appearance="fill">
-                                                                    <mat-label>Projects</mat-label>
-                                                                    <mat-select    name="selected_projects" multiple >
-                                                                    
-                                                                    <div>
-                                                                    <mat-option  *ngFor="let project of currentUserProjects" value=" {{project._id}} " >{{project.projectname}}</mat-option>
-                                                                    </div>
-                                                                    </mat-select>
-                                                                </mat-form-field>
-                                                            </div> -->
-                                                            <mat-checkbox  class="example-margin"   [checked]="project.isSelected" >{{project.projectname}}</mat-checkbox>
-                                                            <!-- <mat-checkbox class="example-margin">Check me!</mat-checkbox>
-                                                                <mat-checkbox class="example-margin">Check me!</mat-checkbox> -->
-                                                            </form>
-                                                            <button type="submit" class="butcss1" (click)="click()"  style="margin-bottom:-17px;">Invite & Allow Project Acces</button>
-                                                      
+                        <div class="col-md-4">
+                            <p class="m-1 text-title text-16 flex-grow-1 doctext">{{users.userEmail}}</p>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="row">
+                                <div class="col-md-5"> <p class="m-1 text-title text-16 flex-grow-1 doctext">1 member</p>
+                                </div>
+                                <!-- <div class="col-md-5"> -->
+                                    <!-- <mat-slide-toggle class="example-margin"> -->
+                                        <!-- <span class="m-1 text-title text-16 flex-grow-1 doctext">Unlock Script</span> -->
+                                        <!-- <span class="m-1 text-title text-16 flex-grow-1 doctext" *ngIf="!document.checked">Lock Script</span> -->
+                                        <!-- Lock {{document.checked}} -->
+                                    <!-- </mat-slide-toggle> -->
+                                <!-- </div> -->
+                                <!-- <div class="col-md-7">
+                                    <button mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu" class="menu">
+                                        <mat-icon>more_vert</mat-icon>
+                                    </button>
+                                    <form>
+                                        <mat-menu #menu="matMenu" >
+                                            <button mat-menu-item class="buttons-1"  value="{{users.user_details.email}}"  (click)="openPopup(ViewSharedProjects,users.selcted_projects.project_list)">
+                                                <mat-icon>security</mat-icon>
+                                                <span>Shared Projects</span>
+                                            </button>
+                                        </mat-menu>
+                                    </form>
+                                </div> -->
+                                <!-- <ng-template #ViewSharedProjects> -->
+                                    <ng-template #ViewSharedProjects   >
+                                        <div class="row" >
+                                        
+                                            <div class="col-sm-12 ">
+                                                <div class="" >
+                                                    <div class="card-body input-fileds" style="padding: 46px 11px 13px 0px !important">
+                                                        <div class= "form-wrapper padding-field" >
+                                                            <span>{{users.email}}</span>
+                                                        <form *ngFor="let project of curselectpro_unic"   >
+                                                                <!-- <div>
+                                                                    <mat-form-field  class="full-width" appearance="fill">
+                                                                        <mat-label>Projects</mat-label>
+                                                                        <mat-select    name="selected_projects" multiple >
+                                                                        
+                                                                        <div>
+                                                                        <mat-option  *ngFor="let project of currentUserProjects" value=" {{project._id}} " >{{project.projectname}}</mat-option>
+                                                                        </div>
+                                                                        </mat-select>
+                                                                    </mat-form-field>
+                                                                </div> -->
+                                                                <mat-checkbox  class="example-margin"   [checked]="project.isSelected" >{{project.projectname}}</mat-checkbox>
+                                                                <!-- <mat-checkbox class="example-margin">Check me!</mat-checkbox>
+                                                                    <mat-checkbox class="example-margin">Check me!</mat-checkbox> -->
+                                                                </form>
+                                                                <button type="submit" class="butcss1" (click)="click()"  style="margin-bottom:-17px;">Invite & Allow Project Acces</button>
+                                                        
+                                                        </div>
                                                     </div>
+                                    
                                                 </div>
-                                
-                                             </div>
-                                
+                                    
+                                            </div>
                                         </div>
-                                    </div>
-                                
-                                </ng-template>
-
-                           
-
-
+                                    
+                                    </ng-template>
+    
+                            
+    
+    
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
-
-</div>
-
-
-
-
-<div>
-
-
-
     
+    </div>
+</ng-template>
 
 
 
 
-
-
+<div class="container">
+    <div class="row">
+        <div class="card">
+            <table class="table mt-3 table-hover card-table table-bordered">
+                <thead >
+                    <tr class="tbl_share">
+                        <th colspan="2">Project Shared Users</th>
+                    </tr>
+                    <tr class="tbl_share">
+                        <th>Email</th>
+                        <th>Edit</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="tbl_share" *ngFor="let user of getAllMyProjectUsersOnly">
+                        <td> {{user.userEmail}} </td>
+                        <td > <mat-icon (click)="editProjects(user.userId,user.userEmail,user.sharedProjects)" class="icon_Edit">edit</mat-icon> </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
 </div>
 
 

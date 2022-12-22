@@ -29,6 +29,7 @@ import jsPDF from 'jspdf';
 import { async } from 'rxjs/internal/scheduler/async';
 
 import * as html2pdf from 'html2pdf.js' 
+import { HIGH_CONTRAST_MODE_ACTIVE_CSS_CLASS } from '@angular/cdk/a11y/high-contrast-mode/high-contrast-mode-detector';
 
 var Keyboard = Quill.import('modules/keyboard');
 var Parchment = Quill.import('parchment');
@@ -133,6 +134,8 @@ export class StoryeditorComponent {
   documentLockStatus: any = "";
   scriptEditable: boolean = true;
   moduleInnerLoading: boolean = false;
+  sharedScriptViewer = false;
+
 
   public keyPressBindings: any;
   public modules: any;
@@ -722,16 +725,27 @@ export class StoryeditorComponent {
     // //console.log("Printing documentLockStatus: ",this.documentLockStatus);
     //quill.setSelection(999999);
     this.moduleInnerLoading = true;
-    setTimeout(() => {
-      if(this.documentLockStatus == "locked"){
-        quill.disable(); /* DISABLE ENTIRE EDITOR - RESTRICT TO MAKE CHANGES IF THE SCRIPT IS LOCKED */
-        this.scriptEditable = false;
-      } else if(this.documentLockStatus == "default"){
-        quill.focus();
-        this.scriptEditable = true;
-      }
+    var projectView = localStorage.getItem('projectStatus')
+    if(!projectView || projectView == 'Editor'){
+
+      setTimeout(() => {
+        if(this.documentLockStatus == "locked"){
+          quill.disable(); /* DISABLE ENTIRE EDITOR - RESTRICT TO MAKE CHANGES IF THE SCRIPT IS LOCKED */
+          this.scriptEditable = false;
+        } else if(this.documentLockStatus == "default"){
+          quill.focus();
+          this.scriptEditable = true;
+        }
+        this.moduleInnerLoading = false;
+      },1000);
+      
+    }else if(projectView == 'Viewer'){
+      
+      quill.disable(); /* DISABLE ENTIRE EDITOR - RESTRICT TO MAKE CHANGES IF THE SCRIPT IS LOCKED */
       this.moduleInnerLoading = false;
-    },1000);
+      this.sharedScriptViewer = true
+
+    }
 
     console.log("Editor Content from the loop",this.editorContent)
     console.log("Printing")
@@ -864,6 +878,7 @@ export class StoryeditorComponent {
       //console.log(thisEditor.event);
       if (thisEditor.event == "text-change") {
         // alert("Text Change");
+        console.log('selection changes2');
         //console.log(thisEditor.content.ops);
         // //console.log(JSON.stringify(thisEditor.content.ops));
         //console.log(thisEditor.editor.root.innerHTML);
@@ -950,7 +965,7 @@ export class StoryeditorComponent {
       } else if (thisEditor.event == "selection-change") {
         // alert("selection Change");
         // return false;
-        // console.log('thisEditor',thisEditor);
+        console.log('selection changes1');
         //console.log(thisEditor.editor.root.innerHTML);
         if (thisEditor.source === Quill.sources.USER && thisEditor.range) {
           var node = StoryeditorComponent.getCurrentBlot(quill.editor, null);
@@ -967,6 +982,7 @@ export class StoryeditorComponent {
       }
       
     } else if (thisEditor.source === Quill.sources.API) {
+      console.log('selection changes3')
       // alert(1)
       //console.log(thisEditor.event);
       if (StoryeditorComponent.isFirstTextChange === 0) {
@@ -1042,7 +1058,7 @@ export class StoryeditorComponent {
         //   alert("Popuo enter")
         // }
         // alert("Enter")
-        StoryeditorComponent.checkScriptFormat(quill.editor, 'onTextChange', true);
+        StoryeditorComponent.checkScriptFormat(quill.editor, 'onApiChange', true);
       }
       StoryeditorComponent.isFirstTextChange++;
     }
@@ -1091,7 +1107,8 @@ export class StoryeditorComponent {
     var sceneTitleHTMLTempString = "";
     var sceneTempLocationArray = [], sceneTempCharacterArray = [];
     var TempCharList = [];
-
+    var TempWithCast = [];
+    var sceneTempCharecterArray = [];
     var currentSluglineNumber, prevSluglineNumber;
     var sluglineOffsetHeight = 0;
     var sluglineTempObject = { "slugline_id": "", "slugline_pages": "", "sl_offset_height": 0, "slugline_locations": [], "slugline_count": [], "slugline_characters": [],"slugline_elements_disp": [],"slugline_elements": [],"slugline_elements_data": [], "slugline_heading": {}, "slugline_body": [], "slugline_htmlcontent": "", "slugline_breakdown_htmlcontent": "", "slugline_shotdivisions_htmlcontent": "", "breakdown_reset": "N", "shotdivisions_reset": "N", "slugline_synopsis": {}, "slugline_notes": {} };
@@ -1177,7 +1194,7 @@ export class StoryeditorComponent {
             prevSluglineNumber = "";
             sluglineOffsetHeight = 0;
             sceneTitleHTMLTempString = "";
-            sceneTempLocationArray = [], sceneTempCharacterArray = []
+            sceneTempLocationArray = [], sceneTempCharacterArray = [],sceneTempCharecterArray = []
             sceneTitleTempObject = { "scene_id": "", "locations": [], "characters": [], "elements": [], "scene_heading": {}, "scene_body": [], "htmlcontent": "", "encrypted": "Y" };
           }
           var tempSceneHeadingTempJson = {
@@ -1342,22 +1359,50 @@ export class StoryeditorComponent {
             }
             sluglineBodyTempArray.push(tempBodyTypeJson); //start
             if (blockType == "character") {
+              // console.log("Enter")
               let characterName = domNodeObject.innerHTML.replace(/(<([^>]+)>)/gi, "").toLowerCase();
-              // //console.log("Printing CharacterName: ", characterName);
+              // console.log("Printing CharacterName: ", characterName);
               if (!characterName.toLocaleLowerCase().includes('(v.o.)') && !characterName.toLocaleLowerCase().includes('(vo)')) { 
-                if (sluglineCharacterTempArray.indexOf(characterName) === -1) {
-                  sluglineCharacterTempArray.push(characterName);
-                }
+                // console.log("Enter 1",sluglineCharacterTempArray)
+                // console.log("Enter 1",sceneTempCharacterArray)
+                
+                // console.log("Printing cg=hare list",TempCharList)
+                console.log("Printing temp array",TempCharList)
+                console.log("Printing cg=hare list",TempCharList.indexOf(characterName))
                 if (TempCharList.indexOf(characterName) === -1) {
+                  console.log("Enter 3",characterName)
                   // sceneTempCharacterArray.push({"character":characterName});
                   TempCharList.push(characterName);
                   
                   // TO CREATE CAST ID
                   let CharacterIndx = TempCharList.findIndex(t => t === characterName);
                   let CharacterId = CharacterIndx + 1;
+                  TempWithCast.push({"castId": CharacterId, "character":characterName})
 
-                  sceneTempCharacterArray.push({"castId": CharacterId, "character":characterName});
+                  // OLD CODE COMMENDE BY HARI 
+
+
+                  // sceneTempCharacterArray.push({"castId": CharacterId, "character":characterName});
+
                 }
+                if (sluglineCharacterTempArray.indexOf(characterName) === -1) {
+                  console.log("Enter 2")
+                  sluglineCharacterTempArray.push(characterName);
+                  console.log("Printing charecter name",characterName)
+                }
+
+                if(sceneTempCharecterArray.indexOf(characterName) == -1){
+                  sceneTempCharecterArray.push(characterName);
+                    TempWithCast.map((y) => {
+                      if(y.character == characterName ){
+                        sceneTempCharacterArray.push(y);
+                      }
+                    })
+                  
+
+                }
+
+
               }
 
 
@@ -2693,12 +2738,13 @@ export class StoryeditorComponent {
       } else if (popupType === StoryeditorComponent.popupTypes.Location.name) {
         popupTypes.values = StoryeditorComponent.getLocations(quillEditor);
       }
+      console.log("Printing  Detailing from hari",popupTypes.values)
       var values = popupTypes.values ? popupTypes.values.map(function (val) {
         return typeof (val) === 'string' ? { value: val } : val;
       }) : [];
-
-      //var values = popupTypes.values;
       console.log("Printing  Detailing from hari",values)
+      // return false;
+      //var values = popupTypes.values;
       StoryeditorComponent.popupListData = values;
       //console.log(values);
       if (searchTerm && searchTerm.length > 0) {
@@ -2722,6 +2768,7 @@ export class StoryeditorComponent {
           }
         }
         console.log("Array values inside",matches)
+        console.log("Array values inside search term",searchTerm)
         renderList(matches, searchTerm);
       } else {
         // alert(false)
@@ -2746,6 +2793,13 @@ export class StoryeditorComponent {
       var leftPos = node.domNode.offsetLeft;
       $(".ql-mention-list-container").css("top", topPos + "px");
       $(".ql-mention-list-container").css("left", mentionCharPos.left + "px");
+      // var tempData = searchTerm.toUpperCase();
+      // var popupDocument = popupTypes.values.includes(tempData)
+      // if(popupDocument){
+      //   StoryeditorComponent.hidePopup();
+      // }
+      // console.log("Printing esult at the timing",popupDocument)
+
     }
   }
 
@@ -3240,25 +3294,41 @@ export class StoryeditorComponent {
     var ImportJson = "";
     if (e.target.files[0]) {
       this.file = e.target.files[0];
+      console.log("Priting ytarget files",this.file)
       if (this.file.name.substr(this.file.name.lastIndexOf('.')) === '.fdx') {
 
         let fileReader: FileReader = new FileReader();
-        fileReader.readAsArrayBuffer(this.file);
+        console.log("Prinring file reader",this.file)
+        fileReader.readAsText(this.file);
         fileReader.onload = (e: any) => {
           this.arrayBuffer = fileReader.result;
-          console.log("data 1",fileReader.result)
-          var data = new Uint8Array(this.arrayBuffer);
-          var arr = new Array();
-          for (var i = 0; i != data.length; ++i) arr[i] = String.fromCharCode(data[i]);
-          var bstr = arr.join("");
+          console.log("data 1",e)
+          console.log("data 2",this.arrayBuffer)
+
+          // THIS CODE DID NOT WORKING OTHER LANGUVAGE TEXTS SO COMMENDED BY HARI
+            // ALSO CHANGE readAsArrayBuffer() TO readAsText() 
+
+          // var data = new Uint8Array(this.arrayBuffer);
+          // console.log("Printing data result",data)
+          // var arr = new Array();
+          // for (var i = 0; i != data.length; ++i) arr[i] = String.fromCharCode(data[i]); console.log("Printing charecter cod",String.fromCharCode(data[i]));
+          // console.log("Printing formcharecter",arr)
+          // console.log("Printing charecter code",String.fromCharCode(data[0]))
+          // var bstr = arr.join("");
+          // console.log("Printing formcharecter bstr",bstr)
 
 
+          // let xml = bstr;
+          // console.log("pritning parsee string",parseString)
+          // console.log("pritning xml",xml)
+
+          // OLD CODE ENDS BY HARI
+          
           let parseString = require('xml2js').parseString;
-          let xml = bstr;
 
-          parseString(xml, function (err, result) {
+          parseString(this.arrayBuffer, function (err, result) {
             var data = JSON.stringify(result);
-            //console.log(JSON.stringify(result));
+            console.log('JSON.stringify(result)',JSON.stringify(result));
             ImportJson = result;
           });
           console.log("Printing import json data",ImportJson)

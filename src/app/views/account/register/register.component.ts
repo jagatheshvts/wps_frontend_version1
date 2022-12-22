@@ -4,7 +4,8 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { first } from 'rxjs/operators';
 import { ToastrService } from 'ngx-toastr';
 import { AccountService } from '@app/shared/services/account.service';
-
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import {  RegisterConfirmComponent} from '../register-confirm/register-confirm.component'
 @Component({
     templateUrl: 'register.component.html',
     styleUrls: ['./register.component.scss']
@@ -25,7 +26,8 @@ export class RegisterComponent implements OnInit {
         private route: ActivatedRoute,
         private router: Router,
         private accountService: AccountService,
-        private toastr: ToastrService
+        private toastr: ToastrService,
+        private model : NgbModal
     ) { }
 
     showDiv = {
@@ -102,6 +104,7 @@ export class RegisterComponent implements OnInit {
             })
         }
         // get return url from route parameters or default to '/'
+        // console.log("Printing url",this.route.snapshot.queryParams['returnUrl'])
         this.returnUrl = this.route.snapshot.queryParams['returnUrl'] || '';
     }
 
@@ -124,8 +127,22 @@ export class RegisterComponent implements OnInit {
                 data => {
                     //console.log(data);
                     if(data.success == true) {
+                        console.log("printing success msg",data.msg)
+                        console.log("form value",this.form.value)
                         this.toastr.success(data.msg, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
                         this.router.navigateByUrl(this.returnUrl);
+                        console.log("this.returnUrl",this.returnUrl)
+                        const modelReference = this.model.open(RegisterConfirmComponent,{
+                            ariaLabelledBy: "modal-basic-title",
+                            windowClass:'popup',
+                            backdrop:'static',
+                            size: "lg",
+                            keyboard:false
+                          })
+                        modelReference.componentInstance.mailId = this.form.value.email
+                        modelReference.result.then(result =>{
+                            // result == true ? 
+                        })
                     }
                     this.loading = false;
                 },

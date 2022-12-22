@@ -121,6 +121,7 @@ export class ProjectsComponent implements OnInit {
     // console.log("Printing Local Storage Data:");
     localStorage.removeItem('projectId');
     localStorage.removeItem('documentId');
+    localStorage.removeItem('projectStatus')
     this.Activatedroute.paramMap.subscribe(params => { 
       this.project_id = params.get('project_id'); 
       this.document_id = params.get('document_id');
@@ -148,11 +149,18 @@ export class ProjectsComponent implements OnInit {
           this.projects = data.response;
           this.isRecordFound=true;
           this.projects.forEach((Projs,Indx) => {
-            let userFound = Projs.invited_users.find((x) => x == this.userDetails.id);
-            // console.log("this is user found",userFound)
+            // let userFound = Projs.invited_users.find((x) => x == this.userDetails.id);
+            let userFound = Projs.invited_users.find((x) => {if(x.sharedUser == this.userDetails.id){
+              
+              return true;
+            }});
+            console.log("this is user found",userFound)
             // console.log(Projs.userId.first_name)
             if(userFound) {
+
               Projs.isShared = true;
+              Projs.viewerRole = userFound.userRole
+
             }
           });
 
@@ -199,7 +207,7 @@ export class ProjectsComponent implements OnInit {
     console.log(this.allSelected);
   }
 
-  ProjectWritedocument (projectId) {
+  ProjectWritedocument (projectId, project) {
     /*let navigationExtras: NavigationExtras = {
       queryParams: { 'project_id': projectId }
     };*/
@@ -207,9 +215,12 @@ export class ProjectsComponent implements OnInit {
     // Navigate to the screenplay page with extras
     this.router.navigate(['/projects/', projectId, 'documents', { data: 'WritePlan' }]);
     localStorage.setItem('projectId', projectId);
+    if(project.isShared){
+      localStorage.setItem('projectStatus', project.viewerRole);
+    }
     this.fetchProjectDetails(projectId);
   }
-  Breakdowndocument (projectId) {
+  Breakdowndocument (projectId, project) {
     /*let navigationExtras: NavigationExtras = {
       queryParams: { 'project_id': projectId }
     };*/
@@ -217,6 +228,9 @@ export class ProjectsComponent implements OnInit {
     // Navigate to the screenplay page with extras
     this.router.navigate(['/projects/', projectId, 'documents',  { data: 'Breakdown' }]);
     localStorage.setItem('projectId', projectId);
+    if(project.isShared){
+      localStorage.setItem('projectStatus', project.viewerRole);
+    }
     this.fetchProjectDetails(projectId);
   }
 
@@ -227,30 +241,42 @@ export class ProjectsComponent implements OnInit {
     localStorage.setItem('projectId', projectId);
     this.fetchProjectDetails(projectId);
   }
-  indexing (projectId) {
+  indexing (projectId, project) {
 
     // Navigate to the screenplay page with extras
     this.router.navigate(['/projects/', projectId, 'documents',  { data: 'indexing' }]);
     localStorage.setItem('projectId', projectId);
+    if(project.isShared){
+      localStorage.setItem('projectStatus', project.viewerRole);
+    }
     this.fetchProjectDetails(projectId);
   }
-  take(projectId){
+  take(projectId, project){
     this.router.navigate(['/projects/',projectId,'documents',{data : 'take'}]);
     localStorage.setItem('projectId', projectId);
+    if(project.isShared){
+      localStorage.setItem('projectStatus', project.viewerRole);
+    }
     this.fetchProjectDetails(projectId);
   }
-  Shootschedule (projectId) {
+  Shootschedule (projectId, project) {
 
     // Navigate to the screenplay page with extras
     this.router.navigate(['/projects/', projectId, 'documents',  { data: 'Shootschedule' }]);
     localStorage.setItem('projectId', projectId);
+    if(project.isShared){
+      localStorage.setItem('projectStatus', project.viewerRole);
+    }
     this.fetchProjectDetails(projectId);
   }
-  Shotlisting (projectId) {
+  Shotlisting (projectId, project) {
 
     // Navigate to the screenplay page with extras
     this.router.navigate(['/projects/', projectId, 'documents',  { data: 'Shotlisting' }]);
     localStorage.setItem('projectId', projectId);
+    if(project.isShared){
+      localStorage.setItem('projectStatus', project.viewerRole);
+    }
     this.fetchProjectDetails(projectId);
   }
 

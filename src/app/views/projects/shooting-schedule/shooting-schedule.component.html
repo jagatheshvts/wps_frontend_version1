@@ -22,8 +22,8 @@
         <button type="button" class="butcss1"  ngbPopover="comments"
         triggers="mouseenter:mouseleave"><i class="i-Speach-Bubbles"></i></button> -->
 
-        <button type="button" class="butcss1" ngbPopover="Day Break" [matMenuTriggerFor]="Sortmenu"
-          triggers="mouseenter:mouseleave"><i class="i-Receipt-4 iconcss"></i></button>
+        <button type="button" class="butcss1"   [matMenuTriggerFor]="Sortmenu"
+          ><i class="i-Receipt-4 iconcss"></i></button>
           <!-- (click)="AddShotcamera()" -->
         <mat-menu #Sortmenu="matMenu">
           <button mat-menu-item style="outline: none;" 
@@ -383,8 +383,54 @@
         </div>  -->
     </div>
     <div class="col-md-6 text-right">
-      <button (click)="add()" class="btn btn-outline-secondary addDays " >+ Add Days</button>
-      <button (click)="SortingViaDateAssiggnedDays()" class="btn btn-outline-secondary addDaysSorting " >Sorting via date</button>
+      <div class="container">
+        <div class="row">
+          <div class="col-md-6">
+            <div class="contaiiner">
+              <div class="row">
+                <div class="col-md-6">
+                </div>
+                <div class="col-md-6">
+                 
+                </div>
+              </div>
+            </div>
+            <!-- <p>Yes da ila da</p> -->
+          </div>
+          <div class="col-md-6">
+            <div class="container">
+              <div class="row">
+                <div class="col-md-12 centers butonView">
+                  
+                  <button type="button" class="butcss1 padd_button" matTooltip="Sorting"   [matMenuTriggerFor]="SortMenuDay"
+                  ><mat-icon class="icon_color">sort</mat-icon></button>
+                  <mat-menu #SortMenuDay="matMenu">
+                    <button mat-menu-item style="outline: none;" 
+                    (click)="SortingViaDateAssiggnedDays('asDay');">Ascending via day</button>
+                    <button mat-menu-item style="outline: none;" 
+                    (click)="SortingViaDateAssiggnedDays('dsDay');">Descending via day</button>
+                    <button mat-menu-item style="outline: none;" 
+                    (click)="SortingViaDateAssiggnedDays('asDate');">Ascending via date</button>
+                    <button mat-menu-item style="outline: none;" 
+                    (click)="SortingViaDateAssiggnedDays('dsDate');">Descending via date</button>
+                    <!-- <button mat-menu-item style="outline: none;" 
+                    (click)="testsort('shootloctaion');">Location</button> 
+                    <button mat-menu-item style="outline: none;" 
+                    (click)="testsort('pages');">Pages</button>  -->
+                  </mat-menu>
+                  <button (click)="add()" class="btn_addDaya  addDays " >+ Add Days</button>
+                </div>
+                <!-- <div class="col-md-4">
+                 
+                </div> -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+
+      <!-- <button (click)="SortingViaDateAssiggnedDays()" class="btn btn-outline-secondary addDaysSorting " >Sorting via date</button> -->
     </div>
   </div>
 

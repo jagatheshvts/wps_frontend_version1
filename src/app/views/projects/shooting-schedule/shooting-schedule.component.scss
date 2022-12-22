@@ -6,9 +6,31 @@
   color: gray;
   background-color: #e4e1e1bd !important;
 }
+
 .addDays{
-  float: right;
+  border: 1px solid #a8a8a8 !important;
+  // float: right;
 }
+.btn_addDaya{
+  display: inline-block;
+    font-weight: 400;
+    text-align: center;
+    white-space: nowrap;
+    vertical-align: middle;
+    -webkit-user-select: none;
+    user-select: none;
+    border: 1px solid transparent;
+    padding: 0.375rem 0.75rem;
+    font-size: 0.813rem;
+    line-height: 1.5;
+    border-radius: 0.25rem;
+    transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+.addDays:hover{
+  background: #a8a8a8;
+  color: white;
+}
+
 .addDaysSorting{
   float: right;
   margin-right: 15px;
@@ -46,7 +68,7 @@
   outline: 0 !important;
   min-height: 64px !important;
 }
-.modal-footer .btn {
+.modal-footer  > .btn {
   min-width: 100px;
   // width: 100%;
   border-radius: 3px;
@@ -55,6 +77,17 @@
   text-transform: uppercase;
   border: 1px solid transparent
 
+}
+
+.butonView{
+  gap: 10px !important;
+}
+.padd_button{
+  padding: 2px 8px 2px 8px;
+  margin: 5px;
+}
+.icon_color{
+  color: #ced4da !important;
 }
 .cancel1:hover{
   background-color: grey;
