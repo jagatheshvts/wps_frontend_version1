@@ -1,3 +1,4 @@
+import { ReturnStatement } from '@angular/compiler';
 import { Component, ComponentFactoryResolver, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormControlName, FormGroup, Validators } from '@angular/forms';
 import { ProjectService } from '@app/shared/services/project.service';
@@ -20,65 +21,110 @@ export class InviteUserPopupComponent implements OnInit {
   menuitems = [
     {
       name : 'Write',
-      // radioChecking : true
+      submenu : [
+        {
+        name : 'Script'
+        },
+        {
+          name : 'Scene Index'
+        
+        },
+        {
+          name : 'Slugline Index'
+        }
+    ]
     },
     {
       name : 'Plan',
-      // radioChecking : false
+      submenu : [
+        {
+        name : 'Breakdown'
+        },
+        {
+          name : 'Shotlist'
+        
+        },
+        {
+          name : 'Shooting-Schedule'
+        }
+    ]
     },
     {
       name : 'Shoot',
-      // radioChecking : false
+      submenu : [
+        {
+        name : 'Edit Report'
+        },
+        {
+          name : 'Callsheet'
+        
+        }
+    ]
     },
     {
       name : 'Reports',
-      // radioChecking : false
-    },
-    {
-      name : 'Utilities',
-      // radioChecking : false
+      submenu : [
+        {
+        name : 'Breakdown'
+        },
+        {
+          name : 'Shotlist'
+        
+        },
+        {
+          name : 'Schedule'
+        }
+    ]
     }
   ]
 
+
   inviteUser: FormGroup
   userDetails : any;
-  allmeuDetailsEnter:boolean = true;
+  allmeuDetailsEnter:boolean = false;
   pleaseSelectOneMenu = false;
+  expandMenu = 0;
   constructor(
     private modal : NgbActiveModal,
     private builder : FormBuilder,
     private projectService : ProjectService
   ) { }
 
-  get focus_dofFormArray() {
-     return this.inviteUser.controls.menuArray as FormArray
-     }
-  get focus_allmanu() {
-    return this.inviteUser.controls.allMenu as FormControl
+ 
+  focus_dofFormArray() {
+     return this.inviteUser.get("menuArray") as FormArray
   }
-  ngOnInit(): void {
-    this.userDetails = JSON.parse(localStorage.getItem('user'))
-    
-    var projecArr =['638bcec367ab22249403e989','638bcdb067ab22249403e988','6362bd8060d2a3340a99c5c9','6362713460d2a3340a99c5b8']
-    
+  testingFormGropup(empIndex:number): FormArray{
+    return this.focus_dofFormArray().at(empIndex).get('submenuArray') as FormArray
+  }
 
+  ngOnInit ():void {
+    this.userDetails = JSON.parse(localStorage.getItem('user'))
     this.inviteUser = this.builder.group({
       emailInviteUser : new FormControl('',Validators.required),
       projectList : new FormControl('',Validators.required),
-      allMenu : new FormControl(''),
+      allMenu : new FormControl(false),
       menuArray : new FormArray([])
     })
 
     this.menuitems.map(d =>{
-      this.focus_dofFormArray.push(
+      var tempArray = [];
+      if(d.submenu){
+        d.submenu.map(d2 =>{
+          tempArray.push(this.builder.group({
+            subMenuName : [d2.name],
+            subMenuStatus : "No"
+          }))
+        })
+      }
+      this.focus_dofFormArray().push(
         this.builder.group({
-          manuName : d.name,
+          menuName : d.name,
           menuStatus : false,
-          menuStatusViewShared : 'Viewer' ,
+          submenuArray : new FormArray(tempArray)
         })
       )
     })
-
 
   }
   close_popup(){
@@ -100,8 +146,8 @@ export class InviteUserPopupComponent implements OnInit {
       return;
     }
     this.pleaseSelectOneMenu = false;
-    console.log("printing ouput",this.inviteUser.value)
-    return
+    console.log("Enter form value",this.inviteUser.value)
+    // return
     this.projectService.shareProjectNewUser(this.userDetails.id,this.inviteUser.value)
     .subscribe(
         response => {
@@ -114,68 +160,56 @@ export class InviteUserPopupComponent implements OnInit {
   }
 
   sharedUser = false;
-  checkUsers(){
+  
 
-    this.sharedUsers.invited_users.map((data) =>{
-      if(this.inviteUser.value.emailInviteUser == data.userEmail){
-        this.sharedUser = true;
-      }
-      else{
-        this.sharedUser = false;
-      }
-    })
+  // ALL MENU CHECKING 
+  menuChanage(event,menuName) {
 
-  }
-  dkfjndsf = false;
-
-  menuChnage(event) {
-
-    console.log("ilty feeling testing",this.focus_allmanu)
     var allmanuCheckingNo = 0
+    var indexMenuvalue = 0
     this.inviteUser.value.menuArray.map(da =>{
       if(da.menuStatus == true){
         allmanuCheckingNo ++ 
       }
+      if(da.manuName == menuName && event.checked == true){
+        for(var subcheck = 0; subcheck < this.testingFormGropup(indexMenuvalue).length; subcheck ++){
+          this.testingFormGropup(indexMenuvalue).at(subcheck).patchValue({
+              subMenuStatus : "Read"
+            })
+        }
+      }else if(da.manuName == menuName && event.checked == false){
+        for(var subcheck = 0; subcheck < this.testingFormGropup(indexMenuvalue).length; subcheck ++){
+          this.testingFormGropup(indexMenuvalue).at(subcheck).patchValue({
+              subMenuStatus : "No"
+            })
+        }
+      }
+      indexMenuvalue ++
     });
 
     if(allmanuCheckingNo == this.inviteUser.value.menuArray.length){
-      this.allmeuDetailsEnter = true;
-      // alert(1)
+      this.inviteUser.patchValue({
+        allMenu: true
+      })
     }else{
       this.pleaseSelectOneMenu = false;
-      // alert(2)
-      this.allmeuDetailsEnter = false;
+      this.inviteUser.patchValue({
+        allMenu: false
+      })
     }
-
-  }
-  checking(event){
-
-    console.log("printing event",event)
+    console.log("evenert",menuName)
   }
 
+// ALL MENU
   allMenu(event){
-    if(event.checked == true){
-      this.inviteUser.value.menuArray.map(da =>{
-        da.menuStatus = true
-      })
-    }else if(event.checked == false){
-      this.inviteUser.value.menuArray.map(da =>{
-        da.menuStatus = false
-      })
-    }
-    var allmanuCheckingNo = 0
-    this.inviteUser.value.menuArray.map(da =>{
-      if(da.menuStatus == false){
-        allmanuCheckingNo ++ 
-      }
-    });
 
-    if(this.inviteUser.value.menuArray.length != allmanuCheckingNo){
+    if(event.checked == true){
+      this.inviteUser.patchValue({ menuArray: [ { menuStatus: true, submenuArray : [ { subMenuStatus : 'Write' }, { subMenuStatus : 'Write' }, { subMenuStatus : 'Write' } ] }, { menuStatus: true, submenuArray : [ { subMenuStatus : 'Write' }, { subMenuStatus : 'Write' }, { subMenuStatus : 'Write' } ] }, { menuStatus: true, submenuArray : [ { subMenuStatus : 'Write' }, { subMenuStatus : 'Write' } ] }, { menuStatus: true, submenuArray : [ { subMenuStatus : 'Write' }, { subMenuStatus : 'Write' }, { subMenuStatus : 'Write' } ] } ] })
       this.pleaseSelectOneMenu = false;
+
+    }else if(event.checked == false){
+      this.inviteUser.patchValue({ menuArray: [ { menuStatus: false, submenuArray : [ { subMenuStatus : 'No' }, { subMenuStatus : 'No' }, { subMenuStatus : 'No' } ] }, { menuStatus: false, submenuArray : [ { subMenuStatus : 'No' }, { subMenuStatus : 'No' }, { subMenuStatus : 'No' } ] }, { menuStatus: false, submenuArray : [ { subMenuStatus : 'No' }, { subMenuStatus : 'No' } ] }, { menuStatus: false, submenuArray : [ { subMenuStatus : 'No' }, { subMenuStatus : 'No' }, { subMenuStatus : 'No' } ] } ] })
     }
   }
-  dssd(event){
-    console.log("Event",event)
-  }
-  
+
 }

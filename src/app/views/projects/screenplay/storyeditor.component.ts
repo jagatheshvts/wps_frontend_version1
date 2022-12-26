@@ -725,8 +725,9 @@ export class StoryeditorComponent {
     // //console.log("Printing documentLockStatus: ",this.documentLockStatus);
     //quill.setSelection(999999);
     this.moduleInnerLoading = true;
-    var projectView = localStorage.getItem('projectStatus')
-    if(!projectView || projectView == 'Editor'){
+    var projectView = JSON.parse(localStorage.getItem('projectStatus'))
+    console.log("getting name at teh local storage0",projectView)
+    // if(!projectView || projectView[0].submenuArray[0].subMenuStatus == "Write"){
 
       setTimeout(() => {
         if(this.documentLockStatus == "locked"){
@@ -739,13 +740,13 @@ export class StoryeditorComponent {
         this.moduleInnerLoading = false;
       },1000);
       
-    }else if(projectView == 'Viewer'){
+    // }else if(projectView[0].submenuArray[0].subMenuStatus == "Read"){
       
-      quill.disable(); /* DISABLE ENTIRE EDITOR - RESTRICT TO MAKE CHANGES IF THE SCRIPT IS LOCKED */
-      this.moduleInnerLoading = false;
-      this.sharedScriptViewer = true
+      // quill.disable(); /* DISABLE ENTIRE EDITOR - RESTRICT TO MAKE CHANGES IF THE SCRIPT IS LOCKED */
+      // this.moduleInnerLoading = false;
+      // this.sharedScriptViewer = true
 
-    }
+    // }
 
     console.log("Editor Content from the loop",this.editorContent)
     console.log("Printing")

@@ -17,14 +17,16 @@
 
 .inviteType_margin{
     // margin-top: 25px;
-    gap: 15px !important;
-    height: 450px !important;
+    gap: 10px !important;
+    height: 500px !important;
     overflow-y: scroll !important;
 }
-
+// .mat-checkbox-checked.mat-accent .mat-checkbox-background{
+//     background-color: #0095fc !important;
+// }
 
 .mat_radioButton {
-    margin-left: 7px !important;
+    margin-left: 5px !important;
   }
 
 .border_left_inviteUser{
@@ -101,4 +103,44 @@
     // background: #555; 
     background: #888; 
   }
+
+
   
+
+
+
+  ::ng-deep .mat-checkbox-checked.mat-accent .mat-checkbox-background {
+    background-color: #0095fc !important;
+  }
+  
+
+  ::ng-deep .mat-radio-button.mat-accent .mat-radio-inner-circle {
+    background-color: #0095fc!important;   /*inner circle color change*/
+  }
+    ::ng-deep.mat-radio-button.mat-accent.mat-radio-checked .mat-radio-outer-circle {
+        border-color:#0095fc!important; /*outer ring color change*/
+    }
+    
+    
+  
+    ::ng-deep .mat-radio-button.mat-radio-disabled .mat-radio-inner-circle {
+        background-color:  #b7b0b0 !important;
+    }
+    ::ng-deep .mat-radio-button.mat-accent.mat-radio-checked.mat-radio-disabled .mat-radio-outer-circle {
+        border-color:  #b7b0b0 !important;
+    }
+
+   
+
+// ::ng-deep .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-outer-circle, .mat-radio-outer-circle {
+//     border-color: #0095fc !important;
+//     /* Sets outer circle & click effect color */
+// }
+
+.word_inviteuser_wrap{
+    display: inline-block !important;
+    // max-width: 400px;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+}

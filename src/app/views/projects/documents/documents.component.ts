@@ -60,7 +60,7 @@ export class DocumentsComponent implements OnInit {
 
   ngOnInit() {
     var projectView = localStorage.getItem('projectStatus')
-    console.log("Getting a project view status",projectView)
+    console.log("Getting a project view status",JSON.parse(projectView))
 
     
     localStorage.removeItem('documentId');
@@ -71,7 +71,7 @@ export class DocumentsComponent implements OnInit {
       this.fetchProjectDocuments();
     });
 
-    if(this.page === "WritePlan" && (!projectView || projectView == 'Editor' ))
+    if(this.page === "WritePlan" && !JSON.parse(projectView))
     {
       this.isButtonVisible = true
     }

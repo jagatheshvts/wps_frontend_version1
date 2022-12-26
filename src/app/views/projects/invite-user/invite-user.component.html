@@ -270,13 +270,50 @@
                     </tr>
                     <tr class="tbl_share">
                         <th>Email</th>
-                        <th>Edit</th>
+                        <th>Projects</th>
+                        <!-- <th>Edit</th> -->
                     </tr>
                 </thead>
                 <tbody>
                     <tr class="tbl_share" *ngFor="let user of getAllMyProjectUsersOnly">
                         <td> {{user.userEmail}} </td>
-                        <td > <mat-icon (click)="editProjects(user.userId,user.userEmail,user.sharedProjects)" class="icon_Edit">edit</mat-icon> </td>
+                        <td > 
+                            <mat-accordion>
+                                <!-- <mat-expansion-panel hideToggle>
+                                  <mat-expansion-panel-header>
+                                    <mat-panel-title>
+                                      This is the expansion title
+                                    </mat-panel-title>
+                                    <mat-panel-description>
+                                      This is a summary of the content
+                                    </mat-panel-description>
+                                  </mat-expansion-panel-header>
+                                  <p>This is the primary content of the panel.</p>
+                                </mat-expansion-panel> -->
+                                <mat-expansion-panel (opened)="panelOpenState = true"
+                                                     (closed)="panelOpenState = false">
+                                  <mat-expansion-panel-header>
+                                    <mat-panel-title>
+                                      Shared Projects
+                                    </mat-panel-title>
+                                    <mat-panel-description>
+                                      Open shared projects
+                                    </mat-panel-description>
+                                  </mat-expansion-panel-header>
+                                  <div class="row">
+                                    <!-- <div class="col-md-6">yes i am</div> -->
+                                    <div class="col-md-12"> yes i am</div>
+                                  </div>
+                                </mat-expansion-panel>
+                              </mat-accordion>
+                            
+                            <!-- <mat-icon (click)="editProjects(user.userId,user.userEmail,user.sharedProjects)" class="icon_Edit">edit</mat-icon>
+                         -->
+                        
+                        
+                        
+                        
+                        </td>
                     </tr>
                 </tbody>
             </table>

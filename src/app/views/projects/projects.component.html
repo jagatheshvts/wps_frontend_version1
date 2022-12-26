@@ -118,16 +118,26 @@
               </div>
             </div>
             
-            <div (click)="pro_dashboard()" class="card1 card-ecommerce-3 o-hidden mb-10 col-md-2 col-lg-2 col-sm-3 pro_dashboard" style="margin-left: 10px; margin-top: 15px; margin-bottom: 15px;">
+            <div (click)="pro_dashboard()"   class="card1 card-ecommerce-3 o-hidden mb-10 col-md-2 col-lg-2 col-sm-3 pro_dashboard" style="margin-left: 10px; margin-top: 15px; margin-bottom: 15px;">
               <div style="display: block !important; padding-left: 15px; height: 180px;">
                 <div style="text-align: center; padding: 5px 20px 0px 0px;">
                   <h2>Write</h2>
                 </div>
 
-                <div class="col-md-12">
+                <div class="col-md-12" *ngIf="project.write" >
                   <div class="card0 color09" style="width: inherit;" (click)="ProjectWritedocument(project._id, project)">
-                    <div class="circle">
-                      <i class="i-Pen-5"></i>
+                    <div  class="circle">
+                      <i  class="i-Pen-5"></i>
+                    </div>
+                    <div class="titldiv">
+                      <h4 class="">Manage Scripts</h4>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-12" *ngIf="!project.write" matTooltip="Access Denied" >
+                  <div class="card0_disabled color15" style="width: inherit;" >
+                    <div  class="circle_disabled">
+                      <i  class="i-Pen-5"></i>
                     </div>
                     <div class="titldiv">
                       <h4 class="">Manage Scripts</h4>
@@ -147,7 +157,8 @@
                   </div>
 
                   <div class="row" style="text-align: center;">
-                    <div class="col-md-3" (click)="Breakdowndocument(project._id, project)">
+                    <!-- Breakdowns -->
+                    <div class="col-md-3" *ngIf="project.plan" (click)="Breakdowndocument(project._id, project)">
                       <div class="card0 color02" style="width: inherit;">
                         <div class="circle">
                           <i class="i-File-CSV"></i>
@@ -157,7 +168,19 @@
                         </div>
                       </div>
                     </div>
-                    <div class="col-md-3" (click)="Shotlisting(project._id, project)">
+
+                    <div class="col-md-3" *ngIf="!project.plan" matTooltip="Access Denied">
+                      <div class="card0_disabled color15" style="width: inherit;">
+                        <div class="circle_disabled">
+                          <i class="i-File-CSV"></i>
+                        </div>
+                        <div class="titldiv" >
+                          <h4 class="" >Breakdowns</h4>
+                        </div>
+                      </div>
+                    </div>
+                    <!-- Shootlisting -->
+                    <div class="col-md-3" *ngIf="project.plan" (click)="Shotlisting(project._id, project)">
                       <div  class="card0 color02" style="width: inherit;" >
                         <div class="circle">
                           <i class="i-Folders"></i>
@@ -167,7 +190,18 @@
                         </div>
                       </div>
                     </div>
-                    <div class="col-md-3" (click)="Shootschedule(project._id, project)">
+                    <div class="col-md-3" *ngIf="!project.plan" matTooltip="Access Denied">
+                      <div  class="card0_disabled color15" style="width: inherit;" >
+                        <div class="circle_disabled">
+                          <i class="i-Folders"></i>
+                        </div>
+                        <div class="titldiv">
+                          <h4 class="">Shot listing</h4>
+                        </div>
+                      </div>
+                    </div>
+                    <!-- Shooting schedule -->
+                    <div class="col-md-3" *ngIf="project.plan" (click)="Shootschedule(project._id, project)">
                       <div class="card0 color03" style="width: inherit;" >
                         <div class="circle">
                           <i class="i-Receipt-3"></i>
@@ -177,9 +211,30 @@
                         </div>
                       </div>
                     </div>
-                    <div class="col-md-3" (click)="indexing(project._id,project)">
+                    <div class="col-md-3" *ngIf="!project.plan" matTooltip="Access Denied" >
+                      <div class="card0_disabled color15" style="width: inherit;" >
+                        <div class="circle_disabled">
+                          <i class="i-Receipt-3"></i>
+                        </div>
+                        <div class="titldiv">
+                          <h4 class="">Shoot schedule</h4>
+                        </div>
+                      </div>
+                    </div>
+                    <!-- Indexing -->
+                    <div class="col-md-3" *ngIf="project.write" (click)="indexing(project._id,project)">
                       <div class="card0 color04" style="width: inherit;" >
                         <div class="circle">
+                          <i class="i-Folders"></i>
+                        </div>
+                        <div class="titldiv">
+                          <h4 class="">Indexing</h4>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-3" *ngIf="!project.write" matTooltip="Access Denied">
+                      <div class="card0_disabled color15" style="width: inherit;" >
+                        <div class="circle_disabled">
                           <i class="i-Folders"></i>
                         </div>
                         <div class="titldiv">

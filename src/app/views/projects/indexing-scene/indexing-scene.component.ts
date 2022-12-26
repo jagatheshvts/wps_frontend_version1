@@ -126,9 +126,9 @@ export class IndexingSceneComponent implements OnInit {
           this.moduleInnerLoading = false;
           // return false;
            this.singleArrayConvert(this.documentData);
-          console.log("Printng Decrypt",this.encrypted.get(environment.wpsEncryptKey,this.documentData[1].
-            htmlcontent
-            ))
+          // console.log("Printng Decrypt",this.encrypted.get(environment.wpsEncryptKey,this.documentData[1].
+          //   htmlcontent
+          //   ))
         //  this.documentData[1].scene_body[0].slugline_htmlcontent
       },
       error => {

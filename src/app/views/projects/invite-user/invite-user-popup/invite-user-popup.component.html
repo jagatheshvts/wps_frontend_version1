@@ -29,27 +29,44 @@
                                 </div>
                                 <!-- Choose all Menu -->
                                 <div class="col-md-12   ">
-                                    <mat-checkbox  class="example-margin" id="checkingdf" formControlName="allMenu" [checked]="allmeuDetailsEnter" (change)="allMenu($event)" >Select All menu</mat-checkbox>
+                                    <mat-checkbox  class="example-margin"  formControlName="allMenu"  (change)="allMenu($event)" >All Permission</mat-checkbox>
                                 </div>
                                 <!-- Shared Menus One by One -->
-                                <div class="col-md-12" formArrayName="menuArray"  *ngFor="let menu of focus_dofFormArray.controls;let i = index;">
-                                    <mat-accordion [formGroupName]="i"  >
-                                        <mat-expansion-panel  (opened)="panelOpenState = true"  (closed)="panelOpenState = false" hideToggle  >
-                                            <mat-expansion-panel-header>
-                                                <mat-panel-title>
-                                                    <mat-checkbox formControlName="menuStatus"  [checked]="menu.value.menuStatus" class="example-margin"  (change)="menuChnage($event)" ></mat-checkbox>
-                                                </mat-panel-title>
-                                                <!-- Panel Heading -->
-                                                <mat-panel-description>
-                                                    {{menu.value.manuName}}
-                                                </mat-panel-description>
-                                            </mat-expansion-panel-header>
-                                            <!-- Open panel view Content -->
-                                            <mat-radio-group  class="input_Width" [disabled]="menu.value.menuStatus == false ? true: false" formControlName="menuStatusViewShared" >
-                                                <mat-radio-button value="Viewer" >Viewer</mat-radio-button>
-                                                <mat-radio-button class="mat_radioButton"   value="Editor">Editor</mat-radio-button>
-                                            </mat-radio-group>
-                                        </mat-expansion-panel>
+                                <div class="col-md-12"   >
+                                    <mat-accordion  >
+                                        <ng-container formArrayName="menuArray" *ngFor="let menu of focus_dofFormArray().controls;let i = index;">
+                                            <ng-container [formGroupName]="i">
+                                                <mat-expansion-panel  hideToggle  >
+                                                    <mat-expansion-panel-header>
+                                                        <mat-panel-title>
+                                                            <mat-checkbox formControlName="menuStatus"   class="example-margin"  (change)="menuChanage($event,menu.value.manuName)" ></mat-checkbox>
+                                                        </mat-panel-title> 
+
+                                                        <!-- Panel Heading -->
+                                                        <mat-panel-description>
+                                                            {{menu.value.menuName}}
+                                                        </mat-panel-description>
+                                                    </mat-expansion-panel-header>
+
+                                                    <!-- Open panel view Content -->
+                                                    <ng-container formArrayName="submenuArray" *ngFor="let data of testingFormGropup(i).controls; let submenu = index ">
+                                                        <!-- Panel sub menu selections -->
+                                                            <div class="row" [formGroupName]="submenu">
+                                                                <div class="col-md-6">
+                                                                    <p class="word_inviteuser_wrap">{{data.value.subMenuName}}</p>
+                                                                </div>
+                                                                <div class="col-md-6">
+                                                                    <mat-radio-group  class="input_Width word_inviteuser_wrap" formControlName="subMenuStatus" [disabled]="menu.value.menuStatus == false ? true: false"  >
+                                                                        <mat-radio-button value="Read" >R</mat-radio-button>
+                                                                        <mat-radio-button class="mat_radioButton"   value="Write">W</mat-radio-button>
+                                                                        <mat-radio-button class="mat_radioButton" value="No" >No</mat-radio-button>
+                                                                    </mat-radio-group>
+                                                                </div>
+                                                            </div>
+                                                    </ng-container>
+                                                </mat-expansion-panel>
+                                            </ng-container>
+                                        </ng-container>
                                     </mat-accordion>
                                 </div>
                         </div>
@@ -60,7 +77,7 @@
                         <div class="row">
                             <div class="modal-footer justify-content-center" style="border: none;">
                                 <button type="button" class="btn btn-secondary cancel btns button_Content" data-dismiss="modal" (click)="close_popup()">Cancel</button>
-                                <button type="submit" class="btn  color_button btns button_Content" (click)="submitData.click()" >Add Card</button>
+                                <button type="submit" class="btn  color_button btns button_Content" (click)="submitData.click()" >Share Project</button>
                             </div>
                         </div>
                 </div>
@@ -68,3 +85,5 @@
         </div>
     </div>
 </div>
+
+  

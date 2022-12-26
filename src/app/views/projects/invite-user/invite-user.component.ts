@@ -13,22 +13,12 @@ import { InviteUserPopupComponent } from './invite-user-popup/invite-user-popup.
 export class InviteUserComponent implements OnInit {
   //THIS FULL COMPONENT WORKING BY HARI
 
-  // toppings = new FormControl();
   inviteUserDetails:FormGroup;
   accessProjects:FormGroup;
 
-  // toppingList: string[] = ['Extra cheese', 'Mushroom', 'Onion', 'Pepperoni', 'Sausage', 'Tomato'];
-
-  // toppings = new FormControl();
-  // UserFormControl: FormGroup;
-  // invite:Invite;
-  // invite1:Invite1;
-  // FormControlUserName = new FormControl();
   UserData: any = [];
   public value: boolean = true;
   public testValue = { value: true };
-  // UserFormData: FormGroup;
-  // UserProjectAcces:FormGroup;
   InviteUser:any=[];
   projects : any=[];
   getAllMyProjectUsersOnly : any=[];
@@ -36,8 +26,6 @@ export class InviteUserComponent implements OnInit {
   currentUserProjects : any=[];
   curselectpro : any=[];
   curselectpro_unic : any=[];
-  // nameOfNames:any[]=['mani','hari','karthi'];
-  // nameOfProjects:any[]=['pro1','pro2','pro3'];
   array:any[];
   sharedUsers :any;
   afterButtonClickCreateUserValidation:any;
@@ -48,13 +36,6 @@ export class InviteUserComponent implements OnInit {
 
   userDetails: any = [];
   CurrSelectedProjects: any = [];
-  // var input_values={
-  //   email:this.inviteUserDetails.value.email,
-  //   username:this.inviteUserDetails.value.userName,
-  //   lastname:this.inviteUserDetails.value.lastname,
-  //   userMobile:this.inviteUserDetails.value.userMobile,
-  //   selectedProjects:this.inviteUserDetails.value.selected_projects
-  // }
   email:boolean=false;
   userName:boolean=false;
   lastname:boolean=false;
@@ -115,8 +96,14 @@ export class InviteUserComponent implements OnInit {
     this.projectService.getMyProjectsThisUser()
     .subscribe(
       data => {
+        this.currentUserProjects = [];
         // console.log("this is add user reference",data.response)
-        this.currentUserProjects= data.response;
+        data.response.map((da) =>{
+          if(da.isActive){
+            this.currentUserProjects.push(da);
+
+          }
+        })
       }
     )
   }
@@ -131,6 +118,7 @@ getAllMyProjectUsers() {
               this.sharedUsersVals=true;
               this.getAllMyProjectUsersOnly =  this.sharedUsers.invited_users
             }
+            console.log("getting user projects",this.getAllMyProjectUsersOnly)
             return false
             this.sharedUsers.invited_users.forEach(
                (currentValue, userIndx) => {
@@ -160,21 +148,14 @@ getAllMyProjectUsers() {
     const modelReferenceInvitePopup = this.modalService.open(InviteUserPopupComponent,{
         ariaLabelledBy: "modal-basic-title",
         windowClass:'popup',
-        // backdrop:'static',
-        size: "md",
-        // keyboard:false
+        size: "lg",
       })
       modelReferenceInvitePopup.componentInstance.currentUserProjects = this.currentUserProjects;
       modelReferenceInvitePopup.componentInstance.sharedUsers = this.sharedUsers;
 
     return false;
-
-    this.modalReference = this.modalService.open(TemplateName);
     
   }
-  // click(){
-  //   console.log("this is access projects from invite user",this.accessProjects.value.selectAccessProjects)
-  // }
 
   openPopup(TemplateName,projectList) {
    this.modalReference=this.modalService.open(TemplateName);
@@ -374,7 +355,7 @@ getvalues(){
       ariaLabelledBy: "modal-basic-title",
       windowClass:'popup',
       // backdrop:'static',
-      size: "md",
+      size: "lg",
       // keyboard:false
     })
     modelReferenceEditPopup.componentInstance.currentUserProjects = this.currentUserProjects;
