@@ -193,12 +193,15 @@ export class ShotDivisionsComponent implements OnInit {
     // private AssignlocationService:AssignlocationService,
     private fb: FormBuilder
   ) {}
-
+  projectSharedType : any;
+  projectMenuType :  any;
   ngOnInit(): void {
-    var shareStatusShotdivition = localStorage.getItem('projectStatus')
-    
-    if(shareStatusShotdivition == 'Viewer'){
-      this.sharedStatus = true
+    this.projectSharedType = localStorage.getItem('projectType')
+    if(this.projectSharedType == 'SharedProject' ){
+      
+      var submenu = JSON.parse(localStorage.getItem('projectStatus'))
+      this.projectMenuType = submenu[1].submenuArray[1].subMenuStatus
+
     }
 
     this.TakeForm = new FormGroup({
@@ -1144,13 +1147,17 @@ get_div_ids(obj)
 
   showSelectedText(event: MouseEvent | TouchEvent, isReCalculate?: boolean) {
 
-    var projectView = localStorage.getItem('projectStatus')
-    if(projectView == 'Viewer'){
-      this.toastr.warning("You only for viewer", "Warning!", {
-        timeOut: 1000,
-        closeButton: true,
-        progressBar: true,
-      });
+    // var projectView = localStorage.getItem('projectStatus')
+    // if(projectView == 'Viewer'){
+    //   this.toastr.warning("You only for viewer", "Warning!", {
+    //     timeOut: 1000,
+    //     closeButton: true,
+    //     progressBar: true,
+    //   });
+    //   return;
+    // }
+    if(this.projectSharedType == 'SharedProject' && (this.projectMenuType == 'Read' || this.projectMenuType == 'No' )){
+      // alert(123)
       return;
     }
    // console.log("this is hari reference");

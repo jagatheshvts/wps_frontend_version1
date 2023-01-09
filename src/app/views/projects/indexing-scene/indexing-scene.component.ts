@@ -13,6 +13,8 @@ import { AddIndexingSceneComponent } from './add-indexing-scene/add-indexing-sce
 import { async } from 'rxjs/internal/scheduler/async';
 import { coerceCssPixelValue } from '@angular/cdk/coercion';
 import { isNgContent } from '@angular/compiler';
+import { DatePipe } from '@angular/common';
+import  { BreakdownService } from '../../../shared/services/breakdown.service'
 // import { StoryeditorComponent } from '../screenplay/storyeditor.component';
 
 @Component({
@@ -63,18 +65,22 @@ export class IndexingSceneComponent implements OnInit {
   nextSc: string;
   project_id: string;
   document_name: string;
-  sluglineContent: any;
+  sceneContent: any;
   currentSluglineNumber: any;
   sluglineContentEn: string;
   currentsceneNumber: any;
+  projectSharedStatus : any
   sceneList : any;
+  projectMenuStatus : any
   constructor(
     private viewportRuler: ViewportRuler,
     private projectService:ProjectService,
     private ngModel :NgbModal,
     private encrypted:EncrDecrService,
     private navigationService:NavigationService,
-    private toastr:ToastrService
+    private toastr:ToastrService,
+    private datePipe: DatePipe,
+    private BreakdownService: BreakdownService,
     
     ) {
     this.target = null;
@@ -82,6 +88,8 @@ export class IndexingSceneComponent implements OnInit {
   }
 
   ngOnInit(): void {
+
+
     // const dates = ["2022-12-14T18:30:00.000Z","2022-12-02T18:30:00.000Z"];
     // dates.sort();
     // console.log("Pritning date sorting",dates);
@@ -94,6 +102,15 @@ export class IndexingSceneComponent implements OnInit {
     this.project_id = localStorage.getItem('projectId');
     this.document_id=localStorage.getItem('documentId');
     this.project_name = localStorage.getItem('projectName'); 
+    // this.projectSharedStatus = localStorage.getItem('projectType')
+
+    this.projectSharedStatus = localStorage.getItem('projectType')
+    if(this.projectSharedStatus == 'SharedProject'){
+      var menuStatus = JSON.parse(localStorage.getItem('projectStatus'))
+      this.projectMenuStatus = menuStatus[0].submenuArray[1].subMenuStatus
+    }
+
+
     setTimeout(() => {
       this.document_name = localStorage.getItem('documentName');
     }, 700);
@@ -342,7 +359,7 @@ export class IndexingSceneComponent implements OnInit {
 
   dropListDropped(event) {
     if (!this.target) return;
-
+    
     let phElement = this.placeholder.element.nativeElement;
     let parent = phElement.parentElement;
 
@@ -358,6 +375,10 @@ export class IndexingSceneComponent implements OnInit {
     this.target = null;
     this.source = null;
     // return false
+    if(this.projectSharedStatus == 'SharedProject' && this.projectMenuStatus == 'Read') {
+
+      return
+    } ;
     if (this.sourceIndex != this.targetIndex){
       moveItemInArray(this.documentData, this.sourceIndex, this.targetIndex);
     }
@@ -515,7 +536,7 @@ export class IndexingSceneComponent implements OnInit {
       var SCNumber = 1;
       var SLNumber = 1;
       this.documentData.map(data =>{
-        // data.scene_heading.numbering = i;
+
         data.scene_heading.numbering = SCNumber;
         var ScElement = document.createElement('div');
         ScElement.innerHTML = this.encrypted.get(environment.wpsEncryptKey,data.htmlcontent)
@@ -583,44 +604,43 @@ export class IndexingSceneComponent implements OnInit {
       console.log("this is loaded document data",this.sluglinesList)
       var el = document.createElement('div');
       
-      // return false;
-      // var finalIndex=0;
-      // for(let i=1;i<=this.documentData.length;i++){
-      //   var differentSceneSplit=[];
-      //   this.sluglinesList.forEach(element => {
-      //     if(element.sceneNo==i){
-      //       differentSceneSplit.push(element);
-      //     }
-      //   });
-      //   this.documentData[finalIndex].scene_body = differentSceneSplit;
-      //   console.log("Printing details 2",differentSceneSplit)
-      //   finalIndex++;
-      // }
+    //  CHECK UPDATE SCENE IDS BECAUSE BREAKDOWN CONTENT
+      this.BreakdownService.FetchSceneNameList(this.project_id, this.document_id)
+      .subscribe(datafirst =>{
+        console.log("getting a details",)
+        if(datafirst.scenesList.length == 0){
 
-      console.log("loaded document data 123",this.documentData)
-      // return false;
-      // return false;
-      // let finalSluglinesChange=this.encryptSliglines(this.documentData);
-        await this.projectService.updateSluglineNumbersIndexing(this.document_id,this.documentData)
-        .subscribe(data =>{
-          console.log(data);
-          this.toastr.success('Success','Saved Successfully',{timeOut: 3000, closeButton: true, progressBar: true})
-          this.moduleInnerLoading = false;
-          this.fetchDocumentById();
-        })
-      console.log("this is loaded document data",this.documentData)
-      if(this.modalReference1){
-        
-        this.modalReference1.close();
-      }
-    // }else if(saveType == 'withoutScene'){
-    //   var scene = {
+          var date = new Date();
+          let createdDate = this.datePipe.transform(date, "yyyy-MM-dd");
+          this.projectService.insertScripts(this.project_id, this.document_id, createdDate, this.documentData)
+          .subscribe(
+            async(data) => {
+            console.log("Printing insert data",data)
+          })
 
-    //   }
-    //   console.log("printing slugline list",this.sluglinesList)
-    //   // alert();
-    //   // console.log("Printing scene",this.documentData)
-    // }
+        }else {
+          this.projectService.updateScripts(this.project_id, this.document_id, this.documentData)
+          .subscribe(
+            data => {
+              console.log("printing update data",data)
+            }
+          );
+        }
+      })
+
+      await this.projectService.updateSluglineNumbersIndexing(this.document_id,this.documentData)
+      .subscribe(data =>{
+        console.log(data);
+        this.toastr.success('Success','Saved Successfully',{timeOut: 3000, closeButton: true, progressBar: true})
+        this.moduleInnerLoading = false;
+        this.fetchDocumentById();
+      })
+    console.log("this is loaded document data",this.documentData)
+    if(this.modalReference1){
+      
+      this.modalReference1.close();
+    }
+    
   }
 
 
@@ -639,18 +659,19 @@ export class IndexingSceneComponent implements OnInit {
   getSluglineContent = (sceneId) => {
     console.log("click ebvent",this.documentData);
     console.log("click ebvent23",this.sluglinesList);
-    this.sluglineContent = ""
+    this.sceneContent = ""
     this.documentData.forEach(element1 => {
         if(element1.scene_id == sceneId){
-          this.sluglineContent = element1.htmlcontent;
-            this.currentsceneNumber=element1.scene_heading.numbering;
+          // this.sluglineContent = element1.htmlcontent;
+          this.sceneContent= this.encrypted.get(environment.wpsEncryptKey, element1.htmlcontent)
+          console.log("getting html content",this.sceneContent)
+          this.currentsceneNumber=element1.scene_heading.numbering;
 
         }
       // element1.scene_body.forEach(element2 => {
        
       //     if(element2.slugline_heading.numbering==sluglineNumber){
             
-      //       this.sluglineContent= this.encrypted.get(environment.wpsEncryptKey,element2.slugline_htmlcontent)
       //       this.currentSluglineNumber=sluglineNumber;
       //       this.currentsceneNumber=sceneNo;
       //     }
@@ -867,6 +888,16 @@ export class IndexingSceneComponent implements OnInit {
     })
     return finalSceneBody;
 
+  }
+
+  openEdit(){
+    alert(1)
+  }
+
+  onRightClick(event){
+    // alert(2)
+    console.log("getting value",event)
+    event.preventDefault() 
   }
 }
 

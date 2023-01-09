@@ -60,6 +60,7 @@ export class TakenotesComponent implements OnInit {
   @Input() SLdata: any;
 
   ngOnInit(): void {
+    
     console.log(this.SLdata);
     this.selectedSlugline = [];
     this.project_id = localStorage.getItem('projectId');

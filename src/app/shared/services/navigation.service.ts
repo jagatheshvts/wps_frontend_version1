@@ -76,17 +76,17 @@ export class NavigationService {
         icon: 'i-Files',
         state:'/projects/'
     },
-    {
-      name: 'Users',
-      description: 'User Master',
-      type: 'dropDown',
-      tooltip: 'Users',
-      icon: 'i-Add-User',
-      sub: [
-        // { icon: 'i-Add-File', name: 'Shot Lists & Storyboards', state: '/Shotlist', type: 'link' },
-        { icon: 'i-File-Edit', name: 'Invite User', state: '/projects/invite-user', type: 'link' }
-      ]
-    }
+    // {
+    //   name: 'Users',
+    //   description: 'User Master',
+    //   type: 'dropDown',
+    //   tooltip: 'Users',
+    //   icon: 'i-Add-User',
+    //   sub: [
+    //     // { icon: 'i-Add-File', name: 'Shot Lists & Storyboards', state: '/Shotlist', type: 'link' },
+    //     // { icon: 'i-File-Edit', name: 'Invite User', state: '/projects/invite-user', type: 'link' }
+    //   ]
+    // }
     // {
     //   name: 'Bussiness Settings',
     //   description: 'User Master',
@@ -342,7 +342,7 @@ export class NavigationService {
 
       this.userMenu = this.menuFunction();
 
-    console.log("printing this",this.userMenu)
+    // console.log("printing this",this.userMenu)
     let UserData = localStorage.getItem('user');
     var userDetails = JSON.parse(UserData);
     if(this.userMenu[5]){
@@ -352,8 +352,10 @@ export class NavigationService {
     }
 
     var document_id = localStorage.getItem('documentId');
-    console.log("Printing Detailg",NavigationService.projectId1)
-    var menuProjectStatus = JSON.parse(localStorage.getItem('projectStatus'))
+    // console.log("Printing Detailg",NavigationService.projectId1)
+    if(localStorage.getItem('projectType')){
+      var menuProjectStatus = JSON.parse(localStorage.getItem('projectStatus'))
+    }
 
 
     // Old set of code commented by Sathish based on the requirement of showing Document Name in all screens

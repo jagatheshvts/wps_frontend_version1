@@ -418,7 +418,7 @@
                     <button mat-menu-item style="outline: none;" 
                     (click)="testsort('pages');">Pages</button>  -->
                   </mat-menu>
-                  <button (click)="add()" class="btn_addDaya  addDays " >+ Add Days</button>
+                  <button  *ngIf="(this.projectSharedType == 'SharedProject' && this.projectMenuType == 'Write' ) || !this.projectSharedType"  (click)="add()" class="btn_addDaya  addDays " >+ Add Days</button>
                 </div>
                 <!-- <div class="col-md-4">
                  
@@ -550,7 +550,7 @@
         {{week.id}}
       </div>
       <div class="col-md-4">
-        <mat-form-field appearance="fill" class="pull-right ">
+        <mat-form-field *ngIf="(this.projectSharedType == 'SharedProject' && this.projectMenuType == 'Write' ) || !this.projectSharedType" appearance="fill" class="pull-right ">
           <!-- <mat-label>Choose a date</mat-label> -->
           <input matInput [matDatepicker]="picker" placeholder="Choose a date"
            (dateInput)="onDate($event.value,week.id)" [value]="week.date">
@@ -577,7 +577,7 @@
         <ngx-mat-timepicker #timepicker></ngx-mat-timepicker> -->
       </div>
       <div class="col-md-3" style="padding: 0px;">
-        <mat-form-field class="example matinput customQtyInp text-center">
+        <mat-form-field *ngIf="(this.projectSharedType == 'SharedProject' && this.projectMenuType == 'Write' ) || !this.projectSharedType" class="example matinput customQtyInp text-center">
           <!-- <mat-select placeholder="Call Sheet Type..." [(ngModel)]="callSheetType" (selectionChange)="updateCallSheetType($event.value, week.id)"> -->
           <mat-select placeholder="Call Sheet Type..." [(ngModel)]="week.callSheetType" (selectionChange)="updateCallSheetType($event.value, week.id)">
             <mat-option *ngFor="let m_callsheet of callSheetMasterDetails" [value]="m_callsheet.M_callSheetType">
@@ -591,8 +591,8 @@
         <mat-icon *ngIf="week.callSheetType" class="pull-right cursor-pointer" title="Call Sheet" (click)="openCallSheet(week)">featured_play_list</mat-icon>
         <mat-icon *ngIf="!week.callSheetType" class="pull-right cursor-pointer" title="Disabled Call Sheet" [disabled]="week.callSheetType != true" >featured_play_list</mat-icon> -->
 
-        <span class="material-icons cursor-pointer custom-mat-icon" *ngIf="week.callSheetType" (click)="openCallSheet(week)" matTooltip="Call Sheet">speaker_notes</span>
-        <span class="material-icons custom-mat-icon disabled disabledIcon" *ngIf="!week.callSheetType" matTooltip="Call Sheet Type is required to enable Call Sheets!">speaker_notes_off</span>
+        <!-- <span class="material-icons cursor-pointer custom-mat-icon" *ngIf="week.callSheetType" (click)="openCallSheet(week)" matTooltip="Call Sheet">speaker_notes</span> -->
+        <!-- <span class="material-icons custom-mat-icon disabled disabledIcon" *ngIf="!week.callSheetType" matTooltip="Call Sheet Type is required to enable Call Sheets!">speaker_notes_off</span> -->
 
       </div>
     <!-- <div class="col-md-6" style="padding: 0px 0px 0px 15px; margin-top: -4px;"> -->

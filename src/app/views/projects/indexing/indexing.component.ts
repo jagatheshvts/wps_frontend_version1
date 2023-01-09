@@ -13,6 +13,8 @@ import { AddIndexComponent } from './add-index/add-index.component';
 import { async } from 'rxjs/internal/scheduler/async';
 import { coerceCssPixelValue } from '@angular/cdk/coercion';
 import { isNgContent } from '@angular/compiler';
+import { BreakdownService } from '@app/shared/services/breakdown.service';
+import { DatePipe } from '@angular/common';
 // import { StoryeditorComponent } from '../screenplay/storyeditor.component';
 
 @Component({
@@ -62,13 +64,17 @@ export class IndexingComponent implements OnInit {
   currentSluglineNumber: any;
   sluglineContentEn: string;
   currentsceneNumber: any;
+  projectSharedStatus : any;
+  projectMenuStatus : any;
   constructor(
     private viewportRuler: ViewportRuler,
     private projectService:ProjectService,
     private ngModel :NgbModal,
     private encrypted:EncrDecrService,
     private navigationService:NavigationService,
-    private toastr:ToastrService
+    private toastr:ToastrService,
+    private BreakdownService : BreakdownService,
+    private datePipe : DatePipe
     
     ) {
     this.target = null;
@@ -87,6 +93,11 @@ export class IndexingComponent implements OnInit {
     // console.log("Enter in Oninit function")
     this.project_id = localStorage.getItem('projectId');
     this.document_id=localStorage.getItem('documentId');
+    this.projectSharedStatus = localStorage.getItem('projectType')
+    if(this.projectSharedStatus == 'SharedProject'){
+      var menuStatus = JSON.parse(localStorage.getItem('projectStatus'))
+      this.projectMenuStatus = menuStatus[0].submenuArray[2].subMenuStatus
+    }
     this.project_name = localStorage.getItem('projectName'); 
     setTimeout(() => {
       this.document_name = localStorage.getItem('documentName');
@@ -342,11 +353,16 @@ export class IndexingComponent implements OnInit {
 
     this.target = null;
     this.source = null;
+    if(this.projectSharedStatus == 'SharedProject' && this.projectMenuStatus == 'Read'){
+      return;
+    } 
 
     if (this.sourceIndex != this.targetIndex)
       moveItemInArray(this.sluglinesList, this.sourceIndex, this.targetIndex);
     // console.log('this is next index',this.targetIndex+1)
     // console.log('this is slugline list length',this.sluglinesList.length)
+
+
     if(this.targetIndex-1 == -1){
       console.log("En1")
       this.sluglinesList[this.targetIndex].sceneNo=this.sluglinesList[this.targetIndex+1].sceneNo;
@@ -538,7 +554,6 @@ export class IndexingComponent implements OnInit {
       console.log("this is loaded document data",this.sluglinesList)
       var el = document.createElement('div');
       
-      // return false;
       var finalIndex=0;
       for(let i=1;i<=this.documentData.length;i++){
         var differentSceneSplit=[];
@@ -553,9 +568,36 @@ export class IndexingComponent implements OnInit {
       }
 
       console.log("loaded document data",this.documentData)
-      // return false;
       let finalSluglinesChange=this.encryptSliglines(this.documentData);
       console.log("This is final output",finalSluglinesChange)
+      console.log("getting ids",this.project_id,"***",this.document_id)
+       //  CHECK UPDATE SCENE IDS BECAUSE BREAKDOWN CONTENT
+       this.BreakdownService.FetchSceneNameList(this.project_id, this.document_id)
+       .subscribe(datafirst =>{
+         console.log("getting a details",)
+         if(datafirst.scenesList.length == 0){
+ 
+           var date = new Date();
+           let createdDate = this.datePipe.transform(date, "yyyy-MM-dd");
+           this.projectService.insertScripts(this.project_id, this.document_id, createdDate, finalSluglinesChange)
+           .subscribe(
+             async(data) => {
+             console.log("Printing insert data",data)
+           })
+ 
+         }else {
+           this.projectService.updateScripts(this.project_id, this.document_id, finalSluglinesChange)
+           .subscribe(
+             data => {
+               console.log("printing update data",data)
+             }
+           );
+         }
+       })
+
+
+
+
       // return false;
         this.projectService.updateSluglineNumbersIndexing(this.document_id,finalSluglinesChange)
         .subscribe(data =>{
@@ -569,14 +611,6 @@ export class IndexingComponent implements OnInit {
         
         this.modalReference1.close();
       }
-    // }else if(saveType == 'withoutScene'){
-    //   var scene = {
-
-    //   }
-    //   console.log("printing slugline list",this.sluglinesList)
-    //   // alert();
-    //   // console.log("Printing scene",this.documentData)
-    // }
   }
 
 
@@ -622,7 +656,7 @@ export class IndexingComponent implements OnInit {
     // this.modalReference2.close();
     
   }
-  addSlugline(buttonType){
+  addSlugline(buttonType , editSlugline : Object = {}, index = undefined){
     var constSlugNumber:Number;
     var constSceneNumber:Number;
     if(buttonType == 'down'){
@@ -635,6 +669,20 @@ export class IndexingComponent implements OnInit {
       }
 
     }
+    var actionType = undefined;
+    var decryptSynopsis = undefined;
+    if(buttonType == "Edit"){
+      actionType = "Edit";
+      // editSlugline['slugline_synopsis'].content
+      console.log("geting value object",editSlugline)
+      if(editSlugline['slugline_synopsis']){
+        decryptSynopsis = this.encrypted.get(environment.wpsEncryptKey,editSlugline['slugline_synopsis'].content.en)
+      }else {
+        decryptSynopsis = "";
+      }
+    }
+    // console.log("getting value",decryptSynopsis)
+    // return
     console.log("Printing document data in scen links",this.documentData)
     const modelreference = this.ngModel.open(AddIndexComponent,{
       ariaLabelledBy: "modal-basic-title",
@@ -645,13 +693,18 @@ export class IndexingComponent implements OnInit {
     modelreference.componentInstance.sceneList = this.tempSceneCountData
     modelreference.componentInstance.constSceneNumber = constSceneNumber
     modelreference.componentInstance.constSlugNumber = constSlugNumber
+    modelreference.componentInstance.actionType = actionType;
+    modelreference.componentInstance.editSlugline = editSlugline;
+    modelreference.componentInstance.decryptSynopsis = decryptSynopsis;
+
     modelreference.result.then(async(result) =>{
-      if(result != true){ 
+      if(result != true && !result.sluglineSaveType){ 
+        // alert("Enter Data")
           console.log("Printing Popup result",result)
           // IN FEAUTURE ADD A SLUGLINE CONTENT USE THIS FUNCTION 
 
           // tempSceneBody = this.sluglineFormetContent(result);
-
+        // return
           var finalSy = this.sluglineSynopsisContent(result.slugline_Synopsis);
 
           var slugline = {  
@@ -798,6 +851,66 @@ export class IndexingComponent implements OnInit {
         this.documentData.push(scene2)
         await this.save()
         }
+      }else if(result.sluglineSaveType){
+        // alert("get Data")
+        var updateSluglineData = this.sluglinesList[index];
+        this.sluglinesList[index].slugline_heading.context.en = result.sluglineType;
+        this.sluglinesList[index].slugline_heading.sequence.en = result.sluglineLocations;
+        this.sluglinesList[index].slugline_heading.setting.en = result.sluglineHeading;
+        this.sluglinesList[index].slugline_heading.content.en = result.sluglineType+" "+result.sluglineHeading+" - "+result.sluglineLocations;
+
+        var synopsisContentUpdate = this.sluglineSynopsisContent(result.slugline_Synopsis);
+        var tempArray = ['slugline_htmlcontent','slugline_breakdown_htmlcontent','slugline_shotdivisions_htmlcontent'];
+        var overAllSynopsisAdd = false
+        tempArray.map(  gettSynopsisValueMap => {
+
+          var sluglineSynopsisUpdate = ''
+          var tempDiv = document.createElement('div');
+          var divIdSynopsis = this.sluglinesList[index].slugline_heading.div_id;
+          tempDiv.innerHTML = this.encrypted.get(environment.wpsEncryptKey,this.sluglinesList[index][gettSynopsisValueMap])
+          var checkSynopsis = false;
+          console.log("Prinitng value of synx",tempDiv.innerHTML)
+          console.log("'getting output",tempDiv.querySelectorAll('div').length)
+          tempDiv.querySelectorAll('div').forEach(async function(item, indexLocal) {
+            if(item.className == "divblottype_8"){
+              console.log("getting index synopsis",item.innerHTML)
+              item.innerHTML = result.slugline_Synopsis;
+              checkSynopsis = true;
+            }
+
+            if(item.className == "divblottype_0" ){
+              
+              console.log("Alert()",item.id ,divIdSynopsis)
+              if(item.id == divIdSynopsis){
+
+                item.innerHTML = result.sluglineType+" "+result.sluglineHeading+" - "+result.sluglineLocations;
+
+              }
+            }
+
+            if(!checkSynopsis && tempDiv.querySelectorAll('div').length - 1 == indexLocal){
+              sluglineSynopsisUpdate +=  synopsisContentUpdate;
+
+            }else{
+
+              sluglineSynopsisUpdate += item.outerHTML
+            }
+          })
+          console.log("gettinig a update synopsis",sluglineSynopsisUpdate)
+           this.sluglinesList[index][gettSynopsisValueMap] =  this.encrypted.set(environment.wpsEncryptKey,sluglineSynopsisUpdate)
+        })
+        if(!this.sluglinesList[index].slugline_synopsis){
+
+          this.sluglinesList[index]['slugline_synopsis'] = this.synopsisContent; 
+
+        }else if(this.sluglinesList[index].slugline_synopsis){
+
+          this.sluglinesList[index].slugline_synopsis.content.en = this.encrypted.set(environment.wpsEncryptKey, result.slugline_Synopsis)
+
+        }
+      
+        await this.save();
+
       }
     })
 
@@ -926,6 +1039,10 @@ export class IndexingComponent implements OnInit {
     return finalSceneBody;
 
   }
+
+  // updateDetails(sluglineData){
+  //   console.log("getting slugline data",sluglineData)
+  // }
 }
 
 function __indexOf(collection, node) {

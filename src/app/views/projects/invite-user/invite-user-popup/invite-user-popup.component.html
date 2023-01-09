@@ -1,89 +1,126 @@
 <div class="modal-header flex-column" style="border: none;">
     <button type="button" class="close close_inviteUser" aria-label="Close" (click)="close_popup()">&times;</button>
 </div>
-<div class="modal-body" style="border: none;">
-    <div class="container">
-        <div class="row">
-            <div class="col-md-4 left_content center_invite_user">
-                <p class="invite_card_label">Share <b class="invite_card_label_head">Projects</b></p>
-            </div>
-            <div class="col-md-8 border_left_inviteUser">
-                <div class="container-fluid">
-                    <form [formGroup]="inviteUser" >
-                        <div class="row center_invite_user inviteType_margin" >
-                                <!-- Email -->
-                                <div class="col-md-12 ">
-                                    <mat-form-field class="input_Width" >
-                                        <input matInput formControlName="emailInviteUser" autocomplete="off"  class="search " type="email" name="Email" placeholder="Eg : hari@vts.in">
-                                    </mat-form-field>
-                                </div>
-                                
-                                <!-- Project -->
-                                <div class="col-md-12  " >
-                                    <mat-form-field class="input_Width">
-                                        <mat-label>Projects</mat-label>
-                                        <mat-select formControlName="projectList" >
-                                        <mat-option *ngFor="let Projects of currentUserProjects"  [value]="Projects._id">{{Projects.projectname}}</mat-option>
-                                        </mat-select>
-                                    </mat-form-field>
-                                </div>
-                                <!-- Choose all Menu -->
-                                <div class="col-md-12   ">
-                                    <mat-checkbox  class="example-margin"  formControlName="allMenu"  (change)="allMenu($event)" >All Permission</mat-checkbox>
-                                </div>
-                                <!-- Shared Menus One by One -->
-                                <div class="col-md-12"   >
-                                    <mat-accordion  >
-                                        <ng-container formArrayName="menuArray" *ngFor="let menu of focus_dofFormArray().controls;let i = index;">
-                                            <ng-container [formGroupName]="i">
-                                                <mat-expansion-panel  hideToggle  >
-                                                    <mat-expansion-panel-header>
-                                                        <mat-panel-title>
-                                                            <mat-checkbox formControlName="menuStatus"   class="example-margin"  (change)="menuChanage($event,menu.value.manuName)" ></mat-checkbox>
-                                                        </mat-panel-title> 
+<mat-tab-group animationDuration="0ms" mat-stretch-tabs="false" style="height: 650px;" [(selectedIndex)]="tabIndexValue">
+    <mat-tab label="Users"  id="mat_tab_share">
+        <div class="container">
+            <p class="mt-3" style="text-align: right;"><button class="butcss1" (click)="addNewUser()">+ New User</button></p>
+        </div>
+        <div class="modal-body" style="border: none;">
+            <div class="container inviteType_margin">
+                <div class="row mt-3" >
+                    <ng-container *ngIf="invited_users">
 
-                                                        <!-- Panel Heading -->
-                                                        <mat-panel-description>
-                                                            {{menu.value.menuName}}
-                                                        </mat-panel-description>
-                                                    </mat-expansion-panel-header>
-
-                                                    <!-- Open panel view Content -->
-                                                    <ng-container formArrayName="submenuArray" *ngFor="let data of testingFormGropup(i).controls; let submenu = index ">
-                                                        <!-- Panel sub menu selections -->
-                                                            <div class="row" [formGroupName]="submenu">
-                                                                <div class="col-md-6">
-                                                                    <p class="word_inviteuser_wrap">{{data.value.subMenuName}}</p>
-                                                                </div>
-                                                                <div class="col-md-6">
-                                                                    <mat-radio-group  class="input_Width word_inviteuser_wrap" formControlName="subMenuStatus" [disabled]="menu.value.menuStatus == false ? true: false"  >
-                                                                        <mat-radio-button value="Read" >R</mat-radio-button>
-                                                                        <mat-radio-button class="mat_radioButton"   value="Write">W</mat-radio-button>
-                                                                        <mat-radio-button class="mat_radioButton" value="No" >No</mat-radio-button>
-                                                                    </mat-radio-group>
-                                                                </div>
-                                                            </div>
-                                                    </ng-container>
-                                                </mat-expansion-panel>
-                                            </ng-container>
-                                        </ng-container>
-                                    </mat-accordion>
-                                </div>
-                        </div>
-                        <span class="warnig_err_shared_user" *ngIf="pleaseSelectOneMenu">Atleast select one menu</span>
-                        <button #submitData style="display: none;" type="submit" (click)="cardData()"></button>
-                    </form>
-                        
-                        <div class="row">
-                            <div class="modal-footer justify-content-center" style="border: none;">
-                                <button type="button" class="btn btn-secondary cancel btns button_Content" data-dismiss="modal" (click)="close_popup()">Cancel</button>
-                                <button type="submit" class="btn  color_button btns button_Content" (click)="submitData.click()" >Share Project</button>
+                        <table *ngIf="invited_users.length > 0" class="table shadow_box table-bordered">
+                            <thead>
+                                <th class="bg_color_shatre">Email</th>
+                                <th class="bg_color_shatre">Status</th>
+                                <th class="bg_color_shatre">Edit</th>
+                                <th class="bg_color_shatre">Remove</th>
+                            </thead>
+                            <tbody>
+                                <tr  *ngFor="let inviteData of invited_users" >
+                                        <td class="center_bg_data"> {{inviteData.userEmail}} </td>
+                                        <td ><p p class="inviteuser_popup_p"><mat-slide-toggle (change)="tempOf(inviteData.sharedUser,$event)" [checked]="inviteData.temporaryClose" >{{inviteData.temporaryClose === true ? "Shared!" : ""}} </mat-slide-toggle></p></td>
+                                        <td class=""> <p class="inviteuser_popup_p"><button class=" editbutton_inviteUser  " (click)="editAccess(inviteData)">Edit</button></p></td>
+                                        <td class=""><p class="inviteuser_popup_p"><button class=" butcss1 removeButton_inviteUser" (click)="removeSharedUser(inviteData.userEmail, inviteData.sharedUser)">Remove</button></p></td>
+                                </tr>
+                               
+                            </tbody>
+                        </table>
+                    </ng-container>
+                    <div *ngIf="!invited_users || invited_users.length == 0">
+                        <!-- <img src="../../../../assets/images/empty.png" alt="Italian Trulli" style="width: 40%;"> -->
+                        <div class="container">
+                            <div class="row centers">
+                                <img src="../../../../../assets/images/empty.png" alt="Italian Trulli" style="width: 40%;">
+                                <h2 style="font-weight:bolder;color:#7c7881;font-size:40px;text-align: center;">NOTHING!!!</h2>
+                                <div style="color:#7c7881;font-size:24px;text-shadow:1px 1px #7c7881;text-align: center;">Your collection list is empty.</div>
                             </div>
                         </div>
+                    </div>
+
                 </div>
             </div>
         </div>
-    </div>
-</div>
+        
+    </mat-tab>
+    <mat-tab label="Share Project">
+        <div class="modal-body" style="border: none;">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-4 left_content center_invite_user">
+                        <p class="invite_card_label">Share <b class="invite_card_label_head">Projects</b></p>
+                    </div>
+                    <div class="col-md-8 border_left_inviteUser">
+                        <div class="container-fluid">
+                            <form [formGroup]="inviteUser" autocomplete="off" >
+                                <div class="row center_invite_user inviteType_margin" >
+                                        <!-- Email -->
+                                        <div class="col-md-12 ">
+                                            <mat-form-field class="input_Width" >
+                                                <input matInput  formControlName="emailInviteUser" autocomplete="off"  class="search " type="email"  placeholder="Eg : hari@vts.in">
+                                            </mat-form-field>
+                                        </div>
+                                        
+                                        <div class="col-md-12   ">
+                                            <mat-checkbox  class="example-margin"  formControlName="allMenu"  (change)="allMenu($event)" >All Permission with Edit</mat-checkbox>
+                                        </div>
+                                        <!-- Shared Menus One by One -->
+                                        <div class="col-md-12"   >
+                                            <mat-accordion  >
+                                                <ng-container formArrayName="menuArray" *ngFor="let menu of focus_dofFormArray().controls;let i = index;">
+                                                    <ng-container [formGroupName]="i">
+                                                        <mat-expansion-panel  hideToggle  >
+                                                            <mat-expansion-panel-header>
+                                                                <mat-panel-title>
+                                                                    <mat-checkbox formControlName="menuStatus"   class="example-margin"  (change)="menuChanage($event,menu.value.menuName)" ></mat-checkbox>
+                                                                </mat-panel-title> 
+    
+                                                                <!-- Panel Heading -->
+                                                                <mat-panel-description>
+                                                                    {{menu.value.menuName}}
+                                                                </mat-panel-description>
+                                                            </mat-expansion-panel-header>
+    
+                                                            <!-- Open panel view Content -->
+                                                            <ng-container formArrayName="submenuArray" *ngFor="let data of testingFormGropup(i).controls; let submenu = index ">
+                                                                <!-- Panel sub menu selections -->
+                                                                    <div class="row" [formGroupName]="submenu">
+                                                                        <div class="col-md-6">
+                                                                            <p class="word_inviteuser_wrap">{{data.value.subMenuName}}</p>
+                                                                        </div>
+                                                                        <div class="col-md-6">
+                                                                            <mat-radio-group  class="input_Width word_inviteuser_wrap" formControlName="subMenuStatus" [disabled]="menu.value.menuStatus == false ? true: false"  >
+                                                                                <mat-radio-button value="Read" >R</mat-radio-button>
+                                                                                <mat-radio-button class="mat_radioButton"   value="Write">W</mat-radio-button>
+                                                                                <mat-radio-button class="mat_radioButton" value="No" >No</mat-radio-button>
+                                                                            </mat-radio-group>
+                                                                        </div>
+                                                                    </div>
+                                                            </ng-container>
+                                                        </mat-expansion-panel>
+                                                    </ng-container>
+                                                </ng-container>
+                                            </mat-accordion>
+                                        </div>
+                                </div>
+                                <span class="warnig_err_shared_user" *ngIf="pleaseSelectOneMenu">Atleast select one menu</span>
+                                <button #submitData style="display: none;" type="submit" (click)="cardData()"></button>
+                            </form>
+                                
+                                <div class="row">
+                                    <div class="modal-footer justify-content-center" style="border: none;">
+                                        <button type="button" class=" btn-secondary cancel btns button_Content" data-dismiss="modal" (click)="close_popup()">Cancel</button>
+                                        <button type="submit" class="butcss1  color_button btns button_Content" (click)="submitData.click()" >Share Document</button>
+                                    </div>
+                                </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </mat-tab>
+</mat-tab-group>
 
   

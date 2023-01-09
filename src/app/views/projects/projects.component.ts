@@ -121,7 +121,7 @@ export class ProjectsComponent implements OnInit {
     // console.log("Printing Local Storage Data:");
     localStorage.removeItem('projectId');
     localStorage.removeItem('documentId');
-    localStorage.removeItem('projectStatus')
+    localStorage.removeItem('projectType')
     this.Activatedroute.paramMap.subscribe(params => { 
       this.project_id = params.get('project_id'); 
       this.document_id = params.get('document_id');
@@ -150,17 +150,17 @@ export class ProjectsComponent implements OnInit {
           this.isRecordFound=true;
           this.projects.forEach((Projs,Indx) => {
             // let userFound = Projs.invited_users.find((x) => x == this.userDetails.id);
-            let userFound = Projs.invited_users.find((x) => {if(x.sharedUser == this.userDetails.id){
+            let userFound = Projs.invited_users.find((x) => {if(x == this.userDetails.id){
               
               return true;
             }});
-            console.log("this is user found",userFound)
+            // console.log("this is user found",userFound)
             // console.log(Projs.userId.first_name)
             if(userFound) {
-              Projs.write = userFound.userMenuAccess[0].menuStatus
-              Projs.plan = userFound.userMenuAccess[1].menuStatus
+              // Projs.write = userFound.userMenuAccess[0].menuStatus
+              // Projs.plan = userFound.userMenuAccess[1].menuStatus
               Projs.isShared = true;
-              Projs.viewerRole = userFound.userMenuAccess
+              // Projs.viewerRole = userFound.userMenuAccess
               
             }else{
               Projs.write = true
@@ -220,7 +220,7 @@ export class ProjectsComponent implements OnInit {
     this.router.navigate(['/projects/', projectId, 'documents', { data: 'WritePlan' }]);
     localStorage.setItem('projectId', projectId);
     if(project.isShared){
-      localStorage.setItem('projectStatus', JSON.stringify(project.viewerRole));
+      localStorage.setItem('projectType', "SharedProject");
     }
     this.fetchProjectDetails(projectId);
   }
@@ -233,7 +233,7 @@ export class ProjectsComponent implements OnInit {
     this.router.navigate(['/projects/', projectId, 'documents',  { data: 'Breakdown' }]);
     localStorage.setItem('projectId', projectId);
     if(project.isShared){
-      localStorage.setItem('projectStatus', JSON.stringify(project.viewerRole));
+      localStorage.setItem('projectType', "SharedProject");
     }
     this.fetchProjectDetails(projectId);
   }
@@ -251,7 +251,7 @@ export class ProjectsComponent implements OnInit {
     this.router.navigate(['/projects/', projectId, 'documents',  { data: 'indexing' }]);
     localStorage.setItem('projectId', projectId);
     if(project.isShared){
-      localStorage.setItem('projectStatus', JSON.stringify(project.viewerRole));
+      localStorage.setItem('projectType', "SharedProject");
     }
     this.fetchProjectDetails(projectId);
   }
@@ -259,7 +259,7 @@ export class ProjectsComponent implements OnInit {
     this.router.navigate(['/projects/',projectId,'documents',{data : 'take'}]);
     localStorage.setItem('projectId', projectId);
     if(project.isShared){
-      localStorage.setItem('projectStatus', JSON.stringify(project.viewerRole));
+      localStorage.setItem('projectType', "SharedProject");
     }
     this.fetchProjectDetails(projectId);
   }
@@ -269,7 +269,7 @@ export class ProjectsComponent implements OnInit {
     this.router.navigate(['/projects/', projectId, 'documents',  { data: 'Shootschedule' }]);
     localStorage.setItem('projectId', projectId);
     if(project.isShared){
-      localStorage.setItem('projectStatus', JSON.stringify(project.viewerRole));
+      localStorage.setItem('projectType', "SharedProject");
     }
     this.fetchProjectDetails(projectId);
   }
@@ -279,7 +279,7 @@ export class ProjectsComponent implements OnInit {
     this.router.navigate(['/projects/', projectId, 'documents',  { data: 'Shotlisting' }]);
     localStorage.setItem('projectId', projectId);
     if(project.isShared){
-      localStorage.setItem('projectStatus', JSON.stringify(project.viewerRole));
+      localStorage.setItem('projectType', "SharedProject");
     }
     this.fetchProjectDetails(projectId);
   }

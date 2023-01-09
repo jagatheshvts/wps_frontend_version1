@@ -20,9 +20,12 @@
 				<div class="col-md-10 centers">
 					<!-- <div class="row"> -->
 						<div style="border: none;" class="modal-footer justify-content-center footcontent">
-							<button   ejs-class=" btn btn1 btn-outline-secondary btncss" (click)="addSlugline('top')" matTooltip="Add Card" tooltip tooltip-placement="bottom" class="btncss"
+							<button *ngIf=" ( projectSharedStatus == 'SharedProject' && projectMenuStatus == 'Write') ||  !projectMenuStatus"  ejs-class=" btn btn1 btn-outline-secondary btncss" (click)="addSlugline('top')" matTooltip="Add Card" tooltip tooltip-placement="bottom" class="btncss"
 							 >+ Card
 							</button>
+							<!-- <button *ngIf="projectSharedStatus == 'SharedProject' && projectMenuStatus = 'Read'"  ejs-class=" btn btn1 btn-outline-secondary btncss" (click)="addSlugline('top')" matTooltip="Add Card" tooltip tooltip-placement="bottom" class="btncss"
+							 >+ Card
+							</button> -->
 							<button  ejs-class=" btn btn1 btn-outline-secondary btncss" matTooltip="Reset" (click)="openPopupReset(Reset)" tooltip tooltip-placement="bottom" class="btncss"
 							 >Reset
 							</button>
@@ -59,26 +62,26 @@
 
 <div class="example-container" cdkDropListGroup>
 	<div cdkDropList class="cdk_1" [cdkDropListEnterPredicate]="dropListEnterPredicate" (cdkDropListDropped)="dropListDropped($event)"></div>
-	<div cdkDropList *ngFor="let item of sluglinesList" [cdkDropListEnterPredicate]="dropListEnterPredicate" (cdkDropListDropped)="dropListDropped()">
+	<div cdkDropList *ngFor="let item of sluglinesList;let i = index" [cdkDropListEnterPredicate]="dropListEnterPredicate" (cdkDropListDropped)="dropListDropped()">
 		<!-- <div>
 			Hii welcome
 		</div> -->
-		<div cdkDrag class="example-box123"  (cdkDragMoved)="dragMoved($event)"  > 
+		<div cdkDrag class="example-box123" (click)="addSlugline('Edit', item, i)" (cdkDragMoved)="dragMoved($event)"  > 
 			
 			<!-- <div>
 				<button type="button" class="close" aria-label="Add" ><mat-icon>add_box</mat-icon></button>
 			</div> -->
-			<div class="col-md-12">
+			<div class="col-md-12" >
 				<div class="col-md-12">
-					<p class="fnt-size btm-brdr fnt-fly text-truncate-1 syniopsis-1" matTooltip="{{item.slugline_heading.content.en}}"><b class="bld" >{{item.sceneNo}}.{{item.slugline_heading.numbering}}</b>  {{item.slugline_heading.content.en}}</p>
+					<p class="fnt-size btm-brdr fnt-fly text-truncate-1-sluglineIndex syniopsis-1-sluglineIndex heading_slugline_index" matTooltip="{{item.slugline_heading.content.en}}"><b class="bld fnt_color_indexing"  >{{item.sceneNo}}.{{item.slugline_heading.numbering}}</b>  {{item.slugline_heading.content.en}}</p>
 				</div>
 				<div class="col-md-12">
-					<p class="btm-brdr text-truncate-1 syniopsis-1" matTooltip="{{item.decrypt_synopsis}}"  *ngIf="item.decrypt_synopsis">{{item.decrypt_synopsis}}</p>
-					<p class="btm-brdr text-truncate-1 syniopsis-1" matTooltip="{{item.decrypt_synopsis}}"  *ngIf="!item.decrypt_synopsis">............</p>
+					<p class="btm-brdr text-truncate-1-sluglineIndex syniopsis-1-sluglineIndex synopsis_slugline_index fnt_color_indexing" matTooltip="{{item.decrypt_synopsis}}"  *ngIf="item.decrypt_synopsis">{{item.decrypt_synopsis}}</p>
+					<p class="btm-brdr text-truncate-1-sluglineIndex syniopsis-1-sluglineIndex synopsis_slugline_index" matTooltip="{{item.decrypt_synopsis}}"  *ngIf="!item.decrypt_synopsis">............</p>
 				</div>
 				<div class="col-md-12">
 					<div class="row">
-						<div class="col-md-4 bdr_script text-truncate-1 syniopsis-1" >
+						<div class="col-md-4 bdr_script text-truncate-1-sluglineIndex syniopsis-1-sluglineIndex" >
 							<p class="fnt-size_bottom" *ngIf="item.slugline_pages != '' " matTooltip="{{item.slugline_pages}}">{{item.slugline_pages}}</p>
 							<p class="fnt-size_bottom" *ngIf="item.slugline_pages == '' "  matTooltip="0">0</p>
 						</div>
@@ -104,7 +107,7 @@
 		
         </div>
 	</div>
-	<div class="example-box124" (click)="addSlugline('down')" >
+	<div *ngIf=" ( projectSharedStatus == 'SharedProject' && projectMenuStatus == 'Write') ||  !projectMenuStatus" class="example-box124" (click)="addSlugline('down')" >
 		<div class="row">
 			<div class="col-md-12">
 				<div  >

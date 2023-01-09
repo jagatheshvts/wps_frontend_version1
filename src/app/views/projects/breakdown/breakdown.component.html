@@ -57,27 +57,27 @@
                                 <span class="material-icons disabled" *ngIf="slCurrIndex == 0">navigate_before</span>
                             </div>
                             <div class="col-md-5" style="padding: 0px;">
-                                <h4 class="topheadshot headermargin no-margin semi-letter-spacing">{{selectedSceneList.scene_heading.numbering}}.{{selectedSlugline.slugline_heading.numbering}} &nbsp; {{selectedSlugline.slugline_heading.content.en}} </h4>
-                                <!-- <h4 class="topheadshot headermargin no-margin">{{selectedSceneList.scene_heading.numbering}}.{{selectedSlugline.slugline_heading.numbering}} &nbsp; {{selectedSlugline.slugline_heading.context.en}} &nbsp; {{selectedSlugline.slugline_heading.setting.en}} &nbsp; {{selectedSlugline.slugline_heading.sequence.en}}</h4> -->
+                                <h4 class="topheadshot headermargin_breakDown no-margin semi-letter-spacing">{{selectedSceneList.scene_heading.numbering}}.{{selectedSlugline.slugline_heading.numbering}} &nbsp; {{selectedSlugline.slugline_heading.content.en}} </h4>
+                                <!-- <h4 class="topheadshot headermargin_breakDown no-margin">{{selectedSceneList.scene_heading.numbering}}.{{selectedSlugline.slugline_heading.numbering}} &nbsp; {{selectedSlugline.slugline_heading.context.en}} &nbsp; {{selectedSlugline.slugline_heading.setting.en}} &nbsp; {{selectedSlugline.slugline_heading.sequence.en}}</h4> -->
                                 <span class="text-italic text-capitalize font-12 semi-letter-spacing text-grey-dark text-truncate" style="max-width: 400px;">{{selectedSluglineSynopsis}}</span>
                             </div>
                             <div class="col-md-2" style="display: flex;">
                                 <span class="material-icons" style="font-size: 18px; padding: 2px 4px 0px 0px;">location_on</span>
                                 <!-- <h4 *ngIf='selectedSlugline.shootloctaion != ""' class = "hidden-style" (click)="openFormModal(selectedSlugline)">{{selectedSlugline.shootloctaion}}</h4> -->
-                                <!-- <h4  class="asslocation topheadshot headermargin" (click)="openFormModal(selectedSlugline)">Assign Location</h4> -->
+                                <!-- <h4  class="asslocation topheadshot headermargin_breakDown" (click)="openFormModal(selectedSlugline)">Assign Location</h4> -->
                                 <div *ngIf='selectedSlugline.slugline_locations[0]' class="topheadshot" (click)="openFormModal(selectedSceneList.scene_id,selectedSlugline, j)">
                                     <span class="full-width pull-left">{{selectedSlugline.slugline_locations[0]}}</span>
                                     <span class="full-width pull-left blue-txt text-xs" *ngIf="selectedSlugline.slugline_locations.length > 1" matTooltip="{{selectedSlugline.slugline_locations}}">+{{selectedSlugline.slugline_locations.length - 1}} more</span>
                                 </div>
 
-                                <h4 *ngIf='!selectedSlugline.slugline_locations[0]' class="asslocation topheadshot headermargin" (click)="openFormModal(selectedSceneList.scene_id,selectedSlugline, j)">Assign Location</h4>
+                                <h4 *ngIf='!selectedSlugline.slugline_locations[0]' class="asslocation topheadshot headermargin_breakDown" (click)="openFormModal(selectedSceneList.scene_id,selectedSlugline, j)">Assign Location</h4>
                             </div>
                             <div class="col-md-1">
-                                <h4 class="topheadshot headermargin">{{linescountroundvalue}} - {{linessum}}/{{linedena}}</h4>
+                                <h4 class="topheadshot headermargin_breakDown">{{linescountroundvalue}} - {{linessum}}/{{linedena}}</h4>
                             </div>
                             <div class="col-md-2" style="margin-top: -4px;">
                                 <!-- <div style="margin-top: -6px; float: left;"> -->
-                                  <button type="button" id = "html-content" (mouseup)="showBreakdown($event)" class="butcss3 headermargin" 
+                                  <button type="button" id = "html-content"*ngIf="(this.projectSharedType == 'SharedProject' && this.projectMenuType == 'Write' ) || !this.projectSharedType" (mouseup)="showBreakdown($event)" class="butcss3 headermargin_breakDown" 
                                   style="margin-right: 7px;"
                                     >Breakdown</button>
                                     <!-- DOWNLOAD EXCEL OPTION -- WORKING CODE [MOVED TO BREAKDOWN SUMMARY] -->
@@ -201,8 +201,12 @@
                                         <!--<input type="text" [value]="20" style="width: 28px;
                                                          border-radius: 10px 10px 10px 10px;
                                                          height: 18px; margin-left: 62px; text-align: center;">-->
-                                        <span class="material-icons" *ngIf="cast.isBreakdownCharacter" style="font-size: 18px; padding: 2px 10px 0px 0px; float:right;" (click)="openDeleteDialog(deleteCharecterTemplate)">delete</span>
-                                        <span class="material-icons disabled disabledIcon" *ngIf="!cast.isBreakdownCharacter" matTooltip="Not Allowed for Default Characters!" style="font-size: 18px; padding: 2px 10px 0px 0px; float:right;">delete</span>
+                                        <ng-container *ngIf="(this.projectSharedType == 'SharedProject' && this.projectMenuType == 'Write' ) || !this.projectSharedType">
+
+                                            <span class="material-icons"  *ngIf="cast.isBreakdownCharacter" style="font-size: 18px; padding: 2px 10px 0px 0px; float:right;" (click)="openDeleteDialog(deleteCharecterTemplate)">delete</span>
+    
+                                            <span class="material-icons disabled disabledIcon" *ngIf="!cast.isBreakdownCharacter" matTooltip="Not Allowed for Default Characters!" style="font-size: 18px; padding: 2px 10px 0px 0px; float:right;">delete</span>
+                                        </ng-container>
 
                                         <!-- <ng-template #deleteCharacterTemplate>
                                             <div class="modal-header"><h2>Do you wish to remove character - {{cast.character}}?</h2></div>
@@ -242,7 +246,7 @@
                                             <div *ngFor= "let taggedList of elementsList | keyvalue">
                                                     <mat-accordion  *ngIf="taggedList.value.length != 0" (click)="slideup(show)"  >
                                                         <mat-expansion-panel >
-                                                                    <mat-expansion-panel-header   >
+                                                                    <mat-expansion-panel-header  class="mat-expansion-panel-header-breakdown" >
                                                                         <mat-panel-title >
                                                                             <ul >
                                                                                 {{taggedList.key}}
@@ -259,7 +263,7 @@
                                                                             <!--<input type="text" [value]="20" style="width: 27px;
                                                                             border-radius: 10px 10px 10px 10px;
                                                                             height: 18px; margin-left: 108px;text-align: center;"> -->
-                                                                            <span class="material-icons" style="font-size: 18px; padding: 2px 10px 0px 0px; float:right;" (click)="openDeleteDialog(deleteElementTemplate)" >delete</span>
+                                                                            <span  *ngIf="(this.projectSharedType == 'SharedProject' && this.projectMenuType == 'Write' ) || !this.projectSharedType" class="material-icons" style="font-size: 18px; padding: 2px 10px 0px 0px; float:right;" (click)="openDeleteDialog(deleteElementTemplate)" >delete</span>
                                                                             
                                                                             <!-- <ng-template #deleteElementTemplate>
                                                                                 <div class="modal-header"><h2>Do you wish to remove breakdown element - {{taggedText}}?</h2></div>

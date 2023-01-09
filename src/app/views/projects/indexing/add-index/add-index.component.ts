@@ -16,6 +16,9 @@ export class AddIndexComponent implements OnInit {
   @Input() sceneList : any;
   @Input() constSceneNumber : any;
   @Input() constSlugNumber : any;
+  @Input() actionType : any;
+  @Input() editSlugline : any;
+  @Input() decryptSynopsis : any;
   submitted = false;
   hidebtn = false;
   addCard : FormGroup
@@ -100,7 +103,7 @@ export class AddIndexComponent implements OnInit {
     }
     console.log("Printing final testing output",this.finalContent)
 
-    if((this.constSceneNumber == '' || this.constSceneNumber == null || this.constSceneNumber == undefined )&& (this.constSlugNumber == '' || this.constSlugNumber == null || this.constSlugNumber == undefined)){
+    if((this.constSceneNumber == '' || this.constSceneNumber == null || this.constSceneNumber == undefined )&& (this.constSlugNumber == '' || this.constSlugNumber == null || this.constSlugNumber == undefined) && !this.actionType){
       this.addCard = this.builder.group({
         sceneCardNumber : ['',[Validators.required]],
         sluglineCardNumber : ['',[Validators.required]],
@@ -109,7 +112,7 @@ export class AddIndexComponent implements OnInit {
         sluglineLocations : ['morning',[Validators.required]],
         slugline_Synopsis : ['' , [Validators.required]]
       })
-    }else if(this.constSceneNumber && this.constSlugNumber){
+    }else if(this.constSceneNumber && this.constSlugNumber  && !this.actionType){
       this.addCard = this.builder.group({
         sceneCardNumber : [this.constSceneNumber.toString(),[Validators.required]],
         sluglineCardNumber : [this.constSlugNumber.toString(),[Validators.required]],
@@ -119,6 +122,19 @@ export class AddIndexComponent implements OnInit {
         slugline_Synopsis : ['' , [Validators.required]]
       })
       this.sceneChange();
+    }else if( this.actionType == "Edit"){
+      this.addCard = this.builder.group({
+        sceneCardNumber : [this.editSlugline.sceneNo.toString(),[Validators.required]],
+        sluglineCardNumber : [this.editSlugline.slugline_heading.numbering.toString(),[Validators.required]],
+        sluglineType : [this.editSlugline.slugline_heading.context.en,[Validators.required]],
+        sluglineHeading : [this.editSlugline.slugline_heading.setting.en,[Validators.required]],
+        sluglineLocations : [this.editSlugline.slugline_heading.sequence.en,[Validators.required]],
+        slugline_Synopsis : [this.decryptSynopsis , [Validators.required]],
+        sluglineSaveType : "Update"
+      })
+      this.sceneChange();
+      this.addCard.controls['sceneCardNumber'].disable();
+      this.addCard.controls['sluglineCardNumber'].disable();
     }
   }
 
@@ -148,6 +164,12 @@ export class AddIndexComponent implements OnInit {
   ];
 
   locations = [
+    {
+      value : 5, name:'Day',content : 'day' 
+    },
+    {
+      value : 6, name:'Night',content : 'night' 
+    },
     {
       value : 1, name:'Morning',content : 'morning' 
     },
@@ -201,7 +223,6 @@ export class AddIndexComponent implements OnInit {
   cardData(){
     this.addCard.value.category = this.slugCategory;
     console.log("Printing values",this.addCard.value)
-    // console.log("printing content values",)
     // return false;
     this.submitted =  true;
     if(this.addCard.invalid){

@@ -27,7 +27,8 @@ export class LoginComponent implements OnInit {
         private router: Router,
         private authService: AuthService,
         private toastr: ToastrService,
-        private datepipe:DatePipe
+        private datepipe:DatePipe,
+        private getUrlData : ActivatedRoute
     ) {
         router.events
             .subscribe((event: NavigationStart) => {
@@ -40,14 +41,14 @@ export class LoginComponent implements OnInit {
     }
 
     ngOnInit() {
-
+        var alreadyRegisterEmail = undefined;
         let InpArr = [1, 2, 11, 5, 203, 3, 40, 4, 51, 6, 61, 786, 7];
         console.log("Printing Array Sort Input:", InpArr);
 
         let OutRes = InpArr.sort((a, b) => b - a);
         this.login_Email=localStorage.getItem('Login_Email')
         console.log("Printing Array Sort Output:", OutRes);
-
+       
         this.form = this.formBuilder.group({
             username: ['', [Validators.required, Validators.email]],
             //username: ['', [Validators.required]],
@@ -65,6 +66,7 @@ export class LoginComponent implements OnInit {
         }
         // get return url from route parameters or default to '/'
         this.returnUrl = this.route.snapshot.queryParams['returnUrl'] || 'projects';
+       
     }
 
     // convenience getter for easy access to form fields
@@ -147,7 +149,7 @@ export class LoginComponent implements OnInit {
             .pipe(first())
             .subscribe(
                 data => {
-                    console.log("this is my reference",data)
+                    // console.log("this is my reference",data)
                     if(data.user.account_type=='individual'){
                         this.toastr.success('Successfully Logging...', 'Login success!', { timeOut: 3000, closeButton: true, progressBar: true });
                         // this.router.navigate([this.returnUrl]);

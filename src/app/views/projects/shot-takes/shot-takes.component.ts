@@ -190,7 +190,18 @@ export class ShotTakesComponent  implements OnInit {
     private fb: FormBuilder
   ) {}
 
+  projectSharedType : any;
+  projectMenuType : any;
+
   ngOnInit(): void {
+
+    this.projectSharedType = localStorage.getItem('projectType');
+    if(this.projectSharedType == 'SharedProject' ){
+      
+      var submenu = JSON.parse(localStorage.getItem('projectStatus'))
+      this.projectMenuType = submenu[2].submenuArray[0].subMenuStatus;
+
+    }
     this.TakeForm = new FormGroup({
       // takecontroller: new FormControl("", [Validators.required]),
       memorycontroller: new FormControl("", [Validators.required]),

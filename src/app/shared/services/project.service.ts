@@ -120,8 +120,8 @@ updatebusiness_settings(MainData) {
 
 
     //SHARE A PROJECT VIA NEW USER IN WPS
-    shareProjectNewUser(userId,sharedUser_details){
-        return this.http.post<any>(`${environment.apiUrl}/project/shareProjectNewUser`, {userId : userId ,sharedUser_details:sharedUser_details})
+    shareProjectNewUser(userId, sharedUser_details, documentId, projectId){
+        return this.http.post<any>(`${environment.apiUrl}/project/shareProjectNewUser`, {userId : userId ,sharedUser_details:sharedUser_details, documentId: documentId,projectId:projectId })
         .pipe(map(responseData => {
             //console.log(responseData);
             return responseData;
@@ -636,6 +636,31 @@ updatebusiness_settings(MainData) {
 
     renameDocument(projectId,userId,projectName,documentId){
         return this.http.post<any>(`${environment.apiUrl}/project/renameDocument`,{projectId:projectId,userId:userId,projectName:projectName,documentId:documentId})
+        .pipe(map(result =>{
+            return result;
+        }))
+    }
+
+
+    // REMOVE SHARED USER
+
+    removeProjectSharedUser(removeUserMail, removeUserId, userId, documentId, projectId){
+        return this.http.post<any>(`${environment.apiUrl}/project/removeProjectSharedUser`, {removeUserMail : removeUserMail, removeUserId : removeUserId, userId : userId, documentId: documentId, projectId: projectId})
+        .pipe(map(result =>{
+            return result;
+        }))
+    }
+
+    editSharedProject(userId, menuDetails, documentId, projectId, editSharedProject){
+        // alert("enter")
+        return this.http.post<any>(`${environment.apiUrl}/project/editSharedProject`,{userId: userId, menuDetails: menuDetails, documentId : documentId, projectId: projectId , editSharedProject: editSharedProject})
+        .pipe(map(result =>{
+            return result;
+        }))
+    }
+
+    stopSharingTemp(documentId, sharedUserId, tempStatus){
+        return this.http.post<any>(`${environment.apiUrl}/project/stopSharingTemp`, {documentId : documentId, sharedUserId : sharedUserId, tempStatus : tempStatus})
         .pipe(map(result =>{
             return result;
         }))

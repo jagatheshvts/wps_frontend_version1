@@ -1,4 +1,4 @@
-import { NgModule } from '@angular/core';
+import { NgModule,CUSTOM_ELEMENTS_SCHEMA  } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { AdminLayoutSidebarLargeComponent } from './admin-layout-sidebar-large/admin-layout-sidebar-large.component';
 import { HeaderSidebarLargeComponent } from './admin-layout-sidebar-large/header-sidebar-large/header-sidebar-large.component';
@@ -14,6 +14,7 @@ import { FooterComponent } from '../footer/footer.component';
 import { CustomizerComponent } from '../customizer/customizer.component';
 import { SharedDirectivesModule } from '../../directives/shared-directives.module';
 import { FormsModule } from '@angular/forms';
+// import { MatSlideToggleModule} from '@angular/material/slide-toggle'
 
 const components = [
     HeaderSidebarLargeComponent,
@@ -34,9 +35,13 @@ const components = [
     SharedPipesModule,
     SharedDirectivesModule,
     PerfectScrollbarModule,
-    CommonModule
+    CommonModule,
+    // MatSlideToggleModule
   ],
   declarations: components,
-  exports: components
+  exports: components,
+  // schemas : [
+  //   CUSTOM_ELEMENTS_SCHEMA
+  // ]
 })
 export class LayoutsModule { }

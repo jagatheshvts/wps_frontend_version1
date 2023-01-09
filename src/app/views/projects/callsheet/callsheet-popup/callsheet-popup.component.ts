@@ -126,8 +126,21 @@ export class CallsheetPopupComponentTemp implements OnInit {
   // @Input() firstMealTime: any;
   // @Input() secondMealTime: any;
   // @Input() lastMealTime: any;
-
+  projectSharedType : any;
+  projectMenuType : any;
   ngOnInit(): void {
+
+    this.projectSharedType = localStorage.getItem('projectType')
+    if(this.projectSharedType == 'SharedProject' ){
+      
+      var submenu = JSON.parse(localStorage.getItem('projectStatus'))
+      this.projectMenuType = submenu[2].submenuArray[1].subMenuStatus
+      if(this.projectMenuType == 'Read' || this.projectMenuType == "No"){
+        this.ShowCallSheetView = true
+      }
+    }
+
+
     this.project_id = localStorage.getItem('projectId');
     this.document_id = localStorage.getItem('documentId');
     setTimeout(x => { 

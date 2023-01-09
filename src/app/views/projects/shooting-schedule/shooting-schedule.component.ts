@@ -385,6 +385,12 @@ export class ShootingScheduleComponent implements OnInit {
   // movedParentToChild = false;
   
   drop = async(event: CdkDragDrop<string[]>)=> {
+
+      // alert()
+      if(this.projectSharedType == 'SharedProject' && (this.projectMenuType == 'Read' || this.projectMenuType == 'No' )){
+        // alert(123)
+        return;
+      }
     this.firstDay = '';
     this.lastDay = '';
     this.sluglineNumber = '';
@@ -569,8 +575,20 @@ export class ShootingScheduleComponent implements OnInit {
     console.log('this is shotlist reference',this.UnassignedDays[0].shotlist);
   }
   projectStatusShootingScedule : any;
+  projectSharedType : any;
+  projectMenuType: any
+
   ngOnInit() {
-    this.projectStatusShootingScedule = localStorage.getItem('projectStatus')
+    // this.projectStatusShootingScedule = localStorage.getItem('projectStatus')
+
+    this.projectSharedType = localStorage.getItem('projectType')
+    if(this.projectSharedType == 'SharedProject' ){
+      
+      var submenu = JSON.parse(localStorage.getItem('projectStatus'))
+      this.projectMenuType = submenu[1].submenuArray[2].subMenuStatus
+
+    }
+
 
     this.project_id = localStorage.getItem('projectId');
     this.document_id = localStorage.getItem('documentId');
@@ -680,7 +698,7 @@ export class ShootingScheduleComponent implements OnInit {
     this.businessId = user.id;
     this.projectService.fetchScenes(this.project_id, this.document_id)
       .subscribe(
-        data => {
+        async(data) => {
           console.log("this is shooting schedule reference",data);
           // return
           if (data.success == true) {
@@ -765,9 +783,9 @@ export class ShootingScheduleComponent implements OnInit {
           console.log("this is weeks reference",this.weeks)
           // return
           this.saveShot(this.businessId,this.arr);
-          setTimeout(() => {
+          await setTimeout(async(x) => {
+            await this.findShootingSchedule();
             console.log("Printing enter")
-            this.findShootingSchedule();
           }, 500);
         });
         this.moduleInnerLoading = false;

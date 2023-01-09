@@ -52,7 +52,7 @@ export class AuthService {
     } */
 
     login(email, password) {
-        console.log("this is user value from velu",this.userSubject.value);
+        // console.log("this is user value from velu",this.userSubject.value);
         return this.http.post<any>(`${environment.apiUrl}/auth/loginWithOTP`, { email: email, password: password })
             .pipe(map(responseData => {
                 //console.log(responseData);

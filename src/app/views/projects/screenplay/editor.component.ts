@@ -299,7 +299,7 @@ export class EditorComponent implements OnInit, AfterViewChecked {
   saveScenes(scenesObject: any) {
     //console.log("saveScenes function in editor comp");
     //console.log(this.compscenes, scenesObject);
-    
+      // return
     this.compscenes.forEach((element, index) => {
       //console.log("scenesList :", element.scene_body);
       //console.log("scenesObject :", scenesObject[index].scene_body);
@@ -318,7 +318,8 @@ export class EditorComponent implements OnInit, AfterViewChecked {
       //console.log(scenesObject);
 
     });
-
+    // console.log('increments',scenesObject)
+    // return 
     //   this.scenesList = scenesObject;
     const user = this.authService.userValue;
     let projectId = this.project_id;

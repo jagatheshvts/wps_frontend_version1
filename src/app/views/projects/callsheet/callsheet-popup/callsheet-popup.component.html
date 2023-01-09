@@ -8,7 +8,7 @@
                             <h2 class="no-margin">Call Sheet <b class="addDate"> {{AssignedData.id}} </b> </h2>
                         </div>
                         <div class="col-md-6">
-                            <mat-form-field class="text-center ">
+                            <mat-form-field *ngIf="(this.projectSharedType == 'SharedProject' && this.projectMenuType == 'Write' ) || !this.projectSharedType" class="text-center ">
                                 <mat-select placeholder="Call Sheet Type..." [(ngModel)]="AssignedData.callSheetType" (selectionChange)="updateCallSheetType($event.value, AssignedData.id)">
                                   <mat-option *ngFor="let m_callsheet of callSheetDetails" [value]="m_callsheet.M_callSheetType">
                                     {{m_callsheet.callSheetName}}
@@ -24,7 +24,7 @@
                 <div class="container">
                     <div class="row">
                         <div class="col-md-6 ">
-                             <mat-form-field  class="pull-right ">
+                             <mat-form-field *ngIf="(this.projectSharedType == 'SharedProject' && this.projectMenuType == 'Write' ) || !this.projectSharedType" class="pull-right ">
                                 <input matInput [matDatepicker]="picker" placeholder="Choose a date"
                                  (dateInput)="onDate($event.value,AssignedData.id)" [value]="AssignedData.date" readonly>
                                  <!-- <mat-hint>MM/YYYY</mat-hint> -->
@@ -34,14 +34,16 @@
                             <!-- <p>Linked List</p> -->
                         </div>
                         <div class="col-md-6">
-                            <button type="button" id="html-content" class="butcss3 headermargin letter-spacing-full border-radius-3 custom-spacing" (click)="ShowCallSheet(true)" title="View Call Sheet" *ngIf="!ShowCallSheetView">
-                                <!-- <i class="i-Eye iconcss"></i> -->
-                                View Call Sheet
-                            </button>
-                            <button type="button" class="butcss3 headermargin letter-spacing-full border-radius-3 custom-spacing" (click)="ShowCallSheet(false)" title="Call Sheet Entries" *ngIf="ShowCallSheetView" >
-                                <!-- <i class="i-Eye iconcss"></i> -->
-                                Call Sheet Entries
-                            </button>
+                            <ng-container *ngIf="(this.projectSharedType == 'SharedProject' && this.projectMenuType == 'Write' ) || !this.projectSharedType">
+                                <button type="button" id="html-content" class="butcss3 headermargin letter-spacing-full border-radius-3 custom-spacing"  (click)="ShowCallSheet(true)" title="View Call Sheet" *ngIf="!ShowCallSheetView">
+                                    <!-- <i class="i-Eye iconcss"></i> -->
+                                    View Call Sheet
+                                </button>
+                                <button type="button" class="butcss3 headermargin letter-spacing-full border-radius-3 custom-spacing" (click)="ShowCallSheet(false)" title="Call Sheet Entries" *ngIf="ShowCallSheetView" >
+                                    <!-- <i class="i-Eye iconcss"></i> -->
+                                    Call Sheet Entries
+                                </button>
+                            </ng-container>
                             
                             <mat-icon (click)="PrintCallSheet('PrintCallSheetTemplate')" title="Print Call Sheet" class="mat-icon notranslate material-icons mat-icon-no-color text-grey-dark custom-position cursor-pointer" >print</mat-icon>
                         </div>

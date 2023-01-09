@@ -124,7 +124,7 @@
                   <h2>Write</h2>
                 </div>
 
-                <div class="col-md-12" *ngIf="project.write" >
+                <div class="col-md-12"  >
                   <div class="card0 color09" style="width: inherit;" (click)="ProjectWritedocument(project._id, project)">
                     <div  class="circle">
                       <i  class="i-Pen-5"></i>
@@ -134,7 +134,8 @@
                     </div>
                   </div>
                 </div>
-                <div class="col-md-12" *ngIf="!project.write" matTooltip="Access Denied" >
+
+                <!-- <div class="col-md-12" *ngIf="!project.write" matTooltip="Access Denied" >
                   <div class="card0_disabled color15" style="width: inherit;" >
                     <div  class="circle_disabled">
                       <i  class="i-Pen-5"></i>
@@ -143,7 +144,7 @@
                       <h4 class="">Manage Scripts</h4>
                     </div>
                   </div>
-                </div>
+                </div> -->
               </div>
             </div>
 
@@ -158,7 +159,7 @@
 
                   <div class="row" style="text-align: center;">
                     <!-- Breakdowns -->
-                    <div class="col-md-3" *ngIf="project.plan" (click)="Breakdowndocument(project._id, project)">
+                    <div class="col-md-3"  (click)="Breakdowndocument(project._id, project)">
                       <div class="card0 color02" style="width: inherit;">
                         <div class="circle">
                           <i class="i-File-CSV"></i>
@@ -169,7 +170,7 @@
                       </div>
                     </div>
 
-                    <div class="col-md-3" *ngIf="!project.plan" matTooltip="Access Denied">
+                    <!-- <div class="col-md-3" *ngIf="!project.plan" matTooltip="Access Denied">
                       <div class="card0_disabled color15" style="width: inherit;">
                         <div class="circle_disabled">
                           <i class="i-File-CSV"></i>
@@ -178,9 +179,9 @@
                           <h4 class="" >Breakdowns</h4>
                         </div>
                       </div>
-                    </div>
+                    </div> -->
                     <!-- Shootlisting -->
-                    <div class="col-md-3" *ngIf="project.plan" (click)="Shotlisting(project._id, project)">
+                    <div class="col-md-3"  (click)="Shotlisting(project._id, project)">
                       <div  class="card0 color02" style="width: inherit;" >
                         <div class="circle">
                           <i class="i-Folders"></i>
@@ -190,7 +191,8 @@
                         </div>
                       </div>
                     </div>
-                    <div class="col-md-3" *ngIf="!project.plan" matTooltip="Access Denied">
+                    
+                    <!-- <div class="col-md-3" *ngIf="!project.plan" matTooltip="Access Denied">
                       <div  class="card0_disabled color15" style="width: inherit;" >
                         <div class="circle_disabled">
                           <i class="i-Folders"></i>
@@ -199,9 +201,9 @@
                           <h4 class="">Shot listing</h4>
                         </div>
                       </div>
-                    </div>
+                    </div> -->
                     <!-- Shooting schedule -->
-                    <div class="col-md-3" *ngIf="project.plan" (click)="Shootschedule(project._id, project)">
+                    <div class="col-md-3"  (click)="Shootschedule(project._id, project)">
                       <div class="card0 color03" style="width: inherit;" >
                         <div class="circle">
                           <i class="i-Receipt-3"></i>
@@ -211,7 +213,7 @@
                         </div>
                       </div>
                     </div>
-                    <div class="col-md-3" *ngIf="!project.plan" matTooltip="Access Denied" >
+                    <!-- <div class="col-md-3" *ngIf="!project.plan" matTooltip="Access Denied" >
                       <div class="card0_disabled color15" style="width: inherit;" >
                         <div class="circle_disabled">
                           <i class="i-Receipt-3"></i>
@@ -220,9 +222,9 @@
                           <h4 class="">Shoot schedule</h4>
                         </div>
                       </div>
-                    </div>
+                    </div> -->
                     <!-- Indexing -->
-                    <div class="col-md-3" *ngIf="project.write" (click)="indexing(project._id,project)">
+                    <div class="col-md-3"  (click)="indexing(project._id,project)">
                       <div class="card0 color04" style="width: inherit;" >
                         <div class="circle">
                           <i class="i-Folders"></i>
@@ -232,7 +234,7 @@
                         </div>
                       </div>
                     </div>
-                    <div class="col-md-3" *ngIf="!project.write" matTooltip="Access Denied">
+                    <!-- <div class="col-md-3" *ngIf="!project.write" matTooltip="Access Denied">
                       <div class="card0_disabled color15" style="width: inherit;" >
                         <div class="circle_disabled">
                           <i class="i-Folders"></i>
@@ -241,7 +243,7 @@
                           <h4 class="">Indexing</h4>
                         </div>
                       </div>
-                    </div>
+                    </div> -->
                   </div>
                   </div>
                 </div>

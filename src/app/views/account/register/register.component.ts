@@ -27,7 +27,8 @@ export class RegisterComponent implements OnInit {
         private router: Router,
         private accountService: AccountService,
         private toastr: ToastrService,
-        private model : NgbModal
+        private model : NgbModal,
+        private getUrlData : ActivatedRoute
     ) { }
 
     showDiv = {
@@ -80,7 +81,13 @@ export class RegisterComponent implements OnInit {
         // this.toggle = !this.toggle;
     }
 
+    alreadyRegisterEmail = undefined;
+    
     ngOnInit() {
+        this.alreadyRegisterEmail = undefined;
+        this.getUrlData.paramMap.subscribe(emailData =>{
+            this.alreadyRegisterEmail = emailData.get('registerEmail')
+        })
 
         this.login_Email=localStorage.getItem('Login_Email')
         this.form = this.formBuilder.group({
@@ -106,6 +113,14 @@ export class RegisterComponent implements OnInit {
         // get return url from route parameters or default to '/'
         // console.log("Printing url",this.route.snapshot.queryParams['returnUrl'])
         this.returnUrl = this.route.snapshot.queryParams['returnUrl'] || '';
+
+        if(this.alreadyRegisterEmail){
+            this.form.patchValue({
+                email:this.alreadyRegisterEmail
+            })
+            this.form.controls['email'].disable();
+            console.log("getting a email value")       
+         }
     }
 
     // convenience getter for easy access to form fields
@@ -115,13 +130,18 @@ export class RegisterComponent implements OnInit {
       debugger
         this.submitted = true;
         this.form.get("business_name").disable();
+        // console.log('this.form.value',this.form.value);
+        // console.log('this.form.value',this.form.value.email);
         // stop here if form is invalid
         if (this.form.invalid) {
             return;
         }
-
+        if(this.alreadyRegisterEmail){
+            this.form.value['email'] = this.alreadyRegisterEmail; 
+        }
+        console.log("getting form value",this.form.value)
+        // return
         this.loading = true;
-        //console.log(this.form.value);
         this.accountService.register(this.form.value)
             .subscribe(
                 data => {

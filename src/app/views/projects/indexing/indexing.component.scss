@@ -19,14 +19,24 @@
   /* min-width: 600px;
   max-width: 900px; */
 }
-.text-truncate-1 {
+.text-truncate-1-sluglineIndex {
   display: inline-block;
   max-width: 400px;
-  white-space: nowrap;
+  // white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.syniopsis-1 {
+
+.synopsis_slugline_index{
+  line-height: 1em !important;
+  height: 3em !important;
+}
+.heading_slugline_index{
+  line-height: 1em !important;
+  height: 2em !important;
+}
+
+.syniopsis-1-sluglineIndex {
   text-transform: capitalize;
   font-style: italic;
   width: 100%;
@@ -50,7 +60,7 @@
 }
 .fnt-fly{
   font-family: sans-serif;
-  color: #70657B;
+  color: #111112;
 }
 .close {
   position: absolute;
@@ -297,4 +307,8 @@ background-color: #0095fc;
 ::-webkit-scrollbar-thumb:hover {
   // background: #555; 
   background: #888; 
+}
+
+.fnt_color_indexing{
+  color: #111112 !important;
 }

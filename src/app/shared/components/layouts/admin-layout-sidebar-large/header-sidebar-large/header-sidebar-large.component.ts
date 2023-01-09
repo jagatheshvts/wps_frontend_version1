@@ -3,6 +3,7 @@ import { NavigationService } from '../../../../services/navigation.service';
 import { SearchService } from '../../../../services/search.service';
 import { AuthService } from '../../../../services/auth.service';
 import { User } from '@app/shared/models/user';
+// import { DarkModeService } from 'angular-dark-mode';
 
 @Component({
   selector: 'app-header-sidebar-large',
@@ -17,7 +18,8 @@ export class HeaderSidebarLargeComponent implements OnInit {
     constructor(
       private navService: NavigationService,
       public searchService: SearchService,
-      private authService: AuthService
+      private authService: AuthService,
+      // public darkMode : DarkModeService
     ) {
       this.userData = authService.userValue;
       this.notifications = [
@@ -97,5 +99,7 @@ export class HeaderSidebarLargeComponent implements OnInit {
     signout() {
       this.authService.logout();
     }
-
+    // darkModewps(){
+    //   this.darkMode.toggle();
+    // }
 }

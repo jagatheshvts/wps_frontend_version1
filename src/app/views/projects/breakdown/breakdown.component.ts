@@ -127,7 +127,8 @@ export class BreakdownComponent implements OnInit {
   _serviceData: any[];
   loading = false;
   scenelistarr: any;
-
+  projectSharedType : any;
+  projectMenuType
   popupOpened: boolean = false;
 
   scenesList: any=[];
@@ -143,8 +144,16 @@ export class BreakdownComponent implements OnInit {
   // Scenes: any = [];
   page:any;
   ngOnInit() {
-    // this.project_id = "5f70c1a22712e3252e8190be";
-    // this.document_id = "5f90df22e208ec2826f14df0";
+    
+    this.projectSharedType = localStorage.getItem('projectType')
+    if(this.projectSharedType == 'SharedProject' ){
+      
+      var submenu = JSON.parse(localStorage.getItem('projectStatus'))
+      this.projectMenuType = submenu[1].submenuArray[0].subMenuStatus
+
+    }
+
+
     this.project_id = localStorage.getItem('projectId');
     this.document_id = localStorage.getItem('documentId');
     setTimeout(x => { 
@@ -169,8 +178,6 @@ export class BreakdownComponent implements OnInit {
     this.navigationService.publishNavigationChange(this.project_id, this.document_id);
     
 
-    // alert('Onload Works!!');
-    // console.log(document.getElementById("0272abdb-463c-4600-80d0-4626a69d3fae"));
 
   }
 
@@ -307,14 +314,9 @@ export class BreakdownComponent implements OnInit {
 
   GetBreakdownData() {
     const user = this.authService.userValue;
-    let businessId = user.id;
-    // let businessId ='5f65f1dbd07bec2f09f10ac3';  
+    let businessId = user.id; 
     console.log(businessId);
-    //let businessId ='Test17Oct2020';
-    //"5f70c1a22712e3252e8190be", "5f7acfd016b3442212751351"
-    //this.BreakdownService.FetchSceneNameList("5f70c1a22712e3252e8190be", "5f90df22e208ec2826f14df0", businessId)
     this.BreakdownService.FetchSceneNameList(this.project_id, this.document_id)
-      // this.BreakdownService.FetchSceneNameList("5f72d12c758caa01ed17a35e", "5f87eaf8ae92932dd807e7e7", businessId)
       .subscribe(
         data => {
           console.log('GetBreakdownData', data);
@@ -379,7 +381,7 @@ export class BreakdownComponent implements OnInit {
               else{
                 this.selectedSluglineIndex = 0;
               } 
-              
+              console.log("getting a slugline listing dates",this.sluglinesList)
               this.selectedSlugline = this.sluglinesList[this.selectedSluglineIndex];//Assign first slugline
               console.log("this is locations adding",this.selectedSlugline)
               this.slCurrIndex = this.selectedSluglineIndex;
@@ -1280,6 +1282,13 @@ export class BreakdownComponent implements OnInit {
   }
 
   createTaggingSelector(range, sceneElement, id, type) {
+
+
+    // alert()
+    if(this.projectSharedType == 'SharedProject' && (this.projectMenuType == 'Read' || this.projectMenuType == 'No' )){
+      // alert(123)
+      return;
+    }
     console.log(range, sceneElement, id, type);
     sceneElement.id = id;
     if (this.popupOpened) {
@@ -1683,7 +1692,11 @@ export class BreakdownComponent implements OnInit {
   }
 
   showSelectedText(event: MouseEvent) {
-
+    // return;
+    if(this.projectSharedType == 'SharedProject' && (this.projectMenuType == 'Read' || this.projectMenuType == 'No' )){
+      // alert(123)
+      return;
+    }
     var text = "";
     if (event.detail > 1) {
       event.preventDefault();
@@ -1858,6 +1871,11 @@ export class BreakdownComponent implements OnInit {
   } */
 
   openFormModal(sceneId, sluglineId) {
+    console.log("ENyer the data")
+    if(this.projectSharedType == 'SharedProject' && (this.projectMenuType == 'Read' || this.projectMenuType == 'No' )){
+      // alert(123)
+      return;
+    }
     // console.log(this.scenelistarr);
      var index = [];
      var preLoc =  this.selectedSlugline.slugline_locations;

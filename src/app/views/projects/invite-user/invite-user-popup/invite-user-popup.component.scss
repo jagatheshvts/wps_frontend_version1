@@ -21,6 +21,12 @@
     height: 500px !important;
     overflow-y: scroll !important;
 }
+.inviteType_margin{
+    // margin-top: 25px;
+    gap: 10px !important;
+    height: 500px !important;
+    overflow-y: scroll !important;
+}
 // .mat-checkbox-checked.mat-accent .mat-checkbox-background{
 //     background-color: #0095fc !important;
 // }
@@ -49,6 +55,7 @@
     border: none;
     outline: none;
     height: 34px;
+    border-radius: 3px 3px 3px 3px !important;
 }  
 
 .cancel:hover{
@@ -56,9 +63,9 @@
     // content: 'mini';
 }
 
-.button_Content{
-    text-transform: uppercase !important;
-}
+// .button_Content{
+//     text-transform: uppercase !important;
+// }
 
 .invite_card_label{
     font-family: sans-serif;
@@ -109,14 +116,14 @@
 
 
 
-  ::ng-deep .mat-checkbox-checked.mat-accent .mat-checkbox-background {
-    background-color: #0095fc !important;
-  }
+    ::ng-deep .mat-checkbox-checked.mat-accent .mat-checkbox-background {
+        background-color: #0095fc !important;
+    }
   
 
-  ::ng-deep .mat-radio-button.mat-accent .mat-radio-inner-circle {
-    background-color: #0095fc!important;   /*inner circle color change*/
-  }
+    ::ng-deep .mat-radio-button.mat-accent .mat-radio-inner-circle {
+        background-color: #0095fc!important;   /*inner circle color change*/
+    }
     ::ng-deep.mat-radio-button.mat-accent.mat-radio-checked .mat-radio-outer-circle {
         border-color:#0095fc!important; /*outer ring color change*/
     }
@@ -130,8 +137,26 @@
         border-color:  #b7b0b0 !important;
     }
 
-   
 
+    // ::ng-deep .mat-slide-toggle .mat-accent .mat-checked .mat-slide-toggle-label .mat-slide-toggle-bar{
+    //     // border-color:  #b7b0b0 !important;
+    //     background-color: rgb(81, 175, 81) !important;
+    // }
+    
+    // ::ng-deep .mat-slide-toggle .mat-accent .mat-checked .mat-slide-toggle-bar .mat-slide-toggle-thumb{
+    //     // border-color:  #b7b0b0 !important;
+    //     // background-color: rgb(81, 175, 81);
+    //     background-color: green !important;
+    // }
+   
+  ::ng-deep .mat-slide-toggle.mat-checked:not(.mat-disabled) .mat-slide-toggle-thumb {
+    background-color: green; /*replace with your color*/
+      
+  }
+  ::ng-deep .mat-slide-toggle.mat-checked:not(.mat-disabled) .mat-slide-toggle-bar {
+    // background-color: skyblue;  /*replace with your color*/
+    background-color: rgb(81, 175, 81) !important;
+}
 // ::ng-deep .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-outer-circle, .mat-radio-outer-circle {
 //     border-color: #0095fc !important;
 //     /* Sets outer circle & click effect color */
@@ -144,3 +169,119 @@
     overflow: hidden !important;
     text-overflow: ellipsis !important;
 }
+
+
+
+// POPUP ENTER POPUP
+::ng-deep { .cdk-global-overlay-wrapper, .cdk-overlay-container { 
+    z-index: 99999!important; 
+  } }
+
+
+
+
+  .info-wrapper-shared_user {
+    // @include elevation();
+    box-shadow:
+    0 3px 1px -2px rgba(0,0,0,.2),
+    0 2px 2px 0 rgba(0,0,0,.14),
+    0 1px 5px 0 rgba(0,0,0,.12);
+    // padding: 16px;
+    background: white;
+    // max-width: 160px;
+    // line-height: 28px;
+  }
+
+  .background_shareduser{
+    // background-color: #0095fc !important;
+    width: 250px !important;
+  }
+  .background_shareduser_color{
+    background-color: #0082fe !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+  }
+
+
+
+  .color_document_shared_user{
+    color: white !important;
+    text-align: center !important;
+  }
+
+  .body_document_shared{
+    gap: 6px;
+  }
+
+  .bg_color_shatre{
+    color: #777777 !important;
+    font-weight: normal;
+    text-align: center;
+
+  }
+
+
+  .btn_secondry_document{
+    border: none !important;
+    outline: none !important;
+    background: #c1c1c1 !important;
+    color: white !important;
+    // background-color: #a8b5bf;
+  }
+  
+
+  .center_bg_data{
+    text-align: center !important;
+  }
+
+  .centerEditOption{
+    justify-content: center !important;
+    display: flex !important;
+  }
+  .centerEditOptionFirst{
+    justify-content: center !important;
+    display: flex !important;
+  }
+
+  .inviteuser_popup_p{
+    margin-bottom: 0 !important;
+    padding: 0 !important;
+    text-align: center !important;
+  }
+
+
+
+ .removeButton_inviteUser{
+  color: red !important;
+  border: 1px solid red !important;
+  background-color: white !important;
+ }
+
+ .removeButton_inviteUser:hover{
+  color: white !important;
+  // background-color: ee3535d !important;
+  background: #ee3535 !important;
+
+ }
+
+
+ .editbutton_inviteUser:hover{
+  // padding: 8px 20px 8px 20px;
+  background-color: #0095fc !important;
+  // outline: none;
+  // border: none;
+  // border-radius: 4px;
+  // width: max-content;
+  color: white;
+ }
+ .editbutton_inviteUser{
+  padding: 8px 20px 8px 20px;
+  background-color: white !important;
+  outline: none;
+  border: none;
+  border-radius: 4px;
+  width: max-content;
+  color: #0082fe;
+  border: 1px solid  #0082fe;
+ }

@@ -172,7 +172,7 @@ export class StoryeditorComponent {
   static SluglineTypes = ['INT.', 'EXT.', "INT/EXT.", "EXT/INT."];
   static Transitions = ["Cut to:", "Fade in:", "Fade out.", "Fade to:", "Fade out", "Fade to:", "Dissolve to:", "Back to:", "Match cut to:", "Jump cut to:", "Fade to black."];
   //static TimesOfDay = ['day', 'night', 'dawn', 'sunrise', 'morning','afternoon', 'noon', 'dusk', 'sunset', 'evening', 'twilight', 'midnight', 'this moment', 'that moment', 'moments later', 'later', 'continuous', 'same time', 'immediately after','the next day', 'later that day', 'same day','late night', 'same night', 'same morning','late afternoon', 'same afternoon', 'high noon', 'same evening', 'later that evening', 'late evening','later that night', 'late night'];
-  static TimesOfDay = ['morning', 'afternoon', 'evening', 'night', 'midnight'];
+  static TimesOfDay = ['day','morning', 'afternoon', 'evening', 'night', 'midnight'];
   static CharAp = ['(V.O.)', '(O.S.)', '(O.C.)', '(SUBTITLE)', "(CONT'D)"];
   static ListsDayTime = {
     listDay: [
@@ -221,8 +221,6 @@ export class StoryeditorComponent {
   }
 
   ngOnInit() {
-    //this.project_id = localStorage.getItem('projectId');
-    //this.document_id = localStorage.getItem('documentId');
 
     this.Activatedroute.paramMap.subscribe(params => {
       this.project_id = params.get('project_id');
@@ -233,21 +231,9 @@ export class StoryeditorComponent {
     var docId = localStorage.getItem('documentId');
     
     this.fetchDocumentById();
-    // this.project_id = proId;
-    // this.document_id = docId
-    // alert("Enterd")
+
     this.navigationService.publishNavigationChange(this.project_id, this.document_id);
 
-    /*var encrypted = this.EncryptService.set(environment.wpsEncryptKey, 'password@123456');
-    var decrypted = this.EncryptService.get(environment.wpsEncryptKey, encrypted);
-
-   //console.log('Encrypted :' + encrypted);
-   //console.log('Encrypted :' + decrypted);*/
-
-    // interval(30000).subscribe(x => {
-      // this.saveScenes();
-    // }); 
-    // //console.log("this is hari finding qill editpor",this.quillediter)
    console.log("Editor Content Second Line",this.editorContent)
   }
   ngAfterViewInit(){
@@ -725,9 +711,11 @@ export class StoryeditorComponent {
     // //console.log("Printing documentLockStatus: ",this.documentLockStatus);
     //quill.setSelection(999999);
     this.moduleInnerLoading = true;
-    var projectView = JSON.parse(localStorage.getItem('projectStatus'))
+    if(localStorage.getItem('projectType') == "SharedProject"){
+      var projectView = JSON.parse(localStorage.getItem('projectStatus'))
+    }
     console.log("getting name at teh local storage0",projectView)
-    // if(!projectView || projectView[0].submenuArray[0].subMenuStatus == "Write"){
+    if(!projectView || projectView[0].submenuArray[0].subMenuStatus == "Write"){
 
       setTimeout(() => {
         if(this.documentLockStatus == "locked"){
@@ -740,13 +728,13 @@ export class StoryeditorComponent {
         this.moduleInnerLoading = false;
       },1000);
       
-    // }else if(projectView[0].submenuArray[0].subMenuStatus == "Read"){
+    }else if(projectView[0].submenuArray[0].subMenuStatus == "Read"){
       
-      // quill.disable(); /* DISABLE ENTIRE EDITOR - RESTRICT TO MAKE CHANGES IF THE SCRIPT IS LOCKED */
-      // this.moduleInnerLoading = false;
-      // this.sharedScriptViewer = true
+      quill.disable(); /* DISABLE ENTIRE EDITOR - RESTRICT TO MAKE CHANGES IF THE SCRIPT IS LOCKED */
+      this.moduleInnerLoading = false;
+      this.sharedScriptViewer = true
 
-    // }
+    }
 
     console.log("Editor Content from the loop",this.editorContent)
     console.log("Printing")
@@ -3425,18 +3413,18 @@ static pdf = async() => {
   //     width: 522
   // };
 
-    pdf.setFontSize(12)
-    pdf.html(contents1,{
-      margin : [10,30,10,30],
-      autoPaging : true,
-      // x : 20,
-      // y : 30,
-      width : 50,
-      callback:(pdf) =>{
-        // console.log("Pritning pdf",pdf)
-        pdf.save("Demo.pdf");
-      }
-    } )
+    // pdf.setFontSize(12)
+    // pdf.html(contents1,{
+    //   margin : [10,30,10,30],
+    //   autoPaging : true,
+    //   // x : 20,
+    //   // y : 30,
+    //   width : 50,
+    //   callback:(pdf) =>{
+    //     // console.log("Pritning pdf",pdf)
+    //     pdf.save("Demo.pdf");
+    //   }
+    // } )
 }
 // static loadPdfWithHtml2PDF() {
 //   html2pdf().set(StoryeditorComponent.getPdfOptions()).from(htmlContainer, 'element').save();

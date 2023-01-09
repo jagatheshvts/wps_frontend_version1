@@ -79,13 +79,13 @@
                 (click)="toggleScriptView(true)">Script</button>
                
 
-                <button type="button" *ngIf="!sharedStatus" matTooltip="+ New Shot" class="butcss3 but_css4 content_breaker" 
+                <button type="button"  *ngIf="(this.projectSharedType == 'SharedProject' && this.projectMenuType == 'Write' ) || !this.projectSharedType" matTooltip="+ New Shot" class="butcss3 but_css4 content_breaker" 
                 (click)="AddNewShot()">+ New Shot</button>
 
-                <div matTooltip="You Don't have access" >
+                <!-- <div matTooltip="You Don't have access" >
                   <button type="button" *ngIf="sharedStatus"  disabled  class="butcss3 but_css4 content_breaker diable_newshot_shot_divition" 
                   (click)="AddNewShot()">+ New Shot</button>
-                </div>
+                </div> -->
 
                 <button type="button" class="butcss3 but_cs" (click)="toggleScriptView(false)" [(matBadge)]="listviewlines.length" >List</button>
 
@@ -257,7 +257,7 @@
                 <label class="listlbl breakLine SDdesc">{{list.shotType.ShotDescription}}</label>
               </div>
               <div class="col-md-1">
-                <button type="button"  class="butcss3" (click)="ViewShotNotes(newshotnotes,i+1,list.shotId,list.shotNotes,list.shotType.ShotDescription)"><mat-icon style="font-size: 12px !important;">done</mat-icon></button>
+                <button type="button" *ngIf="(this.projectSharedType == 'SharedProject' && this.projectMenuType == 'Write' ) || !this.projectSharedType" class="butcss3" (click)="ViewShotNotes(newshotnotes,i+1,list.shotId,list.shotNotes,list.shotType.ShotDescription)"><mat-icon style="font-size: 12px !important;">done</mat-icon></button>
               </div>
 
 
@@ -311,9 +311,9 @@
                 *ngIf="list.shotType.shottime !== ''">{{list.shotType.shottime}}(m)</label>
               </div>
               <div class="col-md-1" style="text-align: end;">
-                <span class="material-icons image_color" *ngIf="!sharedStatus" matTooltip="Delete" matTooltipClass="ttcls"
+                <span class="material-icons image_color" *ngIf="(this.projectSharedType == 'SharedProject' && this.projectMenuType == 'Write' ) || !this.projectSharedType" matTooltip="Delete" matTooltipClass="ttcls"
                  (click)="openshotModal(i)">
-                  delete_forever
+                  delete_forever  
                   </span>
               </div>
               <!-- ADD IMAGE CODE  -->
@@ -415,7 +415,7 @@
                   <div class="fancy-scrollbar elementlist">
                     <mat-accordion *ngFor="let elementsList of selectedSluglineElements">
                       <mat-expansion-panel *ngFor="let taggedList of elementsList | keyvalue">
-                        <mat-expansion-panel-header>
+                        <mat-expansion-panel-header class="mat-expansion-panel-header-shotdivition">
                           <mat-panel-title>
                             <ul>
                               {{taggedList.key}}
