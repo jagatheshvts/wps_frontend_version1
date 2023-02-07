@@ -339,6 +339,15 @@ export class NavigationService {
   documentSettings = false;
   useerIds = ["603cde7c64100e0a2c3b704f","62f60376763dc0425a13d79d","60607a66efd71b3d8fb1c197"]
   publishNavigationChange = async(projectId , documentId) => {
+    // Old set of code commented by Sathish based on the requirement of showing Document Name in all screens
+    /* 
+    if (projectId != null || documentId != null) {
+      this.menuItems.next(this.userMenu);
+    } else if (projectId == null && documentId == null) {
+      this.menuItems.next(this.defaultMenu);
+    } 
+    */
+  //  NEW CODE CREATED BY HARI
 
       this.userMenu = this.menuFunction();
 
@@ -358,14 +367,7 @@ export class NavigationService {
     }
 
 
-    // Old set of code commented by Sathish based on the requirement of showing Document Name in all screens
-    /* 
-    if (projectId != null || documentId != null) {
-      this.menuItems.next(this.userMenu);
-    } else if (projectId == null && documentId == null) {
-      this.menuItems.next(this.defaultMenu);
-    } 
-    */
+
     var url = window.location.href;
     var array = url.split('/');
     

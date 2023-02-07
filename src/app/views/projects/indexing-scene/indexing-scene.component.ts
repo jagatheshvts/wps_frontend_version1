@@ -4,7 +4,7 @@ import { Component, ComponentFactoryResolver, ElementRef, OnInit, ViewChild,View
 import { ProjectService } from '@app/shared/services/project.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { QuillEditorComponent } from 'ngx-quill';
-import { filter } from 'rxjs/operators';
+import { filter, retry } from 'rxjs/operators';
 import { EncrDecrService } from '@app/shared/services/encrypt.service';
 import { environment } from '@environments/environment';
 import { NavigationService } from '@app/shared/services/navigation.service';
@@ -15,6 +15,7 @@ import { coerceCssPixelValue } from '@angular/cdk/coercion';
 import { isNgContent } from '@angular/compiler';
 import { DatePipe } from '@angular/common';
 import  { BreakdownService } from '../../../shared/services/breakdown.service'
+import { create } from 'domain';
 // import { StoryeditorComponent } from '../screenplay/storyeditor.component';
 
 @Component({
@@ -90,15 +91,6 @@ export class IndexingSceneComponent implements OnInit {
   ngOnInit(): void {
 
 
-    // const dates = ["2022-12-14T18:30:00.000Z","2022-12-02T18:30:00.000Z"];
-    // dates.sort();
-    // console.log("Pritning date sorting",dates);
-    // var a=10;
-    // var b=5;
-    // console.log("Printing a",a,"Printing b",b);
-    // [a,b] = [b,a]
-    // console.log("Printing a",a,"Printing b",b)
-    // console.log("Enter in Oninit function")
     this.project_id = localStorage.getItem('projectId');
     this.document_id=localStorage.getItem('documentId');
     this.project_name = localStorage.getItem('projectName'); 
@@ -117,16 +109,9 @@ export class IndexingSceneComponent implements OnInit {
     this.navigationService.publishNavigationChange(this.project_id, this.document_id);
     this.moduleInnerLoading = true;
     this.fetchDocumentById();
-    // setTimeout(() => {
-    //   var pwd ="Green$$$999"
-    //   var ans=this.encrypted.set(environment.wpsEncryptKey,pwd);
-    //   console.log("Praveen Password",ans);
-      
-    // }, 200);
-    // this.getAllUsersFromAdminLogin();
   }
 
-
+  // Fetchiung scene datas
   fetchDocumentById() {
     console.log('this is document id',this.document_id)
     // return false;
@@ -136,12 +121,18 @@ export class IndexingSceneComponent implements OnInit {
         this.sluglinesList=[];
 
           this.documentData = data.response.scenesList;
-          console.log("this is slugline list",this.documentData)
+          console.log("this is slugline list",data.response)
           var ArrayLength;
           ArrayLength=this.documentData.length;
           this.sceneList = this.documentData;
           this.moduleInnerLoading = false;
+          console.log("getting value of this scene list",this.sceneList)
           // return false;
+          this.sceneList.map( data =>{
+            if(data.scene_synopsis){
+              data.synosisDecryptContent = this.encrypted.get(environment.wpsEncryptKey,data.scene_synopsis.content.en)
+            }
+          })
            this.singleArrayConvert(this.documentData);
           // console.log("Printng Decrypt",this.encrypted.get(environment.wpsEncryptKey,this.documentData[1].
           //   htmlcontent
@@ -152,6 +143,9 @@ export class IndexingSceneComponent implements OnInit {
       }
     );
   }
+
+
+  // Encrypt slugline
   encryptSliglines(sceneList){
     
     console.log("Priting encrypted slugs",sceneList)
@@ -692,19 +686,16 @@ export class IndexingSceneComponent implements OnInit {
     
   }
   // AddIndexComponent : any
-  addSlugline(buttonType){
+  addSlugline(buttonType, editContentScene = {},indexValue = 0){
     var constSlugNumber:Number;
     var constSceneNumber:Number;
-    // if(buttonType == 'down'){
-    //   if(this.sluglinesList.length != 0){
-    //     constSlugNumber = +this.sluglinesList[this.sluglinesList.length - 1].slugline_heading.numbering + 1;
-    //     constSceneNumber = +this.sluglinesList[this.sluglinesList.length - 1].sceneNo ;
-    //   }else if(this.sluglinesList.length == 0){
-    //     constSlugNumber = 1;
-    //     constSceneNumber = 1;
-    //   }
-
-    // }
+    var popupType = '';
+    console.log("gettinig value of the index",indexValue)
+    if(buttonType == 'top' || buttonType == 'down'){
+      popupType = 'create';
+    }else {
+      popupType = 'edit';
+    }
     console.log("Printing document data in scen links",this.documentData)
     const modelreference = this.ngModel.open(AddIndexingSceneComponent,{
       ariaLabelledBy: "modal-basic-title",
@@ -712,64 +703,112 @@ export class IndexingSceneComponent implements OnInit {
     })
     modelreference.componentInstance.numberOfScene = this.documentData.length;
     modelreference.componentInstance.sceneType = buttonType;
-    modelreference.componentInstance.sceneNumberDown = this.documentData.length + 1
-    modelreference.result.then((result) =>{
-      if(result != true){ 
-        var scene1 = {
-          scene_id : "",
-          locations : [],
-          characters : [],
-          elements : [],
-          scene_heading : {
-            div_id : "",
-            class_name : "divblottype_6",
-            offset_height : 48,
-            type : "scenetitle",
-            numbering : result.sceneCardNumber,
-            content : {
-              en: result.sceneHeading
-            }
-          },
-          scene_body : [],
-          htmlcontent : "",
-          encrypted : "Y"
-          
-        }
-        var chars ='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
-        var idArray = [8,4,4,4,12]
-        var randomResult = ''
-        idArray.forEach(element => {
-          for (var i = 0; i < element; i++){
-            randomResult += chars.charAt(Math.floor(Math.random() * chars.length));
-          }
-          if(element != 12){
-            randomResult += '-'
-          }
-        });
-      scene1.scene_id = randomResult;
-      scene1.scene_heading.div_id = randomResult;
-      var SceneEncryptedTemp = '<div class="divblottype_6" id="'+randomResult+'" data-block="scenetitle" data-scenetitle="'+result.sceneCardNumber+'">'+result.sceneHeading+'</div>';
-          var encrypted = this.encrypted.set(environment.wpsEncryptKey,SceneEncryptedTemp)
-          scene1.htmlcontent = encrypted;
-          if(this.documentData.length < result.sceneCardNumber){
+    modelreference.componentInstance.popupType = popupType;
+    modelreference.componentInstance.sceneNumberDown = this.documentData.length + 1;
+    modelreference.componentInstance.editContentScene = editContentScene;
+    modelreference.result.then(async(result) =>{
 
-            this.documentData.push(scene1);
-          }else if(this.documentData.length >= result.sceneCardNumber){
-            this.documentData.splice(result.sceneCardNumber - 1, 0, scene1) 
+      console.log("Printing value of this kind working",result)
+      // return false;
+      if(result != true){ 
+        // For now did not requiremnet this function return value
+        // var gettingValue = this.sluglineSynopsisContent(result.sceneSynopsis);
+        if(popupType == 'create'){
+          this.sluglineSynopsisContent(result.sceneSynopsis);
+
+          var scene1 = {
+            scene_id : "",
+            locations : [],
+            characters : [],
+            elements : [],
+            scene_heading : {
+              div_id : "",
+              class_name : "divblottype_6",
+              offset_height : 48,
+              type : "scenetitle",
+              numbering : result.sceneCardNumber,
+              content : {
+                en: result.sceneHeading
+              }
+            },
+            scene_body : [],
+            htmlcontent : "",
+            encrypted : "Y",
+            scene_synopsis : this.synopsisContent
+            
           }
-          
-        console.log("Pirnting result popup cloeing",this.documentData)
-        this.save();
+          var chars ='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+          var idArray = [8,4,4,4,12]
+          var randomResult = ''
+          idArray.forEach(element => {
+            for (var i = 0; i < element; i++){
+              randomResult += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            if(element != 12){
+              randomResult += '-'
+            }
+          });
+        scene1.scene_id = randomResult;
+        scene1.scene_heading.div_id = randomResult;
+        var SceneEncryptedTemp = '<div class="divblottype_6" id="'+randomResult+'" data-block="scenetitle" data-scenetitle="'+result.sceneCardNumber+'">'+result.sceneHeading+'</div>';
+            var encrypted = this.encrypted.set(environment.wpsEncryptKey,SceneEncryptedTemp)
+            scene1.htmlcontent = encrypted;
+            if(this.documentData.length < result.sceneCardNumber){
+
+              this.documentData.push(scene1);
+            }else if(this.documentData.length >= result.sceneCardNumber){
+              this.documentData.splice(result.sceneCardNumber - 1, 0, scene1) 
+            }
+            
+            console.log("Pirnting result popup cloeing",this.documentData)
+            await this.save();
+        }else if(popupType == 'edit'){
+          this.documentData[indexValue].scene_heading.content.en = result.sceneHeading;
+         var finalHtmlContent =  await this.sceneContentUpdate(this.documentData[indexValue].htmlcontent, result.sceneHeading);
+         this.documentData[indexValue].htmlcontent = this.encrypted.set(environment.wpsEncryptKey, finalHtmlContent);
+        //  console.log("having a final html content",finalHtmlContent)
+        // return;
+        // return
+        if(editContentScene['scene_synopsis']){
+            // Edit already synoosis is their
+            this.documentData[indexValue].scene_synopsis.content.en = this.encrypted.set(environment.wpsEncryptKey,result.sceneSynopsis);
+            this.documentData[indexValue].scene_heading.content.en = result.sceneHeading;
+            // this.sceneContentUpdate(this.documentData[indexValue].htmlcontent)
+            
+          }else if(!editContentScene['scene_synopsis']){
+            // New synopsis old scene 
+            this.sluglineSynopsisContent(result.sceneSynopsis);
+            this.documentData[indexValue].scene_synopsis = await this.synopsisContent;
+          }
+          await this.save();
+        }
       }
     })
     
 
   }
-  synopsisContent : any;
-  // sluglineEncryptedContent = ''
-  sluglineSynopsisContent(synopsis){
-    // cls_name = 'divblottype_8';
+
+  // Scene Content edit function
+
+  sceneContentUpdate(sceneHtmlContent, newSceneData){
     
+    var tempHtml = document.createElement('div');
+    tempHtml.innerHTML = this.encrypted.get(environment.wpsEncryptKey,sceneHtmlContent); 
+    var editHtmlScene = '';
+    tempHtml.querySelectorAll('div').forEach((item, index) => {
+      // console.log("getting element query",item.className)
+      if(item.className == "divblottype_6"){
+        item.innerHTML = newSceneData
+      }
+      editHtmlScene += item.outerHTML;
+    });
+    return editHtmlScene;
+  }
+  synopsisContent : any;
+
+  // New synopsis add function
+  sluglineSynopsisContent(synopsis){
+    this.synopsisContent = {};
     var chars ='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
     var idArray = [8,4,4,4,12]
     var randomResult3 = ''
@@ -800,7 +839,7 @@ export class IndexingSceneComponent implements OnInit {
       type : "synopsis"
     }
 
-    return sluglineEncryptedTemp
+    return sluglineEncryptedTemp;
   }
 
 
@@ -898,6 +937,25 @@ export class IndexingSceneComponent implements OnInit {
     // alert(2)
     console.log("getting value",event)
     event.preventDefault() 
+  }
+
+  // SCENE EDIT SYNOPSIS
+
+
+  editContentScene(cardData){
+    console.log("Getting a nsming statement",cardData)
+  }
+
+
+
+  editSceneContent(editcontet){
+    console.log("printing scene editing content",editcontet)
+    const modelReferenceEdit = this.ngModel.open(AddIndexingSceneComponent,{
+      ariaLabelledBy: "modal-basic-title",
+      size: "lg",
+    })
+    modelReferenceEdit.componentInstance.editContentScene = editcontet;
+    modelReferenceEdit.componentInstance.popupType = "edit";
   }
 }
 

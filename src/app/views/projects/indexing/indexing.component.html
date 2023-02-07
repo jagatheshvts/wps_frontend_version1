@@ -66,7 +66,7 @@
 		<!-- <div>
 			Hii welcome
 		</div> -->
-		<div cdkDrag class="example-box123" (click)="addSlugline('Edit', item, i)" (cdkDragMoved)="dragMoved($event)"  > 
+		<div cdkDrag class="example-box123_slugline" (click)="addSlugline('Edit', item, i)" (cdkDragMoved)="dragMoved($event)"  > 
 			
 			<!-- <div>
 				<button type="button" class="close" aria-label="Add" ><mat-icon>add_box</mat-icon></button>
@@ -107,7 +107,7 @@
 		
         </div>
 	</div>
-	<div *ngIf=" ( projectSharedStatus == 'SharedProject' && projectMenuStatus == 'Write') ||  !projectMenuStatus" class="example-box124" (click)="addSlugline('down')" >
+	<div *ngIf=" ( projectSharedStatus == 'SharedProject' && projectMenuStatus == 'Write') ||  !projectMenuStatus" class="example-box124_slugline" (click)="addSlugline('down')" >
 		<div class="row">
 			<div class="col-md-12">
 				<div  >

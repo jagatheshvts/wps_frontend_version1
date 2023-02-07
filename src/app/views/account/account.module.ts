@@ -11,12 +11,17 @@ import { RegisterComponent } from './register/register.component';
 import { EmailverifyComponent } from './emailverify/emailverify.component';
 import { ForgotpasswordComponent } from './forgotpassword/forgotpassword.component';
 import { RegisterConfirmComponent } from './register-confirm/register-confirm.component';
+import { MatStepperModule } from '@angular/material/stepper';
+import { MatButtonModule } from '@angular/material/button';
+
 
 @NgModule({
     imports: [
         CommonModule,
         ReactiveFormsModule,
-        AccountRoutingModule
+        AccountRoutingModule,
+        MatStepperModule,
+        MatButtonModule
     ],
     declarations: [
         LayoutComponent,

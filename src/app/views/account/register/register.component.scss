@@ -657,3 +657,75 @@ body {
     width: auto !important;
   }
 }
+
+.font_size_register{
+  font-size: 150px !important;
+}
+
+ button[type = checking]{
+background-color: #adcbfd !important;
+color:black;
+}
+
+ button[type = notcheck]{
+  background-color: white !important;
+  color: grey !important;
+}
+
+.button_register_user{
+  // background-color: #428BFF;
+  border: none;
+  outline: none;
+}
+
+
+.height_content_mat_step{
+  height: 700px !important;
+}
+
+.height_content_icons{
+  height: 225px !important;
+}
+
+.border_content_icons_one{
+  border-right: 1px solid grey;
+  border-bottom: none;
+  border-top: none;
+  border-left: none;
+}
+
+.border_content_icons_two{
+  border-bottom:1px solid grey;
+  // border-right: 1px solid grey;
+  // border-left: none;
+  // border-top: none;
+
+}
+
+.border_content_icons_three{
+// border-right: 1px solid grey;
+border: none;
+outline: none;
+}
+
+.card_height_content{
+  height: 500px !important;
+}
+
+.common_styles{
+  font-size: 25px !important;
+  font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  color: gray;
+  background-color: white;
+}
+
+// .common_styles:hover{
+//   background-color: #d7deeb;
+//   // background-color: #8eb2ee;
+//   color: black;
+// }
+
+
+::ng-deep .mat-horizontal-stepper-header{
+  pointer-events: none !important;
+}

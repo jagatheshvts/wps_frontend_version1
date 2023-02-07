@@ -28,11 +28,9 @@ export class InviteUserPopupComponent implements OnInit {
   @Input() userId : any
   @Input() documentIdEdit : any
   @Input() invited_users : any
-  // @ViewChild( MatTabGroup ) matTab : MatTabGroup 
   @Input() tabIndex : any;
+  
   testing =  true
-  // @ViewChild('menuCardViewer') menuCardViewer : ElementRef
-  // @ViewChild('killer') killer : ElementRef
   menuitems = [
     {
       name : 'Write',

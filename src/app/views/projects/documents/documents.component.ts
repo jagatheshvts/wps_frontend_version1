@@ -40,7 +40,8 @@ export class DocumentsComponent implements OnInit {
   modalReference : any;
   shareStatus : any;
   categoryFormControl: FormGroup;
-  documentNameControl = new FormControl('', [Validators.required]);
+  documentForm :  FormGroup;
+  // documentNameControl = new FormControl('', [Validators.required]);
   page : any;
   isButtonVisible = false;
   NewCat : string = "newcategory";
@@ -69,7 +70,9 @@ export class DocumentsComponent implements OnInit {
 
     // localStorage.getItem('user')
     localStorage.removeItem('documentId');
-    localStorage.removeItem('projectStatus')
+    localStorage.removeItem('projectStatus');
+    localStorage.removeItem('projectStatus');
+    localStorage.getItem('documentType')
     this.Activatedroute.paramMap.subscribe(params => { 
       this.project_id = params.get('project_id'); 
       // console.log("i get a ngoninit")
@@ -87,14 +90,26 @@ export class DocumentsComponent implements OnInit {
     
     // console.log(localStorage.getItem('projectId'));
 
-    this.categoryFormControl = this.formBuilder.group({      
-       documentNameControl:  ['',Validators.required,Validators.minLength(3),Validators.maxLength(10)], 
-    }); 
+    // this.documentForm = this.formBuilder.group({      
+    //    documentNameControl:  ['',Validators.required,Validators.minLength(3),Validators.maxLength(10)], 
+    //    sceneType:  ['',Validators.required], 
+    // }); 
+    // this.documentForm = this.formBuilder.group({
+    //   documentName : ['',Validators.required,Validators.minLength(3),Validators.maxLength(10)],
+    //   documentType : ['',Validators.required]
+    // })
+
+
+    this.documentForm = this.formBuilder.group({
+      documentName : ['',[Validators.required,Validators.minLength(3)]],
+      sceneType : ['',Validators.required]
+    })
+
     this.navigationService.publishNavigationChange(this.project_id, this.documentId);
     let UserData = localStorage.getItem('user');
     this.userDetails = JSON.parse(UserData);
   }
-
+  get documentFormControl() { return this.documentForm.controls}
   fetchProjectDocuments() {
     this.moduleInnerLoading = true;
 
@@ -223,8 +238,15 @@ export class DocumentsComponent implements OnInit {
 
  // documentName = new FormControl('', [Validators.required]); 
 
-  createDocument(documentName: FormControl) {
-    this.projectService.createDocument(this.project_id, documentName.value)
+  createDocument() {
+    if(this.documentForm.invalid){
+      // alert();
+      // console.log("invalid",this.documentForm)
+      return
+    }
+
+    console.log("valid",this.documentForm.value)
+    this.projectService.createDocument(this.project_id,this.documentForm.value.documentName,this.documentForm.value.sceneType)
       .subscribe(
           data => {
               //console.log(data);
@@ -232,7 +254,7 @@ export class DocumentsComponent implements OnInit {
                   this.toastr.success(data.msg, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
                   this.fetchProjectDocuments();
                   this.modalReference.close();
-                  this.gotoscreenplay(this.projectId, data.response._id);
+                  this.gotoscreenplay(this.projectId, data.response._id,data.response.documentType);
               }
           },
           error => {
@@ -383,16 +405,19 @@ export class DocumentsComponent implements OnInit {
   }
 
 
-onCheck(projectId, documentId, menuData)
+onCheck(projectId, documentId, menuData, document)
 {
-
+  var documentType = null
+  if(document.documentType){
+    documentType = document.documentType
+  }
   // if(project.isShared){
   //     localStorage.setItem('projectType', JSON.stringify(project.viewerRole));
   //   }
 
   if(this.page === "WritePlan")
   {
-    this.gotoscreenplay(projectId, documentId);
+    this.gotoscreenplay(projectId, documentId,documentType);
     
   }
   else if(this.page === "Breakdown")
@@ -507,9 +532,17 @@ LockScript(documentData) {
 }
 
   
-  gotoscreenplay(projectId, documentId) {
+  gotoscreenplay(projectId, documentId, documentType = null) {
     this.router.navigate(['/projects/', projectId, 'documents', documentId, 'screenplay']);
     localStorage.setItem('documentId', documentId);
+    // console.log("geting function name",documentType)
+    if(documentType == null || documentType == 0){
+      documentType = 0;
+      localStorage.setItem("documentType", documentType)
+    }else if(documentType == 1){
+      localStorage.setItem("documentType", documentType)
+      
+    }
   }
 
   close_popup(){

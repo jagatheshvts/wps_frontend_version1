@@ -177,7 +177,7 @@
 }
 :host ::ng-deep .ql-editor .divblottype_8::before, :host ::ng-deep .ql-editor .divblottype_8::after {
   width: calc(16px*4);
-  content: "SY";
+  content: "Sc-SY";
   position: absolute;
 }
 :host ::ng-deep .ql-editor .divblottype_2 {
@@ -481,7 +481,7 @@
 }
 :host ::ng-deep .ql-pdf .ql-editor .divblottype_8::before, :host ::ng-deep .ql-pdf .ql-editor .divblottype_8::after {
   width: calc(16px*4);
-  content: "SY";
+  content: "Sc-SY";
   position: absolute;
 }
 :host ::ng-deep .ql-pdf .ql-editor .divblottype_2 {

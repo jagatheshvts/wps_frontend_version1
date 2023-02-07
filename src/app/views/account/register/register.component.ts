@@ -1,4 +1,4 @@
-﻿import { Component, OnInit } from '@angular/core';
+﻿import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { first } from 'rxjs/operators';
@@ -19,6 +19,8 @@ export class RegisterComponent implements OnInit {
     showBusinessName = true;
     account_type = "B";
     login_Email: string;
+    registerType : any;
+    buttonEnableNext= true;
     // formdiv = false;
 
     constructor(
@@ -140,6 +142,8 @@ export class RegisterComponent implements OnInit {
             this.form.value['email'] = this.alreadyRegisterEmail; 
         }
         console.log("getting form value",this.form.value)
+        this.form.value.account_type = this.registerType;
+        // console.log("getting form value",this.form.value)
         // return
         this.loading = true;
         this.accountService.register(this.form.value)
@@ -178,5 +182,57 @@ export class RegisterComponent implements OnInit {
       this.router.navigateByUrl("");
 
     }
+    @ViewChild('student') studentIcon :ElementRef;
+    @ViewChild('director') director :ElementRef;
+    @ViewChild('directorPro') directorPro :ElementRef;
+    @ViewChild('production') production :ElementRef;
 
+    studentIconChange(event, studentType){
+        event.type = "checking";
+
+        // alert(studentType)
+
+        if(studentType == "Student"){
+
+            this.director.nativeElement.type = "notcheck";
+            this.directorPro.nativeElement.type = "notcheck";
+            this.production.nativeElement.type = "notcheck";
+
+        }else if(studentType == "Director"){
+
+            this.studentIcon.nativeElement.type = "notcheck";
+            this.directorPro.nativeElement.type = "notcheck";
+            this.production.nativeElement.type = "notcheck";
+
+        }else if(studentType == "DirectorPro"){
+
+            this.studentIcon.nativeElement.type = "notcheck";
+            this.director.nativeElement.type = "notcheck";
+            this.production.nativeElement.type = "notcheck";
+
+        }else if(studentType == "ProductionHouse"){
+
+            this.studentIcon.nativeElement.type = "notcheck";
+            this.director.nativeElement.type = "notcheck";
+            this.directorPro.nativeElement.type = "notcheck";
+
+        }
+
+        console.log("checking event",event)
+        console.log("getting student type",studentType)
+        this.registerType = studentType;
+        this.buttonEnableNext=false;
+    }
+    
+
+    studentBlur(event){
+        event.type = "notcheck";
+        // event.style.color = "grey";
+        // event.style.background = "white";
+        console.log("Printing events",event)
+    }
+
+    getcontent(){
+        console.log("getting content finaly")
+    }
 }

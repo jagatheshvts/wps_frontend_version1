@@ -1307,24 +1307,29 @@ section {
   text-align: center;
 }
 .pricing .btn-buy {
-  background: #1d76fc;
+  background: none;
+  border: 1px solid #3e424e;
+  color: #3e424e;
+  // background: #3e424e;
   display: inline-block;
   padding: 8px 35px 10px 35px;
   border-radius: 4px;
-  color: #fff;
+  // color: #d4e34a;
   transition: none;
   font-size: 14px;
-  font-weight: 400;
+  // font-weight: 400;
   font-family: "Roboto", sans-serif;
-  font-weight: 600;
+  // font-weight: 600;
   transition: 0.3s;
 }
 .pricing .btn-buy:hover {
-  background: #3b8af2;
+  background: #3e424e;
+  color: #d4e34a;
 }
 .pricing .featured h3 {
-  color: #fff;
-  background: #1d76fc;
+  border : none;
+  color: #d4e34a;
+  background: #3e424e;
 }
 .pricing .advanced {
   width: 200px;
@@ -1335,10 +1340,14 @@ section {
   z-index: 1;
   font-size: 14px;
   padding: 1px 0 3px 0;
-  background: #1d76fc;
-  color: #fff;
+  background: #d4e34a;
+  color: #3e424e;
+  font-weight: 600;
 }
-
+.pricing .box .content{
+  overflow-y: scroll !important;
+  max-height: 180px !important;
+}
 /*--------------------------------------------------------------
 # Frequently Asked Questions
 --------------------------------------------------------------*/

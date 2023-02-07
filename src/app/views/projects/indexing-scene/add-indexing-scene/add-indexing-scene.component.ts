@@ -19,7 +19,11 @@ export class AddIndexingSceneComponent implements OnInit {
   @Input() constSlugNumber : any;
   @Input() sceneType : any;
   @Input() sceneNumberDown : any
+  // Common Content 
+  @Input() popupType : any;
+  // Edit Content
 
+  @Input() editContentScene : any;
   submitted = false;
   hidebtn = false;
   addCard : FormGroup
@@ -33,103 +37,45 @@ export class AddIndexingSceneComponent implements OnInit {
     finalSluglineNumbers:any = [];
     // directAccess = false;
   ngOnInit(): void {
-    console.log("Priinting sluglien via tecting",this.numberOfScene,"kjhjh",this.sceneType)
 
       for(var i = 1; i <= this.numberOfScene + 1; i++){
         var obj = {value : i}
         this.finalContent.push(obj);
       }
     var finalSlugNumber;
-    
-    // for(var j = 0; j < this.sceneList.length + 1; j++){
-    //   if(this.sceneList[j]){
-    //         var sceneChange = {
-    //           sceneNos : this.sceneList[j].sceneNo,
-    //           sceneSluglines : []
-    //         }
-          
-    //       if(this.sceneList[j].sceneNo == 1){
-    //         for(var k = 1; k <= this.sceneList[j].Sluglines.length + 1; k++ ){
-    //           var sceeneObj = {
-    //             value : k
-    //           }
-    //           finalSlugNumber = k
-    //           sceneChange.sceneSluglines.push(sceeneObj);
-    //         }
-
-    //       }else if (this.sceneList[j].sceneNo > 1){
-    //         if(this.sceneList[j].Sluglines.length > 0){
-    //           var startingslugline = +this.sceneList[j].Sluglines[0].slugline_heading.numbering
-    //           var endingSlugline = +this.sceneList[j].Sluglines[this.sceneList[j].Sluglines.length - 1].slugline_heading.numbering
-    //           if (startingslugline != 0 && endingSlugline != 0  ){
-    //             startingslugline = startingslugline;
-    //             endingSlugline = endingSlugline + 1
-    //             for(startingslugline;  startingslugline <= endingSlugline; startingslugline ++ ){
-    //               var sceeneObjSecond = {
-    //                 value : startingslugline
-    //               }
-    //               finalSlugNumber = startingslugline
-    //               sceneChange.sceneSluglines.push(sceeneObjSecond);
-    //             }
-    //           }else if(startingslugline == 0 || endingSlugline == 0  ){
-    //             // alert("test");
-    //             for(var l = 1; l <= this.sceneList[j].Sluglines.length + 1; l++ ){
-  
-    //               var sceeneObjthird = {
-    //                 value : l
-    //               }
-    //               finalSlugNumber = l
-    //               sceneChange.sceneSluglines.push(sceeneObjthird);
-    //             }
-    //           }
-    //         }else if(this.sceneList[j].Sluglines.length == 0){
-    //           // alert('test')
-    //           var sceeneObjforth = {
-    //             value : finalSlugNumber
-    //           }
-    //           sceneChange.sceneSluglines.push(sceeneObjforth);
-    //         }
-    //       }
-    //       console.log("Perticular scene numbers",sceneChange)
-    //       this.finalContent.push(sceneChange)
-    //   }else{
-    //     if(this.sceneList.length != 0){
-    //       var sceneChange1 = {
-    //         sceneNos : this.sceneList.length + 1,
-    //         sceneSluglines : [{value : finalSlugNumber}]
-    //       }
-    //       this.finalContent.push(sceneChange1)
-    //     }else if(this.sceneList.length == 0){
-    //       var sceneChange2 = {
-    //         sceneNos : this.sceneList.length + 1,
-    //         sceneSluglines : [{value : 1}]
-    //       }
-    //       this.finalContent.push(sceneChange2)
-    //     }
-    //   }
-    // }
-    // console.log("Printing final testing output",this.finalContent)
-    if(this.sceneType == 'top' ){
-      this.addCard = this.builder.group({
-        sceneCardNumber : ['',[Validators.required]],
-        // sluglineCardNumber : ['',[Validators.required]],
-        // sluglineType : ['INT.',[Validators.required]],
-        sceneHeading : ["",[Validators.required]],
-        // sluglineLocations : ['morning',[Validators.required]],
-        // slugline_Synopsis : ['' , [Validators.required]]
-      })
-      
-    }else if(this.sceneType == 'down'){
-      console.log("Prinitng data",this.sceneNumberDown, "Data 1", this.sceneType)
-      this.addCard = this.builder.group({
+    console.log("Printing popup type value",this.popupType)
+    if(this.popupType == 'create'){
+      if(this.sceneType == 'top' ){
+        this.addCard = this.builder.group({
+          sceneCardNumber : ['',[Validators.required]],
+          sceneHeading : ["",[Validators.required]],
+          sceneSynopsis : ["",[Validators.required]],
+        })
+        
+      }else if(this.sceneType == 'down'){
+        this.addCard = this.builder.group({
         sceneCardNumber : [this.sceneNumberDown.toString(),[Validators.required]],
-        // sluglineCardNumber : ['',[Validators.required]],
-        // sluglineType : ['INT.',[Validators.required]],
         sceneHeading : ["",[Validators.required]],
-        // sluglineLocations : ['morning',[Validators.required]],
-        // slugline_Synopsis : ['' , [Validators.required]]
-      })
+        sceneSynopsis : ["",[Validators.required]],
+        })
 
+      }
+    }else if(this.popupType == 'edit'){
+      console.log("getting editor content",this.editContentScene)
+      // return
+      if(!this.editContentScene.scene_synopsis){
+        this.addCard = this.builder.group({
+          sceneCardNumber : [this.editContentScene.scene_heading.numbering.toString(),[Validators.required]],
+          sceneHeading : [this.editContentScene.scene_heading.content.en,[Validators.required]],
+          sceneSynopsis : ["",[Validators.required]],
+          })
+      }else if(this.editContentScene.scene_synopsis){
+        this.addCard = this.builder.group({
+          sceneCardNumber : [this.editContentScene.scene_heading.numbering.toString(),[Validators.required]],
+          sceneHeading : [this.editContentScene.scene_heading.content.en,[Validators.required]],
+          sceneSynopsis : [this.editContentScene.synosisDecryptContent,[Validators.required]],
+          })
+      }
     }
     return ;
     if((this.constSceneNumber == '' || this.constSceneNumber == null || this.constSceneNumber == undefined )&& (this.constSlugNumber == '' || this.constSlugNumber == null || this.constSlugNumber == undefined)){

@@ -31,23 +31,7 @@
 								Save
 							</button>
 						</div>
-						<!-- <div class="col-md-4">
-							<button style="margin-left: -6px"  ejs-class="btnclass btn btn-outline-secondary " (click)="addSlugline()" matTooltip="Add Card" tooltip tooltip-placement="bottom" class="butcss1"
-							 >+ Card
-							</button>
-						</div>
-						<div class="col-md-4">
-							<button  ejs-class="btnclass btn btn-outline-secondary" matTooltip="Reset" (click)="openPopupReset(Reset)" tooltip tooltip-placement="bottom" class="butcss1"
-							 >Reset
-							</button>
-						</div>
-						<div class="col-md-4">
-							<button   ejs-class="btnclass btn btn-outline-secondary"  matTooltip="Save" tooltip tooltip-placement="bottom" class="butcss1 "
-							(click)="openPopupSave(Save)" >
-								Save
-							</button>
-						</div> -->
-					<!-- </div> -->
+						
 				</div>
 			</div>
 			
@@ -59,49 +43,62 @@
 
 <div class="example-container" cdkDropListGroup>
 	<div cdkDropList class="cdk_1" [cdkDropListEnterPredicate]="dropListEnterPredicate" (cdkDropListDropped)="dropListDropped($event)"></div>
-	<div cdkDropList *ngFor="let item of sceneList" [cdkDropListEnterPredicate]="dropListEnterPredicate" (cdkDropListDropped)="dropListDropped()">
+	<div cdkDropList *ngFor="let item of sceneList;let i = index" [cdkDropListEnterPredicate]="dropListEnterPredicate" (cdkDropListDropped)="dropListDropped()">
 		<!-- <div>
 			Hii welcome
 		</div> -->
-		<div cdkDrag class="example-box123"  (contextmenu)="onRightClick($event)" (cdkDragMoved)="dragMoved($event)"  > 
+		<div cdkDrag class="example-box123"  (contextmenu)="onRightClick($event)" (cdkDragMoved)="dragMoved($event)" (click)="editContentScene(item)" > 
 			
 			<!-- <div>
 				<button type="button" class="close" aria-label="Add" ><mat-icon>add_box</mat-icon></button>
 			</div> -->
 			<div class="col-md-12">
 				<div class="col-md-12">
-					<p class="fnt-size btm-brdr fnt-fly text-truncate-1 syniopsis-1" matTooltip="{{item.scene_heading.content.en}}">{{item.scene_heading.numbering}} . {{item.scene_heading.content.en}}</p>
+					<p class="fnt-size btm-brdr fnt-fly text-truncate-1 syniopsis-1 heading_scene_scene_index" matTooltip="{{item.scene_heading.content.en}}">{{item.scene_heading.numbering}} . {{item.scene_heading.content.en}}</p>
 				</div>
-                <!-- SYNOPSIS -->
+                <!-- Slugline counting -->
 
-				<div class="col-md-12">
+				<!-- <div class="col-md-12">
 					<p *ngIf="item.scene_body.length > 1" class="btm-brdr text-truncate-1 syniopsis-1 fnt_color_indexing" matTooltip="{{item.scene_body.length}}.Sluglines"  >{{item.scene_body.length}} Sluglines</p>
 
                     <p *ngIf="item.scene_body.length == 1" class="btm-brdr text-truncate-1 syniopsis-1 fnt_color_indexing" matTooltip="{{item.scene_body.length}}.Slugline"   >{{item.scene_body.length}} Slugline</p>
 
 
 					<p *ngIf="item.scene_body.length == 0" class="btm-brdr text-truncate-1 syniopsis-1" matTooltip="No Slugline" >............</p>
+				</div> -->
+
+				<!-- Synopsis -->
+
+				<div class="col-md-12">
+					<ng-container *ngIf="item.scene_synopsis">
+						<p *ngIf="item.scene_synopsis != '' " class="btm-brdr text-truncate-1 syniopsis-1 fnt_color_indexing synopsis_scene_scene_index" matTooltip="{{item.synosisDecryptContent}}"  >{{item.synosisDecryptContent}}</p>
+						
+						<p *ngIf="item.scene_synopsis == '' " class="btm-brdr text-truncate-1 syniopsis-1 fnt_color_indexing synopsis_scene_scene_index">............</p>
+					</ng-container>
+					<ng-container *ngIf="!item.scene_synopsis">
+						<p  class="btm-brdr text-truncate-1 syniopsis-1 synopsis_scene_scene_index" matTooltip="No Slugline" >............</p>
+					</ng-container>
+
 				</div>
+
 
                 <!-- SYNOPSIS CONTENT ENDS -->
 
                 <!-- INDEX CARD CNTENT -->
 
+				<!-- Index down page -->
 				<div class="container">
-					<div class="row">
-                        <!-- Shoot Locations -->
+					<!-- <div class="row">
 						<div class="col-md-4 bdr_script text-truncate-1 syniopsis-1 card_center_latest" >
                             <mat-icon *ngIf="item.locations.length > 0 " matTooltip="{{item.locations}}" class="font_size_location" >location_on</mat-icon>
 
                             <mat-icon *ngIf="item.locations.length == 0"  matTooltip="No Location" class="font_size_location" >location_on</mat-icon>
 						</div>
                         
-                        <!-- ViewScript -->
 						<div class="col-md-4 bdr_script card_center_latest" (click)="getSluglineContent(item.scene_id)">
                             <i class="i-File-Edit fontSizeScript"></i>
 						</div>
 
-                        <!-- Charecters -->
 						<div class="col-md-4 bdr_script card_center_latest">
                             <i *ngIf="item.characters.length > 1 " matTooltip="{{item.characters.length}} Charecters" class="i-Conference fontSizeScript"></i>
 
@@ -113,12 +110,47 @@
 							
 						</div>
                         
+					</div> -->
+
+					<div class="row">
+						<!-- <div class="col-md-6 bdr_script text-truncate-1 syniopsis-1 card_center_latest" >
+                            <mat-icon *ngIf="item.locations.length > 0 " matTooltip="{{item.locations}}" class="font_size_location" >location_on</mat-icon>
+
+                            <mat-icon *ngIf="item.locations.length == 0"  matTooltip="No Location" class="font_size_location" >location_on</mat-icon>
+						</div> -->
+                        
+						<div class="col-md-6 bdr_script card_center_latest" (click)="getSluglineContent(item.scene_id)">
+                            <i class="i-File-Edit fontSizeScript"></i>
+						</div>
+						
+						<div class="col-md-6 bdr_script card_center_latest" (click)="addSlugline('edit',item, i)">
+							<i class="i-Edit fontSizeScript"></i>
+							<!-- <mat-icon class="fontSizeScript">edit</mat-icon> -->
+
+							<!-- <i *ngIf="item.characters.length > 1 " matTooltip="{{item.characters.length}} Charecters" class="i-Conference fontSizeScript"></i>
+
+							
+                            <i *ngIf="item.characters.length == 1"  matTooltip="{{item.characters.length}} Charecter" class="i-Conference fontSizeScript"></i>
+
+							
+                            <i class="i-Conference fontSizeScript" *ngIf="item.characters.length == 0"  matTooltip="No Charecter" matTooltip="No Charecter"></i> -->
+							
+						</div>
+                        
 					</div>
 				</div>
 
                 <!-- CARD CONTENT ENDS -->
             </div>
-
+			<!-- <div class="col-md-2"> 
+				<div class="col-md-12">
+					<p>Hi</p>
+				</div>
+				<div class="col-md-12">
+					<p>Hi</p>
+				</div>
+				
+			</div> -->
 		
         </div>
 	</div>
@@ -133,10 +165,7 @@
 				Add Card
 			</div>
 		</div>
-		<!-- <div class="row">
-		</div> -->
-		<!-- <button   ejs-class=" btn btn1 btn-outline-secondary btncss" (click)="addSlugline('down')" matTooltip="Add Card" tooltip tooltip-placement="bottom" class="btncss add_card_2">+ Card</button> -->
-		<!-- <p>Extra settings  </p> -->
+		
 	</div>
 </div>
 

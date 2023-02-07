@@ -11,6 +11,7 @@
             <div class="col-md-9">
                 <div class="container">
                     <form [formGroup]="addCard" >
+                        <!-- Scene Number -->
                         <div class="row">
                             <div class="col-md-5 col_pading">
                                 <label class="label_style">Scene :</label>
@@ -24,32 +25,8 @@
                                 </mat-form-field>
                             </div>
                         </div>
-                        <!-- <div class="row">
-                            <div class="col-md-5 col_pading">
-                                <label class="label_style">Slugline :</label>
-                            </div>
-                            <div class="col-md-7 ">
-                                <mat-form-field class="" >
-                                    <mat-label>Select an Slugline number</mat-label>
-                                    <mat-select formControlName="sluglineCardNumber">
-                                    <mat-option *ngFor="let number of finalSluglineNumbers" value="{{number.value}}">{{number.value}}</mat-option>
-                                    </mat-select>
-                                </mat-form-field>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-5 col_pading">
-                                <label class="label_style">Type :</label>
-                            </div>
-                            <div class="col-md-7">
-                                <mat-form-field class="">
-                                    <mat-label>Select an type</mat-label>
-                                    <mat-select formControlName="sluglineType">
-                                    <mat-option *ngFor="let slug of SluglineTypes" selected="selected" value="{{slug.name}}">{{slug.name}}</mat-option>
-                                    </mat-select>
-                                </mat-form-field>
-                            </div>
-                        </div> -->
+                        
+                        <!-- Scene Heading -->
                         <div class="row">
                             <div class="col-md-5 col_pading">
                                 <label class="label_style">Heading :</label>
@@ -57,6 +34,17 @@
                             <div class="col-md-7" >
                                 <mat-form-field class=" frm_hiht ">
                                     <input formControlName="sceneHeading" autocomplete="off" matInput class="search" type="text" autocomplete="off" placeholder="Eg : Pub Apartment">
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <!-- Synopsis input box -->
+                        <div class="row">
+                            <div class="col-md-5 col_pading">
+                                <label class="label_style">Synopsis :</label>
+                            </div>
+                            <div class="col-md-7" >
+                                <mat-form-field class=" frm_hiht text_area_sy_sc">
+                                    <textarea formControlName="sceneSynopsis" row="5" autocomplete="off" matInput class="search" type="text" autocomplete="off" placeholder="Fight scene"></textarea>
                                 </mat-form-field>
                             </div>
                         </div>

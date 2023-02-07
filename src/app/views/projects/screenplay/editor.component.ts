@@ -185,6 +185,7 @@ export class EditorComponent implements OnInit, AfterViewChecked {
     this.projectService.fetchScenes(this.project_id, this.document_id)
       .subscribe(
         data => {
+          var documentType = localStorage.getItem('documentType');
           console.log("test:", data);
           if (data.success == true) {
             let count = data.scenesList.length;
@@ -226,14 +227,24 @@ export class EditorComponent implements OnInit, AfterViewChecked {
                 } else {
                   var divID = uuid.v4();
                 //console.log("Fetch scenes Editor Content==>", '1');
-
-                  this.editorContent = '<div class="divblottype_6" id="' + divID + '" data-block="scenetitle" data-scenetitle="1"><br></div>';
+                  if(documentType == null || documentType == "0"){
+                    this.editorContent = '<div class="divblottype_6" id="' + divID + '" data-block="scenetitle" data-scenetitle="1"><br></div>';
+                  }else if(documentType == "1"){
+                    alert(1+'Enter')
+                    this.editorContent = '<div class="divblottype_0" id="' + divID + '" data-block="slugline" data-slugline="1"  data-sceneslugnumber="1"></div>';
+                  }
                 }
 
               } else {
                 var divID = uuid.v4();
                 //console.log("Fetch scenes Editor Content==>", '2');
-
+                if(documentType == null || documentType == "0"){
+                  this.editorContent = '<div class="divblottype_6" id="' + divID + '" data-block="scenetitle" data-scenetitle="1"><br></div>';
+                }else if(documentType == "1"){
+                  // alert(2)
+                  this.editorContent = '<div class="divblottype_0" id="' + divID + '" data-block="slugline" data-slugline="1"  data-sceneslugnumber="1.1"></div>';
+                }
+                return 
                 this.editorContent = '<div class="divblottype_6" id="' + divID + '" data-block="scenetitle" data-scenetitle="1"><br></div>';
               }
               // console.log("Fetch scenes Editor Content==>", this.editorContent);
@@ -241,7 +252,13 @@ export class EditorComponent implements OnInit, AfterViewChecked {
             } else {
               var divID = uuid.v4();
               //console.log("Fetch scenes Editor Content==>", '3');
-
+              if(documentType == null || documentType == "0"){
+                this.editorContent = '<div class="divblottype_6" id="' + divID + '" data-block="scenetitle" data-scenetitle="1"><br></div>';
+              }else if(documentType == "1"){
+                // alert(3)
+                this.editorContent = '<div class="divblottype_0" id="' + divID + '" data-block="slugline" data-slugline="1"  data-sceneslugnumber="1.1"></div>';
+              }
+              return
               this.editorContent = '<div class="divblottype_6" id="' + divID + '" data-block="scenetitle" data-scenetitle="1"><br></div>';
             }
           }
@@ -288,7 +305,7 @@ export class EditorComponent implements OnInit, AfterViewChecked {
       );
         setTimeout(() => {
           
-          console.log('editer content',this.editorContent);
+          console.log('editer content parent',this.editorContent);
         }, 1000);
   }
   updateUserChanged(userChangedContent: boolean) {
