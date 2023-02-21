@@ -86,7 +86,13 @@
                     <td >{{userData.email}}<p>{{userData.first_name}} {{userData.last_name}}</p></td>
                     <td>{{userData.status}}</td>
                     <td>{{userData.created_at | date : 'dd-MM-yyyy'}}<p>Register Date</p></td>
-                    <td>{{userData.otp_verified_at | date : 'dd-MM-yyyy'}}<p>Last login Date</p></td>
+                    <ng-container *ngIf="userData.otp_verified_at">
+                        <td>{{userData.otp_verified_at | date : 'dd-MM-yyyy'}}<p>Last login Date</p></td>
+                    </ng-container>
+                    <ng-container *ngIf="!userData.otp_verified_at">
+                        <td>{{userData.updated_at | date : 'dd-MM-yyyy'}}<p>Last login Date</p></td>
+                    </ng-container>
+
                     <td><button class="btn btn_style_link" (click)="sendLink(userData)">SendLink</button></td>
                     <ng-container *ngIf="userData.subscription_valid_till">
                         <td>{{userData.subscription_valid_till | date : 'dd-MM-yyyy'}}<p>subscription_valid_still</p></td>

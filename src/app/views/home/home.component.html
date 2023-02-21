@@ -33,8 +33,8 @@
       <nav id="navbar" class="navbar">
         <ul>
           <!-- <li><a class="nav-link scrollto hover_class" style="border:none;outline:none;" href="#hero">Home</a></li> -->
-          <li ><a class="nav-link scrollto hover_class"  (click)="feauture1()" href="#Features">Features</a></li>
-          <li ><a class="nav-link scrollto hover_class"   href="#pricing">Pricing</a></li>
+          <li class="sidemenu_design"><a class="nav-link scrollto hover_class"  (click)="feauture1()" href="#Features">Features</a></li>
+          <!-- <li ><a class="nav-link scrollto hover_class"   routerLink ="/account/privacy-policy">Pricing</a></li> -->
           <!-- <li><a class="nav-link scrollto hover_class" (click)="Mobile1()" href="#mobile">Mobile</a></li> -->
           <li><a class="nav-link scrollto hover_class " routerLink="/account/login">Login</a></li>
           <!-- <div> -->
@@ -359,7 +359,7 @@
 
 <!-- Pricing section -->
 
-<section id="pricing" class="pricing">
+<!-- <section id="pricing" class="pricing">
   <div class="container" >
     <div class="section-title">
       <h2>Pricing</h2>
@@ -378,7 +378,6 @@
             <li>10 Sluglines</li>
             <li>3 Slugline allow Breakdowns</li>
             <li class="na">3 Slugline allow shotlists</li>
-            <!-- <li class="na">Massa ultricies mi</li> -->
           </ul>
           <div class="btn-wrap">
             <a  class="btn-buy">Buy Now</a>
@@ -398,7 +397,6 @@
             <li>Script, Breakdown, Shotlist, Index card</li>
             <li>No schedule</li>
             <li>Invite 3 people per Document</li>
-            <!-- <li class="na">Massa ultricies mi</li> -->
           </ul>
           <div class="btn-wrap">
             <a  class="btn-buy">Buy Now</a>
@@ -444,10 +442,15 @@
     </div>
 
       </div>
-    </section>
+    </section> -->
     
     
-    
+    <!-- Override conmtent Start-->
+
+    <!-- <li class="na">Massa ultricies mi</li> -->
+
+    <!-- Override conmtent End -->
+
     <!-- End Services Section -->
 
 
@@ -1038,6 +1041,7 @@
             <h4>Useful Links</h4>
             <ul>
               <li><i class="bx bx-chevron-right" style="color: #626262"></i> <a href="#">Home</a></li>
+              <li><i class="bx bx-chevron-right" style="color: #626262"></i> <a routerLink="/account/privacy-policy">privacy-policy</a></li>
               <!-- <li><i class="bx bx-chevron-right"></i> <a href="#">About us</a></li>
               <li><i class="bx bx-chevron-right"></i> <a href="#">Services</a></li>
               <li><i class="bx bx-chevron-right"></i> <a href="#">Terms of service</a></li>

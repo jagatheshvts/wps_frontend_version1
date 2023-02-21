@@ -1,0 +1,59 @@
+<!-- <div class="module-loader" *ngIf="moduleInnerLoading">
+    <div class="spinner spinner-bubble spinner-bubble-primary mr-3"></div>
+</div> -->
+
+
+
+<div class="modal-header">
+    <div class="row">
+        <div class="col-md-12 text-center">
+            <h1>Clone Document <span class="colr">{{documentName}}</span></h1>
+        </div>
+    </div>
+</div>
+<div class="modal-body">
+    <div class="row">
+        <div class="col-md-5 text-center">
+            <p class="font-12 custom-min-height-70">Copy the Script only and Start Break down your Script, Plan your Shots, Schedule your Shoot. </p>
+            <p class="p_style">Script Only</p>
+            
+            <div class="sty_css">
+                <form [formGroup]="scriptOnlyDocumentName">
+                    <mat-form-field mat-form-field-should-float="false">
+                        <input matInput mat-form-field-should-float="false" formControlName="scriptOnlyNewDocumentName" placeholder="Cloned Document Name"  >
+                    </mat-form-field>
+                </form>
+                <button *ngIf="documentButton" class="btncss " (click)="cloneDocument('script_only')">
+                    <b style="font-size: 18px;">CLONE</b> <br/> 
+                    <!-- <p style="font-size: 14px; color: #ffffffdb; margin-bottom: 0px;">Script Only</p> --> 
+                </button>
+                <p *ngIf="documentScriptButton_text" style="font-size: 14px; margin-bottom: 0px;">Processing Please Wait</p>
+            </div>
+            <!-- <mat-divider [vertical]="true" class="full-height custom-center-margin"></mat-divider> -->
+        </div>
+        <div class="col-md-2 text-center">
+            <mat-divider [vertical]="true" class="full-height custom-center-margin"></mat-divider>
+        </div>
+        <div class="col-md-5 text-center">
+            <p class="font-12 custom-min-height-70">Copy the entire document and all related stuffs. Includes Breakdowns, Shot lists, Shooting Schedule, Call Sheets</p>
+            <form [formGroup]="selectAppearence">
+                <mat-form-field >
+                    <mat-label>Attributes</mat-label>
+                    <mat-select formControlName="selected_selectAppearence" multiple>
+                    <mat-option *ngFor="let topping of toppingList" [value]="topping">{{topping}}</mat-option>
+                    </mat-select>
+                </mat-form-field>
+                <mat-form-field mat-form-field-should-float="false">
+                    <input matInput formControlName="breakOnlyNewDocumentName" placeholder="Cloned Document Name" type="text" >
+                </mat-form-field>
+            </form>
+            <button *ngIf="documentButton" class="btncss" (click)="cloneDocument('includes_breakdowns')">
+                <b style="font-size: 18px;">CLONE</b> <br/> 
+            </button>
+            <p *ngIf="documentAttributeButton_text" style="font-size: 14px; margin-bottom: 0px;">Processing Please Wait</p>
+        </div>
+    </div>
+</div>
+<div class="modal-footer">
+    <button mat-button class="bckbtn" (click)="closePopup()">Cancel</button>
+</div>

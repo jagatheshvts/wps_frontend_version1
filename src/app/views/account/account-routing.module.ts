@@ -7,6 +7,7 @@ import { RegisterComponent } from './register/register.component';
 import { ResetpasswordComponent } from './resetpassword/resetpassword.component';
 import { EmailverifyComponent } from './emailverify/emailverify.component';
 import { ForgotpasswordComponent } from './forgotpassword/forgotpassword.component';
+import { PrivacyPolicyComponent } from './privacy-policy/privacy-policy.component';
 
 const routes: Routes = [
     {
@@ -29,6 +30,9 @@ const routes: Routes = [
     },
     {
       path: 'emailverify', component: EmailverifyComponent
+    },
+    {
+      path : 'privacy-policy', component : PrivacyPolicyComponent
     }
 ];
 

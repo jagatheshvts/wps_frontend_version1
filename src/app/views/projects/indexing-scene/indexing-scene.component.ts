@@ -26,7 +26,11 @@ import { create } from 'domain';
 })
 
 export class IndexingSceneComponent implements OnInit {
+
   // THIS FULL COMPONENT WORKING  BY HARIPRASATH
+
+
+
   @ViewChild('LastIndexChange') LastIndexChange:ElementRef
   @ViewChild('sluglineContentView') sluglineContentView:ElementRef
   
@@ -90,7 +94,7 @@ export class IndexingSceneComponent implements OnInit {
 
   ngOnInit(): void {
 
-
+    
     this.project_id = localStorage.getItem('projectId');
     this.document_id=localStorage.getItem('documentId');
     this.project_name = localStorage.getItem('projectName'); 
@@ -126,7 +130,11 @@ export class IndexingSceneComponent implements OnInit {
           ArrayLength=this.documentData.length;
           this.sceneList = this.documentData;
           this.moduleInnerLoading = false;
-          console.log("getting value of this scene list",this.sceneList)
+          var plus = "";
+          this.sceneList.map(data =>{
+            plus += this.encrypted.get(environment.wpsEncryptKey, data.htmlcontent)
+          })
+          console.log("getting value of this scene list",plus)
           // return false;
           this.sceneList.map( data =>{
             if(data.scene_synopsis){
@@ -529,22 +537,25 @@ export class IndexingSceneComponent implements OnInit {
       this.sluglinesListTemp=[];
       var SCNumber = 1;
       var SLNumber = 1;
+      var firstslugeNumber = 1;
+      var slNumberSecond = 1
       this.documentData.map(data =>{
 
-        data.scene_heading.numbering = SCNumber;
+        data.scene_heading.numbering = SCNumber.toString();
         var ScElement = document.createElement('div');
         ScElement.innerHTML = this.encrypted.get(environment.wpsEncryptKey,data.htmlcontent)
         var scene_SluglineContent = ""
-        var firstslugeNumber = 1
         ScElement.querySelectorAll('div').forEach(function (item, index){
           if(item.className == "divblottype_6"){
             item.setAttribute("data-scenetitle",SCNumber.toString())
           }
           if(item.className == "divblottype_0"){
-            item.setAttribute("data-sceneslugnumber",SCNumber+'.'+ firstslugeNumber)
+            item.setAttribute("data-sceneslugnumber",SCNumber+'.'+ firstslugeNumber);
+            item.setAttribute("data-block","slugline");
+            item.setAttribute("data-slugline",firstslugeNumber.toString());
             firstslugeNumber ++;
           }
-          scene_SluglineContent += item.outerHTML
+          scene_SluglineContent += item.outerHTML;
         })
         data.htmlcontent = this.encrypted.set(environment.wpsEncryptKey,scene_SluglineContent);
 
@@ -554,13 +565,13 @@ export class IndexingSceneComponent implements OnInit {
             var el = document.createElement('div');
 
             // slugline_htmlcontent Change html content
-            element.sceneNo = SCNumber
+            element.sceneNo = SCNumber;
 
             el.innerHTML = this.encrypted.get(environment.wpsEncryptKey,element.slugline_htmlcontent);
             var slugline_htmlcontentContent = '';
-            el.querySelectorAll('div').forEach(function (item, index) {
+            el.querySelectorAll('div').forEach(function (item, index) { 
               if(item.className == "divblottype_0"){
-                item.setAttribute("data-sceneslugnumber",SCNumber +'.'+ SLNumber)
+                item.setAttribute("data-sceneslugnumber",SCNumber +'.'+ slNumberSecond)
               }
               slugline_htmlcontentContent += item.outerHTML;
             });
@@ -576,15 +587,15 @@ export class IndexingSceneComponent implements OnInit {
 
             el1.querySelectorAll('div').forEach(function (item, index) {
               if(item.className == "divblottype_0"){
-                item.setAttribute("data-sceneslugnumber",SCNumber +'.'+ SLNumber)
+                item.setAttribute("data-sceneslugnumber",SCNumber +'.'+ slNumberSecond)
               }
               slugline_breakdown_htmlcontenttContent += item.outerHTML;
             });
 
             element.slugline_breakdown_htmlcontent = this.encrypted.set(environment.wpsEncryptKey,slugline_breakdown_htmlcontenttContent);
             element.slugline_shotdivisions_htmlcontent = this.encrypted.set(environment.wpsEncryptKey,slugline_breakdown_htmlcontenttContent);
-            element.slugline_heading.numbering = SLNumber;
-            SLNumber ++;
+            element.slugline_heading.numbering = slNumberSecond.toString();
+            slNumberSecond ++;
           });
 
           SCNumber ++;
@@ -592,13 +603,17 @@ export class IndexingSceneComponent implements OnInit {
 
 
 
-
-
-      console.log("this is loaded document data",this.documentData)
-      console.log("this is loaded document data",this.sluglinesList)
-      var el = document.createElement('div');
       
-    //  CHECK UPDATE SCENE IDS BECAUSE BREAKDOWN CONTENT
+      var minus = ""
+      this.documentData.map(data =>{
+        minus += this.encrypted.get(environment.wpsEncryptKey, data.htmlcontent)
+      })
+      console.log("this is loaded document data",minus)
+      // console.log("this is loaded document data",this.sluglinesList)
+      var el = document.createElement('div');
+      // console.log("pritnnig out the document data",this.documentData)
+      // return
+    //  CHECK UPDATE SCENE IDS BECAUSE BREAKDOWN CONTENT SCENE
       this.BreakdownService.FetchSceneNameList(this.project_id, this.document_id)
       .subscribe(datafirst =>{
         console.log("getting a details",)
@@ -763,9 +778,9 @@ export class IndexingSceneComponent implements OnInit {
             console.log("Pirnting result popup cloeing",this.documentData)
             await this.save();
         }else if(popupType == 'edit'){
-          this.documentData[indexValue].scene_heading.content.en = result.sceneHeading;
-         var finalHtmlContent =  await this.sceneContentUpdate(this.documentData[indexValue].htmlcontent, result.sceneHeading);
-         this.documentData[indexValue].htmlcontent = this.encrypted.set(environment.wpsEncryptKey, finalHtmlContent);
+        //   this.documentData[indexValue].scene_heading.content.en = result.sceneHeading;
+        //  var finalHtmlContent =  await this.sceneContentUpdate(this.documentData[indexValue].htmlcontent, result.sceneHeading);
+        //  this.documentData[indexValue].htmlcontent = this.encrypted.set(environment.wpsEncryptKey, finalHtmlContent);
         //  console.log("having a final html content",finalHtmlContent)
         // return;
         // return
@@ -774,12 +789,14 @@ export class IndexingSceneComponent implements OnInit {
             this.documentData[indexValue].scene_synopsis.content.en = this.encrypted.set(environment.wpsEncryptKey,result.sceneSynopsis);
             this.documentData[indexValue].scene_heading.content.en = result.sceneHeading;
             // this.sceneContentUpdate(this.documentData[indexValue].htmlcontent)
-            
-          }else if(!editContentScene['scene_synopsis']){
-            // New synopsis old scene 
-            this.sluglineSynopsisContent(result.sceneSynopsis);
-            this.documentData[indexValue].scene_synopsis = await this.synopsisContent;
+            this.documentData[indexValue].htmlcontent = await this.encrypted.set(environment.wpsEncryptKey, await this.sceneContentUpdate(this.documentData[indexValue].htmlcontent, result.sceneHeading, result.sceneSynopsis))
+          //  console.log("printing edited Data",edited_data)
           }
+          // else if(!editContentScene['scene_synopsis']){
+          //   // New synopsis old scene 
+          //   this.sluglineSynopsisContent(result.sceneSynopsis);
+          //   this.documentData[indexValue].scene_synopsis = await this.synopsisContent;
+          // }
           await this.save();
         }
       }
@@ -790,7 +807,7 @@ export class IndexingSceneComponent implements OnInit {
 
   // Scene Content edit function
 
-  sceneContentUpdate(sceneHtmlContent, newSceneData){
+  sceneContentUpdate(sceneHtmlContent, sceneHeading, sceneSynopsis){
     
     var tempHtml = document.createElement('div');
     tempHtml.innerHTML = this.encrypted.get(environment.wpsEncryptKey,sceneHtmlContent); 
@@ -798,7 +815,10 @@ export class IndexingSceneComponent implements OnInit {
     tempHtml.querySelectorAll('div').forEach((item, index) => {
       // console.log("getting element query",item.className)
       if(item.className == "divblottype_6"){
-        item.innerHTML = newSceneData
+        item.innerHTML = sceneHeading
+      }
+      if(item.className == "divblottype_11"){
+        item.innerHTML = sceneSynopsis
       }
       editHtmlScene += item.outerHTML;
     });

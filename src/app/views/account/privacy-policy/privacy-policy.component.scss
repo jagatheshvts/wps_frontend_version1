@@ -1,0 +1,88 @@
+.logo_Web {
+    height: 60px !important;
+    padding: 0px !important;
+    // margin: 11px 0px 0px 0px;
+    width: auto !important;
+}
+
+
+@media (max-width :1024px) {
+    #login_Details .container-fluid {
+        background-color: #3e424e;
+    }
+
+    .logo_Web {
+        height: 60px !important;
+        padding: 0px !important;
+        // margin: 11px 0px 0px 0px;
+        width: auto !important;
+    }
+}
+
+
+.img-fluid {
+    margin-bottom: 0px;
+}
+
+
+
+@media (min-width: 1024px) {
+    #hero {
+        background-attachment: fixed;
+    }
+
+    #login_Details .container-fluid {
+        background-color: #3e424e;
+        padding-left: 95px;
+        padding-right: 100px;
+    }
+
+}
+
+.center_content {
+    height: 85%
+}
+
+@media (max-width :1024px) {
+    #login_Details .container-fluid {
+        background-color: #3e424e;
+    }
+
+    .logo_Web {
+        height: 60px !important;
+        padding: 0px !important;
+        // margin: 11px 0px 0px 0px;
+        width: auto !important;
+    }
+}
+
+
+
+header.heading-colour {
+    text-align: center;
+}
+
+
+
+
+h1{
+    padding-left: 20px;
+    padding-top: 10px;
+}
+
+
+.settings_content{
+    margin-top: 30px !important;
+    // text-align: center !important;
+    text-align: justify;
+}
+
+#privacy_policy h3 u{
+    font-size: 23px;
+}
+
+.heading_privacy{
+    font-weight: 800 !important;
+    text-align: center !important;
+    font-size: 25px !important;
+}

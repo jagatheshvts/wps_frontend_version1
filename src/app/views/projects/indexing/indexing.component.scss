@@ -10,6 +10,11 @@
 .addcard{
   margin-left: -6px !important;
 }
+.fontSizeScript{
+  font-size: 14px !important;
+  // height: 0px;
+  // width: 0px;
+}
   // span{
 
   // }
@@ -67,6 +72,14 @@
     top: 5px;
     right: 10px;
 }
+.position_content{
+  position: absolute !important;
+  top: 5px !important; 
+  right: -5px !important;
+}
+.card_margin_latest{
+  margin-top: 85px !important;
+}
 // .modal-footer{
 //   padding: 0px;
 // }
@@ -114,8 +127,8 @@
 }
 .example-box123_slugline {
   margin-top: 20px;
-  margin-left: 50px;
-  width: 250px;
+  margin-left: 20px;
+  width: 290px;
   height: 160px;
   border: solid 1px #ccc;
   font-size: 30pt;
@@ -311,4 +324,9 @@ background-color: #0095fc;
 
 .fnt_color_indexing{
   color: #111112 !important;
+}
+
+
+.close_padding{
+  padding: 0px !important;
 }

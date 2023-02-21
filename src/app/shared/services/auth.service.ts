@@ -75,7 +75,9 @@ export class AuthService {
                     last_name: responseData.user.last_name,
                     email: responseData.user.email,
                     token: responseData.token,
-                    account_type: responseData.user.account_type
+                    account_type: responseData.user.account_type,
+                    subscription_type : responseData.user.subscription_type,
+                    subscription_valid_till : responseData.user.subscription_valid_till
                 };
 
                 localStorage.setItem('user', JSON.stringify(sessionUser));

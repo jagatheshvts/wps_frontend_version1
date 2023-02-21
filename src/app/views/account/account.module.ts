@@ -13,6 +13,7 @@ import { ForgotpasswordComponent } from './forgotpassword/forgotpassword.compone
 import { RegisterConfirmComponent } from './register-confirm/register-confirm.component';
 import { MatStepperModule } from '@angular/material/stepper';
 import { MatButtonModule } from '@angular/material/button';
+import { PrivacyPolicyComponent } from './privacy-policy/privacy-policy.component';
 
 
 @NgModule({
@@ -31,7 +32,8 @@ import { MatButtonModule } from '@angular/material/button';
         ResetpasswordComponent,
         EmailverifyComponent,
         ForgotpasswordComponent,
-        RegisterConfirmComponent
+        RegisterConfirmComponent,
+        PrivacyPolicyComponent
     ]
 })
 export class AccountModule { }

@@ -17,9 +17,18 @@
   // content: 'Action';
   border-bottom: 4px solid #0095fc;
 }
+:host ::ng-deep #toolbar .buttonCustomClass:hover:disabled {
+  // content: 'Action';
+  border-bottom: 4px solid grey;
+  color: grey !important;
+}
 
 :host ::ng-deep #toolbar .ql-active {
     border-bottom: 4px solid #0095fc;
+}
+:host ::ng-deep #toolbar .ql-active:disabled {
+    border-bottom: 4px solid grey;
+    color: grey !important;
 }
 
 .fontimg:hover{
@@ -238,28 +247,4 @@
     white-space: pre-wrap;
     word-wrap: break-word;
   }
-}
-
-
-::-webkit-scrollbar {
-  width: 0px;
-  margin-left: 0px;
-}
-
-/* Track */
-::-webkit-scrollbar-track {
-  // background: #f1f1f1; 
-  // background: #f1f1f18f; 
-}
-
-/* Handle */
-::-webkit-scrollbar-thumb {
-  // background: #888; 
-  // background: #88888859;
-}
-
-/* Handle on hover */
-::-webkit-scrollbar-thumb:hover {
-  // background: #555; 
-  // background: #888; 
 }

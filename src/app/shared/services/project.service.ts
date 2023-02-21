@@ -158,8 +158,8 @@ updatebusiness_settings(MainData) {
         }));
     }
     
-    createDocument(projectId, documentname,documentType) {      
-        return this.http.post<any>(`${environment.apiUrl}/document/create`, {documentname: documentname, projectId: projectId,documentType :documentType })
+    createDocument(projectId, documentname) {      
+        return this.http.post<any>(`${environment.apiUrl}/document/create`, {documentname: documentname, projectId: projectId})
         .pipe(map(responseData => {
             //console.log(responseData);
             return responseData;

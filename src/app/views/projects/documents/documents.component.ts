@@ -19,10 +19,6 @@ import {
 import { RenameProjectComponent } from '../rename-project/rename-project.component'
 import { mode } from 'crypto-js';
 
-// SHARE DOCUMENT
-import { InviteUserPopupComponent} from '../invite-user/invite-user-popup/invite-user-popup.component'
-import { THIS_EXPR } from '@angular/compiler/src/output/output_ast';
-
 @Component({      
   selector: 'app-documents',
   templateUrl: './documents.component.html',
@@ -38,10 +34,8 @@ export class DocumentsComponent implements OnInit {
   projectId: string = null;
   documentId: string = null;
   modalReference : any;
-  shareStatus : any;
   categoryFormControl: FormGroup;
-  documentForm :  FormGroup;
-  // documentNameControl = new FormControl('', [Validators.required]);
+  documentNameControl = new FormControl('', [Validators.required]);
   page : any;
   isButtonVisible = false;
   NewCat : string = "newcategory";
@@ -63,24 +57,17 @@ export class DocumentsComponent implements OnInit {
 
 
   @ViewChild('template') template: ElementRef;
-  @ViewChild('PopoverToSendOTP') popover;
-  ngOnInit() {
-    var projectView = localStorage.getItem('projectType')
-    // console.log("Getting a project view status",JSON.parse(projectView))
 
-    // localStorage.getItem('user')
+  ngOnInit() {
     localStorage.removeItem('documentId');
-    localStorage.removeItem('projectStatus');
-    localStorage.removeItem('projectStatus');
-    localStorage.getItem('documentType')
     this.Activatedroute.paramMap.subscribe(params => { 
       this.project_id = params.get('project_id'); 
-      // console.log("i get a ngoninit")
+      console.log("i get a ngoninit")
       this.page = params.get('data'); 
       this.fetchProjectDocuments();
     });
 
-    if(this.page === "WritePlan" && !projectView)
+    if(this.page === "WritePlan")
     {
       this.isButtonVisible = true
     }
@@ -88,28 +75,16 @@ export class DocumentsComponent implements OnInit {
     this.projectId = localStorage.getItem('projectId');
     setTimeout(x => { setTimeout(x => { this.project_name = localStorage.getItem('projectName'); },300); },800);
     
-    // console.log(localStorage.getItem('projectId'));
+    console.log(localStorage.getItem('projectId'));
 
-    // this.documentForm = this.formBuilder.group({      
-    //    documentNameControl:  ['',Validators.required,Validators.minLength(3),Validators.maxLength(10)], 
-    //    sceneType:  ['',Validators.required], 
-    // }); 
-    // this.documentForm = this.formBuilder.group({
-    //   documentName : ['',Validators.required,Validators.minLength(3),Validators.maxLength(10)],
-    //   documentType : ['',Validators.required]
-    // })
-
-
-    this.documentForm = this.formBuilder.group({
-      documentName : ['',[Validators.required,Validators.minLength(3)]],
-      sceneType : ['',Validators.required]
-    })
-
+    this.categoryFormControl = this.formBuilder.group({      
+       documentNameControl:  ['',Validators.required,Validators.minLength(3),Validators.maxLength(10)], 
+    }); 
     this.navigationService.publishNavigationChange(this.project_id, this.documentId);
     let UserData = localStorage.getItem('user');
     this.userDetails = JSON.parse(UserData);
   }
-  get documentFormControl() { return this.documentForm.controls}
+
   fetchProjectDocuments() {
     this.moduleInnerLoading = true;
 
@@ -122,13 +97,10 @@ export class DocumentsComponent implements OnInit {
         console.log(data);
         if(data.success == true) {
           if (data.response.length != 0) {
-            
             this.documentList = data.response;
-            console.log("Printing",data.response)
             $('.disp').show();
             $('.imgdisp').hide();
 
-            this.shareStatus = localStorage.getItem('projectType')
             this.documentList.forEach((docs, index) => {
               if(docs.lockstatus) {
                 if(docs.lockstatus == "locked") {
@@ -138,73 +110,6 @@ export class DocumentsComponent implements OnInit {
                 }
               } else {
                 docs.checked = false;
-              }
-              if(this.shareStatus == "SharedProject"){
-               var shareDocument = docs.invited_users.find( x => x.sharedUser === this.userDetails.id)
-                // console.log("Printing invited users",docs.invited_users)
-                // console.log("Printing invited users",shareDocument)
-                console.log("getting share document data",shareDocument)
-                if(shareDocument){
-                  docs.isSharedDocument = true;
-                  docs.menuDetails = shareDocument
-                  console.log("getting value",this.page)
-                  if(this.page === "WritePlan"){
-                    if(shareDocument.userMenuAccess[0].menuStatus == true && shareDocument.userMenuAccess[0].submenuArray[0].subMenuStatus != "No" && shareDocument.temporaryClose == true){
-                      docs.isSharedDocumentVisible = true;
-                    }else{
-                      docs.isSharedDocumentVisible = false;
-
-                    }
-                  }else if(this.page === "Breakdown"){
-                    if(shareDocument.userMenuAccess[1].menuStatus == true && shareDocument.userMenuAccess[1].submenuArray[0].subMenuStatus != "No" && shareDocument.temporaryClose == true){
-                      docs.isSharedDocumentVisible = true;
-                    }else{
-                      docs.isSharedDocumentVisible = false;
-
-                    }
-                  }else if (this.page === "Breakdownsummary") {
-                    if(shareDocument.userMenuAccess[3].menuStatus == true && shareDocument.userMenuAccess[3].submenuArray[0].subMenuStatus != "No" && shareDocument.temporaryClose == true){
-                      docs.isSharedDocumentVisible = true;
-                    }else{
-                      docs.isSharedDocumentVisible = false;
-
-                    }
-                  }else if (this.page === "Shootschedule") {
-                    if(shareDocument.userMenuAccess[1].menuStatus == true && shareDocument.userMenuAccess[1].submenuArray[2].subMenuStatus != "No" && shareDocument.temporaryClose == true){
-                      docs.isSharedDocumentVisible = true;
-                    }else{
-                      docs.isSharedDocumentVisible = false;
-
-                    }
-                  }else if (this.page === "Shotlisting") {
-                    if(shareDocument.userMenuAccess[1].menuStatus == true && shareDocument.userMenuAccess[1].submenuArray[1].subMenuStatus != "No" && shareDocument.temporaryClose == true){
-                      docs.isSharedDocumentVisible = true;
-                    }else{
-                      docs.isSharedDocumentVisible = false;
-
-                    }
-                  }else if(this.page === 'indexing'){
-                    if(shareDocument.userMenuAccess[0].menuStatus == true && shareDocument.userMenuAccess[0].submenuArray[2].subMenuStatus != "No" && shareDocument.temporaryClose == true){
-                      docs.isSharedDocumentVisible = true;
-                    }else{
-                      docs.isSharedDocumentVisible = false;
-
-                    }
-                  }
-                  else if(this.page === 'take'){
-                    if(shareDocument.userMenuAccess[2].menuStatus == true && shareDocument.userMenuAccess[2].submenuArray[0].subMenuStatus != "No" && shareDocument.temporaryClose == true){
-                      docs.isSharedDocumentVisible = true;
-                    }else{
-                      docs.isSharedDocumentVisible = false;
-
-                    }
-                  }
-                }else{
-                  
-                  docs.isSharedDocument = false;
-                }
-                // this.page == 
-                
               }
             });
 
@@ -226,7 +131,7 @@ export class DocumentsComponent implements OnInit {
           
         }
         this.moduleInnerLoading = false;
-        console.log('this.documentList',this.documentList);
+        console.log(this.documentList);
       }
     );
   }
@@ -238,15 +143,8 @@ export class DocumentsComponent implements OnInit {
 
  // documentName = new FormControl('', [Validators.required]); 
 
-  createDocument() {
-    if(this.documentForm.invalid){
-      // alert();
-      // console.log("invalid",this.documentForm)
-      return
-    }
-
-    console.log("valid",this.documentForm.value)
-    this.projectService.createDocument(this.project_id,this.documentForm.value.documentName,this.documentForm.value.sceneType)
+  createDocument(documentName: FormControl) {
+    this.projectService.createDocument(this.project_id, documentName.value)
       .subscribe(
           data => {
               //console.log(data);
@@ -254,7 +152,7 @@ export class DocumentsComponent implements OnInit {
                   this.toastr.success(data.msg, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
                   this.fetchProjectDocuments();
                   this.modalReference.close();
-                  this.gotoscreenplay(this.projectId, data.response._id,data.response.documentType);
+                  this.gotoscreenplay(this.projectId, data.response._id);
               }
           },
           error => {
@@ -280,30 +178,8 @@ export class DocumentsComponent implements OnInit {
 
   closeResult = '';
 
-  open(documentId) {
-    // alert(documentId)
-    const shareProject = this.modalService.open(InviteUserPopupComponent, {ariaLabelledBy: 'modal-basic-title',size : "lg",backdrop : 'static'});
-    shareProject.componentInstance.documentId = documentId;
-    shareProject.componentInstance.tabIndex = 1;
-    shareProject.result.then(result =>{
-      if(result == true){
-        setTimeout(() => {
-          this.fetchProjectDocuments();
-        }, 500);
-      }
-    })
-    return
-    shareProject.result.then((result) => {
-      this.closeResult = `Closed with: ${result}`;
-    }, (reason) => {
-      this.closeResult = `Dismissed ${this.getDismissReason(reason)}`;
-    });
-  }
-  openNewScript(template) {
-    // alert(documentId)
-    this.modalReference = this.modalService.open(template, {ariaLabelledBy: 'modal-basic-title',size : "lg"});
-    // shareProject.componentInstance.documentId = documentId
-    // return
+  open(newcategory) {
+    this.modalReference = this.modalService.open(newcategory, {ariaLabelledBy: 'modal-basic-title',size:'lg'});
     this.modalReference.result.then((result) => {
       this.closeResult = `Closed with: ${result}`;
     }, (reason) => {
@@ -405,19 +281,11 @@ export class DocumentsComponent implements OnInit {
   }
 
 
-onCheck(projectId, documentId, menuData, document)
+onCheck(projectId, documentId)
 {
-  var documentType = null
-  if(document.documentType){
-    documentType = document.documentType
-  }
-  // if(project.isShared){
-  //     localStorage.setItem('projectType', JSON.stringify(project.viewerRole));
-  //   }
-
   if(this.page === "WritePlan")
   {
-    this.gotoscreenplay(projectId, documentId,documentType);
+    this.gotoscreenplay(projectId, documentId);
     
   }
   else if(this.page === "Breakdown")
@@ -439,11 +307,6 @@ onCheck(projectId, documentId, menuData, document)
   }
   if(this.page === 'take'){
     this.take(projectId,documentId);
-  }
-  console.log("entering the next data",menuData)
-  if(menuData != null){
-    // alert();
-    localStorage.setItem('projectStatus', JSON.stringify(menuData.userMenuAccess))
   }
   this.fetchDocumentDetails(documentId);
 
@@ -500,7 +363,10 @@ removeDocument(projectId, documentId,deleteTemplate,documentName) {
   this.delete_document_Id = documentId;
 
 
-  this.modalReference = this.modalService.open(deleteTemplate, {ariaLabelledBy: 'modal-basic-title'});
+  this.modalReference = this.modalService.open(deleteTemplate, {
+    ariaLabelledBy: 'modal-basic-title',
+    // size:'lg'
+  });
 
   // this.projectService.removeDocumentById(projectId, documentId)
   // .subscribe(
@@ -532,17 +398,9 @@ LockScript(documentData) {
 }
 
   
-  gotoscreenplay(projectId, documentId, documentType = null) {
+  gotoscreenplay(projectId, documentId) {
     this.router.navigate(['/projects/', projectId, 'documents', documentId, 'screenplay']);
     localStorage.setItem('documentId', documentId);
-    // console.log("geting function name",documentType)
-    if(documentType == null || documentType == 0){
-      documentType = 0;
-      localStorage.setItem("documentType", documentType)
-    }else if(documentType == 1){
-      localStorage.setItem("documentType", documentType)
-      
-    }
   }
 
   close_popup(){
@@ -579,56 +437,23 @@ LockScript(documentData) {
 
 }
 
-  renameDocument(project_id,documentId,documentname){
-    console.log("Timing",this.documentList)
-    console.log("Printing project ID",project_id)
-    console.log("Printing DocumnetId",documentId)
-    console.log("Printing Deleted document",documentname)
-    const modelReference = this.modalService.open(RenameProjectComponent,{ariaLabelledBy: 'modal-basic-title',size : 'md',backdrop:'static'})
-    modelReference.componentInstance.projectId = project_id;
-    modelReference.componentInstance.documentId = documentId;
-    modelReference.componentInstance.renameType = 'document';
-    modelReference.componentInstance.projectName = documentname;
-    modelReference.componentInstance.userId = this.userDetails.id
+renameDocument(project_id,documentId,documentname){
+  console.log("Timing",this.documentList)
+  console.log("Printing project ID",project_id)
+  console.log("Printing DocumnetId",documentId)
+  console.log("Printing Deleted document",documentname)
+  const modelReference = this.modalService.open(RenameProjectComponent,{ariaLabelledBy: 'modal-basic-title',size : 'md',backdrop:'static'})
+  modelReference.componentInstance.projectId = project_id;
+  modelReference.componentInstance.documentId = documentId;
+  modelReference.componentInstance.renameType = 'document';
+  modelReference.componentInstance.projectName = documentname;
+  modelReference.componentInstance.userId = this.userDetails.id
 
-    modelReference.result.then(result =>{
-      if(result == true){
-        this.fetchProjectDocuments();
-      }
-    })
-  }
-
-  // SHARED USERS PROFILE
-  sharedUser(userEmail){
-    // alert(userEmail)
-  }
-
-  removeSharedUser(sharedUserMail, sharedUserId, userId, documentId, info){
-    this.projectService.removeProjectSharedUser(sharedUserMail, sharedUserId, userId, documentId, this.projectId)
-    .subscribe(data =>{
-      console.log(data)
-      if(data.success == true){
-        info.close();
-        this.toastr.success("Removed user successfully" ,'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
-        this.fetchProjectDocuments();
-      }
-    })
-  }
-
-  editAccess(userId, documentId, invited_users){
-    const modalEdit =  this.modalService.open(InviteUserPopupComponent,{ariaLabelledBy: 'modal-basic-title',size : "lg",backdrop : 'static'})
-    modalEdit.componentInstance.shareType = 'Edit';
-    modalEdit.componentInstance.userId = userId;
-    modalEdit.componentInstance.documentId = documentId;
-    modalEdit.componentInstance.invited_users = invited_users;
-    modalEdit.componentInstance.tabIndex = 0;
-    modalEdit.result.then(result => {
-      if(result == true){
-        setTimeout(() => {
-          this.fetchProjectDocuments();
-        }, 500);
-      }
-    })
-  }
+  modelReference.result.then(result =>{
+    if(result == true){
+      this.fetchProjectDocuments();
+    }
+  })
+}
 
 }

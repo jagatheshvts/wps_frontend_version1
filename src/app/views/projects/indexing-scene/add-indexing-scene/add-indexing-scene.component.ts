@@ -76,6 +76,7 @@ export class AddIndexingSceneComponent implements OnInit {
           sceneSynopsis : [this.editContentScene.synosisDecryptContent,[Validators.required]],
           })
       }
+      this.addCard.controls["sceneCardNumber"].disable();
     }
     return ;
     if((this.constSceneNumber == '' || this.constSceneNumber == null || this.constSceneNumber == undefined )&& (this.constSlugNumber == '' || this.constSlugNumber == null || this.constSlugNumber == undefined)){

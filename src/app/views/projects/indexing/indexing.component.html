@@ -34,23 +34,7 @@
 								Save
 							</button>
 						</div>
-						<!-- <div class="col-md-4">
-							<button style="margin-left: -6px"  ejs-class="btnclass btn btn-outline-secondary " (click)="addSlugline()" matTooltip="Add Card" tooltip tooltip-placement="bottom" class="butcss1"
-							 >+ Card
-							</button>
-						</div>
-						<div class="col-md-4">
-							<button  ejs-class="btnclass btn btn-outline-secondary" matTooltip="Reset" (click)="openPopupReset(Reset)" tooltip tooltip-placement="bottom" class="butcss1"
-							 >Reset
-							</button>
-						</div>
-						<div class="col-md-4">
-							<button   ejs-class="btnclass btn btn-outline-secondary"  matTooltip="Save" tooltip tooltip-placement="bottom" class="butcss1 "
-							(click)="openPopupSave(Save)" >
-								Save
-							</button>
-						</div> -->
-					<!-- </div> -->
+						
 				</div>
 			</div>
 			
@@ -66,43 +50,92 @@
 		<!-- <div>
 			Hii welcome
 		</div> -->
-		<div cdkDrag class="example-box123_slugline" (click)="addSlugline('Edit', item, i)" (cdkDragMoved)="dragMoved($event)"  > 
+		<div cdkDrag class="example-box123_slugline"  (cdkDragMoved)="dragMoved($event)"  > 
 			
 			<!-- <div>
 				<button type="button" class="close" aria-label="Add" ><mat-icon>add_box</mat-icon></button>
 			</div> -->
-			<div class="col-md-12" >
-				<div class="col-md-12">
-					<p class="fnt-size btm-brdr fnt-fly text-truncate-1-sluglineIndex syniopsis-1-sluglineIndex heading_slugline_index" matTooltip="{{item.slugline_heading.content.en}}"><b class="bld fnt_color_indexing"  >{{item.sceneNo}}.{{item.slugline_heading.numbering}}</b>  {{item.slugline_heading.content.en}}</p>
-				</div>
-				<div class="col-md-12">
-					<p class="btm-brdr text-truncate-1-sluglineIndex syniopsis-1-sluglineIndex synopsis_slugline_index fnt_color_indexing" matTooltip="{{item.decrypt_synopsis}}"  *ngIf="item.decrypt_synopsis">{{item.decrypt_synopsis}}</p>
-					<p class="btm-brdr text-truncate-1-sluglineIndex syniopsis-1-sluglineIndex synopsis_slugline_index" matTooltip="{{item.decrypt_synopsis}}"  *ngIf="!item.decrypt_synopsis">............</p>
-				</div>
-				<div class="col-md-12">
-					<div class="row">
-						<div class="col-md-4 bdr_script text-truncate-1-sluglineIndex syniopsis-1-sluglineIndex" >
-							<p class="fnt-size_bottom" *ngIf="item.slugline_pages != '' " matTooltip="{{item.slugline_pages}}">{{item.slugline_pages}}</p>
-							<p class="fnt-size_bottom" *ngIf="item.slugline_pages == '' "  matTooltip="0">0</p>
+			<div class="container row ">
+				<div class="col-md-10 close_padding" >
+					<div class="col-md-12  btm-brdr">
+						<div class="container row close_padding ">
+							<!-- <div class="col-md-3">
+								<p class="fnt-size "><b class="bld fnt_color_indexing"  >{{item.sceneNo}}.{{item.slugline_heading.numbering}}</b></p>
+								
+							</div> -->
+							<div class="col-md-12 close_padding">
+								<p class="fnt-size  fnt-fly text-truncate-1-sluglineIndex syniopsis-1-sluglineIndex heading_slugline_index" matTooltip="{{item.slugline_heading.content.en}}"><b class="bld fnt_color_indexing"  >{{item.sceneNo}}.{{item.slugline_heading.numbering}}.</b> {{item.slugline_heading.content.en}}</p>
+							</div>
 						</div>
+					</div>
+					<div class="col-md-12 close_padding">
+						<p class="btm-brdr text-truncate-1-sluglineIndex syniopsis-1-sluglineIndex synopsis_slugline_index fnt_color_indexing" matTooltip="{{item.decrypt_synopsis}}"  *ngIf="item.decrypt_synopsis">{{item.decrypt_synopsis}}</p>
+						<p class="btm-brdr text-truncate-1-sluglineIndex syniopsis-1-sluglineIndex synopsis_slugline_index" matTooltip="{{item.decrypt_synopsis}}"  *ngIf="!item.decrypt_synopsis">............</p>
+					</div>
+					<!-- Old code commended by hari for UI purpose -->
+					<!-- <div class="col-md-12"> -->
+						<!-- <div class="container">
+							<div class="row">
+								<div class="col-md-6 bdr_script card_center_latest" (click)="getSluglineContent(item.slugline_heading.numbering,item.sceneNo)">
+									<i class="i-File-Edit fontSizeScript"></i>
+								</div>
+								<div class="col-md-6 bdr_script card_center_latest" (click)="addSlugline('Edit', item, i)">
+									<i class="i-Edit fontSizeScript"></i>
+								</div>
+							</div>
+						</div> -->
 
-						<div class="col-md-4 bdr_script" (click)="getSluglineContent(item.slugline_heading.numbering,item.sceneNo)">
-							<p class="fnt-size_bottom" style="margin:2px 0px 0px 0px;" >
-								<i class="i-File-Edit"></i>
-							</p>
-						</div>
-						<div class="col-md-4 bdr_script">
-							<p class="fnt-size_bottom" *ngIf="item.slugline_characters != '' " style="margin:2px 0px 0px 0px;" matTooltip="{{item.slugline_characters}}">
-								<i class="i-Conference"></i>
-							</p>
-							<p class="fnt-size_bottom" *ngIf="item.slugline_characters == '' " style="margin:2px 0px 0px 0px;" matTooltip="No Charecter">
-								<i class="i-Conference"></i>
-							</p>
-							
+						<!-- Old code ends -->
+
+
+						<!-- <div class="row"> -->
+							<!-- Slugline Pages -->
+
+							<!-- <div class="col-md-4 bdr_script text-truncate-1-sluglineIndex syniopsis-1-sluglineIndex" >
+								<p class="fnt-size_bottom" *ngIf="item.slugline_pages != '' " matTooltip="{{item.slugline_pages}}">{{item.slugline_pages}}</p>
+								<p class="fnt-size_bottom" *ngIf="item.slugline_pages == '' "  matTooltip="0">0</p>
+							</div> -->
+
+							<!-- Script -->
+							<!-- <div class="col-md-6 bdr_script" (click)="getSluglineContent(item.slugline_heading.numbering,item.sceneNo)">
+								<p class="fnt-size_bottom" style="margin:2px 0px 0px 0px;" >
+									<i class="i-File-Edit"></i>
+								</p>
+							</div> -->
+
+							<!-- Charecters -->
+
+							<!-- <div class="col-md-4 bdr_script">
+								<p class="fnt-size_bottom" *ngIf="item.slugline_characters != '' " style="margin:2px 0px 0px 0px;" matTooltip="{{item.slugline_characters}}">
+									<i class="i-Conference"></i>
+								</p>
+								<p class="fnt-size_bottom" *ngIf="item.slugline_characters == '' " style="margin:2px 0px 0px 0px;" matTooltip="No Charecter">
+									<i class="i-Conference"></i>
+								</p>
+							</div> -->
+
+							<!-- Edit -->
+							<!-- <div class="col-md-6 bdr_script" (click)="addSlugline('Edit', item, i)">
+								<p class="fnt-size_bottom" style="margin:2px 0px 0px 0px;" >
+									<i class="i-Edit"></i>
+								</p>
+							</div> -->
+						<!-- </div> -->
+					<!-- </div> -->
+				</div>
+				<div class="col-md-2 close_padding position_content">
+					<div class="container">
+						<div class="row">
+							<div class="col-md-6  " (click)="addSlugline('Edit', item, i)">
+								<i class="i-Edit fontSizeScript"></i>
+							</div>
+							<div class="col-md-6 card_margin_latest " (click)="getSluglineContent(item.slugline_heading.numbering,item.sceneNo)">
+								<i class="i-File-Edit fontSizeScript"></i>
+							</div>
 						</div>
 					</div>
 				</div>
-            </div>
+			</div>
 
 		
         </div>
@@ -124,6 +157,17 @@
 		<!-- <p>Extra settings  </p> -->
 	</div>
 </div>
+
+<!-- old sliugline heading content start -->
+
+
+<!-- <p class="fnt-size btm-brdr fnt-fly text-truncate-1-sluglineIndex syniopsis-1-sluglineIndex heading_slugline_index" matTooltip="{{item.slugline_heading.content.en}}"><b class="bld fnt_color_indexing"  >{{item.sceneNo}}.{{item.slugline_heading.numbering}}</b>  {{item.slugline_heading.content.en}}</p> -->
+
+
+
+<!-- Old slugline contents -->
+
+
 
 
 <!-- SLUGLINE NUMBER SAVE POPUP -->

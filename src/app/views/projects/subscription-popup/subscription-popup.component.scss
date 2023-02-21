@@ -1,0 +1,144 @@
+.close {
+	position: absolute;
+  top: 5px;
+  right: 10px;
+}
+
+.content_place{
+  align-items: center !important;
+}
+
+.btn-wrap {
+  margin-bottom: 14px !important;
+  // padding: 20px 15px;
+  background: #f8f8f8;
+  text-align: center;
+}
+
+.btn-buy {
+  background: none;
+  border: 1px solid #3e424e;
+  color: #3e424e;
+  display: inline-block;
+  padding: 8px 35px 10px 35px;
+  border-radius: 4px;
+  transition: none;
+  font-size: 14px;
+  font-family: "Roboto", sans-serif;
+  transition: 0.3s;
+}
+.btn-buy:hover {
+  background: #3e424e;
+  color: #d4e34a;
+}
+
+.box {
+  padding: 20px;
+  background: #fff;
+  text-align: center;
+  box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.12);
+  border-radius: 5px;
+  position: relative;
+  overflow: hidden;
+}
+
+.content_head_class{
+  
+  font-size: 23px !important;
+  color: #1d76fc !important;
+  font-weight: bold !important;
+
+}
+
+.content_hght{
+  min-height: 275px !important;
+}
+
+.body_style_content{
+  min-height: 269px !important;
+}
+
+.footer_border_remove{
+  border: none !important;
+}
+
+
+.advanced {
+  width: 200px;
+  position: absolute;
+  top: 18px;
+  right: -68px;
+  transform: rotate(45deg);
+  z-index: 1;
+  font-size: 14px;
+  padding: 1px 0 3px 0;
+  background: #d4e34a;
+  color: #3e424e;
+  font-weight: 600;
+  text-align: center !important;
+}
+
+
+.body_content_style{
+  overflow: hidden !important;
+}
+
+
+.subscribe_heading{
+  text-align: center !important;
+  font-weight: 400 !important;
+  // margin: -20px -20px 20px -20px !important;
+  padding: 20px 15px !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  color: #777777 !important;
+  background: #f8f8f8 !important;
+}
+
+.subscribe_heading_unic{
+  text-align: center !important;
+  font-weight: 400 !important;
+  // margin: -20px -20px 20px -20px !important;
+  padding: 20px 15px !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  color: #d4e34a !important;
+  background: #3e424e !important;
+  border-radius: 6px 6px 0px 0px !important;
+
+}
+
+.center_extra_content{
+  list-style: none;
+  text-align: center !important;
+}
+
+.overflow_content{
+  overflow: hidden !important;
+}
+
+
+.subscription_sub{
+  font-size: 20px !important;
+  top: -15px !important;
+  left: -3px !important;
+}
+
+
+.amount_size{
+  color: #1d76fc !important;
+  font-size: 36px !important;
+  margin: 25px 0px 20px 0px !important;
+}
+
+.month_content{
+  color: #bababa !important;
+  font-size: 16px !important;
+  font-weight: 300 !important;
+}
+
+
+.padding_li_content{
+  padding-bottom: 15px;
+}
+//     font-family: "Nunito", sans-serif !important;

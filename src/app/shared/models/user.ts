@@ -8,4 +8,6 @@
     last_name: string;
     token: string;
     account_type: string;
+    subscription_type : string;
+    subscription_valid_till : Date;
 }
