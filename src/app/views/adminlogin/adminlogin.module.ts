@@ -31,10 +31,15 @@ import { MatDatepickerModule } from '@angular/material/datepicker';
 import { NgxMatDatetimePickerModule, NgxMatNativeDateModule, NgxMatTimepickerModule } from '@angular-material-components/datetime-picker';
 import { SatPopoverModule } from '@ncstate/sat-popover';
 import { SubscriptionPopupComponent } from './subscription-popup/subscription-popup.component';
+import { EmailComponent } from './email/email.component';
+import { EmailregisterComponent } from './emailregister/emailregister.component';
+import { QuillModule } from 'ngx-quill';
+import { PopuptemplatesComponent } from './popuptemplates/popuptemplates.component';
+import { Ng2SearchPipeModule } from 'ng2-search-filter';
 
 
 @NgModule({
-  declarations: [AdminloginComponent, MasterlocationComponent, SubscriptionPopupComponent],
+  declarations: [AdminloginComponent, MasterlocationComponent, SubscriptionPopupComponent, EmailComponent, EmailregisterComponent, PopuptemplatesComponent],
   imports: [
     CommonModule,
     AdminloginRoutingModule,
@@ -59,7 +64,9 @@ import { SubscriptionPopupComponent } from './subscription-popup/subscription-po
     NgxMatDatetimePickerModule,
     NgxMatTimepickerModule,
     NgxMatNativeDateModule,
-    SatPopoverModule
+    SatPopoverModule,
+    Ng2SearchPipeModule,
+    QuillModule.forRoot()
     
   ]
 })

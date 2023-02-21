@@ -1,0 +1,80 @@
+<div class="container-fluid">
+
+    <div class="col-md-12 row">
+        <div class="col-md-7 breadcrumb">
+            <i _ngcontent-kox-c126=""
+                class="i-Safe-Box1 nav-icon ng-star-inserted font-24 text-bold-md padding-9 border-grey grey-icon"></i>
+            <ul>
+                <!-- <li><a class="font-16 blue-txt" href="../#/projects">Projects</a></li> -->
+                <li><a class="font-16 ">Template Dashboard</a></li>
+            </ul>
+        </div>
+        <div class="col-md-5 text-right custom-white-space">
+            <button class="butcss1" (click)="goToEmailRegister()"
+                style="outline: none; box-shadow: none;">+Template</button>
+        </div>
+    </div>
+</div>
+
+
+<!-- 
+<div clas="container-fluid">
+    <div class="row">
+        <div class="col-md-4"></div>
+        <div class="col-md-4"></div>
+        <div class="col-md-4">
+        <button class="butcss1" (click)="goToEmailRegister()" style="outline: none; box-shadow: none;" >+Template</button>
+        </div>
+    </div>
+</div> -->
+
+
+
+<div class="container">
+    <div class="row">
+        <table class="table table">
+
+            <thead>
+                <tr>
+                    <th>Template Name</th>
+                    <th>Message Description</th>
+                    <th>Action</th>
+                    <!-- <th>Subject</th>
+            <th>Signature</th> -->
+                </tr>
+            </thead>
+            <tbody>
+
+                <tr *ngFor="let obj of emailTemplates">
+                    <td>{{obj.templatename}}</td>
+                    <td>{{obj.messagedescription}}</td>
+                    <!-- <td><button class="butcss1"  type="text" (click)="subject(sub, obj.inputmessage1 )" >Subject</button></td>
+            <td><button class="butcss1"  type="text" (click)="signature(sign, obj.inputmessage2)">Signature</button></td> -->
+                    <td><button class="butcss1" type="text" (click)="edittemplate(obj)">Edit </button></td>
+                    <!-- <td><button class="butcss1" type="text" (click)="delete(obj.id)">Delete</button></td> -->
+
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+
+
+
+<!-- 
+<div class="firstquill">
+    <ng-template #sub>
+        <h2>Subject</h2>
+        <p [innerHTML]="editorcontent"></p>
+    </ng-template>
+</div>
+
+
+<div class="secondquill">
+    <ng-template #sign>
+        <h2>Signature</h2>
+        <p [innerHTML]="editorcontent"></p>
+    </ng-template>
+</div> -->

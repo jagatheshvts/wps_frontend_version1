@@ -1,0 +1,20 @@
+
+<div class="container">
+  <div class="row">
+    <div class="col-md-4"></div>
+<div class="col-md-8">
+<mat-form-field>
+  <mat-select placeholder="Click Here" [formControl]="products" (selectionChange)="sendData($event)">
+    <mat-option *ngFor="let emailTemplates of emailTemplates"
+      [value]="emailTemplates">{{emailTemplates.templatename}}</mat-option>
+  </mat-select>
+</mat-form-field>
+</div>
+<div class="col-md-4"></div>
+</div>
+</div>
+
+
+
+<app-emailregister *ngIf="dropDoenChanged" [emailtemplateSend]="templateSendValue"
+  [templateType]="sendLinkEmail"></app-emailregister>

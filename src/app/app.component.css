@@ -57,7 +57,7 @@
   content: attr(data-sceneslugnumber);
   position: absolute;
 }
-:host ::ng-deep .ql-editor .divblottype_0, :host ::ng-deep .ql-editor .divblottype_1, :host ::ng-deep .ql-editor .divblottype_2, :host ::ng-deep .ql-editor .divblottype_6, :host ::ng-deep .ql-editor .divblottype_7, :host ::ng-deep .ql-editor .divblottype_8, :host ::ng-deep .ql-editor .divblottype_9, :host ::ng-deep .ql-editor .divblottype_10 {
+:host ::ng-deep .ql-editor .divblottype_0, :host ::ng-deep .ql-editor .divblottype_1, :host ::ng-deep .ql-editor .divblottype_2, :host ::ng-deep .ql-editor .divblottype_6, :host ::ng-deep .ql-editor .divblottype_7, :host ::ng-deep .ql-editor .divblottype_8, :host ::ng-deep .ql-editor .divblottype_9, :host ::ng-deep .ql-editor .divblottype_10,:host ::ng-deep .ql-editor .divblottype_11 {
   margin-top: 16px;
 }
 :host ::ng-deep .ql-editor .divblottype_0, :host ::ng-deep .ql-editor .divblottype_6 {
@@ -66,7 +66,7 @@
 :host ::ng-deep .ql-editor .divblottype_0, :host ::ng-deep .ql-editor .divblottype_2, :host ::ng-deep .ql-editor .divblottype_5, :host ::ng-deep .ql-editor .divblottype_6 {
   text-transform: uppercase;
 }
-:host ::ng-deep .ql-editor .divblottype_0, :host ::ng-deep .ql-editor .divblottype_1, :host ::ng-deep .ql-editor .divblottype_2, :host ::ng-deep .ql-editor .divblottype_3, :host ::ng-deep .ql-editor .divblottype_4, :host ::ng-deep .ql-editor .divblottype_5 :host ::ng-deep .ql-editor .divblottype_6, :host ::ng-deep .ql-editor .divblottype_7, :host ::ng-deep .ql-editor .divblottype_8, :host ::ng-deep .ql-editor .divblottype_9, :host ::ng-deep .ql-editor .divblottype_10 {
+:host ::ng-deep .ql-editor .divblottype_0, :host ::ng-deep .ql-editor .divblottype_1, :host ::ng-deep .ql-editor .divblottype_2, :host ::ng-deep .ql-editor .divblottype_3, :host ::ng-deep .ql-editor .divblottype_4, :host ::ng-deep .ql-editor .divblottype_5 :host ::ng-deep .ql-editor .divblottype_6, :host ::ng-deep .ql-editor .divblottype_7, :host ::ng-deep .ql-editor .divblottype_8, :host ::ng-deep .ql-editor .divblottype_9, :host ::ng-deep .ql-editor .divblottype_10, :host ::ng-deep .ql-editor .divblottype_11 {
   white-space: pre-wrap;
 }
 :host ::ng-deep .ql-editor .divblottype_0 {
@@ -92,7 +92,7 @@
   content: attr(data-sceneslugnumber);
   position: absolute;
 }
-:host ::ng-deep .ql-editor .divblottype_9, :host ::ng-deep .ql-editor .divblottype_1, :host ::ng-deep .ql-editor .divblottype_2, :host ::ng-deep .ql-editor .divblottype_6, :host ::ng-deep .ql-editor .divblottype_7, :host ::ng-deep .ql-editor .divblottype_8, :host ::ng-deep .ql-editor .divblottype_9, :host ::ng-deep .ql-editor .divblottype_10 {
+:host ::ng-deep .ql-editor .divblottype_9, :host ::ng-deep .ql-editor .divblottype_1, :host ::ng-deep .ql-editor .divblottype_2, :host ::ng-deep .ql-editor .divblottype_6, :host ::ng-deep .ql-editor .divblottype_7, :host ::ng-deep .ql-editor .divblottype_8, :host ::ng-deep .ql-editor .divblottype_9, :host ::ng-deep .ql-editor .divblottype_10, :host ::ng-deep .ql-editor .divblottype_11 {
   margin-top: 16px;
 }
 :host ::ng-deep .ql-editor .divblottype_9, :host ::ng-deep .ql-editor .divblottype_6 {
@@ -101,7 +101,7 @@
 :host ::ng-deep .ql-editor .divblottype_9, :host ::ng-deep .ql-editor .divblottype_2, :host ::ng-deep .ql-editor .divblottype_5, :host ::ng-deep .ql-editor .divblottype_6 {
   text-transform: uppercase;
 }
-:host ::ng-deep .ql-editor .divblottype_9, :host ::ng-deep .ql-editor .divblottype_1, :host ::ng-deep .ql-editor .divblottype_2, :host ::ng-deep .ql-editor .divblottype_3, :host ::ng-deep .ql-editor .divblottype_4, :host ::ng-deep .ql-editor .divblottype_5 :host ::ng-deep .ql-editor .divblottype_6, :host ::ng-deep .ql-editor .divblottype_7, :host ::ng-deep .ql-editor .divblottype_8, :host ::ng-deep .ql-editor .divblottype_9, :host ::ng-deep .ql-editor .divblottype_10 {
+:host ::ng-deep .ql-editor .divblottype_9, :host ::ng-deep .ql-editor .divblottype_1, :host ::ng-deep .ql-editor .divblottype_2, :host ::ng-deep .ql-editor .divblottype_3, :host ::ng-deep .ql-editor .divblottype_4, :host ::ng-deep .ql-editor .divblottype_5 :host ::ng-deep .ql-editor .divblottype_6, :host ::ng-deep .ql-editor .divblottype_7, :host ::ng-deep .ql-editor .divblottype_8, :host ::ng-deep .ql-editor .divblottype_9, :host ::ng-deep .ql-editor .divblottype_10, :host ::ng-deep .ql-editor .divblottype_11 {
   white-space: pre-wrap;
 }
 :host ::ng-deep .ql-editor .divblottype_9 {
@@ -162,6 +162,7 @@
   margin-top: 32px;
   margin-bottom: 16px;
 }
+/* Slugline synopsis */
 :host ::ng-deep .ql-editor .divblottype_8 {
   margin-top: 32px;
   margin-bottom: 16px;
@@ -177,9 +178,33 @@
 }
 :host ::ng-deep .ql-editor .divblottype_8::before, :host ::ng-deep .ql-editor .divblottype_8::after {
   width: calc(16px*4);
-  content: "Sc-SY";
+  content: "SL-SY";
   position: absolute;
 }
+/* Code End */
+
+/* Scene Synopsis */
+
+:host ::ng-deep .ql-editor .divblottype_11 {
+  margin-top: 32px;
+  margin-bottom: 16px;
+}
+:host ::ng-deep .ql-editor .divblottype_11::after {
+  left: 100%;
+  top: 0;
+  text-align: left;
+}
+:host ::ng-deep .ql-editor .divblottype_11::before {
+  right: 100%;
+  text-align: left;
+}
+:host ::ng-deep .ql-editor .divblottype_11::before, :host ::ng-deep .ql-editor .divblottype_11::after {
+  width: calc(16px*4);
+  content: "SC-SY";
+  position: absolute;
+}
+
+/* Code End */
 :host ::ng-deep .ql-editor .divblottype_2 {
   max-width: 67.23%;
   margin-left: 31.05%;
@@ -361,7 +386,7 @@
   content: attr(data-sceneslugnumber);
   position: absolute;
 }
-:host ::ng-deep .ql-pdf .ql-editor .divblottype_0, :host ::ng-deep .ql-pdf .ql-editor .divblottype_1, :host ::ng-deep .ql-pdf .ql-editor .divblottype_2, :host ::ng-deep .ql-pdf .ql-editor .divblottype_6, :host ::ng-deep .ql-pdf .ql-editor .divblottype_7, :host ::ng-deep .ql-pdf .ql-editor .divblottype_8, :host ::ng-deep .ql-pdf .ql-editor .divblottype_9, :host ::ng-deep .ql-pdf .ql-editor .divblottype_10 {
+:host ::ng-deep .ql-pdf .ql-editor .divblottype_0, :host ::ng-deep .ql-pdf .ql-editor .divblottype_1, :host ::ng-deep .ql-pdf .ql-editor .divblottype_2, :host ::ng-deep .ql-pdf .ql-editor .divblottype_6, :host ::ng-deep .ql-pdf .ql-editor .divblottype_7, :host ::ng-deep .ql-pdf .ql-editor .divblottype_8, :host ::ng-deep .ql-pdf .ql-editor .divblottype_9, :host ::ng-deep .ql-pdf .ql-editor .divblottype_10, :host ::ng-deep .ql-pdf .ql-editor .divblottype_11 {
   margin-top: 16px;
 }
 :host ::ng-deep .ql-pdf .ql-editor .divblottype_0, :host ::ng-deep .ql-pdf .ql-editor .divblottype_6 {
@@ -370,7 +395,7 @@
 :host ::ng-deep .ql-pdf .ql-editor .divblottype_0, :host ::ng-deep .ql-pdf .ql-editor .divblottype_2, :host ::ng-deep .ql-pdf .ql-editor .divblottype_5, :host ::ng-deep .ql-pdf .ql-editor .divblottype_6 {
   text-transform: uppercase;
 }
-:host ::ng-deep .ql-pdf .ql-editor .divblottype_0, :host ::ng-deep .ql-pdf .ql-editor .divblottype_1, :host ::ng-deep .ql-pdf .ql-editor .divblottype_2, :host ::ng-deep .ql-pdf .ql-editor .divblottype_3, :host ::ng-deep .ql-pdf .ql-editor .divblottype_4, :host ::ng-deep .ql-pdf .ql-editor .divblottype_5 :host ::ng-deep .ql-pdf .ql-editor .divblottype_6, :host ::ng-deep .ql-pdf .ql-editor .divblottype_7, :host ::ng-deep .ql-pdf .ql-editor .divblottype_8, :host ::ng-deep .ql-pdf .ql-editor .divblottype_9, :host ::ng-deep .ql-pdf .ql-editor .divblottype_10 {
+:host ::ng-deep .ql-pdf .ql-editor .divblottype_0, :host ::ng-deep .ql-pdf .ql-editor .divblottype_1, :host ::ng-deep .ql-pdf .ql-editor .divblottype_2, :host ::ng-deep .ql-pdf .ql-editor .divblottype_3, :host ::ng-deep .ql-pdf .ql-editor .divblottype_4, :host ::ng-deep .ql-pdf .ql-editor .divblottype_5 :host ::ng-deep .ql-pdf .ql-editor .divblottype_6, :host ::ng-deep .ql-pdf .ql-editor .divblottype_7, :host ::ng-deep .ql-pdf .ql-editor .divblottype_8, :host ::ng-deep .ql-pdf .ql-editor .divblottype_9, :host ::ng-deep .ql-pdf .ql-editor .divblottype_10, :host ::ng-deep .ql-pdf .ql-editor .divblottype_11 {
   white-space: pre-wrap;
 }
 :host ::ng-deep .ql-pdf .ql-editor .divblottype_0 {
@@ -396,7 +421,7 @@
   content: attr(data-sceneslugnumber);
   position: absolute;
 }
-:host ::ng-deep .ql-pdf .ql-editor .divblottype_9, :host ::ng-deep .ql-pdf .ql-editor .divblottype_1, :host ::ng-deep .ql-pdf .ql-editor .divblottype_2, :host ::ng-deep .ql-pdf .ql-editor .divblottype_6, :host ::ng-deep .ql-pdf .ql-editor .divblottype_7, :host ::ng-deep .ql-pdf .ql-editor .divblottype_8, :host ::ng-deep .ql-pdf .ql-editor .divblottype_9, :host ::ng-deep .ql-pdf .ql-editor .divblottype_10 {
+:host ::ng-deep .ql-pdf .ql-editor .divblottype_9, :host ::ng-deep .ql-pdf .ql-editor .divblottype_1, :host ::ng-deep .ql-pdf .ql-editor .divblottype_2, :host ::ng-deep .ql-pdf .ql-editor .divblottype_6, :host ::ng-deep .ql-pdf .ql-editor .divblottype_7, :host ::ng-deep .ql-pdf .ql-editor .divblottype_8, :host ::ng-deep .ql-pdf .ql-editor .divblottype_9, :host ::ng-deep .ql-pdf .ql-editor .divblottype_10, :host ::ng-deep .ql-pdf .ql-editor .divblottype_11 {
   margin-top: 16px;
 }
 :host ::ng-deep .ql-pdf .ql-editor .divblottype_9, :host ::ng-deep .ql-pdf .ql-editor .divblottype_6 {
@@ -405,7 +430,7 @@
 :host ::ng-deep .ql-pdf .ql-editor .divblottype_9, :host ::ng-deep .ql-pdf .ql-editor .divblottype_2, :host ::ng-deep .ql-pdf .ql-editor .divblottype_5, :host ::ng-deep .ql-pdf .ql-editor .divblottype_6 {
   text-transform: uppercase;
 }
-:host ::ng-deep .ql-pdf .ql-editor .divblottype_9, :host ::ng-deep .ql-pdf .ql-editor .divblottype_1, :host ::ng-deep .ql-pdf .ql-editor .divblottype_2, :host ::ng-deep .ql-pdf .ql-editor .divblottype_3, :host ::ng-deep .ql-pdf .ql-editor .divblottype_4, :host ::ng-deep .ql-pdf .ql-editor .divblottype_5 :host ::ng-deep .ql-pdf .ql-editor .divblottype_6, :host ::ng-deep .ql-pdf .ql-editor .divblottype_7, :host ::ng-deep .ql-pdf .ql-editor .divblottype_8, :host ::ng-deep .ql-pdf .ql-editor .divblottype_9, :host ::ng-deep .ql-pdf .ql-editor .divblottype_10 {
+:host ::ng-deep .ql-pdf .ql-editor .divblottype_9, :host ::ng-deep .ql-pdf .ql-editor .divblottype_1, :host ::ng-deep .ql-pdf .ql-editor .divblottype_2, :host ::ng-deep .ql-pdf .ql-editor .divblottype_3, :host ::ng-deep .ql-pdf .ql-editor .divblottype_4, :host ::ng-deep .ql-pdf .ql-editor .divblottype_5 :host ::ng-deep .ql-pdf .ql-editor .divblottype_6, :host ::ng-deep .ql-pdf .ql-editor .divblottype_7, :host ::ng-deep .ql-pdf .ql-editor .divblottype_8, :host ::ng-deep .ql-pdf .ql-editor .divblottype_9, :host ::ng-deep .ql-pdf .ql-editor .divblottype_10, :host ::ng-deep .ql-pdf .ql-editor .divblottype_11 {
   white-space: pre-wrap;
 }
 :host ::ng-deep .ql-pdf .ql-editor .divblottype_9 {
@@ -466,6 +491,7 @@
   margin-top: 32px;
   margin-bottom: 16px;
 }
+/* Pdf slugline synopsis */
 :host ::ng-deep .ql-pdf .ql-editor .divblottype_8 {
   margin-top: 32px;
   margin-bottom: 16px;
@@ -484,6 +510,28 @@
   content: "Sc-SY";
   position: absolute;
 }
+/* Code End */
+
+/* Pdf Scene synopsis */
+:host ::ng-deep .ql-pdf .ql-editor .divblottype_11 {
+  margin-top: 32px;
+  margin-bottom: 16px;
+}
+:host ::ng-deep .ql-pdf .ql-editor .divblottype_11::after {
+  left: 100%;
+  top: 0;
+  text-align: left;
+}
+:host ::ng-deep .ql-pdf .ql-editor .divblottype_11::before {
+  right: 100%;
+  text-align: left;
+}
+:host ::ng-deep .ql-pdf .ql-editor .divblottype_11::before, :host ::ng-deep .ql-pdf .ql-editor .divblottype_11::after {
+  width: calc(16px*4);
+  content: "Sc-SY";
+  position: absolute;
+}
+/* Code End */
 :host ::ng-deep .ql-pdf .ql-editor .divblottype_2 {
   max-width: 67.23%;
   margin-left: 31.05%;

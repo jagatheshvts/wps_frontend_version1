@@ -185,7 +185,6 @@ export class EditorComponent implements OnInit, AfterViewChecked {
     this.projectService.fetchScenes(this.project_id, this.document_id)
       .subscribe(
         data => {
-          var documentType = localStorage.getItem('documentType');
           console.log("test:", data);
           if (data.success == true) {
             let count = data.scenesList.length;
@@ -227,24 +226,14 @@ export class EditorComponent implements OnInit, AfterViewChecked {
                 } else {
                   var divID = uuid.v4();
                 //console.log("Fetch scenes Editor Content==>", '1');
-                  if(documentType == null || documentType == "0"){
-                    this.editorContent = '<div class="divblottype_6" id="' + divID + '" data-block="scenetitle" data-scenetitle="1"><br></div>';
-                  }else if(documentType == "1"){
-                    alert(1+'Enter')
-                    this.editorContent = '<div class="divblottype_0" id="' + divID + '" data-block="slugline" data-slugline="1"  data-sceneslugnumber="1"></div>';
-                  }
+
+                  this.editorContent = '<div class="divblottype_6" id="' + divID + '" data-block="scenetitle" data-scenetitle="1"><br></div>';
                 }
 
               } else {
                 var divID = uuid.v4();
                 //console.log("Fetch scenes Editor Content==>", '2');
-                if(documentType == null || documentType == "0"){
-                  this.editorContent = '<div class="divblottype_6" id="' + divID + '" data-block="scenetitle" data-scenetitle="1"><br></div>';
-                }else if(documentType == "1"){
-                  // alert(2)
-                  this.editorContent = '<div class="divblottype_0" id="' + divID + '" data-block="slugline" data-slugline="1"  data-sceneslugnumber="1.1"></div>';
-                }
-                return 
+
                 this.editorContent = '<div class="divblottype_6" id="' + divID + '" data-block="scenetitle" data-scenetitle="1"><br></div>';
               }
               // console.log("Fetch scenes Editor Content==>", this.editorContent);
@@ -252,13 +241,7 @@ export class EditorComponent implements OnInit, AfterViewChecked {
             } else {
               var divID = uuid.v4();
               //console.log("Fetch scenes Editor Content==>", '3');
-              if(documentType == null || documentType == "0"){
-                this.editorContent = '<div class="divblottype_6" id="' + divID + '" data-block="scenetitle" data-scenetitle="1"><br></div>';
-              }else if(documentType == "1"){
-                // alert(3)
-                this.editorContent = '<div class="divblottype_0" id="' + divID + '" data-block="slugline" data-slugline="1"  data-sceneslugnumber="1.1"></div>';
-              }
-              return
+
               this.editorContent = '<div class="divblottype_6" id="' + divID + '" data-block="scenetitle" data-scenetitle="1"><br></div>';
             }
           }
@@ -305,7 +288,7 @@ export class EditorComponent implements OnInit, AfterViewChecked {
       );
         setTimeout(() => {
           
-          console.log('editer content parent',this.editorContent);
+          console.log('editer content',this.editorContent);
         }, 1000);
   }
   updateUserChanged(userChangedContent: boolean) {
@@ -316,7 +299,7 @@ export class EditorComponent implements OnInit, AfterViewChecked {
   saveScenes(scenesObject: any) {
     //console.log("saveScenes function in editor comp");
     //console.log(this.compscenes, scenesObject);
-      // return
+    
     this.compscenes.forEach((element, index) => {
       //console.log("scenesList :", element.scene_body);
       //console.log("scenesObject :", scenesObject[index].scene_body);
@@ -335,8 +318,7 @@ export class EditorComponent implements OnInit, AfterViewChecked {
       //console.log(scenesObject);
 
     });
-    // console.log('increments',scenesObject)
-    // return 
+
     //   this.scenesList = scenesObject;
     const user = this.authService.userValue;
     let projectId = this.project_id;

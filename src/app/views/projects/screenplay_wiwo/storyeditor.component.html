@@ -1,0 +1,118 @@
+
+<div class="col-md-12 row">
+  <div class="col-md-12" style="margin-top: 15px;">
+
+    <div class="module-loader" *ngIf="moduleInnerLoading">
+      <div class="spinner spinner-bubble spinner-bubble-primary mr-3"></div>
+    </div>
+
+    <!-- <div id="toolbar" *ngIf="scriptEditable == false" class="container"> -->
+    
+    <div id="toolbar" [hidden]="!scriptEditable" *ngIf="!sharedScriptViewer" class="container">
+      <button class="ql-scenetitle buttonCustomClass" matTooltip="Scene Title" matTooltipClass="ttcls">
+        <i class="i-Tag-5"></i>
+      </button>
+      <button class="ql-slugline buttonCustomClass" matTooltip="Slug line" matTooltipClass="ttcls">
+        <i class="i-Landscape"></i>
+      </button>
+      <button class="ql-action buttonCustomClass" matTooltip="Action" matTooltipClass="ttcls">
+        <i class="i-Film"></i>
+      </button>
+      <!-- <span>Action</span> -->
+      <button class="ql-character buttonCustomClass" matTooltip="Character" matTooltipClass="ttcls">
+        <i class="i-Add-UserStar"></i>
+      </button>
+      <button class="ql-paranthetical buttonCustomClass" matTooltip="Paranthetical" matTooltipClass="ttcls">
+        <div style="transform: rotate(-120deg);">
+          <i class="i-Repeat-3"></i>
+        </div>
+      </button>
+      <button class="ql-dialogue buttonCustomClass" matTooltip="Dialogue" matTooltipClass="ttcls">
+        <i class="i-Speach-Bubble-13"></i>
+      </button>
+      <button class="ql-transition buttonCustomClass" matTooltip="Transition" matTooltipClass="ttcls">
+        <i class="i-Sync"></i>
+      </button>
+      <button class="ql-note buttonCustomClass" matTooltip="Script Note" matTooltipClass="ttcls">
+        <i class="i-File"></i>
+      </button>
+      <button class="ql-synopsis buttonCustomClass" matTooltip="Synopsis" matTooltipClass="ttcls">
+        <i class="i-Camera"></i>
+      </button>
+
+  
+
+      <input id="open_FDX" #open_FDX class="btn btn-outline-secondary m-1" style="position:fixed; left:-100em"
+        type="file" (change)="onFileChange($event)" accept=".FDX" />
+
+      <button class="ql-save-script buttonCustomClass pull-right" matTooltip="Save Script" matTooltipClass="ttcls" (click)="saveScenes()">
+        <i class="blue-txt i-Folder-Cloud"></i>
+      </button>
+
+      <button class="ql-import-script buttonCustomClass pull-right" matTooltip="Export Script" matTooltipClass="ttcls" (click)="exportscenes()">
+        <i class="blue-txt i-Upload"></i>
+      </button>
+<!-- i-Data-Download -->
+      <button class="ql-import-script buttonCustomClass pull-right border-left-grey" matTooltip="Import Script" matTooltipClass="ttcls" (click)="onFileOpenClick()">
+        <i class="blue-txt i-Data-Download"></i>
+      </button>
+<!-- i-Upload -->
+    
+
+      <!-- <button class="butcss1 sn" (click)="saveScenes()">Save Script</button> -->
+      <!-- <button style="margin-right: 15px;" ejs-button (click)="onFileOpenClick()"
+        ejs-class="btn btn-outline-secondary m-1" tooltip tooltip-placement="bottom" class="butcss1 sn">Import
+        script</button> -->
+
+    </div>
+    <div id="toolbar" [hidden]="scriptEditable" class="container extra-padding box-panel">
+      <div class="row">
+        <div class="col-md-9">
+          <h2 class="blue-txt">Script is Locked! </h2>
+          <h4 class="dark-grey-txt">Go to document setting to unlock the script</h4>
+        </div>
+        <div class="col-md-3">
+          <!-- <button ejs-class="btnclass btn btn-outline-secondary" tooltip tooltip-placement="bottom" (click)="addextra_slugline()" class="butcss1">Add Extra Slugline</button> -->
+        </div>
+      </div>
+    </div>
+    <div id="toolbar" *ngIf="sharedScriptViewer" class="container extra-padding box-panel">
+      <div class="row">
+        <div class="col-md-9">
+          <h2 class="blue-txt">Share this script Only Viewer</h2>
+          <!-- <h4 class="dark-grey-txt">Go to document setting to unlock the script</h4> -->
+        </div>
+        <div class="col-md-3">
+          <!-- <button ejs-class="btnclass btn btn-outline-secondary" tooltip tooltip-placement="bottom" (click)="addextra_slugline()" class="butcss1">Add Extra Slugline</button> -->
+        </div>
+      </div>
+    </div>
+
+    <div class="screenplayContentDiv_1">
+      <div class="editorDiv" id="screenPlayEditorDiv">
+        <quill-editor [(ngModel)]="editorContent" id="pdfTesting" scrollingContainer="body" [styles]="editorStyle" [modules]="modules"
+          (onFocus)="focus($event)" (onEditorChanged)="changedEditor($event)" (onBlur)="blur($event)"
+          (onEditorCreated)="editorCreated($event)" (onEditorAfterCreated)="afterCreated()" (click)="closePopupListOutside1()"  >
+        </quill-editor>
+        <!-- (click)="closePopupListOutside()" -->
+        <!-- (onEditorChanged)="changedEditor($event)" -->
+      </div>
+    </div>
+  </div>
+
+  <!-- <div class="col-md-4"> -->
+    <!-- <button class="btn btn-outline-primary btn-rounded" style="float: right;" (click)="confirm(modalConfirm)">Revision</button> -->
+    <!-- <span type="button" class="material-icons darkDotClass" style="float: right;" (click)="openrevision($event)">
+            more_horiz
+        </span> -->
+
+    <!-- <div class="dropdown" style="float: right !important;">
+                <span type="button" class="material-icons"  type="button" data-toggle="dropdown" style="color: gray;">more_horiz</span>
+            <div class="dropdown-menu">
+                <button class="dropdown-item">menu1</button>
+                <button class="dropdown-item">menu2</button>
+            </div>
+          </div> -->
+
+  <!-- </div> -->
+</div>

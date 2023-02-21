@@ -13,6 +13,8 @@ import { ForgotpasswordComponent } from './forgotpassword/forgotpassword.compone
 import { RegisterConfirmComponent } from './register-confirm/register-confirm.component';
 import { MatStepperModule } from '@angular/material/stepper';
 import { MatButtonModule } from '@angular/material/button';
+import { SubscriptionPopupComponent } from './subscription-popup/subscription-popup.component';
+import { SubpopComponent } from './subpop/subpop.component';
 
 
 @NgModule({
@@ -31,7 +33,9 @@ import { MatButtonModule } from '@angular/material/button';
         ResetpasswordComponent,
         EmailverifyComponent,
         ForgotpasswordComponent,
-        RegisterConfirmComponent
+        RegisterConfirmComponent,
+        SubscriptionPopupComponent,
+        SubpopComponent
     ]
 })
 export class AccountModule { }

@@ -7,6 +7,7 @@ import { RegisterComponent } from './register/register.component';
 import { ResetpasswordComponent } from './resetpassword/resetpassword.component';
 import { EmailverifyComponent } from './emailverify/emailverify.component';
 import { ForgotpasswordComponent } from './forgotpassword/forgotpassword.component';
+import { SubpopComponent } from './subpop/subpop.component';
 
 const routes: Routes = [
     {
@@ -29,7 +30,11 @@ const routes: Routes = [
     },
     {
       path: 'emailverify', component: EmailverifyComponent
+    },
+    {
+      path:'subpop', component: SubpopComponent
     }
+    
 ];
 
 @NgModule({

@@ -1,0 +1,34 @@
+<div class="container">
+    <div class="row">
+        <form [formGroup]="userForm">
+            
+            <div>
+                <label for="templatename"><b>Template Name</b></label>
+                <input  type="text" formControlName="templatename" class="form-control">
+            </div>
+
+            <div>
+                <label for="inputmessage"><b>Subject</b></label>
+                <quill-editor [modules]="quillConfig" formControlName="inputmessage1" type="text"></quill-editor>
+            </div>
+
+            <div>
+                <label for="inputmessage"><b>Message Description</b></label>
+                <input type="text" formControlName="messagedescription" nmae="career[message]" class="form-control"
+                    tabindex="4" placeholder="Write your details">
+            </div>
+
+            <div>
+                <label for="inputmessage"><b>Signature</b></label>
+                <quill-editor  [modules]="quillConfig" formControlName="inputmessage2" type="text"></quill-editor>
+            </div>
+            
+            <div class="text-right custom-white-space">
+                <button *ngIf="showsubmit " class="butcss1 " (click)="submit()" style="outline: none; box-shadow: none;">Submit</button>
+            </div>
+            <div class="text-right custom-white-space">
+                <button *ngIf="showsendlink" class="butcss1 "  (click)="sendlink(userForm.value)" style="outline: none; box-shadow: none;">Send Link</button>
+            </div>
+        </form>
+    </div>
+</div>
