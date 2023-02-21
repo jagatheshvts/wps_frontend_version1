@@ -8,6 +8,7 @@ import { ResetpasswordComponent } from './resetpassword/resetpassword.component'
 import { EmailverifyComponent } from './emailverify/emailverify.component';
 import { ForgotpasswordComponent } from './forgotpassword/forgotpassword.component';
 import { SubpopComponent } from './subpop/subpop.component';
+import { PrivacyPolicyComponent } from './privacy-policy/privacy-policy.component';
 
 const routes: Routes = [
     {
@@ -33,6 +34,10 @@ const routes: Routes = [
     },
     {
       path:'subpop', component: SubpopComponent
+    },
+    {
+      path : 'privacy-policy', component : PrivacyPolicyComponent
+
     }
     
 ];

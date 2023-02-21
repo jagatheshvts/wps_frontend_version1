@@ -15,6 +15,7 @@ import { MatStepperModule } from '@angular/material/stepper';
 import { MatButtonModule } from '@angular/material/button';
 import { SubscriptionPopupComponent } from './subscription-popup/subscription-popup.component';
 import { SubpopComponent } from './subpop/subpop.component';
+import { PrivacyPolicyComponent } from './privacy-policy/privacy-policy.component';
 
 
 @NgModule({
@@ -35,7 +36,8 @@ import { SubpopComponent } from './subpop/subpop.component';
         ForgotpasswordComponent,
         RegisterConfirmComponent,
         SubscriptionPopupComponent,
-        SubpopComponent
+        SubpopComponent,
+        PrivacyPolicyComponent
     ]
 })
 export class AccountModule { }

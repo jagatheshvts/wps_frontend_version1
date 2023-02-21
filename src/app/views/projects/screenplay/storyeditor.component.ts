@@ -1,4 +1,4 @@
-import { Component, ViewChild, Input, Output, EventEmitter, ElementRef, OnInit, ComponentFactoryResolver } from '@angular/core';
+import { Component, ViewChild, Input, Output, EventEmitter, ElementRef, OnInit, ComponentFactoryResolver, ViewChildren } from '@angular/core';
 import { QuillEditorComponent, EditorChangeContent, EditorChangeSelection } from 'ngx-quill';
 import { AuthService } from '@app/shared/services/auth.service';
 import { ProjectService } from '@app/shared/services/project.service';
@@ -127,6 +127,7 @@ export class StoryeditorComponent {
 
   @Output() fileImportSelected: EventEmitter<any> = new EventEmitter();
 
+  @ViewChildren("sceneTitleButton")static sceneTitleButton : ElementRef 
   arrayBuffer: any;
   filelist: any;
   file: File;
@@ -144,6 +145,7 @@ export class StoryeditorComponent {
   static BlotTypes: any;
   static BlotTypesMarginHeight: any;
   static PopupBlotTypes: any;
+  static PopupBlotTypesTemp: any;
   static popupTypes: any;
   static KEYS: any;
   static popupListData: any;
@@ -220,7 +222,9 @@ export class StoryeditorComponent {
   editorStyle = {
 
   }
-
+  static PopupBlotTypesTempOne:any;
+  static checkingSluglineStatus =  false;
+checking = true;
   ngOnInit() {
 
     this.Activatedroute.paramMap.subscribe(params => {
@@ -236,6 +240,7 @@ export class StoryeditorComponent {
     this.navigationService.publishNavigationChange(this.project_id, this.document_id);
 
    console.log("Editor Content Second Line",this.editorContent)
+   console.log("Setting up the data value",JSON.parse(localStorage.getItem('user')).subscription_type)
   }
   ngAfterViewInit(){
     console.log("Printing Statements")
@@ -310,6 +315,28 @@ export class StoryeditorComponent {
       { id: 8, value: 'SL-Synopsis' },
       { id: 11, value: 'SC-Synopsis' },
     ];
+    StoryeditorComponent.PopupBlotTypesTempOne = [
+      { id: 6, value: 'SceneTitle' },
+      { id: 0, value: 'Slugline' },
+      { id: 1, value: 'Action' },
+      { id: 2, value: 'Character' },
+      { id: 3, value: 'Parenthetical' },
+      { id: 4, value: 'Dialogue' },
+      { id: 5, value: 'Transition' },
+      { id: 7, value: 'Note' },
+      { id: 8, value: 'SL-Synopsis' },
+      { id: 11, value: 'SC-Synopsis' },
+    ];
+    StoryeditorComponent.PopupBlotTypesTemp = [
+      { id: 1, value: 'Action' },
+      { id: 2, value: 'Character' },
+      { id: 3, value: 'Parenthetical' },
+      { id: 4, value: 'Dialogue' },
+      { id: 5, value: 'Transition' },
+      { id: 7, value: 'Note' },
+      { id: 8, value: 'SL-Synopsis' },
+      { id: 11, value: 'SC-Synopsis' },
+    ];
 
     StoryeditorComponent.popupTypes = {
       Transition: {
@@ -332,7 +359,6 @@ export class StoryeditorComponent {
       values: [],
       popupType: null
     };
-
     StoryeditorComponent.KEYS = {
       backspace: 8,
       tab: 9,
@@ -571,6 +597,9 @@ export class StoryeditorComponent {
     }
     this.createCustomEditorBlots();
   }
+
+  get staticButton(){return StoryeditorComponent.checkingSluglineStatus}
+
   static checkDotsFormat(node){
     var yesIsset = false;
     for(let [key,object] of Object.entries(node.attributes.attributes)){
@@ -851,29 +880,35 @@ export class StoryeditorComponent {
     });
   }
   changedEditor(quill: EditorChangeContent | EditorChangeSelection) {
-    // tslint:disable-next-line:no-//console
-    //console.log('editor-change', quill);
-    // console.log("First time enter")
-    // alert()
-    // console.log("Printing id",document.getElementsByClassName('ql-editor'))
-    // var datss = document.getElementsByTagName("quill-editor")
-    // console.log("Printing quill editor value",datss)
     var thisEditor = quill;
-    // return false;
-    // console.log("Editor has been changed",thisEditor.source)
-    // console.log("Editor has been changed",Quill.sources)
-    // //console.log("this is quill editor",Quill.sources)
+    // alert(JSON.parse(localStorage.getItem('user')).subscription_type)
+    var tempSlugNumber = 0;
+    if(JSON.parse(localStorage.getItem('user')).subscription_type){
+      if(JSON.parse(localStorage.getItem('user')).subscription_type == "shortfilmMaker"){
+        if(thisEditor){
+          thisEditor.editor.scroll.children.map(data =>{
+            if(data.domNode.className == "divblottype_0"){
+              console.log("getting data",data.domNode)
+              if(data.domNode.dataset.slugline >= 14 || tempSlugNumber == 14 ){
+                tempSlugNumber ++;
+                StoryeditorComponent.checkingSluglineStatus = true;
+              }else if(data.domNode.dataset.slugline < 14){
+                StoryeditorComponent.checkingSluglineStatus = false;
+              }
+            }
+          });
+        }
+      }
+    }
+
+
+
     if (thisEditor.source === Quill.sources.USER) {
-      
-      //console.log(thisEditor.event);
+
       if (thisEditor.event == "text-change") {
-        // alert("Text Change");
+
         console.log('selection changes2');
-        //console.log(thisEditor.content.ops);
-        // //console.log(JSON.stringify(thisEditor.content.ops));
-        //console.log(thisEditor.editor.root.innerHTML);
-        //var contents = quill.getContents();
-        // //console.log('contents', contents);
+
         if (StoryeditorComponent.sluglineNumbersChanged) {
           StoryeditorComponent.sluglineNumbersChanged = false;
           //console.log('none ');
@@ -1738,6 +1773,30 @@ export class StoryeditorComponent {
 
       //console.log(range);
       //console.log(context);
+
+      console.log("getting a quill editor",quillEditor.editor.scroll.children)
+      console.log("getting a quill editor",quillEditor)
+      this.checkingSluglineStatus = false;
+        var tempSlugNumber = 0;
+        quillEditor.editor.scroll.children.map(data =>{
+          if(JSON.parse(localStorage.getItem('user')).subscription_type){
+            if(JSON.parse(localStorage.getItem('user')).subscription_type == "shortfilmMaker"){
+              if(data.domNode.className == "divblottype_0"){
+                if(data.domNode.dataset.slugline >= 14 || tempSlugNumber == 14 ){
+                  StoryeditorComponent.popupTypes.BlotTypes.values = StoryeditorComponent.PopupBlotTypesTemp;
+                  StoryeditorComponent.PopupBlotTypes = StoryeditorComponent.PopupBlotTypesTemp;
+                  tempSlugNumber ++;
+                  StoryeditorComponent.checkingSluglineStatus = true;
+                }else if(data.domNode.dataset.slugline < 14){
+                  StoryeditorComponent.popupTypes.BlotTypes.values = StoryeditorComponent.PopupBlotTypesTempOne;
+                  StoryeditorComponent.PopupBlotTypes = StoryeditorComponent.PopupBlotTypesTempOne;
+                  StoryeditorComponent.checkingSluglineStatus = false;
+                }
+              }
+            }
+          }
+        });
+        // alert(StoryeditorComponent.checkingSluglineStatus)
       if (isEmpty) {
         console.log("Prinring is Empty")
         if(currentBlot === StoryeditorComponent.BlotTypes.slugline.name ){
@@ -1746,9 +1805,12 @@ export class StoryeditorComponent {
           console.log("Detailing orking",StoryeditorComponent.popupTypes.BlotTypes)
           //nextBlot = StoryeditorComponent.BlotTypes.slugline.name;
           StoryeditorComponent.showPopup(quillEditor, StoryeditorComponent.popupTypes.BlotTypes);
+          // StoryeditorComponent.popupTypes.BlotTypes.values = StoryeditorComponent.PopupBlotTypes;
+          
         }
       } else {
         var node = StoryeditorComponent.getCurrentBlot(quillEditor, range.index);
+        
         console.log("node==>",currentBlot);
         //console.log(node);
         if (currentBlot === StoryeditorComponent.BlotTypes.slugline.name) {
@@ -1787,13 +1849,21 @@ export class StoryeditorComponent {
             
             case StoryeditorComponent.BlotTypes["sc-synopsis"].name :
               // alert(2)
-              nextBlot = StoryeditorComponent.BlotTypes.slugline.name;
-              popupType = StoryeditorComponent.popupTypes.SluglineType.name;
-              break;
+              if(!StoryeditorComponent.checkingSluglineStatus){
+                nextBlot = StoryeditorComponent.BlotTypes.slugline.name;
+                popupType = StoryeditorComponent.popupTypes.SluglineType.name;
+                break;
+              }else{
+                return
+              }
             case StoryeditorComponent.BlotTypes["sl-synopsis"].name:
-              nextBlot = StoryeditorComponent.BlotTypes.slugline.name;
-              popupType = StoryeditorComponent.popupTypes.SluglineType.name;
-              break;
+              if(!StoryeditorComponent.checkingSluglineStatus){
+                nextBlot = StoryeditorComponent.BlotTypes.slugline.name;
+                popupType = StoryeditorComponent.popupTypes.SluglineType.name;
+                break;
+              }else {
+                return;
+              }
             case StoryeditorComponent.BlotTypes.character.name:
               // alert("charecter")
               StoryeditorComponent.hidePopup();
@@ -1809,9 +1879,13 @@ export class StoryeditorComponent {
               break;
 
             case StoryeditorComponent.BlotTypes.transition.name:
-              nextBlot = StoryeditorComponent.BlotTypes.slugline.name;
-              popupType = StoryeditorComponent.popupTypes.SluglineType.name;
-              break;
+              if(!StoryeditorComponent.checkingSluglineStatus){
+                nextBlot = StoryeditorComponent.BlotTypes.slugline.name;
+                popupType = StoryeditorComponent.popupTypes.SluglineType.name;
+                break;
+              }else{
+                return;
+              }
 
             case StoryeditorComponent.BlotTypes.action.name:
               var prefix = context.prefix;

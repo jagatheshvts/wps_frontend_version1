@@ -18,6 +18,9 @@ import {
 import { toUnicode } from 'punycode';
 import { FontDialogService } from '@syncfusion/ej2-angular-documenteditor';
 import { resourceLimits } from 'worker_threads';
+import { DatePipe } from '@angular/common';
+
+import { SubscriptionPopupComponent } from './subscription-popup/subscription-popup.component'; 
 
 @Component({
   selector: 'app-projects',
@@ -66,50 +69,22 @@ export class ProjectsComponent implements OnInit {
     // private SidebarLargeComponent: SidebarLargeComponent,
     private navigationService: NavigationService,
     private Activatedroute:ActivatedRoute,
-    private toastr: ToastrService
+    private toastr: ToastrService,
+    private datePipe : DatePipe
   ) { 
     const user = this.authService.userValue;
     this.userId = user.id;
   }
 
   ngOnInit(): void {
-    // var staff_data={"89":"Fon","91":"Ta","102":"johsn"};
-    // var staff_run_time_pharse = []
-    // var name = 'pharse';
-    // for(var [key,value] of Object.entries(staff_data))
-    // {
-        // var temp_data={};
-        // temp_data['pharse']=value;
-        // staff_run_time_pharse.push(temp_data);
-        // name = 'pharse';
-        // key = 'value';
-        // console.log("Printing keys",)
-        // key='name'
-        // staff_data[key+'pharse']='value'
-        // staff_data[key] = value;
-        // console.log("Printing keys",staff_data[key])
-        // delete staff_data[key];
-    // }
-    // Object.keys(staff_data).forEach(function(key) {
-    //   var newkey = "xxx";
-    //   staff_data[newkey] = staff_data[key];
-    //   console.log("Printing keys",key)
-    //   delete staff_data[key];
-    // });
-    // for(var i=0;i< Object.keys(staff_data).length;i++){
-    //      var newkey = "xxx";
-    //   staff_data[i] = staff_data[key];
-    //   console.log("Printing keys",key)
-    //   delete staff_data[key];
-    // }
-    // console.log("Prinitng key value",staff_data)
-    const d = new Date("2022-11-05");
-    const d1 = new Date("2022-11-04")
-    console.log("Printing date1",d)
-    console.log("Printing date1",d1)
-    var time1 = d.getTime();
-    var available_days2 = time1 / (1000 * 3600 * 24 * 24);
-    console.log("Printing date1",available_days2)
+   
+    // const d = new Date("2022-11-05");
+    // const d1 = new Date("2022-11-04")
+    // console.log("Printing date1",d)
+    // console.log("Printing date1",d1)
+    // var time1 = d.getTime();
+    // var available_days2 = time1 / (1000 * 3600 * 24 * 24);
+    // console.log("Printing date1",available_days2)
     // console.log("Printing date2",d.getDate())
     // const sdf = new DatePipe();
 
@@ -147,6 +122,7 @@ export class ProjectsComponent implements OnInit {
       data => {
         if(data.success == true) {
           this.projects = data.response;
+          console.log("Printing after user details thats calling",this.userDetails)
           this.isRecordFound=true;
           this.projects.forEach((Projs,Indx) => {
             // let userFound = Projs.invited_users.find((x) => x == this.userDetails.id);
@@ -154,19 +130,18 @@ export class ProjectsComponent implements OnInit {
               
               return true;
             }});
-            // console.log("this is user found",userFound)
-            // console.log(Projs.userId.first_name)
             if(userFound) {
-              // Projs.write = userFound.userMenuAccess[0].menuStatus
-              // Projs.plan = userFound.userMenuAccess[1].menuStatus
               Projs.isShared = true;
-              // Projs.viewerRole = userFound.userMenuAccess
-              
             }else{
               Projs.write = true
               Projs.plan = true
             }
           });
+          // console.log("Printing database data",this.userDetails.subscription_valid_till,"Current date at the system",new Date())
+          // if(this.datePipe.transform(this.userDetails.subscription_valid_till, "MM-dd-yyyy") < this.datePipe.transform(new Date(), "MM-dd-yyyy") ){
+          //   // alert("Enter Subscription")
+          //   this.modalService.open(SubscriptionPopupComponent,{size : "xl",backdrop : "static"})
+          // }
 
         }
         this.moduleInnerLoading = false;
@@ -188,6 +163,10 @@ export class ProjectsComponent implements OnInit {
     })
   }
   openFormModal() {
+    // if(localStorage.getItem('')){
+    //   this.modalService.open(SubscriptionPopupComponent,{size : "xl",backdrop : "static"})
+    // }else{
+    // }
     this.modalService.open(ProjectModalComponent, { ariaLabelledBy: 'modal-basic-title' })
     .result.then((result) => {
       console.log(result);
@@ -197,6 +176,8 @@ export class ProjectsComponent implements OnInit {
     }, (reason) => {
       console.log('Err!', reason);
     });
+
+
   }
 
   selectAll(e) {

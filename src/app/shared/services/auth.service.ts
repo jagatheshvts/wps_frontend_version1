@@ -36,6 +36,7 @@ export class AuthService {
     }
 
     public get userValue(): User {
+        console.log("Printing usersubject value dd",this.userSubject.value)
         return this.userSubject.value;
     }
 
@@ -76,7 +77,8 @@ export class AuthService {
                     email: responseData.user.email,
                     token: responseData.token,
                     account_type: responseData.user.account_type,
-                    // subscription_type:responseData.user. subscription_type
+                    subscription_type : responseData.user.subscription_type,
+                    subscription_valid_till : responseData.user.subscription_valid_till
                 };
 
                 localStorage.setItem('user', JSON.stringify(sessionUser));

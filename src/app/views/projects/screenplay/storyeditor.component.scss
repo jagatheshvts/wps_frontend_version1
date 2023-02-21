@@ -17,9 +17,18 @@
   // content: 'Action';
   border-bottom: 4px solid #0095fc;
 }
+:host ::ng-deep #toolbar .buttonCustomClass:hover:disabled {
+  // content: 'Action';
+  border-bottom: 4px solid grey;
+  color: grey !important;
+}
 
 :host ::ng-deep #toolbar .ql-active {
     border-bottom: 4px solid #0095fc;
+}
+:host ::ng-deep #toolbar .ql-active:disabled {
+    border-bottom: 4px solid grey;
+    color: grey !important;
 }
 
 .fontimg:hover{

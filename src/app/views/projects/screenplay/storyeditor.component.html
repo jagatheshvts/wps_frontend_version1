@@ -7,12 +7,11 @@
     </div>
 
     <!-- <div id="toolbar" *ngIf="scriptEditable == false" class="container"> -->
-    
     <div id="toolbar" [hidden]="!scriptEditable" *ngIf="!sharedScriptViewer" class="container">
-      <button class="ql-scenetitle buttonCustomClass" matTooltip="Scene Title" matTooltipClass="ttcls">
+      <button #sceneTitleButton class="ql-scenetitle buttonCustomClass" [disabled]="staticButton" matTooltip="Scene Title" matTooltipClass="ttcls">
         <i class="i-Tag-5"></i>
       </button>
-      <button class="ql-slugline buttonCustomClass" matTooltip="Slug line" matTooltipClass="ttcls">
+      <button class="ql-slugline buttonCustomClass" matTooltip="Slug line" [disabled]="staticButton" matTooltipClass="ttcls">
         <i class="i-Landscape"></i>
       </button>
       <button class="ql-action buttonCustomClass" matTooltip="Action" matTooltipClass="ttcls">
@@ -36,7 +35,7 @@
       <button class="ql-note buttonCustomClass" matTooltip="Script Note" matTooltipClass="ttcls">
         <i class="i-File"></i>
       </button>
-      <button class="ql-synopsis buttonCustomClass" matTooltip="Synopsis" matTooltipClass="ttcls">
+      <button class="ql-sl-synopsis buttonCustomClass" matTooltip="Synopsis" matTooltipClass="ttcls">
         <i class="i-Camera"></i>
       </button>
 
@@ -115,3 +114,4 @@
 
   <!-- </div> -->
 </div>
+<!-- <p>Welcome {{staticButton}} </p> -->
