@@ -14,6 +14,7 @@ import { RegisterConfirmComponent } from './register-confirm/register-confirm.co
 import { MatStepperModule } from '@angular/material/stepper';
 import { MatButtonModule } from '@angular/material/button';
 import { PrivacyPolicyComponent } from './privacy-policy/privacy-policy.component';
+import { ReturnRefundPolicyComponent } from './return-refund-policy/return-refund-policy.component';
 
 
 @NgModule({
@@ -33,7 +34,8 @@ import { PrivacyPolicyComponent } from './privacy-policy/privacy-policy.componen
         EmailverifyComponent,
         ForgotpasswordComponent,
         RegisterConfirmComponent,
-        PrivacyPolicyComponent
+        PrivacyPolicyComponent,
+        ReturnRefundPolicyComponent
     ]
 })
 export class AccountModule { }
