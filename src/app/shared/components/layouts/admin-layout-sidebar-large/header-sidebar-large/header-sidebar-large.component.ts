@@ -2,7 +2,9 @@ import { Component, OnInit } from '@angular/core';
 import { NavigationService } from '../../../../services/navigation.service';
 import { SearchService } from '../../../../services/search.service';
 import { AuthService } from '../../../../services/auth.service';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { User } from '@app/shared/models/user';
+import { SubpopComponent } from '@app/views/account/subpop/subpop.component';
 // import { DarkModeService } from 'angular-dark-mode';
 
 @Component({
@@ -20,6 +22,7 @@ export class HeaderSidebarLargeComponent implements OnInit {
       public searchService: SearchService,
       private authService: AuthService,
       // public darkMode : DarkModeService
+      private popupService:NgbModal,
     ) {
       this.userData = authService.userValue;
       this.notifications = [
@@ -70,6 +73,7 @@ export class HeaderSidebarLargeComponent implements OnInit {
     }
 
     ngOnInit() {
+      // console.log("this is the data od user",this.userData. subscription_type)
     }
 
     toggelSidebar() {
@@ -102,4 +106,10 @@ export class HeaderSidebarLargeComponent implements OnInit {
     // darkModewps(){
     //   this.darkMode.toggle();
     // }
+
+    subscriptionpop(){
+      this.popupService.open(SubpopComponent,{
+        size:'lg'
+      })
+    }
 }

@@ -65,8 +65,9 @@
         </tr>
     </table> -->
 
-
-
+    <div class="search">
+    <input type="text" class="form-control" [(ngModel)]="searchtext" placeholder="search your text">
+    </div> 
     <table class="table  shadow_box  table-bordered">
         <thead>
             <tr class="">
@@ -78,11 +79,12 @@
                 <th>ResetLink</th>
                 <th>SubscriptionEndDate</th>
                 <th>Add Subscription</th>
+                <th>Templates</th>
             </tr>
         </thead>
         <tbody  >
-            <ng-container *ngFor="let userData of userDetails">
-                <tr *ngIf="userData.status == true" class="">
+            <ng-container *ngFor="let userData of userDetails |filter:searchtext" >
+                <tr *ngIf="userData.status == true" class="" >
                     <td >{{userData.email}}<p>{{userData.first_name}} {{userData.last_name}}</p></td>
                     <td>{{userData.status}}</td>
                     <td>{{userData.created_at | date : 'dd-MM-yyyy'}}<p>Register Date</p></td>
@@ -102,6 +104,7 @@
                         <td>Before Subscription User</td>
                         <td>Before Subscription User</td>
                     </ng-container>
+                    <td><button class="butcss1" (click)="popuptemplate()">Template</button></td>
                 </tr>
 
                 <ng-container *ngIf="userData.status == false">
@@ -118,6 +121,7 @@
                             <td>Not Login User</td>
                         </ng-container>
                         <td>Login users only available subscription </td>
+                        <td><button class="butcss1" (click)="popuptemplate()">Template</button></td>
                     </tr>
                 </ng-container>
             </ng-container>

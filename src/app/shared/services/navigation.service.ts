@@ -301,8 +301,9 @@ export class NavigationService {
       tooltip:'Masters',
       sub: [
         // { icon: 'i-Add-File', name: 'Shot Lists & Storyboards', state: '/Shotlist', type: 'link' },
-        { icon: 'i-Conference', name: 'Master Location', state: 'adminLogin/masterlocation', type: 'link' }
+        { icon: 'i-Conference', name: 'Master Location', state: 'adminLogin/masterlocation', type: 'link' },
         // { icon: 'i-Conference', name: 'Invite User', state: '../', type: 'link' }
+        { icon: 'i-Conference', name: 'Email Location', state: 'adminLogin/email', type: 'link' }
       ]
     }
   ]

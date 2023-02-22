@@ -6,6 +6,9 @@ import { AuthService } from '@app/shared/services/auth.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { SubscriptionPopupComponent } from './subscription-popup/subscription-popup.component';
 import { ToastrService } from 'ngx-toastr';
+import { EmailregisterComponent } from './emailregister/emailregister.component';
+import { PopuptemplatesComponent } from './popuptemplates/popuptemplates.component';
+import { Ng2SearchPipeModule } from 'ng2-search-filter';
 @Component({
   selector: 'app-adminlogin',
   templateUrl: './adminlogin.component.html',
@@ -13,6 +16,11 @@ import { ToastrService } from 'ngx-toastr';
 })
 export class AdminloginComponent implements OnInit {
   userDetails: any;
+  searchtext:any;
+
+  
+
+ 
 
   constructor(
     private navigationservice:NavigationService,
@@ -39,6 +47,8 @@ export class AdminloginComponent implements OnInit {
     this.navigationservice.publishNavigationChange(null,null);
     this.getAllUsersFromAdminLogin();
 
+    console.log("this is data of userdetails",this.userDetails)
+
   }
 
   getAllUsersFromAdminLogin(){
@@ -48,6 +58,8 @@ export class AdminloginComponent implements OnInit {
         console.log("this is get all users",data.response)
         this.userDetails=data.response
         this.dataSource = new MatTableDataSource(this.userDetails)
+        
+        
       }
     )
   }
@@ -82,4 +94,16 @@ export class AdminloginComponent implements OnInit {
     
 
   }
+
+  popuptemplate(){
+    this.modal.open(PopuptemplatesComponent,{
+      ariaLabelledBy:"modal-basic-title",
+      size: "lg",
+   
+    })
+   
+
+  }
+
+
 }

@@ -96,7 +96,7 @@ export class MasterlocationComponent implements OnInit {
 
   }
 
-  getMasterLocation = () =>{
+  getMasterLocation =   () =>{
     this.projectService.getMasterLocation()
     .subscribe(data =>{
       console.log("this is final output",data.response[0].M_ShootLocations)

@@ -13,6 +13,8 @@ import { ForgotpasswordComponent } from './forgotpassword/forgotpassword.compone
 import { RegisterConfirmComponent } from './register-confirm/register-confirm.component';
 import { MatStepperModule } from '@angular/material/stepper';
 import { MatButtonModule } from '@angular/material/button';
+import { SubscriptionPopupComponent } from './subscription-popup/subscription-popup.component';
+import { SubpopComponent } from './subpop/subpop.component';
 import { PrivacyPolicyComponent } from './privacy-policy/privacy-policy.component';
 import { ReturnRefundPolicyComponent } from './return-refund-policy/return-refund-policy.component';
 
@@ -35,7 +37,10 @@ import { ReturnRefundPolicyComponent } from './return-refund-policy/return-refun
         ForgotpasswordComponent,
         RegisterConfirmComponent,
         PrivacyPolicyComponent,
-        ReturnRefundPolicyComponent
+        ReturnRefundPolicyComponent,
+        SubscriptionPopupComponent,
+        SubpopComponent,
+        PrivacyPolicyComponent
     ]
 })
 export class AccountModule { }

@@ -911,6 +911,7 @@ checking = true;
 
         if (StoryeditorComponent.sluglineNumbersChanged) {
           StoryeditorComponent.sluglineNumbersChanged = false;
+          //console.log('none ');
           return;
         }
         if (StoryeditorComponent.sceneTitleNumbersChanged) {

@@ -7,6 +7,7 @@ import { RegisterComponent } from './register/register.component';
 import { ResetpasswordComponent } from './resetpassword/resetpassword.component';
 import { EmailverifyComponent } from './emailverify/emailverify.component';
 import { ForgotpasswordComponent } from './forgotpassword/forgotpassword.component';
+import { SubpopComponent } from './subpop/subpop.component';
 import { PrivacyPolicyComponent } from './privacy-policy/privacy-policy.component';
 import { ReturnRefundPolicyComponent } from './return-refund-policy/return-refund-policy.component';
 
@@ -33,11 +34,16 @@ const routes: Routes = [
       path: 'emailverify', component: EmailverifyComponent
     },
     {
+      path:'subpop', component: SubpopComponent
+    },
+    {
       path : 'privacy-policy', component : PrivacyPolicyComponent
     },
     {
       path : 'return-refund', component : ReturnRefundPolicyComponent
+
     }
+    
 ];
 
 @NgModule({

@@ -1,0 +1,30 @@
+label{
+    display: block;
+}
+
+.msg{
+    width: 100%;
+}
+
+label{
+    margin-top:2px
+}
+
+.email{
+    text-align: center;
+    font-weight: 20px;
+    font-size: larger;
+}
+
+button{
+    margin-top: 2px ;
+    margin-bottom:2px;
+}
+
+.ql-container{
+    width: 100% !important;
+}
+
+:host ::ng-deep .ql-container.ql-snow{
+    width: 100% !important;
+}

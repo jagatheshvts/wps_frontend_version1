@@ -665,4 +665,45 @@ updatebusiness_settings(MainData) {
             return result;
         }))
     }
+
+    insertemaillocation(emaildata){
+        return this.http.post<any>( `${environment.apiUrl}/project/insertemaillocation`,{emaildata:emaildata})
+        .pipe(map(response=>{
+            return response;
+        }))
+
+    }
+
+    getemailregister(){
+        return this.http.get<any>(`${environment.apiUrl}/project/getemailregister`)
+        .pipe(map(response=>{
+            return response
+        }))
+    }
+
+    edittemplate(emailedit){
+        return this.http.put<any>(`${environment.apiUrl}/project/editemailregister`,{emailedit:emailedit})
+        .pipe(map(responseData=>{
+            return responseData;
+        }))
+    }
+
+    deleteid(emailtemplateid){
+        return this.http.put<any>(`${environment.apiUrl}/project/removeemailregister`,{emailtemplateid:emailtemplateid})
+        .pipe(map(response=>{
+            return response
+        }))
+    }
+
+    emaillink(userForm){
+
+        return this.http.post<any>( `${environment.apiUrl}/auth/emaillink`,{ userForm: userForm })
+        .pipe(map(response=>{
+            console.log({response})
+            return response;
+
+        }))
+
+    }
+
 }
