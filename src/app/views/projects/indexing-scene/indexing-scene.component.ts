@@ -16,6 +16,7 @@ import { isNgContent } from '@angular/compiler';
 import { DatePipe } from '@angular/common';
 import  { BreakdownService } from '../../../shared/services/breakdown.service'
 import { create } from 'domain';
+import * as $ from 'jquery';
 // import { StoryeditorComponent } from '../screenplay/storyeditor.component';
 
 @Component({
@@ -672,7 +673,11 @@ export class IndexingSceneComponent implements OnInit {
     this.documentData.forEach(element1 => {
         if(element1.scene_id == sceneId){
           // this.sluglineContent = element1.htmlcontent;
-          this.sceneContent= this.encrypted.get(environment.wpsEncryptKey, element1.htmlcontent)
+          // this.sceneContent = '<div class="divblottype_6" id="36e93244-8b3b-4d60-8dfb-aca444b47728" data-block="scenetitle" data-scenetitle="1"></div>'
+          // console.log("Printing numbering comntent",this.sceneContent)
+          // return
+          // $("#sceneContent").appendChild(this.sceneContent)
+          this.sceneContent = this.encrypted.get(environment.wpsEncryptKey, element1.htmlcontent)
           console.log("getting html content",this.sceneContent)
           this.currentsceneNumber=element1.scene_heading.numbering;
 
@@ -688,7 +693,10 @@ export class IndexingSceneComponent implements OnInit {
 
       // });
     });
-
+    // $("#sceneContent").append(this.sceneContent);
+    // console.log("Pritning content",document.getElementById("sceneContent"))
+    // document.getElementById("sceneContent").appendChild(this.sceneContent)
+    // document.getElementById("sceneContent").innerHTML = this.sceneContent;
     this.modalReference1 =this.ngModel.open(this.sluglineContentView,{
       ariaLabelledBy: "modal-basic-title",
       size: "lg",

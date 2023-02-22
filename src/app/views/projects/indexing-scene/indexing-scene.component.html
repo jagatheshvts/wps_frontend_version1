@@ -49,109 +49,70 @@
 		</div> -->
 		<div cdkDrag class="example-box123"  (contextmenu)="onRightClick($event)" (cdkDragMoved)="dragMoved($event)" (click)="editContentScene(item)" > 
 			
-			<!-- <div>
-				<button type="button" class="close" aria-label="Add" ><mat-icon>add_box</mat-icon></button>
+			<!-- <div class="container row ">
+				<div class="col-md-10 padding_scene_index">
+					<div class="col-md-12">
+						<div class="container row padding_scene_index">
+							<p class="fnt-size btm-brdr fnt-fly text-truncate-1 syniopsis-1 heading_scene_scene_index" matTooltip="{{item.scene_heading.content.en}}">{{item.scene_heading.numbering}} . {{item.scene_heading.content.en}}</p>
+						</div>
+					</div>
+					<div class="col-md-12">
+						<ng-container *ngIf="item.scene_synopsis">
+							<p *ngIf="item.scene_synopsis != '' " class="btm-brdr text-truncate-1 syniopsis-1 fnt_color_indexing synopsis_scene_scene_index" matTooltip="{{item.synosisDecryptContent}}"  >{{item.synosisDecryptContent}}</p>
+							
+							<p *ngIf="item.scene_synopsis == '' " class="btm-brdr text-truncate-1 syniopsis-1 fnt_color_indexing synopsis_scene_scene_index">............</p>
+						</ng-container>
+						<ng-container *ngIf="!item.scene_synopsis">
+							<p  class="btm-brdr text-truncate-1 syniopsis-1 synopsis_scene_scene_index" matTooltip="No Slugline" >............</p>
+						</ng-container>
+
+					</div>
+
+				</div>
+				<div class="col-md-2 padding_scene_index position_content_scene">
+					
+					<div class="container">
+						<div class="row">
+							<div class="col-md-6  card_center_latest" (click)="getSluglineContent(item.scene_id)">
+								<i class="i-File-Edit fontSizeScript"></i>
+							</div>
+							
+							<div class="col-md-6  card_center_latest" (click)="addSlugline('edit',item, i)">
+								<i class="i-Edit fontSizeScript"></i>
+							</div>
+						</div>
+					</div>
+					
+					
+				</div>
 			</div> -->
-			<div class="col-md-12">
-				<div class="col-md-12">
-					<p class="fnt-size btm-brdr fnt-fly text-truncate-1 syniopsis-1 heading_scene_scene_index" matTooltip="{{item.scene_heading.content.en}}">{{item.scene_heading.numbering}} . {{item.scene_heading.content.en}}</p>
-				</div>
-                <!-- Slugline counting -->
-
-				<!-- <div class="col-md-12">
-					<p *ngIf="item.scene_body.length > 1" class="btm-brdr text-truncate-1 syniopsis-1 fnt_color_indexing" matTooltip="{{item.scene_body.length}}.Sluglines"  >{{item.scene_body.length}} Sluglines</p>
-
-                    <p *ngIf="item.scene_body.length == 1" class="btm-brdr text-truncate-1 syniopsis-1 fnt_color_indexing" matTooltip="{{item.scene_body.length}}.Slugline"   >{{item.scene_body.length}} Slugline</p>
-
-
-					<p *ngIf="item.scene_body.length == 0" class="btm-brdr text-truncate-1 syniopsis-1" matTooltip="No Slugline" >............</p>
-				</div> -->
-
-				<!-- Synopsis -->
-
-				<div class="col-md-12">
-					<ng-container *ngIf="item.scene_synopsis">
-						<p *ngIf="item.scene_synopsis != '' " class="btm-brdr text-truncate-1 syniopsis-1 fnt_color_indexing synopsis_scene_scene_index" matTooltip="{{item.synosisDecryptContent}}"  >{{item.synosisDecryptContent}}</p>
-						
-						<p *ngIf="item.scene_synopsis == '' " class="btm-brdr text-truncate-1 syniopsis-1 fnt_color_indexing synopsis_scene_scene_index">............</p>
-					</ng-container>
-					<ng-container *ngIf="!item.scene_synopsis">
-						<p  class="btm-brdr text-truncate-1 syniopsis-1 synopsis_scene_scene_index" matTooltip="No Slugline" >............</p>
-					</ng-container>
-
-				</div>
-
-
-                <!-- SYNOPSIS CONTENT ENDS -->
-
-                <!-- INDEX CARD CNTENT -->
-
-				<!-- Index down page -->
-				<div class="container">
-					<!-- <div class="row">
-						<div class="col-md-4 bdr_script text-truncate-1 syniopsis-1 card_center_latest" >
-                            <mat-icon *ngIf="item.locations.length > 0 " matTooltip="{{item.locations}}" class="font_size_location" >location_on</mat-icon>
-
-                            <mat-icon *ngIf="item.locations.length == 0"  matTooltip="No Location" class="font_size_location" >location_on</mat-icon>
+			<div class="container row ">
+				<div class="col-md-11 padding_scene_index" >
+					<div class="col-md-12  btm-brdr padding_scene_index">
+						<div class="container row padding_scene_index ">
+							<div class="col-md-12 ">
+								<p class="fnt-size  fnt-fly text-truncate-1 syniopsis-1 heading_scene_scene_index heading_scene_index" matTooltip="{{item.scene_heading.content.en}}"><b class="bld fnt_color_indexing_scene"  >{{item.scene_heading.numbering}} . </b> {{item.scene_heading.content.en}}</p>
+							</div>
 						</div>
-                        
-						<div class="col-md-4 bdr_script card_center_latest" (click)="getSluglineContent(item.scene_id)">
-                            <i class="i-File-Edit fontSizeScript"></i>
-						</div>
-
-						<div class="col-md-4 bdr_script card_center_latest">
-                            <i *ngIf="item.characters.length > 1 " matTooltip="{{item.characters.length}} Charecters" class="i-Conference fontSizeScript"></i>
-
-							
-                            <i *ngIf="item.characters.length == 1"  matTooltip="{{item.characters.length}} Charecter" class="i-Conference fontSizeScript"></i>
-
-							
-                            <i class="i-Conference fontSizeScript" *ngIf="item.characters.length == 0"  matTooltip="No Charecter" matTooltip="No Charecter"></i>
-							
-						</div>
-                        
-					</div> -->
-
-					<div class="row">
-						<!-- <div class="col-md-6 bdr_script text-truncate-1 syniopsis-1 card_center_latest" >
-                            <mat-icon *ngIf="item.locations.length > 0 " matTooltip="{{item.locations}}" class="font_size_location" >location_on</mat-icon>
-
-                            <mat-icon *ngIf="item.locations.length == 0"  matTooltip="No Location" class="font_size_location" >location_on</mat-icon>
-						</div> -->
-                        
-						<div class="col-md-6 bdr_script card_center_latest" (click)="getSluglineContent(item.scene_id)">
-                            <i class="i-File-Edit fontSizeScript"></i>
-						</div>
-						
-						<div class="col-md-6 bdr_script card_center_latest" (click)="addSlugline('edit',item, i)">
-							<i class="i-Edit fontSizeScript"></i>
-							<!-- <mat-icon class="fontSizeScript">edit</mat-icon> -->
-
-							<!-- <i *ngIf="item.characters.length > 1 " matTooltip="{{item.characters.length}} Charecters" class="i-Conference fontSizeScript"></i>
-
-							
-                            <i *ngIf="item.characters.length == 1"  matTooltip="{{item.characters.length}} Charecter" class="i-Conference fontSizeScript"></i>
-
-							
-                            <i class="i-Conference fontSizeScript" *ngIf="item.characters.length == 0"  matTooltip="No Charecter" matTooltip="No Charecter"></i> -->
-							
-						</div>
-                        
+					</div>
+					<div class="col-md-12 padding_scene_index">
+						<p class="btm-brdr padding_scene_index text-truncate-1-sluglineIndex syniopsis-1-sluglineIndex synopsis_scene_index fnt_color_indexing_scene" matTooltip="{{item.decrypt_synopsis}}"  *ngIf="item.scene_synopsis">{{item.synosisDecryptContent}}</p>
+						<p *ngIf="!item.scene_synopsis" class="btm-brdr padding_scene_index text-truncate-1-sluglineIndex syniopsis-1-sluglineIndex synopsis_scene_index" matTooltip="No synopsis"  >............</p>
 					</div>
 				</div>
-
-                <!-- CARD CONTENT ENDS -->
-            </div>
-			<!-- <div class="col-md-2"> 
-				<div class="col-md-12">
-					<p>Hi</p>
+				<div class="col-md-2 padding_scene_index position_content_scene">
+					<div class="container">
+						<div class="row">
+							<div class="col-md-6  " matTooltip="Edit" (click)="addSlugline('edit',item, i)" >
+								<i class="i-Edit fontSizeScript"></i>
+							</div>
+							<div class="col-md-6 card_margin_latest_scene " matTooltip="Script" (click)="getSluglineContent(item.scene_id)">
+								<i class="i-File-Edit fontSizeScript"></i>
+							</div>
+						</div>
+					</div>
 				</div>
-				<div class="col-md-12">
-					<p>Hi</p>
-				</div>
-				
-			</div> -->
-		
+			</div>
         </div>
 	</div>
 	<div *ngIf=" ( projectSharedStatus == 'SharedProject' && projectMenuStatus == 'Write') ||  !projectMenuStatus" class="example-box124" (click)="addSlugline('down')" >
@@ -288,13 +249,29 @@
 			</button>
 		</div>
 		<div class="flow_y" >
-			<div class="editorDiv" id="sceneIndex">
-
-				<div  class=" ql-editor sceneTaggingSelector scene-wrapper" [(innerHTML)]="sceneContent">
-					<!-- <quill-editor [(innerHTML)]="sceneContent" >
-				</quill-editor> -->
+			<!-- <div class="editorDiv" id="sceneIndex">
+				<div class="ql-container ql-snow">
+					<div  class=" ql-editor sceneTaggingSelector scene-wrapper" [(innerHTML)]="sceneContent">
 				</div>
+				</div>
+			</div> -->
+			<div class="editorDiv" id="popupContent">
+				<!-- <div  > -->
+					<div class="ql-container ql-snow">
+						<!-- <quill-editor disabled [(innerHTML)]="sluglineContent" type="text"></quill-editor> -->
+						<div  class=" ql-editor sceneTaggingSelector scene-wrapper" id="sceneContent" [innerHTML]="sceneContent">
+						</div>
+					</div>
+				<!-- </div> -->
 			</div>
 		</div>
     </div>
+
+	<p> {{sceneContent}} </p>
+	<p></p>
 </ng-template>
+
+
+<!-- 
+<div  class=" ql-editor sceneTaggingSelector scene-wrapper" id="sceneContent" [innerHTML]="sceneContent">
+</div> -->

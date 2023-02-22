@@ -8,7 +8,7 @@ import { SubscriptionPopupComponent } from './subscription-popup/subscription-po
 import { ToastrService } from 'ngx-toastr';
 import { EmailregisterComponent } from './emailregister/emailregister.component';
 import { PopuptemplatesComponent } from './popuptemplates/popuptemplates.component';
-import { Ng2SearchPipeModule } from 'ng2-search-filter';
+// import { Ng2SearchPipeModule } from 'ng2-search-filter';
 @Component({
   selector: 'app-adminlogin',
   templateUrl: './adminlogin.component.html',
