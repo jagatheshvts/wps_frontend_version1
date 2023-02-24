@@ -101,40 +101,6 @@
 	</div>
 </div>
 
-<!-- old sliugline heading content start -->
-
-
-<!-- <p class="fnt-size btm-brdr fnt-fly text-truncate-1-sluglineIndex syniopsis-1-sluglineIndex heading_slugline_index" matTooltip="{{item.slugline_heading.content.en}}"><b class="bld fnt_color_indexing"  >{{item.sceneNo}}.{{item.slugline_heading.numbering}}</b>  {{item.slugline_heading.content.en}}</p> -->
-
-
-
-<!-- Old slugline contents -->
-
-
-
-
-<!-- SLUGLINE NUMBER SAVE POPUP -->
-<!-- <ng-template #Save   >
-		<div  class="modal-header" style="border-bottom: none;">
-			
-			<button type="button" class="close" aria-label="Close" (click)="popupAll()">
-				<span aria-hidden="true">&times;</span>
-			</button>
-		</div>
-
-		<div class="">
-			<p class="psave">Sure! Do You Want Change Slugline Numbers && Save The Slugline Numbers ?</p>
-		</div>
-		<div>
-			<div class="row" >
-				<div class="col-sm-12 " >
-					<button (click)="save()" class="bhn-popup butcss1 Okbutton_1">Ok</button>
-					<button (click)="Cancel()" class="bhn-popup butcss1 Cancelbutton_1">Cancel</button>
-				</div>
-			</div>
-		</div>
-</ng-template> -->
-
 
 <ng-template #Save>
     <div class="modal-header flex-column" style="border: none;">
@@ -235,7 +201,7 @@
 				<!-- <div  > -->
 					<div class="ql-container ql-snow">
 						<!-- <quill-editor disabled [(innerHTML)]="sluglineContent" type="text"></quill-editor> -->
-						<div  class=" ql-editor sceneTaggingSelector scene-wrapper" [(innerHTML)]="sluglineContent">
+						<div  class=" ql-editor sceneTaggingSelector scene-wrapper" [innerHTML]="sluglineContent | safeHtml">
 						</div>
 					</div>
 				<!-- </div> -->

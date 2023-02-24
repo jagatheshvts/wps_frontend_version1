@@ -15,6 +15,7 @@ import { coerceCssPixelValue } from '@angular/cdk/coercion';
 import { isNgContent } from '@angular/compiler';
 import { BreakdownService } from '@app/shared/services/breakdown.service';
 import { DatePipe } from '@angular/common';
+import { Console } from 'console';
 // import { StoryeditorComponent } from '../screenplay/storyeditor.component';
 
 @Component({
@@ -136,13 +137,40 @@ export class IndexingComponent implements OnInit {
     );
   }
   encryptSliglines(sceneList){
-
+    debugger
+    console.log("Deleting scenelist",sceneList)
     sceneList.forEach(element1 => {
+      debugger
       this.sluglineHtmlContent="";
-      var sluglineEncryptedTemp;
-
-      sluglineEncryptedTemp='<div class="divblottype_6" id="'+element1.scene_id+'" data-block="scenetitle" data-scenetitle="'+element1.scene_heading.numbering+'">'+element1.scene_heading.content.en+'</div>';
-
+      var sluglineEncryptedTemp = "";
+      debugger
+      if(element1.htmlcontent == ""){
+        debugger
+        sluglineEncryptedTemp = '<div class="divblottype_6" id="'+element1.scene_id+'" data-block="scenetitle" data-scenetitle="'+element1.scene_heading.numbering+'">'+element1.scene_heading.content.en+'</div>';
+      }else{
+        debugger
+        var deleteElement = document.createElement("div"); 
+        var getScene = true;
+        var getSceneSy = true;
+        deleteElement.innerHTML =  this.encrypted.get(environment.wpsEncryptKey, element1.htmlcontent);
+        deleteElement.querySelectorAll('div').forEach( function (item, index){
+          if(getScene){
+            if(item.className == "divblottype_6"){
+              sluglineEncryptedTemp += item.outerHTML;
+              getScene = false;
+            }
+          }
+          if(getSceneSy){
+            if(item.className == "divblottype_11"){
+             sluglineEncryptedTemp += item.outerHTML;
+             getSceneSy = false;
+            }
+          }
+        })
+        // sluglineEncryptedTemp = this.encrypted.get(environment.wpsEncryptKey, element1.htmlcontent);
+        // console.log("getting a content via scene synopsis",)
+      }
+      debugger
        this.sluglineHtmlContent = this.divdivitions;
         element1.scene_body.forEach(element2 => {
             if(element2 != ''){
@@ -503,6 +531,7 @@ export class IndexingComponent implements OnInit {
 
 
   save(){
+    // return
       // this.moduleInnerLoading = true;
       this.sluglinesListTemp=[];
       var i=1;
@@ -569,8 +598,11 @@ export class IndexingComponent implements OnInit {
 
       console.log("loaded document data",this.documentData)
       let finalSluglinesChange=this.encryptSliglines(this.documentData);
+      // return
       console.log("This is final output",finalSluglinesChange)
       console.log("getting ids",this.project_id,"***",this.document_id)
+      // console.log("Printing final element",)
+      // return
        //  CHECK UPDATE SCENE IDS BECAUSE BREAKDOWN CONTENT
        this.BreakdownService.FetchSceneNameList(this.project_id, this.document_id)
        .subscribe(datafirst =>{
@@ -597,7 +629,8 @@ export class IndexingComponent implements OnInit {
 
 
 
-
+       console.log("Pritining scene listing component",this.sluglinesList)
+       console.log("printing obout the document data",finalSluglinesChange)
       // return false;
         this.projectService.updateSluglineNumbersIndexing(this.document_id,finalSluglinesChange)
         .subscribe(data =>{
@@ -698,6 +731,8 @@ export class IndexingComponent implements OnInit {
     modelreference.componentInstance.decryptSynopsis = decryptSynopsis;
 
     modelreference.result.then(async(result) =>{
+      console.log("printing documnet data",this.documentData)
+      // return
       if(result != true && !result.sluglineSaveType){ 
         // alert("Enter Data")
           console.log("Printing Popup result",result)
@@ -767,16 +802,22 @@ export class IndexingComponent implements OnInit {
         if(this.synopsisContent != ''){
           slugline['slugline_synopsis'] = this.synopsisContent; 
         }
-        this.sluglinesList.splice(result.sluglineCardNumber-1, 0,slugline )
+        this.sluglinesList.splice(result.sluglineCardNumber-1, 0, slugline )
         for(var i=0; i<this.sluglinesList.length; i++){
           this.sluglinesList[i].slugline_heading.numbering = i + 1;
         }
         console.log("Priinting scene number",result.sceneCardNumber)
         console.log("Priinting scene number",this.documentData.length)
+
+        // return
         if(this.documentData.length != 0){
           if(this.documentData.length >= result.sceneCardNumber){
+            // alert(1)
+            // return
             await this.save();
           }else if(this.documentData.length < result.sceneCardNumber){
+            // alert(2)
+            // return
             var scene1 = {
               scene_id : "",
               locations : [],
@@ -794,6 +835,7 @@ export class IndexingComponent implements OnInit {
               },
               scene_body : [],
               htmlcontent : "",
+              scene_synopsis : {},
               encrypted : "Y"
               
             }
@@ -832,6 +874,7 @@ export class IndexingComponent implements OnInit {
             },
             scene_body : [],
             htmlcontent : "",
+            scene_synopsis : {},
             encrypted : "Y"
             
           }
@@ -932,7 +975,7 @@ export class IndexingComponent implements OnInit {
       }
     });
 
-    var sluglineEncryptedTemp = '<div class="divblottype_8" id="'+randomResult3+'" data-block="synopsis">'+synopsis+'</div>';
+    var sluglineEncryptedTemp = '<div class="divblottype_8" id="'+randomResult3+'" data-block="sl-synopsis">'+synopsis+'</div>';
     var encryptContent = this.encrypted.set(environment.wpsEncryptKey, synopsis)
     this.synopsisContent = {
       charset : "utf8",
@@ -997,7 +1040,7 @@ export class IndexingComponent implements OnInit {
         sluglineEncryptedTemp = '<div class="divblottype_7" id="'+randomResult3+'" data-block="note">'+divs.content+'</div>';
       }else if(type_name == "synopsis"){
         cls_name = 'divblottype_8';
-        sluglineEncryptedTemp = '<div class="divblottype_8" id="'+randomResult3+'" data-block="synopsis">'+divs.content+'</div>';
+        sluglineEncryptedTemp = '<div class="divblottype_8" id="'+randomResult3+'" data-block="sl-synopsis">'+divs.content+'</div>';
 
         this.synopsisContent = {
           charset : "utf8",
@@ -1012,7 +1055,7 @@ export class IndexingComponent implements OnInit {
           offset_height : 48,
           omitted : false,
           revision : "",
-          type : "synopsis"
+          type : "sl-synopsis"
         }
       }
      

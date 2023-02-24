@@ -202,45 +202,45 @@ export class EditorComponent implements OnInit, AfterViewChecked {
               this.dbScenesObject = dbScenesObject;
               this.scenesList = scenesList;
               this.compscenes = scenesList;
-              console.log('scene list',scenesList);
-              console.log('dbScenesObject list',dbScenesObject);
-              console.log('dbScenesObject list',this.script_created_at);
-              //console.log(scenesList);
+              // console.log('scene list',scenesList);
+              // console.log('dbScenesObject list',dbScenesObject);
+              // console.log('dbScenesObject list',this.script_created_at);
+              //// console.log(scenesList);
               
               this.editorContent = "";
               if (this.scenesList != undefined) {
                 if (this.scenesList.length > 0) {
                   for (let [key, sceneObject] of Object.entries(scenesList)) {
                     if (sceneObject['htmlcontent'] != undefined) {
-                      //console.log("encrypted==>", sceneObject['encrypted']);
+                      //// console.log("encrypted==>", sceneObject['encrypted']);
                       if (sceneObject['encrypted'] != undefined) {
                         this.editorContent += this.EncryptService.get(environment.wpsEncryptKey, sceneObject['htmlcontent']);
                       } else {
                         this.editorContent += sceneObject['htmlcontent'];
                       }
-                    //  console.log(this.editorContent);
+                    //  // console.log(this.editorContent);
                       //  this.editorContent = '<div class="divblottype_6" data-block="scenetitle" id="1b35f666-aecc-41a0-aad6-e72ea4986547e" data-scenetitle="1">Bigg Boss Season 4 - Week 1</div><div class="divblottype_0" data-block="slugline" id="1b35f666-aecc-41a0-aad6-e72ea487614e" data-slugline="1">INT. VIJAY TV SET - DAY</div><div class="divblottype_1" data-block="action" data-revision="Y" id="4ba7d2fe-311b-415c-8b08-815f43209b52">Introduction of all celebrities participating in the show <span class="with-highlight" id="el5f85bab008c336472a7e88da" data-color="#007ACC" style="color: rgb(0, 122, 204); cursor: pointer;">empty chairs</span></div><div class="divblottype_2" data-block="character" id="6f430772-25a8-4b05-a947-f01022b88439">KAMAL HAASAN</div><div class="divblottype_4" data-block="dialogue" id="a7d88723-44c3-4ae5-94f2-616a2b6eef0a">Welcome back to Bigg Boss - Season 4</div><div class="divblottype_1" data-block="action" id="9189b4ea-9257-4d82-b5c7-c9f6b9df5a81"><br></div><div class="divblottype_0" data-block="slugline" id="4ef6e268-a919-4272-9326-d1c3b435bb63" data-slugline="2">INT. VIJAY TV SET - AFTERNOON</div><div class="divblottype_1" data-block="action" id="4ba7d2fe-311b-415c-8b08-8fdghjjh52">2nd SL Introduction of all celebrities participating in the show</div><div class="divblottype_6" data-block="scenetitle" id="1bdfgr66-aecc-41a0-aad6-e72ea4986547e" data-scenetitle="2">Bigg Boss Season 4 - Week 2</div><div class="divblottype_0" data-block="slugline" id="1b387996-aecc-41a0-aad6-e72ea487614e" data-slugline="3">INT. VIJAY TV SET - NIGHT</div><div class="divblottype_1" data-block="action" id="4ba7d2fe-311b-415c-8b08-815f423efr552">Dance program of all celebrities participating in the show</div>';
-                      //console.log("Fetch scenes Editor Content==>", '0');
+                      //// console.log("Fetch scenes Editor Content==>", '0');
                     }
                   }
                 } else {
                   var divID = uuid.v4();
-                //console.log("Fetch scenes Editor Content==>", '1');
+                //// console.log("Fetch scenes Editor Content==>", '1');
 
                   this.editorContent = '<div class="divblottype_6" id="' + divID + '" data-block="scenetitle" data-scenetitle="1"><br></div>';
                 }
 
               } else {
                 var divID = uuid.v4();
-                //console.log("Fetch scenes Editor Content==>", '2');
+                //// console.log("Fetch scenes Editor Content==>", '2');
 
                 this.editorContent = '<div class="divblottype_6" id="' + divID + '" data-block="scenetitle" data-scenetitle="1"><br></div>';
               }
-              // console.log("Fetch scenes Editor Content==>", this.editorContent);
-              //console.log(this.editorContent);
+              // // console.log("Fetch scenes Editor Content==>", this.editorContent);
+              //// console.log(this.editorContent);
             } else {
               var divID = uuid.v4();
-              //console.log("Fetch scenes Editor Content==>", '3');
+              //// console.log("Fetch scenes Editor Content==>", '3');
 
               this.editorContent = '<div class="divblottype_6" id="' + divID + '" data-block="scenetitle" data-scenetitle="1"><br></div>';
             }
@@ -288,34 +288,34 @@ export class EditorComponent implements OnInit, AfterViewChecked {
       );
         setTimeout(() => {
           
-          console.log('editer content',this.editorContent);
+          // console.log('editer content',this.editorContent);
         }, 1000);
   }
   updateUserChanged(userChangedContent: boolean) {
-    //console.log("updateUserChanged called");
+    //// console.log("updateUserChanged called");
     this.userChanged = userChangedContent;
   }
 
   saveScenes(scenesObject: any) {
-    //console.log("saveScenes function in editor comp");
-    //console.log(this.compscenes, scenesObject);
+    //// console.log("saveScenes function in editor comp");
+    //// console.log(this.compscenes, scenesObject);
     
     this.compscenes.forEach((element, index) => {
-      //console.log("scenesList :", element.scene_body);
-      //console.log("scenesObject :", scenesObject[index].scene_body);
+      //// console.log("scenesList :", element.scene_body);
+      //// console.log("scenesObject :", scenesObject[index].scene_body);
 
       element.scene_body.forEach((element_1, index_1) => {
 
-        //console.log(element_1.slugline_id,"=============",scenesObject[index].scene_body[index_1].slugline_id)
+        //// console.log(element_1.slugline_id,"=============",scenesObject[index].scene_body[index_1].slugline_id)
         if (element_1.slugline_id == scenesObject[index]?.scene_body[index_1]?.slugline_id) {
           Object.assign(scenesObject[index].scene_body[index_1], { slugline_locations: element_1.slugline_locations });
         }
         else {
-          //console.log("SLid doesnt match");
+          //// console.log("SLid doesnt match");
         }
       });
 
-      //console.log(scenesObject);
+      //// console.log(scenesObject);
 
     });
 
@@ -333,7 +333,7 @@ export class EditorComponent implements OnInit, AfterViewChecked {
       this.projectService.insertScripts(projectId, documentId, createdDate, scenesObject)
         .subscribe(
           data => {
-            //console.log(data);
+            //// console.log(data);
             if (data.success == true) {
               this.userChanged = false;
               this.script_created_at = data.createdDate;//Assign document script created date
@@ -347,7 +347,7 @@ export class EditorComponent implements OnInit, AfterViewChecked {
       this.projectService.updateScripts(projectId, documentId, scenesObject)
         .subscribe(
           data => {
-            //console.log(data);
+            //// console.log(data);
             if (data.success == true) {
               this.userChanged = false;
               this.toastr.success(data.message, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
@@ -363,7 +363,7 @@ export class EditorComponent implements OnInit, AfterViewChecked {
   openrevision(contentId: any, sluglineId: any, sceneId: any, currentElementHTML: string) {
     const selection = this.editorComponentInstance.editorInstance.quillEditor.getSelection();
     
-    //console.log("openrevision popup in editor component===>" + contentId);
+    //// console.log("openrevision popup in editor component===>" + contentId);
     let projectId = this.project_id;
     let documentId = this.document_id;
     let screenplayId = this.script_created_at;
@@ -375,13 +375,13 @@ export class EditorComponent implements OnInit, AfterViewChecked {
     if (this.scenesList != undefined) {
       for (let [key, sceneObject] of Object.entries(this.scenesList)) {
         if (sceneObject['scene_id'] == sceneId) {
-          //console.log("rev scene id matched");
+          //// console.log("rev scene id matched");
           for (let [keySlugline, sluglineObject] of Object.entries(sceneObject['scene_body'])) {
             if (sluglineObject['slugline_id'] == sluglineId) {
-              //console.log("rev slugline id matched");
+              //// console.log("rev slugline id matched");
               for (let [keyDiv, sluglineBodyObject] of Object.entries(sluglineObject['slugline_body'])) {
                 if (sluglineBodyObject['div_id'] == contentId) {
-                  //console.log("rev div id matched");
+                  //// console.log("rev div id matched");
                   selectedRevisionId = sluglineBodyObject['revision'];
                   break;
                 }
@@ -393,7 +393,7 @@ export class EditorComponent implements OnInit, AfterViewChecked {
         }
       }
     }
-    //console.log("divId==>", contentId, "<==parentSluglineId==>", sluglineId, "<==parentSceneId==>", sceneId, currentElementHTML, "<==selectedRevisionId==>", selectedRevisionId);
+    //// console.log("divId==>", contentId, "<==parentSluglineId==>", sluglineId, "<==parentSceneId==>", sceneId, currentElementHTML, "<==selectedRevisionId==>", selectedRevisionId);
     const revmodal = this.modalService.open(RevisionModalComponent, { ariaLabelledBy: 'modal-basic-title', centered: true });
     revmodal.componentInstance.divId = contentId;
     revmodal.componentInstance.sluglineId = sluglineId;
@@ -409,25 +409,25 @@ export class EditorComponent implements OnInit, AfterViewChecked {
       
       
       
-      //console.log(result, result.divId, result.selectedContent);
+      //// console.log(result, result.divId, result.selectedContent);
       //result.selectedRevision
       selection.index += result.selectedContent.length - currentElementHTML.length; // update the selection index if the content is changed
       this.popupOpened = false;
       
-      //console.log("before updating revision content in json - while close popup", this.scenesList, sceneId, sluglineId, contentId);
+      //// console.log("before updating revision content in json - while close popup", this.scenesList, sceneId, sluglineId, contentId);
       //To get latest content editor - when closing popup
       this.editorComponentInstance.generateJsonObject(this.editorComponentInstance.editorInstance.quillEditor, this.EncryptService);
       
-      //console.log("before generating==>", this.scenesList);
+      //// console.log("before generating==>", this.scenesList);
       //To get latest content editor - when closing popup
       this.scenesList = this.editorComponentInstance.generatedSceneJsonObject;
-      //console.log("after generating==>", this.scenesList);
+      //// console.log("after generating==>", this.scenesList);
       
 
       if (this.scenesList != undefined) {
         for (let [key, sceneObject] of Object.entries(this.scenesList)) {
           if (sceneObject['scene_id'] == sceneId) {
-            //console.log("scene id matched");
+            //// console.log("scene id matched");
             if (sceneObject['encrypted'] != undefined) {
               sceneObject['encrypted'] = "Y";
               sceneObject['htmlcontent'] = this.EncryptService.set(environment.wpsEncryptKey, this.replaceSceneHtmlContent(this.EncryptService.get(environment.wpsEncryptKey, sceneObject['htmlcontent']), result.divId, result.selectedContent, result.action));
@@ -436,7 +436,7 @@ export class EditorComponent implements OnInit, AfterViewChecked {
             }
             for (let [keySlugline, sluglineObject] of Object.entries(sceneObject['scene_body'])) {
               if (sluglineObject['slugline_id'] == sluglineId) {
-                //console.log("slugline id matched");
+                //// console.log("slugline id matched");
                 if (sceneObject['encrypted'] != undefined) {
                   sceneObject['encrypted'] = "Y";
                   sluglineObject['slugline_htmlcontent'] = this.EncryptService.set(environment.wpsEncryptKey, this.replaceSceneHtmlContent(this.EncryptService.get(environment.wpsEncryptKey, sluglineObject['slugline_htmlcontent']), result.divId, result.selectedContent, result.action));
@@ -454,7 +454,7 @@ export class EditorComponent implements OnInit, AfterViewChecked {
                 }
                 for (let [keyDiv, sluglineBodyObject] of Object.entries(sluglineObject['slugline_body'])) {
                   if (sluglineBodyObject['div_id'] == contentId) {
-                    //console.log("div id matched");
+                    //// console.log("div id matched");
                     sluglineBodyObject['revision'] = result.selectedRevisionId;
                     sluglineBodyObject['content']['en'] = result.selectedContent;
                     break;
@@ -468,14 +468,14 @@ export class EditorComponent implements OnInit, AfterViewChecked {
         }
       }
 
-      //console.log("After updating revision content in json", this.scenesList);
+      //// console.log("After updating revision content in json", this.scenesList);
 
-      //console.log("Content", this.editorContent);
+      //// console.log("Content", this.editorContent);
 
       var editorFullHTML = "";
       for (let [key, sceneObject] of Object.entries(this.scenesList)) {
         if (sceneObject['htmlcontent'] != undefined) {
-          //console.log("encrypted==>", sceneObject['encrypted']);
+          //// console.log("encrypted==>", sceneObject['encrypted']);
           if (sceneObject['encrypted'] != undefined) {
             editorFullHTML += this.EncryptService.get(environment.wpsEncryptKey, sceneObject['htmlcontent']);
           } else {
@@ -496,14 +496,14 @@ export class EditorComponent implements OnInit, AfterViewChecked {
       
       
       //this.editorComponentInstance.editorContent = editorFullHTML;
-      //console.log("After replace revision content", editorFullHTML);
+      //// console.log("After replace revision content", editorFullHTML);
       //this.userChanged = true;
       this.saveScenes(this.scenesList);//save changed content to DB
 
     }, (reason) => {
       this.popupOpened = false;
       this.setCursorPosition(selection, contentId);
-      //console.log('Err!', reason);
+      //// console.log('Err!', reason);
     });
   }
 
@@ -537,33 +537,33 @@ export class EditorComponent implements OnInit, AfterViewChecked {
   updateScriptToNonscript(project_id, document_id, scene_id, slugline_id) {  
     this.shotdivisionsService.updateScriptToNonscript(project_id, document_id, scene_id, slugline_id)
       .subscribe(data => {
-        console.log("updateScriptToNonscript: ", data);
+        // console.log("updateScriptToNonscript: ", data);
       });
   }
 
   ngAfterViewInit() {
-    //console.log("ngAfterViewInit called");
+    //// console.log("ngAfterViewInit called");
     var parentObject = this;
     $(document).on("click.revisionevent", '#screenPlayEditorDiv div.divblottype_1, #screenPlayEditorDiv div.divblottype_4', function () {
       var currentElementId = $(this).attr('id');
       var currentElementHTML = $(this).html();
       var parentSluglineId = $(this).prevAll(".divblottype_0").first().attr('id');
       var parentSceneId = $(this).prevAll(".divblottype_6").first().attr('id');
-      //console.log("divId==>", currentElementId, "<==parentSluglineId==>", parentSluglineId, "<==parentSceneId==>", parentSceneId, currentElementHTML);
+      //// console.log("divId==>", currentElementId, "<==parentSluglineId==>", parentSluglineId, "<==parentSceneId==>", parentSceneId, currentElementHTML);
       parentObject.openrevision(currentElementId, parentSluglineId, parentSceneId, currentElementHTML);
     });
-    // console.log("Printing parent linking event")
+    // // console.log("Printing parent linking event")
   }
 
   ngAfterViewChecked() {  
     if(!this.firstFileImport) {
-      // console.log("firstFileImport", this.firstFileImport);
+      // // console.log("firstFileImport", this.firstFileImport);
       StoryeditorComponent.checkScriptFormat(this.editorComponentInstance.editorInstance.quillEditor, 'onSelectionChange', true);
       this.firstFileImport = true;
     }
   }
   ngOnDestroy() {
-    //console.log("ngOnDestroy called");
+    //// console.log("ngOnDestroy called");
     $(document).off('click.revisionevent', '#screenPlayEditorDiv div.divblottype_1, #screenPlayEditorDiv div.divblottype_4');
   }
 
@@ -596,7 +596,7 @@ export class EditorComponent implements OnInit, AfterViewChecked {
   BindImportData(GetImportData) {
     this.moduleInnerLoading = true;    
 
-    console.log('document import sample',GetImportData);
+    // console.log('document import sample',GetImportData);
     var importData = GetImportData.FinalDraft.Content[0].Paragraph;
     this.BindImport = ''
     var withScene = true;
@@ -604,7 +604,7 @@ export class EditorComponent implements OnInit, AfterViewChecked {
     importData.forEach((element, index) => {
       var data = [];
       data.push(element);
-      console.log("Printing element via uplod document",data)
+      // console.log("Printing element via uplod document",data)
       var divID = uuid.v4();
       // let checkKeyPresenceInArray = key => arrrdata.some(obj => Object.keys(obj).includes(key));
      // var isKeyPresent = this.checkKeyPresenceInArray(data, 'Text');
@@ -666,20 +666,20 @@ export class EditorComponent implements OnInit, AfterViewChecked {
 
   removeHeaderDiv(slugline_breakdown_htmlcontent) {
     var parentObject = this;
-    // console.log("Printing slugine",parentObject)
+    // // console.log("Printing slugine",parentObject)
     // return false;
     //Removing Header div from html content
     var el = document.createElement('div');
     el.innerHTML=  slugline_breakdown_htmlcontent
-    console.log("Priting el element",el)
-    // console.log("Printing Print Script",el.querySelectorAll('div'))
+    // console.log("Priting el element",el)
+    // // console.log("Printing Print Script",el.querySelectorAll('div'))
     var removedHeaderHtml = '';
     // return false;
     // el.innerHTML = this.EncryptService.get(environment.wpsEncryptKey, slugline_breakdown_htmlcontent);
     var html = '<div _ngcontent-ucs-c365="" class="view-page-break hidden-xs with-long-margin ng-star-inserted"><p _ngcontent-ucs-c365="" style="page-break-after: always;"></p></div>' 
     el.querySelectorAll('div').forEach(function (item, index) {
       if (item.className == "divblottype_0" || item.className == "divblottype_9") {
-        console.log("Printing item",item.outerHTML)
+        // console.log("Printing item",item.outerHTML)
         item.style.pageBreakAfter = 'auto';
         removedHeaderHtml += item.outerHTML;
         removedHeaderHtml += html;
@@ -698,10 +698,10 @@ export class EditorComponent implements OnInit, AfterViewChecked {
     });
 
     // for(var i=0; i<el.querySelectorAll('div').length-1; i++){
-    //   console.log("Printing forLoop",el.querySelectorAll('div')[i])
+    //   // console.log("Printing forLoop",el.querySelectorAll('div')[i])
     // }
-    //console.log(parentObject.removedHeaderHtml);
-    console.log("Printing final output",removedHeaderHtml)
+    //// console.log(parentObject.removedHeaderHtml);
+    // console.log("Printing final output",removedHeaderHtml)
     return el.innerHTML;
     //Removing Header div from html content
   }
@@ -720,7 +720,7 @@ export class EditorComponent implements OnInit, AfterViewChecked {
   
   printToCart(printSectionId: string, projectName){
     // window.print();
-    // console.log("Printing element reference",this.content)
+    // // console.log("Printing element reference",this.content)
     // return false;
     /* let innerContents = document.getElementById(printSectionId).innerHTML;
     var str = "Name, Price\nApple, 2\nOrange, 3";
@@ -736,30 +736,30 @@ export class EditorComponent implements OnInit, AfterViewChecked {
 
     // var contents1 = document.getElementsByClassName('ql-editor')[0];
     // var contents = document.getElementById('pdfTesting');
-    // console.log("Printing contents",contents1)
+    // // console.log("Printing contents",contents1)
     // StoryeditorComponent.pdf();
     // var contentsFinal = '<div class="ql-editor">'+contents+'</div>';
     // const pdf = new jsPDF();
     // // pdf.table()
-    // // console.log("Printig test",contentsFinal)
+    // // // console.log("Printig test",contentsFinal)
     // // pdf.setCharSpace(1)
     // pdf.html(contents1,{
     //   callback:(pdf) =>{
-    //     console.log("Pritning pdf",pdf)
+    //     // console.log("Pritning pdf",pdf)
     //     pdf.save("Demo.pdf");
     //   }
     // }  )
     // window.print();
     // return false;
-    // console.log("Printing id",document.getElementsByClassName('ql-editor')[0].innerHTML)
+    // // console.log("Printing id",document.getElementsByClassName('ql-editor')[0].innerHTML)
     let innerContents1 = document.getElementsByClassName('ql-editor')[0].innerHTML;
     var innerContents = '<div class="ql-editor">'+innerContents1+'</div>';
-    console.log("Printing testing value",document.getElementsByClassName('ql-editor')[0])
-    console.log("Printing html value",innerContents1)
+    // console.log("Printing testing value",document.getElementsByClassName('ql-editor')[0])
+    // console.log("Printing html value",innerContents1)
 
     
     // let innerContents = document.getElementById(printSectionId).innerHTML;
-    // console.log("Without testing",innerContents)
+    // // console.log("Without testing",innerContents)
     // return false;
     
     // this.removeHeaderDiv(innerContents1)
@@ -786,7 +786,7 @@ export class EditorComponent implements OnInit, AfterViewChecked {
     // popupWindow.top.document.title('arabictitle.pdf');
     // popupWindow.document.title('sanceShow.pdf');
     // alert(innerContents)
-    console.log("Printing statement",innerContents)
+    // console.log("Printing statement",innerContents)
     popupWindow.document.open();
 
     
@@ -1040,7 +1040,7 @@ export class EditorComponent implements OnInit, AfterViewChecked {
 
     popupWindow.document.write(`<script>addEventListener('beforeprint', (event) => { 
       //alert('Enter at the beforeprint');
-      console.log("Printing Event output",event);
+      // console.log("Printing Event output",event);
     });</script>`)
     // addEventListener('afterprint', (event) => { });
 
@@ -1070,7 +1070,7 @@ export class EditorComponent implements OnInit, AfterViewChecked {
 
     let Divid = obj[k].div_id;
     this.lineno.push({ id: Divid, content: obj[k].content.en });
-    // console.log(this.lineno[k])
+    // // console.log(this.lineno[k])
   }
 
   //var count = 0;
@@ -1078,7 +1078,7 @@ export class EditorComponent implements OnInit, AfterViewChecked {
   this.lines = 0;
 
   for (var j = 0; j < this.linelength; j++) {
-    //  console.log(document.getElementById(this.lineno[j].id).offsetHeight);
+    //  // console.log(document.getElementById(this.lineno[j].id).offsetHeight);
     if(document.getElementById(this.lineno[j].id) !== null)
     {
       var c = document.getElementById(this.lineno[j].id).offsetHeight;
@@ -1101,15 +1101,15 @@ export class EditorComponent implements OnInit, AfterViewChecked {
   }
 
   this.lines = this.lines / 16;
-  // console.log(this.lines);    
+  // // console.log(this.lines);    
   var value = 0;
   value = this.lines / 7;
-  // console.log("rounding"+ Math.ceil(value));
+  // // console.log("rounding"+ Math.ceil(value));
   this.rounding_value = Math.ceil(value);
   this.roundval = 0;
 
   this.roundval = this.rounding_value / 8;
-  // console.log("roundval:- "+ Math.round(this.roundval));
+  // // console.log("roundval:- "+ Math.round(this.roundval));
   this.linescountroundvalue = Math.round(this.roundval);
   this.linessum = 0;
   const sum = this.linescountroundvalue * 8;
@@ -1117,8 +1117,8 @@ export class EditorComponent implements OnInit, AfterViewChecked {
   this.linedena = 8;
 
   return (this.linessum+'/'+this.linedena);
-       console.log('line numbering using line no',this.linescountroundvalue +'-'+this.linessum+'/'+this.linedena);
-       console.log('testing');
+       // console.log('line numbering using line no',this.linescountroundvalue +'-'+this.linessum+'/'+this.linedena);
+       // console.log('testing');
 }
 
 
@@ -1129,7 +1129,7 @@ findSluglineCharcter(obj)
     this.charcter.push(obj[k]);
   }
   this.charcter = this.charcter.filter((v, i, a) => a.indexOf(v) === i);
-  //console.log(this.charcter);
+  //// console.log(this.charcter);
 }
 
 
@@ -1140,7 +1140,7 @@ findSluglineLocations(obj)
     this.sluglinelocations.push(obj[k]);
   }
   this.sluglinelocations = this.sluglinelocations.filter((v, i, a) => a.indexOf(v) === i);
-  //console.log(this.sluglinelocations);
+  //// console.log(this.sluglinelocations);
 }
 
 
@@ -1155,7 +1155,7 @@ fdx_export_formatting()
 
     for (let [key, sceneObject] of Object.entries(scenelist)) {
 
-        console.log("Printing sceneObjects",sceneObject)
+        // console.log("Printing sceneObjects",sceneObject)
 
         data +='<Paragraph Type="Scene Group" Number="'+sceneObject['scene_heading']['numbering']+'">\n';
         data +='<SceneProperties Length="48" Page="1" Title=""/>\n';
@@ -1165,7 +1165,7 @@ fdx_export_formatting()
 
 
           for (let [keyDiv, sluglineHeadObject] of Object.entries(sceneObject['scene_body'])) {
-            console.log("printing slugline contents",sluglineHeadObject)
+            // console.log("printing slugline contents",sluglineHeadObject)
             if(sluglineHeadObject['slugline_id'] == ''){
               sceneObject['scene_body'] = [];
               return;
@@ -1175,12 +1175,12 @@ fdx_export_formatting()
 
             let slugline_numbering=sluglineHeadObject['slugline_heading']['numbering'];
 
-           // console.log('tseting',sluglineHeadObject['slugline_characters']);
+           // // console.log('tseting',sluglineHeadObject['slugline_characters']);
 
            // let slugline_charcter= this.findSluglineCharcter(sluglineHeadObject['slugline_characters']);
 
             //let slugline_location= this.findSluglineLocations(sluglineHeadObject['slugline_locations']);
-            // console.log("prinhug data via slugs",sluglineHeadObject['slugline_heading']['content']['en'])
+            // // console.log("prinhug data via slugs",sluglineHeadObject['slugline_heading']['content']['en'])
 
             data +='<Paragraph Type="Scene Heading" Number="'+slugline_numbering+'">\n';
             data +='<SceneProperties Length="'+slugline_length+'" Page="1" Title=""/>\n';
@@ -1204,7 +1204,7 @@ fdx_export_formatting()
                   let slugline_content=this.EncryptService.get(environment.wpsEncryptKey,sluglineBodyObject['content']['en']);
                   if (sluglineBodyObject['content'] != undefined && slugline_content != '<br>') {
                         data +=' <Text>'+slugline_content+'</Text>';
-                        // console.log("printing dates",slugline_content)
+                        // // console.log("printing dates",slugline_content)
                   }else{
                     data +=' <Text></Text>';
                   }
@@ -1283,7 +1283,7 @@ fdx_export_formatting()
 
           data += '<Locations>';
 
-          console.log(this.sluglinelocations);
+          // console.log(this.sluglinelocations);
           this.sluglinelocations.forEach(element => {
             data +='<Location>'+element+'</Location>';
           });
@@ -1392,7 +1392,7 @@ fdx_export_formatting()
           data += ' </Narrator>';
           
           this.charcter.forEach(element => {
-           // console.log(element);
+           // // console.log(element);
             data +='<Member Actor="Man 1" Character="'+element.character+'"/>';
           });
 
@@ -1432,10 +1432,10 @@ fdx_export_formatting()
       
         data +='</FinalDraft>\n';
        
-        //console.log(data);
+        //// console.log(data);
 
         this.fdx_format=data;
-        console.log("Printing fx format data",this.fdx_format)
+        // console.log("Printing fx format data",this.fdx_format)
       // return false;
   }
 

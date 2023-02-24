@@ -259,7 +259,7 @@
 				<!-- <div  > -->
 					<div class="ql-container ql-snow">
 						<!-- <quill-editor disabled [(innerHTML)]="sluglineContent" type="text"></quill-editor> -->
-						<div  class=" ql-editor sceneTaggingSelector scene-wrapper" id="sceneContent" [innerHTML]="sceneContent">
+						<div  class=" ql-editor sceneTaggingSelector scene-wrapper" id="sceneContent" [innerHTML]="sceneContent | safeHtml">
 						</div>
 					</div>
 				<!-- </div> -->
@@ -267,8 +267,6 @@
 		</div>
     </div>
 
-	<p> {{sceneContent}} </p>
-	<p></p>
 </ng-template>
 
 
