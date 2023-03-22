@@ -1,12 +1,13 @@
 import { Injectable } from '@angular/core';
 import { Router } from '@angular/router';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { BehaviorSubject, Observable } from 'rxjs';
-import { map } from 'rxjs/operators';
+import { map, switchMap } from 'rxjs/operators';
 
 import { environment } from '../../../environments/environment';
 import { User } from '../models/user';
 
+import { StripeService } from 'ngx-stripe'
 @Injectable({ providedIn: 'root' })
 
 export class ProjectService {
@@ -16,7 +17,8 @@ export class ProjectService {
 
     constructor(
         private router: Router,
-        private http: HttpClient
+        private http: HttpClient,
+        private stripeService : StripeService
     ) {
         this.userSubject = new BehaviorSubject<User>(JSON.parse(localStorage.getItem('user')));
         this.user = this.userSubject.asObservable();
@@ -158,8 +160,8 @@ updatebusiness_settings(MainData) {
         }));
     }
     
-    createDocument(projectId, documentname) {      
-        return this.http.post<any>(`${environment.apiUrl}/document/create`, {documentname: documentname, projectId: projectId})
+    createDocument(projectId, documentname, documentType) {      
+        return this.http.post<any>(`${environment.apiUrl}/document/create`, {documentname: documentname, projectId: projectId, documentType: documentType})
         .pipe(map(responseData => {
             //console.log(responseData);
             return responseData;
@@ -705,5 +707,41 @@ updatebusiness_settings(MainData) {
         }))
 
     }
+    // Getting Price Details
 
+    getPriceDetails(){
+        return this.http.get<any>(`${environment.apiUrl}/project/getPriceDetails`)
+        .pipe(map(responce =>{
+            return responce;
+        }))
+    }
+
+    // Stripe Create Subscription API
+    createSubscription(stripe_customer_id, priceId){
+        return this.http.post<any>(`${environment.apiUrl}/project/createSubscription`,{stripe_customer_id : stripe_customer_id, priceId : priceId},{headers : new HttpHeaders({'Content-Type' : 'application/json'})})
+        .pipe(switchMap((data ) => {
+            console.log("printig responce datas",priceId)
+            console.log("printig responce datas",data.responce)
+            // return
+            localStorage.setItem("priseId",priceId);
+            return this.stripeService.redirectToCheckout(data.response)
+            
+        }))
+    }
+    // Subscription Confirm API
+    confirmSubscription(subscriptionDetails){
+        return this.http.post(`${environment.apiUrl}/project/confirmSubscription`,{subscriptionDetails : subscriptionDetails})
+        .pipe(map(responce => {
+            return responce;
+        }))
+    }
+
+    upgrade(){
+        return this.http.post<any>(`${environment.apiUrl}/project/upgrade`,{})
+        .pipe(map(responce =>{
+            return responce
+        }))
+    }
+
+    
 }

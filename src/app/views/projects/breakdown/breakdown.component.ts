@@ -136,7 +136,7 @@ export class BreakdownComponent implements OnInit {
   Finalcharacter: any=[];
   characterslist: any=[];
   Finalcharacters: any=[];
-
+  documentType : any;
   isCharacterLoaded: boolean = true;
 
   excel=[];
@@ -144,7 +144,7 @@ export class BreakdownComponent implements OnInit {
   // Scenes: any = [];
   page:any;
   ngOnInit() {
-    
+    this.documentType = localStorage.getItem("documentType");
     this.projectSharedType = localStorage.getItem('projectType')
     if(this.projectSharedType == 'SharedProject' ){
       

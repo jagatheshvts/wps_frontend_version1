@@ -57,7 +57,9 @@
                                 <span class="material-icons disabled" *ngIf="slCurrIndex == 0">navigate_before</span>
                             </div>
                             <div class="col-md-5" style="padding: 0px;">
-                                <h4 class="topheadshot headermargin_breakDown no-margin semi-letter-spacing">{{selectedSceneList.scene_heading.numbering}}.{{selectedSlugline.slugline_heading.numbering}} &nbsp; {{selectedSlugline.slugline_heading.content.en}} </h4>
+                                <!-- This if condition  Based on numbering -->
+                                <h4 *ngIf="documentType == '0' || !documentType " class="topheadshot headermargin_breakDown no-margin semi-letter-spacing">{{selectedSceneList.scene_heading.numbering}}.{{selectedSlugline.slugline_heading.numbering}} &nbsp; {{selectedSlugline.slugline_heading.content.en}} </h4>
+                                <h4 *ngIf="documentType == '1'" class="topheadshot headermargin_breakDown no-margin semi-letter-spacing">{{selectedSlugline.slugline_heading.numbering}} &nbsp; {{selectedSlugline.slugline_heading.content.en}} </h4>
                                 <!-- <h4 class="topheadshot headermargin_breakDown no-margin">{{selectedSceneList.scene_heading.numbering}}.{{selectedSlugline.slugline_heading.numbering}} &nbsp; {{selectedSlugline.slugline_heading.context.en}} &nbsp; {{selectedSlugline.slugline_heading.setting.en}} &nbsp; {{selectedSlugline.slugline_heading.sequence.en}}</h4> -->
                                 <span class="text-italic text-capitalize font-12 semi-letter-spacing text-grey-dark text-truncate" style="max-width: 400px;">{{selectedSluglineSynopsis}}</span>
                             </div>
@@ -165,8 +167,12 @@
                             <ul class="fancy-scrollbar sluglist"  >
                                 <div *ngFor= "let slugline of sluglinesList">
                                     <li class = "slugline" (click) = "selectSlugLine(slugline.slugline_id)"  [ngClass]="{ 'selectedslug': slugline.slugline_id == choosenSlugLine }">
-                                        <a class="full-width" href="javascript:void(0)">
+                                        <!-- This if condition based on slugline numbering -->
+                                        <a *ngIf="documentType == '0' || !documentType " class="full-width" href="javascript:void(0)">
                                             {{selectedSceneList.scene_heading.numbering}}.{{slugline.slugline_heading.numbering}} &nbsp; {{slugline.slugline_heading.content.en}}
+                                        </a>
+                                        <a *ngIf="documentType == '1'" class="full-width" href="javascript:void(0)">
+                                            {{slugline.slugline_heading.numbering}} &nbsp; {{slugline.slugline_heading.content.en}}
                                         </a>
                                         <span class="syniopsis text-truncate custom-margin">{{slugline.SluglineSynopsis}}</span>
                                     </li>

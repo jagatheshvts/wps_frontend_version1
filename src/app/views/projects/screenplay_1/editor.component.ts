@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, AfterViewChecked } from '@angular/core';
+import { Component, OnInit, ViewChild, AfterViewChecked, ElementRef } from '@angular/core';
 
 import { ProjectService } from '@app/shared/services/project.service';
 
@@ -19,7 +19,7 @@ import { interval } from 'rxjs';
 import { RevisionModalComponent } from './revision-modal/revision-modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { StoryeditorComponent } from './storyeditor.component';
-import { exit } from 'process';
+import { config, exit } from 'process';
 import * as $ from 'jquery';
 import * as uuid from 'uuid';
 // import * as jspdf from 'jspdf';
@@ -28,7 +28,8 @@ import { ShotDivisonService } from '@app/shared/services/shotdivision.service';
 
 import { saveAs } from 'file-saver';
 import { HttpClient } from '@angular/common/http';
-import { ReturnStatement } from '@angular/compiler';
+import { isNgContent } from '@angular/compiler';
+import {jsPDF, TableConfig} from 'jspdf';
 
 declare var $: any;
 
@@ -56,7 +57,7 @@ export class EditorComponent implements OnInit, AfterViewChecked {
   compscenes: any;
   BindImport: string = "";
   firstFileImport: boolean = true;
-  editor_content:any=[];
+
   documentData: any = [];
   documentLockStatus: any = "";
 
@@ -82,16 +83,23 @@ export class EditorComponent implements OnInit, AfterViewChecked {
     this.Activatedroute.paramMap.subscribe(params => {
       this.project_id = params.get('project_id');
       this.document_id = params.get('document_id');   
+
+
       this.fetchDocumentById();
+      
       // setTimeout(x => { 
         // this.document_name = localStorage.getItem('documentName');
         // this.project_name = localStorage.getItem('projectName'); 
       // },1000);
-
+     
       this.fetchScenes();
       
       
     });
+
+    var proId  = localStorage.getItem('projectId');
+    var docId = localStorage.getItem('documentId');
+    // alert(proId)
     // this.mySubscription = Observable.interval(10000)
     // .subscribe((val) => { this.everyseconds(); });
     
@@ -102,94 +110,7 @@ export class EditorComponent implements OnInit, AfterViewChecked {
     });
    
   }
-  scrollTo:boolean=false;
-  numbers =window.pageYOffset;
-  lazyLoading(event){
-    console.log("this is event loading binder",event)
-    // console.log("this is scroll event",event.target.scrollingElement.scrollWidth)
-    console.log("this is scroll event",event.target.scrollingElement.scrollTop)
-    console.log("this is scroll event",event.target.scrollingElement.scrollHeight)
-    console.log("this is scroll event opsethight",window.pageYOffset)
-    let number=event.target.scrollingElement.scrollTop
-    console.log("this is scroll event opsethight 2",this.numbers)
-    // return false;
-    if(number > this.numbers){
-      console.log("this is scroll Down")
-      if(event.target.scrollingElement.scrollTop > 1000 ){
-        // alert();
-        console.log("Scroll Event Its Event");
-        var contents='';
-        if(this.editor_content.length > 0){
-          for (let index = 0; index < this.editor_content.length; index++) {  
-            if(index > 17){
-              contents += this.editor_content[index].content  
-            }
-          }
-        // this.editor_content =contents;
-        console.log("this is moving elements",contents)
-        this.editorContent =contents 
-        }
-        this.scrollTo=true;
-      }
-    }else{
-      // return  false;
-      if(event.target.scrollingElement.scrollTop < 500){
-        var contents='';
-        console.log("this us projects")
-        if(this.editor_content.length > 0){
-          for (let index = 0; index < this.editor_content.length-1; index++) {  
-            if(index < 26){
-              contents += this.editor_content[index].content  
-            }
-          }
-        // this.editor_content =contents;
-        this.editorContent =contents 
-        }
-        this.scrollTo=false;
-      }
-      console.log("this is scroll up")
 
-    }
-    this.numbers = number;
-    // console.log("this is scroll event 12",event.target.scrollingElement.innerText)
-    // console.log("this is scroll event 23",event.target.scrollingElement.outerText)
-    return false;
-    if(event.target.scrollingElement.scrollHeight <= 2000){
-      console.log("this is scrolling element 2")
-      if(this.scrollTo && event.target.scrollingElement.scrollTop == 0){
-        var contents='';
-        console.log("this us projects")
-        if(this.editor_content.length > 0){
-          for (let index = 0; index < this.editor_content.length-1; index++) {  
-            if(index < 26){
-              contents += this.editor_content[index].content  
-            }
-          }
-        // this.editor_content =contents;
-        this.editorContent =contents 
-        }
-        this.scrollTo=false;
-      }
-    }else if(event.target.scrollingElement.scrollHeight >= 2000 ){
-      if(event.target.scrollingElement.scrollTop > 1000 && this.scrollTo == false){
-        // alert();
-        console.log("Scroll Event Its Event");
-        var contents='';
-        if(this.editor_content.length > 0){
-          for (let index = 0; index < this.editor_content.length-1; index++) {  
-            if(index > 19){
-              contents += this.editor_content[index].content  
-            }
-          }
-        // this.editor_content =contents;
-        this.editorContent =contents 
-        }
-        this.scrollTo=true;
-      }
-
-    }
-    // console.log("this is scroll event",this.editorContent1)
-  }
   everyTwoMinute() {
     setTimeout(() => {
       if(this.documentLockStatus == "locked"){
@@ -264,41 +185,10 @@ export class EditorComponent implements OnInit, AfterViewChecked {
     this.projectService.fetchScenes(this.project_id, this.document_id)
       .subscribe(
         data => {
-          this.editor_content=[];
           console.log("test:", data);
           if (data.success == true) {
             let count = data.scenesList.length;
             this.compscenes = data.scenesList;
-            console.log('this is scenes list', data.scenesList)
-
-            // data.scenesList.forEach(element1 => {
-            //   element1.scenesList.forEach(element2 => {
-            //     var names ='<div class="divblottype_6" id="'+element2.scene_heading.div_id +'" data-block="scenetitle" data-scenetitle="'+element2.scene_heading.numbering+'">'+ element2.scene_heading.content.en+' <br></div>';
-            //     var decryptVariable ={
-            //       content : names,
-            //     }
-            //     this.editor_content.push(decryptVariable)
-                  
-            //     element2.scene_body.forEach(element3 => {
-            //       var elements=element3.slugline_htmlcontent
-            //       var decrypt = this.EncryptService.get(environment.wpsEncryptKey,elements);
-            //       var decryptVariable ={
-            //         content : decrypt,
-            //       }
-            //       this.editor_content.push(decryptVariable);
-            //     });
-            //   });
-            // });
-
-
-
-
-            // console.log("this is editor content values",this.editor_content)
-            // this.editor_content.forEach(element => {
-            //   // var finaly=element.content.replace(/\/+$/, '');
-            //   console.log("this is editor content2 in working process",element.content)
-              
-            // });
             if (count > 0) {
               let dbScenesObject = data.scenesList[count - 1];
               let scenesList;
@@ -312,46 +202,45 @@ export class EditorComponent implements OnInit, AfterViewChecked {
               this.dbScenesObject = dbScenesObject;
               this.scenesList = scenesList;
               this.compscenes = scenesList;
-              console.log('scene list',scenesList);
-              console.log('dbScenesObject list',dbScenesObject);
-              console.log('dbScenesObject list',this.script_created_at);
-              //console.log(scenesList);
+              // console.log('scene list',scenesList);
+              // console.log('dbScenesObject list',dbScenesObject);
+              // console.log('dbScenesObject list',this.script_created_at);
+              //// console.log(scenesList);
               
               this.editorContent = "";
               if (this.scenesList != undefined) {
                 if (this.scenesList.length > 0) {
                   for (let [key, sceneObject] of Object.entries(scenesList)) {
-                    console.log("this is mejority of the event",sceneObject)
                     if (sceneObject['htmlcontent'] != undefined) {
-                      //console.log("encrypted==>", sceneObject['encrypted']);
+                      //// console.log("encrypted==>", sceneObject['encrypted']);
                       if (sceneObject['encrypted'] != undefined) {
                         this.editorContent += this.EncryptService.get(environment.wpsEncryptKey, sceneObject['htmlcontent']);
                       } else {
                         this.editorContent += sceneObject['htmlcontent'];
                       }
-                    //  console.log(this.editorContent);
+                    //  // console.log(this.editorContent);
                       //  this.editorContent = '<div class="divblottype_6" data-block="scenetitle" id="1b35f666-aecc-41a0-aad6-e72ea4986547e" data-scenetitle="1">Bigg Boss Season 4 - Week 1</div><div class="divblottype_0" data-block="slugline" id="1b35f666-aecc-41a0-aad6-e72ea487614e" data-slugline="1">INT. VIJAY TV SET - DAY</div><div class="divblottype_1" data-block="action" data-revision="Y" id="4ba7d2fe-311b-415c-8b08-815f43209b52">Introduction of all celebrities participating in the show <span class="with-highlight" id="el5f85bab008c336472a7e88da" data-color="#007ACC" style="color: rgb(0, 122, 204); cursor: pointer;">empty chairs</span></div><div class="divblottype_2" data-block="character" id="6f430772-25a8-4b05-a947-f01022b88439">KAMAL HAASAN</div><div class="divblottype_4" data-block="dialogue" id="a7d88723-44c3-4ae5-94f2-616a2b6eef0a">Welcome back to Bigg Boss - Season 4</div><div class="divblottype_1" data-block="action" id="9189b4ea-9257-4d82-b5c7-c9f6b9df5a81"><br></div><div class="divblottype_0" data-block="slugline" id="4ef6e268-a919-4272-9326-d1c3b435bb63" data-slugline="2">INT. VIJAY TV SET - AFTERNOON</div><div class="divblottype_1" data-block="action" id="4ba7d2fe-311b-415c-8b08-8fdghjjh52">2nd SL Introduction of all celebrities participating in the show</div><div class="divblottype_6" data-block="scenetitle" id="1bdfgr66-aecc-41a0-aad6-e72ea4986547e" data-scenetitle="2">Bigg Boss Season 4 - Week 2</div><div class="divblottype_0" data-block="slugline" id="1b387996-aecc-41a0-aad6-e72ea487614e" data-slugline="3">INT. VIJAY TV SET - NIGHT</div><div class="divblottype_1" data-block="action" id="4ba7d2fe-311b-415c-8b08-815f423efr552">Dance program of all celebrities participating in the show</div>';
-                      //console.log("Fetch scenes Editor Content==>", '0');
+                      //// console.log("Fetch scenes Editor Content==>", '0');
                     }
                   }
                 } else {
                   var divID = uuid.v4();
-                //console.log("Fetch scenes Editor Content==>", '1');
+                //// console.log("Fetch scenes Editor Content==>", '1');
 
                   this.editorContent = '<div class="divblottype_6" id="' + divID + '" data-block="scenetitle" data-scenetitle="1"><br></div>';
                 }
 
               } else {
                 var divID = uuid.v4();
-                //console.log("Fetch scenes Editor Content==>", '2');
+                //// console.log("Fetch scenes Editor Content==>", '2');
 
                 this.editorContent = '<div class="divblottype_6" id="' + divID + '" data-block="scenetitle" data-scenetitle="1"><br></div>';
               }
-              // console.log("Fetch scenes Editor Content==>", this.editorContent);
-              //console.log(this.editorContent);
-            } else {  
+              // // console.log("Fetch scenes Editor Content==>", this.editorContent);
+              //// console.log(this.editorContent);
+            } else {
               var divID = uuid.v4();
-              //console.log("Fetch scenes Editor Content==>", '3');
+              //// console.log("Fetch scenes Editor Content==>", '3');
 
               this.editorContent = '<div class="divblottype_6" id="' + divID + '" data-block="scenetitle" data-scenetitle="1"><br></div>';
             }
@@ -397,47 +286,36 @@ export class EditorComponent implements OnInit, AfterViewChecked {
           this.fdx_export_formatting();
         }
       );
-      setTimeout(() => {
-          var contents='';
-        if(this.editor_content.length > 0){
-          for (let index = 0; index < this.editor_content.length-1; index++) {  
-            if(index < 27){
-              contents += this.editor_content[index].content  
-            }
-          }
-        // this.editor_content =contents;
-        // this.editorContent =contents 
-        }
-        
-        console.log('editer content review inside a editor page',contents);
-      }, 200);
-
+        setTimeout(() => {
+          
+          // console.log('editer content',this.editorContent);
+        }, 1000);
   }
   updateUserChanged(userChangedContent: boolean) {
-    //console.log("updateUserChanged called");
+    //// console.log("updateUserChanged called");
     this.userChanged = userChangedContent;
   }
 
   saveScenes(scenesObject: any) {
-    //console.log("saveScenes function in editor comp");
-    //console.log(this.compscenes, scenesObject);
+    //// console.log("saveScenes function in editor comp");
+    //// console.log(this.compscenes, scenesObject);
     
     this.compscenes.forEach((element, index) => {
-      //console.log("scenesList :", element.scene_body);
-      //console.log("scenesObject :", scenesObject[index].scene_body);
+      //// console.log("scenesList :", element.scene_body);
+      //// console.log("scenesObject :", scenesObject[index].scene_body);
 
       element.scene_body.forEach((element_1, index_1) => {
 
-        //console.log(element_1.slugline_id,"=============",scenesObject[index].scene_body[index_1].slugline_id)
+        //// console.log(element_1.slugline_id,"=============",scenesObject[index].scene_body[index_1].slugline_id)
         if (element_1.slugline_id == scenesObject[index]?.scene_body[index_1]?.slugline_id) {
           Object.assign(scenesObject[index].scene_body[index_1], { slugline_locations: element_1.slugline_locations });
         }
         else {
-          //console.log("SLid doesnt match");
+          //// console.log("SLid doesnt match");
         }
       });
 
-      //console.log(scenesObject);
+      //// console.log(scenesObject);
 
     });
 
@@ -455,7 +333,7 @@ export class EditorComponent implements OnInit, AfterViewChecked {
       this.projectService.insertScripts(projectId, documentId, createdDate, scenesObject)
         .subscribe(
           data => {
-            //console.log(data);
+            //// console.log(data);
             if (data.success == true) {
               this.userChanged = false;
               this.script_created_at = data.createdDate;//Assign document script created date
@@ -469,7 +347,7 @@ export class EditorComponent implements OnInit, AfterViewChecked {
       this.projectService.updateScripts(projectId, documentId, scenesObject)
         .subscribe(
           data => {
-            //console.log(data);
+            //// console.log(data);
             if (data.success == true) {
               this.userChanged = false;
               this.toastr.success(data.message, 'Success!', { timeOut: 3000, closeButton: true, progressBar: true });
@@ -485,7 +363,7 @@ export class EditorComponent implements OnInit, AfterViewChecked {
   openrevision(contentId: any, sluglineId: any, sceneId: any, currentElementHTML: string) {
     const selection = this.editorComponentInstance.editorInstance.quillEditor.getSelection();
     
-    //console.log("openrevision popup in editor component===>" + contentId);
+    //// console.log("openrevision popup in editor component===>" + contentId);
     let projectId = this.project_id;
     let documentId = this.document_id;
     let screenplayId = this.script_created_at;
@@ -497,13 +375,13 @@ export class EditorComponent implements OnInit, AfterViewChecked {
     if (this.scenesList != undefined) {
       for (let [key, sceneObject] of Object.entries(this.scenesList)) {
         if (sceneObject['scene_id'] == sceneId) {
-          //console.log("rev scene id matched");
+          //// console.log("rev scene id matched");
           for (let [keySlugline, sluglineObject] of Object.entries(sceneObject['scene_body'])) {
             if (sluglineObject['slugline_id'] == sluglineId) {
-              //console.log("rev slugline id matched");
+              //// console.log("rev slugline id matched");
               for (let [keyDiv, sluglineBodyObject] of Object.entries(sluglineObject['slugline_body'])) {
                 if (sluglineBodyObject['div_id'] == contentId) {
-                  //console.log("rev div id matched");
+                  //// console.log("rev div id matched");
                   selectedRevisionId = sluglineBodyObject['revision'];
                   break;
                 }
@@ -515,7 +393,7 @@ export class EditorComponent implements OnInit, AfterViewChecked {
         }
       }
     }
-    //console.log("divId==>", contentId, "<==parentSluglineId==>", sluglineId, "<==parentSceneId==>", sceneId, currentElementHTML, "<==selectedRevisionId==>", selectedRevisionId);
+    //// console.log("divId==>", contentId, "<==parentSluglineId==>", sluglineId, "<==parentSceneId==>", sceneId, currentElementHTML, "<==selectedRevisionId==>", selectedRevisionId);
     const revmodal = this.modalService.open(RevisionModalComponent, { ariaLabelledBy: 'modal-basic-title', centered: true });
     revmodal.componentInstance.divId = contentId;
     revmodal.componentInstance.sluglineId = sluglineId;
@@ -531,25 +409,25 @@ export class EditorComponent implements OnInit, AfterViewChecked {
       
       
       
-      //console.log(result, result.divId, result.selectedContent);
+      //// console.log(result, result.divId, result.selectedContent);
       //result.selectedRevision
       selection.index += result.selectedContent.length - currentElementHTML.length; // update the selection index if the content is changed
       this.popupOpened = false;
       
-      //console.log("before updating revision content in json - while close popup", this.scenesList, sceneId, sluglineId, contentId);
+      //// console.log("before updating revision content in json - while close popup", this.scenesList, sceneId, sluglineId, contentId);
       //To get latest content editor - when closing popup
       this.editorComponentInstance.generateJsonObject(this.editorComponentInstance.editorInstance.quillEditor, this.EncryptService);
       
-      //console.log("before generating==>", this.scenesList);
+      //// console.log("before generating==>", this.scenesList);
       //To get latest content editor - when closing popup
       this.scenesList = this.editorComponentInstance.generatedSceneJsonObject;
-      //console.log("after generating==>", this.scenesList);
+      //// console.log("after generating==>", this.scenesList);
       
 
       if (this.scenesList != undefined) {
         for (let [key, sceneObject] of Object.entries(this.scenesList)) {
           if (sceneObject['scene_id'] == sceneId) {
-            //console.log("scene id matched");
+            //// console.log("scene id matched");
             if (sceneObject['encrypted'] != undefined) {
               sceneObject['encrypted'] = "Y";
               sceneObject['htmlcontent'] = this.EncryptService.set(environment.wpsEncryptKey, this.replaceSceneHtmlContent(this.EncryptService.get(environment.wpsEncryptKey, sceneObject['htmlcontent']), result.divId, result.selectedContent, result.action));
@@ -558,7 +436,7 @@ export class EditorComponent implements OnInit, AfterViewChecked {
             }
             for (let [keySlugline, sluglineObject] of Object.entries(sceneObject['scene_body'])) {
               if (sluglineObject['slugline_id'] == sluglineId) {
-                //console.log("slugline id matched");
+                //// console.log("slugline id matched");
                 if (sceneObject['encrypted'] != undefined) {
                   sceneObject['encrypted'] = "Y";
                   sluglineObject['slugline_htmlcontent'] = this.EncryptService.set(environment.wpsEncryptKey, this.replaceSceneHtmlContent(this.EncryptService.get(environment.wpsEncryptKey, sluglineObject['slugline_htmlcontent']), result.divId, result.selectedContent, result.action));
@@ -576,7 +454,7 @@ export class EditorComponent implements OnInit, AfterViewChecked {
                 }
                 for (let [keyDiv, sluglineBodyObject] of Object.entries(sluglineObject['slugline_body'])) {
                   if (sluglineBodyObject['div_id'] == contentId) {
-                    //console.log("div id matched");
+                    //// console.log("div id matched");
                     sluglineBodyObject['revision'] = result.selectedRevisionId;
                     sluglineBodyObject['content']['en'] = result.selectedContent;
                     break;
@@ -590,14 +468,14 @@ export class EditorComponent implements OnInit, AfterViewChecked {
         }
       }
 
-      //console.log("After updating revision content in json", this.scenesList);
+      //// console.log("After updating revision content in json", this.scenesList);
 
-      //console.log("Content", this.editorContent);
+      //// console.log("Content", this.editorContent);
 
       var editorFullHTML = "";
       for (let [key, sceneObject] of Object.entries(this.scenesList)) {
         if (sceneObject['htmlcontent'] != undefined) {
-          //console.log("encrypted==>", sceneObject['encrypted']);
+          //// console.log("encrypted==>", sceneObject['encrypted']);
           if (sceneObject['encrypted'] != undefined) {
             editorFullHTML += this.EncryptService.get(environment.wpsEncryptKey, sceneObject['htmlcontent']);
           } else {
@@ -618,14 +496,14 @@ export class EditorComponent implements OnInit, AfterViewChecked {
       
       
       //this.editorComponentInstance.editorContent = editorFullHTML;
-      //console.log("After replace revision content", editorFullHTML);
+      //// console.log("After replace revision content", editorFullHTML);
       //this.userChanged = true;
       this.saveScenes(this.scenesList);//save changed content to DB
 
     }, (reason) => {
       this.popupOpened = false;
       this.setCursorPosition(selection, contentId);
-      //console.log('Err!', reason);
+      //// console.log('Err!', reason);
     });
   }
 
@@ -640,6 +518,7 @@ export class EditorComponent implements OnInit, AfterViewChecked {
   }  
   replaceSceneHtmlContent(htmlcontent, replaceHtmlDivId, replaceHtml, addRevision) {
     var parentObject = this;
+    // return false;
     var el = document.createElement('div');
     el.innerHTML = htmlcontent;
     el.querySelectorAll('div').forEach(function (item, index) {
@@ -658,33 +537,33 @@ export class EditorComponent implements OnInit, AfterViewChecked {
   updateScriptToNonscript(project_id, document_id, scene_id, slugline_id) {  
     this.shotdivisionsService.updateScriptToNonscript(project_id, document_id, scene_id, slugline_id)
       .subscribe(data => {
-        console.log("updateScriptToNonscript: ", data);
+        // console.log("updateScriptToNonscript: ", data);
       });
   }
 
   ngAfterViewInit() {
-    console.log("ngAfterViewInit called");
+    //// console.log("ngAfterViewInit called");
     var parentObject = this;
     $(document).on("click.revisionevent", '#screenPlayEditorDiv div.divblottype_1, #screenPlayEditorDiv div.divblottype_4', function () {
       var currentElementId = $(this).attr('id');
       var currentElementHTML = $(this).html();
       var parentSluglineId = $(this).prevAll(".divblottype_0").first().attr('id');
       var parentSceneId = $(this).prevAll(".divblottype_6").first().attr('id');
-      //console.log("divId==>", currentElementId, "<==parentSluglineId==>", parentSluglineId, "<==parentSceneId==>", parentSceneId, currentElementHTML);
+      //// console.log("divId==>", currentElementId, "<==parentSluglineId==>", parentSluglineId, "<==parentSceneId==>", parentSceneId, currentElementHTML);
       parentObject.openrevision(currentElementId, parentSluglineId, parentSceneId, currentElementHTML);
     });
+    // // console.log("Printing parent linking event")
   }
 
   ngAfterViewChecked() {  
-    // console.log("this is checked")
     if(!this.firstFileImport) {
-      // console.log("firstFileImport", this.firstFileImport);
+      // // console.log("firstFileImport", this.firstFileImport);
       StoryeditorComponent.checkScriptFormat(this.editorComponentInstance.editorInstance.quillEditor, 'onSelectionChange', true);
       this.firstFileImport = true;
     }
   }
   ngOnDestroy() {
-    //console.log("ngOnDestroy called");
+    //// console.log("ngOnDestroy called");
     $(document).off('click.revisionevent', '#screenPlayEditorDiv div.divblottype_1, #screenPlayEditorDiv div.divblottype_4');
   }
 
@@ -717,20 +596,29 @@ export class EditorComponent implements OnInit, AfterViewChecked {
   BindImportData(GetImportData) {
     this.moduleInnerLoading = true;    
 
-    console.log('document import sample',GetImportData);
+    // console.log('document import sample',GetImportData);
     var importData = GetImportData.FinalDraft.Content[0].Paragraph;
-    this.BindImport = '<div class="divblottype_6" data-block="scenetitle" id="ST_' + uuid.v4() + '" data-scenetitle="1">Scene Heading 1</div>'
-    
+    this.BindImport = ''
+    var withScene = true;
+    var elementNumbering = 1;
     importData.forEach((element, index) => {
       var data = [];
       data.push(element);
+      // console.log("Printing element via uplod document",data)
       var divID = uuid.v4();
       // let checkKeyPresenceInArray = key => arrrdata.some(obj => Object.keys(obj).includes(key));
      // var isKeyPresent = this.checkKeyPresenceInArray(data, 'Text');
       if (Object.keys(data[0]).includes("Text")) {
         let curText = this.getSluglineImportText(element);
+        if(elementNumbering == 1 && withScene == true && element.$.Type != "Scene Group"){
+          // alert(element.$.Type);
+          this.BindImport += '<div class="divblottype_6" data-block="scenetitle" id="ST_' + uuid.v4() + '" data-scenetitle="1">Scene Heading 1</div>'
+          withScene = false;
+        }
         if (element.$.Type == "Scene Heading") {
           this.BindImport += '<div class="divblottype_0" data-block="slugline" id="SL_' + index + '_' + divID + '" data-sceneslugnumber="1.' + element.$.Number + '" data-slugline="' + element.$.Number + '">' + curText + '</div>';
+        }else if(element.$.Type == "Scene Group"){
+          this.BindImport += '<div class="divblottype_6" id="SC_' + divID + '" data-block="scenetitle" data-scenetitle="'+element.$.Number+'">'+curText+'<br></div>'
         }
         else if (element.$.Type == "Action") {
           this.BindImport += '<div class="divblottype_1" data-block="action" id="A_' + index + '_' + divID + '">' + curText + '</div>';
@@ -741,7 +629,14 @@ export class EditorComponent implements OnInit, AfterViewChecked {
         else if (element.$.Type == "Dialogue") {
           this.BindImport += '<div class="divblottype_4" data-block="dialogue" id="D_' + index + '_' + divID + '">' + curText + '</div>';
         }
+        else if(element.$.Type == "Synopsis"){
+          this.BindImport += '<div class="divblottype_8" data-block="synopsis" id="D_' + index + '_' + divID + '">' + curText + '</div>';
+        }
+        else if(element.$.Type == "Note"){
+          this.BindImport += '<div class="divblottype_7" data-block="note" id="D_' + index + '_' + divID + '">' + curText + '</div>';
+        }
       }
+      elementNumbering = elementNumbering + 1;
     });
     this.editorContent = this.BindImport;
     setTimeout(() => { //to display the slugline numbers from the imported file     
@@ -769,11 +664,64 @@ export class EditorComponent implements OnInit, AfterViewChecked {
   } */
 
 
- 
+  removeHeaderDiv(slugline_breakdown_htmlcontent) {
+    var parentObject = this;
+    // // console.log("Printing slugine",parentObject)
+    // return false;
+    //Removing Header div from html content
+    var el = document.createElement('div');
+    el.innerHTML=  slugline_breakdown_htmlcontent
+    // console.log("Priting el element",el)
+    // // console.log("Printing Print Script",el.querySelectorAll('div'))
+    var removedHeaderHtml = '';
+    // return false;
+    // el.innerHTML = this.EncryptService.get(environment.wpsEncryptKey, slugline_breakdown_htmlcontent);
+    var html = '<div _ngcontent-ucs-c365="" class="view-page-break hidden-xs with-long-margin ng-star-inserted"><p _ngcontent-ucs-c365="" style="page-break-after: always;"></p></div>' 
+    el.querySelectorAll('div').forEach(function (item, index) {
+      if (item.className == "divblottype_0" || item.className == "divblottype_9") {
+        // console.log("Printing item",item.outerHTML)
+        item.style.pageBreakAfter = 'auto';
+        removedHeaderHtml += item.outerHTML;
+        removedHeaderHtml += html;
+        // item.parentNode.removeChild(item);
+      }else { 
+        removedHeaderHtml += item.outerHTML;
+        removedHeaderHtml += html;
+      }
+      // } else if (item.className == "divblottype_7") {
+      //   parentObject.removedHeaderHtml = item.outerHTML;
+      //   item.parentNode.removeChild(item);
+      // } else if (item.className == "divblottype_8") {
+      //   parentObject.removedHeaderHtml = item.outerHTML;
+      //   item.parentNode.removeChild(item);
+      // }
+    });
+
+    // for(var i=0; i<el.querySelectorAll('div').length-1; i++){
+    //   // console.log("Printing forLoop",el.querySelectorAll('div')[i])
+    // }
+    //// console.log(parentObject.removedHeaderHtml);
+    // console.log("Printing final output",removedHeaderHtml)
+    return el.innerHTML;
+    //Removing Header div from html content
+  }
+
+  // @ViewChild('ql-editor') content : ElementRef;
 
   // PRINTING SCRIPT
-  printToCart(printSectionId: string, projectName){
+  // tableConfig:TableConfig[] = [
+  //   {css}
+  // ]
+    
+  printToPdf(name){
 
+    StoryeditorComponent.pdf();
+  }
+  
+  printToCart(printSectionId: string, projectName){
+    // window.print();
+    // // console.log("Printing element reference",this.content)
+    // return false;
     /* let innerContents = document.getElementById(printSectionId).innerHTML;
     var str = "Name, Price\nApple, 2\nOrange, 3";
     var uri = 'data:text/pdf;charset=utf-8,' + innerContents;
@@ -786,10 +734,35 @@ export class EditorComponent implements OnInit, AfterViewChecked {
     downloadLink.click();
     document.body.removeChild(downloadLink); */
 
+    // var contents1 = document.getElementsByClassName('ql-editor')[0];
+    // var contents = document.getElementById('pdfTesting');
+    // // console.log("Printing contents",contents1)
+    // StoryeditorComponent.pdf();
+    // var contentsFinal = '<div class="ql-editor">'+contents+'</div>';
+    // const pdf = new jsPDF();
+    // // pdf.table()
+    // // // console.log("Printig test",contentsFinal)
+    // // pdf.setCharSpace(1)
+    // pdf.html(contents1,{
+    //   callback:(pdf) =>{
+    //     // console.log("Pritning pdf",pdf)
+    //     pdf.save("Demo.pdf");
+    //   }
+    // }  )
     // window.print();
     // return false;
-    let popupWindow
-    let innerContents = document.getElementById(printSectionId).innerHTML;
+    // // console.log("Printing id",document.getElementsByClassName('ql-editor')[0].innerHTML)
+    let innerContents1 = document.getElementsByClassName('ql-editor')[0].innerHTML;
+    var innerContents = '<div class="ql-editor">'+innerContents1+'</div>';
+    // console.log("Printing testing value",document.getElementsByClassName('ql-editor')[0])
+    // console.log("Printing html value",innerContents1)
+
+    
+    // let innerContents = document.getElementById(printSectionId).innerHTML;
+    // // console.log("Without testing",innerContents)
+    // return false;
+    
+    // this.removeHeaderDiv(innerContents1)
 
  
     // popupWinindow = window.open('', '_blank', 'width=600,height=700,scrollbars=no,menubar=no,toolbar=no,location=no,status=no,titlebar=no');
@@ -803,15 +776,33 @@ export class EditorComponent implements OnInit, AfterViewChecked {
 
     // window.print();
     // return false;
+    let popupWindow
+    // alert();
+    // popupWindow = window.open('','https://www.google.cm', 'height=700,width=900');
+
+    // return false;
     popupWindow = window.open('','_blank', 'height=700,width=900');
+    
     // popupWindow.top.document.title('arabictitle.pdf');
     // popupWindow.document.title('sanceShow.pdf');
+    // alert(innerContents)
+    // console.log("Printing statement",innerContents)
     popupWindow.document.open();
-    popupWindow.document.write('<!DOCTYPE html><html><head><title>'+projectName+'</title><link rel="stylesheet" href="node_modules/bootstrap/dist/css/bootstrap.css"><link rel="stylesheet" type="text/css" href="src/assets/css/print.css" /></head><body onload="window.print()">' + innerContents + '</html>');
+
+    
+    
+    popupWindow.document.write('<!DOCTYPE html><html><head><title class="title_color">'+projectName+'</title><link rel="stylesheet" href="node_modules/bootstrap/dist/css/bootstrap.css"><link rel="stylesheet" type="text/css" href="src/assets/css/print.css" /></head><body onload="window.print()">' + innerContents + '</html>');
 
     popupWindow.document.write(`<style>
       .screenplayDiv {
         background-color: #f7f7f7;
+      }
+      .title_color{
+        font-size: 15px;
+        float: right;
+      }
+      body{
+        padding : 10px;
       }
       .screenplayContentDiv {
         padding-top: 48px !important;
@@ -826,11 +817,12 @@ export class EditorComponent implements OnInit, AfterViewChecked {
       .ql-editor {
         min-height: 820px;
         overflow: initial!important;
-        font-size: 12pt;
+        font-size: 12.5pt;
         line-height: 1.8;
         margin-left: auto;
         margin-right: auto;
-        width: 100%;
+       
+        width: 85%;
       }
       #toolbar {
         /* left: 171px; */
@@ -866,6 +858,8 @@ export class EditorComponent implements OnInit, AfterViewChecked {
         width: calc(16px*2.5);
         content: attr(data-sceneslugnumber);
         position: absolute;
+        font-size: 16px;
+
       }
       .ql-editor .divblottype_0, .ql-editor .divblottype_1, .ql-editor .divblottype_2, .ql-editor .divblottype_6, .ql-editor .divblottype_7, .ql-editor .divblottype_8, .ql-editor .divblottype_9, .ql-editor .divblottype_10 {
         margin-top: 16px;
@@ -1023,7 +1017,32 @@ export class EditorComponent implements OnInit, AfterViewChecked {
         cursor: pointer;
         pointer-events:auto;
       }
+
+      
+      @page {
+        size: auto;
+        margin-top: 105px;
+        margin-bottom: 97px;
+
+        
+    }
+
+  //   @print {
+  //     @page :footer {
+  //         display: none
+  //     }
+   
+  //     @page :header {
+  //         display: none
+  //     }
+  // }
     </style>`);
+
+    popupWindow.document.write(`<script>addEventListener('beforeprint', (event) => { 
+      //alert('Enter at the beforeprint');
+      // console.log("Printing Event output",event);
+    });</script>`)
+    // addEventListener('afterprint', (event) => { });
 
 
     popupWindow.document.close();
@@ -1051,7 +1070,7 @@ export class EditorComponent implements OnInit, AfterViewChecked {
 
     let Divid = obj[k].div_id;
     this.lineno.push({ id: Divid, content: obj[k].content.en });
-    // console.log(this.lineno[k])
+    // // console.log(this.lineno[k])
   }
 
   //var count = 0;
@@ -1059,7 +1078,7 @@ export class EditorComponent implements OnInit, AfterViewChecked {
   this.lines = 0;
 
   for (var j = 0; j < this.linelength; j++) {
-    //  console.log(document.getElementById(this.lineno[j].id).offsetHeight);
+    //  // console.log(document.getElementById(this.lineno[j].id).offsetHeight);
     if(document.getElementById(this.lineno[j].id) !== null)
     {
       var c = document.getElementById(this.lineno[j].id).offsetHeight;
@@ -1082,15 +1101,15 @@ export class EditorComponent implements OnInit, AfterViewChecked {
   }
 
   this.lines = this.lines / 16;
-  // console.log(this.lines);    
+  // // console.log(this.lines);    
   var value = 0;
   value = this.lines / 7;
-  // console.log("rounding"+ Math.ceil(value));
+  // // console.log("rounding"+ Math.ceil(value));
   this.rounding_value = Math.ceil(value);
   this.roundval = 0;
 
   this.roundval = this.rounding_value / 8;
-  // console.log("roundval:- "+ Math.round(this.roundval));
+  // // console.log("roundval:- "+ Math.round(this.roundval));
   this.linescountroundvalue = Math.round(this.roundval);
   this.linessum = 0;
   const sum = this.linescountroundvalue * 8;
@@ -1098,8 +1117,8 @@ export class EditorComponent implements OnInit, AfterViewChecked {
   this.linedena = 8;
 
   return (this.linessum+'/'+this.linedena);
-       console.log('line numbering using line no',this.linescountroundvalue +'-'+this.linessum+'/'+this.linedena);
-       console.log('testing');
+       // console.log('line numbering using line no',this.linescountroundvalue +'-'+this.linessum+'/'+this.linedena);
+       // console.log('testing');
 }
 
 
@@ -1110,7 +1129,7 @@ findSluglineCharcter(obj)
     this.charcter.push(obj[k]);
   }
   this.charcter = this.charcter.filter((v, i, a) => a.indexOf(v) === i);
-  //console.log(this.charcter);
+  //// console.log(this.charcter);
 }
 
 
@@ -1121,10 +1140,8 @@ findSluglineLocations(obj)
     this.sluglinelocations.push(obj[k]);
   }
   this.sluglinelocations = this.sluglinelocations.filter((v, i, a) => a.indexOf(v) === i);
-  //console.log(this.sluglinelocations);
+  //// console.log(this.sluglinelocations);
 }
-
-
 
 
 fdx_export_formatting()
@@ -1135,21 +1152,35 @@ fdx_export_formatting()
 
     var data = '<?xml version="1.0" encoding="UTF-8"?><FinalDraft DocumentType="Script" Template="No" Version="1">\n';
         data +='<Content>\n';
-    console.log("this is save scenes",scenelist)
+
     for (let [key, sceneObject] of Object.entries(scenelist)) {
 
+        // console.log("Printing sceneObjects",sceneObject)
+
+        data +='<Paragraph Type="Scene Group" Number="'+sceneObject['scene_heading']['numbering']+'">\n';
+        data +='<SceneProperties Length="48" Page="1" Title=""/>\n';
+        data +='<Text>'+sceneObject['scene_heading']['content']['en']+'</Text>\n';
+        data +='</Paragraph>\n';
+
+
+
           for (let [keyDiv, sluglineHeadObject] of Object.entries(sceneObject['scene_body'])) {
+            // console.log("printing slugline contents",sluglineHeadObject)
+            if(sluglineHeadObject['slugline_id'] == ''){
+              sceneObject['scene_body'] = [];
+              return;
+            }
 
             let slugline_length= this.calculateNumberOfLines(sluglineHeadObject['slugline_body']);
 
             let slugline_numbering=sluglineHeadObject['slugline_heading']['numbering'];
 
-           // console.log('tseting',sluglineHeadObject['slugline_characters']);
+           // // console.log('tseting',sluglineHeadObject['slugline_characters']);
 
            // let slugline_charcter= this.findSluglineCharcter(sluglineHeadObject['slugline_characters']);
 
             //let slugline_location= this.findSluglineLocations(sluglineHeadObject['slugline_locations']);
-
+            // // console.log("prinhug data via slugs",sluglineHeadObject['slugline_heading']['content']['en'])
 
             data +='<Paragraph Type="Scene Heading" Number="'+slugline_numbering+'">\n';
             data +='<SceneProperties Length="'+slugline_length+'" Page="1" Title=""/>\n';
@@ -1170,9 +1201,12 @@ fdx_export_formatting()
 
                   data +=' <Paragraph Type="'+type+'">';
 
-                  if (sluglineBodyObject['content'] != undefined) {
-                        let slugline_content=this.EncryptService.get(environment.wpsEncryptKey,sluglineBodyObject['content']['en']);
+                  let slugline_content=this.EncryptService.get(environment.wpsEncryptKey,sluglineBodyObject['content']['en']);
+                  if (sluglineBodyObject['content'] != undefined && slugline_content != '<br>') {
                         data +=' <Text>'+slugline_content+'</Text>';
+                        // // console.log("printing dates",slugline_content)
+                  }else{
+                    data +=' <Text></Text>';
                   }
                   
                   data +='</Paragraph>';
@@ -1187,13 +1221,15 @@ fdx_export_formatting()
 
           data += '<SpellCheckIgnoreLists><IgnoredRanges/><IgnoredWords/></SpellCheckIgnoreLists>\n';
 
-          data += ' <PageLayout BackgroundColor="#FFFFFFFFFFFF" DocumentLeading="Normal" FooterMargin="36" ForegroundColor="#000000000000" HeaderMargin="36" InvisiblesColor="#808080808080" TopMargin="90" BottomMargin="62" BreakDialogueAndActionAtSentences="True" UsesSmartQuotes="No"> <AutoCastList AddParentheses="Yes" AutomaticallyGenerate="No" CastListElement="Cast List"/> </PageLayout>\n';
+          data += ' <PageLayout BackgroundColor="#FFFFFFFFFFFF" DocumentLeading="Normal" FooterMargin="36" ForegroundColor="#000000000000" HeaderMargin="36" InvisiblesColor="#808080808080" TopMargin="90" BottomMargin="62" BreakDialogueAndActionAtSentences="True" UsesSmartQuotes="No"> <AutoCastList AddParentheses="Yes" AutomaticallyGenerate="No" CastListElement="Cast List"/>\n</PageLayout>\n';
 
           data += '<ElementSettings Type="General"> <FontSpec AdornmentStyle="0" Background="#FFFFFFFFFFFF" Color="#000000000000" RevisionID="0" Font="Courier Final Draft" Size="12" Style=""/> <ParagraphSpec FirstIndent="0.00" Leading="Regular" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Behavior PaginateAs="General" ReturnKey="General" Shortcut="0"/> </ElementSettings>\n';
 
           data +='<ElementSettings Type="Scene Heading"> <FontSpec AdornmentStyle="0" Background="#FFFFFFFFFFFF" Color="#000000000000" RevisionID="0" Font="Courier Final Draft" Size="12" Style="Bold+AllCaps"/> <ParagraphSpec FirstIndent="0.00" Leading="Regular" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="24" Spacing="1.0" StartsNewPage="No"/> <Behavior PaginateAs="Scene Heading" ReturnKey="Action" Shortcut="1"/> </ElementSettings>\n';
 
           data +='<ElementSettings Type="Action"> <FontSpec AdornmentStyle="0" Background="#FFFFFFFFFFFF" Color="#000000000000" RevisionID="0" Font="Courier Final Draft" Size="12" Style=""/> <ParagraphSpec FirstIndent="0.00" Leading="Regular" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="12" Spacing="1.0" StartsNewPage="No"/> <Behavior PaginateAs="Action" ReturnKey="Action" Shortcut="2"/> </ElementSettings>\n';
+
+          data += ' <ElementSettings Type="Dialogue"><FontSpec AdornmentStyle="0" Background="#FFFFFFFFFFFF" Color="#000000000000" RevisionID="0" Font="Courier Final Draft" Size="12" Style=""/><ParagraphSpec FirstIndent="0.00" Leading="Regular" Alignment="Left" LeftIndent="2.55" RightIndent="6.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/><Behavior PaginateAs="Dialogue" ReturnKey="Action" Shortcut="5"/></ElementSettings>'
 
           data +='<ElementSettings Type="Character"> <FontSpec AdornmentStyle="0" Background="#FFFFFFFFFFFF" Color="#000000000000" RevisionID="0" Font="Courier Final Draft" Size="12" Style="AllCaps"/> <ParagraphSpec FirstIndent="0.00" Leading="Regular" Alignment="Left" LeftIndent="3.75" RightIndent="7.25" SpaceBefore="12" Spacing="1.0" StartsNewPage="No"/> <Behavior PaginateAs="Character" ReturnKey="Dialogue" Shortcut="3"/> </ElementSettings>\n';
 
@@ -1203,14 +1239,14 @@ fdx_export_formatting()
           data +=' <HeaderAndFooter FooterFirstPage="Yes" FooterVisible="No" HeaderFirstPage="No" HeaderVisible="Yes" StartingPage="1"> <Header> <Paragraph Alignment="Right" FirstIndent="0.00" Leading="Regular" LeftIndent="1.25" RightIndent="-1.25" SpaceBefore="0" Spacing="1" StartsNewPage="No"> <DynamicLabel Type="Page #"/> <Text AdornmentStyle="0" Background="#FFFFFFFFFFFF" Color="#000000000000" Font="Courier Final Draft" RevisionID="0" Size="12" Style="">.</Text> </Paragraph> </Header> <Footer> <Paragraph Alignment="Right" FirstIndent="0.00" Leading="Regular" LeftIndent="1.25" RightIndent="-1.25" SpaceBefore="0" Spacing="1" StartsNewPage="No"> <Text AdornmentStyle="0" Background="#FFFFFFFFFFFF" Color="#000000000000" Font="Courier Final Draft" RevisionID="0" Size="12" Style=""/> </Paragraph> </Footer> </HeaderAndFooter>\n';
 
           data +='<Content>\n';
-          data +=' <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No" Alignment="Center">';
+          data +=' <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/>\n<Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/>\n<Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/>\n<Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/>\n<Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/>\n<Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/>\n<Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/>\n<Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/>\n<Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/>\n<Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/>\n<Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/>\n<Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/>\n<Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/>\n <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/>\n<Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/>\n<Paragraph Type="General" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No" Alignment="Center">';
 
 
-          data +='<Text Style="Underline">TITLE</Text></Paragraph>';
+          data +='<Text Style="Underline">TITLE</Text></Paragraph>\n';
 
-          data +='<Paragraph Type="General" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No" Alignment="Center"/> <Paragraph Type="General" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No" Alignment="Center"/> <Paragraph Type="General" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No" Alignment="Center"/> <Paragraph Type="General" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No" Alignment="Center"> <Text>Written by</Text> </Paragraph>';
+          data +='<Paragraph Type="General" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No" Alignment="Center"/>\n<Paragraph Type="General" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No" Alignment="Center"/>\n<Paragraph Type="General" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No" Alignment="Center"/>\n<Paragraph Type="General" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No" Alignment="Center"> <Text>Written by</Text> </Paragraph>\n';
 
-          data +="<Paragraph Type='General' LeftIndent='1.25' RightIndent='7.25' SpaceBefore='0' Spacing='1.0' StartsNewPage='No' Alignment='Center'/> <Paragraph Type='General' LeftIndent='1.25' RightIndent='7.25' SpaceBefore='0' Spacing='1.0' StartsNewPage='No' Alignment='Center'> <Text>Author's Name</Text> </Paragraph>";
+          data +="<Paragraph Type='General' LeftIndent='1.25' RightIndent='7.25' SpaceBefore='0' Spacing='1.0' StartsNewPage='No' Alignment='Center'/>\n<Paragraph Type='General' LeftIndent='1.25' RightIndent='7.25' SpaceBefore='0' Spacing='1.0' StartsNewPage='No' Alignment='Center'> <Text>Author's Name</Text> </Paragraph>\n";
 
           data +='<Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/> <Paragraph Type="General" Alignment="Left" LeftIndent="1.25" RightIndent="7.25" SpaceBefore="0" Spacing="1.0" StartsNewPage="No"/>';
 
@@ -1247,7 +1283,7 @@ fdx_export_formatting()
 
           data += '<Locations>';
 
-          console.log(this.sluglinelocations);
+          // console.log(this.sluglinelocations);
           this.sluglinelocations.forEach(element => {
             data +='<Location>'+element+'</Location>';
           });
@@ -1356,7 +1392,7 @@ fdx_export_formatting()
           data += ' </Narrator>';
           
           this.charcter.forEach(element => {
-           // console.log(element);
+           // // console.log(element);
             data +='<Member Actor="Man 1" Character="'+element.character+'"/>';
           });
 
@@ -1396,10 +1432,10 @@ fdx_export_formatting()
       
         data +='</FinalDraft>\n';
        
-        //console.log(data);
+        //// console.log(data);
 
         this.fdx_format=data;
-
+        // console.log("Printing fx format data",this.fdx_format)
       // return false;
   }
 
@@ -1423,3 +1459,6 @@ exportDocument()
   
 }
 }
+
+
+

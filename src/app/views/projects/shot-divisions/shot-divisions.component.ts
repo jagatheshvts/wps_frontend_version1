@@ -176,6 +176,7 @@ export class ShotDivisionsComponent implements OnInit {
   @ViewChild("document_editor")
   public documentEditor: DocumentEditorComponent;
   SluglineShootlocations: any;
+  documentType : any;
   constructor(
     private modalService: NgbModal,
     private share: ShareService,
@@ -196,6 +197,7 @@ export class ShotDivisionsComponent implements OnInit {
   projectSharedType : any;
   projectMenuType :  any;
   ngOnInit(): void {
+    this.documentType = localStorage.getItem("documentType");
     this.projectSharedType = localStorage.getItem('projectType')
     if(this.projectSharedType == 'SharedProject' ){
       

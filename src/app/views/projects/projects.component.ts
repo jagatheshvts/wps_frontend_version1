@@ -8,8 +8,10 @@ import { RemoveProjectComponent } from './remove-project/remove-project.componen
 import { SendOtpComponent } from './send-otp/send-otp.component';
 import { Router, NavigationExtras, ActivatedRoute } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
-import {RenameProjectComponent} from './rename-project/rename-project.component'
+import { RenameProjectComponent } from './rename-project/rename-project.component'
 // import {SidebarLargeComponent} from '@app/shared/components/layouts/admin-layout-sidebar-large/sidebar-large/sidebar-large.component.ts';
+
+import { PaymentSuccessComponent } from './payment-success/payment-success.component';
 import {
   NavigationService,
   IMenuItem,
@@ -20,7 +22,7 @@ import { FontDialogService } from '@syncfusion/ej2-angular-documenteditor';
 import { resourceLimits } from 'worker_threads';
 import { DatePipe } from '@angular/common';
 
-import { SubscriptionPopupComponent } from './subscription-popup/subscription-popup.component'; 
+import { SubscriptionPopupComponent } from './subscription-popup/subscription-popup.component';
 
 @Component({
   selector: 'app-projects',
@@ -44,7 +46,7 @@ export class ProjectsComponent implements OnInit {
   projectDIV = true;
   ProjectDashboard = false;
   moduleInnerLoading: boolean = false;
-  toggle:boolean = true;
+  toggle: boolean = true;
   url = "../../../assets/images/project_logo/joker.png";
   // url = "http://drive.google.com/uc?export=view&id=1J5zY45Sygz98S7ru_x4N5W_DEuit--4h";
   fileToUpload: File = null;
@@ -68,96 +70,143 @@ export class ProjectsComponent implements OnInit {
     private router: Router,
     // private SidebarLargeComponent: SidebarLargeComponent,
     private navigationService: NavigationService,
-    private Activatedroute:ActivatedRoute,
+    private Activatedroute: ActivatedRoute,
     private toastr: ToastrService,
-    private datePipe : DatePipe
-  ) { 
+    private datePipe: DatePipe
+  ) {
     const user = this.authService.userValue;
     this.userId = user.id;
   }
 
   ngOnInit(): void {
-   
-    // const d = new Date("2022-11-05");
-    // const d1 = new Date("2022-11-04")
-    // console.log("Printing date1",d)
-    // console.log("Printing date1",d1)
-    // var time1 = d.getTime();
-    // var available_days2 = time1 / (1000 * 3600 * 24 * 24);
-    // console.log("Printing date1",available_days2)
-    // console.log("Printing date2",d.getDate())
-    // const sdf = new DatePipe();
-
-
+    // Subscription works
 
     let UserData = localStorage.getItem('user');
     this.userDetails = JSON.parse(UserData);
-  
-    // console.log("Printing Local Storage Data:");
+
     localStorage.removeItem('projectId');
     localStorage.removeItem('documentId');
-    localStorage.removeItem('projectType')
-    this.Activatedroute.paramMap.subscribe(params => { 
-      this.project_id = params.get('project_id'); 
+    localStorage.removeItem('projectType');
+    this.Activatedroute.paramMap.subscribe(params => {
+      this.project_id = params.get('project_id');
       this.document_id = params.get('document_id');
-  })
+      // productId = params.get('session_id')
+      // console.log("printing projectId",params.get('session_id'))
+    });
+
+
+    //  console.log("Printing productId",productId)
+
+
     this.getAllProjects();
-    
-    //.SidebarLargeComponent.navfunction(this.projectId, this.documentId);
     this.navigationService.publishNavigationChange(this.project_id, this.document_id);
     var date = new Date(); // Now
     date.setDate(date.getDate() + 30); // Set now + 30 days as the new date
-    console.log('Adding 30 days inside a db',date);
-    
+    console.log('Adding 30 days inside a db', date);
+    this.subscriptionWorks();
+
+
   }
 
-  // scrollHandler(event) {
-  //   console.log("this is event binding",event)
-  // }
+  subscriptionWorks() {
+    var checkoutId = undefined || null;
+    this.Activatedroute.queryParams.subscribe(param => {
+      console.log("Printing param", param)
+      checkoutId = param.session_id;
+    })
+    // this.modalService.open(PaymentSuccessComponent, { ariaLabelledBy: 'modal-basic-title', size: 'md' })
+    if (localStorage.getItem("priseId")) {
+      console.log("printing first if condition")
+      var subscriptionDetails = {
+        productId: localStorage.getItem("priseId"),
+        checkoutId: checkoutId,
+        userId: this.userDetails.id
+      }
+      //* Payment success popup *//
 
+      // if (checkoutId) {
+      //   console.log("Enter succes msg")
+      //   this.projectService.confirmSubscription(subscriptionDetails)
+      //     .subscribe(data => {
+      //       console.log("Printing err", data["productName"]);
+      //       var updateLocalStorage = JSON.parse(localStorage.getItem("user"));
+      //       updateLocalStorage.subscription_type = data["productName"];
+      //       localStorage.setItem("user", JSON.stringify(updateLocalStorage));
+      //       this.userDetails = JSON.parse(localStorage.getItem("user"));
+      //       this.modalService.open(PaymentSuccessComponent, { ariaLabelledBy: 'modal-basic-title', size: 'md' })
+      //     },
+      //       err => {
+      //         console.log("Printing err", err)
+      //       })
+      // }
+
+      //* Success popup code end *//
+      localStorage.removeItem("priseId")
+    } else {
+      //* Subscription popup open *//
+
+      // if (this.userDetails.subscription_type == "trial") {
+      //   const paymentPopup = this.modalService.open(SubscriptionPopupComponent, { size: "xl", backdrop: "static" })
+      //   paymentPopup.componentInstance.subscriptionUserData = this.subscriptionUserData
+
+      // }
+
+      //* Subscription popup code end*//
+    }
+
+  }
+
+  subscriptionUserData: any;
   getAllProjects() {
     this.moduleInnerLoading = true;
     this.projectService.getMyProjects()
-    .subscribe(
-      data => {
-        if(data.success == true) {
-          this.projects = data.response;
-          console.log("Printing after user details thats calling",this.userDetails)
-          this.isRecordFound=true;
-          this.projects.forEach((Projs,Indx) => {
-            // let userFound = Projs.invited_users.find((x) => x == this.userDetails.id);
-            let userFound = Projs.invited_users.find((x) => {if(x == this.userDetails.id){
-              
-              return true;
-            }});
-            if(userFound) {
-              Projs.isShared = true;
-            }else{
-              Projs.write = true
-              Projs.plan = true
-            }
-          });
-          // console.log("Printing database data",this.userDetails.subscription_valid_till,"Current date at the system",new Date())
-          // if(this.datePipe.transform(this.userDetails.subscription_valid_till, "MM-dd-yyyy") < this.datePipe.transform(new Date(), "MM-dd-yyyy") ){
-          //   // alert("Enter Subscription")
-          //   this.modalService.open(SubscriptionPopupComponent,{size : "xl",backdrop : "static"})
-          // }
+      .subscribe(
+        data => {
+          if (data.success == true) {
+            this.projects = data.response;
+            console.log("Printing after user details thats calling", data)
+            this.subscriptionUserData = data.customer;
+            this.isRecordFound = true;
+            this.projects.forEach((Projs, Indx) => {
+              // let userFound = Projs.invited_users.find((x) => x == this.userDetails.id);
+              let userFound = Projs.invited_users.find((x) => {
+                if (x == this.userDetails.id) {
 
+                  return true;
+                }
+              });
+              if (userFound) {
+                Projs.isShared = true;
+              } else {
+                Projs.write = true
+                Projs.plan = true
+              }
+            });
+            console.log("Printing database data", this.userDetails.subscription_valid_till, "Current date at the system", new Date())
+            // if(this.datePipe.transform(this.userDetails.subscription_valid_till, "MM-dd-yyyy") < this.datePipe.transform(new Date(), "MM-dd-yyyy") ){
+            //   // alert("Enter Subscription")
+            //  const paymentPopup =  this.modalService.open(SubscriptionPopupComponent,{size : "xl",backdrop : "static"})
+            //  paymentPopup.componentInstance.subscriptionUserData = this.subscriptionUserData
+
+            // }
+
+            console.log("Printing payment user", this.subscriptionUserData)
+
+          }
+          this.moduleInnerLoading = false;
+          console.log("Printing Projects: ", this.projects);
         }
-        this.moduleInnerLoading = false;
-        console.log("Printing Projects: ", this.projects);
-      }
-    );
+      );
   }
-  renameProject(project_id,projectName){
-    const modelReference =this.modalService.open(RenameProjectComponent,{ ariaLabelledBy: 'modal-basic-title',size : 'md',backdrop :'static' })
+  renameProject(project_id, projectName) {
+    const modelReference = this.modalService.open(RenameProjectComponent, { ariaLabelledBy: 'modal-basic-title', size: 'md', backdrop: 'static' })
     modelReference.componentInstance.projectId = project_id;
     modelReference.componentInstance.userId = this.userDetails.id;
     modelReference.componentInstance.projectName = projectName;
     modelReference.componentInstance.renameType = 'project'
 
-    modelReference.result.then(result =>{
-      if(result == true){
+    modelReference.result.then(result => {
+      if (result == true) {
         this.getAllProjects();
       }
     })
@@ -168,14 +217,14 @@ export class ProjectsComponent implements OnInit {
     // }else{
     // }
     this.modalService.open(ProjectModalComponent, { ariaLabelledBy: 'modal-basic-title' })
-    .result.then((result) => {
-      console.log(result);
-      if(result == "added") {
-        this.getAllProjects();
-      }
-    }, (reason) => {
-      console.log('Err!', reason);
-    });
+      .result.then((result) => {
+        console.log(result);
+        if (result == "added") {
+          this.getAllProjects();
+        }
+      }, (reason) => {
+        console.log('Err!', reason);
+      });
 
 
   }
@@ -192,85 +241,85 @@ export class ProjectsComponent implements OnInit {
     console.log(this.allSelected);
   }
 
-  ProjectWritedocument (projectId, project) {
+  ProjectWritedocument(projectId, project) {
     /*let navigationExtras: NavigationExtras = {
       queryParams: { 'project_id': projectId }
     };*/
-    
+
     // Navigate to the screenplay page with extras
     this.router.navigate(['/projects/', projectId, 'documents', { data: 'WritePlan' }]);
     localStorage.setItem('projectId', projectId);
-    if(project.isShared){
+    if (project.isShared) {
       localStorage.setItem('projectType', "SharedProject");
     }
     this.fetchProjectDetails(projectId);
   }
-  Breakdowndocument (projectId, project) {
+  Breakdowndocument(projectId, project) {
     /*let navigationExtras: NavigationExtras = {
       queryParams: { 'project_id': projectId }
     };*/
-    
+
     // Navigate to the screenplay page with extras
-    this.router.navigate(['/projects/', projectId, 'documents',  { data: 'Breakdown' }]);
+    this.router.navigate(['/projects/', projectId, 'documents', { data: 'Breakdown' }]);
     localStorage.setItem('projectId', projectId);
-    if(project.isShared){
+    if (project.isShared) {
       localStorage.setItem('projectType', "SharedProject");
     }
     this.fetchProjectDetails(projectId);
   }
 
-  Breakdownsummary (projectId) {
+  Breakdownsummary(projectId) {
 
     // Navigate to the screenplay page with extras
-    this.router.navigate(['/projects/', projectId, 'documents',  { data: 'Breakdownsummary' }]);
+    this.router.navigate(['/projects/', projectId, 'documents', { data: 'Breakdownsummary' }]);
     localStorage.setItem('projectId', projectId);
     this.fetchProjectDetails(projectId);
   }
-  indexing (projectId, project) {
+  indexing(projectId, project) {
 
     // Navigate to the screenplay page with extras
-    this.router.navigate(['/projects/', projectId, 'documents',  { data: 'indexing' }]);
+    this.router.navigate(['/projects/', projectId, 'documents', { data: 'indexing' }]);
     localStorage.setItem('projectId', projectId);
-    if(project.isShared){
+    if (project.isShared) {
       localStorage.setItem('projectType', "SharedProject");
     }
     this.fetchProjectDetails(projectId);
   }
-  take(projectId, project){
-    this.router.navigate(['/projects/',projectId,'documents',{data : 'take'}]);
+  take(projectId, project) {
+    this.router.navigate(['/projects/', projectId, 'documents', { data: 'take' }]);
     localStorage.setItem('projectId', projectId);
-    if(project.isShared){
+    if (project.isShared) {
       localStorage.setItem('projectType', "SharedProject");
     }
     this.fetchProjectDetails(projectId);
   }
-  Shootschedule (projectId, project) {
+  Shootschedule(projectId, project) {
 
     // Navigate to the screenplay page with extras
-    this.router.navigate(['/projects/', projectId, 'documents',  { data: 'Shootschedule' }]);
+    this.router.navigate(['/projects/', projectId, 'documents', { data: 'Shootschedule' }]);
     localStorage.setItem('projectId', projectId);
-    if(project.isShared){
+    if (project.isShared) {
       localStorage.setItem('projectType', "SharedProject");
     }
     this.fetchProjectDetails(projectId);
   }
-  Shotlisting (projectId, project) {
+  Shotlisting(projectId, project) {
 
     // Navigate to the screenplay page with extras
-    this.router.navigate(['/projects/', projectId, 'documents',  { data: 'Shotlisting' }]);
+    this.router.navigate(['/projects/', projectId, 'documents', { data: 'Shotlisting' }]);
     localStorage.setItem('projectId', projectId);
-    if(project.isShared){
+    if (project.isShared) {
       localStorage.setItem('projectType', "SharedProject");
     }
     this.fetchProjectDetails(projectId);
   }
 
 
-  document (projectId) {
+  document(projectId) {
     /*let navigationExtras: NavigationExtras = {
       queryParams: { 'project_id': projectId }
     };*/
-    
+
     // Navigate to the screenplay page with extras
     this.router.navigate(['/projects/', projectId, 'documents']);
     localStorage.setItem('projectId', projectId);
@@ -280,7 +329,7 @@ export class ProjectsComponent implements OnInit {
 
 
 
-  pro_dashboard(){
+  pro_dashboard() {
     // this.projectDIV = false;
 
     // this.ProjectDashboard = true;
@@ -302,12 +351,12 @@ export class ProjectsComponent implements OnInit {
   //       }
   // }
 
-  onSelectFile( files: FileList, project_index) {
+  onSelectFile(files: FileList, project_index) {
 
     this.fileToUpload = files.item(0);
 
-    console.log("scripts integrated",this.fileToUpload)
-    console.log("scripts integrated 2.0",project_index)
+    console.log("scripts integrated", this.fileToUpload)
+    console.log("scripts integrated 2.0", project_index)
 
     var projectId = this.projects[project_index]._id;
 
@@ -322,10 +371,10 @@ export class ProjectsComponent implements OnInit {
         console.log(this.fileToUpload);
 
         this.projectService.postFile(this.fileToUpload, projectId).subscribe(data => {
-          var url='';
-          console.log("this is reference",data)
+          var url = '';
+          console.log("this is reference", data)
           data.results.forEach(element => {
-            url= element.mediaName
+            url = element.mediaName
           });
           this.projects[project_index].url = event.target.result;
 
@@ -338,9 +387,9 @@ export class ProjectsComponent implements OnInit {
           //   console.log("this is err",err)
           // )
 
-          }, error => {
-            console.log(error);
-          });
+        }, error => {
+          console.log(error);
+        });
       }
     }
   }
@@ -348,21 +397,21 @@ export class ProjectsComponent implements OnInit {
   // FETCHING PROJECT NAME AND DETAILS 
   fetchProjectDetails(projectId) {
     this.projectService.fetchProjectById(projectId)
-    .subscribe(
-      data => {
-        console.log('Printing Project Details: ',data);
-        if(data.success == true) {
-          // if (data.response.length == 1) {
+      .subscribe(
+        data => {
+          console.log('Printing Project Details: ', data);
+          if (data.success == true) {
+            // if (data.response.length == 1) {
             let projectName = data.response.projectname;
             localStorage.setItem('projectName', projectName);
-          // }
-          // else{
+            // }
+            // else{
             // No such Document available
-          // }
-          
+            // }
+
+          }
         }
-      }
-    );
+      );
   }
 
   // AGREE TERMS
@@ -373,29 +422,29 @@ export class ProjectsComponent implements OnInit {
   // REMOVE PROJECT WITH OTP
   removeProject(projectId, projectName) {
     this.popover.close();
-    
+
     // CODE TO SEND OTP TO REGISTERED EMAIL
     let ProjectName = projectName.toUpperCase();
     this.projectService.sendProjectRemoveOTP(projectId, ProjectName, this.userId).
-    subscribe(
-      data => {
-        this.toastr.success('OTP sent to your registered mail...', 'OTP Send success!', { timeOut: 3000, closeButton: true, progressBar: true });
-        
-        const modalRef = this.modalService.open(RemoveProjectComponent, { ariaLabelledBy: 'modal-basic-title', size: 'lg' });
-        modalRef.componentInstance.projectId = projectId;
-        modalRef.componentInstance.IsOTPSent = true;
-        modalRef.result.then((result) => {
-          this.getAllProjects();
-        }, (reason) => {
-          console.log('Err!', reason);
-        });
-        
-      },
-      error => {
-        this.toastr.error('Incorrect Details', 'Oops!', { timeOut: 3000, closeButton: true, progressBar: true });
-        this.loading = false;
-      }
-    );
+      subscribe(
+        data => {
+          this.toastr.success('OTP sent to your registered mail...', 'OTP Send success!', { timeOut: 3000, closeButton: true, progressBar: true });
+
+          const modalRef = this.modalService.open(RemoveProjectComponent, { ariaLabelledBy: 'modal-basic-title', size: 'lg' });
+          modalRef.componentInstance.projectId = projectId;
+          modalRef.componentInstance.IsOTPSent = true;
+          modalRef.result.then((result) => {
+            this.getAllProjects();
+          }, (reason) => {
+            console.log('Err!', reason);
+          });
+
+        },
+        error => {
+          this.toastr.error('Incorrect Details', 'Oops!', { timeOut: 3000, closeButton: true, progressBar: true });
+          this.loading = false;
+        }
+      );
 
     // const modalRef = this.modalService.open(SendOtpComponent, { ariaLabelledBy: 'modal-basic-title', size: 'lg' });
     // modalRef.componentInstance.titleTxt = "Required Authentication!";
@@ -405,7 +454,7 @@ export class ProjectsComponent implements OnInit {
     //     console.log(result);
     //     if(result.SubmitStatus) {
     //       this.sendOTP = true;
-              // UNABLE TO CALL ANOTHER MODAL POPUP ON CLOSE OF A MODAL POPUP 
+    // UNABLE TO CALL ANOTHER MODAL POPUP ON CLOSE OF A MODAL POPUP 
     //     }        
     //   }
     // }, (reason) => {
@@ -415,15 +464,15 @@ export class ProjectsComponent implements OnInit {
 
   }
 
-//   handleFileInput(files: FileList) {
-//     this.fileToUpload = files.item(0);
-//     console.log(this.fileToUpload);
-//     this.projectService.postFile(this.fileToUpload).subscribe(data => {
-//       //console.log(data);
-//       // do something, if upload success
-//       }, error => {
-//         console.log(error);
-//       });
-// }
+  //   handleFileInput(files: FileList) {
+  //     this.fileToUpload = files.item(0);
+  //     console.log(this.fileToUpload);
+  //     this.projectService.postFile(this.fileToUpload).subscribe(data => {
+  //       //console.log(data);
+  //       // do something, if upload success
+  //       }, error => {
+  //         console.log(error);
+  //       });
+  // }
 
 }

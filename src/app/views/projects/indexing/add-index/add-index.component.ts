@@ -34,12 +34,49 @@ export class AddIndexComponent implements OnInit {
   ngOnInit(): void {
     console.log("Priinting sluglien via tecting",this.sceneList)
     var finalSlugNumber;
-    for(var j = 0; j < this.sceneList.length + 1; j++){
-      if(this.sceneList[j]){
-            var sceneChange = {
-              sceneNos : this.sceneList[j].sceneNo,
-              sceneSluglines : []
+    for(var j = 0; j < this.sceneList.length; j++){
+      if(localStorage.getItem("documentType") == "1"){
+        // Normol numbering a scdene content
+        if(this.sceneList[j]){
+  
+          var sceneObj = {
+            sceneNos : this.sceneList[j].sceneNo,
+            sceneSluglines : [] 
+          }
+          var asciiNumbering = true;
+          var slugline_value ;
+          if(this.sceneList[j].Sluglines.length > 0){
+            for(var l=0; l <= this.sceneList[j].Sluglines.length; l++){
+  
+              if(this.sceneList[j].Sluglines[l]){
+  
+                slugline_value = this.sceneList[j].Sluglines[l].slugline_heading.numbering
+              }else{
+  
+                slugline_value = String.fromCharCode(96 + l)
+              }
+              var sluglineObj = {
+                value : slugline_value
+              }
+              sceneObj.sceneSluglines.push(sluglineObj);
             }
+          }else {
+            var sluglineObjelse = {
+              value : this.sceneList[j].sceneNo.toString()
+            }
+            sceneObj.sceneSluglines.push(sluglineObjelse);
+          }
+          this.finalContent.push(sceneObj);
+        }
+      }
+      // Asci numbering Content
+      else if(localStorage.getItem("documentType") == "0" || !localStorage.getItem("documentType")){
+        // alert(2)
+        if(this.sceneList[j]){
+          var sceneChange = {
+            sceneNos : this.sceneList[j].sceneNo,
+            sceneSluglines : []
+          }
           
           if(this.sceneList[j].sceneNo == 1){
             for(var k = 1; k <= this.sceneList[j].Sluglines.length + 1; k++ ){
@@ -85,25 +122,28 @@ export class AddIndexComponent implements OnInit {
           }
           console.log("Perticular scene numbers",sceneChange)
           this.finalContent.push(sceneChange)
-      }else{
-        if(this.sceneList.length != 0){
-          var sceneChange1 = {
-            sceneNos : this.sceneList.length + 1,
-            sceneSluglines : [{value : finalSlugNumber}]
+        }
+        else{
+          if(this.sceneList.length != 0){
+            var sceneChange1 = {
+              sceneNos : this.sceneList.length + 1,
+              sceneSluglines : [{value : finalSlugNumber}]
+            }
+            this.finalContent.push(sceneChange1)
+          }else if(this.sceneList.length == 0){
+            var sceneChange2 = {
+              sceneNos : this.sceneList.length + 1,
+              sceneSluglines : [{value : 1}]
+            }
+            this.finalContent.push(sceneChange2)
           }
-          this.finalContent.push(sceneChange1)
-        }else if(this.sceneList.length == 0){
-          var sceneChange2 = {
-            sceneNos : this.sceneList.length + 1,
-            sceneSluglines : [{value : 1}]
-          }
-          this.finalContent.push(sceneChange2)
         }
       }
     }
     console.log("Printing final testing output",this.finalContent)
 
-    if((this.constSceneNumber == '' || this.constSceneNumber == null || this.constSceneNumber == undefined )&& (this.constSlugNumber == '' || this.constSlugNumber == null || this.constSlugNumber == undefined) && !this.actionType){
+    if(this.actionType == "Up"){
+      // Random Add index
       this.addCard = this.builder.group({
         sceneCardNumber : ['',[Validators.required]],
         sluglineCardNumber : ['',[Validators.required]],
@@ -112,7 +152,9 @@ export class AddIndexComponent implements OnInit {
         sluglineLocations : ['morning',[Validators.required]],
         slugline_Synopsis : ['' , [Validators.required]]
       })
-    }else if(this.constSceneNumber && this.constSlugNumber  && !this.actionType){
+    }else if(this.actionType == "Down"){
+      // Next card add Index
+      console.log("Prinitng scene number",this.constSlugNumber);
       this.addCard = this.builder.group({
         sceneCardNumber : [this.constSceneNumber.toString(),[Validators.required]],
         sluglineCardNumber : [this.constSlugNumber.toString(),[Validators.required]],
@@ -123,6 +165,7 @@ export class AddIndexComponent implements OnInit {
       })
       this.sceneChange();
     }else if( this.actionType == "Edit"){
+      // Edit Index Card
       this.addCard = this.builder.group({
         sceneCardNumber : [this.editSlugline.sceneNo.toString(),[Validators.required]],
         sluglineCardNumber : [this.editSlugline.slugline_heading.numbering.toString(),[Validators.required]],
@@ -235,7 +278,7 @@ export class AddIndexComponent implements OnInit {
 
   }
   sceneChange(){
-    console.log('event',this.addCard.value)
+    console.log('event content data',this.addCard)
     this.finalContent.map(result => {
       if(result.sceneNos == this.addCard.value.sceneCardNumber){
         this.finalSluglineNumbers = result.sceneSluglines

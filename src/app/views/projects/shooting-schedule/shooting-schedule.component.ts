@@ -424,7 +424,8 @@ export class ShootingScheduleComponent implements OnInit {
       if(event.previousContainer.id != event.container.id && this.groupByLocation == false){
         console.log("Prinitng container 1" )
         if(event.previousContainer.id != 'Unassigned' && event.container.id != 'Unassigned'){
-          sluglineNumber1=event.container.data[event.currentIndex];
+          sluglineNumber1 = event.container.data[event.currentIndex];
+          console.log("Printing and slugline number",sluglineNumber1)
           sluglineNumber = sluglineNumber1.slugnumber;
           console.log("Prinitng slugline number",sluglineNumber)
           this.dayChecking(dragScheduleWithOutUnassigned,sluglineNumber,event.previousContainer.id,event.container.id,event.previousIndex,event.currentIndex);
@@ -577,9 +578,9 @@ export class ShootingScheduleComponent implements OnInit {
   projectStatusShootingScedule : any;
   projectSharedType : any;
   projectMenuType: any
-
+  documentType : any;
   ngOnInit() {
-    // this.projectStatusShootingScedule = localStorage.getItem('projectStatus')
+    this.documentType = localStorage.getItem('documentType')
 
     this.projectSharedType = localStorage.getItem('projectType')
     if(this.projectSharedType == 'SharedProject' ){
@@ -754,12 +755,35 @@ export class ShootingScheduleComponent implements OnInit {
                       });
                       // console.log("Printing Slug CharacterIds: ",CharacterIds);
                       // console.log(this.context, this.sequence, this.setting, this.numbering, this.location);
+                      if(localStorage.getItem("documentType") == "0" || !localStorage.getItem("documentType") ){
+                        this.arr[0].shotlist.push( {
+                          sluglineid: this.sluglineid,
+                          sceneno: "SC"+ this.sceneposition,
+                          numbering: this.sceneposition +'.'+ this.numbering, //SL.No
+                          // slugnumber: parseInt(this.numbering),
+                          // sceneNumber : parseInt(this.sceneposition),
+                          slugnumber: this.numbering,
+                          sceneNumber : this.sceneposition,
+                          context: this.context, //I.E
+                          setting: this.setting, //slug line setting
+                          sequence: this.sequence, //D.N
+                          // castid: ["2", "3"],
+                          castid: CharacterIds,
+                          shootlocation: this.location,
+                          pages: this.pages,
+                          esth: "",
+                          flag: "",
+                          scene_id: this.scene_id
+                        });
+                      }else if(localStorage.getItem("documentType") == "1")
                       this.arr[0].shotlist.push( {
                         sluglineid: this.sluglineid,
                         sceneno: "SC"+ this.sceneposition,
-                        numbering: this.sceneposition +'.'+ this.numbering, //SL.No
-                        slugnumber: parseInt(this.numbering),
-                        sceneNumber : parseInt(this.sceneposition),
+                        numbering:  this.numbering, //SL.No
+                        // slugnumber: parseInt(this.numbering),
+                        // sceneNumber : parseInt(this.sceneposition),
+                        slugnumber: this.numbering,
+                        sceneNumber : this.sceneposition,
                         context: this.context, //I.E
                         setting: this.setting, //slug line setting
                         sequence: this.sequence, //D.N
@@ -814,7 +838,12 @@ export class ShootingScheduleComponent implements OnInit {
                         // alert("Priniter")
                         element5.shootlocation = element4.shootlocation;
                         element5.slugnumber = element4.slugnumber;
-                        element5.numbering = element4.sceneNumber + '.' + element4.slugnumber
+                        if(this.documentType == "0" || !this.documentType){
+                          element5.numbering = element4.sceneNumber + '.' + element4.slugnumber
+                        }else if(this.documentType == "1"){
+                          element5.numbering = element4.slugnumber
+
+                        }
                       }
                   });
                 });
@@ -826,7 +855,11 @@ export class ShootingScheduleComponent implements OnInit {
                     if(element4.sluglineid == element6.sluglineid ){
                       element6.shootlocation=element4.shootlocation;
                       element6.slugnumber=element4.slugnumber;
-                      element6.numbering=element4.sceneNumber + '.' + element4.slugnumber;
+                      if(this.documentType == "0" || !this.documentType){
+                        element6.numbering = element4.sceneNumber + '.' + element4.slugnumber;
+                      }else if(this.documentType == "1"){
+                        element6.numbering = element4.slugnumber;
+                      }
                     }
                   });
                 });

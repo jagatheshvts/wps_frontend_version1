@@ -884,7 +884,7 @@ checking = true;
     // alert(JSON.parse(localStorage.getItem('user')).subscription_type)
     var tempSlugNumber = 0;
     if(JSON.parse(localStorage.getItem('user')).subscription_type){
-      if(JSON.parse(localStorage.getItem('user')).subscription_type == "shortfilmMaker"){
+      if(JSON.parse(localStorage.getItem('user')).subscription_type == "Shortflim"){
         if(thisEditor){
           thisEditor.editor.scroll.children.map(data =>{
             if(data.domNode.className == "divblottype_0"){
@@ -985,7 +985,9 @@ checking = true;
         }
         
         this.userChanged = true;
+        // Getting a changes and open popup code start
         this.userChangedContent.emit(this.userChanged);
+        // Getting a changes and open popup code end
         StoryeditorComponent.setCursorPosition(quill.editor, true);
       } else if (thisEditor.event == "selection-change") {
         // alert("selection Change");
@@ -1338,7 +1340,7 @@ checking = true;
               "div_id": divId,
               "class_name": domNodeObject.className,
               "offset_height": parseInt(domNodeObject.offsetHeight) + parseInt(marginHeight),
-              "numbering": currentSluglineNumber,
+              // "numbering": domNodeObject.dataset.sceneslugnumber,
               "content": {
                 "en": domNodeObject.innerHTML.replace(/(<([^>]+)>)/gi, "")
               },
@@ -1353,6 +1355,15 @@ checking = true;
                 "en": sluglineScript ? sluglineScript.exactTime : ""
               }
             };
+            // if(localStorage.getItem("documentType") == "0" || !localStorage.getItem("documentType")){
+            //   tempHeadingTempJson["numbering"] = 
+            // }else 
+            if(localStorage.getItem("documentType") == "0" || !localStorage.getItem("documentType")){
+              tempHeadingTempJson["numbering"] =  currentSluglineNumber;
+            }else if(localStorage.getItem("documentType") == "1"){
+              tempHeadingTempJson["numbering"] = domNodeObject.dataset.sceneslugnumber;
+              tempHeadingTempJson["slugline_numbering"] =  currentSluglineNumber;
+            }
             sluglineOffsetHeight += parseInt(domNodeObject.offsetHeight) + parseInt(marginHeight);
             //domNodeObject.setAttribute("data-scenetitle", currentSceneTitleNumber);
             //// console.log(tempHeadingTempJson);
@@ -1780,7 +1791,7 @@ checking = true;
         var tempSlugNumber = 0;
         quillEditor.editor.scroll.children.map(data =>{
           if(JSON.parse(localStorage.getItem('user')).subscription_type){
-            if(JSON.parse(localStorage.getItem('user')).subscription_type == "shortfilmMaker"){
+            if(JSON.parse(localStorage.getItem('user')).subscription_type == "Shortflim"){
               if(data.domNode.className == "divblottype_0"){
                 if(data.domNode.dataset.slugline >= 14 || tempSlugNumber == 14 ){
                   StoryeditorComponent.popupTypes.BlotTypes.values = StoryeditorComponent.PopupBlotTypesTemp;
@@ -2485,32 +2496,92 @@ checking = true;
 
   static processEmptySluglineNumber = function (_this, next) {
     // // console.log("processEmptySluglineNumber function called==>");
-    var node, i = 0, j = 0, k = 0,
+    var name_s = "false";
+
+
+    if((localStorage.getItem("documentType") && localStorage.getItem("documentType") == "0") || !localStorage.getItem("documentType") ){
+      var node, i = 0, j = 0, k = 0,
+        ch = _this.editor.scroll.children,
+        l = ch && ch.length > 0 ? ch.length : 0;
+      var parentSceneNumber;
+      if (l > 0) {
+        while ((node = (i === 0 ? ch.head : node.next)) && i < l) {
+          if (!node) {
+            break;
+          }
+          var extraSluglineNumber;
+          //// console.log(node);
+          if (StoryeditorComponent.getBlotType(node) === StoryeditorComponent.BlotTypes.slugline.value && parentSceneNumber != "" && parentSceneNumber != undefined) {
+            var s = StoryeditorComponent.getSluglineNumber(node.domNode, node), sn;
+            sn = j + 1;
+            //// console.log("Parent Scene Numbering==>", parentSceneNumber, "Slugline Numbering==>", sn);
+            node.domNode.setAttribute("data-sceneslugnumber", parentSceneNumber + "." + sn);//scene slugline number - 1.1,2.2 - concat scene number and slugline number
+            node.domNode.removeAttribute("data-scenetitle");
+            node.domNode.dataset.sceneslugnumber = parentSceneNumber + "." + sn;
+            if (next(node, s, sn)) {
+              break;
+            }
+            j++;
+          } else if (StoryeditorComponent.getBlotType(node) === StoryeditorComponent.BlotTypes.scenetitle.value) {
+            var s = StoryeditorComponent.getSluglineNumber(node.domNode, node), sn;
+            sn = k + 1;
+            parentSceneNumber = sn;
+            node.domNode.removeAttribute("data-sceneslugnumber");
+            node.domNode.removeAttribute("data-slugline");
+            if (next(node, s, sn)) {
+              break;
+            }
+            k++;
+          }else {
+            node.domNode.removeAttribute("data-scenetitle");
+            node.domNode.removeAttribute("data-sceneslugnumber");
+            node.domNode.removeAttribute("data-slugline");
+          }
+          i++;
+        }
+      }
+    }else if(localStorage.getItem("documentType") == "1"){
+      var node, i = 0, j = 0, k = 0,
       ch = _this.editor.scroll.children,
       l = ch && ch.length > 0 ? ch.length : 0;
     var parentSceneNumber;
+    var numberingContent;
+    var charecterNumbering = 1;
     if (l > 0) {
       while ((node = (i === 0 ? ch.head : node.next)) && i < l) {
         if (!node) {
           break;
         }
-        var extraSluglineNumber;
-        //// console.log(node);
         if (StoryeditorComponent.getBlotType(node) === StoryeditorComponent.BlotTypes.slugline.value && parentSceneNumber != "" && parentSceneNumber != undefined) {
           var s = StoryeditorComponent.getSluglineNumber(node.domNode, node), sn;
           sn = j + 1;
-          //// console.log("Parent Scene Numbering==>", parentSceneNumber, "Slugline Numbering==>", sn);
-          node.domNode.setAttribute("data-sceneslugnumber", parentSceneNumber + "." + sn);//scene slugline number - 1.1,2.2 - concat scene number and slugline number
-          node.domNode.removeAttribute("data-scenetitle");
-          node.domNode.dataset.sceneslugnumber = parentSceneNumber + "." + sn;
+          console.log("Printing j testing",j)
+          if(numberingContent == true){
+            node.domNode.setAttribute("data-sceneslugnumber", parentSceneNumber);//scene slugline number - 1.1,2.2 - concat scene number and slugline number
+            node.domNode.removeAttribute("data-scenetitle");
+            node.domNode.dataset.sceneslugnumber = parentSceneNumber ;
+            numberingContent = false;
+          }else if(numberingContent == false){
+            var character = String.fromCharCode(96 + charecterNumbering);
+            node.domNode.setAttribute("data-sceneslugnumber", parentSceneNumber + character);//scene slugline number - 1.1,2.2 - concat scene number and slugline number
+            node.domNode.removeAttribute("data-scenetitle");
+            node.domNode.dataset.sceneslugnumber = parentSceneNumber + character ;
+            // numberingContent = false;
+            charecterNumbering ++;
+          }
           if (next(node, s, sn)) {
             break;
           }
           j++;
         } else if (StoryeditorComponent.getBlotType(node) === StoryeditorComponent.BlotTypes.scenetitle.value) {
           var s = StoryeditorComponent.getSluglineNumber(node.domNode, node), sn;
+          // a,b,c numbering
+          numberingContent = true;
+          charecterNumbering = 1;
+          // numbering vaeriables end
           sn = k + 1;
           parentSceneNumber = sn;
+          console.log("Scene Log",parentSceneNumber)
           //// console.log("Parent Scene Numbering==>", parentSceneNumber, "Slugline Numbering==>", sn);
           node.domNode.removeAttribute("data-sceneslugnumber");
           node.domNode.removeAttribute("data-slugline");
@@ -2518,38 +2589,14 @@ checking = true;
             break;
           }
           k++;
-        }
-        
-        // else if(StoryeditorComponent.getBlotType(node).value === StoryeditorComponent.BlotTypes.extraslugline.value){
-        //   //// console.log("this is enter a extra slugline ")
-
-        //   //// console.log("This is Extraslugline if condition")
-        //   var s = StoryeditorComponent.getSluglineNumber(node.domNode, node), sn;
-        //   sn = kl + 1;
-        //   var character = String.fromCharCode(64 + sn);
-        //   //// console.log("Parent Scene Numbering==>", parentSceneNumber, "Slugline Numbering==>", sn);
-        //   node.domNode.setAttribute("data-sceneslugnumber", parentSceneNumber + "." + sn);//scene slugline number - 1.1,2.2 - concat scene number and slugline number
-        //   // //// console.log("this is present scene number",parentSceneNumber)
-        //   // //// console.log("this is present Slugline number",sn)
-        //   node.domNode.removeAttribute("data-scenetitle");
-        //   node.domNode.dataset.sceneslugnumber = parentSceneNumber + "." + extraSluglineNumber + "." +character;
-        //   if (next(node, s, sn)) {
-        //     break;
-        //   }
-        //   kl++;
-        // }
-        
-        
-        
-        
-        
-        else {
+        }else {
           node.domNode.removeAttribute("data-scenetitle");
           node.domNode.removeAttribute("data-sceneslugnumber");
           node.domNode.removeAttribute("data-slugline");
         }
         i++;
       }
+    }
     }
   }
   static getSluglineNumber = function (domNode, node) {

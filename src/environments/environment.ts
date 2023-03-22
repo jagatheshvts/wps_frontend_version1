@@ -4,10 +4,15 @@
 
 export const environment = {
   production: false,
-  // apiUrl: 'http://localhost:4000/api', 
+  apiUrl: 'http://localhost:4000/api', 
   wpsEncryptKey: 'wpsang$#@$^@1wps',
-  apiUrl: 'https://fishs.in/api',
+  // apiUrl: 'https://fishs.in/api',
   // apiMySqlUrl: 'https://fishs.in/api/mysql-api',
+  stripeproducts : [
+    { name : 'Short_Film_Meker', value : 1, productId  : "price_1McPQtSBFkzrKraMVOas1EN6"},
+    { name : 'Director', value : 2, productId  : "price_1McPZHSBFkzrKraM8RqRLKjg"},
+    { name : 'Director_Pro', value : 3, productId  : ""}
+]
 };
 
 /*

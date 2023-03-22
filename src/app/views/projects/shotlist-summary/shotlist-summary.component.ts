@@ -117,6 +117,7 @@ export class ShotlistsummaryComponent implements OnInit {
   ChkSlBrk: any;
   ChkShtTk: any;
   ShotDivisionlisttotal: any = [];
+  documentType: string;
 
 
   constructor(
@@ -133,6 +134,7 @@ export class ShotlistsummaryComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
+    this.documentType = localStorage.getItem("documentType");
     this.Activatedroute.paramMap.subscribe(params => {
       // this.project_id = params.get('project_id');
       // this.document_id = params.get('document_id');

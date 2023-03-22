@@ -1,20 +1,20 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { PopupSynopsisComponent } from './popup-synopsis.component';
+import { PaymentSuccessComponent } from './payment-success.component';
 
-describe('PopupSynopsisComponent', () => {
-  let component: PopupSynopsisComponent;
-  let fixture: ComponentFixture<PopupSynopsisComponent>;
+describe('PaymentSuccessComponent', () => {
+  let component: PaymentSuccessComponent;
+  let fixture: ComponentFixture<PaymentSuccessComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ PopupSynopsisComponent ]
+      declarations: [ PaymentSuccessComponent ]
     })
     .compileComponents();
   });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(PopupSynopsisComponent);
+    fixture = TestBed.createComponent(PaymentSuccessComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

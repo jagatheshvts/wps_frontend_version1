@@ -1,7 +1,7 @@
 <div class="module-loader" *ngIf="moduleInnerLoading">
     <div class="spinner spinner-bubble spinner-bubble-primary mr-3"></div>
 </div>
-<div class="container-fluid fixed-position" (scroll)="lazyLoading($event)">
+<div class="container-fluid fixed-position">
     <div class="col-md-12 row">
         <div class="col-md-7 breadcrumb">
             <!-- <h1><a href="{{'../../#/projects/' + project_id + '/documents/' + document_id + '/screenplay'}}" title="">{{document_name}}</a></h1> -->
@@ -15,6 +15,7 @@
             </ul>
         </div>
         <div class="col-md-4 text-right custom-padding">
+            <!-- <button ejs-class="btnclass btn btn-outline-secondary" tooltip tooltip-placement="bottom" class="butcss1" style="margin-right: 10px;" (click)="printToPdf(project_name)">Pdf Download</button> -->
             <button ejs-class="btnclass btn btn-outline-secondary" tooltip tooltip-placement="bottom" class="butcss1" (click)="printToCart('print_script',project_name)">Print Script</button>
         <!-- <input id="open_sfdt" #open_sfdt class="btn btn-outline-secondary m-1" style="position:fixed; left:-100em"
             type="file" (change)="onFileChange($event)" accept=".sfdt" />
@@ -30,8 +31,8 @@
             class="i-Share"></i>
         </button> -->
     
-        <!--       
-        <button class="butcss1 cls" [matMenuTriggerFor]="menu">ooo</button>
+              
+        <!-- <button class="butcss1 cls" [matMenuTriggerFor]="menu">ooo</button>
         <mat-menu #menu="matMenu">
             <button mat-menu-item style="outline: none;" onclick="window.print()">print</button>
             <button mat-menu-item style="outline: none;">Full preview</button>
@@ -42,17 +43,12 @@
         </div>
     </div>
 </div>
-<div class="p-4 screenplayDiv"   >
-    <div class="container" (window:beforeunload)="doBeforeUnload()" >
-        <app-storyeditor *ngIf="loadEditor" [scenesObject]="scenesList" [projectId]="project_id" [documentId]="document_id" [screenplayId]="screenplay_id" [editorContent]="editorContent" [editorContent1]="editor_content" (userChangedContent)="updateUserChanged($event)" (contentChanged)="saveScenes($event)" (fileImportSelected)="fileImportSelected($event)" (revisionclicked)="openrevision($event)"></app-storyeditor>
+<div class="p-4 screenplayDiv" >
+    <div class="container" (window:beforeunload)="doBeforeUnload()">
+        <app-storyeditor *ngIf="loadEditor" [scenesObject]="scenesList" [projectId]="project_id" [documentId]="document_id" [screenplayId]="screenplay_id" [editorContent]="editorContent" (userChangedContent)="updateUserChanged($event)" (contentChanged)="saveScenes($event)" (fileImportSelected)="fileImportSelected($event)" (revisionclicked)="openrevision($event)"></app-storyeditor>
     </div>
-    <div id="print_script" class="hidden" >
+    <!-- <div id="print_script" class="hidden">
         <div class="ql-editor" [(innerHTML)]="editorContent" >
         </div>
-    </div>
+    </div> -->
 </div>
-<!-- LAZY LOADING SCROL EVENT START  -->
-
-<!-- (window:scroll)="lazyLoading($event)" -->
-
-<!-- LAZY LOADING SCROL EVENT END  -->

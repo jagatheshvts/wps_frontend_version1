@@ -10,4 +10,5 @@
     account_type: string;
     subscription_type : string;
     subscription_valid_till : Date;
+    stripe_customer_id : String
 }

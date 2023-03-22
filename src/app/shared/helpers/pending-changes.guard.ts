@@ -11,7 +11,7 @@ export interface ComponentCanDeactivate {
 export class PendingChangesGuard implements CanDeactivate<ComponentCanDeactivate> {
   canDeactivate(component: ComponentCanDeactivate) {
     // if there are no pending changes, just allow deactivation; else confirm first
-    //console.log("PendingChangesGuard called", component.canDeactivate());
+    console.log("PendingChangesGuard called", component);
     if(!component.canDeactivate()){
         return Swal.fire({
             title: 'Are you sure?',

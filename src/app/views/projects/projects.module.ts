@@ -95,10 +95,15 @@ import { InviteUserPopupComponent } from './invite-user/invite-user-popup/invite
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { SubscriptionPopupComponent } from './subscription-popup/subscription-popup.component';
 import { DomSanitizer } from '@angular/platform-browser';
+import { PaymentSuccessComponent } from './payment-success/payment-success.component';
+import { PaymentCancelComponent } from './payment-cancel/payment-cancel.component';
 // import { SceneIndexingComponent } from './scene-indexing/scene-indexing.component';
 //import { MatMomentDateModule } from "@angular/material-moment-adapter";
 // import { BreakdownsummaryComponent } from './breakdownsummary/breakdownsummary.component';
 // import { CeilPipe } from '../../../app/ceil.pipe';
+
+import { PendingChangesGuard } from '@app/shared/helpers/pending-changes.guard';
+
 
 @Pipe({ name: 'safeHtml'})
 export class SafeHtmlPipe implements PipeTransform  {
@@ -118,7 +123,7 @@ export class SafeHtmlPipe implements PipeTransform  {
      ElementsComponent, ProjectModalComponent,
       ProjectdashboardComponent, DocumentsComponent,
       ShotDivisionsComponent, ShotpopupComponent, ElementPopupComponent,
-      BreakdownComponent, ShootingModalComponent, SortPipe, BreakdownsummaryComponent, CrewlistComponent, ShootingPopupComponent, SluglineClonePopupComponent, BudgetPlanningComponent, PlanningPopupComponent, AssignLocationComponent, ShootLocationsComponent, CharactercastComponent, EditCategoryPopoverComponent, ShotlistsummaryComponent, CallsheetComponent, CallsheetTemplateComponent, CallsheetPopupComponent,CallsheetPopupComponentTemp, TempcallsheetComponent, RemoveProjectComponent, SendOtpComponent, CloneDocumentComponent, RoleComponent, AddroleComponent, TakenotesComponent, TakenotesPopupComponent,InviteUserComponent, BusinessSettingsComponent, IndexingComponent, ShotTakesComponent,ImagePopupComponent,DriveImageRemovePopupComponent, CallsheetdateComponent, ScriptnavigationComponent, RenameProjectComponent, AddIndexComponent, IndexingSceneComponent, AddIndexingSceneComponent, InviteUserPopupComponent, SubscriptionPopupComponent, SafeHtmlPipe ],
+      BreakdownComponent, ShootingModalComponent, SortPipe, BreakdownsummaryComponent, CrewlistComponent, ShootingPopupComponent, SluglineClonePopupComponent, BudgetPlanningComponent, PlanningPopupComponent, AssignLocationComponent, ShootLocationsComponent, CharactercastComponent, EditCategoryPopoverComponent, ShotlistsummaryComponent, CallsheetComponent, CallsheetTemplateComponent, CallsheetPopupComponent,CallsheetPopupComponentTemp, TempcallsheetComponent, RemoveProjectComponent, SendOtpComponent, CloneDocumentComponent, RoleComponent, AddroleComponent, TakenotesComponent, TakenotesPopupComponent,InviteUserComponent, BusinessSettingsComponent, IndexingComponent, ShotTakesComponent,ImagePopupComponent,DriveImageRemovePopupComponent, CallsheetdateComponent, ScriptnavigationComponent, RenameProjectComponent, AddIndexComponent, IndexingSceneComponent, AddIndexingSceneComponent, InviteUserPopupComponent, SubscriptionPopupComponent, SafeHtmlPipe, PaymentSuccessComponent, PaymentCancelComponent ],
 
 
   // @NgModule({
@@ -131,7 +136,7 @@ export class SafeHtmlPipe implements PipeTransform  {
   //     ShotDivisionsComponent],
 
   entryComponents: [ProjectModalComponent],
-  providers: [EncrDecrService, SortPipe],
+  providers: [EncrDecrService, SortPipe, PendingChangesGuard],
   imports: [
     ReactiveFormsModule,
     CommonModule,

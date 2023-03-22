@@ -170,7 +170,7 @@ export class BreakdownsummaryComponent implements OnInit {
       color: '#FF223F'
     }
   ];
-
+  documentType : any;
 
   constructor(
     private modalService: NgbModal,
@@ -187,6 +187,7 @@ export class BreakdownsummaryComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
+    this.documentType = localStorage.getItem("documentType");
     this.Activatedroute.paramMap.subscribe(params => { 
       // this.project_id = params.get('project_id'); 
       // this.document_id = params.get('document_id'); 
@@ -275,7 +276,10 @@ export class BreakdownsummaryComponent implements OnInit {
       el.scrollIntoView()
     }
     
-    public setRow(_slugline: number) {
+    public setRow(_slugline) {
+      console.log("Printing slugline numbering",_slugline)
+      console.log("Printing slugline numbering",document.getElementById('#slugline_'+_slugline))
+      console.log("Printing slugline numbering",document.querySelectorAll('#slugline_'+_slugline))
       document.querySelector('#slugline_'+_slugline).scrollIntoView();
       this.selectedIndex = _slugline;
     }

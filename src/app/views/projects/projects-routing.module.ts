@@ -29,6 +29,13 @@ import { SluglineStoryeditorComponent } from './slugline-screenplay/slugline-sto
 import { ShotTakesComponent } from './shot-takes/shot-takes.component';
 import {ScriptnavigationComponent} from './scriptnavigation/scriptnavigation.component'
 import { IndexingSceneComponent } from './indexing-scene/indexing-scene.component';
+import { PaymentSuccessComponent } from './payment-success/payment-success.component';
+import { PaymentCancelComponent } from './payment-cancel/payment-cancel.component';
+
+// Deactive the content
+import { PendingChangesGuard } from '@app/shared/helpers/pending-changes.guard';
+
+
 const screenplayModule = () => import('./screenplay/screenplay.module').then(x => x.ScreenplayModule);
 const screenplayModule1 = () => import('./screenplay_1/screenplay.module').then(x => x.ScreenplayModule);
 
@@ -125,7 +132,7 @@ const routes: Routes = [
     path: 'BusinessSettings', component: BusinessSettingsComponent
   },
   {
-    path: 'indexing', component: IndexingComponent
+    path: 'indexing', component: IndexingComponent, canDeactivate : [PendingChangesGuard]
   },
   {
     path: 'scene-indexing', component: IndexingSceneComponent
@@ -138,6 +145,12 @@ const routes: Routes = [
   },
   {
     path: 'Script', component : ScriptnavigationComponent
+  },
+  {
+    path : 'payment-success', component : PaymentSuccessComponent
+  },
+  {
+    path : 'payment-cancel', component : PaymentCancelComponent
   }
 ];
 

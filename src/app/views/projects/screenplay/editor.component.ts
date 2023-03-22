@@ -288,7 +288,7 @@ export class EditorComponent implements OnInit, AfterViewChecked {
       );
         setTimeout(() => {
           
-          // console.log('editer content',this.editorContent);
+          console.log('editer content',this.editorContent);
         }, 1000);
   }
   updateUserChanged(userChangedContent: boolean) {

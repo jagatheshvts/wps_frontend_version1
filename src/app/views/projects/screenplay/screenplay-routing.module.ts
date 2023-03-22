@@ -6,6 +6,7 @@ import { PendingChangesGuard } from '@app/shared/helpers/pending-changes.guard';
 const routes: Routes = [
   {
     path: '', component: EditorComponent, canDeactivate: [PendingChangesGuard]
+    // path: '', component: EditorComponent
 }
 ];
 

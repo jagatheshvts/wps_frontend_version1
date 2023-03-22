@@ -73,6 +73,7 @@ export class RevisionModalComponent implements OnInit {
   @Input() cursorSelection: any;
 
   ngOnInit(): void {
+    console.log("Printing Div Ids",this.divId)
     const user = this.authService.userValue;
     let businessId = user.id ;
     this.businessId = businessId;
@@ -147,7 +148,10 @@ export class RevisionModalComponent implements OnInit {
         }
       }
     ];
-
+    console.log("Prinitng revition content Details",this.revisionContent);
+    console.log("Printing text",this.selectedcontent);
+    console.log("Printing inside a looping",this.oldSelectedContent);
+    // return false;
     if(this.revisionContent.length > 0) {
       if(this.revisionContent[this.selectedindex].revisionContent == this.selectedcontent){
         //If user selecting content from revision list, update revision id in screenplay collection and update content in editor
@@ -178,7 +182,7 @@ export class RevisionModalComponent implements OnInit {
       }
     } else {
       //No revision list, insert content as new and update new revision id in screenplay collection and update content in editor
-      console.log("New Insert Revision Content:", this.selectedcontent);        
+      console.log("New Insert Revision Content:",this.selectedcontent);      
       console.log("New Insert Second Data",this.sluglineDivList);      
       if(this.oldSelectedContent != this.selectedcontent){
         var sluglineDivList1 = 
@@ -227,10 +231,13 @@ fetchRevision() {
     this.moduleInnerLoading = true;
     // const user = this.authService.userValue;
     // let businessId = user.id;
+    console.log("Printing div Id",this.divId);
+    console.log("Slugline Id",this.sluglineId);
+    console.log("Project Id",this.projectId);
     this.projectService.fetchRevision(this.projectId, this.documentId, this.sluglineId, this.divId)
     .subscribe(
       data => {
-        console.log(data);
+        console.log("Prinitng data via",data);
         if(data.success == true) {
           let count = data.revisionListByDiv.length;
           if(count > 0) {

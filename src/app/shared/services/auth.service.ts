@@ -78,7 +78,8 @@ export class AuthService {
                     token: responseData.token,
                     account_type: responseData.user.account_type,
                     subscription_type : responseData.user.subscription_type,
-                    subscription_valid_till : responseData.user.subscription_valid_till
+                    subscription_valid_till : responseData.user.subscription_valid_till,
+                    stripe_customer_id : responseData.user.stripe_customer_id
                 };
 
                 localStorage.setItem('user', JSON.stringify(sessionUser));

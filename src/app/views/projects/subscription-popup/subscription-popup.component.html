@@ -4,8 +4,51 @@
 </div>
 <div class="modal-body" style="border: none;">
     <div class="container ">
-        <div class="row">
-            <div class="col-md-3 ">
+        <div class="row conent_subscription ">
+            <!-- *ngFor="let cardDetails of subscriptionCardDetails" -->
+            <!-- {{cardDetails.subscription_type}} -->
+            <!-- <div class="col-md-3 " >
+                <div class="card" >
+                    <div class="body_content_style">
+                        <div>
+                            <div class="body_style_content">
+                                <h3 class="subscribe_heading">Director</h3>
+                                <h4 class="center_extra_content amount_size"><sup class="subscription_sub">₹</sup>0<span class="month_content"> / month</span></h4>
+                                <ul class="content center_extra_content">
+                                    <li class="padding_li_content">1 Project 2 Document</li>
+                                    <li class="padding_li_content">14 Sluglines</li>
+                                </ul>
+                            </div>
+                            <div class="modal-footer justify-content-center footer_border_remove">
+                                <div class="btn-wrap">
+                                    <button  class="btn-buy" (click)="paymentMethod(1)">Buy now</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div> -->
+            <div class="col-md-3" *ngFor="let cardDetails of subscriptionCardDetails">
+                <div class="card">
+                    <div class="body_content_style headingContent">
+                        <div>
+                            <h3 class="firstContent_sub" >{{cardDetails.subscription_type}}</h3>
+                            <h5 class="color_subscrition">{{cardDetails.subscribe_description}}</h5>
+                        </div>
+                        <h4 class="center_extra_content amount_size"><sup class="subscription_sub">₹</sup>{{cardDetails.price_amount}}<span class="month_content"> / month</span></h4>
+                        <button  class="butcss1 button_subscribe" (click)="paymentMethod(cardDetails.value)">Subscribe</button>
+                        <div class="description_content">
+                            <li *ngIf="cardDetails.subscription_type == 'ShortFilm Maker'">{{cardDetails.projectDetails.project}} Project {{cardDetails.projectDetails.document}} Document</li>
+                            <li *ngIf="cardDetails.subscription_type != 'ShortFilm Maker'">{{cardDetails.projectDetails.project}} projects {{cardDetails.projectDetails.document}} Documents</li>
+                            <li >{{cardDetails.projectDetails.slugline}} Sluglines</li>
+                            <li >Shotlist & Shooting-schedules</li>
+                        </div>
+                        <!-- <ul class=" ">
+                        </ul> -->
+                    </div>
+                </div>
+            </div>
+            <!-- <div class="col-md-3 ">
                 <div class="card">
                     <div class="body_content_style">
                         <div>
@@ -19,7 +62,7 @@
                             </div>
                             <div class="modal-footer justify-content-center footer_border_remove">
                                 <div class="btn-wrap">
-                                    <button  class="btn-buy" (click)="paymentMethod()">Buy now</button>
+                                    <button  class="btn-buy" (click)="paymentMethod(1)">Buy now</button>
                                 </div>
                             </div>
                         </div>
@@ -36,12 +79,11 @@
                                 <ul class="content center_extra_content">
                                     <li class="padding_li_content">3 Project </li>
                                     <li class="padding_li_content">3 Document per Project</li>
-                                    <!-- <li class="padding_li_content">3 Slugline Allow Breakdowns</li> -->
                                 </ul>
                             </div>
                             <div class="modal-footer justify-content-center footer_border_remove">
                                 <div class="btn-wrap">
-                                    <button  class="btn-buy" (click)="paymentMethod()">Buy now</button>
+                                    <button  class="btn-buy" (click)="paymentMethod(2)">Buy now</button>
                                 </div>
                             </div>
                         </div>
@@ -64,7 +106,7 @@
                             </div>
                             <div class="modal-footer justify-content-center footer_border_remove">
                                 <div class="btn-wrap">
-                                    <button  class="btn-buy" (click)="paymentMethod()">Buy now</button>
+                                    <button  class="btn-buy" (click)="paymentMethod(3)">Buy now</button>
                                 </div>
                             </div>
                         </div>
@@ -84,13 +126,15 @@
                             </div>
                             <div class="modal-footer justify-content-center footer_border_remove">
                                 <div class="btn-wrap">
-                                    <button  class="btn-buy" (click)="paymentMethod()">Buy now</button>
+                                    <button  class="btn-buy" (click)="paymentMethod('2000')">Buy now</button>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
+            </div> -->
         </div>
     </div>
 </div>
+
+<!-- <button  class="btn-buy" (click)="upgrade()">Buy now</button> -->

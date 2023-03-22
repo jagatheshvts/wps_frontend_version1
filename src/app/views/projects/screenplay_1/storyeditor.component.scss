@@ -5,13 +5,30 @@
   box-shadow: none;
   font-size: 22px;
   padding: 5px 0px;
+  // content: 'Action';
+}
+:host ::ng-deep .ql-container.ql-snow {
+  border-color: #eee;
+  background: #FFFFFF;
+  border: 0px;
+  width: 596px;
 }
 :host ::ng-deep #toolbar .buttonCustomClass:hover {
-border-bottom: 4px solid #0095fc;
+  // content: 'Action';
+  border-bottom: 4px solid #0095fc;
+}
+:host ::ng-deep #toolbar .buttonCustomClass:hover:disabled {
+  // content: 'Action';
+  border-bottom: 4px solid grey;
+  color: grey !important;
 }
 
 :host ::ng-deep #toolbar .ql-active {
     border-bottom: 4px solid #0095fc;
+}
+:host ::ng-deep #toolbar .ql-active:disabled {
+    border-bottom: 4px solid grey;
+    color: grey !important;
 }
 
 .fontimg:hover{
@@ -26,7 +43,7 @@ border-bottom: 4px solid #0095fc;
     margin-top: 20px;
     margin-bottom: 20px;
     position: relative;
-    overflow-x: hidden;
+    // overflow-x: hidden !important;
     height: auto;
     max-height: 200px;
 }
@@ -113,7 +130,11 @@ border-bottom: 4px solid #0095fc;
     color: #cacaca !important;
     float: right !important;
 }
-
+// .ql-mention-list-item.selected{
+//   background-color: #0877c3 !important;
+// } 
+// .selected{
+// }
 .checkicon{
   // color: #ffffff;
   // background-color: #21de15;
@@ -190,10 +211,6 @@ border-bottom: 4px solid #0095fc;
   font-size: 30px !important;
 }
 
-.Sl_ms{
-  overflow-y: scroll !important;
-}
-
  .screenplayContentDiv_1 {
   // padding-top: 48px !important;
   padding-top: 10px !important;
@@ -214,4 +231,20 @@ border-bottom: 4px solid #0095fc;
 
 :host ::ng-deep .ql-container.ql-snow {
   width: 596px !important;
+}
+
+@media (max-width : 1024px){
+  .ql-editor{
+    box-sizing: border-box;
+    line-height: 1.42;
+    height: 100%;
+    outline: none;
+    overflow-y: auto;
+    padding: 12px 130px;
+    tab-size: 4;
+    -moz-tab-size: 4;
+    /* text-align: left; */
+    white-space: pre-wrap;
+    word-wrap: break-word;
+  }
 }

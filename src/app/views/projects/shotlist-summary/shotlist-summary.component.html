@@ -115,7 +115,8 @@
 
                     <div class="row slugline-info indent-both" *ngIf="sceneInfo">
                         <div class="col-md-1 col-print-1 padding-10 text-center" style="background-color: aquamarine; ">
-                            <h1 class="no-margin-bottom">{{scenes.scene_heading.numbering}}.{{slugline.slugline_heading.numbering}}</h1>
+                            <h1 *ngIf="documentType == '0' || !documentType "  class="no-margin-bottom">{{scenes.scene_heading.numbering}}.{{slugline.slugline_heading.numbering}}</h1>
+                            <h1 *ngIf="documentType == '1' " class="no-margin-bottom">{{slugline.slugline_heading.numbering}}</h1>
                         </div>
                         <div class="col-md-10 col-print-10">
                             <div class="row m-t-10">
@@ -400,7 +401,8 @@
 
                   <div class="row slugline-info indent-both" *ngIf="sceneInfo">
                       <div class="col-md-1 col-print-1 padding-10 text-center" style="background-color: aquamarine; ">
-                          <h1 class="no-margin-bottom">{{scene.scene_heading.numbering}}.{{slugline.slugline_heading.numbering}}</h1>
+                          <h1 *ngIf="documentType == '0' || !documentType " class="no-margin-bottom">{{scene.scene_heading.numbering}}.{{slugline.slugline_heading.numbering}}</h1>
+                          <h1 *ngIf="documentType == '1'" class="no-margin-bottom">{{slugline.slugline_heading.numbering}}</h1>
                       </div>
                       <div class="col-md-10 col-print-10">
                           <div class="row m-t-10">
@@ -458,8 +460,11 @@
                               <mat-checkbox class="example-margin no-margin-bottom" [(ngModel)]="slugline.checked" (click)="shareSlugline(slugline.slugline_heading.numbering,i,$event.checked)" >
                               </mat-checkbox>
                           </td>
-                          <td align="center" id="sluglinelist-number" style="width: 12%;">
+                          <td *ngIf="documentType == '0' || !documentType " align="center" id="sluglinelist-number" style="width: 12%;">
                                   {{scene.scene_heading.numbering}}.{{slugline.slugline_heading.numbering}}
+                          </td>
+                          <td *ngIf="documentType == '1'" align="center" id="sluglinelist-number" style="width: 12%;">
+                                  {{slugline.slugline_heading.numbering}}
                           </td>
 
                           <td   id="sluglinelist-info">

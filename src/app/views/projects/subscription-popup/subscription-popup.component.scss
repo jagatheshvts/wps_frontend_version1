@@ -15,22 +15,13 @@
   text-align: center;
 }
 
-.btn-buy {
-  background: none;
-  border: 1px solid #3e424e;
-  color: #3e424e;
-  display: inline-block;
-  padding: 8px 35px 10px 35px;
-  border-radius: 4px;
-  transition: none;
-  font-size: 14px;
-  font-family: "Roboto", sans-serif;
-  transition: 0.3s;
+.button_subscribe{
+  width: 100% !important;
 }
-.btn-buy:hover {
-  background: #3e424e;
-  color: #d4e34a;
-}
+// .btn-buy:hover {
+//   background: #3e424e;
+//   color: #d4e34a;
+// }
 
 .box {
   padding: 20px;
@@ -81,6 +72,8 @@
 
 .body_content_style{
   overflow: hidden !important;
+  display: grid;
+  gap: 30px;
 }
 
 
@@ -107,10 +100,14 @@
   border-radius: 6px 6px 0px 0px !important;
 
 }
+.headingContent{
+  padding: 15px 15px 15px 15px !important;
+  // text-align: center !important;
+}
 
 .center_extra_content{
-  list-style: none;
-  text-align: center !important;
+  // list-style: none;
+  // text-align: center !important;
 }
 
 .overflow_content{
@@ -126,9 +123,10 @@
 
 
 .amount_size{
-  color: #1d76fc !important;
+  // color: #1d76fc !important;
+  font-weight: 700 !important;
   font-size: 36px !important;
-  margin: 25px 0px 20px 0px !important;
+  // margin: 25px 0px 20px 0px !important;
 }
 
 .month_content{
@@ -142,3 +140,60 @@
   padding-bottom: 15px;
 }
 //     font-family: "Nunito", sans-serif !important;
+
+
+//  ul li:before {
+//   content: '✓';
+// }
+// content: '✓';
+
+.description_content{
+  display: grid !important;
+  gap: 8px !important;
+  
+  overflow-y: scroll !important;
+  min-height: 120px !important;
+  max-height: 120px !important;
+
+}
+
+
+.description_content > li{
+  list-style-type: disclosure-closed !important;
+}
+
+.firstContent_sub{
+  margin: 0px;
+  font-weight: 600 !important;
+}
+
+.color_subscrition{
+  color: grey !important;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+  box-shadow: inset 0 0 5px #cac8c8; 
+  border-radius: 10px;
+}
+ 
+/* Handle */
+::-webkit-scrollbar-thumb {
+  background: #cac8c8; 
+  border-radius: 10px;
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+  background: #cac8c8; 
+}
+
+.conent_subscription{
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-evenly !important;
+}

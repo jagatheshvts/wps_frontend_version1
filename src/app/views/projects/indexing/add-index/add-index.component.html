@@ -18,7 +18,7 @@
                             <div class="col-md-7 ">
                                 <mat-form-field class="" >
                                     <mat-label>Select an Scene number</mat-label>
-                                    <mat-select  (ngModelChange)="sceneChange()" formControlName="sceneCardNumber">
+                                    <mat-select  (selectionChange)="sceneChange()" formControlName="sceneCardNumber">
                                     <mat-option *ngFor="let number of finalContent" value="{{number.sceneNos}}">{{number.sceneNos}}</mat-option>
                                     </mat-select>
                                 </mat-form-field>
@@ -125,4 +125,11 @@
 <!-- <div class="modal-footer justify-content-center" style="border: none;">
     <button type="button" class="btn btn-secondary cancel" data-dismiss="modal" (click)="close_popup()">Cancel</button>
     <button type="button" class="btn color_button" (click)="delete_document()">Add</button>
+</div> -->
+
+<!-- <div class="container">
+    <div class="ring"></div>
+    <div class="ring"></div>
+    <div class="ring"></div>
+    <p>Loading...</p>
 </div> -->

@@ -26,6 +26,11 @@ import {
 import { SatPopoverModule } from '@ncstate/sat-popover';
 // import { CallsheetComponent } from './callsheet.component';
 
+
+// import Stripe
+
+import { NgxStripeModule } from 'ngx-stripe'
+// import { NgxStripeModule }
 @NgModule({
   declarations: [
     AppComponent
@@ -48,7 +53,11 @@ import { SatPopoverModule } from '@ncstate/sat-popover';
       libraries: ['places'],
       // apiVersion: 'quarterly'
     }),
-    SatPopoverModule
+    SatPopoverModule,
+    // Testing Acoount
+    // NgxStripeModule.forRoot('pk_test_51MOacLSI39OfmRE65qOu7DHHfA4bwLVF5lOZoBtWh7EvqOvprW8XiG6JIF3Wn9xKRavOt989Z7wMqOm1AWtJsL3400Qb7IkSI5')
+    // Live Account
+    NgxStripeModule.forRoot('pk_test_51McObcSBFkzrKraMsciTewB6dTg0Ri5g29J5ulBn16ZBmwBrDfs3G6Uvd2AJxSGjtbCOTCfRPpwj1l603ynyleXi00Shdssx8z')
   ],
   
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
