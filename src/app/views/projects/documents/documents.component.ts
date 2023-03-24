@@ -48,7 +48,7 @@ export class DocumentsComponent implements OnInit {
   userDetails: any;
   firstFormGroup: FormGroup;
   secondFormGroup: FormGroup;
-  data_ddh : any; 
+  data : any; 
   data_ddf : any; 
 
   constructor(
