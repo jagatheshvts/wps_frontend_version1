@@ -1777,16 +1777,6 @@ checking = true;
       nextBlot = null,
       removeExtraPar = !suffix || suffix && suffix.trim() === '',
       popupType;
-      // console.log("getting data formet",format)
-      // console.log("on key enter second function",isEmpty)
-      // console.log("on key enter second function",currentBlot)
-      // // console.log("on key enter second function",context)
-
-      //// console.log(range);
-      //// console.log(context);
-
-      // console.log("getting a quill editor",quillEditor.editor.scroll.children)
-      // console.log("getting a quill editor",quillEditor)
       this.checkingSluglineStatus = false;
         var tempSlugNumber = 0;
         quillEditor.editor.scroll.children.map(data =>{
@@ -1848,8 +1838,8 @@ checking = true;
 
             case StoryeditorComponent.BlotTypes.scenetitle.name:
               // alert(123)
-              nextBlot = StoryeditorComponent.BlotTypes["sc-synopsis"].name;
-              // popupType = StoryeditorComponent.popupTypes.SluglineType.name;
+              nextBlot = StoryeditorComponent.BlotTypes.slugline.name;
+              popupType = StoryeditorComponent.popupTypes.SluglineType.name;
               // console.log("Printing nexblotr",nextBlot,"Slugline type value",popupType)
               break;
 

@@ -53,7 +53,7 @@ export class AddIndexComponent implements OnInit {
                 slugline_value = this.sceneList[j].Sluglines[l].slugline_heading.numbering
               }else{
   
-                slugline_value = String.fromCharCode(96 + l)
+                slugline_value = this.sceneList[j].sceneNo + String.fromCharCode(96 + l)
               }
               var sluglineObj = {
                 value : slugline_value

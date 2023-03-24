@@ -718,7 +718,7 @@ export class IndexingComponent implements OnInit {
       }else if(localStorage.getItem("documentType") == "1"){
         if(this.sluglinesList.length != 0){
           var slugline_count = this.tempSceneCountData.find( x => x.sceneNo.toString() === this.sluglinesList[this.sluglinesList.length - 1].sceneNo).Sluglines.length;
-          constSlugNumber = this.sluglinesList[this.sluglinesList.length - 1].sceneNo + "." + String.fromCharCode(96 + slugline_count);
+          constSlugNumber = this.sluglinesList[this.sluglinesList.length - 1].sceneNo + String.fromCharCode(96 + slugline_count);
           constSceneNumber = +this.sluglinesList[this.sluglinesList.length - 1].sceneNo ;
         }else if(this.sluglinesList.length == 0){
           constSlugNumber = 1;
@@ -1070,7 +1070,7 @@ export class IndexingComponent implements OnInit {
                     this.sluglinesList[i].slugline_heading.numbering = v.sceneNo;
                     asci_numbering = false; 
                   }else{
-                    this.sluglinesList[i].slugline_heading.numbering =  v.sceneNo + '.' + String.fromCharCode(96 + asci_numbering_count)
+                    this.sluglinesList[i].slugline_heading.numbering =  v.sceneNo + String.fromCharCode(96 + asci_numbering_count)
                     asci_numbering_count ++;
                   } 
                 }
