@@ -49,6 +49,7 @@ export class DocumentsComponent implements OnInit {
   firstFormGroup: FormGroup;
   secondFormGroup: FormGroup;
   data_dds : any; 
+  data_ddf : any; 
 
   constructor(
     private formBuilder: FormBuilder,
