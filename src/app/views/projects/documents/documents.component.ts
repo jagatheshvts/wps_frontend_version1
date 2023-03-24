@@ -328,6 +328,7 @@ export class DocumentsComponent implements OnInit {
 
   closeResult = '';
 
+  
   open(documentId) {
     // alert(documentId)
     const shareProject = this.modalService.open(InviteUserPopupComponent, { ariaLabelledBy: 'modal-basic-title', size: "lg", backdrop: 'static' });
