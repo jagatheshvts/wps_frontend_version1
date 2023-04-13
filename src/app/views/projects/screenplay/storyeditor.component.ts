@@ -13,7 +13,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { RevisionModalComponent } from './revision-modal/revision-modal.component';
 import { EditorComponent } from './editor.component';
 // Pdf Viewer
-import * as pdfjsLib from 'pdfjs-dist';
+// import * as pdfjsLib from 'pdfjs-dist';
 // import pdfjsLib from 'pdfjs-dist/build/pdf.js?raw';
 // import { Observable } from 'rxjs/Observable';
 import { interval } from 'rxjs';
@@ -3528,10 +3528,10 @@ checking = true;
         // return;
       }else if(this.file.name.substr(this.file.name.lastIndexOf('.')) === '.pdf'){
         var pdfUrl = 'https://example.com/example.pdf';
-        pdfjsLib.getDocument(pdfUrl).promise.then((pdf) => {
+        // pdfjsLib.getDocument(pdfUrl).promise.then((pdf) => {
 
 
-        })
+        // })
         var fileData = [];
         let fileReader: FileReader = new FileReader();
         // pdfjsLib.
