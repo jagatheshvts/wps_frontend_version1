@@ -12,7 +12,9 @@ import 'quill-mention';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { RevisionModalComponent } from './revision-modal/revision-modal.component';
 import { EditorComponent } from './editor.component';
-
+// Pdf Viewer
+import * as pdfjsLib from 'pdfjs-dist';
+// import pdfjsLib from 'pdfjs-dist/build/pdf.js?raw';
 // import { Observable } from 'rxjs/Observable';
 import { interval } from 'rxjs';
 
@@ -1584,8 +1586,8 @@ checking = true;
     //// console.log("DB Scene Object", this.scenesObject);
     //// console.log("Generated Scene Object", this.generatedSceneJsonObject);
     //// console.log(JSON.stringify(this.generatedSceneJsonObject));
-    // // console.log("this is final output",this.generatedSceneJsonObject)
-    // return false;
+    console.log("this is final output", this.EncryptService.get(environment.wpsEncryptKey,this.generatedSceneJsonObject[0].scene_body[0].slugline_breakdown_htmlcontent) )
+    return false;
     this.contentChanged.emit(this.generatedSceneJsonObject);
   }
 
@@ -2537,6 +2539,9 @@ checking = true;
     var parentSceneNumber;
     var numberingContent;
     var charecterNumbering = 1;
+    var colapseNumbering = false;
+    var subcharecterContent = 1;
+
     if (l > 0) {
       while ((node = (i === 0 ? ch.head : node.next)) && i < l) {
         if (!node) {
@@ -2552,12 +2557,27 @@ checking = true;
             node.domNode.dataset.sceneslugnumber = parentSceneNumber ;
             numberingContent = false;
           }else if(numberingContent == false){
+            if(charecterNumbering > 26){
+              charecterNumbering = 1;
+              colapseNumbering = true;
+            }
             var character = String.fromCharCode(96 + charecterNumbering);
-            node.domNode.setAttribute("data-sceneslugnumber", parentSceneNumber + character);//scene slugline number - 1.1,2.2 - concat scene number and slugline number
+            if(colapseNumbering){
+              if(subcharecterContent > 26){
+                subcharecterContent = 1;
+                charecterNumbering ++ ;
+              }
+              var subCharecter = String.fromCharCode(96 + subcharecterContent);
+              node.domNode.setAttribute("data-sceneslugnumber", parentSceneNumber + character + subCharecter);//scene slugline number - 1.1,2.2 - concat scene number and slugline number
+              node.domNode.dataset.sceneslugnumber = parentSceneNumber + character + subCharecter;
+              subcharecterContent ++;
+            }else if(!colapseNumbering){
+              node.domNode.setAttribute("data-sceneslugnumber", parentSceneNumber + character);//scene slugline number - 1.1,2.2 - concat scene number and slugline number
+              node.domNode.dataset.sceneslugnumber = parentSceneNumber + character ;
+              charecterNumbering ++;
+            }
             node.domNode.removeAttribute("data-scenetitle");
-            node.domNode.dataset.sceneslugnumber = parentSceneNumber + character ;
             // numberingContent = false;
-            charecterNumbering ++;
           }
           if (next(node, s, sn)) {
             break;
@@ -3455,49 +3475,81 @@ checking = true;
     var ImportJson = "";
     if (e.target.files[0]) {
       this.file = e.target.files[0];
-      // // console.log("Priting ytarget files",this.file)
+      console.log("Priting ytarget files",this.file)
       if (this.file.name.substr(this.file.name.lastIndexOf('.')) === '.fdx') {
 
         let fileReader: FileReader = new FileReader();
-        // // console.log("Prinring file reader",this.file)
         fileReader.readAsText(this.file);
         fileReader.onload = (e: any) => {
           this.arrayBuffer = fileReader.result;
-          // // console.log("data 1",e)
-          // // console.log("data 2",this.arrayBuffer)
+          //* THIS CODE DID NOT WORKING OTHER LANGUVAGE TEXTS SO COMMENDED BY HARI *//
+              // ALSO CHANGE readAsArrayBuffer() TO readAsText() 
 
-          // THIS CODE DID NOT WORKING OTHER LANGUVAGE TEXTS SO COMMENDED BY HARI
-            // ALSO CHANGE readAsArrayBuffer() TO readAsText() 
-
-          // var data = new Uint8Array(this.arrayBuffer);
-          // // console.log("Printing data result",data)
-          // var arr = new Array();
-          // for (var i = 0; i != data.length; ++i) arr[i] = String.fromCharCode(data[i]); // console.log("Printing charecter cod",String.fromCharCode(data[i]));
-          // // console.log("Printing formcharecter",arr)
-          // // console.log("Printing charecter code",String.fromCharCode(data[0]))
-          // var bstr = arr.join("");
-          // // console.log("Printing formcharecter bstr",bstr)
+            // var data = new Uint8Array(this.arrayBuffer);
+            // // console.log("Printing data result",data)
+            // var arr = new Array();
+            // for (var i = 0; i != data.length; ++i) arr[i] = String.fromCharCode(data[i]); // console.log("Printing charecter cod",String.fromCharCode(data[i]));
+            // // console.log("Printing formcharecter",arr)
+            // // console.log("Printing charecter code",String.fromCharCode(data[0]))
+            // var bstr = arr.join("");
+            // // console.log("Printing formcharecter bstr",bstr)
 
 
-          // let xml = bstr;
-          // // console.log("pritning parsee string",parseString)
-          // // console.log("pritning xml",xml)
+            // let xml = bstr;
+            // // console.log("pritning parsee string",parseString)
+            // // console.log("pritning xml",xml)
 
-          // OLD CODE ENDS BY HARI
-          
+          //* OLD CODE ENDS BY HARI *//
           let parseString = require('xml2js').parseString;
-
+          console.log("Printingh commmende dline s",this.arrayBuffer)
+          console.log("Printingh commmende dline s",parseString)
           parseString(this.arrayBuffer, function (err, result) {
+            console.log("Prinitng result data",result)
             var data = JSON.stringify(result);
-            // // console.log('JSON.stringify(result)',JSON.stringify(result));
             ImportJson = result;
           });
-          // // console.log("Printing import json data",ImportJson)
-          this.EditorComponent.BindImportData(ImportJson);
+          console.log("Printing import json data",ImportJson)
+          // return
+          this.EditorComponent.BindImportData(ImportJson, "0");
         };
       }
+      else if(this.file.name.substr(this.file.name.lastIndexOf('.')) === '.fountain' ||  this.file.name.substr(this.file.name.lastIndexOf('.')) === '.txt'){
+        // alert("Enter")
+        var fileData = [];
+        let fileReader: FileReader = new FileReader();
+        fileReader.readAsText(this.file);
+        fileReader.onload = (e: any) => {
+          this.arrayBuffer = fileReader.result;
+          fileData.push(this.arrayBuffer.split("\n"))
+          // this.EditorComponent.BindImportData(ImportJson, "0");
+          // console.log("Printing file data after split",this.arrayBuffer)
+          this.EditorComponent.BindImportData(fileData[0], "1");
+        };
+        // return;
+      }else if(this.file.name.substr(this.file.name.lastIndexOf('.')) === '.pdf'){
+        var pdfUrl = 'https://example.com/example.pdf';
+        pdfjsLib.getDocument(pdfUrl).promise.then((pdf) => {
+
+
+        })
+        var fileData = [];
+        let fileReader: FileReader = new FileReader();
+        // pdfjsLib.
+      
+        // fileReader.readAsText(this.file);
+        // fileReader.onload = (e: any) => {
+        //   this.arrayBuffer = fileReader.result;
+        //   // fileData.push(this.arrayBuffer.split("\n"))
+        //   console.log("Printing reading file",this.arrayBuffer);
+        //   return;
+        //   // this.EditorComponent.BindImportData(ImportJson, "0");
+        //   // console.log("Printing file data after split",this.arrayBuffer)
+        //   this.EditorComponent.BindImportData(fileData[0], "1");
+        // };
+        
+      }
       else {
-        alert("please select .fdx format only");
+        alert("please select .fdx (or).txt (or) .fountain format only");
       }
     }
 

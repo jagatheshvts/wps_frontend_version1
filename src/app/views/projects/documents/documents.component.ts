@@ -219,7 +219,7 @@ export class DocumentsComponent implements OnInit {
 
               // SHOW CREATE DOCUMENT POPUP ON-LOAD IF NO DOCUMENT IS AVAILABLE
 
-              if (this.userDetails.id == "62f60376763dc0425a13d79d" || this.userDetails.id == "5fe438c9574a574c5734a07b" || this.userDetails.id == "603cde7c64100e0a2c3b704f") {
+              if (this.userDetails.id == "62f60376763dc0425a13d79d" || this.userDetails.id == "5fe438c9574a574c5734a07b" || this.userDetails.id == "603cde7c64100e0a2c3b704f" || this.userDetails.id == "63b26b0a0d0ebe6a39aba51d") {
                 this.modalReference = this.modalService.open(this.templateTest, { ariaLabelledBy: 'modal-basic-title', size: "xl" });
                 // shareProject.componentInstance.documentId = documentId
                 // return
@@ -351,7 +351,7 @@ export class DocumentsComponent implements OnInit {
   }
   openNewScript(template) {
     // alert(documentId)
-    if (this.userDetails.id == "62f60376763dc0425a13d79d" || this.userDetails.id == "5fe438c9574a574c5734a07b" || this.userDetails.id == "603cde7c64100e0a2c3b704f") {
+    if (this.userDetails.id == "62f60376763dc0425a13d79d" || this.userDetails.id == "5fe438c9574a574c5734a07b" || this.userDetails.id == "603cde7c64100e0a2c3b704f" || this.userDetails.id == "63b26b0a0d0ebe6a39aba51d") {
       // Set the form value because local template
       this.firstFormGroup = this.formBuilder.group({
         sceneType: ['', Validators.required]

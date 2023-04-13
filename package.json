@@ -75,6 +75,7 @@
     "zone.js": "~0.10.3"
   },
   "devDependencies": {
+    "@angular-builders/custom-webpack": "^15.0.0",
     "@angular-devkit/build-angular": "^0.1000.8",
     "@angular/cli": "^10.0.5",
     "@angular/compiler-cli": "^10.0.9",
@@ -91,7 +92,9 @@
     "karma-jasmine": "~3.3.0",
     "karma-jasmine-html-reporter": "^1.5.0",
     "node-sass": "^4.14.1",
+    "pdfjs-dist": "^3.5.141",
     "protractor": "~7.0.0",
+    "raw-loader": "^4.0.2",
     "ts-node": "~8.3.0",
     "tslint": "^6.1.3",
     "typescript": "~3.9.5"

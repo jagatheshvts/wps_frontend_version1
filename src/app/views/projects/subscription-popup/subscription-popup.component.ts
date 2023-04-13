@@ -38,16 +38,16 @@ export class SubscriptionPopupComponent implements OnInit {
     })
   }
   paymentMethod(subscriptionType){
-    var productType = environment.stripeproducts.find(x => x.value === subscriptionType);
-    console.log("Printing productype",productType)
-    // return
-    this.projectService.createSubscription(this.userDetails.stripe_customer_id, productType.productId)
-    .subscribe( data =>{
-      console.log("Priting responce", data)
-    },
-    err =>{
-      console.log("Printing err => ", err)
-    });
+    // var productType = environment.stripeproducts.find(x => x.value === subscriptionType);
+    // console.log("Printing productype",productType)
+    // // return
+    // this.projectService.createSubscription(this.userDetails.stripe_customer_id, productType.productId)
+    // .subscribe( data =>{
+    //   console.log("Priting responce", data)
+    // },
+    // err =>{
+    //   console.log("Printing err => ", err)
+    // });
     
   }
 

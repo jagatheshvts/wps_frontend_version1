@@ -52,9 +52,9 @@ export class AuthService {
         }));
     } */
 
-    login(email, password) {
+    login(email, password, waNumber) {
         // console.log("this is user value from velu",this.userSubject.value);
-        return this.http.post<any>(`${environment.apiUrl}/auth/loginWithOTP`, { email: email, password: password })
+        return this.http.post<any>(`${environment.apiUrl}/auth/loginWithOTP`, { email: email, password: password, watsappNumber : waNumber })
             .pipe(map(responseData => {
                 //console.log(responseData);
                 if(responseData.success) {
@@ -64,9 +64,9 @@ export class AuthService {
             }));
     }
 
-    loginWithOTP(email, password, otp){
+    loginWithOTP(email, password, otp, watsappNumber : string = "0"){
 
-        return this.http.post<any>(`${environment.apiUrl}/auth/loginWithOTP`, { email: email, password: password, otp: otp })
+        return this.http.post<any>(`${environment.apiUrl}/auth/loginWithOTP`, { email: email, password: password, otp: otp, watsappNumber : "9360381411" })
         .pipe(map(responseData => {
             console.log(responseData);
             if(responseData.success) {
@@ -204,5 +204,13 @@ export class AuthService {
             return responce;
         }))
     }
+    loadScript(url: string): void {
+        const script = document.createElement('script');
+        script.src = url;
+        script.onload = () => {
+          console.log(`Loaded script ${url}`);
+        };
+        document.head.appendChild(script);
+      }
 }
 
