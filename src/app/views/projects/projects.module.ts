@@ -103,6 +103,8 @@ import { PaymentCancelComponent } from './payment-cancel/payment-cancel.componen
 // import { CeilPipe } from '../../../app/ceil.pipe';
 
 import { PendingChangesGuard } from '@app/shared/helpers/pending-changes.guard';
+import { BreakdownhistoryComponent } from './breakdown/breakdownhistory/breakdownhistory.component';
+import { BreakdownHistoryComponent } from './breakdown-history/breakdown-history.component';
 
 
 @Pipe({ name: 'safeHtml'})
@@ -123,7 +125,7 @@ export class SafeHtmlPipe implements PipeTransform  {
      ElementsComponent, ProjectModalComponent,
       ProjectdashboardComponent, DocumentsComponent,
       ShotDivisionsComponent, ShotpopupComponent, ElementPopupComponent,
-      BreakdownComponent, ShootingModalComponent, SortPipe, BreakdownsummaryComponent, CrewlistComponent, ShootingPopupComponent, SluglineClonePopupComponent, BudgetPlanningComponent, PlanningPopupComponent, AssignLocationComponent, ShootLocationsComponent, CharactercastComponent, EditCategoryPopoverComponent, ShotlistsummaryComponent, CallsheetComponent, CallsheetTemplateComponent, CallsheetPopupComponent,CallsheetPopupComponentTemp, TempcallsheetComponent, RemoveProjectComponent, SendOtpComponent, CloneDocumentComponent, RoleComponent, AddroleComponent, TakenotesComponent, TakenotesPopupComponent,InviteUserComponent, BusinessSettingsComponent, IndexingComponent, ShotTakesComponent,ImagePopupComponent,DriveImageRemovePopupComponent, CallsheetdateComponent, ScriptnavigationComponent, RenameProjectComponent, AddIndexComponent, IndexingSceneComponent, AddIndexingSceneComponent, InviteUserPopupComponent, SubscriptionPopupComponent, SafeHtmlPipe, PaymentSuccessComponent, PaymentCancelComponent ],
+      BreakdownComponent, ShootingModalComponent, SortPipe, BreakdownsummaryComponent, CrewlistComponent, ShootingPopupComponent, SluglineClonePopupComponent, BudgetPlanningComponent, PlanningPopupComponent, AssignLocationComponent, ShootLocationsComponent, CharactercastComponent, EditCategoryPopoverComponent, ShotlistsummaryComponent, CallsheetComponent, CallsheetTemplateComponent, CallsheetPopupComponent,CallsheetPopupComponentTemp, TempcallsheetComponent, RemoveProjectComponent, SendOtpComponent, CloneDocumentComponent, RoleComponent, AddroleComponent, TakenotesComponent, TakenotesPopupComponent,InviteUserComponent, BusinessSettingsComponent, IndexingComponent, ShotTakesComponent,ImagePopupComponent,DriveImageRemovePopupComponent, CallsheetdateComponent, ScriptnavigationComponent, RenameProjectComponent, AddIndexComponent, IndexingSceneComponent, AddIndexingSceneComponent, InviteUserPopupComponent, SubscriptionPopupComponent, SafeHtmlPipe, PaymentSuccessComponent, PaymentCancelComponent, BreakdownhistoryComponent, BreakdownHistoryComponent ],
 
 
   // @NgModule({

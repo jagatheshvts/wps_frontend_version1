@@ -1,0 +1,101 @@
+
+<div class="modal-header flex-column" style="border: none;">
+    <span class="heading_history">Breakdown <b class="history_heading">History</b></span>
+    <button type="button" class="close" aria-label="Close" (click)="declineDelete()">&times;</button>
+</div>
+<div class="modal-body" style="border: none;">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <mat-accordion>
+                    <ng-container *ngFor="let data of sluglineData">
+                        <mat-expansion-panel hideToggle>
+                          <mat-expansion-panel-header>
+                            <mat-panel-title class="title_history">
+                                {{data.slugline_heading.content.en}}
+                            </mat-panel-title>
+                            <mat-panel-description>
+                                Edited at: <b class="bold_history"> {{data.date | date : "medium"}}</b>
+                            </mat-panel-description>
+                          </mat-expansion-panel-header>
+                          <div class ="col-md-12 row">
+                            <div class="col-md-8">
+                                <div class="screenplayContentDiv sidebar-container">
+                                    <div class="editorDiv" >
+                                        
+                                        <div id = "html-content" class="ql-editor custom-height-editor sceneTaggingSelector scene-wrapper" [(innerHTML)]="data.decrypted_content">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4" style="width: 20%; float: right;">
+                                <div class="row">
+                                    <div appsidebarcontainer="" class="card chat-sidebar-container sidebar-container content Headercss">
+                                        <div class="border-bottom_1">
+                                            <div class="container scene-elementlist">
+                                                <mat-tab-group animationDuration="0ms">
+                                                    <mat-tab label="CHARACTER">
+                                                        <!-- <div class="module-spinner" *ngIf="isCharacterLoaded">
+                                                            <mat-spinner></mat-spinner>
+                                                        </div> -->
+                                                        <ul class="fancy-scrollbar cast" >
+                                                            <li class="castelement" *ngFor = "let cast of data.slugline_characters">
+                                                                
+                                                                {{cast}}
+                                                               
+                                                                <ng-container *ngIf="(this.projectSharedType == 'SharedProject' && this.projectMenuType == 'Write' ) || !this.projectSharedType">
+                                                                </ng-container>
+                                                            </li>
+                                                        </ul>
+                                                    </mat-tab>
+                                                    <div>
+                                                        <mat-tab label="ELEMENTS">
+                                                            <div class="fancy-scrollbar elementlist">
+                                                                  <div *ngFor= "let elementsList of data.slugline_elements; let indxKey = index">
+                                                                    <div *ngFor= "let taggedList of elementsList | keyvalue">
+                                                                            <mat-accordion  *ngIf="taggedList.value.length != 0" (click)="slideup(show)"  >
+                                                                                <mat-expansion-panel >
+                                                                                            <mat-expansion-panel-header  class="mat-expansion-panel-header-breakdown" >
+                                                                                                <mat-panel-title >
+                                                                                                    <ul >
+                                                                                                        {{taggedList.key}}
+                                                                                                    </ul>
+                                                                                                </mat-panel-title>
+                                                                                            </mat-expansion-panel-header>
+                                                                                            <ul class="fancy-scrollbar element">
+                                                                                                <li  *ngFor = "let taggedText of taggedList.value" class="elementlist-inside" style="text-overflow: ellipsis; overflow: hidden; white-space: nowrap;" >
+                                                                                                  
+                                                                                                    <span style="font-size: 20px; padding: 8px;">&bull;</span>
+                                                                                                    <span >{{taggedText}}</span>
+                                                                                                </li>
+                                                                                            </ul>
+                                                                                </mat-expansion-panel>
+                                                                            </mat-accordion>
+                                                                    </div>
+                                                                </div>  
+                                                            </div>
+                                                        </mat-tab>
+                                                    </div>
+                                                </mat-tab-group>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                          </div>
+                        </mat-expansion-panel>
+                    </ng-container>
+                  </mat-accordion>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+  
+   
+   

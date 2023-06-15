@@ -742,6 +742,20 @@ updatebusiness_settings(MainData) {
             return responce
         }))
     }
-
+    // async loadPdf(url: string): Promise<string> {
+    //     const loadingTask = pdfjs.getDocument(url);
+    //     const pdf = await loadingTask.promise;
+    //     const maxPages = pdf.numPages;
+    //     let content = '';
+    
+    //     for (let i = 1; i <= maxPages; i++) {
+    //       const page = await pdf.getPage(i);
+    //       const textContent = await page.getTextContent();
+    //       const pageContent = textContent.items.map(item => item.str).join('');
+    //       content += pageContent;
+    //     }
+    
+    //     return content;
+    //   }
     
 }

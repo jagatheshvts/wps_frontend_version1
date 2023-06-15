@@ -52,44 +52,85 @@ export class AuthService {
         }));
     } */
 
-    login(email, password, waNumber) {
-        // console.log("this is user value from velu",this.userSubject.value);
-        return this.http.post<any>(`${environment.apiUrl}/auth/loginWithOTP`, { email: email, password: password, watsappNumber : waNumber })
-            .pipe(map(responseData => {
-                //console.log(responseData);
-                if(responseData.success) {
-                    return responseData;
-                }                
-                // store user details and jwt token in local storage to keep user logged in between page refreshes
-            }));
-    }
+// Otp less using this code start
 
-    loginWithOTP(email, password, otp, watsappNumber : string = "0"){
+    // login(email, password, waNumber) {
+    //     // console.log("this is user value from velu",this.userSubject.value);
+    //     return this.http.post<any>(`${environment.apiUrl}/auth/loginWithOTP`, { email: email, password: password, watsappNumber : waNumber })
+    //         .pipe(map(responseData => {
+    //             //console.log(responseData);
+    //             if(responseData.success) {
+    //                 return responseData;
+    //             }                
+    //             // store user details and jwt token in local storage to keep user logged in between page refreshes
+    //         }));
+    // }
 
-        return this.http.post<any>(`${environment.apiUrl}/auth/loginWithOTP`, { email: email, password: password, otp: otp, watsappNumber : "9360381411" })
+    // loginWithOTP(email, password, otp, watsappNumber : string = "0"){
+
+    //     return this.http.post<any>(`${environment.apiUrl}/auth/loginWithOTP`, { email: email, password: password, otp: otp, watsappNumber : "9360381411" })
+    //     .pipe(map(responseData => {
+    //         console.log(responseData);
+    //         if(responseData.success) {
+    //             var sessionUser: User = {
+    //                 id: responseData.user._id,
+    //                 first_name: responseData.user.first_name,
+    //                 last_name: responseData.user.last_name,
+    //                 email: responseData.user.email,
+    //                 token: responseData.token,
+    //                 account_type: responseData.user.account_type,
+    //                 subscription_type : responseData.user.subscription_type,
+    //                 subscription_valid_till : responseData.user.subscription_valid_till,
+    //                 stripe_customer_id : responseData.user.stripe_customer_id
+    //             };
+
+    //             localStorage.setItem('user', JSON.stringify(sessionUser));
+    //             this.userSubject.next(sessionUser);
+    //             console.log("this is user value from velu",this.userSubject.value);
+    //             return responseData;
+    //         }
+    //     }));
+    // }
+
+// Otpless code end
+
+login(email, password) {
+    // console.log("this is user value from velu",this.userSubject.value);
+    return this.http.post<any>(`${environment.apiUrl}/auth/loginWithOTP`, { email: email, password: password })
         .pipe(map(responseData => {
-            console.log(responseData);
+            //console.log(responseData);
             if(responseData.success) {
-                var sessionUser: User = {
-                    id: responseData.user._id,
-                    first_name: responseData.user.first_name,
-                    last_name: responseData.user.last_name,
-                    email: responseData.user.email,
-                    token: responseData.token,
-                    account_type: responseData.user.account_type,
-                    subscription_type : responseData.user.subscription_type,
-                    subscription_valid_till : responseData.user.subscription_valid_till,
-                    stripe_customer_id : responseData.user.stripe_customer_id
-                };
-
-                localStorage.setItem('user', JSON.stringify(sessionUser));
-                this.userSubject.next(sessionUser);
-                console.log("this is user value from velu",this.userSubject.value);
                 return responseData;
-            }
+            }                
+            // store user details and jwt token in local storage to keep user logged in between page refreshes
         }));
-    }
+}
 
+loginWithOTP(email, password, otp){
+
+    return this.http.post<any>(`${environment.apiUrl}/auth/loginWithOTP`, { email: email, password: password, otp: otp })
+    .pipe(map(responseData => {
+        console.log(responseData);
+        if(responseData.success) {
+            var sessionUser: User = {
+                id: responseData.user._id,
+                first_name: responseData.user.first_name,
+                last_name: responseData.user.last_name,
+                email: responseData.user.email,
+                token: responseData.token,
+                account_type: responseData.user.account_type,
+                subscription_type : responseData.user.subscription_type,
+                subscription_valid_till : responseData.user.subscription_valid_till,
+                stripe_customer_id : responseData.user.stripe_customer_id
+            };
+
+            localStorage.setItem('user', JSON.stringify(sessionUser));
+            this.userSubject.next(sessionUser);
+            console.log("this is user value from velu",this.userSubject.value);
+            return responseData;
+        }
+    }));
+}
     public getLastAction() {
         return parseInt(localStorage.getItem(STORE_KEY));
     }

@@ -92,7 +92,6 @@
     "karma-jasmine": "~3.3.0",
     "karma-jasmine-html-reporter": "^1.5.0",
     "node-sass": "^4.14.1",
-    "pdfjs-dist": "^3.5.141",
     "protractor": "~7.0.0",
     "raw-loader": "^4.0.2",
     "ts-node": "~8.3.0",

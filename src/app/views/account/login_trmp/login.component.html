@@ -1,0 +1,158 @@
+﻿<!-- <body class="bgcolor_change">  -->
+
+  <!-- <header id="login_Details" class="hed_ing" >
+    <div class="container-fluid " >
+      <div class="row">
+        <div class="col-md-4">
+          <label style="margin: 0 0 16px;">
+              <img  src="../../../assets/img/logo_website.png" class="img-fluid logo1" alt="">
+          </label>
+
+        </div>
+        <div class="col-md-8"></div>
+      </div>
+    </div>
+  </header> -->
+  <header id="login_Details" class="d-flex align-items-center">
+    <div class="container-fluid d-flex align-items-center justify-content-between" >
+
+      <!-- <label> -->
+        <h1>
+          <img  src="../../../assets/img/logo_website.png" (click)="goback()" class="img-fluid logo_Web" alt="">
+        </h1>
+      <!-- </label> -->
+      <!-- Uncomment below if you prefer to use an image logo -->
+      <!-- <a href="index.html" class="logo"><img src="assets/img/logo.png" alt=""></a>-->
+
+      
+
+    </div>
+  </header>
+  <div class="container-fluid bgcolor_change">
+    <!-- <div class="row">
+    <div class="col-md-1"></div>
+
+      <div class="col-md-10"> -->
+
+
+    <div class="row " >
+      <div class="col-md-3">
+        <!-- <div>
+          <img class="logo logo_Web" src="../../../../assets/img/logo_website.png">
+        </div> -->
+      </div>
+      <div class="col-md-7">
+        <div class="card card-layout bgcolor_change_inside">
+
+          <div class="row " style="margin: 0px;">
+            <div class="col-sm-7 left bgcolor_change_inside">
+
+              <div style="font-size: 11px;font-weight: 500;" (click)="goback()">
+                <i class="i-Arrow-Left back"></i>
+                <label>Back To Home screen</label>
+              </div>
+              <div class="centers center_content">
+                <img src="./assets/images/cardimg.png" class="image">
+              </div>
+            </div>
+
+            <div class="col-sm-5 right ">
+              <div class="card fields">
+                <header class="form-header">
+
+                  <!-- <a href="#"><i class="fas fa-arrow-left gray"></i></a> -->
+                </header>
+                <div class="card-body bgcolor_change_inside" [hidden]="!hideOTP">
+
+                  <header class="heading-colour form-header ">
+                    <h2 style="color: #0095fc   !important;font-size: 18px;">Login</h2>
+                  </header>
+
+                  <p>Welcome! Please, fill username and password to sign in into your account.</p>
+
+                  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+                    <div class="form-group">
+                      <!-- <label for="username">Username</label> -->
+                      <input type="text" formControlName="username" class="form-control" placeholder="Email"
+                        [ngClass]="{ 'is-invalid': submitted && f.username.errors }" />
+
+                      <div *ngIf="submitted && f.username.errors" class="invalid-feedback">
+                        <div *ngIf="f.username.errors.required">Username is required</div>
+                        <div *ngIf="f.username.errors.email">Enter valid Email Address</div>
+                      </div>
+                    </div>
+
+                    <div class="form-group">
+                      <!-- <label for="password">Password</label> -->
+                      <input type="password" formControlName="password" class="form-control" placeholder="Password"
+                        [ngClass]="{ 'is-invalid': submitted && f.password.errors }" />
+
+                      <div *ngIf="submitted && f.password.errors" class="invalid-feedback">
+                        <div *ngIf="f.password.errors.required">Password is required</div>
+                      </div><br>
+                    </div>
+
+                    <div class="form-group">
+                      <div class="fbtn">
+                        <a routerLink="../forgotpassword">Forgot password?</a>
+                      </div>
+                      <br>
+                      <div class="btnalign">
+                        <button [disabled]="loading" class="butcss1" style="width: 60%; background-color: #d4e34a ;">
+                          <span *ngIf="loading" class="spinner-border spinner-border-sm mr-1"></span>
+                          Login
+                        </button>
+                      </div>
+
+                    </div>
+                  </form>
+
+                </div>
+
+                <div class="card-body bgcolor_change_inside " [hidden]="hideOTP">
+                  <header class="heading-colour form-header ">
+                    <h2 style="color: #0095fc   !important;font-size: 18px;">Verify OTP</h2>
+                  </header>
+
+                  <p>Please, enter OTP to sign in to your account.</p>
+
+                  <form [formGroup]="otpForm"  (ngSubmit)="onOTPSubmit()">
+                    <div class="form-group">
+                      <!-- <label for="otp">Enter OTP</label> -->
+                      <input type="number" formControlName="otp" class="form-control"  [ngClass]="{ 'is-invalid': otpSubmitted && otpf.otp.errors }" placeholder="Enter OTP"/>  
+                      
+                      <div *ngIf="otpSubmitted && otpf.otp.errors" class="invalid-feedback">
+                        <div *ngIf="otpf.otp.errors.required">OTP is required</div> 
+                      </div>
+
+                    </div>
+
+                    <div class="form-group">    
+                      <div class="resendbtn">
+                      Didn't receive OTP? <a (click)="onSubmit(true)">Resend OTP</a>
+                      </div>       
+                      <div class="btnalign">
+                        <button [disabled]="loading" class="butcss1" style="width: 60%; ">
+                          <span *ngIf="loading" class="spinner-border spinner-border-sm mr-1"></span>
+                          Verify OTP
+                        </button>
+                      </div>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+            <div id="otpless">S</div>
+          </div>
+
+          <div class="col-md-3"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+<!-- </body> -->
+
+<!-- <div class="col-md-1"></div>
+</div>
+</div> -->

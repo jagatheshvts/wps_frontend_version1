@@ -15,6 +15,7 @@ import { environment } from '../../../../environments/environment';
 import { ShootingModalComponent } from '../shootingModal/shooting-modal.component';
 import { AssignLocationComponent } from '../assign-location/assign-location.component';
 import { ProjectService } from '@app/shared/services/project.service';
+import { BreakdownHistoryComponent } from '../breakdown-history/breakdown-history.component';
 // import { AssignlocationService } from '@app/shared/services/assignlocation.service';
 // import { ExcelServicesService } from './services/excel-services.service';  
 import { HttpClient } from '@angular/common/http';  
@@ -815,6 +816,7 @@ export class BreakdownComponent implements OnInit {
   }
 
   public updateSceneLevelElementJson(selectedJson: any) {
+    // console.log("Enter sceen");
     this.moduleInnerLoading = true;
     
     //foo.results.find(item => item.id === 2)
@@ -970,6 +972,7 @@ export class BreakdownComponent implements OnInit {
           }
         }
         selectedSluglineList["breakdown_reset"] = "N";
+       
         //if user changes category in edit mode, selected text will be pushed to new categoryname, remove text from previous category
         if (selectedActionType == "Edit") {
           if (previousElementData.selectedCategory.id !== elements_data.selectedCategory.id) {
@@ -999,7 +1002,9 @@ export class BreakdownComponent implements OnInit {
       }
     }
     
-
+    if(selectedSluglineList["slugline_breakdown_content_changed"]){
+      selectedSluglineList["slugline_breakdown_content_changed"] = false;
+    }
     /************To update Elements in selected slugline level *****************************/
 
     /************To update Elements in scene level *****************************/
@@ -1045,10 +1050,19 @@ export class BreakdownComponent implements OnInit {
     else 
     {
       var elementLength = selectedSceneList["elements"].length;
+      var arrwithsluglineId = [];
+
+      console.log("printing slugline id",this.selectedSlugline)
+      var objwithsluglineId = {
+        sluglineId : this.selectedSlugline.slugline_id,
+        content : selectedElementText
+      };
+      // return;
+      arrwithsluglineId.push(objwithsluglineId)
       if (elementLength == 0) {
         //console.log("selectedJson", selectedJson);
         //console.log("selectedTagCategory", this.selectedTagCategory);
-        var tempObject = { [selectedCategoryName]: [selectedElementText] };
+        var tempObject = { [selectedCategoryName]: arrwithsluglineId };
         selectedSceneList["elements"].push(tempObject);
       } else {
         //console.log(selectedCategoryName);
@@ -1059,12 +1073,12 @@ export class BreakdownComponent implements OnInit {
             //console.log("same element");
             var checkElementTextExist = selectedSceneList["elements"][i][selectedCategoryName].includes(selectedElementText);
             if (!checkElementTextExist) {
-              selectedSceneList["elements"][i][selectedCategoryName].push(selectedElementText);
+              selectedSceneList["elements"][i][selectedCategoryName].push(objwithsluglineId);
             }
           }
         }
         if (!checkElementExist) {
-          var tempObject = { [selectedCategoryName]: [selectedElementText] };
+          var tempObject = { [selectedCategoryName]: arrwithsluglineId };
           selectedSceneList["elements"].push(tempObject);
         }
       }
@@ -1079,7 +1093,7 @@ export class BreakdownComponent implements OnInit {
 
     this.selectedSceneList.htmlcontent = sceneHTML;*/
 
-    console.log("updatedLocalSceneList", selectedSceneList);
+    console.log("updatedLocalSceneList update content", selectedSceneList);
     console.log("html" + selectedSceneList["htmlcontent"]);
     this.selectedSceneList = selectedSceneList;
     //To-do: Update scene level json to DB - Call API
@@ -1294,6 +1308,7 @@ export class BreakdownComponent implements OnInit {
     if (this.popupOpened) {
       return;
     }
+    // return false;
     this.popupOpened = true;
     const modalRef = this.modalService.open(ElementPopupComponent, { ariaLabelledBy: 'modal-basic-title', size: 'sm' });
     modalRef.componentInstance.selectedText = sceneElement.name;
@@ -1930,6 +1945,14 @@ export class BreakdownComponent implements OnInit {
       this.GetSceneInfo(this.slCurrIndex);
      });
     }
+    openHistory_breakdown(selectedline){
+      if(selectedline.slugline_elements_breakdown_edit){
+        const historycomponent = this.modalService.open(BreakdownHistoryComponent, { ariaLabelledBy: 'modal-basic-title', size: 'xl' });
+        historycomponent.componentInstance.sluglineData = selectedline.slugline_elements_breakdown_edit;
+
+        console.log("the details in the selectedline",selectedline)
+        }
+      }
   }
 
 export class NgbdModalBasic {
@@ -1969,6 +1992,7 @@ export class NgbdModalBasic {
       return `with: ${reason}`;
     }
   }
+
 
   
 

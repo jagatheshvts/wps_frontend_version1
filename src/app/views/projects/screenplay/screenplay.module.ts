@@ -10,9 +10,10 @@ import {MatTooltipModule} from '@angular/material/tooltip';
 import { PendingChangesGuard } from '@app/shared/helpers/pending-changes.guard';
 import { RevisionModalComponent } from './revision-modal/revision-modal.component';
 import {MatMenuModule} from '@angular/material/menu';
+import { ConfirmationpopupComponent } from './confirmationpopup/confirmationpopup.component';
 
 @NgModule({
-  declarations: [EditorComponent, StoryeditorComponent, RevisionModalComponent],
+  declarations: [EditorComponent, StoryeditorComponent, RevisionModalComponent, ConfirmationpopupComponent],
   imports: [
     CommonModule,
     FormsModule,

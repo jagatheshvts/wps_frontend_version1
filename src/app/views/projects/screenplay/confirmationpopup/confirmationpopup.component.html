@@ -1,0 +1,14 @@
+<div class="modal-header flex-column" style="border: none;">
+    <div class="icon-box">
+        <span class="material-icons clear delete_popup_window">clear</span>
+    </div>						
+    <h4 class="modal-title w-100 popup_sure" >Are you sure?</h4>	
+    <!-- <button type="button" class="close" aria-label="Close" (click)="declineDelete()">&times;</button> -->
+</div>
+<div class="modal-body" style="border: none;">
+    <p class="cont content_popup_script">This will remove the <b class="fnt_weight">Breakdown</b> and <b class="fnt_weight">Shot Lining?</b> This process cannot be undone.</p>
+</div>
+<div class="modal-footer justify-content-center" style="border: none;">
+    <button type="button" class="btn btn-secondary cancel" data-dismiss="modal" (click)="deleteCharacter(true)">Reject</button>
+    <button type="button" class="btn btn-danger" (click)="deleteCharacter(false)">Accept</button>
+</div>

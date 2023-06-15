@@ -17,6 +17,8 @@ import { EditorComponent } from './editor.component';
 // import pdfjsLib from 'pdfjs-dist/build/pdf.js?raw';
 // import { Observable } from 'rxjs/Observable';
 import { interval } from 'rxjs';
+import { ConfirmationpopupComponent } from './confirmationpopup/confirmationpopup.component';
+// ConfirmationpopupComponent
 
 import {
   NavigationService,
@@ -30,7 +32,7 @@ import { createOfflineCompileUrlResolver, ReturnStatement } from '@angular/compi
 import jsPDF from 'jspdf';
 import { async } from 'rxjs/internal/scheduler/async';
 
-import * as html2pdf from 'html2pdf.js' 
+import * as html2pdf from 'html2pdf.js'
 import { HIGH_CONTRAST_MODE_ACTIVE_CSS_CLASS } from '@angular/cdk/a11y/high-contrast-mode/high-contrast-mode-detector';
 import { Alert } from 'selenium-webdriver';
 
@@ -129,7 +131,7 @@ export class StoryeditorComponent {
 
   @Output() fileImportSelected: EventEmitter<any> = new EventEmitter();
 
-  @ViewChildren("sceneTitleButton")static sceneTitleButton : ElementRef 
+  @ViewChildren("sceneTitleButton") static sceneTitleButton: ElementRef
   arrayBuffer: any;
   filelist: any;
   file: File;
@@ -139,7 +141,7 @@ export class StoryeditorComponent {
   scriptEditable: boolean = true;
   moduleInnerLoading: boolean = false;
   sharedScriptViewer = false;
-
+  checkingDivArray = [];
 
   public keyPressBindings: any;
   public modules: any;
@@ -169,15 +171,15 @@ export class StoryeditorComponent {
   static sluglineNumbersChanged;
   static sceneTitleNumbersChanged;
   static isScriptLockedFirst = false;
-  static nextPopupValue = '' ;
-  static nextPopupTesting = false ;
+  static nextPopupValue = '';
+  static nextPopupTesting = false;
   //editorContent = '';
   static LineSep = ' - ';
 
   static SluglineTypes = ['INT.', 'EXT.', "INT/EXT.", "EXT/INT."];
   static Transitions = ["Cut to:", "Fade in:", "Fade out.", "Fade to:", "Fade out", "Fade to:", "Dissolve to:", "Back to:", "Match cut to:", "Jump cut to:", "Fade to black."];
   //static TimesOfDay = ['day', 'night', 'dawn', 'sunrise', 'morning','afternoon', 'noon', 'dusk', 'sunset', 'evening', 'twilight', 'midnight', 'this moment', 'that moment', 'moments later', 'later', 'continuous', 'same time', 'immediately after','the next day', 'later that day', 'same day','late night', 'same night', 'same morning','late afternoon', 'same afternoon', 'high noon', 'same evening', 'later that evening', 'late evening','later that night', 'late night'];
-  static TimesOfDay = ['day','morning', 'afternoon', 'evening', 'night', 'midnight'];
+  static TimesOfDay = ['day', 'morning', 'afternoon', 'evening', 'night', 'midnight'];
   static CharAp = ['(V.O.)', '(O.S.)', '(O.C.)', '(SUBTITLE)', "(CONT'D)"];
   static ListsDayTime = {
     listDay: [
@@ -224,9 +226,9 @@ export class StoryeditorComponent {
   editorStyle = {
 
   }
-  static PopupBlotTypesTempOne:any;
-  static checkingSluglineStatus =  false;
-checking = true;
+  static PopupBlotTypesTempOne: any;
+  static checkingSluglineStatus = false;
+  checking = true;
   ngOnInit() {
 
     this.Activatedroute.paramMap.subscribe(params => {
@@ -234,36 +236,36 @@ checking = true;
       this.document_id = params.get('document_id');
       //console.log("projectId =>", this.project_id , "documentId =>", this.document_id);
     });
-    var proId  = localStorage.getItem('projectId');
+    var proId = localStorage.getItem('projectId');
     var docId = localStorage.getItem('documentId');
-    
+
     this.fetchDocumentById();
 
     this.navigationService.publishNavigationChange(this.project_id, this.document_id);
 
-  //  console.log("Editor Content Second Line",this.editorContent)
-  //  console.log("Setting up the data value",JSON.parse(localStorage.getItem('user')).subscription_type)
+    //  console.log("Editor Content Second Line",this.editorContent)
+    //  console.log("Setting up the data value",JSON.parse(localStorage.getItem('user')).subscription_type)
   }
-  ngAfterViewInit(){
+  ngAfterViewInit() {
     // console.log("Printing Statements")
-    var editors=this.editorInstance.quillEditor
+    var editors = this.editorInstance.quillEditor
     this.changedEditor(editors);
     //console.log("this is editor content",editors)
-}
+  }
 
   fetchDocumentById() {
     this.projectService.fetchDocumentsbyid(this.document_id)
-    .subscribe(
-      data => {
+      .subscribe(
+        data => {
           this.documentData = data.response;
           this.documentLockStatus = data.response.lockstatus;
           //console.log("Printing Document Data: ",data.response);
           // var editors=this.editorInstance.quillEditor
           // this.changedEditor(editors);
-      },
-      error => {
-      }
-    );
+        },
+        error => {
+        }
+      );
   }
   static backspaceTesting = false;
   static checkOutsideTesting = false;
@@ -417,42 +419,42 @@ checking = true;
       },
       backspace: {
         key: StoryeditorComponent.KEYS.backspace,
-        handler: function(range, context) {
-          StoryeditorComponent.cursorPos = range.index;   
+        handler: function (range, context) {
+          StoryeditorComponent.cursorPos = range.index;
           // console.log("printing context",context)   
           // console.log("printing range",range)   
           if (range.index === 0) return;
           let node = StoryeditorComponent.getCurrentBlot(this.quill, range.index);
           // console.log('Printing node from backspace',node)
-        
-        if((node.domNode.className == 'divblottype_0') || (node.domNode.className == 'divblottype_2') ){
-           var nextPopup = StoryeditorComponent.getNextPopup(this.quill.editor, node);
-          if(node.domNode.textContent.length == 0 || nextPopup == 'DayTime'){
-             var data = document.getElementsByClassName('selected');
-             if(data.length > 0){
+
+          if ((node.domNode.className == 'divblottype_0') || (node.domNode.className == 'divblottype_2')) {
+            var nextPopup = StoryeditorComponent.getNextPopup(this.quill.editor, node);
+            if (node.domNode.textContent.length == 0 || nextPopup == 'DayTime') {
+              var data = document.getElementsByClassName('selected');
+              if (data.length > 0) {
                 StoryeditorComponent.hidePopup();
               }
+            }
           }
-         }
           if (range.length === 0) {
             //if at the begining of the line dont alllow to backspace into previous block
-          // console.log("Printing Quil editor",this.quill)
+            // console.log("Printing Quil editor",this.quill)
             if (node && context.prefix.length <= 1) {
               // alert(1);
               let prev = node ? node.prev : null;
               // console.log("Testing",prev)
-              if (prev && (StoryeditorComponent.getBlotType(node.domNode) !== StoryeditorComponent.getBlotType(prev.domNode) || StoryeditorComponent.getBlotType(prev) == StoryeditorComponent.BlotTypes.scenetitle.value && node.domNode.dataset.slugline  && prev.domNode.dataset.scenetitle   )) {
-                if(context.prefix.length == 1 ){
+              if (prev && (StoryeditorComponent.getBlotType(node.domNode) !== StoryeditorComponent.getBlotType(prev.domNode) || StoryeditorComponent.getBlotType(prev) == StoryeditorComponent.BlotTypes.scenetitle.value && node.domNode.dataset.slugline && prev.domNode.dataset.scenetitle)) {
+                if (context.prefix.length == 1) {
                   // console.log("sucess 1")
-                  this.quill.deleteText(range.index - 1, 1,Quill.sources.API);
+                  this.quill.deleteText(range.index - 1, 1, Quill.sources.API);
 
-                }else if(node.next == null ){
+                } else if (node.next == null) {
                   // console.log("sucess 2")
                   StoryeditorComponent.backspaceTesting = true;
                   this.quill.deleteText();
-                  
+
                 }
-                else if(node.next.domNode.className == 'divblottype_0' || (node.prev.domNode.className == 'divblottype_6' && prev.domNode.prev != null)){
+                else if (node.next.domNode.className == 'divblottype_0' || (node.prev.domNode.className == 'divblottype_6' && prev.domNode.prev != null)) {
                   // console.log("sucess 3")
                   StoryeditorComponent.backspaceTesting = true;
                   this.quill.deleteText();
@@ -461,34 +463,34 @@ checking = true;
 
               }
             }
-            if(context.prefix.length == 1 && context.suffix.length == 0 ){
+            if (context.prefix.length == 1 && context.suffix.length == 0) {
               // console.log("sucess 4")
-              this.quill.deleteText(range.index - 1, 1,Quill.sources.API);
+              this.quill.deleteText(range.index - 1, 1, Quill.sources.API);
 
-            }else if(context.prefix.length == 0 && context.suffix.length == 0){
+            } else if (context.prefix.length == 0 && context.suffix.length == 0) {
               // console.log("sucess 5")
 
 
               var data = document.getElementsByClassName('selected');
               // console.log("Printing hari data",data)
-              if(data.length > 0){
-                  StoryeditorComponent.hidePopup();
-                }
+              if (data.length > 0) {
+                StoryeditorComponent.hidePopup();
+              }
               StoryeditorComponent.backspaceTesting = true;
               this.quill.deleteText();
-            }else if(context.prefix.length == 0 && context.suffix.length > 0){
+            } else if (context.prefix.length == 0 && context.suffix.length > 0) {
               // console.log("sucess 6")
 
               return;
             }
-            else{
+            else {
               // console.log("sucess 7")
-              
-              this.quill.deleteText(range.index - 1, 1,Quill.sources.USER);
-              
+
+              this.quill.deleteText(range.index - 1, 1, Quill.sources.USER);
+
             }
 
-            if(node.domNode.className == 'divblottype_1' || node.domNode.className == 'divblottype_4'){
+            if (node.domNode.className == 'divblottype_1' || node.domNode.className == 'divblottype_4') {
               StoryeditorComponent.checkDotsFormat(node);
             }
             StoryeditorComponent.backspaceTesting = false;
@@ -519,30 +521,30 @@ checking = true;
       //   right: 39,
       //   delete: 46,
       //   comma: 188
-      left : {
-        key : StoryeditorComponent.KEYS.left,
-        handler : function(range,context){
+      left: {
+        key: StoryeditorComponent.KEYS.left,
+        handler: function (range, context) {
           // alert("left")
           var data = document.getElementsByClassName('selected');
           // console.log("Printing hari data left",data)
-          if(data.length > 0){
-              StoryeditorComponent.hidePopup();
-            }
+          if (data.length > 0) {
+            StoryeditorComponent.hidePopup();
+          }
           // console.log("Printing left key")
           // alert("Left")
           // this.closePopupListOutside();
           return true;
         }
       },
-      right : {
-        key : StoryeditorComponent.KEYS.right,
-        handler : function(range, context){
+      right: {
+        key: StoryeditorComponent.KEYS.right,
+        handler: function (range, context) {
           // alert("right")
           var data = document.getElementsByClassName('selected');
           // console.log("Printing hari data",data)
-          if(data.length > 0){
-              StoryeditorComponent.hidePopup();
-            }
+          if (data.length > 0) {
+            StoryeditorComponent.hidePopup();
+          }
 
           return true;
         }
@@ -566,16 +568,15 @@ checking = true;
           //   StoryeditorComponent.checkoutside = false;
           //   StoryeditorComponent.checkOutsideTesting = false;
           //   StoryeditorComponent.checkOutsideTesting = true;
-            // alert();
-            StoryeditorComponent.selectItem(editor, item.value);
+          // alert();
+          StoryeditorComponent.selectItem(editor, item.value);
           // }
           // console.log("Printing testing modules",item)
           StoryeditorComponent.isProcessPopup = false;
           // StoryeditorComponent.checkScriptFormat(editor, 'onSelectionChange', true);
           var node = StoryeditorComponent.getCurrentBlot(editor, StoryeditorComponent.cursorPos);
           //console.log(node);
-          if(node != null)
-          {
+          if (node != null) {
             const selectionEl = node.domNode;
             selectionEl.scrollIntoView({ block: 'center', inline: 'center' });
             // console.log("Printing selectiono into view",selectionEl)
@@ -585,7 +586,7 @@ checking = true;
           StoryeditorComponent.popupHandler = renderList;
           // console.log("Enter source file")
         },
-       
+
       },
       toolbar: {
         container: '#toolbar'
@@ -600,39 +601,39 @@ checking = true;
     this.createCustomEditorBlots();
   }
 
-  get staticButton(){return StoryeditorComponent.checkingSluglineStatus}
+  get staticButton() { return StoryeditorComponent.checkingSluglineStatus }
 
-  static checkDotsFormat(node){
+  static checkDotsFormat(node) {
     var yesIsset = false;
-    for(let [key,object] of Object.entries(node.attributes.attributes)){
+    for (let [key, object] of Object.entries(node.attributes.attributes)) {
       // console.log("Printing Key",key)
-      if(key == 'data-true'){
+      if (key == 'data-true') {
         // alert("yeset true")
         yesIsset = true;
       }
     }
-    if(node.domNode.className == 'divblottype_1' || node.domNode.className == 'divblottype_4'){
+    if (node.domNode.className == 'divblottype_1' || node.domNode.className == 'divblottype_4') {
       // alert(node.domNode.innerText.length)
       // alert("function"+node.domNode.textContent.length)
       // node.domNode.innerText.length
       // console.log("Enter then",yesIsset,"LEngth",node.domNode.innerText.length,"Test",node.domNode.innerText)
       // console.log("Printing Action data",node.domNode.innerText.length)
-      if((node.domNode.textContent.length == 0 || node.domNode.innerText == '\n') && yesIsset){
+      if ((node.domNode.textContent.length == 0 || node.domNode.innerText == '\n') && yesIsset) {
         // console.log("Printing enter the first condition")
         // alert(1)
         node.domNode.removeAttribute("data-true")
         yesIsset = false;
         // return;
-      }else if(node.domNode.innerText.length > 0 && node.domNode.innerText != '\n' && !yesIsset){
+      } else if (node.domNode.innerText.length > 0 && node.domNode.innerText != '\n' && !yesIsset) {
         // alert(2)
         // console.log("Printing enter the Second condition")
-        node.domNode.setAttribute("data-true","Y")
+        node.domNode.setAttribute("data-true", "Y")
         // return;
       }
     }
   }
 
-  static hidePopup(){
+  static hidePopup() {
     // console.log("Printing data length after",data)
     var renderList = StoryeditorComponent.popupHandler;
     var stringData = '';
@@ -733,35 +734,36 @@ checking = true;
     this.focused = false
     this.blured = true
   }
-  afterCreated(){
+  afterCreated() {
     // console.log("afterCreated")
   }
-  editorCreated = async(quill) => {
+  editorCreated = async (quill) => {
+    console.log("Checking quill content", quill)
     // tslint:disable-next-line:no-//// console
     // //// console.log('editor-created', quill);
     // //// console.log("Printing Sceenes Objects: ",this.scenesObject);
     // //// console.log("Printing documentLockStatus: ",this.documentLockStatus);
     //quill.setSelection(999999);
     this.moduleInnerLoading = true;
-    if(localStorage.getItem('projectType') == "SharedProject"){
+    if (localStorage.getItem('projectType') == "SharedProject") {
       var projectView = JSON.parse(localStorage.getItem('projectStatus'))
     }
     // // console.log("getting name at teh local storage0",projectView)
-    if(!projectView || projectView[0].submenuArray[0].subMenuStatus == "Write"){
+    if (!projectView || projectView[0].submenuArray[0].subMenuStatus == "Write") {
 
       setTimeout(() => {
-        if(this.documentLockStatus == "locked"){
+        if (this.documentLockStatus == "locked") {
           quill.disable(); /* DISABLE ENTIRE EDITOR - RESTRICT TO MAKE CHANGES IF THE SCRIPT IS LOCKED */
           this.scriptEditable = false;
-        } else if(this.documentLockStatus == "default"){
+        } else if (this.documentLockStatus == "default") {
           quill.focus();
           this.scriptEditable = true;
         }
         this.moduleInnerLoading = false;
-      },1000);
-      
-    }else if(projectView[0].submenuArray[0].subMenuStatus == "Read"){
-      
+      }, 1000);
+
+    } else if (projectView[0].submenuArray[0].subMenuStatus == "Read") {
+
       quill.disable(); /* DISABLE ENTIRE EDITOR - RESTRICT TO MAKE CHANGES IF THE SCRIPT IS LOCKED */
       this.moduleInnerLoading = false;
       this.sharedScriptViewer = true
@@ -771,29 +773,29 @@ checking = true;
     // // console.log("Editor Content from the loop",this.editorContent)
     // // console.log("Printing")
     // setTimeout(() => {
-      // // console.log("this is editor created",quill.editor.scroll.children)
-      quill.editor.scroll.children.forEach(element => {
-        var yesIsset = false;
-        // // console.log('testing')
-        // // console.log("Printing  quill editor",element)
-        if(element.domNode.className == 'divblottype_1' || element.domNode.className == 'divblottype_4'){
-          for(let [key,object] of Object.entries(element.attributes.attributes)){
-            // // console.log("Printing Key",key)
-            if(key == 'data-true'){
-              yesIsset = true;
-            }
-          }
-          if(element.domNode.innerText.length > 0 && element.domNode.innerText != '\n' && yesIsset == false){
-            // // console.log("List of data")
-            element.domNode.setAttribute("data-true","Y")
+    // // console.log("this is editor created",quill.editor.scroll.children)
+    quill.editor.scroll.children.forEach(element => {
+      var yesIsset = false;
+      // // console.log('testing')
+      // // console.log("Printing  quill editor",element)
+      if (element.domNode.className == 'divblottype_1' || element.domNode.className == 'divblottype_4') {
+        for (let [key, object] of Object.entries(element.attributes.attributes)) {
+          // // console.log("Printing Key",key)
+          if (key == 'data-true') {
+            yesIsset = true;
           }
         }
-      });
-      // setTimeout(() => {
-      // }, 1000);
-        // StoryeditorComponent.checkScriptFormat(quill.editor, 'onTextChange');
-      // var editors=this.editorInstance.quillEditor
-      // this.changedEditor(editors);
+        if (element.domNode.innerText.length > 0 && element.domNode.innerText != '\n' && yesIsset == false) {
+          // // console.log("List of data")
+          element.domNode.setAttribute("data-true", "Y")
+        }
+      }
+    });
+    // setTimeout(() => {
+    // }, 1000);
+    // StoryeditorComponent.checkScriptFormat(quill.editor, 'onTextChange');
+    // var editors=this.editorInstance.quillEditor
+    // this.changedEditor(editors);
     // }, 500);
     quill.clipboard.addMatcher(Node.ELEMENT_NODE, function (node, delta) {//paste content event
       //// console.log(node);
@@ -882,19 +884,20 @@ checking = true;
     });
   }
   changedEditor(quill: EditorChangeContent | EditorChangeSelection) {
+    console.log("Prinitng changed Editor", quill)
     var thisEditor = quill;
     // alert(JSON.parse(localStorage.getItem('user')).subscription_type)
     var tempSlugNumber = 0;
-    if(JSON.parse(localStorage.getItem('user')).subscription_type){
-      if(JSON.parse(localStorage.getItem('user')).subscription_type == "Shortflim"){
-        if(thisEditor){
-          thisEditor.editor.scroll.children.map(data =>{
-            if(data.domNode.className == "divblottype_0"){
+    if (JSON.parse(localStorage.getItem('user')).subscription_type) {
+      if (JSON.parse(localStorage.getItem('user')).subscription_type == "Shortflim") {
+        if (thisEditor) {
+          thisEditor.editor.scroll.children.map(data => {
+            if (data.domNode.className == "divblottype_0") {
               // console.log("getting data",data.domNode)
-              if(data.domNode.dataset.slugline >= 14 || tempSlugNumber == 14 ){
-                tempSlugNumber ++;
+              if (data.domNode.dataset.slugline >= 14 || tempSlugNumber == 14) {
+                tempSlugNumber++;
                 StoryeditorComponent.checkingSluglineStatus = true;
-              }else if(data.domNode.dataset.slugline < 14){
+              } else if (data.domNode.dataset.slugline < 14) {
                 StoryeditorComponent.checkingSluglineStatus = false;
               }
             }
@@ -905,12 +908,13 @@ checking = true;
 
 
 
+
     if (thisEditor.source === Quill.sources.USER) {
 
       if (thisEditor.event == "text-change") {
 
-        // console.log('selection changes2');
 
+        // this.getInitialSluglineObject()
         if (StoryeditorComponent.sluglineNumbersChanged) {
           StoryeditorComponent.sluglineNumbersChanged = false;
           //// console.log('none ');
@@ -936,34 +940,114 @@ checking = true;
         }
         // return 
         var yesIsset = false;
+        var breakdownTest = true;
+        var loopbreaker = true;
         var node = StoryeditorComponent.getCurrentBlot(quill.editor, null);
+        console.log('selection changes2', node);
+        // Break down changed confirm content start
+        var parent_sluglineid;
+        var parent_sceneid;
+        var current_div_content;
+        // var chagedDivId;
+        var breakdown_checking_content = "";
+        var breakDoenCheckingContent;
+        if (node.domNode.className != "divblottype_6" && node.domNode.className != "divblottype_11" && node.domNode.className != "divblottype_8") {
+          thisEditor.editor.scroll.children.map(data => {
+            if (loopbreaker) {
+              if (data.domNode.className == "divblottype_6" && breakdownTest) {
+                parent_sceneid = data.attributes.domNode.id;
+              } else if (data.domNode.className == "divblottype_0" && breakdownTest) {
+                breakdown_checking_content = "";
+                parent_sluglineid = data.attributes.domNode.id;
+                breakdown_checking_content = breakdown_checking_content + data.domNode.innerHTML;
+              } else {
+                if (data.domNode.className == "divblottype_6" || data.domNode.className == "divblottype_0") {
+                  loopbreaker = false;
+                } else {
+                  breakdown_checking_content = breakdown_checking_content + data.domNode.innerHTML;
+                }
+              }
+              if (data.domNode.className != "divblottype_6" || data.domNode.className != "divblottype_0") {
+                if (node.attributes.domNode.id == data.attributes.domNode.id) {
+                  current_div_content = data.domNode.innerHTML;
+                  breakdownTest = false;
+                }
+              }
+            }
+          });
+          var parentDataFromContent;
+          if (parent_sceneid != "" && parent_sluglineid != "" && !this.checkingDivArray.includes(parent_sluglineid)) {
+            parentDataFromContent = this.getInitialSluglineObject(parent_sceneid, parent_sluglineid);
+            if (parentDataFromContent) {
+              console.log("Hyper text", parentDataFromContent)
+              var checking_C = this.EncryptService.get(environment.wpsEncryptKey, parentDataFromContent["slugline_htmlcontent"]).replace(/<[^>]*>/g, '');
+              var checkingnumber = 0;
+              parentDataFromContent.slugline_elements.map((e) => {
+                for (let [key, sceneObject] of Object.entries(e)) {
+                  if (sceneObject["length"] == 0) {
+                    checkingnumber++;
+                  }
+                }
+              })
+              console.log("Prinntig content", breakdown_checking_content.replace(/<[^>]*>/g, ''))
+              console.log("Prinntig content", checking_C)
+              if (parentDataFromContent.slugline_elements.length != checkingnumber && (checking_C != breakdown_checking_content.replace(/<[^>]*>/g, ''))) {
+                // alert("enter")
+                quill.editor.disable();
+                const confirmModel = this.modalService.open(ConfirmationpopupComponent, { ariaLabelledBy: 'modal-basic-title', size: 'md', backdrop: 'static' });
+                confirmModel.result.then(d => {
+                  if (d) {
+                    quill.editor.enable();
+                    var deleteElement = document.createElement("div");
+                    deleteElement.innerHTML = this.EncryptService.get(environment.wpsEncryptKey, parentDataFromContent["slugline_htmlcontent"]);
+                    deleteElement.querySelectorAll("div").forEach((item, index) => {
+                      if (item.id == node.attributes.domNode.id) {
+
+                        node.domNode.innerHTML = item.innerHTML;
+
+                      }
+                    })
+                  } else {
+                    quill.editor.enable();
+                    this.checkingDivArray.push(parent_sluglineid);
+                  }
+                })
+              }
+              // console.log("getting previous data",checking_C)
+              //  console.log("getting current data",breakdown_checking_content.replace(/<[^>]*>/g, ''))
+            }
+          }
+
+        }
+        // Break down changed confirm content end
+
         // // console.log("Printing node Testing node",node.attributes.attributes)
-        for(let [key,object] of Object.entries(node.attributes.attributes)){
+        for (let [key, object] of Object.entries(node.attributes.attributes)) {
           // // console.log("Printing Key",key)
-          if(key == 'data-true'){
+          if (key == 'data-true') {
             yesIsset = true;
           }
         }
         // setTimeout(() => {
-         
+
         // }, 500);
 
         // console.log("Printing node from first editor",node)
-        if(node.domNode.className == 'divblottype_1' || node.domNode.className == 'divblottype_4'){
+        if (node.domNode.className == 'divblottype_1' || node.domNode.className == 'divblottype_4') {
           // alert(node.domNode.innerText.length)
           // node.domNode.innerText.length
           // // console.log("Enter then",yesIsset,"LEngth",node.domNode.innerText.length,"Test",node.domNode.innerText)
           // // console.log("Printing Action data",node.domNode.innerText.length)
-          if((node.domNode.innerText.length == 0 || node.domNode.innerText == '\n') && yesIsset){
+          if ((node.domNode.innerText.length == 0 || node.domNode.innerText == '\n') && yesIsset) {
             // // console.log("Printing enter the first condition")
             // alert(1)
             node.domNode.removeAttribute("data-true")
             yesIsset = false;
             // return;
-          }else if(node.domNode.innerText.length > 0 && node.domNode.innerText != '\n' && !yesIsset){
+          } else if (node.domNode.innerText.length > 0 && node.domNode.innerText != '\n' && !yesIsset) {
             // alert(2)
             // // console.log("Printing enter the Second condition")
-            node.domNode.setAttribute("data-true","Y")
+            node.domNode.setAttribute("data-true", "Y")
             // return;
           }
         }
@@ -973,19 +1057,19 @@ checking = true;
         // alert('mini')
         // var classData = document.getElementsByClassName('ql-mention-list-item')
         // // console.log("Printing Selected data",classData)
-        
+
         // if(classData.length > 0){
         //   // alert("Editor")
         //   // console.log("Printing Popup close event")
         //   this.closePopupListOutside();
         // }
-        if(nextPopup == "Character" || nextPopup == "SluglineType" || nextPopup == 'selectionScenetitile' || nextPopup == 'CharAp' || StoryeditorComponent.backspaceTesting){
+        if (nextPopup == "Character" || nextPopup == "SluglineType" || nextPopup == 'selectionScenetitile' || nextPopup == 'CharAp' || StoryeditorComponent.backspaceTesting) {
           // // console.log("Enter Check Script Format" || (node.domNode.className == "divblottype_6" && node.prev != null && node.domNode.innerText.length == 0 ))
           // console.log('Yes')
           StoryeditorComponent.checkScriptFormat(quill.editor, type);
           StoryeditorComponent.backspaceTesting = false;
         }
-        
+
         this.userChanged = true;
         // Getting a changes and open popup code start
         this.userChangedContent.emit(this.userChanged);
@@ -1001,15 +1085,15 @@ checking = true;
           // // console.log("SElection change popup type",node)
           var nextPopup = StoryeditorComponent.getNextPopup(quill.editor, node);
           // // console.log("checkScriptFormat called in selection change event",nextPopup);
-          if(nextPopup != 'DayTime'){
+          if (nextPopup != 'DayTime') {
             StoryeditorComponent.checkScriptFormat(quill.editor, 'onSelectionChange', true);
           }
-            StoryeditorComponent.autosetSluglineNumbers(quill.editor);
-            StoryeditorComponent.setCursorPosition(quill.editor, true);
-            StoryeditorComponent.nextPopupValue = '';
+          StoryeditorComponent.autosetSluglineNumbers(quill.editor);
+          StoryeditorComponent.setCursorPosition(quill.editor, true);
+          StoryeditorComponent.nextPopupValue = '';
         }
       }
-      
+
     } else if (thisEditor.source === Quill.sources.API) {
       // console.log('selection changes3')
       // alert(1)
@@ -1035,28 +1119,28 @@ checking = true;
           // console.log("Listing Two",quill.editor.scroll.children)
           //StoryeditorComponent.autosetSceneTitleNumbers(quill.editor);
           StoryeditorComponent.autosetSluglineNumbers(quill.editor);
- 
+
           // alert("User Api1")
         }
         quill.editor.scroll.children.forEach(element => {
           var yesIsset = false;
           // // console.log("Printing  quill editor",element)
-          if(element.domNode.className == 'divblottype_1' || element.domNode.className == 'divblottype_4'){
-            for(let [key,object] of Object.entries(element.attributes.attributes)){
+          if (element.domNode.className == 'divblottype_1' || element.domNode.className == 'divblottype_4') {
+            for (let [key, object] of Object.entries(element.attributes.attributes)) {
               // // console.log("Printing Key",key)
-              if(key == 'data-true'){
+              if (key == 'data-true') {
                 yesIsset = true;
               }
             }
-            if(element.domNode.innerText.length > 0 && element.domNode.innerText != '\n' && yesIsset == false){
+            if (element.domNode.innerText.length > 0 && element.domNode.innerText != '\n' && yesIsset == false) {
               // // console.log("List of data")
-              element.domNode.setAttribute("data-true","Y")
+              element.domNode.setAttribute("data-true", "Y")
             }
           }
         });
         // // console.log("Printing editor content",this.editorContent)
 
-      }else{
+      } else {
         // alert("User Api2")
         //// console.log("API CHANGE")
         StoryeditorComponent.autosetSluglineNumbers(quill.editor);
@@ -1066,16 +1150,16 @@ checking = true;
         quill.editor.scroll.children.forEach(element => {
           var yesIsset = false;
           // // console.log("Printing  quill editor",element)
-          if(element.domNode.className == 'divblottype_1' || element.domNode.className == 'divblottype_4'){
-            for(let [key,object] of Object.entries(element.attributes.attributes)){
+          if (element.domNode.className == 'divblottype_1' || element.domNode.className == 'divblottype_4') {
+            for (let [key, object] of Object.entries(element.attributes.attributes)) {
               // // console.log("Printing Key",key)
-              if(key == 'data-true'){
+              if (key == 'data-true') {
                 yesIsset = true;
               }
             }
-            if(element.domNode.innerText.length > 0 && element.domNode.innerText != '\n' && yesIsset == false){
+            if (element.domNode.innerText.length > 0 && element.domNode.innerText != '\n' && yesIsset == false) {
               // // console.log("List of data")
-              element.domNode.setAttribute("data-true","Y")
+              element.domNode.setAttribute("data-true", "Y")
             }
           }
         });
@@ -1121,18 +1205,14 @@ checking = true;
   generateJsonObject(quill, encryptServiceObject) {
     var thisEditor = quill;
     var parentObject = this;
-    //// console.log("generateJsonObject() function called===>");
-    if (thisEditor.event == "text-change") {
-      //// console.log(thisEditor.content.ops);
-      //// console.log(thisEditor.delta);
-    }
+   
     var ch = quill.editor.scroll.children;
     var finalJsonObject = {};
     var tempArray = [];
     var tempSluglineArray = [];
 
     var currentSceneTitleNumber, prevSceneTitleNumber;
-    var sceneTitleTempObject = { "scene_id": "", "locations": [], "characters": [], "elements": [], "scene_heading": {}, "scene_body": [], "htmlcontent": "", "encrypted": "Y", "scene_synopsis":{} };
+    var sceneTitleTempObject = { "scene_id": "", "locations": [], "characters": [], "elements": [], "scene_heading": {}, "scene_body": [], "htmlcontent": "", "encrypted": "Y", "scene_synopsis": {} };
     var sceneTitleHTMLTempString = "";
     var sceneTempLocationArray = [], sceneTempCharacterArray = [];
     var TempCharList = [];
@@ -1140,16 +1220,15 @@ checking = true;
     var sceneTempCharecterArray = [];
     var currentSluglineNumber, prevSluglineNumber;
     var sluglineOffsetHeight = 0;
-    var sluglineTempObject = { "slugline_id": "", "slugline_pages": "", "sl_offset_height": 0, "slugline_locations": [], "slugline_count": [], "slugline_characters": [],"slugline_elements_disp": [],"slugline_elements": [],"slugline_elements_data": [], "slugline_heading": {}, "slugline_body": [], "slugline_htmlcontent": "", "slugline_breakdown_htmlcontent": "", "slugline_shotdivisions_htmlcontent": "", "breakdown_reset": "N", "shotdivisions_reset": "N", "slugline_synopsis": {}, "slugline_notes": {} };
+    var sluglineTempObject = { "slugline_id": "", "slugline_pages": "", "sl_offset_height": 0, "slugline_locations": [], "slugline_count": [], "slugline_characters": [], "slugline_elements_disp": [], "slugline_elements": [], "slugline_elements_data": [], "slugline_heading": {}, "slugline_body": [], "slugline_htmlcontent": "", "slugline_breakdown_htmlcontent": "", "slugline_shotdivisions_htmlcontent": "", "breakdown_reset": "N", "shotdivisions_reset": "N", "slugline_synopsis": {}, "slugline_notes": {} };
     var sluglineBodyTempArray = [], sluglineLocationTempArray = [], sluglineCountTempArray = [], sluglineCharacterTempArray = [];
     var sluglineSynopsisTempArray = {}, sluglineNotesTempArray = {};
     var sluglineHTMLTempString = "";
     var initialSluglineObject = "";
     var sceneId, sluglineId;
 
-    ch.forEach((node)=> {
+    ch.forEach((node) => {
       var domNodeObject = node.domNode;
-      //// console.log("kkkkkkkkkkkkkkkkkk",domNodeObject);
       if (domNodeObject) {
         var divId = domNodeObject.id;
         var isSceneTitle = domNodeObject.dataset.scenetitle;
@@ -1158,35 +1237,60 @@ checking = true;
         }
         var blockType = domNodeObject.dataset.block;
         var marginHeight = StoryeditorComponent.BlotTypesMarginHeight[blockType];
-        // alert(blockType)
-          //// console.log("{{{{{{{{{{{{{{{{{",currentSceneTitleNumber)
-        
+
         if ((prevSceneTitleNumber != currentSceneTitleNumber) || blockType == "sc-synopsis") {
-          // alert(blockType)
-          if(blockType == "scenetitle"){
-            // alert("s")
+          if (blockType == "scenetitle") {
             if (currentSceneTitleNumber > 1) {
               sluglineTempObject["slugline_body"] = sluglineBodyTempArray;
               if (initialSluglineObject) {
-                //// console.log(initialSluglineObject['slugline_htmlcontent'].replace(/<[^>]*>/g, ''));
-                //// console.log(sluglineHTMLTempString.replace(/<[^>]*>/g, ''));
-                //Strip html tags and check string
                 initialSluglineObject['slugline_htmlcontent'] = encryptServiceObject.get(environment.wpsEncryptKey, initialSluglineObject['slugline_htmlcontent']);
-                //// console.log(initialSluglineObject['slugline_htmlcontent'].replace(/<[^>]*>/g, ''));
                 if (initialSluglineObject['slugline_htmlcontent'].replace(/<[^>]*>/g, '') !== sluglineHTMLTempString.replace(/<[^>]*>/g, '')) {
-                  //// console.log("Not equal");
+                  console.log("Not equal 1");
                   //Some content changed - Empty/Replace Breakdown html with Editor Html, elements, elementsData
                   let encryptedHTML = encryptServiceObject.set(environment.wpsEncryptKey, sluglineHTMLTempString);
                   sluglineTempObject["slugline_breakdown_htmlcontent"] = encryptedHTML;
                   sluglineTempObject["slugline_shotdivisions_htmlcontent"] = encryptedHTML;
                   this.updateScriptToNonscript(this.project_id, this.document_id, sceneId, sluglineTempObject["slugline_id"]);
-                  sluglineTempObject["shotdivisions_reset"] = "Y";      
+                  sluglineTempObject["shotdivisions_reset"] = "Y";
                   if (sluglineTempObject["slugline_elements"].length > 0 || sluglineTempObject["slugline_elements_data"].length > 0) {
-                    sluglineTempObject["breakdown_reset"] = "Y";                  
+                    sluglineTempObject["breakdown_reset"] = "Y";
                     sluglineTempObject["slugline_elements_disp"] = [];
                     sluglineTempObject["slugline_elements"] = [];
                     sluglineTempObject["slugline_elements_data"] = [];
-                  }                
+                    if (initialSluglineObject["slugline_elements_breakdown_edit"]) {
+
+                      var tempBrekdownObj = {
+                        slugline_id : initialSluglineObject["slugline_id"],
+                        slugline_elements : initialSluglineObject["slugline_elements"],
+                        slugline_characters : initialSluglineObject["slugline_characters"],
+                        slugline_breakdown_htmlcontent : initialSluglineObject["slugline_breakdown_htmlcontent"],
+                        slugline_heading : initialSluglineObject["slugline_heading"],
+                        slugline_body : initialSluglineObject["slugline_body"],
+                        date : new Date()
+    
+                      }
+
+                      sluglineTempObject["slugline_elements_breakdown_edit"].push(tempBrekdownObj);
+                      // sluglxineTempObject["slugline_elements_breakdown_edit"] = initialSluglineObject["slugline_elements_breakdown_edit"].push(initialSluglineObject);
+                      sluglineTempObject["slugline_breakdown_content_changed"] = true;
+
+                    } else {
+
+                      var tempArrayBreakDown = [];
+                      var tempBrekdownObj = {
+                        slugline_id : initialSluglineObject["slugline_id"],
+                        slugline_elements : initialSluglineObject["slugline_elements"],
+                        slugline_characters : initialSluglineObject["slugline_characters"],
+                        slugline_breakdown_htmlcontent : initialSluglineObject["slugline_breakdown_htmlcontent"],
+                        slugline_heading : initialSluglineObject["slugline_heading"],
+                        slugline_body : initialSluglineObject["slugline_body"],
+                        date : new Date()
+                      }
+                      tempArrayBreakDown.push(tempBrekdownObj);
+                      sluglineTempObject["slugline_elements_breakdown_edit"] = tempArrayBreakDown;
+                      sluglineTempObject["slugline_breakdown_content_changed"] = true;
+                    }
+                  }
                 } else {
                   sluglineTempObject["slugline_breakdown_htmlcontent"] = initialSluglineObject["slugline_breakdown_htmlcontent"];//no encrypt for previous values
                   sluglineTempObject["slugline_shotdivisions_htmlcontent"] = initialSluglineObject["slugline_shotdivisions_htmlcontent"];
@@ -1207,7 +1311,7 @@ checking = true;
               sluglineTempObject["slugline_characters"] = sluglineCharacterTempArray;
               sluglineTempObject["slugline_synopsis"] = sluglineSynopsisTempArray;
               sluglineTempObject["slugline_notes"] = sluglineNotesTempArray;
-              if(sluglineTempObject['slugline_id'] != ''){
+              if (sluglineTempObject['slugline_id'] != '') {
 
                 tempSluglineArray.push(sluglineTempObject);//insert previous slugline temp json top main json object
               }
@@ -1215,7 +1319,7 @@ checking = true;
               sluglineBodyTempArray = [], sluglineLocationTempArray = [], sluglineCountTempArray = [], sluglineCharacterTempArray = [];
               sluglineSynopsisTempArray = {}, sluglineNotesTempArray = {};
               sluglineHTMLTempString = "";
-              sluglineTempObject = { "slugline_id": "", "slugline_pages": "", "sl_offset_height": 0, "slugline_locations": [], "slugline_count": [], "slugline_characters": [],"slugline_elements_disp": [],"slugline_elements": [], "slugline_elements_data": [], "slugline_heading": {}, "slugline_body": [], "slugline_htmlcontent": "", "slugline_breakdown_htmlcontent": "", "slugline_shotdivisions_htmlcontent": "", "breakdown_reset": "N", "shotdivisions_reset": "N", "slugline_synopsis": {}, "slugline_notes": {} };
+              sluglineTempObject = { "slugline_id": "", "slugline_pages": "", "sl_offset_height": 0, "slugline_locations": [], "slugline_count": [], "slugline_characters": [], "slugline_elements_disp": [], "slugline_elements": [], "slugline_elements_data": [], "slugline_heading": {}, "slugline_body": [], "slugline_htmlcontent": "", "slugline_breakdown_htmlcontent": "", "slugline_shotdivisions_htmlcontent": "", "breakdown_reset": "N", "shotdivisions_reset": "N", "slugline_synopsis": {}, "slugline_notes": {} };
 
               sceneTitleTempObject["scene_body"] = tempSluglineArray;
               sceneTitleTempObject["htmlcontent"] = encryptServiceObject.set(environment.wpsEncryptKey, sceneTitleHTMLTempString);
@@ -1226,7 +1330,7 @@ checking = true;
               prevSluglineNumber = "";
               sluglineOffsetHeight = 0;
               sceneTitleHTMLTempString = "";
-              sceneTempLocationArray = [], sceneTempCharacterArray = [],sceneTempCharecterArray = []
+              sceneTempLocationArray = [], sceneTempCharacterArray = [], sceneTempCharecterArray = []
               sceneTitleTempObject = { "scene_id": "", "locations": [], "characters": [], "elements": [], "scene_heading": {}, "scene_body": [], "htmlcontent": "", "encrypted": "Y", "scene_synopsis": {} };
             }
             var tempSceneHeadingTempJson = {
@@ -1239,7 +1343,7 @@ checking = true;
                 "en": domNodeObject.innerHTML.replace(/(<([^>]+)>)/gi, "")
               }
             };
-           
+
             //// console.log(tempHeadingTempJson);
             sceneTitleTempObject["scene_id"] = divId;
             sceneId = divId;
@@ -1247,7 +1351,7 @@ checking = true;
             var elementsData = parentObject.checkSceneElementsList(sceneId);//to get previous elements for the scene
             sceneTitleTempObject["elements"] = elementsData;
             prevSceneTitleNumber = currentSceneTitleNumber;
-          }else if(blockType == "sc-synopsis"){
+          } else if (blockType == "sc-synopsis") {
             // alert("n")
             var scenesynopsis = {
               // "div_id": divId,
@@ -1268,12 +1372,13 @@ checking = true;
               "locked": false,
               "revision": "",
               "content": {
-                "en": this.EncryptService.set(environment.wpsEncryptKey,domNodeObject.innerHTML)
+                "en": this.EncryptService.set(environment.wpsEncryptKey, domNodeObject.innerHTML)
               }
             };
             sceneTitleTempObject["scene_synopsis"] = scenesynopsis;
           }
         } else {
+          // alert(6)
           var isSlugline = domNodeObject.dataset.slugline;
           if (isSlugline) {
             currentSluglineNumber = domNodeObject.dataset.slugline;
@@ -1287,12 +1392,16 @@ checking = true;
               //// console.log(initialSluglineObject);
               if (initialSluglineObject) {
                 //// console.log(initialSluglineObject['slugline_htmlcontent'].replace(/<[^>]*>/g, ''));
-                //// console.log(sluglineHTMLTempString.replace(/<[^>]*>/g, ''));
+                console.log("Printing previous value", initialSluglineObject['slugline_htmlcontent']);
                 //Strip html tags and check string
                 initialSluglineObject['slugline_htmlcontent'] = encryptServiceObject.get(environment.wpsEncryptKey, initialSluglineObject['slugline_htmlcontent']);
-                //// console.log(initialSluglineObject['slugline_htmlcontent'].replace(/<[^>]*>/g, ''));
+
+                console.log("initialSluglineObject['slugline_htmlcontent'].replace(/<[^>]*>/g, '')", initialSluglineObject['slugline_htmlcontent']);
+
+                // console.log("sluglineHTMLTempString.replace(/<[^>]*>/g, '')", sluglineHTMLTempString.replace(/<[^>]*>/g, ''));
+
                 if (initialSluglineObject['slugline_htmlcontent'].replace(/<[^>]*>/g, '') !== sluglineHTMLTempString.replace(/<[^>]*>/g, '')) {
-                  //// console.log("Not equal");
+                  console.log("Not equal 2");
                   //Some content changed - Empty/Replace Breakdown html with Editor Html, elements, elementsData
                   let encryptedHTML = encryptServiceObject.set(environment.wpsEncryptKey, sluglineHTMLTempString);
                   sluglineTempObject["slugline_breakdown_htmlcontent"] = encryptedHTML;
@@ -1304,6 +1413,44 @@ checking = true;
                     sluglineTempObject["slugline_elements_disp"] = [];
                     sluglineTempObject["slugline_elements"] = [];
                     sluglineTempObject["slugline_elements_data"] = [];
+
+                  if (initialSluglineObject["slugline_elements_breakdown_edit"] ) {
+
+                      // var tempArrayBreakDown = [];
+                      var tempBrekdownObj = {
+                        slugline_id : initialSluglineObject["slugline_id"],
+                        slugline_elements : initialSluglineObject["slugline_elements"],
+                        slugline_characters : initialSluglineObject["slugline_characters"],
+                        slugline_breakdown_htmlcontent : initialSluglineObject["slugline_breakdown_htmlcontent"],
+                        slugline_heading : initialSluglineObject["slugline_heading"],
+                        slugline_body : initialSluglineObject["slugline_body"],
+                        date : new Date()
+    
+                      }
+
+                      // tempArrayBreakDown.push(tempBrekdownObj);
+                      sluglineTempObject["slugline_elements_breakdown_edit"].push(tempBrekdownObj);
+                      // sluglineTempObject["slugline_elements_breakdown_edit"] = initialSluglineObject["slugline_elements_breakdown_edit"].push(initialSluglineObject);
+                      sluglineTempObject["slugline_breakdown_content_changed"] = true;
+
+                    } else {
+
+                      var tempArrayBreakDown = [];
+                      var tempBrekdownObj = {
+                        slugline_id : initialSluglineObject["slugline_id"],
+                        slugline_elements : initialSluglineObject["slugline_elements"],
+                        slugline_characters : initialSluglineObject["slugline_characters"],
+                        slugline_breakdown_htmlcontent : initialSluglineObject["slugline_breakdown_htmlcontent"],
+                        slugline_heading : initialSluglineObject["slugline_heading"],
+                        slugline_body : initialSluglineObject["slugline_body"],
+                        date : new Date()
+                      }
+                      tempArrayBreakDown.push(tempBrekdownObj);
+                      sluglineTempObject["slugline_elements_breakdown_edit"] = tempArrayBreakDown;
+                      sluglineTempObject["slugline_breakdown_content_changed"] = true;
+                    }
+
+
                   }
                 } else {
                   sluglineTempObject["slugline_breakdown_htmlcontent"] = initialSluglineObject["slugline_breakdown_htmlcontent"];//no encrypt for previous values
@@ -1314,7 +1461,7 @@ checking = true;
                 let encryptedHTML = encryptServiceObject.set(environment.wpsEncryptKey, sluglineHTMLTempString);
                 sluglineTempObject["slugline_breakdown_htmlcontent"] = encryptedHTML;
                 sluglineTempObject["slugline_shotdivisions_htmlcontent"] = encryptedHTML;
-              }                     
+              }
               if (sluglineOffsetHeight > 0) {
                 sluglineTempObject["slugline_pages"] = parentObject.calculatePageLines(sluglineOffsetHeight);
                 sluglineTempObject["sl_offset_height"] = sluglineOffsetHeight;
@@ -1325,7 +1472,7 @@ checking = true;
               sluglineTempObject["slugline_characters"] = sluglineCharacterTempArray;
               sluglineTempObject["slugline_synopsis"] = sluglineSynopsisTempArray;
               sluglineTempObject["slugline_notes"] = sluglineNotesTempArray;
-              if(sluglineTempObject['slugline_id'] != ''){
+              if (sluglineTempObject['slugline_id'] != '') {
 
                 tempSluglineArray.push(sluglineTempObject);//insert previous slugline temp json top main json object
               }
@@ -1333,7 +1480,7 @@ checking = true;
               sluglineBodyTempArray = [], sluglineLocationTempArray = [], sluglineCountTempArray = [], sluglineCharacterTempArray = [];
               sluglineSynopsisTempArray = {}, sluglineNotesTempArray = {};
               sluglineHTMLTempString = "";
-              sluglineTempObject = { "slugline_id": "", "slugline_pages": "", "sl_offset_height": 0, "slugline_locations": [], "slugline_count": [], "slugline_characters": [], "slugline_elements_disp": [],"slugline_elements": [], "slugline_elements_data": [], "slugline_heading": {}, "slugline_body": [], "slugline_htmlcontent": "", "slugline_breakdown_htmlcontent": "", "slugline_shotdivisions_htmlcontent": "", "shotdivisions_reset": "N", "breakdown_reset": "N", "slugline_synopsis": {}, "slugline_notes": {} };
+              sluglineTempObject = { "slugline_id": "", "slugline_pages": "", "sl_offset_height": 0, "slugline_locations": [], "slugline_count": [], "slugline_characters": [], "slugline_elements_disp": [], "slugline_elements": [], "slugline_elements_data": [], "slugline_heading": {}, "slugline_body": [], "slugline_htmlcontent": "", "slugline_breakdown_htmlcontent": "", "slugline_shotdivisions_htmlcontent": "", "shotdivisions_reset": "N", "breakdown_reset": "N", "slugline_synopsis": {}, "slugline_notes": {} };
             }
             var sluglineScript = StoryeditorComponent.getSluglineHeadingInfo(domNodeObject.innerHTML.replace(/(<([^>]+)>)/gi, ""));
             //// console.log(sluglineScript);
@@ -1360,11 +1507,11 @@ checking = true;
             // if(localStorage.getItem("documentType") == "0" || !localStorage.getItem("documentType")){
             //   tempHeadingTempJson["numbering"] = 
             // }else 
-            if(localStorage.getItem("documentType") == "0" || !localStorage.getItem("documentType")){
-              tempHeadingTempJson["numbering"] =  currentSluglineNumber;
-            }else if(localStorage.getItem("documentType") == "1"){
+            if (localStorage.getItem("documentType") == "0" || !localStorage.getItem("documentType")) {
+              tempHeadingTempJson["numbering"] = currentSluglineNumber;
+            } else if (localStorage.getItem("documentType") == "1") {
               tempHeadingTempJson["numbering"] = domNodeObject.dataset.sceneslugnumber;
-              tempHeadingTempJson["slugline_numbering"] =  currentSluglineNumber;
+              tempHeadingTempJson["slugline_numbering"] = currentSluglineNumber;
             }
             sluglineOffsetHeight += parseInt(domNodeObject.offsetHeight) + parseInt(marginHeight);
             //domNodeObject.setAttribute("data-scenetitle", currentSceneTitleNumber);
@@ -1374,7 +1521,7 @@ checking = true;
             sluglineTempObject["slugline_heading"] = tempHeadingTempJson;
             // if(blockType == "slugline"){
             //   // alert("slugliness")
-              
+
             // }else if(blockType == "sc-synopsis"){
             //   // alert("synopsisss")
             //   sceneTitleTempObject["scene_synopsis"] = tempHeadingTempJson;
@@ -1385,6 +1532,52 @@ checking = true;
             if (initialSluglineObject) {
               sluglineTempObject["slugline_elements_disp"] = initialSluglineObject['slugline_elements_disp'];
               sluglineTempObject["slugline_elements"] = initialSluglineObject['slugline_elements'];
+              if (!initialSluglineObject["slugline_breakdown_content_changed"]) {
+
+                sluglineTempObject["slugline_breakdown_content_changed"] = false;
+                if (initialSluglineObject["slugline_elements_breakdown_edit"]) {
+                  sluglineTempObject["slugline_elements_breakdown_edit"] = initialSluglineObject["slugline_elements_breakdown_edit"];
+                }else{
+                  var tempArrayBreakDown = [];
+                  var tempBrekdownObj = {
+                    slugline_id : initialSluglineObject["slugline_id"],
+                    slugline_elements : initialSluglineObject["slugline_elements"],
+                    slugline_characters : initialSluglineObject["slugline_characters"],
+                    slugline_breakdown_htmlcontent : initialSluglineObject["slugline_breakdown_htmlcontent"],
+                    slugline_heading : initialSluglineObject["slugline_heading"],
+                    slugline_body : initialSluglineObject["slugline_body"],
+                    date : new Date()
+                    
+                  }
+                  tempArrayBreakDown.push(tempBrekdownObj);
+                  sluglineTempObject["slugline_elements_breakdown_edit"] = tempArrayBreakDown;
+                }
+              } else {
+                sluglineTempObject["slugline_breakdown_content_changed"] = true;
+                if (initialSluglineObject["slugline_elements_breakdown_edit"]) {
+             
+                  sluglineTempObject["slugline_elements_breakdown_edit"] = initialSluglineObject["slugline_elements_breakdown_edit"];
+                  
+                }else{
+                  var tempArrayBreakDown = [];
+                  var tempBrekdownObj = {
+                    slugline_id : initialSluglineObject["slugline_id"],
+                    slugline_elements : initialSluglineObject["slugline_elements"],
+                    slugline_characters : initialSluglineObject["slugline_characters"],
+                    slugline_breakdown_htmlcontent : initialSluglineObject["slugline_breakdown_htmlcontent"],
+                    slugline_heading : initialSluglineObject["slugline_heading"],
+                    slugline_body : initialSluglineObject["slugline_body"],
+                    date : new Date()
+                    
+                  }
+                  tempArrayBreakDown.push(tempBrekdownObj);
+                  sluglineTempObject["slugline_elements_breakdown_edit"] = tempArrayBreakDown;
+                }
+
+                // console.log("printing testing the content after testing",sluglineTempObject["slugline_elements_breakdown_edit"])
+                // console.log("printing testing the content after testing",sluglineTempObject)
+              }
+
               sluglineTempObject["slugline_elements_data"] = initialSluglineObject["slugline_elements_data"];
             }
             /*var elementsData = parentObject.checkSluglineElementsList(sceneId, sluglineId);//to get previous elements for the slugline
@@ -1441,22 +1634,14 @@ checking = true;
               // // console.log("Enter")
               let characterName = domNodeObject.innerHTML.replace(/(<([^>]+)>)/gi, "").toLowerCase();
               // // console.log("Printing CharacterName: ", characterName);
-              if (!characterName.toLocaleLowerCase().includes('(v.o.)') && !characterName.toLocaleLowerCase().includes('(vo)')) { 
-                // // console.log("Enter 1",sluglineCharacterTempArray)
-                // // console.log("Enter 1",sceneTempCharacterArray)
-                
-                // // console.log("Printing cg=hare list",TempCharList)
-                // console.log("Printing temp array",TempCharList)
-                // console.log("Printing cg=hare list",TempCharList.indexOf(characterName))
+              if (!characterName.toLocaleLowerCase().includes('(v.o.)') && !characterName.toLocaleLowerCase().includes('(vo)')) {
                 if (TempCharList.indexOf(characterName) === -1) {
-                  // console.log("Enter 3",characterName)
-                  // sceneTempCharacterArray.push({"character":characterName});
                   TempCharList.push(characterName);
-                  
+
                   // TO CREATE CAST ID
                   let CharacterIndx = TempCharList.findIndex(t => t === characterName);
                   let CharacterId = CharacterIndx + 1;
-                  TempWithCast.push({"castId": CharacterId, "character":characterName})
+                  TempWithCast.push({ "castId": CharacterId, "character": characterName })
 
                   // OLD CODE COMMENDE BY HARI 
 
@@ -1470,14 +1655,14 @@ checking = true;
                   // console.log("Printing charecter name",characterName)
                 }
 
-                if(sceneTempCharecterArray.indexOf(characterName) == -1){
+                if (sceneTempCharecterArray.indexOf(characterName) == -1) {
                   sceneTempCharecterArray.push(characterName);
-                    TempWithCast.map((y) => {
-                      if(y.character == characterName ){
-                        sceneTempCharacterArray.push(y);
-                      }
-                    })
-                  
+                  TempWithCast.map((y) => {
+                    if (y.character == characterName) {
+                      sceneTempCharacterArray.push(y);
+                    }
+                  })
+
 
                 }
 
@@ -1487,37 +1672,24 @@ checking = true;
 
             }
 
-            // alert(blockType)
-            if(blockType == "sl-synopsis")
-            {
-              // alert("gett")
+            if (blockType == "sl-synopsis") {
               sluglineSynopsisTempArray = tempBodyTypeJson;
             }
-            else if(blockType == "note")
-            {
+            else if (blockType == "note") {
               sluglineNotesTempArray = tempBodyTypeJson;
             }
-            // else if(blockType == "sc-synopsis"){
-            //   sceneTitleTempObject["slugline_synopsis"] = tempBodyTypeJson
-            // }
           }
           sluglineHTMLTempString += domNodeObject.outerHTML;
         }
         sceneTitleHTMLTempString += domNodeObject.outerHTML;
-        //// console.log('this is scene html cotent',sceneTitleHTMLTempString)
       }
     });
-    // alert(2)
     sluglineTempObject["slugline_body"] = sluglineBodyTempArray;
-    // console.log("getting initialize value",initialSluglineObject)
     if (initialSluglineObject) {
-      //// console.log(initialSluglineObject['slugline_htmlcontent'].replace(/<[^>]*>/g, ''));
-      //// console.log(sluglineHTMLTempString.replace(/<[^>]*>/g, ''));
       //Strip html tags and check string
       initialSluglineObject['slugline_htmlcontent'] = encryptServiceObject.get(environment.wpsEncryptKey, initialSluglineObject['slugline_htmlcontent']);
-      //// console.log(initialSluglineObject['slugline_htmlcontent'].replace(/<[^>]*>/g, ''));
       if (initialSluglineObject['slugline_htmlcontent'].replace(/<[^>]*>/g, '') !== sluglineHTMLTempString.replace(/<[^>]*>/g, '')) {
-        //// console.log("Not equal");
+        console.log("Not equal 3");
         //Some content changed - Empty/Replace Breakdown html with Editor Html, elements, elementsData
         let encryptedHTML = encryptServiceObject.set(environment.wpsEncryptKey, sluglineHTMLTempString);
         sluglineTempObject["slugline_breakdown_htmlcontent"] = encryptedHTML;
@@ -1529,6 +1701,53 @@ checking = true;
           sluglineTempObject["slugline_elements_disp"] = [];
           sluglineTempObject["slugline_elements"] = [];
           sluglineTempObject["slugline_elements_data"] = [];
+
+
+          // if (initialSluglineObject["slugline_elements_breakdown_edit"]) {
+          //   sluglineTempObject["slugline_elements_breakdown_edit"] = initialSluglineObject["slugline_elements_breakdown_edit"].push(initialSluglineObject);
+          //   sluglineTempObject["slugline_breakdown_content_changed"] = true;
+          // } else {
+          //   var tempArrayBreakDown = [];
+          //   tempArrayBreakDown.push(initialSluglineObject);
+          //   sluglineTempObject["slugline_elements_breakdown_edit"] = tempArrayBreakDown;
+          //   sluglineTempObject["slugline_breakdown_content_changed"] = true;
+          // }
+
+          if (initialSluglineObject["slugline_elements_breakdown_edit"]) {
+
+            // var tempArrayBreakDown = [];
+            var tempBrekdownObj = {
+              slugline_id : initialSluglineObject["slugline_id"],
+              slugline_elements : initialSluglineObject["slugline_elements"],
+              slugline_characters : initialSluglineObject["slugline_characters"],
+              slugline_breakdown_htmlcontent : initialSluglineObject["slugline_breakdown_htmlcontent"],
+              slugline_heading : initialSluglineObject["slugline_heading"],
+              slugline_body : initialSluglineObject["slugline_body"]
+
+            }
+
+            // tempArrayBreakDown.push(tempBrekdownObj);
+            sluglineTempObject["slugline_elements_breakdown_edit"].push(tempBrekdownObj);
+            // sluglineTempObject["slugline_elements_breakdown_edit"] = initialSluglineObject["slugline_elements_breakdown_edit"].push(initialSluglineObject);
+            sluglineTempObject["slugline_breakdown_content_changed"] = true;
+
+          } else {
+
+            var tempArrayBreakDown = [];
+            var tempBrekdownObj = {
+              slugline_id : initialSluglineObject["slugline_id"],
+              slugline_elements : initialSluglineObject["slugline_elements"],
+              slugline_characters : initialSluglineObject["slugline_characters"],
+              slugline_breakdown_htmlcontent : initialSluglineObject["slugline_breakdown_htmlcontent"],
+              slugline_heading : initialSluglineObject["slugline_heading"],
+              slugline_body : initialSluglineObject["slugline_body"]
+            }
+            tempArrayBreakDown.push(tempBrekdownObj);
+            sluglineTempObject["slugline_elements_breakdown_edit"] = tempArrayBreakDown;
+            sluglineTempObject["slugline_breakdown_content_changed"] = true;
+          }
+
+
         }
       } else {
         sluglineTempObject["slugline_breakdown_htmlcontent"] = initialSluglineObject["slugline_breakdown_htmlcontent"];//no encrypt for previous values
@@ -1536,9 +1755,9 @@ checking = true;
       }
     } else {
       //new slugline inserted from editor.
-        let encryptedHTML = encryptServiceObject.set(environment.wpsEncryptKey, sluglineHTMLTempString);
-        sluglineTempObject["slugline_breakdown_htmlcontent"] = encryptedHTML;
-        sluglineTempObject["slugline_shotdivisions_htmlcontent"] = encryptedHTML;
+      let encryptedHTML = encryptServiceObject.set(environment.wpsEncryptKey, sluglineHTMLTempString);
+      sluglineTempObject["slugline_breakdown_htmlcontent"] = encryptedHTML;
+      sluglineTempObject["slugline_shotdivisions_htmlcontent"] = encryptedHTML;
     }
     if (sluglineOffsetHeight > 0) {
       sluglineTempObject["slugline_pages"] = parentObject.calculatePageLines(sluglineOffsetHeight);
@@ -1553,7 +1772,7 @@ checking = true;
 
     sluglineTempObject["slugline_synopsis"] = sluglineSynopsisTempArray;
     sluglineTempObject["slugline_notes"] = sluglineNotesTempArray;
-    if(sluglineTempObject['slugline_id'] != ''){
+    if (sluglineTempObject['slugline_id'] != '') {
 
       tempSluglineArray.push(sluglineTempObject);//insert previous slugline temp json top main json object
     }
@@ -1572,7 +1791,8 @@ checking = true;
   }
 
   /** Updating the shotdivisions script to non-script while editing the script */
-  updateScriptToNonscript(project_id, document_id, scene_id, slugline_id) {  
+  updateScriptToNonscript(project_id, document_id, scene_id, slugline_id) {
+    console.log("Printing out side the",)
     this.shotdivisionsService.updateScriptToNonscript(project_id, document_id, scene_id, slugline_id)
       .subscribe(data => {
         //// console.log("updateScriptToNonscript: ", data);
@@ -1586,8 +1806,8 @@ checking = true;
     //// console.log("DB Scene Object", this.scenesObject);
     //// console.log("Generated Scene Object", this.generatedSceneJsonObject);
     //// console.log(JSON.stringify(this.generatedSceneJsonObject));
-    console.log("this is final output", this.EncryptService.get(environment.wpsEncryptKey,this.generatedSceneJsonObject[0].scene_body[0].slugline_breakdown_htmlcontent) )
-    return false;
+    console.log("this is final output", this.EncryptService.get(environment.wpsEncryptKey, this.generatedSceneJsonObject[0].scene_body[0].slugline_breakdown_htmlcontent))
+    // return false;
     this.contentChanged.emit(this.generatedSceneJsonObject);
   }
 
@@ -1688,7 +1908,7 @@ checking = true;
     return selectedRevisionId;
   }
 
-  static onKeyDown(range, context, quillEditor) {     
+  static onKeyDown(range, context, quillEditor) {
     return !this.isPopupOpen;
     /*
     if (StoryeditorComponent.isPopupOpen) {
@@ -1701,7 +1921,7 @@ checking = true;
   }
 
   static onKeyUp(range, context, quillEditor) {
-  
+
     return !this.isPopupOpen;
     /*
     if (StoryeditorComponent.isPopupOpen) {
@@ -1773,47 +1993,47 @@ checking = true;
       // alert('Enter')
       // return 
       var format = context.format,
-      isEmpty = context.empty,
-      suffix = context.suffix,
-      currentBlot = StoryeditorComponent.getCurrentFormat(format),
-      nextBlot = null,
-      removeExtraPar = !suffix || suffix && suffix.trim() === '',
-      popupType;
+        isEmpty = context.empty,
+        suffix = context.suffix,
+        currentBlot = StoryeditorComponent.getCurrentFormat(format),
+        nextBlot = null,
+        removeExtraPar = !suffix || suffix && suffix.trim() === '',
+        popupType;
       this.checkingSluglineStatus = false;
-        var tempSlugNumber = 0;
-        quillEditor.editor.scroll.children.map(data =>{
-          if(JSON.parse(localStorage.getItem('user')).subscription_type){
-            if(JSON.parse(localStorage.getItem('user')).subscription_type == "Shortflim"){
-              if(data.domNode.className == "divblottype_0"){
-                if(data.domNode.dataset.slugline >= 14 || tempSlugNumber == 14 ){
-                  StoryeditorComponent.popupTypes.BlotTypes.values = StoryeditorComponent.PopupBlotTypesTemp;
-                  StoryeditorComponent.PopupBlotTypes = StoryeditorComponent.PopupBlotTypesTemp;
-                  tempSlugNumber ++;
-                  StoryeditorComponent.checkingSluglineStatus = true;
-                }else if(data.domNode.dataset.slugline < 14){
-                  StoryeditorComponent.popupTypes.BlotTypes.values = StoryeditorComponent.PopupBlotTypesTempOne;
-                  StoryeditorComponent.PopupBlotTypes = StoryeditorComponent.PopupBlotTypesTempOne;
-                  StoryeditorComponent.checkingSluglineStatus = false;
-                }
+      var tempSlugNumber = 0;
+      quillEditor.editor.scroll.children.map(data => {
+        if (JSON.parse(localStorage.getItem('user')).subscription_type) {
+          if (JSON.parse(localStorage.getItem('user')).subscription_type == "Shortflim") {
+            if (data.domNode.className == "divblottype_0") {
+              if (data.domNode.dataset.slugline >= 14 || tempSlugNumber == 14) {
+                StoryeditorComponent.popupTypes.BlotTypes.values = StoryeditorComponent.PopupBlotTypesTemp;
+                StoryeditorComponent.PopupBlotTypes = StoryeditorComponent.PopupBlotTypesTemp;
+                tempSlugNumber++;
+                StoryeditorComponent.checkingSluglineStatus = true;
+              } else if (data.domNode.dataset.slugline < 14) {
+                StoryeditorComponent.popupTypes.BlotTypes.values = StoryeditorComponent.PopupBlotTypesTempOne;
+                StoryeditorComponent.PopupBlotTypes = StoryeditorComponent.PopupBlotTypesTempOne;
+                StoryeditorComponent.checkingSluglineStatus = false;
               }
             }
           }
-        });
-        // alert(StoryeditorComponent.checkingSluglineStatus)
+        }
+      });
+      // alert(StoryeditorComponent.checkingSluglineStatus)
       if (isEmpty) {
         // console.log("Prinring is Empty")
-        if(currentBlot === StoryeditorComponent.BlotTypes.slugline.name ){
+        if (currentBlot === StoryeditorComponent.BlotTypes.slugline.name) {
           StoryeditorComponent.showPopup(quillEditor, StoryeditorComponent.popupTypes.SluglineType);
-        }else if(currentBlot !== StoryeditorComponent.BlotTypes.scenetitle.name){
+        } else if (currentBlot !== StoryeditorComponent.BlotTypes.scenetitle.name) {
           // console.log("Detailing orking",StoryeditorComponent.popupTypes.BlotTypes)
           //nextBlot = StoryeditorComponent.BlotTypes.slugline.name;
           StoryeditorComponent.showPopup(quillEditor, StoryeditorComponent.popupTypes.BlotTypes);
           // StoryeditorComponent.popupTypes.BlotTypes.values = StoryeditorComponent.PopupBlotTypes;
-          
+
         }
       } else {
         var node = StoryeditorComponent.getCurrentBlot(quillEditor, range.index);
-        
+
         // console.log("node==>",currentBlot);
         //// console.log(node);
         if (currentBlot === StoryeditorComponent.BlotTypes.slugline.name) {
@@ -1824,7 +2044,7 @@ checking = true;
             // console.log("Printing Popup Types",nextPopup)
 
             // alert("enter")
-            if(nextPopup != 'Location'){
+            if (nextPopup != 'Location') {
               StoryeditorComponent.showPopup(quillEditor, StoryeditorComponent.popupTypes[nextPopup]);
             }
           } else {
@@ -1849,22 +2069,22 @@ checking = true;
               nextBlot = StoryeditorComponent.BlotTypes.slugline.name;
               popupType = StoryeditorComponent.popupTypes.SluglineType.name;
               break;
-            
-            case StoryeditorComponent.BlotTypes["sc-synopsis"].name :
+
+            case StoryeditorComponent.BlotTypes["sc-synopsis"].name:
               // alert(2)
-              if(!StoryeditorComponent.checkingSluglineStatus){
+              if (!StoryeditorComponent.checkingSluglineStatus) {
                 nextBlot = StoryeditorComponent.BlotTypes.slugline.name;
                 popupType = StoryeditorComponent.popupTypes.SluglineType.name;
                 break;
-              }else{
+              } else {
                 return
               }
             case StoryeditorComponent.BlotTypes["sl-synopsis"].name:
-              if(!StoryeditorComponent.checkingSluglineStatus){
+              if (!StoryeditorComponent.checkingSluglineStatus) {
                 nextBlot = StoryeditorComponent.BlotTypes.slugline.name;
                 popupType = StoryeditorComponent.popupTypes.SluglineType.name;
                 break;
-              }else {
+              } else {
                 return;
               }
             case StoryeditorComponent.BlotTypes.character.name:
@@ -1882,11 +2102,11 @@ checking = true;
               break;
 
             case StoryeditorComponent.BlotTypes.transition.name:
-              if(!StoryeditorComponent.checkingSluglineStatus){
+              if (!StoryeditorComponent.checkingSluglineStatus) {
                 nextBlot = StoryeditorComponent.BlotTypes.slugline.name;
                 popupType = StoryeditorComponent.popupTypes.SluglineType.name;
                 break;
-              }else{
+              } else {
                 return;
               }
 
@@ -2003,7 +2223,7 @@ checking = true;
         return null;
       case StoryeditorComponent.BlotTypes.scenetitle.value:
         // console.log("Sceen titile Entry")
-        if(StoryeditorComponent.nextPopupValue != StoryeditorComponent.getBlotType(node)){
+        if (StoryeditorComponent.nextPopupValue != StoryeditorComponent.getBlotType(node)) {
           // console.log("Priinting Empty1",StoryeditorComponent.nextPopupValue)
           // console.log("Priinting Empty2",StoryeditorComponent.getBlotType(node))
           // alert(2)
@@ -2020,7 +2240,7 @@ checking = true;
       //   }
       //   return "Empty3"
 
-     
+
     }
     // console.log("Enter Outside")
     return null;
@@ -2112,7 +2332,7 @@ checking = true;
             offset = offset1;
           }
           else if (blotType === StoryeditorComponent.BlotTypes.scenetitle.value || blotType === StoryeditorComponent.BlotTypes.action.value || blotType === StoryeditorComponent.BlotTypes.dialogue.value || blotType === StoryeditorComponent.BlotTypes.paranthetical.value || blotType === StoryeditorComponent.BlotTypes.note.value || blotType === StoryeditorComponent.BlotTypes.synopsis.value) {
-          // console.log("test 1")
+            // console.log("test 1")
             StoryeditorComponent.closePopupList();
           }
           else {
@@ -2191,14 +2411,14 @@ checking = true;
       if (offset !== undefined && nextPopup) {
         textAfter = quillEditor.editor.getText(offset, StoryeditorComponent.cursorPos - offset);
         // console.log('show popup ' + nextPopup + ' at ' + offset);
-        
-        let isCharAp: boolean = nextPopup === StoryeditorComponent.popupTypes.CharAp.name;  
+
+        let isCharAp: boolean = nextPopup === StoryeditorComponent.popupTypes.CharAp.name;
         // // console.log("Printing popup details 789",isCharAp)     
-        if(isCharAp && textAfter.includes('(')) {
+        if (isCharAp && textAfter.includes('(')) {
           // // console.log("Printing popup Details 1",nextPopup)
-          StoryeditorComponent.showPopup(quillEditor, StoryeditorComponent.popupTypes[nextPopup], (textAfter ? textAfter : characterText), offset);        
+          StoryeditorComponent.showPopup(quillEditor, StoryeditorComponent.popupTypes[nextPopup], (textAfter ? textAfter : characterText), offset);
         }
-        else if(!isCharAp) {
+        else if (!isCharAp) {
           // // console.log("Printing popup Details 2",nextPopup)
           StoryeditorComponent.showPopup(quillEditor, StoryeditorComponent.popupTypes[nextPopup], (textAfter ? textAfter : characterText), offset);
         }
@@ -2222,7 +2442,7 @@ checking = true;
       //slide.style.visibility = "visible";
     }*/
   };
-  static checkoutside:boolean=false;
+  static checkoutside: boolean = false;
   static closePopupList = function () {
     /*const slides = document.getElementsByClassName('ql-mention-list-container');
     
@@ -2240,7 +2460,7 @@ checking = true;
     $(".ql-mention-list-container").css("visibility", "hidden");
     $(".ql-mention-list-container").hide();
   };
-  
+
   static closePopupListOut = function () {
     /*const slides = document.getElementsByClassName('ql-mention-list-container');
     
@@ -2253,11 +2473,11 @@ checking = true;
     // console.log("Printing data variable data",data.length)
     // console.log("Printing data variable ",data)
     // return false;
-    if(data.length > 0){
+    if (data.length > 0) {
       // alert("Functiontwo"+data.length)
       StoryeditorComponent.checkoutside = true;
       // alert(true)
-    }else if(StoryeditorComponent.checkOutsideTesting && data.length == 0){
+    } else if (StoryeditorComponent.checkOutsideTesting && data.length == 0) {
       // alert(false)
       StoryeditorComponent.checkoutside = false;
     }
@@ -2268,7 +2488,7 @@ checking = true;
     $(".ql-mention-list-container").hide();
     // this.modules.onSelect();
   };
-  
+
   static hidePopupList = function () {
     //// console.log("hidePopupList called");
     //StoryeditorComponent.popupInfo.popupType = null;
@@ -2325,7 +2545,7 @@ checking = true;
     _this.setCursorPosition(quillEditor, true, index);
   }
   static autosetSluglineNumbers = function (quillEditor, renumber = '') {
-    
+
     // // console.log('ScriptingModule.prototype.autosetSluglineNumbers');
     var _this = StoryeditorComponent;
     var isLocked, isLockedFirst;
@@ -2491,7 +2711,7 @@ checking = true;
     var name_s = "false";
 
 
-    if((localStorage.getItem("documentType") && localStorage.getItem("documentType") == "0") || !localStorage.getItem("documentType") ){
+    if ((localStorage.getItem("documentType") && localStorage.getItem("documentType") == "0") || !localStorage.getItem("documentType")) {
       var node, i = 0, j = 0, k = 0,
         ch = _this.editor.scroll.children,
         l = ch && ch.length > 0 ? ch.length : 0;
@@ -2524,7 +2744,7 @@ checking = true;
               break;
             }
             k++;
-          }else {
+          } else {
             node.domNode.removeAttribute("data-scenetitle");
             node.domNode.removeAttribute("data-sceneslugnumber");
             node.domNode.removeAttribute("data-slugline");
@@ -2532,81 +2752,81 @@ checking = true;
           i++;
         }
       }
-    }else if(localStorage.getItem("documentType") == "1"){
+    } else if (localStorage.getItem("documentType") == "1") {
       var node, i = 0, j = 0, k = 0,
-      ch = _this.editor.scroll.children,
-      l = ch && ch.length > 0 ? ch.length : 0;
-    var parentSceneNumber;
-    var numberingContent;
-    var charecterNumbering = 1;
-    var colapseNumbering = false;
-    var subcharecterContent = 1;
+        ch = _this.editor.scroll.children,
+        l = ch && ch.length > 0 ? ch.length : 0;
+      var parentSceneNumber;
+      var numberingContent;
+      var charecterNumbering = 1;
+      var colapseNumbering = false;
+      var subcharecterContent = 1;
 
-    if (l > 0) {
-      while ((node = (i === 0 ? ch.head : node.next)) && i < l) {
-        if (!node) {
-          break;
-        }
-        if (StoryeditorComponent.getBlotType(node) === StoryeditorComponent.BlotTypes.slugline.value && parentSceneNumber != "" && parentSceneNumber != undefined) {
-          var s = StoryeditorComponent.getSluglineNumber(node.domNode, node), sn;
-          sn = j + 1;
-          console.log("Printing j testing",j)
-          if(numberingContent == true){
-            node.domNode.setAttribute("data-sceneslugnumber", parentSceneNumber);//scene slugline number - 1.1,2.2 - concat scene number and slugline number
-            node.domNode.removeAttribute("data-scenetitle");
-            node.domNode.dataset.sceneslugnumber = parentSceneNumber ;
-            numberingContent = false;
-          }else if(numberingContent == false){
-            if(charecterNumbering > 26){
-              charecterNumbering = 1;
-              colapseNumbering = true;
-            }
-            var character = String.fromCharCode(96 + charecterNumbering);
-            if(colapseNumbering){
-              if(subcharecterContent > 26){
-                subcharecterContent = 1;
-                charecterNumbering ++ ;
+      if (l > 0) {
+        while ((node = (i === 0 ? ch.head : node.next)) && i < l) {
+          if (!node) {
+            break;
+          }
+          if (StoryeditorComponent.getBlotType(node) === StoryeditorComponent.BlotTypes.slugline.value && parentSceneNumber != "" && parentSceneNumber != undefined) {
+            var s = StoryeditorComponent.getSluglineNumber(node.domNode, node), sn;
+            sn = j + 1;
+            console.log("Printing j testing", j)
+            if (numberingContent == true) {
+              node.domNode.setAttribute("data-sceneslugnumber", parentSceneNumber);//scene slugline number - 1.1,2.2 - concat scene number and slugline number
+              node.domNode.removeAttribute("data-scenetitle");
+              node.domNode.dataset.sceneslugnumber = parentSceneNumber;
+              numberingContent = false;
+            } else if (numberingContent == false) {
+              if (charecterNumbering > 26) {
+                charecterNumbering = 1;
+                colapseNumbering = true;
               }
-              var subCharecter = String.fromCharCode(96 + subcharecterContent);
-              node.domNode.setAttribute("data-sceneslugnumber", parentSceneNumber + character + subCharecter);//scene slugline number - 1.1,2.2 - concat scene number and slugline number
-              node.domNode.dataset.sceneslugnumber = parentSceneNumber + character + subCharecter;
-              subcharecterContent ++;
-            }else if(!colapseNumbering){
-              node.domNode.setAttribute("data-sceneslugnumber", parentSceneNumber + character);//scene slugline number - 1.1,2.2 - concat scene number and slugline number
-              node.domNode.dataset.sceneslugnumber = parentSceneNumber + character ;
-              charecterNumbering ++;
+              var character = String.fromCharCode(96 + charecterNumbering);
+              if (colapseNumbering) {
+                if (subcharecterContent > 26) {
+                  subcharecterContent = 1;
+                  charecterNumbering++;
+                }
+                var subCharecter = String.fromCharCode(96 + subcharecterContent);
+                node.domNode.setAttribute("data-sceneslugnumber", parentSceneNumber + character + subCharecter);//scene slugline number - 1.1,2.2 - concat scene number and slugline number
+                node.domNode.dataset.sceneslugnumber = parentSceneNumber + character + subCharecter;
+                subcharecterContent++;
+              } else if (!colapseNumbering) {
+                node.domNode.setAttribute("data-sceneslugnumber", parentSceneNumber + character);//scene slugline number - 1.1,2.2 - concat scene number and slugline number
+                node.domNode.dataset.sceneslugnumber = parentSceneNumber + character;
+                charecterNumbering++;
+              }
+              node.domNode.removeAttribute("data-scenetitle");
+              // numberingContent = false;
             }
+            if (next(node, s, sn)) {
+              break;
+            }
+            j++;
+          } else if (StoryeditorComponent.getBlotType(node) === StoryeditorComponent.BlotTypes.scenetitle.value) {
+            var s = StoryeditorComponent.getSluglineNumber(node.domNode, node), sn;
+            // a,b,c numbering
+            numberingContent = true;
+            charecterNumbering = 1;
+            // numbering vaeriables end
+            sn = k + 1;
+            parentSceneNumber = sn;
+            console.log("Scene Log", parentSceneNumber)
+            //// console.log("Parent Scene Numbering==>", parentSceneNumber, "Slugline Numbering==>", sn);
+            node.domNode.removeAttribute("data-sceneslugnumber");
+            node.domNode.removeAttribute("data-slugline");
+            if (next(node, s, sn)) {
+              break;
+            }
+            k++;
+          } else {
             node.domNode.removeAttribute("data-scenetitle");
-            // numberingContent = false;
+            node.domNode.removeAttribute("data-sceneslugnumber");
+            node.domNode.removeAttribute("data-slugline");
           }
-          if (next(node, s, sn)) {
-            break;
-          }
-          j++;
-        } else if (StoryeditorComponent.getBlotType(node) === StoryeditorComponent.BlotTypes.scenetitle.value) {
-          var s = StoryeditorComponent.getSluglineNumber(node.domNode, node), sn;
-          // a,b,c numbering
-          numberingContent = true;
-          charecterNumbering = 1;
-          // numbering vaeriables end
-          sn = k + 1;
-          parentSceneNumber = sn;
-          console.log("Scene Log",parentSceneNumber)
-          //// console.log("Parent Scene Numbering==>", parentSceneNumber, "Slugline Numbering==>", sn);
-          node.domNode.removeAttribute("data-sceneslugnumber");
-          node.domNode.removeAttribute("data-slugline");
-          if (next(node, s, sn)) {
-            break;
-          }
-          k++;
-        }else {
-          node.domNode.removeAttribute("data-scenetitle");
-          node.domNode.removeAttribute("data-sceneslugnumber");
-          node.domNode.removeAttribute("data-slugline");
+          i++;
         }
-        i++;
       }
-    }
     }
   }
   static getSluglineNumber = function (domNode, node) {
@@ -2679,7 +2899,7 @@ checking = true;
   static getItemData = function () {
     return StoryeditorComponent.popupListData[StoryeditorComponent.popupInfo.itemIndex];
   };
-  static selectItem = function (quillEditor, value) { 
+  static selectItem = function (quillEditor, value) {
     // console.log("this is scene finding",value)
     // return false;
     var _this = StoryeditorComponent;
@@ -2689,16 +2909,16 @@ checking = true;
     // value = null;
     if (value === undefined) {
       try {
-          // alert("testing");
-            item = _this.getItemData();
-            // console.log('item',item);
-            value = item ? item.value : null;
-        } catch (e) {
+        // alert("testing");
+        item = _this.getItemData();
+        // console.log('item',item);
+        value = item ? item.value : null;
+      } catch (e) {
 
-        }
+      }
     }
 
-    if(value == null){
+    if (value == null) {
       return;
     }
 
@@ -2733,10 +2953,10 @@ checking = true;
         // console.log("printing slug;ine info",_this.popupInfo.popupType)
         switch (_this.popupInfo.popupType) {
           case _this.popupTypes.SluglineType.name:
-            if(!node.domNode.sluglineInfo || node.domNode.sluglineInfo.location.length > 0 ){
+            if (!node.domNode.sluglineInfo || node.domNode.sluglineInfo.location.length > 0) {
               // alert('Enter1')
-              _this.setSluglineHeader(quillEditor, node, value + StoryeditorComponent.LineSep + textBeforePopup,true);
-            }else if(!node.domNode.sluglineInfo || node.domNode.sluglineInfo.location.length == 0 ){
+              _this.setSluglineHeader(quillEditor, node, value + StoryeditorComponent.LineSep + textBeforePopup, true);
+            } else if (!node.domNode.sluglineInfo || node.domNode.sluglineInfo.location.length == 0) {
               // alert("Enter 2")
               _this.setSluglineHeader(quillEditor, node, (textBeforePopup ? (textBeforePopup + ' ') : '') + value + ' ' + textAfterPopup);
             }
@@ -2751,12 +2971,12 @@ checking = true;
             _this.setSluglineHeader(quillEditor, node, textBeforePopup + StoryeditorComponent.LineSep + value);
             _this.insertEmbed(quillEditor, node, StoryeditorComponent.BlotTypes.action.name, true);//create next blot
             break;
-            case _this.popupTypes.Character.name:
-              // alert("charecter")
-              _this.setCharactersLine(quillEditor, node, value);
-              _this.insertEmbed(quillEditor, node, StoryeditorComponent.BlotTypes.dialogue.name, true);//create next blot
+          case _this.popupTypes.Character.name:
+            // alert("charecter")
+            _this.setCharactersLine(quillEditor, node, value);
+            _this.insertEmbed(quillEditor, node, StoryeditorComponent.BlotTypes.dialogue.name, true);//create next blot
             break;
-            case _this.popupTypes.CharAp.name:
+          case _this.popupTypes.CharAp.name:
             // alert("charecter Ap")
             _this.setCharactersLine(quillEditor, node, textBeforePopup + ' ' + value + (textAfterPopup ? (' ' + textAfterPopup) : ''));
             break;
@@ -2778,7 +2998,7 @@ checking = true;
               /*//// console.log(_this.popupInfo.popupType);
              //// console.log(_this.popupTypes);
              //// console.log(value);*/
-             // console.log("printing value of",_this.popupInfo.popupType)
+              // console.log("printing value of",_this.popupInfo.popupType)
               var blotTypeArray = _this.popupTypes[_this.popupInfo.popupType].values;
               Object.keys(blotTypeArray).forEach(key => {
                 if (blotTypeArray[key].value === value) {
@@ -2798,7 +3018,7 @@ checking = true;
     }
   };
 
-  static setSluglineHeader = function (quillEditor, node, text,withoutSlugtype=false) {
+  static setSluglineHeader = function (quillEditor, node, text, withoutSlugtype = false) {
     var sluglineInfo = StoryeditorComponent.getSluglineHeadingInfo(text);
     var val = '';
     if (sluglineInfo.sluglineType) {
@@ -2807,10 +3027,10 @@ checking = true;
     if (sluglineInfo.location && !withoutSlugtype) {
       val += sluglineInfo.location + StoryeditorComponent.LineSep;
     }
-    else if(withoutSlugtype){
-      val += sluglineInfo.location ;
+    else if (withoutSlugtype) {
+      val += sluglineInfo.location;
     }
-    
+
     if (sluglineInfo.dayTime) {
       val += sluglineInfo.exactTime;
     }
@@ -2932,8 +3152,8 @@ checking = true;
         // // console.log("Printing Details",searchTerm)
         var matches = [], val, v, match,
           exp = new RegExp('^' + StoryeditorComponent.escapeRegexp(searchTerm), 'gi');
-          // // console.log("Regular Expression",exp)
-          // console.log("Popup values",values)
+        // // console.log("Regular Expression",exp)
+        // console.log("Popup values",values)
         for (var i = 0; i < values.length; i++) {
           val = values[i];
           v = val.value;
@@ -2955,7 +3175,7 @@ checking = true;
         // values = [];
         // // console.log("Array values inside 12",values)
         // // console.log("Array values inside 12",searchTerm)
-        
+
         renderList(values, searchTerm);
       }
       var node = StoryeditorComponent.getCurrentBlot(quillEditor, StoryeditorComponent.cursorPos);
@@ -3222,14 +3442,13 @@ checking = true;
         processSplit(' and ');
       }
       else {
-        if(result.characterAp == "(V.O.)" || result.characterAp.toLocaleLowerCase() == "(vo)")
-        {
+        if (result.characterAp == "(V.O.)" || result.characterAp.toLocaleLowerCase() == "(vo)") {
           addChar(c, false);
         }
         else {
           addChar(c, true);
         }
-        
+
       }
 
       function processSplit(s1) {
@@ -3245,7 +3464,7 @@ checking = true;
           if (!result.character) {
             result.character = [];
           }
-          if(pushIntoArray){
+          if (pushIntoArray) {
             result.character.push(c);
           }
         }
@@ -3454,13 +3673,13 @@ checking = true;
     revmodal.componentInstance.dialogueid = contentId;
     revmodal.result.then((result) => {
       // console.log("Printing result",result)
-         //// console.log(result);
-        //   if(result == "added") {
-        //     //this.getAllProjects();
-        //   }
-        }, (reason) => {
-         //// console.log('Err!', reason);
-         });
+      //// console.log(result);
+      //   if(result == "added") {
+      //     //this.getAllProjects();
+      //   }
+    }, (reason) => {
+      //// console.log('Err!', reason);
+    });
   }
 
   public onFileOpenClick(): void {
@@ -3475,7 +3694,7 @@ checking = true;
     var ImportJson = "";
     if (e.target.files[0]) {
       this.file = e.target.files[0];
-      console.log("Priting ytarget files",this.file)
+      console.log("Priting ytarget files", this.file)
       if (this.file.name.substr(this.file.name.lastIndexOf('.')) === '.fdx') {
 
         let fileReader: FileReader = new FileReader();
@@ -3483,37 +3702,37 @@ checking = true;
         fileReader.onload = (e: any) => {
           this.arrayBuffer = fileReader.result;
           //* THIS CODE DID NOT WORKING OTHER LANGUVAGE TEXTS SO COMMENDED BY HARI *//
-              // ALSO CHANGE readAsArrayBuffer() TO readAsText() 
+          // ALSO CHANGE readAsArrayBuffer() TO readAsText() 
 
-            // var data = new Uint8Array(this.arrayBuffer);
-            // // console.log("Printing data result",data)
-            // var arr = new Array();
-            // for (var i = 0; i != data.length; ++i) arr[i] = String.fromCharCode(data[i]); // console.log("Printing charecter cod",String.fromCharCode(data[i]));
-            // // console.log("Printing formcharecter",arr)
-            // // console.log("Printing charecter code",String.fromCharCode(data[0]))
-            // var bstr = arr.join("");
-            // // console.log("Printing formcharecter bstr",bstr)
+          // var data = new Uint8Array(this.arrayBuffer);
+          // // console.log("Printing data result",data)
+          // var arr = new Array();
+          // for (var i = 0; i != data.length; ++i) arr[i] = String.fromCharCode(data[i]); // console.log("Printing charecter cod",String.fromCharCode(data[i]));
+          // // console.log("Printing formcharecter",arr)
+          // // console.log("Printing charecter code",String.fromCharCode(data[0]))
+          // var bstr = arr.join("");
+          // // console.log("Printing formcharecter bstr",bstr)
 
 
-            // let xml = bstr;
-            // // console.log("pritning parsee string",parseString)
-            // // console.log("pritning xml",xml)
+          // let xml = bstr;
+          // // console.log("pritning parsee string",parseString)
+          // // console.log("pritning xml",xml)
 
           //* OLD CODE ENDS BY HARI *//
           let parseString = require('xml2js').parseString;
-          console.log("Printingh commmende dline s",this.arrayBuffer)
-          console.log("Printingh commmende dline s",parseString)
+          console.log("Printingh commmende dline s", this.arrayBuffer)
+          console.log("Printingh commmende dline s", parseString)
           parseString(this.arrayBuffer, function (err, result) {
-            console.log("Prinitng result data",result)
+            console.log("Prinitng result data", result)
             var data = JSON.stringify(result);
             ImportJson = result;
           });
-          console.log("Printing import json data",ImportJson)
+          console.log("Printing import json data", ImportJson)
           // return
           this.EditorComponent.BindImportData(ImportJson, "0");
         };
       }
-      else if(this.file.name.substr(this.file.name.lastIndexOf('.')) === '.fountain' ||  this.file.name.substr(this.file.name.lastIndexOf('.')) === '.txt'){
+      else if (this.file.name.substr(this.file.name.lastIndexOf('.')) === '.fountain' || this.file.name.substr(this.file.name.lastIndexOf('.')) === '.txt') {
         // alert("Enter")
         var fileData = [];
         let fileReader: FileReader = new FileReader();
@@ -3526,44 +3745,46 @@ checking = true;
           this.EditorComponent.BindImportData(fileData[0], "1");
         };
         // return;
-      }else if(this.file.name.substr(this.file.name.lastIndexOf('.')) === '.pdf'){
-        var pdfUrl = 'https://example.com/example.pdf';
-        // pdfjsLib.getDocument(pdfUrl).promise.then((pdf) => {
-
-
-        // })
-        var fileData = [];
-        let fileReader: FileReader = new FileReader();
-        // pdfjsLib.
-      
-        // fileReader.readAsText(this.file);
-        // fileReader.onload = (e: any) => {
-        //   this.arrayBuffer = fileReader.result;
-        //   // fileData.push(this.arrayBuffer.split("\n"))
-        //   console.log("Printing reading file",this.arrayBuffer);
-        //   return;
-        //   // this.EditorComponent.BindImportData(ImportJson, "0");
-        //   // console.log("Printing file data after split",this.arrayBuffer)
-        //   this.EditorComponent.BindImportData(fileData[0], "1");
-        // };
-        
       }
+      // else if(this.file.name.substr(this.file.name.lastIndexOf('.')) === '.pdf'){
+      //   var pdfUrl = 'https://example.com/example.pdf';
+      //   // pdfjsLib.getDocument(pdfUrl).promise.then((pdf) => {
+
+
+      //   // })
+      //   var fileData = [];
+      //   let fileReader: FileReader = new FileReader();
+      //   // pdfjsLib.
+
+      //   fileReader.readAsText(this.file);
+      //   // this.projectService.loadPdf()
+      //   // fileReader.onload = (e: any) => {
+      //   //   this.arrayBuffer = fileReader.result;
+      //   //   // fileData.push(this.arrayBuffer.split("\n"))
+      //     console.log("Printing reading file",fileReader);
+      //   //   return;
+      //   //   // this.EditorComponent.BindImportData(ImportJson, "0");
+      //   //   // console.log("Printing file data after split",this.arrayBuffer)
+      //   //   this.EditorComponent.BindImportData(fileData[0], "1");
+      //   // };
+
+      // }
       else {
         alert("please select .fdx (or).txt (or) .fountain format only");
       }
     }
 
-    e.target.value = '';  
+    e.target.value = '';
   }
 
-   // close the popup when click on the outside the popup
-   closePopupListOutside(){
+  // close the popup when click on the outside the popup
+  closePopupListOutside() {
     // console.log("test 5")
     // alert("Pop")
     // return false;
-    StoryeditorComponent.closePopupListOut();   
+    StoryeditorComponent.closePopupListOut();
   }
-  closePopupListOutside1(){
+  closePopupListOutside1() {
     // alert('outside click');
     this.modules
     var renderList = StoryeditorComponent.popupHandler;
@@ -3574,7 +3795,7 @@ checking = true;
 
   }
 
-  exportscenes() {  
+  exportscenes() {
     this.EditorComponent.exportDocument();
     // this._reportService.getReport().subscribe(data => this.downloadFile(data)),//// console.log(data),
     // error => //// console.log('Error downloading the file.'),
@@ -3582,8 +3803,7 @@ checking = true;
 
   }
 
-  addextra_slugline()
-  {
+  addextra_slugline() {
     this.goto_extrasluglinescreen(this.project_id, this.document_id);
   }
 
@@ -3592,34 +3812,34 @@ checking = true;
     localStorage.setItem('documentId', documentId);
   }
 
-static pdf = async() => {
+  static pdf = async () => {
 
-  var element = await   document.getElementsByClassName('ql-editor')[0]?.cloneNode(true) as HTMLElement
-  var data = '<div class="ql-pdf">'+element.outerHTML+'</div>'
-  // console.log("Printing pdf data",data)
-  // console.log("Printing pdf data 123",window.devicePixelRatio)
-  // return false;
-	var opt = {
-  		margin:       0.5,  
-  		filename:     'output.pdf',
-  		image:        { type: 'jpeg', quality: 0.98 },
-  		html2canvas:  { scale: 1, letterRendering: true, dpi: 192, },
-  		jsPDF:        { unit: 'in', format: 'a4', orientation: 'portrait' }
-	};
- 	// New Promise-based usage:
-	// await html2pdf().from(data).set(opt).save();
-  await html2pdf().from(data).toContainer().toCanvas().toImg().toPdf().save();
-  return false;
-  // alert();
-   const pdf = new jsPDF('p','px','a4');
-  //  const pdf = new jsPDF('l','mm',[297, 210]);
+    var element = await document.getElementsByClassName('ql-editor')[0]?.cloneNode(true) as HTMLElement
+    var data = '<div class="ql-pdf">' + element.outerHTML + '</div>'
+    // console.log("Printing pdf data",data)
+    // console.log("Printing pdf data 123",window.devicePixelRatio)
+    // return false;
+    var opt = {
+      margin: 0.5,
+      filename: 'output.pdf',
+      image: { type: 'jpeg', quality: 0.98 },
+      html2canvas: { scale: 1, letterRendering: true, dpi: 192, },
+      jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
+    };
+    // New Promise-based usage:
+    // await html2pdf().from(data).set(opt).save();
+    await html2pdf().from(data).toContainer().toCanvas().toImg().toPdf().save();
+    return false;
+    // alert();
+    const pdf = new jsPDF('p', 'px', 'a4');
+    //  const pdf = new jsPDF('l','mm',[297, 210]);
     var contents1 = document.getElementsByClassName('ql-editor')[0];
     // // console.log("testings",contents1.innerHTML)
     // console.log("testings",contents1.outerHTML)
-  
 
 
-      const pageCount = (pdf as any).internal.getNumberOfPages(); //was doc.internal.getNumberOfPages(); 
+
+    const pageCount = (pdf as any).internal.getNumberOfPages(); //was doc.internal.getNumberOfPages(); 
     // For each page, print the page number and the total pages
     for (let i = 1; i <= pageCount; i++) {
       pdf.setFontSize(10);
@@ -3630,12 +3850,12 @@ static pdf = async() => {
       pdf.text('Page ' + String(i) + ' of ' + String(pageCount), pdf.internal.pageSize.getWidth() / 2, pageHeight - 8); //data.settings.margin.left if you want it on the left
     }
 
-  // var    margins = {
-  //     top: 80,
-  //     bottom: 60,
-  //     left: 40,
-  //     width: 522
-  // };
+    // var    margins = {
+    //     top: 80,
+    //     bottom: 60,
+    //     left: 40,
+    //     width: 522
+    // };
 
     // pdf.setFontSize(12)
     // pdf.html(contents1,{
@@ -3649,33 +3869,33 @@ static pdf = async() => {
     //     pdf.save("Demo.pdf");
     //   }
     // } )
-}
-// static loadPdfWithHtml2PDF() {
-//   html2pdf().set(StoryeditorComponent.getPdfOptions()).from(htmlContainer, 'element').save();
-//   //html2pdf().set(getOptions()).from(htmlContainer, 'element').outputPdf('arraybuffer').then(onPDFGenerated);
-// }
-
-static getPdfOptions() {
-  var mode1 = {
-    mode: 'avoid-all',
-    before: '#page2el'
   }
-  var options = {
+  // static loadPdfWithHtml2PDF() {
+  //   html2pdf().set(StoryeditorComponent.getPdfOptions()).from(htmlContainer, 'element').save();
+  //   //html2pdf().set(getOptions()).from(htmlContainer, 'element').outputPdf('arraybuffer').then(onPDFGenerated);
+  // }
+
+  static getPdfOptions() {
+    var mode1 = {
+      mode: 'avoid-all',
+      before: '#page2el'
+    }
+    var options = {
       filename: "demo",
-      margin: [20,0,20,0],
+      margin: [20, 0, 20, 0],
       pagebreak: mode1,
       enableLinks: true, //default
       html2canvas: StoryeditorComponent.getHtml2canvasOptions(),
       jsPDF: StoryeditorComponent.getJsPDFOptions()
-  };
-  
-  return options;
-}
+    };
+
+    return options;
+  }
 
 
-static getHtml2canvasOptions() {
-  
-  return {
+  static getHtml2canvasOptions() {
+
+    return {
       scale: 4,
 
       useCORS: true,
@@ -3683,17 +3903,17 @@ static getHtml2canvasOptions() {
       removeContainer: true,
       imageTimeout: 0,
       login: true,
-  };
-}
+    };
+  }
 
 
-static getJsPDFOptions() {
-  return {
+  static getJsPDFOptions() {
+    return {
       unit: "in",//"pt" (points), "mm" (Default), "cm", "in" or "px"
       format: "letter", /*a4 -> default,a0 - a10,b0 - b10,c0 - c10,c0 - c10,dl,letter,government-letter,legal,junior-legal,ledger,tabloid,credit-card*/
       orientation: "portrait"//portrait" or "landscape
-  };
-}
+    };
+  }
 
   // exportscenes() {  
 
@@ -3710,14 +3930,14 @@ static getJsPDFOptions() {
   //   var filename = "file.fdx";
   //   var pom = document.createElement('a');
   //   var bb = new Blob([xmltext], {type: 'text/plain'});
-    
+
   //   pom.setAttribute('href', window.URL.createObjectURL(bb));
   //   pom.setAttribute('download', filename);
-    
+
   //   pom.dataset.downloadurl = ['text/plain', pom.download, pom.href].join(':');
   //   pom.draggable = true; 
   //   pom.classList.add('dragout');
-    
+
   //   pom.click();
   //   // this.projectService.expotDocument(this.document_id,this.projectId)
   //   // .subscribe(

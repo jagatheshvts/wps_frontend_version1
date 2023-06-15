@@ -375,12 +375,19 @@
                 <div *ngFor="let slugline of sluglinesList">
                   <li class="slugline" (click)="selectSlugLine(slugline.slugline_id)"
                     [ngClass]="{ 'selectedslug': slugline.slugline_id == choosenSlugLine }">
-                    <a *ngIf="documentType == '0' || !documentType" href="javascript:void(0)">
+
+                    <a *ngIf="documentType == '0' || !documentType" [ngClass]="slugline.slugline_id == selectedSlugline.slugline_id && scriptModified ? 'redo_breakdown' : '' " href="javascript:void(0)">
                       {{selectedSceneList.scene_heading.numbering}}.{{slugline.slugline_heading.numbering}} &nbsp; {{slugline.slugline_heading.content.en}}
                     </a>
-                    <a *ngIf="documentType == '1' " href="javascript:void(0)">
+                    <!-- [ngClass]="slugline.
+                    slugline_breakdown_content_changed && listviewlines.length != 0 ? 'redo_breakdown' : '' " -->
+                    <!-- <p> Welcome{{choosenSlugLine}} </p> -->
+                    <!-- [ngClass]="{ 'redo_breakdown' :  slugline.
+                    slugline_breakdown_content_changed}" -->
+                    <a *ngIf="documentType == '1' " [ngClass]="slugline.slugline_id == selectedSlugline.slugline_id  && scriptModified ? 'redo_breakdown' : '' " href="javascript:void(0)">
                       {{slugline.slugline_heading.numbering}} &nbsp; {{slugline.slugline_heading.content.en}}
                     </a>
+                    <span *ngIf="slugline.slugline_id == selectedSlugline.slugline_id && scriptModified" class="redo_breakdown syniopsis text-truncate custom-margin">("Scrpt Re Wirtten -- Redo Breakdown")</span>
                     <span class="syniopsis text-truncate custom-margin">{{slugline.SluglineSynopsis}}</span>
                   </li>
                 </div>

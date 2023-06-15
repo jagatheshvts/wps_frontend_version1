@@ -207,7 +207,7 @@ export class EditorComponent implements OnInit, AfterViewChecked {
               // console.log('dbScenesObject list',dbScenesObject);
               // console.log('dbScenesObject list',this.script_created_at);
               //// console.log(scenesList);
-
+              console.log('this is scenes list', scenesList)
               this.editorContent = "";
               if (this.scenesList != undefined) {
                 if (this.scenesList.length > 0) {

@@ -117,6 +117,8 @@ export class ShotDivisionsComponent implements OnInit {
   SluglineHeading: string;
   removedHeaderHtml: string = "";
 
+  scriptModified = false; 
+  
   sceneId: string;
   sluglineId: string;
 
@@ -1031,7 +1033,8 @@ export class ShotDivisionsComponent implements OnInit {
     document.getElementById("open_sfdt").click();
   }
   public selectSlugLine(slugline_id: any) {
-    this.listviewlines = [];
+    // this.listviewlines = [];
+    // this.scriptModified = false;
     this.choosenSlugLine = slugline_id;
     var index = 0;
     for (let [key, slugline] of Object.entries(this.sluglinesList)) {
@@ -1859,6 +1862,7 @@ get_div_ids(obj)
   }
 
   findShotDivision() {
+    this.scriptModified = false;
     const user = this.authService.userValue;
     this.ShotDivisonService.findShotDivision(
       this.project_id,
@@ -1871,6 +1875,11 @@ get_div_ids(obj)
         console.log("Get_SD_Info", data.shotDivisionList[0].shotList);
         console.log(this.sluglineId, this.sceneId);
         this.listviewlines = data.shotDivisionList[0].shotList;
+        if(data.shotDivisionList[0].script_edited){
+          this.scriptModified = true;
+        }else{
+          this.scriptModified = false;
+        }
         console.log("this is list views listener", this.listviewlines);
         this.len = this.listviewlines.length;
         this.newShotCount = data.shotDivisionList[0];
@@ -1879,6 +1888,9 @@ get_div_ids(obj)
           console.log("this is  end id", element.ShotHighlight.endid);
         });
       }
+      // else{
+      //   alert();
+      // }
     });
   }
 

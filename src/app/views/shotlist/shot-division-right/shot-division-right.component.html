@@ -39,7 +39,8 @@
                 <div class="cont" [class.show]="show">
                     <ul class="fancy-scrollbar sluglist" >
                         <li class = "slugline" *ngFor= "let slugline of sluglinesList">
-                            <a href="javascript:void(0)" (click)="selectSlugLine(slugline.slugline_id)">
+                            <a href="javascript:void(0)"  [ngClass]="{ 'redo_breakdown' :  slugline.
+                            slugline_breakdown_content_changed}" (click)="selectSlugLine(slugline.slugline_id)">
                                 {{slugline.slugline_heading.content.en}}
                             </a>
                         </li>                                       

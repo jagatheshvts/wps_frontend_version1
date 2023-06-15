@@ -26,8 +26,7 @@
             <!-- <button type="button" class="butcss1"  ngbPopover="comments"
             triggers="mouseenter:mouseleave"><i class="i-Speach-Bubbles"></i></button> -->
   
-            <!-- <button type="button" ejs-class="btn btn-outline-secondary m-1 pop" ngbPopover="Share" tooltip='share'
-            triggers="mouseenter:mouseleave" class="butcss1 with-marigin-right" (click)="open(sharewindow)"><i class="i-Share"></i>
+            <!-- <button type="button" ejs-class="btn btn-outline-secondary m-1 pop" class="butcss1 with-marigin-right" (click)="open(sharewindow)"><i class="i-Share"></i>
             </button> -->
             
             <!--   
@@ -56,7 +55,7 @@
                                 <span class="material-icons" *ngIf="slCurrIndex > 0" (click)="prevSlugline()">navigate_before</span>
                                 <span class="material-icons disabled" *ngIf="slCurrIndex == 0">navigate_before</span>
                             </div>
-                            <div class="col-md-5" style="padding: 0px;">
+                            <div class="col-md-4" style="padding: 0px;">
                                 <!-- This if condition  Based on numbering -->
                                 <h4 *ngIf="documentType == '0' || !documentType " class="topheadshot headermargin_breakDown no-margin semi-letter-spacing">{{selectedSceneList.scene_heading.numbering}}.{{selectedSlugline.slugline_heading.numbering}} &nbsp; {{selectedSlugline.slugline_heading.content.en}} </h4>
                                 <h4 *ngIf="documentType == '1'" class="topheadshot headermargin_breakDown no-margin semi-letter-spacing">{{selectedSlugline.slugline_heading.numbering}} &nbsp; {{selectedSlugline.slugline_heading.content.en}} </h4>
@@ -84,6 +83,10 @@
                                     >Breakdown</button>
                                     <!-- DOWNLOAD EXCEL OPTION -- WORKING CODE [MOVED TO BREAKDOWN SUMMARY] -->
                                     <!-- <button (click)="exportAsXLSX()" class="btn btn-info mb-4 mt-2">Download Excel</button> -->
+                            </div>
+                            <div class="col-md-1">
+                                    <mat-icon (click)="openHistory_breakdown(selectedSlugline)">history</mat-icon>
+                                    <!-- <span class="material-icons"  (click)="openHistory_breakdown()">navigate_next</span> -->
                             </div>
                             <div class="col-md-1">
                                 <!-- <i class="i-Arrow-Forward-2"></i> -->
@@ -168,12 +171,15 @@
                                 <div *ngFor= "let slugline of sluglinesList">
                                     <li class = "slugline" (click) = "selectSlugLine(slugline.slugline_id)"  [ngClass]="{ 'selectedslug': slugline.slugline_id == choosenSlugLine }">
                                         <!-- This if condition based on slugline numbering -->
-                                        <a *ngIf="documentType == '0' || !documentType " class="full-width" href="javascript:void(0)">
+                                        <a *ngIf="documentType == '0' || !documentType " [ngClass]="{ 'redo_breakdown' :  slugline.
+                                        slugline_breakdown_content_changed}" class="full-width" href="javascript:void(0)">
                                             {{selectedSceneList.scene_heading.numbering}}.{{slugline.slugline_heading.numbering}} &nbsp; {{slugline.slugline_heading.content.en}}
                                         </a>
-                                        <a *ngIf="documentType == '1'" class="full-width" href="javascript:void(0)">
+                                        <a *ngIf="documentType == '1'" class="full-width" [ngClass]="{ 'redo_breakdown' :  slugline.
+                                        slugline_breakdown_content_changed}" href="javascript:void(0)">
                                             {{slugline.slugline_heading.numbering}} &nbsp; {{slugline.slugline_heading.content.en}}
                                         </a>
+                                        <span *ngIf="slugline.slugline_breakdown_content_changed" class="redo_breakdown syniopsis text-truncate custom-margin">("Scrpt Re Wirtten -- Redo Breakdown")</span>
                                         <span class="syniopsis text-truncate custom-margin">{{slugline.SluglineSynopsis}}</span>
                                     </li>
                               </div>
