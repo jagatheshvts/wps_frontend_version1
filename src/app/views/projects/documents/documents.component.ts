@@ -103,7 +103,7 @@ export class DocumentsComponent implements OnInit {
     setTimeout(x => { setTimeout(x => { this.project_name = localStorage.getItem('projectName'); }, 300); }, 800);
 
     this.documentForm = this.formBuilder.group({
-      documentName: ["", [Validators.required, Validators.minLength(3), Validators.maxLength(10)]],
+      documentName: ["", [Validators.required, Validators.minLength(3), Validators.maxLength(20)]],
       // documentType : [null,Validators.required]
     })
 

@@ -102,7 +102,7 @@ export class ProjectsComponent implements OnInit {
     this.navigationService.publishNavigationChange(this.project_id, this.document_id);
     var date = new Date(); // Now
     date.setDate(date.getDate() + 30); // Set now + 30 days as the new date
-    console.log('Adding 30 days inside a db', date);
+    // console.log('Adding 30 days inside a db', date);
     this.subscriptionWorks();
 
 
@@ -111,12 +111,12 @@ export class ProjectsComponent implements OnInit {
   subscriptionWorks() {
     var checkoutId = undefined || null;
     this.Activatedroute.queryParams.subscribe(param => {
-      console.log("Printing param", param)
+      // console.log("Printing param", param)
       checkoutId = param.session_id;
     })
     // this.modalService.open(PaymentSuccessComponent, { ariaLabelledBy: 'modal-basic-title', size: 'md' })
     if (localStorage.getItem("priseId")) {
-      console.log("printing first if condition")
+      // console.log("printing first if condition")
       var subscriptionDetails = {
         productId: localStorage.getItem("priseId"),
         checkoutId: checkoutId,
@@ -164,7 +164,7 @@ export class ProjectsComponent implements OnInit {
         data => {
           if (data.success == true) {
             this.projects = data.response;
-            console.log("Printing after user details thats calling", data)
+            // console.log("Printing after user details thats calling", data)
             this.subscriptionUserData = data.customer;
             this.isRecordFound = true;
             this.projects.forEach((Projs, Indx) => {
@@ -182,7 +182,7 @@ export class ProjectsComponent implements OnInit {
                 Projs.plan = true
               }
             });
-            console.log("Printing database data", this.userDetails.subscription_valid_till, "Current date at the system", new Date())
+            // console.log("Printing database data", this.userDetails.subscription_valid_till, "Current date at the system", new Date())
             // if(this.datePipe.transform(this.userDetails.subscription_valid_till, "MM-dd-yyyy") < this.datePipe.transform(new Date(), "MM-dd-yyyy") ){
             //   // alert("Enter Subscription")
             //  const paymentPopup =  this.modalService.open(SubscriptionPopupComponent,{size : "xl",backdrop : "static"})
@@ -190,11 +190,11 @@ export class ProjectsComponent implements OnInit {
 
             // }
 
-            console.log("Printing payment user", this.subscriptionUserData)
+            // console.log("Printing payment user", this.subscriptionUserData)
 
           }
           this.moduleInnerLoading = false;
-          console.log("Printing Projects: ", this.projects);
+          // console.log("Printing Projects: ", this.projects);
         }
       );
   }
@@ -218,7 +218,7 @@ export class ProjectsComponent implements OnInit {
     // }
     this.modalService.open(ProjectModalComponent, { ariaLabelledBy: 'modal-basic-title' })
       .result.then((result) => {
-        console.log(result);
+        // console.log(result);
         if (result == "added") {
           this.getAllProjects();
         }
@@ -238,7 +238,7 @@ export class ProjectsComponent implements OnInit {
     if (this.allSelected) {
 
     }
-    console.log(this.allSelected);
+    // console.log(this.allSelected);
   }
 
   ProjectWritedocument(projectId, project) {
@@ -355,8 +355,8 @@ export class ProjectsComponent implements OnInit {
 
     this.fileToUpload = files.item(0);
 
-    console.log("scripts integrated", this.fileToUpload)
-    console.log("scripts integrated 2.0", project_index)
+    // console.log("scripts integrated", this.fileToUpload)
+    // console.log("scripts integrated 2.0", project_index)
 
     var projectId = this.projects[project_index]._id;
 
@@ -368,11 +368,11 @@ export class ProjectsComponent implements OnInit {
       reader.onload = (event) => { // called once readAsDataURL is completed
         // this.url = event.target.result;
         // this.projects[project_index].url = event.target.result;
-        console.log(this.fileToUpload);
+        // console.log(this.fileToUpload);
 
         this.projectService.postFile(this.fileToUpload, projectId).subscribe(data => {
           var url = '';
-          console.log("this is reference", data)
+          // console.log("this is reference", data)
           data.results.forEach(element => {
             url = element.mediaName
           });

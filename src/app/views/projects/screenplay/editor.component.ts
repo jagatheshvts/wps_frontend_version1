@@ -74,7 +74,8 @@ export class EditorComponent implements OnInit, AfterViewChecked {
     private Activatedroute: ActivatedRoute,
     private EncryptService: EncrDecrService,
     private shotdivisionsService: ShotDivisonService,
-    private http: HttpClient
+    private http: HttpClient,
+    
     // private mySubscription: Subscription
   ) {
 
@@ -178,7 +179,7 @@ export class EditorComponent implements OnInit, AfterViewChecked {
       );
   }
 
-
+  lastSavedDat = '';
   fetchScenes() {
     this.moduleInnerLoading = true;
     const user = this.authService.userValue;
@@ -208,6 +209,29 @@ export class EditorComponent implements OnInit, AfterViewChecked {
               // console.log('dbScenesObject list',this.script_created_at);
               //// console.log(scenesList);
               console.log('this is scenes list', scenesList)
+              const isSameDate = (date1: Date, date2: Date): boolean => {
+                return date1.getDate() === date2.getDate() &&
+                       date1.getMonth() === date2.getMonth() &&
+                       date1.getFullYear() === date2.getFullYear();
+              };
+              var savedAt = new Date(data.scenesList[0].updated_at);
+              var tdy = new Date();
+              if(isSameDate(savedAt,tdy)){
+                this.lastSavedDat = "Today "
+                this.lastSavedDat += this.datePipe.transform(data.scenesList[0].updated_at, "hh:mm:ss a");
+              }else{
+                const yesterday = new Date();
+                yesterday.setDate(tdy.getDate() - 1); // Subtract one day to get yesterday
+              
+                // Check if the saved date is yesterday
+                if (isSameDate(savedAt, yesterday)) {
+                  this.lastSavedDat = "Yesterday "
+                  this.lastSavedDat += this.datePipe.transform(data.scenesList[0].updated_at, "hh:mm:ss a");
+                } else {
+                  this.lastSavedDat = this.datePipe.transform(data.scenesList[0].updated_at, "dd-MM-yyyy hh:mm:ss a");
+                  // console.log('The saved date is neither today nor yesterday.');
+                }
+              }
               this.editorContent = "";
               if (this.scenesList != undefined) {
                 if (this.scenesList.length > 0) {
@@ -567,7 +591,7 @@ export class EditorComponent implements OnInit, AfterViewChecked {
     $(document).off('click.revisionevent', '#screenPlayEditorDiv div.divblottype_1, #screenPlayEditorDiv div.divblottype_4');
   }
 
-  fileImportSelected(anyObject: any) {
+  fileImportSelected(anyObject: any,type : boolean) {
     this.moduleInnerLoading = true;
   }
   checkKeyPresenceInArray(arrData, key) {
@@ -592,6 +616,9 @@ export class EditorComponent implements OnInit, AfterViewChecked {
     else {
       return element.Text[0];
     }
+  }
+  stopLoding = async ()=> {
+    this.moduleInnerLoading = false;
   }
   BindImportData = async (GetImportData, type) => {
     console.log("Printig test", ".heroin entry".slice(1))
@@ -638,6 +665,14 @@ export class EditorComponent implements OnInit, AfterViewChecked {
           }
           else if (element.$.Type == "Note") {
             this.BindImport += '<div class="divblottype_7" data-block="note" id="D_' + index + '_' + divID + '">' + curText + '</div>';
+          }
+          else if (element.$.Type == "Parenthetical") {
+            // this.BindImport += '<div class="divblottype_7" data-block="note" id="D_' + index + '_' + divID + '">' + curText + '</div>';
+            this.BindImport += '<div class="divblottype_3" id="P_' + index + '_' + divID + '" data-block="Parenthetical">' + curText + '</div>';
+          }
+          else if (element.$.Type == "Transition") {
+            // this.BindImport += '<div class="divblottype_7" data-block="note" id="D_' + index + '_' + divID + '">' + curText + '</div>';
+            this.BindImport += '<div class="divblottype_5" id="T_' + index + '_' + divID + '" data-block="transition">' + curText + '</div>';
           }
         }
         elementNumbering = elementNumbering + 1;
@@ -706,9 +741,9 @@ export class EditorComponent implements OnInit, AfterViewChecked {
           } else if (GetImportData[i].trim().startsWith("(")) {
             console.log("Pinning data",GetImportData[i])
             obj.content = GetImportData[i];
-            obj.type = "Paranthetical";
+            obj.type = "Parenthetical";
             settingContrent.push(obj)
-          } else if ((previous_type == "Character" || previous_type == "Dialogue" || previous_type == "Paranthetical") && GetImportData[i] != "" && charecter_count == 4) {
+          } else if ((previous_type == "Character" || previous_type == "Dialogue" || previous_type == "Parenthetical") && GetImportData[i] != "" && charecter_count == 4) {
             obj.content = GetImportData[i];
             obj.type = "Dialogue";
             previous_type = "Dialogue";
@@ -751,9 +786,9 @@ export class EditorComponent implements OnInit, AfterViewChecked {
           this.BindImport += '<div class="divblottype_5" id="T_' + index + '_' + divID + '" data-block="transition">' + data.content + '</div>';
 
         }
-        else if (data.type == "Paranthetical") {
+        else if (data.type == "Parenthetical") {
           // this.BindImport += '<div class="divblottype_4" data-block="dialogue" id="D_' + index + '_' + divID + '">' + data.content + '</div>';
-          this.BindImport += '<div class="divblottype_3" id="P_' + index + '_' + divID + '" data-block="paranthetical">' + data.content + '</div>';
+          this.BindImport += '<div class="divblottype_3" id="P_' + index + '_' + divID + '" data-block="Parenthetical">' + data.content + '</div>';
 
         }
       })
@@ -1327,6 +1362,9 @@ export class EditorComponent implements OnInit, AfterViewChecked {
           data += ' <Paragraph Type="' + type + '">';
 
           let slugline_content = this.EncryptService.get(environment.wpsEncryptKey, sluglineBodyObject['content']['en']);
+          // if(type == "Parenthetical"){
+          //   slugline_content = slugline_content.replace(/[()]/g, "");
+          // }
           if (sluglineBodyObject['content'] != undefined && slugline_content != '<br>') {
             data += ' <Text>' + slugline_content + '</Text>';
             // // console.log("printing dates",slugline_content)
@@ -1340,7 +1378,7 @@ export class EditorComponent implements OnInit, AfterViewChecked {
       }
     }
     data += '</Content>\n';
-
+    // console.log("haridatas");
 
     data += ' <HeaderAndFooter FooterFirstPage="Yes" FooterVisible="No" HeaderFirstPage="No" HeaderVisible="Yes" StartingPage="1"> <Header> <Paragraph Alignment="Right" FirstIndent="0.00" Leading="Regular" LeftIndent="1.25" RightIndent="-1.00" SpaceBefore="0" Spacing="1" StartsNewPage="No"> <Text AdornmentStyle="0" Background="#FFFFFFFFFFFF" Color="#000000000000" Font="Courier Final Draft" RevisionID="0" Size="12" Style=""/> <DynamicLabel Type="Last Revised"/> <Text AdornmentStyle="0" Background="#FFFFFFFFFFFF" Color="#000000000000" Font="Courier Final Draft" RevisionID="0" Size="12" Style=""/> <DynamicLabel Type="Page #"/> <Text AdornmentStyle="0" Background="#FFFFFFFFFFFF" Color="#000000000000" Font="Courier Final Draft" RevisionID="0" Size="12" Style="">.</Text> <Tabstops> <Tabstop Position="4.50" Type="Center"/> <Tabstop Position="7.25" Type="Right"/> </Tabstops> </Paragraph> </Header> <Footer> <Paragraph Alignment="Right" FirstIndent="0.00" Leading="Regular" LeftIndent="1.25" RightIndent="-1.25" SpaceBefore="0" Spacing="1" StartsNewPage="No"> <Text AdornmentStyle="0" Background="#FFFFFFFFFFFF" Color="#000000000000" Font="Courier Final Draft" RevisionID="0" Size="12" Style=""/> </Paragraph> </Footer> </HeaderAndFooter>\n';
 

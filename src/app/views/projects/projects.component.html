@@ -35,14 +35,16 @@
 
                 <mat-menu #listOptions="matMenu" >
                   <button mat-menu-item class="buttons-1" (click)="fileInput.click()">
-                    <input type='file' style="display: none"  (change)="onSelectFile($event.target.files, i)" #fileInput>
+                    <input type='file' style="display: none"  (change)="onSelectFile($event.target.files, i)" accept="image/*" #fileInput>
                       <mat-icon>upload</mat-icon>
                       <span>UPLOAD COVER IMAGE</span>
                   </button>
-                  <button mat-menu-item class="buttons-2" [satPopoverAnchor]="PopoverToSendOTP" (click)="PopoverToSendOTP.open()" [disabled]="!project.isActive" >
-                      <mat-icon>remove_circle_outline</mat-icon>
-                      <span>REMOVE PROJECT</span>
-                  </button>
+                  <ng-container *ngIf="!project.isShared">
+                    <button mat-menu-item class="buttons-2" [satPopoverAnchor]="PopoverToSendOTP" (click)="PopoverToSendOTP.open()" [disabled]="!project.isActive" >
+                        <mat-icon>remove_circle_outline</mat-icon>
+                        <span>REMOVE PROJECT</span>
+                    </button>
+                  </ng-container>
                   <button mat-menu-item class="buttons-2"  (click)="renameProject(project._id,project.projectname)"  >
                       <mat-icon>edit</mat-icon>
                       <span>RENAME PROJECT</span>

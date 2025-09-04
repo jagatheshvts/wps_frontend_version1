@@ -229,6 +229,7 @@ export class StoryeditorComponent {
   static PopupBlotTypesTempOne: any;
   static checkingSluglineStatus = false;
   checking = true;
+  intervalId;
   ngOnInit() {
 
     this.Activatedroute.paramMap.subscribe(params => {
@@ -242,10 +243,20 @@ export class StoryeditorComponent {
     this.fetchDocumentById();
 
     this.navigationService.publishNavigationChange(this.project_id, this.document_id);
+    // this.intervalId = setInterval(() => {
+    //   this.saveScenes();
+    //   // this.myFunction(); // Call the function
+    // }, 30000);
 
     //  console.log("Editor Content Second Line",this.editorContent)
     //  console.log("Setting up the data value",JSON.parse(localStorage.getItem('user')).subscription_type)
   }
+  // ngOnDestroy(): void {
+  //   // Clear the interval when the component is destroyed to avoid memory leaks
+  //   if (this.intervalId) {
+  //     clearInterval(this.intervalId);
+  //   }
+  // }
   ngAfterViewInit() {
     // console.log("Printing Statements")
     var editors = this.editorInstance.quillEditor
@@ -288,7 +299,7 @@ export class StoryeditorComponent {
       "sc-synopsis": { value: 11, name: 'sc-synopsis', shortkey: 'w', description: 'SC-Synopsis' },
       action: { value: 1, name: 'action', shortkey: 'A', description: 'Action' },
       character: { value: 2, name: 'character', shortkey: 'C', description: 'Character' },
-      paranthetical: { value: 3, name: 'paranthetical', shortkey: 'P', description: 'Parenthetical' },
+      Parenthetical: { value: 3, name: 'Parenthetical', shortkey: 'P', description: 'Parenthetical' },
       dialogue: { value: 4, name: 'dialogue', shortkey: 'D', description: 'Dialogue' },
       transition: { value: 5, name: 'transition', shortkey: 'R', description: 'Transition' },
       note: { value: 7, name: 'note', shortkey: 'N', description: 'Notes' },
@@ -300,7 +311,7 @@ export class StoryeditorComponent {
       slugline: 32,
       action: 16,
       character: 16,
-      paranthetical: 0,
+      Parenthetical: 0,
       dialogue: 0,
       transition: 0,
       note: 32,
@@ -1951,14 +1962,14 @@ export class StoryeditorComponent {
         break;
 
       case StoryeditorComponent.BlotTypes.character.name:
-        nextBlot = StoryeditorComponent.BlotTypes[isEmpty ? 'transition' : 'paranthetical'].name;
+        nextBlot = StoryeditorComponent.BlotTypes[isEmpty ? 'transition' : 'Parenthetical'].name;
         break;
 
       case StoryeditorComponent.BlotTypes.dialogue.name:
-        nextBlot = StoryeditorComponent.BlotTypes.paranthetical.name;
+        nextBlot = StoryeditorComponent.BlotTypes.Parenthetical.name;
         break;
 
-      case StoryeditorComponent.BlotTypes.paranthetical.name:
+      case StoryeditorComponent.BlotTypes.Parenthetical.name:
         nextBlot = StoryeditorComponent.BlotTypes.dialogue.name;
         break;
 
@@ -2097,7 +2108,7 @@ export class StoryeditorComponent {
               nextBlot = StoryeditorComponent.BlotTypes.action.name;
               break;
 
-            case StoryeditorComponent.BlotTypes.paranthetical.name:
+            case StoryeditorComponent.BlotTypes.Parenthetical.name:
               nextBlot = StoryeditorComponent.BlotTypes.dialogue.name;
               break;
 
@@ -2251,7 +2262,7 @@ export class StoryeditorComponent {
   //   // extrsslugline: { value: 9, name: 'extraslugline', shortkey: 'w', description: 'ExtraSlugline' },
   //   action: { value: 1, name: 'action', shortkey: 'A', description: 'Action' },
   //   character: { value: 2, name: 'character', shortkey: 'C', description: 'Character' },
-  //   paranthetical: { value: 3, name: 'paranthetical', shortkey: 'P', description: 'Parenthetical' },
+  //   Parenthetical: { value: 3, name: 'Parenthetical', shortkey: 'P', description: 'Parenthetical' },
   //   dialogue: { value: 4, name: 'dialogue', shortkey: 'D', description: 'Dialogue' },
   //   transition: { value: 5, name: 'transition', shortkey: 'R', description: 'Transition' },
   //   note: { value: 7, name: 'note', shortkey: 'N', description: 'Notes' },
@@ -2331,7 +2342,7 @@ export class StoryeditorComponent {
           if (blotType === StoryeditorComponent.BlotTypes.transition.value || blotType === StoryeditorComponent.BlotTypes.slugline.value && nextPopup === StoryeditorComponent.popupTypes.SluglineType.name || blotType === StoryeditorComponent.BlotTypes.character.value && nextPopup === StoryeditorComponent.popupTypes.Character.name) {
             offset = offset1;
           }
-          else if (blotType === StoryeditorComponent.BlotTypes.scenetitle.value || blotType === StoryeditorComponent.BlotTypes.action.value || blotType === StoryeditorComponent.BlotTypes.dialogue.value || blotType === StoryeditorComponent.BlotTypes.paranthetical.value || blotType === StoryeditorComponent.BlotTypes.note.value || blotType === StoryeditorComponent.BlotTypes.synopsis.value) {
+          else if (blotType === StoryeditorComponent.BlotTypes.scenetitle.value || blotType === StoryeditorComponent.BlotTypes.action.value || blotType === StoryeditorComponent.BlotTypes.dialogue.value || blotType === StoryeditorComponent.BlotTypes.Parenthetical.value || blotType === StoryeditorComponent.BlotTypes.note.value || blotType === StoryeditorComponent.BlotTypes.synopsis.value) {
             // console.log("test 1")
             StoryeditorComponent.closePopupList();
           }
@@ -3747,29 +3758,30 @@ export class StoryeditorComponent {
         // return;
       }
       // else if(this.file.name.substr(this.file.name.lastIndexOf('.')) === '.pdf'){
-      //   var pdfUrl = 'https://example.com/example.pdf';
-      //   // pdfjsLib.getDocument(pdfUrl).promise.then((pdf) => {
-
-
-      //   // })
-      //   var fileData = [];
-      //   let fileReader: FileReader = new FileReader();
+        //   var pdfUrl = 'https://example.com/example.pdf';
+        //   // pdfjsLib.getDocument(pdfUrl).promise.then((pdf) => {
+          
+        
+        //   // })
+        //   var fileData = [];
+        //   let fileReader: FileReader = new FileReader();
       //   // pdfjsLib.
-
+      
       //   fileReader.readAsText(this.file);
       //   // this.projectService.loadPdf()
       //   // fileReader.onload = (e: any) => {
-      //   //   this.arrayBuffer = fileReader.result;
-      //   //   // fileData.push(this.arrayBuffer.split("\n"))
-      //     console.log("Printing reading file",fileReader);
-      //   //   return;
-      //   //   // this.EditorComponent.BindImportData(ImportJson, "0");
-      //   //   // console.log("Printing file data after split",this.arrayBuffer)
-      //   //   this.EditorComponent.BindImportData(fileData[0], "1");
-      //   // };
-
-      // }
-      else {
+        //   //   this.arrayBuffer = fileReader.result;
+        //   //   // fileData.push(this.arrayBuffer.split("\n"))
+        //     console.log("Printing reading file",fileReader);
+        //   //   return;
+        //   //   // this.EditorComponent.BindImportData(ImportJson, "0");
+        //   //   // console.log("Printing file data after split",this.arrayBuffer)
+        //   //   this.EditorComponent.BindImportData(fileData[0], "1");
+        //   // };
+        
+        // }
+        else {
+        this.EditorComponent.stopLoding();
         alert("please select .fdx (or).txt (or) .fountain format only");
       }
     }

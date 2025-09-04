@@ -661,7 +661,7 @@ export class IndexingSceneComponent implements OnInit {
 
   reset() {
     this.fetchDocumentById();
-    this.toastr.success('Success', 'Reset Slugline Numbers', { timeOut: 3000, closeButton: true, progressBar: true })
+    this.toastr.success('Success', 'Reset Scene Numbers', { timeOut: 3000, closeButton: true, progressBar: true })
     this.modalReference1.close();
   }
 
